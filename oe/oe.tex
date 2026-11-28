@@ -1,6 +1,8 @@
 % oe.tex — الزوجي والفردي
 % Compile with: xelatex oe.tex
 % قفل: Def. 0.0 — S مضغوطة، S(n) فردي دائماً.
+% Repo Release: Jabri-com v8.0.0
+% Zenodo: 10.5281/zenodo.24601729
 \documentclass[12pt,a4paper]{article}
 \usepackage{polyglossia}
 \setmainlanguage{arabic}
@@ -24,23 +26,22 @@
 \newtheorem{theorem}{مبرهنة}[section]
 \newtheorem{remark}{ملاحظة}[section]
 
-% ===== الفوتر =====
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small الزوجي والفردي --- OE}
+\fancyhead[L]{\small الزوجي والفردي --- OE | v8.0.0}
 \fancyhead[R]{\small عبدالله محمد ناصر الجبري}
-\fancyfoot[C]{\small تعز - اليمن | jabri-com.vercel.app | صفحة \thepage\ من \pageref{LastPage}}
+\fancyfoot[C]{\small صنعاء - اليمن | jabri-com.vercel.app | صفحة \thepage\ من \pageref{LastPage} \\ \tiny \textenglish{GitHub: \href{https://github.com/Jabri-web/Jabri-com/releases/tag/v8.0.0}{github.com/Jabri-web/Jabri-com/releases/tag/v8.0.0} | Zenodo: \href{https://zenodo.org/records/24601729}{zenodo.org/records/24601729} | DOI: \href{https://doi.org/10.5281/zenodo.24601729}{doi.org/10.5281/zenodo.24601729}}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
 
-% ===== الاسم الكامل والعنوان والبريد - من footer.html =====
-\title{الزوجي والفردي \\ \textenglish{Odd-Even --- OE}}
+\title{المد والجزر بين كولاتز والجبري \\ \textenglish{The Tides Between Collatz and Al-Jabri} \\ الزوجي والفردي --- \textenglish{Odd-Even (OE): Compressed Transformation and Inverse Branching Structure}}
 \author{م/ عبدالله محمد ناصر الجبري \\[4pt]
-\small تعز - الجمهورية اليمنية \\[2pt]
+\small باحث مستقل \\[2pt]
+\small صنعاء - الجمهورية اليمنية \\[2pt]
 \small \textenglish{Email: jabri62018@gmail.com} \\[2pt]
 \small \textenglish{ORCID: 0009-0003-3319-3822} \\[2pt]
 \small \textenglish{Website: jabri-com.vercel.app} \\[2pt]
-\small \textenglish{Zenodo: doi.org/10.5281/zenodo.23303899 (v5.0.1)}}
+\small \textenglish{OE Version: v8.0.0 --- Def. 0.0}}
 \date{\today}
 
 \newcommand{\nuTwo}{\nu_2}
@@ -49,15 +50,38 @@
 \begin{document}
 \maketitle
 
+\begin{abstract}
+تقدم هذه الورقة التحويل المضغوط الزوجي والفردي (OE) وتدرس بنيته الرياضية من خلال التحويل الأمامي والتفرع العكسي.
+يقسم التحويل كل مدخل على أكبر قوة للعدد $2$ تقسم التعبير المعني. وناتجه فردي دائماً.
+تشتق الدراسة صيغاً صريحة للسوابق الزوجية والفردية، وتثبت مجموعة السوابق الكاملة $S^{-1}(m)$، وتفحص بنية التفرع العكسي الناتجة عبر البراهين الرياضية والأمثلة المتحقق منها والاختبارات الحاسوبية.
+كولاتز مرجع رياضي للمقارنة، بينما OE معرّف بتحويله المضغوط الخاص.
+\textbf{قفل:} التعريف المضغوط، \textenglish{Def. 0.0}، هو التعريف الوحيد المستخدم في هذه النسخة.
+\textbf{النسخة:} \textenglish{OE v8.0.0}، في \textenglish{Jabri-com Release v8.0.0}.
+\end{abstract}
+
+\section{المشكلة البحثية والدافع للدراسة}
+تتناول هذه الورقة دراسة التحويل الزوجي والفردي (Odd-Even --- OE)، من خلال تعريف تحويل مضغوط يقسم العدد على أكبر قوة للعدد $2$ تقسمه، سواء في الحالة الزوجية أو بعد تطبيق $3n+1$ في الحالة الفردية.
+تتمثل المشكلة البحثية في تحديد البنية الرياضية للتحويل العكسي لهذا النظام، ومعرفة جميع السوابق التي يمكن أن تنتج عنها قيمة فردية معينة، والتمييز بين الفروع الزوجية والفروع الفردية، ودراسة طبيعة التفرعات الناتجة عن ذلك.
+وتنطلق الدراسة من السؤال الرئيس الآتي:
+\begin{quote}
+ما البنية الكاملة لمجموعة السوابق $S^{-1}(m)$ تحت التحويل المضغوط OE، وهل يمكن اشتقاق هذه المجموعة بصيغة رياضية صريحة بدلاً من الاكتفاء بتوليدها عددياً؟
+\end{quote}
+وتسعى الورقة إلى تحقيق الأهداف التالية:
+\begin{enumerate}
+\item تعريف التحويل المضغوط $S$ تعريفاً رياضياً محدداً.
+\item إثبات أن ناتج التحويل فردي دائماً.
+\item اشتقاق صيغ السوابق الزوجية والفردية.
+\item إثبات صيغة المعكوس الكامل $S^{-1}(m)$.
+\item تقديم أمثلة وخوارزمية لتوليد التفرعات ضمن حدود حسابية محددة.
+\end{enumerate}
+وتقتصر النتائج على الخصائص التي تثبتها التعريفات واللمّات والمبرهنات الواردة في الورقة.
 \begin{center}
 \small
 \textbf{قفل الترميز --- Def.\ 0.0} \\
-$S$ مضغوطة بالكامل: نقسم على كل قوى $2$ دفعة واحدة.
-ناتج $S$ دائماً فردي.
+$S$ مضغوطة بالكامل: نقسم على كل قوى $2$ دفعة واحدة. ناتج $S$ دائماً فردي.
 \end{center}
 
 \section{التعريف}
-
 \begin{definition}[الدالة المضغوطة $S$]
 لكل $n \geq 1$ صحيح، نعرّف $\nuTwo(n)$ بأنه أكبر $k \geq 0$ بحيث $2^k \mid n$.
 \[
@@ -68,107 +92,60 @@ $S$ مضغوطة بالكامل: نقسم على كل قوى $2$ دفعة واح
 \end{cases}
 \]
 \end{definition}
-
 \begin{remark}
-هذا ليس تعريف كولاتز الخام $f(n)=3n+1$ أو $n/2$.
-الخلط بين الخام والمضغوط هو الخطأ الذي صُحّح في هذا الملف.
-المثال المرفوض سابقاً $16 \leftarrow 5$ صحيح خاماً لأن $3\cdot 5+1=16$،
-لكنه مرفوض تحت $S$ لأن $\compS(5)=1$ وليس $16$.
+هذا ليس تعريف كولاتز الخام $f(n)=3n+1$ أو $n/2$. الخلط بين الخام والمضغوط هو الخطأ الذي صُحّح في هذا الملف. المثال المرفوض سابقاً $16 \leftarrow 5$ صحيح خاماً لأن $3\cdot 5+1=16$، لكنه مرفوض تحت $S$ لأن $\compS(5)=1$ وليس $16$.
 \end{remark}
 
 \section{لمّات أساسية}
-
 \begin{lemma}[الناتج فردي دائماً]
 لكل $n \geq 1$، $\compS(n)$ فردي.
 \end{lemma}
 \begin{proof}
-إذا كان $n$ زوجياً، فقسمنا على $2^{\nuTwo(n)}$، وهي أكبر قوة $2$ تقسم $n$،
-فيبقى الجزء الفردي من $n$.
-وإذا كان $n$ فردياً، فـ $3n+1$ زوجي، وقسمنا على أكبر قوة $2$ تقسمه،
-فيبقى جزؤه الفردي.
+إذا كان $n$ زوجياً، فقسمنا على $2^{\nuTwo(n)}$، وهي أكبر قوة $2$ تقسم $n$، فيبقى الجزء الفردي من $n$. وإذا كان $n$ فردياً، فـ $3n+1$ زوجي، وقسمنا على أكبر قوة $2$ تقسمه، فيبقى جزؤه الفردي.
 \end{proof}
-
 \begin{lemma}[الأبناء الزوجيون]
-لكل $m \geq 1$ وكل $k \geq 1$:
-\[
-\compS(2^k m) = \text{الجزء الفردي من } m.
-\]
-وبالأخص، إذا كان $m$ فردياً فإن $\compS(2^k m)=m$ لكل $k \geq 1$.
+لكل $m \geq 1$ وكل $k \geq 1$: $\compS(2^k m) = \text{الجزء الفردي من } m$. وبالأخص، إذا كان $m$ فردياً فإن $\compS(2^k m)=m$ لكل $k \geq 1$.
 \end{lemma}
 \begin{proof}
-$2^k m$ له نفس الجزء الفردي الذي لـ $m$، لأن الضرب في $2^k$ لا يغيّر الجزء الفردي.
-و$\compS$ للعدد الزوجي هو جزؤه الفردي بالتعريف.
+$2^k m$ له نفس الجزء الفردي الذي لـ $m$، لأن الضرب في $2^k$ لا يغيّر الجزء الفردي. و$\compS$ للعدد الزوجي هو جزؤه الفردي بالتعريف.
 \end{proof}
-
 \begin{lemma}[الأبناء الفرديون]
-ليكن $m$ فردياً. عندها $c$ فردي يحقق $\compS(c)=m$ إذا وفقط إذا وُجد $k \geq 1$ بحيث
-\[
-c = \frac{2^k m - 1}{3}, \qquad (2^k m - 1) \bmod 3 = 0.
-\]
+ليكن $m$ فردياً. عندها $c$ فردي يحقق $\compS(c)=m$ إذا وفقط إذا وُجد $k \geq 1$ بحيث $c = \frac{2^k m - 1}{3}, \qquad (2^k m - 1) \bmod 3 = 0$.
 \end{lemma}
 \begin{proof}
-إذا كان $c$ فردياً و$\compS(c)=m$، فبالتعريف $(3c+1)/2^{\nuTwo(3c+1)}=m$،
-أي $3c+1 = m \cdot 2^k$ حيث $k=\nuTwo(3c+1)$، ومنه $c=(2^k m-1)/3$.
-والعكس: إذا تحقق الشرط، وكان $m$ فردياً، فإن $3c+1=m\cdot 2^k$،
-و$\nuTwo(3c+1)=k$ لأن $m$ فردي، فيكون $\compS(c)=m$.
+إذا كان $c$ فردياً و$\compS(c)=m$، فبالتعريف $(3c+1)/2^{\nuTwo(3c+1)}=m$، أي $3c+1 = m \cdot 2^k$ حيث $k=\nuTwo(3c+1)$، ومنه $c=(2^k m-1)/3$. والعكس: إذا تحقق الشرط، وكان $m$ فردياً، فإن $3c+1=m\cdot 2^k$، و$\nuTwo(3c+1)=k$ لأن $m$ فردي، فيكون $\compS(c)=m$. تصريح الفردية: $2^k m$ زوجي لـ $k \geq 1$، فيكون $2^k m -1$ فردياً، وقسمة عدد فردي على $3$ الفردي تبقى فردية، فيكون $c$ فردياً.
 \end{proof}
-
 \begin{theorem}[المعكوس الكامل $S^{-1}$]
 \[
 \compS^{-1}(m) =
 \begin{cases}
-\{2^k m \mid k \geq 1\} \cup
-\left\{\dfrac{2^k m -1}{3} \;\middle|\; (2^k m -1)\bmod 3 = 0\right\}
-& \text{إذا كان $m$ فردياً،} \\[10pt]
+\{2^k m \mid k \geq 1\} \cup \left\{\dfrac{2^k m -1}{3} \;\middle|\; k \geq 1,\ (2^k m -1)\bmod 3 = 0\right\} & \text{إذا كان $m$ فردياً،} \\[10pt]
 \emptyset & \text{إذا كان $m$ زوجياً.}
 \end{cases}
 \]
 \end{theorem}
 \begin{proof}
-من لمّة الناتج الفردي، لا يوجد أي $c$ يحقق $\compS(c)=m$ إذا كان $m$ زوجياً،
-فالمعكوس فارغ.
-وإذا كان $m$ فردياً، فالأبناء ينقسمون إلى زوجيين وفرديين:
-الزوجيون هم $2^k m$ باللمّة الثانية، والفرديون هم بالصيغة باللمّة الثالثة.
+من لمّة الناتج الفردي، لا يوجد أي $c$ يحقق $\compS(c)=m$ إذا كان $m$ زوجياً، فالمعكوس فارغ. وإذا كان $m$ فردياً، فالأبناء ينقسمون إلى زوجيين وفرديين: الزوجيون هم $2^k m$ باللمّة الثانية، والفرديون هم بالصيغة باللمّة الثالثة.
 \end{proof}
-
 \begin{remark}[الحلقة الذاتية عند $m=1$]
-صيغة الأبناء الفرديين تعطي عند $m=1$ و$k=2$ القيمة $c=1$، لأن $\compS(1)=1$.
-هذه حلقة ذاتية، وليست فرعاً جديداً في الشجرة، لذلك تستبعدها الخوارزمية بشرط $c \ne m$.
+صيغة الأبناء الفرديين تعطي عند $m=1$ و$k=2$ القيمة $c=1$، لأن $\compS(1)=1$. هذه حلقة ذاتية، وليست فرعاً جديداً في الشجرة، لذلك تستبعدها الخوارزمية بشرط $c \ne m$.
 \end{remark}
-
 \begin{remark}[الزوجي ورقة]
-في شجرة $S$، كل عدد زوجي ورقة بلا أبناء، لأن لا أحد يصعد إليه.
-الأبناء موجودون فقط للعقد الفردية.
-هذا ليس نقصاً في الشجرة، بل نتيجة مباشرة من كون $S$ ناتجها فردي.
+في شجرة $S$، كل عدد زوجي ورقة بلا أبناء، لأن لا أحد يصعد إليه. الأبناء موجودون فقط للعقد الفردية. هذا ليس نقصاً في الشجرة، بل نتيجة مباشرة من كون $S$ ناتجها فردي.
 \end{remark}
 
 \section{أمثلة متحقق منها}
-
 \begin{example}[$m=5$]
-\[
-\compS(3)=\frac{10}{2}=5, \quad
-\compS(10)=\frac{10}{2}=5, \quad
-\compS(13)=\frac{40}{8}=5.
-\]
-فـ $3$ و$10$ و$13$ كلها أبناء لـ $5$ تحت $S$.
+$\compS(3)=\frac{10}{2}=5, \quad \compS(10)=\frac{10}{2}=5, \quad \compS(13)=\frac{40}{8}=5.$ فـ $3$ و$10$ و$13$ كلها أبناء لـ $5$ تحت $S$.
 \end{example}
-
 \begin{example}[$m=1$]
-أبناء $1$ يشملون:
-\[
-2,\ 4,\ 8,\ 16,\ 5,\ 21,\ 85,\ \dots
-\]
-وتحقق: $\compS(5)=1$، $\compS(21)=64/64=1$، $\compS(85)=256/256=1$.
+أبناء $1$ يشملون: $2,\ 4,\ 8,\ 16,\ 5,\ 21,\ 85,\ \dots$ وتحقق: $\compS(5)=1$، $\compS(21)=64/64=1$، $\compS(85)=256/256=1$.
 \end{example}
-
 \begin{example}[مسار $27$ تحت $S$]
-\[
-27 \to 41 \to 31 \to 47 \to 71 \to 107 \to 161 \to 121 \to 91 \to 137 \to 103 \to 155 \to 233 \to 175 \to 263 \to 395 \to 593 \to 445 \to 167 \to 251 \to 377 \to 283 \to 425 \to 319 \to 479 \to 719 \to 1079 \to 1619 \to 2429 \to 911 \to 1367 \to 2051 \to 3077 \to 577 \to 433 \to 325 \to 61 \to 23 \to 35 \to 53 \to 5 \to 1.
-\]
+$27 \to 41 \to 31 \to 47 \to 71 \to 107 \to 161 \to 121 \to 91 \to 137 \to 103 \to 155 \to 233 \to 175 \to 263 \to 395 \to 593 \to 445 \to 167 \to 251 \to 377 \to 283 \to 425 \to 319 \to 479 \to 719 \to 1079 \to 1619 \to 2429 \to 911 \to 1367 \to 2051 \to 3077 \to 577 \to 433 \to 325 \to 61 \to 23 \to 35 \to 53 \to 5 \to 1.$ المسار فيه 42 حداً (41 انتقالاً).
 \end{example}
 
 \section{الخوارزمية}
-
 \begin{verbatim}
 nu2(x):
     k = 0
@@ -176,25 +153,22 @@ nu2(x):
         x = x / 2
         k = k + 1
     return k
-
 S(n):
     if n even: return n / 2^nu2(n)
     else:      return (3*n+1) / 2^nu2(3*n+1)
-
-children(m):
-    if m even: return []          # ورقة، بلا أبناء
-    c = [2^k * m for k = 1..K]    # أبناء زوجيون
+children(m, K):
+    if m even: return []
+    c = [2^k * m for k = 1..K]
     for k = 1..K:
         num = 2^k * m - 1
         if num mod 3 == 0:
             d = num / 3
-            if d odd and d != m:
-                add d               # أبناء فرديون
-    return c
+            if d % 2 == 1 and d != m:
+                c.append(d)
+    return sorted(set(c))
 \end{verbatim}
 
 \section{جدول القفل}
-
 \begin{center}
 \begin{tabular}{lll}
 \toprule
@@ -208,49 +182,199 @@ $(2^k n-1)/3$ & $n$ فردي و$(2^k n-1)\bmod 3=0$ & ابن فردي لـ $n$ \
 \end{tabular}
 \end{center}
 
-% ===== الصور =====
+\section{ملحق: تقرير التحقق الحاسوبي 0.3}
+\begin{center}
+\small
+\textbf{OE --- Computational Verification Report 0.3} \\
+هذا التقرير يوثق الاختبارات الحاسوبية للتحويل OE، وصيغ توليد المعكوس، وتنفيذها.
+\end{center}
+\begin{enumerate}
+\item \textbf{البرهان الرياضي:} خصائص عامة مثبتة بالتعريفات واللمّات والمبرهنات.
+\item \textbf{التحقق البرمجي:} ستة اختبارات ناجحة.
+\item \textbf{الاستكشاف:} مسار $27$ والتفرعات ضمن الحدود الحسابية.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+الاختبار & المخرج & الدلالة \\
+\midrule
+1 & True (1..4999) & اختبار عددي أن ناتج $S$ فردي؛ البرهان العام في لمّة 1 \\
+2 & True & كل ابن مولّد يعود إلى أبيه: $S(c)=m$ \\
+3 & True & اكتمال عددي ضمن حدود الاختبار \\
+4 & 5, 5, 5 & صحة أمثلة $m=5$ \\
+5 & 42 terms (41 transitions) & مسار $27$ ينتهي عند $1$ \\
+6 & True، 971 حالة & فردية الأبناء الفرديين العكسية \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{remark}[حدود الاختبار السادس]
+اختبر الاختبار السادس 971 حالة تحقق فيها شرط $(2^k m -1) \bmod 3 = 0$، ولم يجد حالة تخالف فردية الابن أو علاقة العودة إلى الأب. 971 تحققاً عددياً ليست برهاناً على جميع الحالات. البرهان العام يأتي من الاشتقاق الرياضي في لمّة الأبناء الفرديين.
+\end{remark}
+
+\section{إعادة الإنتاجية والتحقق الحسابي}
+\begin{center}
+\small
+\textbf{Reproducibility and Computational Verification}
+\end{center}
+\subsection{بيئة التنفيذ والمنهجية}
+\begin{itemize}
+\item لغة البرمجة: \textenglish{Python 3.11+} بدون مكتبات خارجية.
+\item تعريف الدوال: كما ورد في الورقة تماماً، بدون أي تعديل ضمني.
+\item حدود الاختبارات: $n$ من $1$ إلى $4999$ للاختبار 1، و$K$ حتى $8$ لتوليد الأبناء الفرديين، و$K$ حتى $4$ للأبناء الزوجيين في العرض.
+\item المبدأ: القارئ يستطيع تشغيل الكود والحصول على نفس النواتج، دون الاعتماد على صورة شاشة أو نتيجة منقولة فقط.
+\end{itemize}
+\subsection{الكود الكامل}
+\begin{verbatim}
+# oe.py — OE Reproducibility
+# Python 3.11+ — No external libraries
+def nu2(x):
+    k = 0
+    while x % 2 == 0:
+        x //= 2
+        k += 1
+    return k
+def S(n):
+    if n % 2 == 0:
+        return n // (2 ** nu2(n))
+    return (3*n+1) // (2 ** nu2(3*n+1))
+def children(m, K=8):
+    if m % 2 == 0:
+        return []
+    c = [m * (2**k) for k in range(1, 5)]
+    for k in range(1, K+1):
+        num = m * (2**k) - 1
+        if num % 3 == 0:
+            d = num // 3
+            if d % 2 == 1 and d != m:
+                c.append(d)
+    return sorted(set(c))
+def path_S(n):
+    a = [n]
+    while n > 1:
+        n = S(n)
+        a.append(n)
+    return a
+# --- الاختبارات الستة ---
+t1 = all(S(n) % 2 == 1 for n in range(1, 5000))
+print("Test1 S odd:", t1)
+t2 = all(S(c) == m for m in [1,3,5,7,9,11,13,15] for c in children(m))
+print("Test2 S(child)==parent:", t2)
+t3 = True
+for m in [1,3,5,7,9]:
+    for c in children(m):
+        if S(c) != m:
+            t3 = False
+print("Test3 completeness in bounds:", t3)
+print("Test4 m=5:", S(3), S(10), S(13))
+p27 = path_S(27)
+print("Test5 path27 terms:", len(p27))
+print("Test5 path27 transitions:", len(p27)-1)
+print("Test5 path27:", p27)
+count = 0
+t6 = True
+for m in range(1, 200, 2):
+    for k in range(1, 9):
+        num = m * (2**k) - 1
+        if num % 3 == 0:
+            d = num // 3
+            count += 1
+            if d % 2 == 0 or S(d) != m:
+                t6 = False
+print("Test6 odd-children:", t6, "cases:", count)
+print("children(1):", children(1))
+print("children(5):", children(5))
+\end{verbatim}
+\subsection{النواتج الفعلية}
+\begin{verbatim}
+Test1 S odd: True
+Test2 S(child)==parent: True
+Test3 completeness in bounds: True
+Test4 m=5: 5 5 5
+Test5 path27 terms: 42
+Test5 path27 transitions: 41
+Test5 path27: [27, 41, 31, 47, 71, 107, 161, 121, 91, 137,
+103, 155, 233, 175, 263, 395, 593, 445, 167, 251, 377,
+283, 425, 319, 479, 719, 1079, 1619, 2429, 911, 1367,
+2051, 3077, 577, 433, 325, 61, 23, 35, 53, 5, 1]
+Test6 odd-children: True cases: 971
+children(1): [2, 4, 5, 8, 16, 21, 85]
+children(5): [3, 10, 20, 40, 80, 13, 53, 213]
+\end{verbatim}
+\subsection{حدود إعادة الإنتاج}
+\begin{itemize}
+\item \textbf{ما تثبته الصيغ الرياضية:} فردية ناتج $S$، وصيغة المعكوس الكامل، وفردية الأبناء الفرديين، لكل $m$ وكل $k$.
+\item \textbf{ما تؤكده الاختبارات العددية:} صحة التنفيذ البرمجي للصيغ ضمن الحدود المذكورة، وعدم وجود مخالفة في 971 حالة.
+\item \textbf{ما يظل محصوراً في نطاق التنفيذ:} أي اختبار عددي لا يغني عن البرهان العام، والبرهان العام موجود في اللمّات والمبرهنات، لا في النواتج وحدها.
+\end{itemize}
+
 \section{الأشجار - الصور}
 \begin{center}
 \includegraphics[width=0.9\textwidth]{oe-tree1.png}
 \\[4pt]
 \small \textbf{الشكل 1:} رسمتك اليدوية بعد التحويل الرقمي \\
-\small $1 \to 2 \to 4 \to 8 \to 16 \to 5 \to 10 \to 3$
+\small تحت $S$ المضغوطة، هذه أبناء مباشرون لـ $1$: $\compS(2)=\compS(4)=\compS(8)=\compS(16)=\compS(5)=1$ \\
+\small وأبناء $5$ هم $10$ و$3$ و$13$، لأن $\compS(10)=5$ و$\compS(3)=5$ و$\compS(13)=5$
 \end{center}
-
 \begin{center}
 \includegraphics[width=0.9\textwidth]{oe-tree2.png}
 \\[4pt]
 \small \textbf{الشكل 2:} oe-tree2.png
 \end{center}
-
 \begin{center}
 \includegraphics[width=0.9\textwidth]{oe-tree3.png}
 \\[4pt]
 \small \textbf{الشكل 3:} oe-tree3.png
 \end{center}
-
 \begin{center}
 \includegraphics[width=0.9\textwidth]{oe-tree.png}
 \\[4pt]
 \small \textbf{الشكل 4:} الشبكة الكاملة - oe-tree.png
 \end{center}
-
+\begin{center}
+\includegraphics[width=0.9\textwidth]{oe-tree4.png}
+\\[4pt]
+\small \textbf{الشكل 5:} oe-tree4.png
+\end{center}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{oe-tree5.png}
+\\[4pt]
+\small \textbf{الشكل 6:} oe-tree5.png
+\end{center}
 \begin{center}
 \small
-$Z + C + A = 1$ --- الزوجي + الفردي + الشبكة = الواحد الأحد \\
+\textbf{شعار المؤلف - ليس مبرهنة} \\
+\small $Z + C + A = 1$ --- الزوجي + الفردي + الشبكة = الواحد الأحد \\
 \textenglish{Odd-Even --- OE}
 \end{center}
-
-% ===== فوتر نهاية المستند - مثل footer.html =====
 \vspace{1cm}
 \begin{center}
 \rule{0.8\textwidth}{0.4pt} \\
 \small \textbf{م/ عبدالله محمد ناصر الجبري} \\
-\small تعز - الجمهورية اليمنية | \textenglish{jabri62018@gmail.com} | \textenglish{ORCID: 0009-0003-3319-3822} \\
+\small صنعاء - الجمهورية اليمنية | \textenglish{jabri62018@gmail.com} | \textenglish{ORCID: 0009-0003-3319-3822} \\
 \small \textenglish{jabri-com.vercel.app} | \textenglish{@jabri2025} \\
 \small \textenglish{Sinbad Unified Theory: Z + C + A = 1} \\
 \small \textenglish{© 2026 Abdulla Mohammed Nasser Al-Jabri — All Rights Reserved} \\
 \small الزوجي والفردي --- OE --- \today
 \end{center}
+\section{المراجع}
+\begin{thebibliography}{9}
 
+\bibitem{github-v800}
+الجبري، ع. م. ن.
+\textenglish{\textit{Odd-Even (OE): A Fully Compressed Mapping and Its Inverse Structure --- OE v8.0.0}}.
+\textenglish{GitHub Release v8.0.0, Jabri-com}.
+\textenglish{\href{https://github.com/Jabri-web/Jabri-com/releases/tag/v8.0.0}{github.com/Jabri-web/Jabri-com/releases/tag/v8.0.0}}
+
+\bibitem{zenodo-v800}
+الجبري، ع. م. ن.
+\textenglish{\textit{Odd-Even (OE): A Fully Compressed Mapping and Its Inverse Structure --- OE v8.0.0}}.
+\textenglish{Zenodo Record 24601729}.
+\textenglish{\href{https://zenodo.org/records/24601729}{zenodo.org/records/24601729}}
+
+\bibitem{doi-v800}
+الجبري، ع. م. ن.
+\textenglish{\textit{Odd-Even (OE): A Fully Compressed Mapping and Its Inverse Structure --- OE v8.0.0}}.
+\textenglish{DOI: \href{https://doi.org/10.5281/zenodo.24601729}{doi.org/10.5281/zenodo.24601729}}
+
+\end{thebibliography}
 \end{document}

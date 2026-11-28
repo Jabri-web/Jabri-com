@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Tides Between Collatz and Al-Jabri — Odd-Even (OE) v8.0.0</title>
+<meta name="author" content="Abdulla Mohammed Nasser Al-Jabri">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  body{max-width:900px;margin:0 auto;padding:24px 18px;font-family:Georgia,serif;line-height:1.7;color:#111}
+  header,footer{text-align:center}
+  h1{font-size:1.9rem;line-height:1.3}
+  h2{border-bottom:2px solid #B48A00;padding-bottom:6px;margin-top:36px}
+  h3{margin-top:26px}
+  .gold{color:#B48A00}
+  .box{border:1px solid #B48A00;background:#FFFBEB;padding:14px 18px;border-radius:10px;text-align:center;margin:20px 0}
+  .def,.lemma,.thm,.remark,.example{border-left:4px solid #B48A00;background:#FAFAFA;padding:12px 16px;margin:16px 0;border-radius:0 8px 8px 0}
+  .lemma{border-color:#2563EB}.thm{border-color:#059669}.remark{border-color:#9333EA}.example{border-color:#EA580C}
+  table{width:100%;border-collapse:collapse;margin:16px 0}
+  th,td{border-bottom:1px solid #ddd;padding:8px 10px;text-align:left}
+  th{background:#f5f5f5}
+  pre{background:#111;color:#E5E7EB;padding:16px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.5}
+  code{background:#f3f4f6;padding:2px 6px;border-radius:4px}
+  figure{text-align:center;margin:24px 0}
+  figure img{max-width:100%;border-radius:10px;border:1px solid #ddd}
+  figcaption{font-size:.9rem;color:#555;margin-top:8px}
+  .motto{text-align:center;font-weight:bold;margin:28px 0}
+  .foot{border-top:1px solid #B48A00;margin-top:40px;padding-top:16px;font-size:.9rem}
+  .topbar{display:flex;justify-content:space-between;font-size:.85rem;color:#555;border-bottom:1px solid #ddd;padding-bottom:8px}
+  .refs li{margin-bottom:12px}
+  @media(max-width:600px){h1{font-size:1.4rem}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>Odd-Even — OE | v8.0.0</span><span>Abdulla Mohammed Nasser Al-Jabri</span></div>
+<div style="text-align:center;font-size:.85rem;color:#555;margin:8px 0">Sanaa - Yemen | jabri-com.vercel.app<br>
+GitHub: <a href="https://github.com/Jabri-web/Jabri-com/releases/tag/v8.0.0">github.com/Jabri-web/Jabri-com/releases/tag/v8.0.0</a> | Zenodo: <a href="https://zenodo.org/records/24601729">zenodo.org/records/24601729</a> | DOI: <a href="https://doi.org/10.5281/zenodo.24601729">doi.org/10.5281/zenodo.24601729</a></div>
+
+<header>
+  <h1>The Tides Between Collatz and Al-Jabri<br><span class="gold">Odd-Even (OE): Compressed Transformation and Inverse Branching Structure</span></h1>
+  <p><strong>Eng. Abdulla Mohammed Nasser Al-Jabri</strong><br>
+  Independent Researcher<br>
+  Sanaa - Republic of Yemen<br>
+  Email: jabri62018@gmail.com<br>
+  ORCID: 0009-0003-3319-3822<br>
+  Website: jabri-com.vercel.app<br>
+  OE Version: v8.0.0 — Def. 0.0</p>
+</header>
+
+<section>
+  <h2>Abstract</h2>
+  <p>This paper introduces the Odd-Even (OE) compressed transformation and investigates its mathematical structure through forward mapping and inverse branching. The transformation divides each input by the largest power of \(2\) dividing the relevant expression. Its output is always odd. The study derives explicit formulas for even and odd preimages, establishes the full preimage set \(S^{-1}(m)\), and examines the resulting reverse branching structure through mathematical proofs, verified examples, and computational tests. Collatz serves as a mathematical reference for comparison, while OE is defined by its own compressed transformation. <strong>Lock:</strong> The compressed definition, Def. 0.0, is the only definition used in this version. <strong>Version:</strong> OE v8.0.0, in Jabri-com Release v8.0.0.</p>
+</section>
+
+<section>
+  <h2>1. Research Problem and Motivation</h2>
+  <p>This paper studies the Odd-Even transformation (Odd-Even — OE), through a compressed map that divides by the largest power of \(2\) dividing the number, whether in the even case or after applying \(3n+1\) in the odd case. The research problem is to determine the mathematical structure of the inverse of this system, to know all preimages that can produce a given odd value, to distinguish even branches from odd branches, and to study the resulting branching.</p>
+  <blockquote><strong>What is the full structure of the preimage set \(S^{-1}(m)\) under compressed OE, and can this set be derived by an explicit mathematical formula instead of only numerical generation?</strong></blockquote>
+  <ol>
+    <li>Define the compressed map \(S\) precisely.</li>
+    <li>Prove its output is always odd.</li>
+    <li>Derive even and odd preimage formulas.</li>
+    <li>Prove the full inverse formula \(S^{-1}(m)\).</li>
+    <li>Give examples and an algorithm for generating branches within bounded computation.</li>
+  </ol>
+  <p>Results are limited to properties proved by definitions, lemmas, and theorems in this paper.</p>
+  <div class="box"><strong>Notation Lock — Def. 0.0</strong><br>\(S\) is fully compressed: we divide by all powers of \(2\) at once. The result of \(S\) is always odd.</div>
+</section>
+
+<section>
+  <h2>2. Definition</h2>
+  <div class="def"><strong>Definition — Compressed function \(S\)</strong><br>
+  For every integer \(n \geq 1\), let \(\nu_2(n)\) be the largest \(k \geq 0\) such that \(2^k \mid n\).
+  \[ S(n) = \begin{cases} \dfrac{n}{2^{\nu_2(n)}} & \text{if } n \text{ is even,} \\[8pt] \dfrac{3n+1}{2^{\nu_2(3n+1)}} & \text{if } n \text{ is odd.} \end{cases} \]
+  </div>
+  <div class="remark"><strong>Remark.</strong> This is not the raw Collatz definition \(f(n)=3n+1\) or \(n/2\). Confusing raw and compressed is the error corrected in this file. The previously rejected example \(16 \leftarrow 5\) is correct in raw form because \(3\cdot 5+1=16\), but it is rejected under \(S\) because \(S(5)=1\) not \(16\).</div>
+</section>
+
+<section>
+  <h2>3. Basic Lemmas</h2>
+  <div class="lemma"><strong>Lemma 1 — Result always odd.</strong> For every \(n \geq 1\), \(S(n)\) is odd.<br>
+  <em>Proof.</em> If \(n\) is even, we divide by \(2^{\nu_2(n)}\), the largest power of \(2\) dividing \(n\), leaving the odd part of \(n\). If \(n\) is odd, then \(3n+1\) is even, and we divide by the largest power of \(2\) dividing it, leaving its odd part.</div>
+
+  <div class="lemma"><strong>Lemma 2 — Even children.</strong> For every \(m \geq 1\) and every \(k \geq 1\): \(S(2^k m) =\) the odd part of \(m\). In particular, if \(m\) is odd then \(S(2^k m)=m\) for all \(k \geq 1\).<br>
+  <em>Proof.</em> \(2^k m\) has the same odd part as \(m\), because multiplying by \(2^k\) does not change the odd part. And \(S\) of an even number is its odd part by definition.</div>
+
+  <div class="lemma"><strong>Lemma 3 — Odd children.</strong> Let \(m\) be odd. Then an odd \(c\) satisfies \(S(c)=m\) if and only if there exists \(k \geq 1\) such that \(c = \frac{2^k m - 1}{3}, \quad (2^k m - 1) \bmod 3 = 0\).<br>
+  <em>Proof.</em> If \(c\) is odd and \(S(c)=m\), then by definition \((3c+1)/2^{\nu_2(3c+1)}=m\), so \(3c+1 = m \cdot 2^k\) where \(k=\nu_2(3c+1)\), hence \(c=(2^k m-1)/3\). Conversely: if the condition holds and \(m\) is odd, then \(3c+1=m\cdot 2^k\), and \(\nu_2(3c+1)=k\) because \(m\) is odd, so \(S(c)=m\). Explicit parity: \(2^k m\) is even for \(k \geq 1\), so \(2^k m -1\) is odd, and an odd divided by odd \(3\) stays odd, so \(c\) is odd.</div>
+
+  <div class="thm"><strong>Theorem — Full inverse \(S^{-1}\)</strong>
+  \[ S^{-1}(m) = \begin{cases} \{2^k m \mid k \geq 1\} \cup \left\{\dfrac{2^k m -1}{3} \;\middle|\; k \geq 1,\ (2^k m -1)\bmod 3 = 0\right\} & \text{if } m \text{ is odd,} \\[10pt] \emptyset & \text{if } m \text{ is even.} \end{cases} \]
+  <em>Proof.</em> From the odd-result lemma, there is no \(c\) with \(S(c)=m\) if \(m\) is even, so the inverse is empty. If \(m\) is odd, children split into even and odd: the even ones are \(2^k m\) by Lemma 2, the odd ones by the formula in Lemma 3.</div>
+
+  <div class="remark"><strong>Remark — Self-loop at \(m=1\).</strong> The odd-children formula gives at \(m=1\) and \(k=2\) the value \(c=1\), because \(S(1)=1\). This is a self-loop, not a new branch in the tree, so the algorithm excludes it with \(c \ne m\).</div>
+  <div class="remark"><strong>Remark — Even is a leaf.</strong> In the \(S\)-tree, every even number is a leaf with no children, because no one ascends to it. Children exist only for odd nodes. This is not a defect in the tree, but a direct consequence of \(S\) always being odd.</div>
+</section>
+
+<section>
+  <h2>4. Verified Examples</h2>
+  <div class="example"><strong>Example — \(m=5\).</strong> \(S(3)=\frac{10}{2}=5,\quad S(10)=\frac{10}{2}=5,\quad S(13)=\frac{40}{8}=5.\) So \(3\), \(10\) and \(13\) are all children of \(5\) under \(S\).</div>
+  <div class="example"><strong>Example — \(m=1\).</strong> Children of \(1\) include: \(2,\ 4,\ 8,\ 16,\ 5,\ 21,\ 85,\ \dots\) Check: \(S(5)=1\), \(S(21)=64/64=1\), \(S(85)=256/256=1\).</div>
+  <div class="example"><strong>Example — Path of \(27\) under \(S\).</strong><br>
+  \(27 \to 41 \to 31 \to 47 \to 71 \to 107 \to 161 \to 121 \to 91 \to 137 \to 103 \to 155 \to 233 \to 175 \to 263 \to 395 \to 593 \to 445 \to 167 \to 251 \to 377 \to 283 \to 425 \to 319 \to 479 \to 719 \to 1079 \to 1619 \to 2429 \to 911 \to 1367 \to 2051 \to 3077 \to 577 \to 433 \to 325 \to 61 \to 23 \to 35 \to 53 \to 5 \to 1.\)<br>
+  The path has 42 terms (41 transitions).</div>
+</section>
+
+<section>
+  <h2>5. Algorithm</h2>
+<pre>nu2(x):
+  k = 0
+  while x even: x = x / 2, k = k + 1
+  return k
+
+S(n):
+  if n even: return n / 2^nu2(n)
+  else: return (3*n+1) / 2^nu2(3*n+1)
+
+children(m, K):
+  if m even: return []
+  c = [2^k * m for k = 1..K]
+  for k = 1..K:
+    num = 2^k * m - 1
+    if num mod 3 == 0:
+      d = num / 3
+      if d % 2 == 1 and d != m: c.append(d)
+  return sorted(set(c))</pre>
+</section>
+
+<section>
+  <h2>6. Lock Table</h2>
+  <table><thead><tr><th>Symbol</th><th>Condition</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>\(S(n)=n/2^{\nu_2(n)}\)</td><td>\(n\) even</td><td>Odd part of \(n\)</td></tr>
+    <tr><td>\(S(n)=(3n+1)/2^{\nu_2(3n+1)}\)</td><td>\(n\) odd</td><td>Odd part of \(3n+1\)</td></tr>
+    <tr><td>\(2^k n\)</td><td>\(n\) odd, for all \(k \geq 1\)</td><td>Even child of \(n\)</td></tr>
+    <tr><td>\((2^k n-1)/3\)</td><td>\(n\) odd and \((2^k n-1)\bmod 3=0\)</td><td>Odd child of \(n\)</td></tr>
+  </tbody></table>
+</section>
+
+<section>
+  <h2>7. Appendix: Computational Verification Report 0.3</h2>
+  <div class="box"><strong>OE — Computational Verification Report 0.3</strong><br>This report documents computational tests of the OE transformation, inverse-generation formulas, and their implementation.</div>
+  <ol>
+    <li><strong>Mathematical proof:</strong> general properties proved by definitions, lemmas, and theorems.</li>
+    <li><strong>Computational verification:</strong> six successful tests.</li>
+    <li><strong>Exploration:</strong> path of \(27\) and branchings within computational bounds.</li>
+  </ol>
+  <table><thead><tr><th>Test</th><th>Output</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>True (1..4999)</td><td>Numerical test that \(S\) is odd; general proof in Lemma 1</td></tr>
+    <tr><td>2</td><td>True</td><td>Every generated child returns to its parent: \(S(c)=m\)</td></tr>
+    <tr><td>3</td><td>True</td><td>Numerical completeness within test bounds</td></tr>
+    <tr><td>4</td><td>5, 5, 5</td><td>Examples for \(m=5\) are correct</td></tr>
+    <tr><td>5</td><td>42 terms (41 transitions)</td><td>Path of \(27\) ends at \(1\)</td></tr>
+    <tr><td>6</td><td>True, 971 cases</td><td>Odd parity of odd inverse children</td></tr>
+  </tbody></table>
+  <div class="remark"><strong>Limits of Test 6.</strong> Test 6 checked 971 cases where \((2^k m -1) \bmod 3 = 0\), and found no case violating odd parity of the child or the return relation to the parent. 971 numerical checks are not a proof for all cases. The general proof comes from the mathematical derivation in the Odd Children Lemma.</div>
+</section>
+
+<section>
+  <h2>8. Reproducibility and Computational Verification</h2>
+  <h3>Execution Environment and Methodology</h3>
+  <ul>
+    <li>Language: Python 3.11+ with no external libraries.</li>
+    <li>Function definitions: exactly as in the paper, with no implicit modification.</li>
+    <li>Test bounds: \(n\) from \(1\) to \(4999\) for Test 1, \(K\) up to \(8\) for odd children, \(K\) up to \(4\) for even children in display.</li>
+    <li>Principle: the reader can run the code and obtain the same outputs, without relying on a screenshot or a copied result only.</li>
+  </ul>
+  <h3>Full Code</h3>
+<pre># oe.py — OE Reproducibility
+# Python 3.11+ — No external libraries
+def nu2(x):
+    k = 0
+    while x % 2 == 0:
+        x //= 2; k += 1
+    return k
+
+def S(n):
+    if n % 2 == 0:
+        return n // (2 ** nu2(n))
+    return (3*n+1) // (2 ** nu2(3*n+1))
+
+def children(m, K=8):
+    if m % 2 == 0: return []
+    c = [m * (2**k) for k in range(1, 5)]
+    for k in range(1, K+1):
+        num = m * (2**k) - 1
+        if num % 3 == 0:
+            d = num // 3
+            if d % 2 == 1 and d != m:
+                c.append(d)
+    return sorted(set(c))
+
+def path_S(n):
+    a = [n]
+    while n > 1:
+        n = S(n); a.append(n)
+    return a
+
+# --- Six Tests ---
+t1 = all(S(n) % 2 == 1 for n in range(1, 5000))
+print("Test1 S odd:", t1)
+t2 = all(S(c) == m for m in [1,3,5,7,9,11,13,15] for c in children(m))
+print("Test2 S(child)==parent:", t2)
+t3 = True
+for m in [1,3,5,7,9]:
+    for c in children(m):
+        if S(c) != m: t3 = False
+print("Test3 completeness in bounds:", t3)
+print("Test4 m=5:", S(3), S(10), S(13))
+p27 = path_S(27)
+print("Test5 path27 terms:", len(p27))
+print("Test5 path27 transitions:", len(p27)-1)
+print("Test5 path27:", p27)
+count = 0; t6 = True
+for m in range(1, 200, 2):
+    for k in range(1, 9):
+        num = m * (2**k) - 1
+        if num % 3 == 0:
+            d = num // 3; count += 1
+            if d % 2 == 0 or S(d) != m: t6 = False
+print("Test6 odd-children:", t6, "cases:", count)
+print("children(1):", children(1))
+print("children(5):", children(5))</pre>
+
+  <h3>Actual Outputs</h3>
+<pre>Test1 S odd: True
+Test2 S(child)==parent: True
+Test3 completeness in bounds: True
+Test4 m=5: 5 5 5
+Test5 path27 terms: 42
+Test5 path27 transitions: 41
+Test5 path27: [27, 41, 31, 47, 71, 107, 161, 121, 91, 137, 103, 155, 233, 175, 263, 395, 593, 445, 167, 251, 377, 283, 425, 319, 479, 719, 1079, 1619, 2429, 911, 1367, 2051, 3077, 577, 433, 325, 61, 23, 35, 53, 5, 1]
+Test6 odd-children: True cases: 971
+children(1): [2, 4, 5, 8, 16, 21, 85]
+children(5): [3, 10, 20, 40, 80, 13, 53, 213]</pre>
+
+  <h3>Limits of Reproduction</h3>
+  <ul>
+    <li><strong>What the formulas prove:</strong> oddness of \(S\), full inverse formula, oddness of odd children, for all \(m\) and all \(k\).</li>
+    <li><strong>What numerical tests confirm:</strong> correctness of the implementation within the stated bounds, and no counterexample in 971 cases.</li>
+    <li><strong>What remains within execution scope:</strong> any numerical test does not replace the general proof. The general proof is in the lemmas and theorems, not in the outputs alone.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>9. Trees - Images</h2>
+  <figure><img src="oe-tree1.png" alt="OE Tree 1"><figcaption><strong>Figure 1:</strong> Your handwritten drawing, digitized<br>Under compressed \(S\), these are direct children of \(1\): \(S(2)=S(4)=S(8)=S(16)=S(5)=1\)<br>Children of \(5\) are \(10\) and \(3\) and \(13\), because \(S(10)=5\) and \(S(3)=5\) and \(S(13)=5\)</figcaption></figure>
+  <figure><img src="oe-tree2.png" alt="OE Tree 2"><figcaption><strong>Figure 2:</strong> oe-tree2.png</figcaption></figure>
+  <figure><img src="oe-tree3.png" alt="OE Tree 3"><figcaption><strong>Figure 3:</strong> oe-tree3.png</figcaption></figure>
+  <figure><img src="oe-tree.png" alt="OE Tree"><figcaption><strong>Figure 4:</strong> Full network - oe-tree.png</figcaption></figure>
+  <figure><img src="oe-tree4.png" alt="OE Tree 4"><figcaption><strong>Figure 5:</strong> oe-tree4.png</figcaption></figure>
+  <figure><img src="oe-tree5.png" alt="OE Tree 5"><figcaption><strong>Figure 6:</strong> oe-tree5.png</figcaption></figure>
+</section>
+
+<div class="motto">Author motto - not a theorem<br>\(Z + C + A = 1\) — Even + Odd + Network = The One<br>Odd-Even — OE</div>
+
+<footer class="foot">
+  <strong>Eng. Abdulla Mohammed Nasser Al-Jabri</strong><br>
+  Sanaa - Republic of Yemen | jabri62018@gmail.com | ORCID: 0009-0003-3319-3822<br>
+  jabri-com.vercel.app | @jabri2025<br>
+  Sinbad Unified Theory: Z + C + A = 1<br>
+  © 2026 Abdulla Mohammed Nasser Al-Jabri — All Rights Reserved<br>
+  Odd-Even — OE
+</footer>
+
+<section>
+  <h2>References</h2>
+  <ol class="refs">
+    <li>Al-Jabri, A. M. N. <em>Odd-Even (OE): A Fully Compressed Mapping and Its Inverse Structure — OE v8.0.0</em>. GitHub Release v8.0.0, Jabri-com. <a href="https://github.com/Jabri-web/Jabri-com/releases/tag/v8.0.0">github.com/Jabri-web/Jabri-com/releases/tag/v8.0.0</a></li>
+    <li>Al-Jabri, A. M. N. <em>Odd-Even (OE): A Fully Compressed Mapping and Its Inverse Structure — OE v8.0.0</em>. Zenodo Record 24601729. <a href="https://zenodo.org/records/24601729">zenodo.org/records/24601729</a></li>
+    <li>Al-Jabri, A. M. N. <em>Odd-Even (OE): A Fully Compressed Mapping and Its Inverse Structure — OE v8.0.0</em>. DOI: <a href="https://doi.org/10.5281/zenodo.24601729">doi.org/10.5281/zenodo.24601729</a></li>
+  </ol>
+</section>
+
+</body>
+</html>

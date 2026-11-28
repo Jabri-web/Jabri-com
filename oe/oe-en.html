@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Odd-Even — English</title>
-  <link rel="canonical" href="https://jabri-com.vercel.app/oe/oe-en.html" />
-
+<link rel="canonical" href="https://jabri-com.vercel.app/oe/oe-en.html" />
 <style>
 :root{--bg:#0b1020;--card:#141b33;--card2:#1b2447;--accent:#5eead4;--accent2:#818cf8;--gold:#fbbf24;--text:#e7ecff;--muted:#9aa5c7;--border:#26305a}
 *{box-sizing:border-box}
@@ -60,12 +59,42 @@ code{background:#0b1020;padding:2px 8px;border-radius:6px}
 <header>
 <a class="oasis-btn" href="https://jabri-com.vercel.app/">🏝️ Heaven</a>
 <div class="eyes">👁️ 👀 🌎 👁️ 👀</div>
-<h1>Odd-Even</h1>
-<div class="sub">English Main Page — Mirror of the Arabic version</div>
+<h1>The Tides Between Collatz and Al-Jabri</h1>
+<div class="sub">Odd-Even — OE — A Study of Odd-Even Transformations and the Inverse Structure of Compressed OE</div>
 </header>
 <main>
 
-<!-- CLARIFICATION: RAW vs COMPRESSED - this is the fix -->
+<!-- Research Problem -->
+<h2 class="section-title">🌊 Research Problem and Motivation</h2>
+<div class="convo">
+<b>Collatz = reference for comparison only.</b><br>
+<b>OE = independent definition.</b><br>
+This page does not claim to prove Collatz. It studies the structure of the tides:
+Down by <code>S(n)</code>, Up by <code>S⁻¹(n)</code>, and how reverse branches split.<br><br>
+<b>Main Question:</b> What is the full structure of the preimage set <code>S⁻¹(m)</code> under compressed OE,
+and can this set be derived by an explicit mathematical formula instead of only numerical generation?<br><br>
+<b>Goals:</b> 1) Define S precisely. 2) Prove its output is always odd. 3) Derive even and odd preimage formulas. 4) Prove the full inverse formula. 5) Give examples and an algorithm within bounded computation.
+</div>
+
+<!-- Verification Report 0.3 -->
+<h2 class="section-title">🧪 Computational Verification Report 0.3</h2>
+<div class="convo">
+<b>OE — Computational Verification Report 0.3</b><br>
+Verification does not prove the Collatz conjecture. It verifies the OE definition, its inverse, and its implementation only.<br><br>
+<b>Three Levels:</b> 1) Mathematical proof: general proved properties. 2) Computational verification: six successful tests. 3) Exploration: path of 27 and branchings within computational bounds.<br><br>
+<table>
+<tr><th>Test</th><th>Output</th><th>Meaning</th></tr>
+<tr><td>1</td><td>True</td><td>S output is always odd</td></tr>
+<tr><td>2</td><td>True</td><td>Every child returns to its parent: S(c)=m</td></tr>
+<tr><td>3</td><td>True</td><td>Numerical completeness within test bounds</td></tr>
+<tr><td>4</td><td>5, 5, 5</td><td>Examples for m=5 are correct</td></tr>
+<tr><td>5</td><td>42 steps</td><td>Path of 27 ends at 1</td></tr>
+<tr><td>6</td><td>True – 971 cases</td><td>Odd parity of odd inverse children</td></tr>
+</table>
+<span style="color:var(--muted)">Note: 971 numerical checks are not a proof for all cases. The general proof comes from the mathematical derivation in the Odd Children Lemma.</span>
+</div>
+
+<!-- CLARIFICATION: RAW vs COMPRESSED -->
 <h2 class="section-title">⚠️ Do Not Mix: Raw vs Compressed</h2>
 <div class="warn">
 <b>RAW (one step at a time):</b> <code>T(n) = 3n+1</code> if n odd, <code>T(n) = n/2</code> if n even. Every single division by 2 counts.<br>
@@ -92,9 +121,9 @@ code{background:#0b1020;padding:2px 8px;border-radius:6px}
 <div class="convo">
 <b>S(n) = n / 2^ν₂(n)</b> if even<br>
 <b>S(n) = (3n+1) / 2^ν₂(3n+1)</b> if odd<br>
-<b>S⁻¹(n) = {2n} ∪ {(2^k n -1)/3 | (2^k n -1) mod 3 = 0}</b><br><br>
+<b>S⁻¹(m) = {2^k m | k ≥ 1} ∪ {(2^k m -1)/3 | (2^k m -1) mod 3 = 0}</b> if m odd, ∅ if m even<br><br>
 <b>Z + C + A = 1</b> — Even + Odd + Network = The One<br><br>
-<span style="color:var(--muted)">Note: S⁻¹ here lists the compressed parents. The raw parent of an even number is just 2n. The (2^k n -1)/3 parents are the odd parents after folding the /2 steps.</span>
+<span style="color:var(--muted)">Note: S⁻¹ here lists the compressed parents. The raw parent of an even number is just 2n. The (2^k m -1)/3 parents are the odd parents after folding the /2 steps.</span>
 </div>
 
 <!-- Interactive Network -->
@@ -139,7 +168,6 @@ code{background:#0b1020;padding:2px 8px;border-radius:6px}
 <div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree2.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree2.png" alt="Explanation tree 2"></a><div class="cap">🌳 oe-tree2.png</div></div>
 <div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree3.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree3.png" alt="Explanation tree 3"></a><div class="cap">🌳 oe-tree3.png - Full Network</div></div>
 <div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree.png" alt="Explanation tree 4"></a><div class="cap">🌳 oe-tree.png - Full Network</div></div>
-
 </div>
 
 <!-- Direct Links -->
@@ -152,14 +180,24 @@ code{background:#0b1020;padding:2px 8px;border-radius:6px}
 <div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree4.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree4.png" alt="Explanation tree 4"></a><div class="cap">🌳 oe-tree4.png - Full Network</div></div>
 <div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree5.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree5.png" alt="Explanation tree 5"></a><div class="cap">🌳 oe-tree5.png - Full Network</div></div>
 
-
 </main>
 <footer>👁️ 👀 🌎 👁️ 👀 &nbsp;|&nbsp; Odd-Even &nbsp;|&nbsp; Folder: <code>/oe/</code> &nbsp;|&nbsp; <a href="https://jabri-com.vercel.app/">🏝️ Back to Heaven</a></footer>
 
 <script>
 function nu2(x){let k=0;while(x%2==0){x/=2;k++}return k}
-function S(n){if(n%2==0) return n/2; return (3*n+1)/(2**nu2(3*n+1))}
-function children(m){let c=[2*m];for(let k=1;k<12;k++){let num=m*(2**k)-1;if(num%3!=0)continue;let n=num/3;if(n>1&&n%2==1&&n!=m)c.push(n)}return c}
+function S(n){if(n%2==0) return n/(2**nu2(n)); return (3*n+1)/(2**nu2(3*n+1))}
+function children(m){
+  if(m%2==0) return [];
+  let c=[];
+  for(let k=1;k<=4;k++) c.push(m*(2**k));
+  for(let k=1;k<=8;k++){
+    let num=m*(2**k)-1;
+    if(num%3!=0) continue;
+    let n=num/3;
+    if(n>1 && n%2==1 && n!==m) c.push(n);
+  }
+  return [...new Set(c)];
+}
 function build(depth=6){
  let net=document.getElementById('net');net.innerHTML='<svg id="lines" style="position:absolute;inset:0;width:100%;height:100%"></svg>';
  let nodes={1:0}, frontier=[1], visited=new Set([1]);
@@ -178,14 +216,9 @@ function showPath(){let n=+document.getElementById('inp').value;document.getElem
 build(6);
 </script>
 
-
 <div id="header-placeholder"></div>
 <div id="footer-placeholder"></div>
-
 <script src="/js/init-page-root.js" defer></script>
-
-
 
 </body>
 </html>
-

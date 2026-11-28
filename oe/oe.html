@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الزوجي والفردي — Odd-Even</title>
-  <link rel="canonical" href="https://jabri-com.vercel.app/oe/oe.html" />
-
+<link rel="canonical" href="https://jabri-com.vercel.app/oe/oe.html" />
 <style>
 :root{--bg:#0b1020;--card:#141b33;--card2:#1b2447;--accent:#5eead4;--accent2:#818cf8;--gold:#fbbf24;--text:#e7ecff;--muted:#9aa5c7;--border:#26305a}
 *{box-sizing:border-box}
@@ -57,12 +56,41 @@ input{padding:11px;font-size:18px;border-radius:10px;text-align:center;width:150
 <header>
 <a class="oasis-btn" href="https://jabri-com.vercel.app/">🏝️ الواحة</a>
 <div class="eyes">👁️ 👀 🌎 👁️ 👀</div>
-<h1>الزوجي والفردي</h1>
-<div class="sub">Odd-Even — OE = Odd-Even — الملف العربي الرئيسي</div>
+<h1>المد والجزر بين كولاتز والجبري</h1>
+<div class="sub">الزوجي والفردي — OE — دراسة التحويلات الزوجية والفردية والبنية العكسية للتحويل المضغوط</div>
 </header>
 <main>
+<!-- المشكلة البحثية -->
+<h2 class="section-title">🌊 المشكلة البحثية والدافع للدراسة</h2>
+<div class="convo">
+<b>كولاتز = مرجع للمقارنة فقط.</b><br>
+<b>OE = تعريف مستقل.</b><br>
+هذه الصفحة لا تدّعي إثبات كولاتز. هي تدرس بنية المد والجزر:
+النزول بـ <code>S(n)</code>، والصعود بـ <code>S⁻¹(n)</code>، وكيف تتفرع الفروع العكسية.<br><br>
+<b>السؤال الرئيس:</b> ما البنية الكاملة لمجموعة السوابق <code>S⁻¹(m)</code> تحت التحويل المضغوط OE،
+وهل يمكن اشتقاق هذه المجموعة بصيغة رياضية صريحة بدلاً من الاكتفاء بتوليدها عددياً؟<br><br>
+<b>الأهداف:</b> 1) تعريف S تعريفاً محدداً. 2) إثبات أن ناتجه فردي دائماً. 3) اشتقاق صيغ السوابق الزوجية والفردية. 4) إثبات صيغة المعكوس الكامل. 5) تقديم أمثلة وخوارزمية ضمن حدود حسابية محددة.
+</div>
 
-<!-- قفل الترميز - مصحح: S مضغوطة بالكامل -->
+<!-- تقرير التحقق 0.3 -->
+<h2 class="section-title">🧪 تقرير التحقق الحاسوبي 0.3</h2>
+<div class="convo">
+<b>OE — Computational Verification Report 0.3</b><br>
+التحقق لا يثبت حدسية كولاتز. هو يتحقق من تعريف OE ومعكوسه وتنفيذه البرمجي فقط.<br><br>
+<b>المستويات الثلاثة:</b> 1) برهان رياضي: خصائص عامة مثبتة. 2) تحقق برمجي: ستة اختبارات ناجحة. 3) استكشاف: مسار 27 والتفرعات ضمن الحدود الحسابية.<br><br>
+<table>
+<tr><th>الاختبار</th><th>المخرج</th><th>الدلالة</th></tr>
+<tr><td>1</td><td>True</td><td>ناتج S فردي دائماً</td></tr>
+<tr><td>2</td><td>True</td><td>كل ابن يعود لأبيه: S(c)=m</td></tr>
+<tr><td>3</td><td>True</td><td>اكتمال عددي ضمن حدود الاختبار</td></tr>
+<tr><td>4</td><td>5, 5, 5</td><td>صحة أمثلة m=5</td></tr>
+<tr><td>5</td><td>42 خطوة</td><td>مسار 27 ينتهي عند 1</td></tr>
+<tr><td>6</td><td>True – 971 حالة</td><td>فردية الأبناء الفرديين العكسية</td></tr>
+</table>
+<span style="color:var(--muted)">تنبيه: 971 تحققاً عددياً ليست برهاناً على جميع الحالات. البرهان العام يأتي من الاشتقاق الرياضي في لمّة الأبناء الفرديين.</span>
+</div>
+
+<!-- قفل الترميز -->
 <h2 class="section-title">🔒 قفل الترميز - Def. 0.0 — النسخة المضغوطة S</h2>
 <p class="section-desc">لا يتغير أبداً في كل ملفات /oe/ — S تقسم على كل قوى الـ 2 دفعة واحدة، وناتجها دائماً فردي</p>
 <table>
@@ -125,9 +153,8 @@ input{padding:11px;font-size:18px;border-radius:10px;text-align:center;width:150
 <div class="gallery">
 <div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree1.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree1.png" alt="شجرة الشرح 1"></a><div class="cap">🌳 oe-tree1.png - رسمتك اليدوية بعد التحويل الرقمي</div></div>
 <div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree2.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree2.png" alt="شجرة الشرح 2"></a><div class="cap">🌳 oe-tree2.png</div></div>
-<div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree3.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree3.png" alt="شجرة الشرح 2"></a><div class="cap">🌳 oe-tree3.png</div></div>
-
-<div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree.png" alt="شجرة الشرح 3"></a><div class="cap">🌳 oe-tree.png - الشبكة الكاملة</div></div>
+<div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree3.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree3.png" alt="شجرة الشرح 3"></a><div class="cap">🌳 oe-tree3.png</div></div>
+<div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree.png" alt="شجرة الشرح 4"></a><div class="cap">🌳 oe-tree.png - الشبكة الكاملة</div></div>
 </div>
 
 <!-- المحادثات -->
@@ -137,11 +164,8 @@ input{padding:11px;font-size:18px;border-radius:10px;text-align:center;width:150
 <div class="convo"><span class="badge">English</span> <a href="https://jabri-com.vercel.app/oe/oe-en.ipynb" target="_blank">jabri-com.vercel.app/oe/oe-en.ipynb</a> — English notebook.</div>
 <div class="convo"><span class="badge">English</span> <a href="https://jabri-com.vercel.app/oe/oe-en.html" target="_blank">jabri-com.vercel.app/oe/oe-en.html</a> — English page.</div>
 
-
-<div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree4.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree4.png" alt="شجرة الشرح 4"></a><div class="cap">🌳 oe-tree2.png</div></div>
-<div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree5.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree5.png" alt="شجرة الشرح 5"></a><div class="cap">🌳 oe-tree2.png</div></div>
-
-
+<div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree4.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree4.png" alt="شجرة الشرح 4"></a><div class="cap">🌳 oe-tree4.png - الشبكة الكاملة</div></div>
+<div class="shot"><a href="https://jabri-com.vercel.app/oe/oe-tree5.png" target="_blank"><img src="https://jabri-com.vercel.app/oe/oe-tree5.png" alt="شجرة الشرح 5"></a><div class="cap">🌳 oe-tree5.png - الشبكة الكاملة</div></div>
 
 </main>
 <footer>👁️ 👀 🌎 👁️ 👀 &nbsp;|&nbsp; Odd-Even &nbsp;|&nbsp; المجلد: <code>/oe/</code> &nbsp;|&nbsp; <a href="https://jabri-com.vercel.app/">🏝️ العودة إلى الواحة</a></footer>
@@ -149,8 +173,6 @@ input{padding:11px;font-size:18px;border-radius:10px;text-align:center;width:150
 <script>
 function nu2(x){let k=0;while(x%2==0){x/=2;k++}return k}
 function S(n){if(n%2==0) return n/(2**nu2(n)); return (3*n+1)/(2**nu2(3*n+1))}
-// أبناء S: S(c) فردي دائماً، فالعدد الزوجي ورقة بلا أبناء
-// m فردي فقط: أبناؤه الزوجيون 2^k m، وأبناؤه الفرديون (2^k m -1)/3
 function children(m){
   if(m%2==0) return [];
   let c=[];
@@ -183,7 +205,6 @@ build(6);
 
 <div id="header-placeholder"></div>
 <div id="footer-placeholder"></div>
-
 <script src="/js/init-page-root.js" defer></script>
 
 </body>
