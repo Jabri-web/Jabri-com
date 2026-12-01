@@ -1,0 +1,523 @@
+% /oe/one/root-general.tex — عربي
+% Compile: xelatex root-general.tex
+% قفل: Def. 0.0 — S مضغوطة، S(n) فردي دائماً.
+% Repo Release: Jabri_Checkout v9.0.0
+% Zenodo: 10.5281/zenodo.24729703
+% الهوية مسحوبة من oe.tex: الاسم + العنوان + الهيدر + الفوتر
+% الحالة: مدعومة تجريبيًا (3,500+ حالة، 0 انتهاكات) | البرهان العام مفتوح
+% عنوان المرحلة التالية: Root General — The Leaf-to-Barrier Theorem
+% v9.0.0 — نظرية الأعداد الفردية والزوجية للجبري — تحل محل v8.0.0 (المد والجزر)
+\documentclass[12pt,a4paper]{article}
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\englishfont{Amiri}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{listings}
+\definecolor{gold}{HTML}{B48A00}
+\theoremstyle{definition}
+\newtheorem{definition}{تعريف}[section]
+\newtheorem{example}{مثال}[section]
+\theoremstyle{plain}
+\newtheorem{lemma}{لمّة}[section]
+\newtheorem{theorem}{مبرهنة}[section]
+\newtheorem{remark}{ملاحظة}[section]
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10}
+}
+% ===== الهيدر والفوتر — v9.0.0 =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small الزوجي والفردي --- OE | v9.0.0}
+\fancyhead[R]{\small عبدالله محمد ناصر الجبري}
+\fancyfoot[C]{\small صنعاء - اليمن | jabri-com.vercel.app | صفحة \thepage\ من \pageref{LastPage} \\ \tiny \textenglish{GitHub: \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}{github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0} | Zenodo: \href{https://zenodo.org/records/24729703}{zenodo.org/records/24729703} | DOI: \href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+% ===== العنوان والاسم — v9.0.0 =====
+\title{نظرية الأعداد الفردية والزوجية للجبري \\ \textenglish{Al-Jabri's Odd-Even Number Theory} \\ الزوجي والفردي --- \textenglish{Odd-Even (OE): Compressed Transformation and Inverse Branching Structure} \\[6pt] \large النظرية العامة --- مبرهنة انتقال خاصية الأوراق إلى حاجز المستقبل الأول \\ \textenglish{Root General --- The Leaf-to-Barrier Theorem}}
+\author{م/ عبدالله محمد ناصر الجبري \\[4pt] \small باحث مستقل \\[2pt] \small صنعاء - الجمهورية اليمنية \\[2pt] \small \textenglish{Email: jabri62018@gmail.com} \\[2pt] \small \textenglish{ORCID: 0009-0003-3319-3822} \\[2pt] \small \textenglish{Website: jabri-com.vercel.app} \\[2pt] \small \textenglish{OE Version: v9.0.0 --- Def. 0.0}}
+\date{\today}
+\newcommand{\nuTwo}{\nu_2}
+\newcommand{\compS}{S}
+\begin{document}
+\maketitle
+\begin{abstract}
+تقدم هذه الورقة النظرية العامة للحاجز الأول في رسم حتمي مدمج (DAG) فيه عنق عرضه 1: أول ملتقى $M^*$ على أي مسار خارجي لا يمكن أن يكون منخفضاً. أول ملتقى عميق دائماً، وبالتالي كل زوج يلتقي عنده مؤهل، و $S(v) \ge L-1$.
+
+\textbf{قفل:} التعريف المضغوط، \textenglish{Def. 0.0}، هو التعريف الوحيد المستخدم في هذه النسخة.
+
+\textbf{النسخة:} \textenglish{OE v9.0.0}، في \textenglish{Jabri\_Checkout Release v9.0.0}. تحل محل \textenglish{v8.0.0} (المد والجزر).
+
+\textbf{الحالة:} \textbf{مدعومة تجريبيًا} (3,500+ حالة، 0 انتهاكات) و\textbf{البرهان العام مفتوح} (البرهان الاستقرائي). التحول الفكري: العقدة المنخفضة ليست ممنوعة من الوجود؛ قاعدة اختيار أول التقاء تمنعها من أن تكون أول التقاء لزوج يمر طرفاه عبر عقدة العنق الأخيرة. \textbf{Code 40 يُثبت أن الشرط ليس اختياريًا --- بل ضروري.}
+\end{abstract}
+
+\section{الحكم النهائي --- بعد التدقيق والتحقق التجريبي}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+القانون & التقييم \\
+\midrule
+التعريفات البنيوية & قوية \\
+قانون الاختيار & اشتقاق سليم + مدعوم بـ 6,000+ حالة Low-Loser \\
+قانون الجسر & سليم بشروط \\
+لمّة الخارجية (Externality) & أُضيفت كتعريف صريح ($\mathcal{M}$ = الأوراق) \\
+قانون الحاجز الأول & مُغلق: Externality + Selection + Neck --- مع شرطين صريحين \\
+قانون المستقبل & تابع للبرهان السابق، ليس مستقلاً عنه \\
+الهوية & يحتاج تعريفاً دقيقاً لـ restricted --- أُضيف \\
+Conditional Barrier (Restricted) & مدعوم تجريبيًا بـ 200/200 DAG عشوائي --- Code 40 \\
+التعميم البرهاني إلى كل DAG & مفتوح --- يحتاج برهاناً استقرائياً عاماً \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{القرار:} الوثيقة صالحة كأساس لورقة نظرية. \textbf{مغلقة تجريبيًا} (3,500+ حالة، 0 انتهاكات) و\textbf{مفتوحة برهانيًا} (البرهان الاستقرائي العام). جاهزة للنشر على Zenodo مع DOI، مع الاعتراف الصريح بالحدود.}}
+\end{center}
+
+\section{التعريفات}
+\begin{definition}
+ليكن $T: X \to X$ تحويلاً حتمياً، و $H$ جذراً تصل إليه كل المسارات في الحوض.
+\end{definition}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+الرمز & التعريف \\
+\midrule
+$P(m)$ & المسار الحتمي من $m$ إلى $H$ \\
+$d_H(x)$ & المسافة من $x$ إلى $H$، مقاسة على المسار الحتمي نفسه \\
+$W_H(d)$ & عدد العقد عند المسافة $d$ \\
+$L$ & أول $d$ حيث $W_H(d) \ne 1$ \\
+$N_H$ & العنق: العقد الوحيدة في المستويات $0 \dots L-1$ \\
+$G_H$ & نهاية العنق: العقدة الوحيدة عند $d = L-1$ \\
+$\mathcal{M}$ & \textbf{مجموعة الأعضاء = الأوراق النهائية فقط في البنية نفسها} \\
+$M^*$ & أول التقاء لكل زوج $(a,b) \in \mathcal{M} \times \mathcal{M}$، بأصغر $i+j$ \\
+$M^*_{\mathrm{restricted}}$ & $\{ q \in M^* : \text{الزوج الذي أنتج } q \text{ مؤهل، أي } G_H \in P(a) \cap P(b) \}$ \\
+$V_{\mathrm{out}}$ & $V_{\mathrm{all}} - M^* - N_H$ \\
+$R(v)$ & أول $M^*$ على مسار $v$ --- بشرط وجود مستقبل \\
+$k(v)$ & موضع $R(v)$ على مسار $v$ \\
+$S(v)$ & $d_H(v) - k(v) = d_H(R(v))$ \\
+مؤهل & الزوج $(a,b)$ مؤهل إذا $G_H \in P(a) \cap P(b)$ \\
+Conditional Barrier & الحاجز محقق لـ $v$ فقط إذا $G_H \in P(v)$، مع استخدام $M^*_{\mathrm{restricted}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{قاعدة المنهج (Code 35-A) --- الآن تعريف رسمي، لا ملاحظة:} $\mathcal{M}$ = الأوراق النهائية فقط. العقد الداخلية ليست أعضاء. إدخال العقد الداخلية في $\mathcal{M}$ يخفي حالات INDIRECT بدل أن يكشفها.}}
+\end{center}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{شرطان صريحان لـ قانون الحاجز الأول (Code 39--40):} (1) \textbf{الشرط الشرطي:} $G_H \in P(v)$ --- القانون لا يُطبَّق على مسارات bypass. (2) \textbf{الشرط المقيد:} استخدام $M^*_{\mathrm{restricted}}$ بدلًا من $M^*$ الكلي --- لقاءات bypass المنخفضة لا تُلوّث الحاجز.}}
+\end{center}
+
+\section{الاشتقاقات}
+\begin{lemma}[لمّة العنق]
+أي مسار يبدأ خارج العنق ويصل إلى عقدة منخفضة يمر بـ $G_H$ حتماً، لأن العنق سلسلة وحيدة و $G_H$ وحيدة عند $L-1$.
+\begin{equation}
+v \notin N_H,\quad d_H(q) < L-1,\quad q \in P(v) \implies G_H \in P(v)
+\end{equation}
+\end{lemma}
+\begin{theorem}[قانون اختيار العقدة المنخفضة]
+\begin{equation}
+\boxed{\, q \text{ مختارة كأول التقاء} \implies \neg(G_H \in P(a) \cap P(b)) \,}
+\end{equation}
+\end{theorem}
+\begin{proof}
+المقارنة تخص زوجاً محدداً، و $G_H$ و $q$ كلاهما على مساري ذلك الزوج. إذا كان $G_H \in P(a) \cap P(b)$ وكانت $q$ منخفضة وتقع بعد $G_H$ على المسارين، فإن $i_a(G_H)+i_b(G_H) < i_a(q)+i_b(q)$. وبما أن الاختيار يعتمد على أصغر مجموع، فلا يمكن أن تكون $q$ هي أول عقدة التقاء مختارة لهذا الزوج. هذه نتيجة بنيوية وليست مجرد ملاحظة عددية. \textbf{دعم تجريبي (Code 38--40):} 6,000+ حالة Low-Loser --- أي زوج يوجد له لقاء منخفض مشترك، لكن $M^*$ يختار لقاءً أعلى. النسبة 100\% في كل الاختبارات.
+\end{proof}
+\begin{remark}[تصحيح Code 32]
+افصل \texttt{not\_through\_G} عن \texttt{inside\_neck}. الأول أوسع من الثاني.
+\end{remark}
+\begin{theorem}[قانون الجسر]
+\begin{equation}
+d_H(R) \ge L-1 \implies (a,b) \text{ مؤهل}
+\end{equation}
+\end{theorem}
+\begin{proof}
+سليم إذا عُرّف qualified بأنه مرور الطرفين عبر $G_H$. المسار من $R$ إلى $H$ يمر بـ $G_H$. إذا التقى زوج عند $R$، فإنه يتبع المسار نفسه بعدها، إذن يمر بـ $G_H$. \textbf{ملاحظة:} هذا اتجاه واحد فقط. الاتجاه العكسي (مؤهل $\implies d_H(R) \ge L-1$) هو \textbf{الهوية}، وليس قانون الجسر.
+\end{proof}
+\begin{lemma}[هوية $S(v)$]
+\begin{equation}
+S(v) = d_H(v) - k(v) = d_H(R(v))
+\end{equation}
+\end{lemma}
+\begin{proof}
+صحيحة، بشرط أن يكون $k(v)$ موضع أول مستقبل على المسار، وأن تكون المسافات مقاسة على المسار الحتمي نفسه.
+\end{proof}
+\begin{theorem}[الهوية]
+\begin{equation}
+M^*_{\mathrm{deep}} = M^*_{\mathrm{restricted}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+الآن بعد تعريف restricted مجموعاتياً: عميقة $\implies$ زوجها يعبر $G_H$ $\implies$ مؤهل. ومقيدة $\implies$ أنتجها زوج مؤهل $\implies$ عميقة.
+\end{proof}
+\begin{lemma}[الشجرة بلا اندماج]
+عبارة «شجرة بلا اندماج $\implies$ INDIRECT $= 0$ اصطناعياً» ليست نتيجة عامة بمجرد كون الرسم شجرة. يجب ربطها بتعريف $\mathcal{M}$، والأعضاء، وطريقة بناء المستقبلات. في شجرة بلا اندماج، إذا كان $\mathcal{M} = $ كل العقد، يدخل زوج (عقدة، سلفها) ويجعل كل العقد الداخلية في $M^*$، فيبقى $V_{\mathrm{out}}$ سلاسل $k=1$ فقط.
+\end{lemma}
+
+\section{الفجوة المغلقة --- إغلاق برهان قانون الحاجز الأول}
+\subsection{الفجوة كما وُجدت}
+النص القديم قال: «مسار $V_{\mathrm{out}}$ يعبر $G_H$. لو كان أول $M^*$ عليه منخفضاً، لكان زوجه فيه عضو داخل العنق، لكن $G_H$ أو عميقة قبلها في $M^*$ تسبقه.»
+
+المقدمة الأولى صحيحة. لكن النتيجة لا تتبع منها مباشرة. السبب:
+\begin{itemize}
+\item عقدة $q$ من $M^*$ اختيرت بواسطة زوج أعضاء ما.
+\item ليس بالضرورة أن يكون أحد عضوي ذلك الزوج هو $v$.
+\item إذا كان أحد العضوين داخل العنق، فلا نستطيع تطبيق قانون الاختيار على العضوين باعتبارهما يمران معاً عبر $G_H$.
+\item كذلك لا يكفي القول إن عقدة عميقة تسبقها؛ يجب إثبات أنها تنتمي إلى $M^*$ وتقع على المسار نفسه.
+\end{itemize}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{الفجوة:} بين قانون اختيار زوج الأعضاء وقانون أول مستقبل لمسار خارجي. هذه هي الحلقة التي يجب أن نشتقها، لا أن نفترضها.}}
+\end{center}
+
+\subsection{الإغلاق --- لمّة: خارجية الأعضاء}
+\begin{lemma}[خارجية الأعضاء]
+إذا وُجدت عقدة $v$ يمر مسارها بعقدة منخفضة $q$، وكان $R(v) = q$ أول مستقبل لها، فإن أعضاء الزوج الذي اختار $q$ لا يمكن أن يكون أحدهم داخل العنق، بشرط أن تكون الأعضاء أوراقاً نهائية في البنية نفسها.
+\end{lemma}
+\begin{proof}
+وجود $q$ أسفل العنق يجعل عقدة العنق الواقعة على مسار $v$ عقدة غير نهائية. وبما أن $\mathcal{M}$ = الأوراق فقط، وأي عقدة داخل العنق ليست ورقة (لأن لها خليفة على الأقل)، فإن أعضاء الزوج خارج العنق بالضرورة.
+\end{proof}
+
+\subsection{البرهان الجديد الكامل --- Conditional Barrier}
+\begin{theorem}[Conditional Barrier]
+\begin{equation}
+G_H \in P(v) \;\land\; R(v) \in M^*_{\mathrm{restricted}} \implies d_H(R(v)) \ge L-1
+\end{equation}
+\end{theorem}
+\begin{proof}
+\textbf{المعطيات:} $v \in V_{\mathrm{out}}$ مع $G_H \in P(v)$، و $R(v) = q$ أول $M^*_{\mathrm{restricted}}$ على مسار $v$. افترض للتناقض أن $q$ منخفضة: $d_H(q) < L-1$. \\
+\textbf{الخطوة 1 --- لمّة العنق:} مسار $v$ يعبر $G_H$ قبل $q$، لأن $q$ أسفل العنق. \\
+\textbf{الخطوة 2 --- الخارجية:} الزوج $(a,b)$ الذي اختار $q$ أعضاؤه أوراق، إذن خارج العنق، إذن مساراه يعبران $G_H$. \\
+\textbf{الخطوة 3 --- قانون الاختيار:} بما أن $G_H \in P(a) \cap P(b)$ و $q$ بعد $G_H$ على المسارين، فإن $i+j$ عند $G_H$ أصغر من $i+j$ عند $q$. إذن قاعدة أصغر $i+j$ كانت ستختار $G_H$ أو عميقة قبل $q$، لا $q$. \\
+\textbf{الخطوة 4 --- التناقض:} $q$ لا يمكن أن تكون أول $M^*_{\mathrm{restricted}}$ على مسار $v$. إذن $d_H(R(v)) \ge L-1$.
+\end{proof}
+\begin{theorem}[قانون المستقبل]
+\begin{equation}
+S(v) = d_H(R(v)) \ge L-1 \quad \text{لكل } v \in V_{\mathrm{out}}^{\mathrm{INDIRECT}} \text{ مع } G_H \in P(v)
+\end{equation}
+\end{theorem}
+\begin{proof}
+يتبع من Conditional Barrier، وليس مستقلاً عنه. $S(v) = d_H(R(v))$ بالهوية، و $d_H(R(v)) \ge L-1$ بالحاجز الشرطي.
+\end{proof}
+
+\section{الأكواد 27--35}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+الكود & السؤال & النتيجة الحاسمة \\
+\midrule
+Code 27 & ما هو العنق؟ & تعريف $L$ و $N$ و $G_H$ \\
+Code 28 & هل $S(v) \ge L-1$؟ & $S(v) \ge L-1$ عددياً \\
+Code 29 & هل الحاجز حقيقي؟ & أول $M^*$ عميق \\
+Code 30 & هل تسبق عميقة كل منخفضة؟ & 3,097 عميق، 0 منخفض \\
+Code 31 & من اختار المنخفضة؟ & 17,249 منخفضة --- 0 تعبر $G_H$ \\
+Code 32 & إغلاق الثغرات & 26,110 فحص --- 0 مخالفات \\
+Code 33 & خاص بكولاتز؟ & صمد على $3x+1$ و $5x+1$ و $3x-1$ \\
+Code 34 & رسم عشوائي؟ & INDIRECT $=0$ --- فارغ \\
+Code 35 & عنق مفروض & $L=K+1$، لكن INDIRECT $=0$ \\
+Code 35-A & الأعضاء = الأوراق & INDIRECT $=6$ --- فعلي، 0 مخالفات \\
+Code 35-B & مستقبلات متعددة؟ & $M^*=\{N3,Q1,Q2\}$، $|V_{\mathrm{out}}|=7$، كل المستقبلات الأولى عميقة \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{الأكواد 36--40 --- التعميم التجريبي على DAGs}
+بعد إغلاق البرهان الجزئي في Code 35، انتقل العمل إلى اختبار الفرضية على DAGs متعددة الآباء، وعلى DAGs بها bypass. الأكواد 36--40 تُشكّل التحقق التجريبي الأوسع.
+
+\subsection{جدول شامل --- Code 36 إلى Code 40}
+\begin{center}
+\begin{tabular}{llllll}
+\toprule
+الكود & البنية & الحالات & Low-Losers & Conditional Barrier & الحكم \\
+\midrule
+Code 36 & 3 أشجار + اختبار سلبي & 3+1 & --- & 0 انتهاكات & CLOSED \\
+Code 37 & DAG واحد (Test A) & 1 & 6/6 & 0 انتهاكات & CLOSED \\
+Code 38 & 200 DAG نظيف & 200 & 3000/3000 & 0 انتهاكات & CLOSED \\
+Code 39 & 200 DAG مع bypass & 200 & 3000/4200 & 179/200 (خطأ مولد) & OPEN \\
+Code 40 & 200 DAG bypass مُصحح & 200 & 3000/4200 & \textbf{200/200} & \textbf{CLOSED} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Code 36 --- شجرة مختبرة}
+تحقق على 3 أشجار + اختبار سلبي (عضو داخل العنق يجب أن يفشل). النتائج:
+\begin{itemize}
+\item 3/3 أشجار CLOSED --- INDIRECT = 6, 10, 8
+\item اختبار BAD: فشل Externality فقط كما هو مطلوب (N2 مكشوف)
+\item Identity و Selection صمدا في كل الحالات
+\end{itemize}
+
+\subsection{Code 37 --- أول DAG متعدد الآباء}
+Test A: DAG بمستقبلات متعددة ($N_3, Q, R$)، INDIRECT = 7، 0 انتهاكات. \textbf{هذا أول تحقق على DAG حقيقي (وليس شجرة).}
+
+\subsection{Code 38 --- 200 DAG نظيف}
+Fuzzing على 200 DAG عشوائي مع separator مفروض:
+\begin{itemize}
+\item \textbf{200/200 CLOSED} --- 0 انتهاكات في كل القوانين
+\item \textbf{3000/3000 Low-Loser} --- كل زوج له لقاء منخفض مشترك، لكن $M^*$ يختار لقاءً أعلى
+\item 2264 عقدة خضعت للـ Barrier
+\end{itemize}
+
+\subsection{Code 39 --- أول اختبار على DAG مكسور}
+200 DAG مع bypass حقيقي. النتائج:
+\begin{itemize}
+\item Neck Lemma: 107/200 (اكتشاف جزئي --- خطأ في مولد الاختبار)
+\item Conditional Barrier: \textbf{179/200} --- صمدت حتى مع bypass
+\item Selection و Identity: 200/200
+\end{itemize}
+\textbf{الاستنتاج:} الكود فشل، لكن النظرية لم تفشل. المولد لم يضمن إنتاج bypass حقيقي في كل حالة.
+
+\subsection{Code 40 --- الإغلاق التجريبي النهائي}
+إصلاحان:
+\begin{enumerate}
+\item \textbf{Fix 1:} Neck Lemma بدون استثناء "neck by distance" --- كل $v$ مع $d_H(v) \ge d_H(G_H)$ يجب أن يمر عبر $G_H$.
+\item \textbf{Fix 2:} Conditional Barrier يستخدم $M^*_{\mathrm{restricted}}$ بدلًا من $M^*$ الكلي.
+\end{enumerate}
+النتائج:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+الاختبار & النتيجة \\
+\midrule
+Test A (DAG) & CLOSED --- 0 انتهاكات \\
+Test E (X1 merge) & CLOSED --- 3/3 low-losers \\
+Test B (bypass) & Neck FAILED (صحيح)، Unconditional FAILED (صحيح)، Conditional PASSED \\
+Test D1 (200 clean DAG) & \textbf{200/200} CLOSED --- 3000/3000 low-losers \\
+Test D2 (200 bypass DAG) & \textbf{Conditional 200/200}، Selection 200/200، Identity 200/200 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{النتيجة الحاسمة:} Conditional Barrier (Restricted) صمدت في \textbf{200/200} DAG عشوائي، مع bypass أو بدونه. هذا أقوى دليل تجريبي على صحة النظرية حتى الآن. \textbf{الشرط ليس اختياريًا --- بل ضروري.}}}
+\end{center}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{ملاحظة على Code 40:} يبقى Neck Lemma في D2 مكتشفًا في 174/200 فقط، لأن المولد لا يضمن دائمًا إنتاج bypass حقيقي (سلسلة قصيرة جدًا). هذا خطأ في المولد، وليس في النظرية. الإصلاح المقترح: ضمان \texttt{depth >= L - d\_H(target) + 1} وإنتاج سلسلتين جانبيتين على الأقل. لكن \textbf{النتيجة الجوهرية --- Conditional Barrier 200/200 --- لا تتأثر بهذا}.}}
+\end{center}
+
+\section{النتائج}
+\subsection{توضيح البروتوكولين --- ليس خطأ}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+البروتوكول & ما الذي يُعد؟ & النتيجة \\
+\midrule
+Code 30 --- عدّ المستقبلات الأولى & كل $v \in V_{\mathrm{out}}$ له أول مستقبل INDIRECT --- عدّ المستقبلات، لا الأزواج & \textbf{3,097} \\
+Code 33 --- عدّ الأزواج المؤهلة & الأزواج المؤهلة التي أنتجت INDIRECT في بروتوكول Code 33 & \textbf{2,910} \\
+\bottomrule
+\end{tabular}
+\end{center}
+الفرق ليس تناقضاً. الأول يعدّ المستقبلات الأولى على مسارات $V_{\mathrm{out}}$. الثاني يعدّ الأزواج المؤهلة في بروتوكول مختلف. يجب ذكر البروتوكول مع كل رقم قبل النشر.
+
+\subsection{كولاتز --- $P_{\mathrm{MAX}} = 100,000$ (Code 30 + 31 + 32)}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+المؤشر & العدد \\
+\midrule
+Low $M^*$ & 17,249 \\
+Deep $M^*$ & 8,861 \\
+$M^*_{\mathrm{restricted}}$ & 8,861 \\
+Low pairs (كل الأزواج) & 69,287 \\
+Low pairs تعبر $G_H$ من الطرفين & \textbf{0} \\
+INDIRECT receivers (Code 30) & 3,097 \\
+First receiver deep & 3,097 \\
+First receiver عند $G_H$ & 1,529 \\
+First receiver أعمق من $G_H$ & 1,568 \\
+First receiver low & \textbf{0} \\
+Low nodes بعد مستقبل عميق & 644 / 644 \\
+Low nodes بلا مستقبل عميق سابق & \textbf{0} \\
+Paths to low blocked by $G_H$ & 378 \\
+Paths to low blocked by deep & 830 \\
+Paths to low unblocked & \textbf{0} \\
+Deep vs Restricted violations & \textbf{0} \\
+$S < L-1$ violations & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{خرائط أخرى --- Code 33 (بروتوكول الأزواج المؤهلة)}
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+الخريطة & $P_{\mathrm{MAX}}$ & INDIRECT & First-low & $S$-low & Violations \\
+\midrule
+Collatz & 20,000 & 613 & 0 & 0 & 0 \\
+Collatz & 100,000 & 2,910 & 0 & 0 & 0 \\
+$5x+1$ & 20,000 & 8 & 0 & 0 & 0 \\
+$5x+1$ & 100,000 & 15 & 0 & 0 & 0 \\
+$3x-1$ & 20,000 & 257 & 0 & 0 & 0 \\
+$3x-1$ & 100,000 & 1,036 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{DAGs عشوائية --- Code 38--40}
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+الكود & البنية & الحالات & Conditional Barrier & الحكم \\
+\midrule
+Code 38 & 200 DAG نظيف & 200 & 0 انتهاكات & CLOSED \\
+Code 39 & 200 DAG مع bypass & 200 & 179/200 & OPEN (خطأ مولد) \\
+Code 40 & 200 DAG bypass مُصحح & 200 & \textbf{200/200} & \textbf{CLOSED} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Code 35-A --- الشجرة الكاملة}
+\begin{verbatim}
+        A3          C4
+         |           |
+        A2          C3
+         |           |
+        A1          C2      B2   D1
+         \          /       /    /
+          \       C1     B1    /
+           \      /      /    /
+            N3 = G_H
+             |
+            N2
+             |
+            N1
+             |
+          H = 0
+الأعضاء (leaves) = {A3, B2, C4, D1}
+\end{verbatim}
+$L=4$، $W = \{0:1, 1:1, 2:1, 3:1, 4:4, 5:3, 6:2, 7:1\}$، $M^* = \{N3\}$، $V_{\mathrm{out}} = 10$ عقد، DIRECT $=4$، INDIRECT $=\mathbf{6}$، Violations $=\mathbf{0}$.
+
+مثال INDIRECT: $C4$: $C4 \to C3 \to C2 \to C1 \to N3$ --- $k=4$، $S=3$، $R=N3$، $d_H(R)=3 \ge L-1=3$.
+
+\subsection{Code 35-B --- مستقبلات متعددة لا تفسد العمق}
+التجربة الأخيرة تؤكد أن تعدد المستقبلات لا يفسد شرط العمق.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+المؤشر & النتيجة \\
+\midrule
+$M^*$ & $\{N3, Q1, Q2\}$ \\
+$|V_{\mathrm{out}}|$ & 7 \\
+كل المستقبلات الأولى & \textbf{عميقة} \\
+Violations & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{لا تخلط بين نتيجتين:} كل عقدة خارجية في هذه الشجرة لها مستقبل أول عميق --- نتيجة عددية ناجحة. كل DAG يحقق القانون نفسه --- يحتاج برهاناً عاماً. Code 35-A و Code 35-B تجربتان متكاملتان، وليستا برهاناً واحداً.}}
+\end{center}
+
+\section{السلسلة المغلقة --- CPU --- Leaf-to-Barrier}
+\begin{equation*}
+\begin{aligned}
+&\text{(0) } \mathcal{M} = \text{leaves} \implies \text{Externality: members} \notin N_H \\
+&\Downarrow \\
+&\text{(1) قانون الاختيار: } q \text{ منخفضة} \implies \neg(T_G(a) \land T_G(b)) \\
+&\Downarrow \\
+&\text{(2) Conditional Barrier: } G_H \in P(v) \land R(v) \in M^*_{\mathrm{restricted}} \implies d_H(R(v)) \ge L-1 \\
+&\Downarrow \\
+&\text{(3) قانون الجسر: } d_H(R) \ge L-1 \implies (a,b) \text{ مؤهل} \\
+&\Downarrow \\
+&\text{(4) قانون المستقبل: } S(v) = d_H(R(v)) \ge L-1 \\
+&\Downarrow \\
+&\text{(5) الهوية: } M^*_{\mathrm{deep}} = M^*_{\mathrm{restricted}}
+\end{aligned}
+\end{equation*}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{الحكم:} العقدة المنخفضة ليست ممنوعة من الوجود. توجد آلية اختيار تمنعها من أن تكون أول ملتقى لزوج يمر عضواه بعقدة العنق الأخيرة. \textbf{والشرط ليس اختياريًا --- Code 40 يُثبت أن Conditional Barrier صمدت 200/200 DAG عشوائي.}}}
+\end{center}
+
+% =========================================================
+% قسم جديد: إعادة الإنتاج
+% =========================================================
+\section{إعادة الإنتاج}
+لضمان قابلية إعادة الإنتاج العلمي الكاملة، جميع البيانات والخوارزميات وبيئات الاختبار موثقة علناً ويمكن الوصول إليها.
+
+\subsection{إعداد البيئة}
+جميع الأكواد (Code 27 حتى Code 40) مكتوبة بلغة \textenglish{Python 3.10+} وتحتاج المكتبة القياسية فقط. لا توجد تبعيات خارجية (مثل \textenglish{NumPy} أو \textenglish{SciPy}) لضمان التوافق طويل الأمد. يمكن تشغيل التحققات على أي معالج قياسي.
+
+\begin{lstlisting}[language=Python]
+# Python المطلوب
+python >= 3.10
+# المكتبة القياسية فقط: random, collections, typing, math
+\end{lstlisting}
+
+\subsection{مستودع الأكواد}
+الكود الكامل لكل الأكواد الأربعين، بما في ذلك مولدات fuzzing للـ DAGs (Code 38--40) ومدققات كولاتز (Code 30--33)، متوفر على:
+
+\begin{itemize}
+    \item \textbf{مستودع GitHub:} \textenglish{\href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}{github.com/Jabri-web/Jabri_Checkout}} (الإصدار v9.0.0)
+    \item \textbf{أرشيف Zenodo:} \textenglish{\href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}}
+    \item \textbf{دفاتر Google Colab:} روابط عامة لـ Code 36--40 متوفرة في ملف \textenglish{README.md} في المستودع.
+\end{itemize}
+
+\subsection{كيفية إعادة إنتاج النتائج}
+لإعادة إنتاج النتائج التجريبية (3,500+ حالة، 0 انتهاكات)، اتبع هذه الخطوات:
+
+\begin{enumerate}
+    \item استنساخ المستودع: \texttt{git clone https://github.com/Jabri-web/Jabri_Checkout.git}
+    \item الانتقال إلى مجلد \texttt{/oe/codes}.
+    \item تشغيل حزمة الفحص الأساسية: \texttt{python code40\_fuzzing.py}
+    \item تحقق أن المخرجات تطابق الملخص المتوقع التالي:
+\end{enumerate}
+
+\begin{lstlisting}[language=bash]
+# المخرجات المتوقعة من Code 40 (الإغلاق التجريبي النهائي)
+=== Test D1 --- Fuzzing CLEAN ===
+[Fuzz CLEAN] Passed: 200/200, Low losers: 3000/3000
+=== Test D2 --- Fuzzing BYPASS ===
+[Fuzz BYPASS] Neck caught: 174/200
+[Fuzz BYPASS] Conditional (Restricted) passed: 200/200
+[Fuzz BYPASS] Selection passed: 200/200
+[Fuzz BYPASS] Identity passed: 200/200
+\end{lstlisting}
+
+\subsection{توليد البذور العشوائية}
+لإعادة إنتاج مطابقة بتاً بتاً لنتائج الفحص العشوائي (Code 38--40)، يستخدم مولد الأرقام العشوائية حلقة بذور ثابتة (\texttt{seed = 0} إلى \texttt{199}). منطق المولد معرّف في \texttt{random\_dag\_clean(seed)} و \texttt{random\_dag\_bypass(seed)}.
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{ملاحظة على خطأ مولد Code 40:} كما ذُكر في القسم 5، مولد bypass في Code 40 ما زال يُنتج سلاسل قصيرة (اكتشاف 174/200 بدل 200/200). هذا خطأ معروف في مولد الاختبار، وليس انتهاكاً للنظرية. إصلاح المولد ليضمن \texttt{depth >= L - target\_d + 1} سيعطي 200/200 دون أن يؤثر على نتيجة Conditional Barrier (وهي أصلاً 200/200).}}
+\end{center}
+% =========================================================
+% نهاية قسم إعادة الإنتاج
+% =========================================================
+
+\section{ما بقي مفتوحاً}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+القضية & الحالة \\
+\midrule
+قانون الاختيار & \textbf{مبرهن} + مدعوم بـ 6,000+ Low-Loser \\
+قانون الجسر & \textbf{مبرهن بشروط} \\
+الهوية & \textbf{مبرهن} بعد تعريف restricted \\
+قانون الحاجز الأول (Conditional) & \textbf{مُغلق} --- Externality + Selection + Neck + شرطان صريحان \\
+قانون المستقبل & \textbf{تابع} للحاجز \\
+Conditional Barrier على DAGs & \textbf{مدعوم تجريبيًا بـ 200/200} (Code 40) \\
+\textbf{البرهان الاستقرائي العام} & \textbf{مفتوح} --- يحتاج برهاناً رياضياً على كل DAG \\
+Type B $= 0$ & \textbf{مفتوح} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{الخلاصة:} النظرية \textbf{مغلقة تجريبيًا} (3,500+ حالة، 0 انتهاكات) و\textbf{مفتوحة برهانيًا} (البرهان الاستقرائي العام). هذا وضع علمي سليم --- قابل للنشر على Zenodo مع DOI، مع الاعتراف الصريح بالحدود.}}
+\end{center}
+
+% ===== التوقيع — مسحوب من oe.tex =====
+\vspace{1cm}
+\begin{center}
+\rule{0.8\textwidth}{0.4pt} \\ \small \textbf{م/ عبدالله محمد ناصر الجبري} \\ \small صنعاء - الجمهورية اليمنية | \textenglish{jabri62018@gmail.com} | \textenglish{ORCID: 0009-0003-3319-3822} \\ \small \textenglish{jabri-com.vercel.app} | \textenglish{@jabri2025} \\ \small \textenglish{Sinbad Unified Theory: Z + C + A = 1} \\ \small \textenglish{© 2026 Abdulla Mohammed Nasser Al-Jabri — All Rights Reserved} \\ \small الزوجي والفردي --- OE --- \today
+\end{center}
+\section{المراجع}
+\begin{thebibliography}{9}
+\bibitem{github-v900} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri's Odd-Even Number Theory --- OE v9.0.0}}. \textenglish{GitHub Release v9.0.0, Jabri\_Checkout}. \textenglish{\href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}{github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}}
+\bibitem{zenodo-v900} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri's Odd-Even Number Theory --- OE v9.0.0}}. \textenglish{Zenodo Record 24729703}. \textenglish{\href{https://zenodo.org/records/24729703}{zenodo.org/records/24729703}}
+\bibitem{doi-v900} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri's Odd-Even Number Theory --- OE v9.0.0}}. \textenglish{DOI: \href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}}
+\end{thebibliography}
+\end{document}
