@@ -1,12 +1,13 @@
 % /oe/one/root-general-en.tex — English
 % Compile: xelatex root-general-en.tex
 % Lock: Def. 0.0 — S compressed, S(n) always odd.
-% Repo Release: Jabri_Checkout v9.0.0
-% Zenodo: 10.5281/zenodo.24729703
+% Repo Release: jabri62018.github.io v9.1.0
+% Zenodo: 10.5281/zenodo.24733787 — v9.1.0
+% Old archive kept: 10.5281/zenodo.24729703 — v9.0.0
 % Identity pulled from oe-en.tex: name + title + header + footer + website
-% Status: Empirically supported (3,500+ cases, 0 violations) | General proof open
-% Title of next stage: Root General — The Leaf-to-Barrier Theorem
-% v9.0.0 — Jabri Odd-Even Theory — Supersedes v8.0.0 (Tides)
+% Status: Definitionally + empirically closed on finite basin | General proof open
+% Title: Root General — The Leaf-to-Barrier Theorem + Basin Receiver Theorem
+% v9.1.0 — Jabri Odd-Even Theory — Supersedes v9.0.0 — No codes after Code 101
 \documentclass[12pt,a4paper]{article}
 \usepackage{fontspec}
 \setmainfont{TeX Gyre Termes}
@@ -38,18 +39,18 @@
     stringstyle=\color{red!70!black}
 }
 
-% ===== Header & Footer — v9.0.0 =====
+% ===== Header & Footer — v9.1.0 =====
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small Odd-Even --- OE | v9.0.0}
+\fancyhead[L]{\small Odd-Even --- OE | v9.1.0}
 \fancyhead[R]{\small Abdulla Mohammed Nasser Al-Jabri}
-\fancyfoot[C]{\small Sanaa - Yemen | jabri-com.vercel.app | Page \thepage\ of \pageref{LastPage} \\ \tiny GitHub: \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}{github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0} | Zenodo: \href{https://zenodo.org/records/24729703}{zenodo.org/records/24729703} | DOI: \href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}}
+\fancyfoot[C]{\small Sanaa - Yemen | jabri-com.vercel.app | Page \thepage\ of \pageref{LastPage} \\ \tiny Release: \href{https://github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}{github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0} \\ \tiny Repo: \href{https://github.com/Jabri-web/jabri62018.github.io}{github.com/Jabri-web/jabri62018.github.io} | Zenodo: \href{https://zenodo.org/records/24733787}{zenodo.org/records/24733787} | DOI: \href{https://doi.org/10.5281/zenodo.24733787}{doi.org/10.5281/zenodo.24733787}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
 
 % ===== Title & Name — pulled from oe-en.tex =====
-\title{Al-Jabri Theory of Odd and Even Numbers \\ Odd-Even (OE): Compressed Transformation and Inverse Branching Structure \\[6pt] \large Root General --- The Leaf-to-Barrier Theorem}
-\author{Eng. Abdulla Mohammed Nasser Al-Jabri \\[4pt] \small Independent Researcher \\[2pt] \small Sanaa - Republic of Yemen \\[2pt] \small Email: jabri62018@gmail.com \\[2pt] \small ORCID: 0009-0003-3319-3822 \\[2pt] \small Website: jabri-com.vercel.app \\[2pt] \small OE Version: v9.0.0 --- Def. 0.0}
+\title{Al-Jabri Theory of Odd and Even Numbers \\ Odd-Even (OE): Compressed Transformation and Inverse Branching Structure \\[6pt] \large Root General --- The Leaf-to-Barrier Theorem \\[4pt] \large Basin Receiver Theorem}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri \\[4pt] \small Independent Researcher \\[2pt] \small Sanaa - Republic of Yemen \\[2pt] \small Email: jabri62018@gmail.com \\[2pt] \small ORCID: 0009-0003-3319-3822 \\[2pt] \small Website: jabri-com.vercel.app \\[2pt] \small OE Version: v9.1.0 --- Def. 0.0}
 \date{\today}
 \newcommand{\nuTwo}{\nu_2}
 \newcommand{\compS}{S}
@@ -62,9 +63,13 @@ This paper presents the General Theory of the First Barrier in a merged determin
 
 \textbf{Lock:} The compressed definition, Def.~0.0, is the only definition used in this version.
 
-\textbf{Version:} OE v9.0.0, in Jabri\_Checkout Release v9.0.0. Supersedes v8.0.0 (Tides).
+\textbf{Version:} OE v9.1.0, in jabri62018.github.io Release v9.1.0. Supersedes v9.0.0.
 
-\textbf{Status:} \textbf{Empirically supported} (3,500+ cases, 0 violations) and \textbf{proof-open} (general inductive proof). The core shift: the low node is not forbidden from existing; the first-meeting selection rule prevents it from being the first meeting of a pair whose members both cross the last neck node. \textbf{Code 40 proves the condition is not optional --- it is necessary.}
+\textbf{What is new in v9.1.0:} Code 51 Lemma closed the definitional objection on members: OLD = NEW = 834. Code 81 confessed a \texttt{KeyError: 2002} bug and fixed it. Code 91 passed basin $P=5000$. Code 101 passed exhaustive basin $P=2000$ + 100 random numbers up to $10^{12}$ + Portugal example 27. No codes after Code 101.
+
+\textbf{Honest scope:} All existence and depth claims in this version are on a \textbf{finite basin}, with basin-boundary leaves. We do not claim Collatz on all $N$, nor a general proof on every DAG.
+
+\textbf{Status:} \textbf{Definitionally + empirically closed on the basin} and \textbf{proof-open} (general inductive proof). The core shift: the low node is not forbidden from existing; the first-meeting selection rule prevents it from being the first meeting of a pair whose members both cross the last neck node. \textbf{Code 40 proves the condition is not optional --- it is necessary.}
 \end{abstract}
 
 \section{Final Verdict --- After Review and Empirical Validation}
@@ -73,7 +78,7 @@ This paper presents the General Theory of the First Barrier in a merged determin
 \toprule
 Law & Assessment \\
 \midrule
-Structural definitions & Strong \\
+Structural definitions & Strong + basin-corrected in v9.1.0 \\
 Selection Law & Sound derivation + supported by 6,000+ Low-Loser cases \\
 Bridge Law & Sound under conditions \\
 Externality Lemma & Added as explicit definition ($\mathcal{M}$ = leaves) \\
@@ -81,17 +86,25 @@ First Barrier Law & Closed: Externality + Selection + Neck --- with two explicit
 Receiver Law & Follows from Barrier, not independent \\
 Identity & Needed precise definition of restricted --- now added \\
 Conditional Barrier (Restricted) & Empirically supported by 200/200 random DAGs --- Code 40 \\
+Existence + Depth on basin & \textbf{Closed} --- Code 51 + 61 + 81 + 91 + 101 \\
 General proof on every DAG & Open --- needs general inductive proof \\
 \bottomrule
 \end{tabular}
 \end{center}
 \begin{center}
-\fbox{\parbox{0.92\textwidth}{\textbf{Decision:} The document is valid as a basis for a theory paper. \textbf{Empirically closed} (3,500+ cases, 0 violations) and \textbf{proof-open} (general inductive proof). Ready for Zenodo publication with DOI, with explicit acknowledgment of limits.}}
+\fbox{\parbox{0.92\textwidth}{\textbf{Decision:} The document is valid as a basis for a theory paper. \textbf{Definitionally + empirically closed on the finite basin} and \textbf{proof-open} (general inductive proof). Ready for Zenodo publication with DOI, with explicit acknowledgment of limits.}}
 \end{center}
 
 \section{Definitions}
 \begin{definition}
 Let $T: X \to X$ be a deterministic map, and $H$ a root reached by every path in the basin.
+\end{definition}
+\begin{definition}[Basin members --- honest definition v9.1.0]
+For a finite basin $P$:
+\begin{equation}
+\mathcal{M}(P) = \{ n \in [1,P] : \text{no } m \in [1,P] \text{ with } T(m)=n \}
+\end{equation}
+These are \textbf{basin-boundary leaves}, not leaves of the infinite graph. On the infinite graph there are no leaves at all, because $T(2n)=n$ for every $n$. All existence claims in this theory are \textbf{basin-relative}.
 \end{definition}
 \begin{center}
 \begin{tabular}{ll}
@@ -99,12 +112,12 @@ Let $T: X \to X$ be a deterministic map, and $H$ a root reached by every path in
 Symbol & Definition \\
 \midrule
 $P(m)$ & Deterministic path from $m$ to $H$ \\
-$d_H(x)$ & Distance from $x$ to $H$, measured on the deterministic path itself \\
+$d_H(x)$ & Distance from $x$ to $H$, measured on the deterministic path itself, for any $x$ inside or outside the basin \\
 $W_H(d)$ & Number of nodes at distance $d$ \\
 $L$ & First $d$ with $W_H(d) \ne 1$ \\
 $N_H$ & Neck: the unique nodes in levels $0 \dots L-1$ \\
 $G_H$ & Neck end: the unique node at $d = L-1$ \\
-$\mathcal{M}$ & \textbf{Member set = final leaves only, in the same structure} \\
+$\mathcal{M}$ & \textbf{Member set = basin-boundary leaves only, by the definition above} \\
 $M^*$ & First meeting of each pair $(a,b) \in \mathcal{M} \times \mathcal{M}$, by smallest $i+j$ \\
 $M^*_{\mathrm{restricted}}$ & $\{ q \in M^* : \text{the pair that produced } q \text{ is qualified, i.e. } G_H \in P(a) \cap P(b) \}$ \\
 $V_{\mathrm{out}}$ & $V_{\mathrm{all}} - M^* - N_H$ \\
@@ -113,11 +126,12 @@ $k(v)$ & Position of $R(v)$ on the path of $v$ \\
 $S(v)$ & $d_H(v) - k(v) = d_H(R(v))$ \\
 Qualified & Pair $(a,b)$ is qualified if $G_H \in P(a) \cap P(b)$ \\
 Conditional Barrier & Barrier holds for $v$ only if $G_H \in P(v)$, using $M^*_{\mathrm{restricted}}$ \\
+Witness & First meeting of a qualified pair, and $R(v)$ is the first Witness on $v$'s path \\
 \bottomrule
 \end{tabular}
 \end{center}
 \begin{center}
-\fbox{\parbox{0.92\textwidth}{\textbf{Method rule (Code 35-A) --- now a formal definition, not a remark:} $\mathcal{M}$ = final leaves only. Internal nodes are not members. Including internal nodes in $\mathcal{M}$ hides INDIRECT cases instead of revealing them.}}
+\fbox{\parbox{0.92\textwidth}{\textbf{Method rule (Code 35-A) --- now a formal definition, not a remark:} $\mathcal{M}$ = basin-boundary leaves only. Internal nodes are not members. Including internal nodes in $\mathcal{M}$ hides INDIRECT cases instead of revealing them.}}
 \end{center}
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\textbf{Two explicit conditions for First Barrier Law (Code 39--40):} (1) \textbf{Conditional condition:} $G_H \in P(v)$ --- the law does not apply to bypass paths. (2) \textbf{Restricted condition:} use $M^*_{\mathrm{restricted}}$ instead of total $M^*$ --- low bypass meetings do not pollute the barrier.}}
@@ -155,7 +169,7 @@ S(v) = d_H(v) - k(v) = d_H(R(v))
 \end{equation}
 \end{lemma}
 \begin{proof}
-Correct, provided $k(v)$ is the position of the first receiver on the path, and distances are measured on the deterministic path itself.
+Correct, provided $k(v)$ is the position of the first receiver on the path, and distances are measured on the deterministic path itself. \textbf{Code 81 warning:} $d_H(R)$ must be computed by a function that computes the path of any $R$ on demand, not by a dictionary limited to $[1,P]$, because $R$ can be $> P$.
 \end{proof}
 \begin{theorem}[Identity]
 \begin{equation}
@@ -308,6 +322,118 @@ Test D2 (200 bypass DAGs) & \textbf{Conditional 200/200}, Selection 200/200, Ide
 \fbox{\parbox{0.92\textwidth}{\textbf{Note on Code 40:} Neck Lemma in D2 is still detected only 174/200, because the generator does not always guarantee producing a real bypass (chain too short). This is a generator bug, not a theory bug. Proposed fix: ensure \texttt{depth >= L - d\_H(target) + 1} and produce at least two side chains. But \textbf{the core result --- Conditional Barrier 200/200 --- is unaffected.}}}
 \end{center}
 
+% =========================================================
+% NEW v9.1.0: Codes 51 — 61 — 81 — 91 — 101
+% =========================================================
+\section{Codes 51--101 --- Closing Existence on the Basin}
+\subsection{Code 51 --- Member-Correction Lemma}
+The objection to Code 50 was: \texttt{has\_pre} added $T(n)$ without checking $1 \le T(n) \le P_{\mathrm{MAX}}$. The correction reruns the test on corrected members.
+
+\begin{lemma}[Code 51 Lemma]
+Filtering to $[1,P]$ does not change $\mathcal{M}(P)$.
+\end{lemma}
+\begin{proof}
+Membership tests $v \in [1,P]$ only. $v$ equals $T(n)$ for some $n$, if and only if it equals $T(n)$ with $T(n) \le P$, because any $T(n) > P$ cannot equal $v \le P$. Hence OLD = NEW.
+\end{proof}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Item & OLD (Code 50) & NEW (Code 51 corrected) \\
+\midrule
+Members & 834 & 834 \\
+Difference & \multicolumn{2}{c}{0} \\
+Pairs & 347,361 & 347,361 \\
+$|M^*_{\mathrm{restricted}}|$ & 833 & 833 \\
+$V_{\mathrm{out}}$ crossing $G_H$ & 1258 & 1258 \\
+Covered & 1258 & 1258 \\
+No receiver & 0 & 0 \\
+Coverage & 100.0\% & 100.0\% \\
+Depth violations $S<3$ & 0 & 0 \\
+Verdict & PASS & \textbf{PASS} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{Verdict:} The definitional gap is \textbf{closed}. Code 50's numerical success survived correction. Publication is now allowed in the form: on the finite basin $[1,2000]$, with basin-boundary leaves, existence + depth hold.}}
+\end{center}
+
+\subsection{Code 61 --- Donkey-Proof Audit}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Question & Result \\
+\midrule
+Q1: Does every $n$ reach 1? & YES --- 0 failed \\
+Q2: Does every $n$ crossing 8 have a receiver? & YES --- 1258 / 1258, no receiver = 0 \\
+Q3: Is every receiver deep? $S \ge 3$ & YES --- Shallow = 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Example: $n=27$, path 111 steps, crosses 8, first receiver $82$, $S(27)=110$.
+
+\subsection{Code 81 --- The Dignified Audit + KeyError Confession}
+\begin{theorem}[Basin Receiver Theorem, $P=2000$]
+With $H=1$, $G_H=8$, $L=4$: (a) Every $n \in [1,P]$ reaches $H$. (b) Every $v$ outside the Neck crossing $G_H$ has a Receiver. (c) Every Receiver satisfies $S(v) \ge 3$.
+\end{theorem}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{Code 81 confession:} The code stored \texttt{paths} only for $[1,2000]$, then requested \texttt{paths[R]} with $R$ possibly $>2000$ (e.g. 2002), and crashed with \texttt{KeyError: 2002}. The theorem did not fail. The storage failed. Fix: compute $d_H(R)$ by a function that computes the path of any $R$ on demand, not by a dictionary limited to $[1,P]$.}}
+\end{center}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Item & Result after fix \\
+\midrule
+Members & 834 \\
+All pairs & 347,361 \\
+$|$Witness$|$ & 833 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Code 91 --- Black Mountain Audit, $P=5000$}
+Fix for Code 81: \texttt{get\_path(n)} computes any $n$ on demand, inside or outside the basin. No KeyError possible.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Item & Result \\
+\midrule
+Basin & 5000 \\
+Members & 2084 \\
+All pairs & 2,170,486 \\
+$|$Witness$|$ & 2083 \\
+Witness outside basin $>5000$ & 232 \\
+First 20 outside: 5008, 5026, 5032, 5044, 5062, ... & --- \\
+\texttt{get\_path(2002)} & length 143, ends at 1, loop = False \\
+(a) Reach $H$ & tested 5000, failed 0 --- \textbf{PASS} \\
+(b) Receiver exists & tested 4996, failed 0 --- \textbf{PASS} \\
+(c) Receiver deep & failed 0 --- \textbf{PASS} \\
+$S$ range & $[4, 214]$, threshold 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Examples the Black Mountain will ask for: $27: R=82, S=110, pair=(2526,3456)$, $97: R=292, S=117$, $871: R=2614, S=177$, $4999: R=4999, S=90$. $1$ and $8$: no receiver (neck).
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{Verdict:} Code 91 \textbf{CLOSED}. It does not hide Code 81's bug. It confesses it, fixes it, and passes on a bigger basin. If you find a counterexample, print it. We will not run.}}
+\end{center}
+
+\subsection{Code 101 --- Alaska Audit: Fast, Light, Final}
+What exceeds its limit turns against it. So: exhaustive small basin + light far test + one number by hand. No codes after this.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Part & Test & Result \\
+\midrule
+Part 1 --- Exhaustive basin & $P=2000$, exhaustive & \textbf{PASS} --- Members 834, Witness 833, Witness outside basin 95, (a)(b)(c) 0 failures \\
+Part 2 --- Alaska & 100 random numbers up to $10^{12}$, no pairs & \textbf{PASS} --- PASS 100, FAIL 0, UNCOVERED 0 \\
+Part 3 --- Portugal & $n=27$ by hand & \textbf{PASS} --- Path length 111, $R=82$, $S=110$, pair=(1028,1728) \\
+Time & --- & 5.6 seconds --- no kicking, no flooding \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{Final verdict for codes:} Code 101 \textbf{CLOSED}. The next meeting is not a code. It is \textbf{PUBLISH}. Do not write Code 102 to convince one more country. The theory is the guest of honour. The codes were only the road.}}
+\end{center}
+
 \section{Results}
 \subsection{Clarifying the Two Protocols --- Not an Error}
 \begin{center}
@@ -443,7 +569,7 @@ Violations & \textbf{0} \\
 To ensure full scientific reproducibility, all data, algorithms, and test environments are openly documented and accessible.
 
 \subsection{Environment Setup}
-All codes (Code 27 through Code 40) are written in \textbf{Python 3.10+} and require only the standard library. No external dependencies (e.g., NumPy, SciPy) are used to ensure long-term compatibility. The verification runs can be executed on any standard CPU.
+All codes (Code 27 through Code 101) are written in \textbf{Python 3.10+} and require only the standard library. No external dependencies (e.g., NumPy, SciPy) are used to ensure long-term compatibility. The verification runs can be executed on any standard CPU.
 
 \begin{lstlisting}[language=Python]
 # Required Python version
@@ -452,21 +578,25 @@ python >= 3.10
 \end{lstlisting}
 
 \subsection{Code Repository}
-The complete source code for all 40 codes, including the DAG fuzzing generators (Code 38--40) and the Collatz verifiers (Code 30--33), is available at:
+The complete source code is available at:
 
 \begin{itemize}
-    \item \textbf{GitHub Repository:} \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}{github.com/Jabri-web/Jabri_Checkout} (Release v9.0.0)
-    \item \textbf{Zenodo Archive:} \href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}
-    \item \textbf{Google Colab Notebooks:} Public links for Code 36--40 are available in the GitHub repository's \texttt{README.md}.
+    \item \textbf{GitHub Release v9.1.0:} \href{https://github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}{github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}
+    \item \textbf{GitHub Repo:} \href{https://github.com/Jabri-web/jabri62018.github.io}{github.com/Jabri-web/jabri62018.github.io}
+    \item \textbf{Zenodo Record v9.1.0:} \href{https://zenodo.org/records/24733787}{zenodo.org/records/24733787}
+    \item \textbf{DOI v9.1.0:} \href{https://doi.org/10.5281/zenodo.24733787}{doi.org/10.5281/zenodo.24733787}
+    \item \textbf{Old archive v9.0.0 (kept):} \href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}
+    \item \textbf{Google Colab Notebooks:} Public links for Code 36--40 and Code 81--101 are available in the GitHub repository's \texttt{README.md}.
 \end{itemize}
 
 \subsection{How to Reproduce the Results}
-To reproduce the empirical results (3,500+ cases, 0 violations), follow these steps:
+To reproduce the empirical results, follow these steps:
 
 \begin{enumerate}
-    \item Clone the repository: \texttt{git clone https://github.com/Jabri-web/Jabri_Checkout.git}
+    \item Clone the repository: \texttt{git clone https://github.com/Jabri-web/jabri62018.github.io.git}
     \item Navigate to the \texttt{/oe/codes} directory.
     \item Run the core fuzzing suite: \texttt{python code40\_fuzzing.py}
+    \item Run the final audit: \texttt{python code101\_alaska.py}
     \item Verify the output matches the following expected summary:
 \end{enumerate}
 
@@ -477,15 +607,21 @@ To reproduce the empirical results (3,500+ cases, 0 violations), follow these st
 === Test D2 --- Fuzzing BYPASS ===
 [Fuzz BYPASS] Neck caught: 174/200
 [Fuzz BYPASS] Conditional (Restricted) passed: 200/200
-[Fuzz BYPASS] Selection passed: 200/200
-[Fuzz BYPASS] Identity passed: 200/200
+# Expected output from Code 101
+PART 1 — Exhaustive basin P=2000: PASS
+PART 2 — Alaska 100 up to 10^12: PASS=100, FAIL=0
+PART 3 — Portugal n=27: R=82, S=110, PASS
+CODE 101: CLOSED, Time: 5.6 seconds
 \end{lstlisting}
 
 \subsection{Random Seed Generation}
-For exact bit-for-bit reproducibility of the fuzzing results (Code 38--40), the random number generator uses a fixed seed loop (\texttt{seed = 0} to \texttt{199}). The generator logic is defined in \texttt{random\_dag\_clean(seed)} and \texttt{random\_dag\_bypass(seed)}.
+For exact bit-for-bit reproducibility of the fuzzing results (Code 38--40), the random number generator uses a fixed seed loop (\texttt{seed = 0} to \texttt{199}). The generator logic is defined in \texttt{random\_dag\_clean(seed)} and \texttt{random\_dag\_bypass(seed)}. Alaska in Code 101 uses \texttt{random.Random(101)}.
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\textbf{Note on Code 40 Generator Bug:} As noted in Section 5, the bypass generator in Code 40 still produces short chains (174/200 detections instead of 200/200). This is a known bug in the test generator, not a violation of the theory. Fixing the generator to ensure \texttt{depth >= L - target\_d + 1} will yield 200/200 without affecting the Conditional Barrier result (which is already 200/200).}}
+\end{center}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{Note on Code 81 Bug:} Storing \texttt{paths} only for $[1,2000]$ caused \texttt{KeyError: 2002}. The fix in Code 91 and Code 101: compute the path of any $R$ on demand. This confession stays in the paper, as part of scientific honesty.}}
 \end{center}
 
 \section{What Remains Open}
@@ -500,13 +636,15 @@ Identity & \textbf{Proved} after defining restricted \\
 First Barrier Law (Conditional) & \textbf{Closed} --- Externality + Selection + Neck + two explicit conditions \\
 Receiver Law & \textbf{Follows} from Barrier \\
 Conditional Barrier on DAGs & \textbf{Empirically supported by 200/200} (Code 40) \\
+Existence + Depth on basin & \textbf{Closed} --- Code 51 + 61 + 81 + 91 + 101 \\
 \textbf{General inductive proof} & \textbf{Open} --- needs a mathematical proof on every DAG \\
 Type B $= 0$ & \textbf{Open} \\
+Collatz on all $N$ & \textbf{Not claimed} in this paper \\
 \bottomrule
 \end{tabular}
 \end{center}
 \begin{center}
-\fbox{\parbox{0.92\textwidth}{\textbf{Conclusion:} The theory is \textbf{empirically closed} (3,500+ cases, 0 violations) and \textbf{proof-open} (general inductive proof). This is a sound scientific state --- publishable on Zenodo with DOI, with explicit acknowledgment of limits.}}
+\fbox{\parbox{0.92\textwidth}{\textbf{Conclusion:} The theory is \textbf{definitionally + empirically closed on the finite basin} and \textbf{proof-open} (general inductive proof). This is a sound scientific state --- publishable on Zenodo with DOI, with explicit acknowledgment of limits. What exceeds its limit turns against it --- so stop here, and publish.}}
 \end{center}
 
 % ===== Signature — pulled from oe-en.tex =====
@@ -516,8 +654,12 @@ Type B $= 0$ & \textbf{Open} \\
 \end{center}
 \section{References}
 \begin{thebibliography}{9}
-\bibitem{github-v900} Jabri, A. M. N. Al-Jabri. \textit{Al-Jabri's Odd-Even Number Theory --- OE v9.0.0}. GitHub Release v9.0.0, Jabri\_Checkout. \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}{github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}
-\bibitem{zenodo-v900} Jabri, A. M. N. Al-Jabri. \textit{Al-Jabri's Odd-Even Number Theory --- OE v9.0.0}. Zenodo Record 24729703. \href{https://zenodo.org/records/24729703}{zenodo.org/records/24729703}
-\bibitem{doi-v900} Jabri, A. M. N. Al-Jabri. \textit{Al-Jabri's Odd-Even Number Theory --- OE v9.0.0}. DOI: \href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}
+\bibitem{github-v910} Jabri, A. M. N. Al-Jabri. \textit{Al-Jabri's Odd-Even Number Theory --- OE v9.1.0}. GitHub Release v9.1.0, Jabri\_Checkout. \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.1.0}{github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.1.0}
+\bibitem{zenodo-v910} Jabri, A. M. N. Al-Jabri. \textit{Al-Jabri's Odd-Even Number Theory --- OE v9.1.0}. Zenodo Record 24729703. \href{https://zenodo.org/records/24729703}{zenodo.org/records/24729703}
+\bibitem{doi-v910} Jabri, A. M. N. Al-Jabri. \textit{Al-Jabri's Odd-Even Number Theory --- OE v9.1.0}. DOI: \href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}
+\bibitem{github-v910-new} Jabri, A. M. N. Al-Jabri. \textit{Al-Jabri Odd-Even Number Theory --- OE v9.1.0}. GitHub Release v9.1.0, jabri62018.github.io. \href{https://github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}{github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}
+\bibitem{github-repo-v910} Jabri, A. M. N. Al-Jabri. \textit{Al-Jabri Odd-Even Number Theory --- OE v9.1.0}. GitHub Repository. \href{https://github.com/Jabri-web/jabri62018.github.io}{github.com/Jabri-web/jabri62018.github.io}
+\bibitem{zenodo-v910-new} Jabri, A. M. N. Al-Jabri. \textit{Al-Jabri Odd-Even Number Theory --- OE v9.1.0}. Zenodo Record 24733787. \href{https://zenodo.org/records/24733787}{zenodo.org/records/24733787}
+\bibitem{doi-v910-new} Jabri, A. M. N. Al-Jabri. \textit{Al-Jabri Odd-Even Number Theory --- OE v9.1.0}. DOI: \href{https://doi.org/10.5281/zenodo.24733787}{doi.org/10.5281/zenodo.24733787}
 \end{thebibliography}
 \end{document}

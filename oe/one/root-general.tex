@@ -1,12 +1,13 @@
 % /oe/one/root-general.tex — عربي
 % Compile: xelatex root-general.tex
 % قفل: Def. 0.0 — S مضغوطة، S(n) فردي دائماً.
-% Repo Release: Jabri_Checkout v9.0.0
-% Zenodo: 10.5281/zenodo.24729703
+% Repo Release: jabri62018.github.io v9.1.0
+% Zenodo: 10.5281/zenodo.24733787 — v9.1.0
+% Old archive kept: 10.5281/zenodo.24729703 — v9.0.0
 % الهوية مسحوبة من oe.tex: الاسم + العنوان + الهيدر + الفوتر
-% الحالة: مدعومة تجريبيًا (3,500+ حالة، 0 انتهاكات) | البرهان العام مفتوح
-% عنوان المرحلة التالية: Root General — The Leaf-to-Barrier Theorem
-% v9.0.0 — نظرية الأعداد الفردية والزوجية للجبري — تحل محل v8.0.0 (المد والجزر)
+% الحالة: مغلقة تعريفياً + تجريبياً على الحوض المحدود | البرهان العام مفتوح
+% عنوان المرحلة: Root General — The Leaf-to-Barrier Theorem + Basin Receiver Theorem
+% v9.1.0 — تحل محل v9.0.0 — لا أكواد بعد Code 101
 \documentclass[12pt,a4paper]{article}
 \usepackage{polyglossia}
 \setmainlanguage{arabic}
@@ -35,17 +36,17 @@
     frame=single,
     backgroundcolor=\color{gray!10}
 }
-% ===== الهيدر والفوتر — v9.0.0 =====
+% ===== الهيدر والفوتر — v9.1.0 =====
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small الزوجي والفردي --- OE | v9.0.0}
+\fancyhead[L]{\small الزوجي والفردي --- OE | v9.1.0}
 \fancyhead[R]{\small عبدالله محمد ناصر الجبري}
-\fancyfoot[C]{\small صنعاء - اليمن | jabri-com.vercel.app | صفحة \thepage\ من \pageref{LastPage} \\ \tiny \textenglish{GitHub: \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}{github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0} | Zenodo: \href{https://zenodo.org/records/24729703}{zenodo.org/records/24729703} | DOI: \href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}}}
+\fancyfoot[C]{\small صنعاء - اليمن | jabri-com.vercel.app | صفحة \thepage\ من \pageref{LastPage} \\ \tiny \textenglish{Release: \href{https://github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}{github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}} \\ \tiny \textenglish{Repo: \href{https://github.com/Jabri-web/jabri62018.github.io}{github.com/Jabri-web/jabri62018.github.io} | Zenodo: \href{https://zenodo.org/records/24733787}{zenodo.org/records/24733787} | DOI: \href{https://doi.org/10.5281/zenodo.24733787}{doi.org/10.5281/zenodo.24733787}}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-% ===== العنوان والاسم — v9.0.0 =====
-\title{نظرية الأعداد الفردية والزوجية للجبري \\ \textenglish{Al-Jabri's Odd-Even Number Theory} \\ الزوجي والفردي --- \textenglish{Odd-Even (OE): Compressed Transformation and Inverse Branching Structure} \\[6pt] \large النظرية العامة --- مبرهنة انتقال خاصية الأوراق إلى حاجز المستقبل الأول \\ \textenglish{Root General --- The Leaf-to-Barrier Theorem}}
-\author{م/ عبدالله محمد ناصر الجبري \\[4pt] \small باحث مستقل \\[2pt] \small صنعاء - الجمهورية اليمنية \\[2pt] \small \textenglish{Email: jabri62018@gmail.com} \\[2pt] \small \textenglish{ORCID: 0009-0003-3319-3822} \\[2pt] \small \textenglish{Website: jabri-com.vercel.app} \\[2pt] \small \textenglish{OE Version: v9.0.0 --- Def. 0.0}}
+% ===== العنوان والاسم — v9.1.0 =====
+\title{نظرية الأعداد الفردية والزوجية للجبري \\ \textenglish{Al-Jabri's Odd-Even Number Theory} \\ الزوجي والفردي --- \textenglish{Odd-Even (OE): Compressed Transformation and Inverse Branching Structure} \\[6pt] \large النظرية العامة --- مبرهنة انتقال خاصية الأوراق إلى حاجز المستقبل الأول \\ \textenglish{Root General --- The Leaf-to-Barrier Theorem} \\[4pt] \large مبرهنة مستقبل الحوض \\ \textenglish{Basin Receiver Theorem}}
+\author{م/ عبدالله محمد ناصر الجبري \\[4pt] \small باحث مستقل \\[2pt] \small صنعاء - الجمهورية اليمنية \\[2pt] \small \textenglish{Email: jabri62018@gmail.com} \\[2pt] \small \textenglish{ORCID: 0009-0003-3319-3822} \\[2pt] \small \textenglish{Website: jabri-com.vercel.app} \\[2pt] \small \textenglish{OE Version: v9.1.0 --- Def. 0.0}}
 \date{\today}
 \newcommand{\nuTwo}{\nu_2}
 \newcommand{\compS}{S}
@@ -56,9 +57,13 @@
 
 \textbf{قفل:} التعريف المضغوط، \textenglish{Def. 0.0}، هو التعريف الوحيد المستخدم في هذه النسخة.
 
-\textbf{النسخة:} \textenglish{OE v9.0.0}، في \textenglish{Jabri\_Checkout Release v9.0.0}. تحل محل \textenglish{v8.0.0} (المد والجزر).
+\textbf{النسخة:} \textenglish{OE v9.1.0}، في \textenglish{jabri62018.github.io Release v9.1.0}. تحل محل \textenglish{v9.0.0}.
 
-\textbf{الحالة:} \textbf{مدعومة تجريبيًا} (3,500+ حالة، 0 انتهاكات) و\textbf{البرهان العام مفتوح} (البرهان الاستقرائي). التحول الفكري: العقدة المنخفضة ليست ممنوعة من الوجود؛ قاعدة اختيار أول التقاء تمنعها من أن تكون أول التقاء لزوج يمر طرفاه عبر عقدة العنق الأخيرة. \textbf{Code 40 يُثبت أن الشرط ليس اختياريًا --- بل ضروري.}
+\textbf{ما الجديد في v9.1.0:} لمّة Code 51 أغلقت الاعتراض التعريفي على الأعضاء: \textenglish{OLD = NEW = 834}. Code 81 اعترف بخطأ \textenglish{KeyError: 2002} وصلحه. Code 91 مرر الحوض \textenglish{P=5000}. Code 101 مرر الحوض \textenglish{P=2000} شاملاً + 100 رقم عشوائي حتى \textenglish{$10^{12}$} + مثال البرتغال 27. لا أكواد بعد Code 101.
+
+\textbf{النطاق الصادق:} كل ادعاءات الوجود والعمق في هذه النسخة هي على \textbf{حوض محدود}، بأوراق حدود الحوض. لا ندعي كولاتز على كل \textenglish{N}، ولا برهاناً عاماً على كل \textenglish{DAG}.
+
+\textbf{الحالة:} \textbf{مغلقة تعريفياً + تجريبياً على الحوض} و\textbf{البرهان العام مفتوح} (البرهان الاستقرائي). التحول الفكري: العقدة المنخفضة ليست ممنوعة من الوجود؛ قاعدة اختيار أول التقاء تمنعها من أن تكون أول التقاء لزوج يمر طرفاه عبر عقدة العنق الأخيرة. \textbf{Code 40 يُثبت أن الشرط ليس اختياريًا --- بل ضروري.}
 \end{abstract}
 
 \section{الحكم النهائي --- بعد التدقيق والتحقق التجريبي}
@@ -67,7 +72,7 @@
 \toprule
 القانون & التقييم \\
 \midrule
-التعريفات البنيوية & قوية \\
+التعريفات البنيوية & قوية + مصححة حوضياً في v9.1.0 \\
 قانون الاختيار & اشتقاق سليم + مدعوم بـ 6,000+ حالة Low-Loser \\
 قانون الجسر & سليم بشروط \\
 لمّة الخارجية (Externality) & أُضيفت كتعريف صريح ($\mathcal{M}$ = الأوراق) \\
@@ -75,17 +80,25 @@
 قانون المستقبل & تابع للبرهان السابق، ليس مستقلاً عنه \\
 الهوية & يحتاج تعريفاً دقيقاً لـ restricted --- أُضيف \\
 Conditional Barrier (Restricted) & مدعوم تجريبيًا بـ 200/200 DAG عشوائي --- Code 40 \\
+الوجود + العمق على الحوض & \textbf{مغلق} --- Code 51 + 61 + 81 + 91 + 101 \\
 التعميم البرهاني إلى كل DAG & مفتوح --- يحتاج برهاناً استقرائياً عاماً \\
 \bottomrule
 \end{tabular}
 \end{center}
 \begin{center}
-\fbox{\parbox{0.92\textwidth}{\textbf{القرار:} الوثيقة صالحة كأساس لورقة نظرية. \textbf{مغلقة تجريبيًا} (3,500+ حالة، 0 انتهاكات) و\textbf{مفتوحة برهانيًا} (البرهان الاستقرائي العام). جاهزة للنشر على Zenodo مع DOI، مع الاعتراف الصريح بالحدود.}}
+\fbox{\parbox{0.92\textwidth}{\textbf{القرار:} الوثيقة صالحة كأساس لورقة نظرية. \textbf{مغلقة تعريفياً + تجريبياً على الحوض المحدود} و\textbf{مفتوحة برهانيًا} (البرهان الاستقرائي العام). جاهزة للنشر على Zenodo مع DOI، مع الاعتراف الصريح بالحدود.}}
 \end{center}
 
 \section{التعريفات}
 \begin{definition}
 ليكن $T: X \to X$ تحويلاً حتمياً، و $H$ جذراً تصل إليه كل المسارات في الحوض.
+\end{definition}
+\begin{definition}[أعضاء الحوض --- التعريف الصادق v9.1.0]
+لحوض محدود $P$:
+\begin{equation}
+\mathcal{M}(P) = \{ n \in [1,P] : \text{لا يوجد } m \in [1,P] \text{ بحيث } T(m)=n \}
+\end{equation}
+هؤلاء هم \textbf{أوراق حدود الحوض} (basin-boundary leaves)، وليسوا أوراق الرسم اللانهائي. على الرسم اللانهائي لا توجد أوراق أبداً، لأن $T(2n)=n$ لكل $n$. كل ادعاءات الوجود في هذه النظرية هي \textbf{نسبية للحوض}.
 \end{definition}
 \begin{center}
 \begin{tabular}{ll}
@@ -93,12 +106,12 @@ Conditional Barrier (Restricted) & مدعوم تجريبيًا بـ 200/200 DAG 
 الرمز & التعريف \\
 \midrule
 $P(m)$ & المسار الحتمي من $m$ إلى $H$ \\
-$d_H(x)$ & المسافة من $x$ إلى $H$، مقاسة على المسار الحتمي نفسه \\
+$d_H(x)$ & المسافة من $x$ إلى $H$، مقاسة على المسار الحتمي نفسه، لأي $x$ داخل الحوض أو خارجه \\
 $W_H(d)$ & عدد العقد عند المسافة $d$ \\
 $L$ & أول $d$ حيث $W_H(d) \ne 1$ \\
 $N_H$ & العنق: العقد الوحيدة في المستويات $0 \dots L-1$ \\
 $G_H$ & نهاية العنق: العقدة الوحيدة عند $d = L-1$ \\
-$\mathcal{M}$ & \textbf{مجموعة الأعضاء = الأوراق النهائية فقط في البنية نفسها} \\
+$\mathcal{M}$ & \textbf{مجموعة الأعضاء = أوراق حدود الحوض فقط، بالتعريف أعلاه} \\
 $M^*$ & أول التقاء لكل زوج $(a,b) \in \mathcal{M} \times \mathcal{M}$، بأصغر $i+j$ \\
 $M^*_{\mathrm{restricted}}$ & $\{ q \in M^* : \text{الزوج الذي أنتج } q \text{ مؤهل، أي } G_H \in P(a) \cap P(b) \}$ \\
 $V_{\mathrm{out}}$ & $V_{\mathrm{all}} - M^* - N_H$ \\
@@ -107,11 +120,12 @@ $k(v)$ & موضع $R(v)$ على مسار $v$ \\
 $S(v)$ & $d_H(v) - k(v) = d_H(R(v))$ \\
 مؤهل & الزوج $(a,b)$ مؤهل إذا $G_H \in P(a) \cap P(b)$ \\
 Conditional Barrier & الحاجز محقق لـ $v$ فقط إذا $G_H \in P(v)$، مع استخدام $M^*_{\mathrm{restricted}}$ \\
+Witness & أول التقاء لزوج مؤهل، و $R(v)$ هو أول Witness على مسار $v$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 \begin{center}
-\fbox{\parbox{0.92\textwidth}{\textbf{قاعدة المنهج (Code 35-A) --- الآن تعريف رسمي، لا ملاحظة:} $\mathcal{M}$ = الأوراق النهائية فقط. العقد الداخلية ليست أعضاء. إدخال العقد الداخلية في $\mathcal{M}$ يخفي حالات INDIRECT بدل أن يكشفها.}}
+\fbox{\parbox{0.92\textwidth}{\textbf{قاعدة المنهج (Code 35-A) --- الآن تعريف رسمي، لا ملاحظة:} $\mathcal{M}$ = أوراق حدود الحوض فقط. العقد الداخلية ليست أعضاء. إدخال العقد الداخلية في $\mathcal{M}$ يخفي حالات INDIRECT بدل أن يكشفها.}}
 \end{center}
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\textbf{شرطان صريحان لـ قانون الحاجز الأول (Code 39--40):} (1) \textbf{الشرط الشرطي:} $G_H \in P(v)$ --- القانون لا يُطبَّق على مسارات bypass. (2) \textbf{الشرط المقيد:} استخدام $M^*_{\mathrm{restricted}}$ بدلًا من $M^*$ الكلي --- لقاءات bypass المنخفضة لا تُلوّث الحاجز.}}
@@ -149,7 +163,7 @@ S(v) = d_H(v) - k(v) = d_H(R(v))
 \end{equation}
 \end{lemma}
 \begin{proof}
-صحيحة، بشرط أن يكون $k(v)$ موضع أول مستقبل على المسار، وأن تكون المسافات مقاسة على المسار الحتمي نفسه.
+صحيحة، بشرط أن يكون $k(v)$ موضع أول مستقبل على المسار، وأن تكون المسافات مقاسة على المسار الحتمي نفسه. \textbf{تنبيه Code 81:} يجب حساب $d_H(R)$ بدالة تحسب مسار أي $R$ عند الطلب، لا بقاموس مقصور على $[1,P]$. لأن $R$ قد يكون $> P$.
 \end{proof}
 \begin{theorem}[الهوية]
 \begin{equation}
@@ -302,6 +316,118 @@ Test D2 (200 bypass DAG) & \textbf{Conditional 200/200}، Selection 200/200، Id
 \fbox{\parbox{0.92\textwidth}{\textbf{ملاحظة على Code 40:} يبقى Neck Lemma في D2 مكتشفًا في 174/200 فقط، لأن المولد لا يضمن دائمًا إنتاج bypass حقيقي (سلسلة قصيرة جدًا). هذا خطأ في المولد، وليس في النظرية. الإصلاح المقترح: ضمان \texttt{depth >= L - d\_H(target) + 1} وإنتاج سلسلتين جانبيتين على الأقل. لكن \textbf{النتيجة الجوهرية --- Conditional Barrier 200/200 --- لا تتأثر بهذا}.}}
 \end{center}
 
+% =========================================================
+% قسم جديد v9.1.0: Code 51 — 61 — 81 — 91 — 101
+% =========================================================
+\section{الأكواد 51--101 --- إغلاق الوجود على الحوض}
+\subsection{Code 51 --- لمّة تصحيح الأعضاء}
+الاعتراض على Code 50 كان: \texttt{has\_pre} أضاف $T(n)$ بدون فحص $1 \le T(n) \le P_{\mathrm{MAX}}$. التصحيح يعيد الاختبار على الأعضاء المصححة.
+
+\begin{lemma}[لمّة Code 51]
+الفلترة إلى $[1,P]$ لا تغير $\mathcal{M}(P)$.
+\end{lemma}
+\begin{proof}
+العضوية تختبر $v \in [1,P]$ فقط. $v$ يساوي $T(n)$ ما لبعض $n$، إذا وفقط إذا يساوي $T(n)$ مع $T(n) \le P$، لأن أي $T(n) > P$ لا يمكن أن يساوي $v \le P$. إذن \textenglish{OLD = NEW}.
+\end{proof}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+البند & OLD (Code 50) & NEW (Code 51 مصحح) \\
+\midrule
+الأعضاء & 834 & 834 \\
+الفرق & \multicolumn{2}{c}{0} \\
+الأزواج & 347,361 & 347,361 \\
+$|M^*_{\mathrm{restricted}}|$ & 833 & 833 \\
+$V_{\mathrm{out}}$ عابر لـ $G_H$ & 1258 & 1258 \\
+مغطاة & 1258 & 1258 \\
+بلا مستقبل & 0 & 0 \\
+التغطية & 100.0\% & 100.0\% \\
+انتهاكات العمق $S<3$ & 0 & 0 \\
+الحكم & PASS & \textbf{PASS} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{الحكم:} الثغرة التعريفية \textbf{مغلقة}. نجاح Code 50 العددي صمد بعد التصحيح. النشر الآن مسموح بالصيغة: على الحوض المحدود $[1,2000]$، بأوراق حدود الحوض، الوجود + العمق متحققان.}}
+\end{center}
+
+\subsection{Code 61 --- Donkey-Proof Audit}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+السؤال & النتيجة \\
+\midrule
+Q1: هل كل $n$ يصل إلى 1؟ & YES --- 0 لم يصلوا \\
+Q2: هل كل $n$ عابر لـ 8 له مستقبل؟ & YES --- 1258 / 1258، بلا مستقبل = 0 \\
+Q3: هل كل مستقبل عميق؟ $S \ge 3$ & YES --- Shallow = 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+مثال: $n=27$، مساره 111 خطوة، يعبر 8، أول مستقبل $82$، $S(27)=110$.
+
+\subsection{Code 81 --- The Dignified Audit + اعتراف KeyError}
+\begin{theorem}[Basin Receiver Theorem، $P=2000$]
+مع $H=1$، $G_H=8$، $L=4$: (أ) كل $n \in [1,P]$ يصل إلى $H$. (ب) كل $v$ خارج العنق وعابر لـ $G_H$ له مستقبل. (ج) كل مستقبل يحقق $S(v) \ge 3$.
+\end{theorem}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{اعتراف Code 81:} الكود خزن \texttt{paths} فقط لـ $[1,2000]$، ثم طلب \texttt{paths[R]} مع $R$ قد يكون $>2000$ (مثال: 2002)، فانهار بـ \textenglish{KeyError: 2002}. المبرهنة لم تفشل. التخزين هو الذي فشل. الإصلاح: حساب $d_H(R)$ بدالة تحسب مسار أي $R$ عند الطلب، لا بقاموس مقصور على $[1,P]$.}}
+\end{center}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+البند & النتيجة بعد الإصلاح \\
+\midrule
+الأعضاء & 834 \\
+الأزواج كلها & 347,361 \\
+$|$Witness$|$ & 833 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Code 91 --- Black Mountain Audit، $P=5000$}
+إصلاح Code 81: \texttt{get\_path(n)} يحسب أي $n$ عند الطلب، داخل الحوض أو خارجه. لا \textenglish{KeyError} ممكن.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+البند & النتيجة \\
+\midrule
+الحوض & 5000 \\
+الأعضاء & 2084 \\
+الأزواج كلها & 2,170,486 \\
+$|$Witness$|$ & 2083 \\
+Witness خارج الحوض $>5000$ & 232 \\
+أول 20 خارج: 5008، 5026، 5032، 5044، 5062، ... & --- \\
+\texttt{get\_path(2002)} & طول 143، ينتهي عند 1، loop = False \\
+(a) الوصول إلى $H$ & tested 5000، failed 0 --- \textbf{PASS} \\
+(b) وجود المستقبل & tested 4996، failed 0 --- \textbf{PASS} \\
+(c) عمق المستقبل & failed 0 --- \textbf{PASS} \\
+مدى $S$ & $[4, 214]$، العتبة 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+أمثلة سيسأل عنها الجبل الأسود: $27: R=82, S=110, pair=(2526,3456)$، $97: R=292, S=117$، $871: R=2614, S=177$، $4999: R=4999, S=90$. $1$ و $8$: بلا مستقبل (عنق).
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{الحكم:} Code 91 \textbf{CLOSED}. لا يخفي خطأ Code 81. يعترف به، يصلحه، ويمرر على حوض أكبر. من وجد مثالاً مضاداً، فليطبعه. لن نهرب.}}
+\end{center}
+
+\subsection{Code 101 --- Alaska Audit: Fast, Light, Final}
+ما زاد عن حده انقلب ضده. لذلك: حوض شامل صغير + اختبار خفيف بعيد + رقم واحد باليد. لا أكواد بعد هذا.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+الجزء & الاختبار & النتيجة \\
+\midrule
+Part 1 --- حوض شامل & $P=2000$، شامل & \textbf{PASS} --- Members 834، Witness 833، Witness برا الحوض 95، (a)(b)(c) 0 فشل \\
+Part 2 --- ألاسكا & 100 رقم عشوائي حتى $10^{12}$، بدون أزواج & \textbf{PASS} --- PASS 100، FAIL 0، UNCOVERED 0 \\
+Part 3 --- البرتغال & $n=27$ باليد & \textbf{PASS} --- طول المسار 111، $R=82$، $S=110$، pair=(1028,1728) \\
+الزمن & --- & 5.6 ثانية --- بدون رفاس، بدون طفح \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{الحكم النهائي للأكواد:} Code 101 \textbf{CLOSED}. الاجتماع التالي ليس كوداً. هو \textbf{النشر}. لا تكتب Code 102 لتقنع دولة زيادة. النظرية هي ضيفة الشرف. الأكواد كانت الطريق فقط.}}
+\end{center}
+
 \section{النتائج}
 \subsection{توضيح البروتوكولين --- ليس خطأ}
 \begin{center}
@@ -433,14 +559,11 @@ Violations & \textbf{0} \\
 \fbox{\parbox{0.92\textwidth}{\textbf{الحكم:} العقدة المنخفضة ليست ممنوعة من الوجود. توجد آلية اختيار تمنعها من أن تكون أول ملتقى لزوج يمر عضواه بعقدة العنق الأخيرة. \textbf{والشرط ليس اختياريًا --- Code 40 يُثبت أن Conditional Barrier صمدت 200/200 DAG عشوائي.}}}
 \end{center}
 
-% =========================================================
-% قسم جديد: إعادة الإنتاج
-% =========================================================
 \section{إعادة الإنتاج}
 لضمان قابلية إعادة الإنتاج العلمي الكاملة، جميع البيانات والخوارزميات وبيئات الاختبار موثقة علناً ويمكن الوصول إليها.
 
 \subsection{إعداد البيئة}
-جميع الأكواد (Code 27 حتى Code 40) مكتوبة بلغة \textenglish{Python 3.10+} وتحتاج المكتبة القياسية فقط. لا توجد تبعيات خارجية (مثل \textenglish{NumPy} أو \textenglish{SciPy}) لضمان التوافق طويل الأمد. يمكن تشغيل التحققات على أي معالج قياسي.
+جميع الأكواد (Code 27 حتى Code 101) مكتوبة بلغة \textenglish{Python 3.10+} وتحتاج المكتبة القياسية فقط. لا توجد تبعيات خارجية (مثل \textenglish{NumPy} أو \textenglish{SciPy}) لضمان التوافق طويل الأمد. يمكن تشغيل التحققات على أي معالج قياسي.
 
 \begin{lstlisting}[language=Python]
 # Python المطلوب
@@ -449,44 +572,48 @@ python >= 3.10
 \end{lstlisting}
 
 \subsection{مستودع الأكواد}
-الكود الكامل لكل الأكواد الأربعين، بما في ذلك مولدات fuzzing للـ DAGs (Code 38--40) ومدققات كولاتز (Code 30--33)، متوفر على:
-
+الكود الكامل متوفر على:
 \begin{itemize}
-    \item \textbf{مستودع GitHub:} \textenglish{\href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}{github.com/Jabri-web/Jabri_Checkout}} (الإصدار v9.0.0)
-    \item \textbf{أرشيف Zenodo:} \textenglish{\href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}}
-    \item \textbf{دفاتر Google Colab:} روابط عامة لـ Code 36--40 متوفرة في ملف \textenglish{README.md} في المستودع.
+    \item \textbf{صفحة النشر v9.1.0:} \textenglish{\href{https://github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}{github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}}
+    \item \textbf{الريبو:} \textenglish{\href{https://github.com/Jabri-web/jabri62018.github.io}{github.com/Jabri-web/jabri62018.github.io}}
+    \item \textbf{سجل زينودو v9.1.0:} \textenglish{\href{https://zenodo.org/records/24733787}{zenodo.org/records/24733787}}
+    \item \textbf{DOI v9.1.0:} \textenglish{\href{https://doi.org/10.5281/zenodo.24733787}{doi.org/10.5281/zenodo.24733787}}
+    \item \textbf{الأرشيف القديم v9.0.0 (محفوظ):} \textenglish{\href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}}
+    \item \textbf{دفاتر Google Colab:} روابط عامة لـ Code 36--40 و Code 81--101 متوفرة في ملف \textenglish{README.md} في المستودع.
 \end{itemize}
 
 \subsection{كيفية إعادة إنتاج النتائج}
-لإعادة إنتاج النتائج التجريبية (3,500+ حالة، 0 انتهاكات)، اتبع هذه الخطوات:
-
 \begin{enumerate}
-    \item استنساخ المستودع: \texttt{git clone https://github.com/Jabri-web/Jabri_Checkout.git}
+    \item استنساخ المستودع: \texttt{git clone https://github.com/Jabri-web/jabri62018.github.io.git}
     \item الانتقال إلى مجلد \texttt{/oe/codes}.
     \item تشغيل حزمة الفحص الأساسية: \texttt{python code40\_fuzzing.py}
+    \item تشغيل التدقيق النهائي: \texttt{python code101\_alaska.py}
     \item تحقق أن المخرجات تطابق الملخص المتوقع التالي:
 \end{enumerate}
 
 \begin{lstlisting}[language=bash]
-# المخرجات المتوقعة من Code 40 (الإغلاق التجريبي النهائي)
+# Code 40
 === Test D1 --- Fuzzing CLEAN ===
 [Fuzz CLEAN] Passed: 200/200, Low losers: 3000/3000
 === Test D2 --- Fuzzing BYPASS ===
 [Fuzz BYPASS] Neck caught: 174/200
 [Fuzz BYPASS] Conditional (Restricted) passed: 200/200
-[Fuzz BYPASS] Selection passed: 200/200
-[Fuzz BYPASS] Identity passed: 200/200
+# Code 101
+PART 1 — Exhaustive basin P=2000: PASS
+PART 2 — Alaska 100 up to 10^12: PASS=100, FAIL=0
+PART 3 — Portugal n=27: R=82, S=110, PASS
+CODE 101: CLOSED, Time: 5.6 seconds
 \end{lstlisting}
 
 \subsection{توليد البذور العشوائية}
-لإعادة إنتاج مطابقة بتاً بتاً لنتائج الفحص العشوائي (Code 38--40)، يستخدم مولد الأرقام العشوائية حلقة بذور ثابتة (\texttt{seed = 0} إلى \texttt{199}). منطق المولد معرّف في \texttt{random\_dag\_clean(seed)} و \texttt{random\_dag\_bypass(seed)}.
+لإعادة إنتاج مطابقة بتاً بتاً لنتائج الفحص العشوائي (Code 38--40)، يستخدم مولد الأرقام العشوائية حلقة بذور ثابتة (\texttt{seed = 0} إلى \texttt{199}). منطق المولد معرّف في \texttt{random\_dag\_clean(seed)} و \texttt{random\_dag\_bypass(seed)}. ألاسكا في Code 101 تستخدم \texttt{random.Random(101)}.
 
 \begin{center}
-\fbox{\parbox{0.92\textwidth}{\textbf{ملاحظة على خطأ مولد Code 40:} كما ذُكر في القسم 5، مولد bypass في Code 40 ما زال يُنتج سلاسل قصيرة (اكتشاف 174/200 بدل 200/200). هذا خطأ معروف في مولد الاختبار، وليس انتهاكاً للنظرية. إصلاح المولد ليضمن \texttt{depth >= L - target\_d + 1} سيعطي 200/200 دون أن يؤثر على نتيجة Conditional Barrier (وهي أصلاً 200/200).}}
+\fbox{\parbox{0.92\textwidth}{\textbf{ملاحظة على خطأ مولد Code 40:} مولد bypass في Code 40 ما زال يُنتج سلاسل قصيرة (اكتشاف 174/200 بدل 200/200). هذا خطأ معروف في مولد الاختبار، وليس انتهاكاً للنظرية. إصلاح المولد ليضمن \texttt{depth >= L - target\_d + 1} سيعطي 200/200 دون أن يؤثر على نتيجة Conditional Barrier (وهي أصلاً 200/200).}}
 \end{center}
-% =========================================================
-% نهاية قسم إعادة الإنتاج
-% =========================================================
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{ملاحظة على خطأ Code 81:} خزن \texttt{paths} فقط لـ $[1,2000]$ سبب \textenglish{KeyError: 2002}. الإصلاح في Code 91 و Code 101: حساب مسار أي $R$ عند الطلب. هذا الاعتراف يبقى في الورقة، لأنه جزء من الأمانة العلمية.}}
+\end{center}
 
 \section{ما بقي مفتوحاً}
 \begin{center}
@@ -500,24 +627,29 @@ python >= 3.10
 قانون الحاجز الأول (Conditional) & \textbf{مُغلق} --- Externality + Selection + Neck + شرطان صريحان \\
 قانون المستقبل & \textbf{تابع} للحاجز \\
 Conditional Barrier على DAGs & \textbf{مدعوم تجريبيًا بـ 200/200} (Code 40) \\
+الوجود + العمق على الحوض & \textbf{مغلق} --- Code 51 + 61 + 81 + 91 + 101 \\
 \textbf{البرهان الاستقرائي العام} & \textbf{مفتوح} --- يحتاج برهاناً رياضياً على كل DAG \\
 Type B $= 0$ & \textbf{مفتوح} \\
+كولاتز على كل N & \textbf{غير مدعى} في هذه الورقة \\
 \bottomrule
 \end{tabular}
 \end{center}
 \begin{center}
-\fbox{\parbox{0.92\textwidth}{\textbf{الخلاصة:} النظرية \textbf{مغلقة تجريبيًا} (3,500+ حالة، 0 انتهاكات) و\textbf{مفتوحة برهانيًا} (البرهان الاستقرائي العام). هذا وضع علمي سليم --- قابل للنشر على Zenodo مع DOI، مع الاعتراف الصريح بالحدود.}}
+\fbox{\parbox{0.92\textwidth}{\textbf{الخلاصة:} النظرية \textbf{مغلقة تعريفياً + تجريبياً على الحوض المحدود} و\textbf{مفتوحة برهانيًا} (البرهان الاستقرائي العام). هذا وضع علمي سليم --- قابل للنشر على Zenodo مع DOI، مع الاعتراف الصريح بالحدود. ما ازداد عن حده انقلب ضده --- فقف هنا، وانشر.}}
 \end{center}
 
-% ===== التوقيع — مسحوب من oe.tex =====
 \vspace{1cm}
 \begin{center}
 \rule{0.8\textwidth}{0.4pt} \\ \small \textbf{م/ عبدالله محمد ناصر الجبري} \\ \small صنعاء - الجمهورية اليمنية | \textenglish{jabri62018@gmail.com} | \textenglish{ORCID: 0009-0003-3319-3822} \\ \small \textenglish{jabri-com.vercel.app} | \textenglish{@jabri2025} \\ \small \textenglish{Sinbad Unified Theory: Z + C + A = 1} \\ \small \textenglish{© 2026 Abdulla Mohammed Nasser Al-Jabri — All Rights Reserved} \\ \small الزوجي والفردي --- OE --- \today
 \end{center}
 \section{المراجع}
 \begin{thebibliography}{9}
-\bibitem{github-v900} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri's Odd-Even Number Theory --- OE v9.0.0}}. \textenglish{GitHub Release v9.0.0, Jabri\_Checkout}. \textenglish{\href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}{github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}}
-\bibitem{zenodo-v900} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri's Odd-Even Number Theory --- OE v9.0.0}}. \textenglish{Zenodo Record 24729703}. \textenglish{\href{https://zenodo.org/records/24729703}{zenodo.org/records/24729703}}
-\bibitem{doi-v900} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri's Odd-Even Number Theory --- OE v9.0.0}}. \textenglish{DOI: \href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}}
+\bibitem{github-v910} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri's Odd-Even Number Theory --- OE v9.1.0}}. \textenglish{GitHub Release v9.1.0, Jabri\_Checkout}. \textenglish{\href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.1.0}{github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.1.0}}
+\bibitem{zenodo-v910} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri's Odd-Even Number Theory --- OE v9.1.0}}. \textenglish{Zenodo Record 24729703}. \textenglish{\href{https://zenodo.org/records/24729703}{zenodo.org/records/24729703}}
+\bibitem{doi-v910} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri's Odd-Even Number Theory --- OE v9.1.0}}. \textenglish{DOI: \href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}}
+\bibitem{github-v910-new} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri Odd-Even Number Theory --- OE v9.1.0}}. \textenglish{GitHub Release v9.1.0, jabri62018.github.io}. \textenglish{\href{https://github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}{github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}}
+\bibitem{github-repo-v910} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri Odd-Even Number Theory --- OE v9.1.0}}. \textenglish{GitHub Repository}. \textenglish{\href{https://github.com/Jabri-web/jabri62018.github.io}{github.com/Jabri-web/jabri62018.github.io}}
+\bibitem{zenodo-v910-new} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri Odd-Even Number Theory --- OE v9.1.0}}. \textenglish{Zenodo Record 24733787}. \textenglish{\href{https://zenodo.org/records/24733787}{zenodo.org/records/24733787}}
+\bibitem{doi-v910-new} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri Odd-Even Number Theory --- OE v9.1.0}}. \textenglish{DOI: \href{https://doi.org/10.5281/zenodo.24733787}{doi.org/10.5281/zenodo.24733787}}
 \end{thebibliography}
 \end{document}
