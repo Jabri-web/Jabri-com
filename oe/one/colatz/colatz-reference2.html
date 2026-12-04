@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="وثيقة بحثية مرجعية لبنية شجرة كولاتز العكسية، ونتائج Code118 وCode121 وCode122-B وCode123-B وCode124.">
+<title>البنية العكسية لشجرة كولاتز — الوثيقة المرجعية</title>
+<link rel="canonical" href="https://jabri-com.vercel.app/oe/one/colatz/colatz-reference2.html">
+<style>
+:root{--ink:#18202b;--muted:#536171;--line:#cbd3dc;--paper:#fff;--soft:#f4f6f8;--blue:#eaf1f8;--gold:#8a651b;--warn:#fff5df}
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f4;color:var(--ink);font-family:"Noto Naskh Arabic","Amiri",Tahoma,Arial,sans-serif;line-height:1.85}
+main{max-width:1080px;margin:28px auto;padding:52px 64px;background:var(--paper);box-shadow:0 4px 24px #17202b12}
+header{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:30px}
+.kicker{color:var(--muted);font-size:.92rem;letter-spacing:.02em}
+h1{font-size:2.15rem;line-height:1.4;margin:.35em 0}
+h2{font-size:1.45rem;margin:2.1em 0 .65em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+h3{font-size:1.12rem;margin:1.5em 0 .4em}
+p{margin:.55em 0 1em}
+ul,ol{padding-right:1.5em}
+li{margin:.25em 0}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 24px;color:var(--muted);font-size:.93rem}
+.note,.caution{padding:14px 18px;margin:16px 0;border-right:4px solid #526f8c;background:var(--blue)}
+.caution{border-right-color:var(--gold);background:var(--warn)}
+.ltr{direction:ltr;text-align:left;unicode-bidi:embed}
+.formula{direction:ltr;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:1.06rem;background:var(--soft);padding:13px;margin:12px 0;border:1px solid var(--line);overflow-x:auto}
+pre,code{font-family:Consolas,"Liberation Mono",monospace;direction:ltr;text-align:left;unicode-bidi:embed}
+pre{background:#151b23;color:#f1f4f7;padding:16px;border-radius:5px;overflow-x:auto;line-height:1.55;font-size:.88rem;white-space:pre}
+code{font-size:.92em}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:.91rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:center;vertical-align:middle}
+th{background:var(--soft);font-weight:700}
+.small{font-size:.88rem;color:var(--muted)}
+.status{font-weight:700}
+.open{color:#805b16}
+.proved{color:#245b3d}
+section{break-inside:avoid}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:14px;color:var(--muted);font-size:.85rem}
+@media(max-width:760px){main{margin:0;padding:24px 17px;box-shadow:none}.meta{grid-template-columns:1fr}h1{font-size:1.7rem}table{font-size:.8rem}th,td{padding:6px 5px}}
+@media print{body{background:#fff}main{margin:0;max-width:none;padding:18mm;box-shadow:none}a{color:inherit;text-decoration:none}h2,h3{break-after:avoid}table,pre,.note,.caution{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">وثيقة بحثية مرجعية | نظرية الزوجي والفردي (OE) — البنية العكسية</div>
+<h1>البنية الهرمية لشجرة كولاتز العكسية</h1>
+<p><strong>الأحواض، وأزواج الالتقاء، والحدود الدنيا لحجم الحوض</strong></p>
+<div class="meta">
+<div><strong>المعرّف:</strong> colatz-general4</div>
+<div><strong>التاريخ:</strong> 3 ديسمبر 2026</div>
+<div><strong>المؤلف:</strong> Eng. Abdulla Mohammed Nasser Al-Jabri</div>
+<div><strong>الصفة:</strong> باحث مستقل</div>
+<div><strong>الموقع:</strong> Sana’a, Yemen</div>
+<div><strong>الملف المرجعي:</strong> <code>/oe/one/colatz/colatz-general4.html</code></div>
+</div>
+</header>
+
+<section>
+<h2>الملخص</h2>
+<p>تدرس هذه الوثيقة الشجرة العكسية للتحويل الكلاسيكي لكولاتز، مع التركيز على أحواض العقد 5 و16 و40، وعلى نمو أحجام الأحواض المحدودة بالعمق، وعدد أزواج المسارات التي يكون التقاءها الأدنى عند عقدة معينة. وتجمع الوثيقة النتائج البنيوية والتحقق العددي المرتبط بالأكواد Code118 وCode121 وCode122-B وCode123-B وCode124، مع الفصل الصريح بين البرهان الرياضي، والهوية المعتمدة على تعريفات التنفيذ، والملاحظة العددية.</p>
+<p>تتضمن النتيجة البنّاءة الأساسية عائلة لا نهائية من السلاسل المتباينة داخل حوض 5، وتنتج منها حدود دنيا تربيعية لحجم الحوض عند العمق D. ويثبت Code123 هوية الفرق بين حوضي 5 و40. أما نتائج ترتيب عقد الالتقاء وتوازن فروعها، فهي نتائج عددية ضمن الأعماق المختبرة ولا تُعامل بوصفها قوانين عامة.</p>
+</section>
+
+<section>
+<h2>1. التعريفات والاصطلاحات</h2>
+<h3>1.1 تحويل كولاتز الأمامي</h3>
+<div class="formula">T(n) = n/2, if n ≡ 0 (mod 2); &nbsp;&nbsp; T(n) = 3n + 1, if n ≡ 1 (mod 2).</div>
+<p>يُعرّف التحويل على الأعداد الصحيحة الموجبة. وتُبنى الشجرة العكسية انطلاقاً من الجذر 1، بحيث تكون العقدة x ابناً للعقدة y إذا وفقط إذا كان T(x)=y.</p>
+<h3>1.2 السوابق العكسية</h3>
+<p>لكل عقدة موجبة y يوجد دائماً السابق الزوجي 2y. ويوجد سابق فردي موجب إضافي إذا وفقط إذا كان y ≡ 4 (mod 6)، وعندئذ يكون هذا السابق:</p>
+<div class="formula">x = (y − 1)/3.</div>
+<p>شرط التطابق يضمن أن x عدداً صحيحاً فردياً؛ ويُشترط كذلك x ≥ 1.</p>
+<h3>1.3 العمق والحوض المحدود</h3>
+<p>عمق العقدة هو عدد الحواف في مسارها الفريد إلى الجذر 1. ولعدد صحيح موجب D، نرمز إلى الشجرة المقتطعة عند العمق D بالرمز 𝒯<sub>D</sub>. ويُعرّف حوض العقدة m في هذه الشجرة بأنه مجموعة m وجميع أحفادها في اتجاه الصعود العكسي، ضمن 𝒯<sub>D</sub>. نرمز إلى حجمه بـ s<sub>D</sub>(m).</p>
+<div class="caution"><strong>اصطلاح أساسي:</strong> في هذا المستند، ما لم يُذكر خلاف ذلك، يشير s<sub>D</sub>(m) إلى عدد العقد في الحوض المقتطع عند العمق العالمي D، لا إلى شجرة فرعية أُعيد ضبط عمقها محلياً عند m. هذا التمييز ضروري عند مقارنة أحجام الأحواض الواقعة على المسار نفسه.</div>
+<h3>1.4 أعماق العقد المرجعية</h3>
+<p>أعماق العقد المستخدمة في لمّة المصالحة هي: depth(5)=5، وdepth(3)=7، وdepth(40)=8. لذلك فإن هوية الفرق s<sub>D</sub>(5) − s<sub>D</sub>(40) = D − 3 معرّفة لكل D ≥ 8، لأن العقدة 40 لا توجد في الشجرة عند D=7. أما صيغة s<sub>D</sub>(3)=D−6 وحدها فتبدأ من D ≥ 7.</p>
+<h3>1.5 بنية الشجرة</h3>
+<p>بما أن T دالة، فإن لكل عقدة موجبة أباً أمامياً واحداً. لذلك تكون الشجرة العكسية، إذا أُزيل تكرار العقد، شجرة جذرية؛ ولا يجوز أن تُسجّل العقدة نفسها تحت أبوين مختلفين.</p>
+</section>
+
+<section>
+<h2>2. Code118 — أزواج الالتقاء وبنية التوازن</h2>
+<h3>2.1 تعريف أزواج الالتقاء</h3>
+<p>لتكن m عقدة لها ابنان عكسيان، ولتكن أحجام الحوضين الواقعين تحت هذين الابنين هي a وb. عدد الأزواج غير المرتبة من العقد التي يكون التقاء مساريها الأدنى عند m، مع السماح بأن تكون إحدى العقدتين هي m نفسها، هو:</p>
+<div class="formula">M(m) = ab + a + b = (a + 1)(b + 1) − 1.</div>
+<p>الحد ab يعدّ الأزواج التي تقع عناصرها في فرعين مختلفين. والحدان a وb يعدّان الأزواج التي تتكون من m وعقدة واحدة من أحد الفرعين. لا تدخل أزواج العقد الواقعة داخل الفرع نفسه في M(m)، لأن التقاءها الأدنى يقع أسفل m.</p>
+<h3>2.2 كفاءة التوازن</h3>
+<p>إذا كان حجم الحوض عند m هو s(m)=1+a+b، تُعرّف كمية الكفاءة المستخدمة في Code118 كما يأتي:</p>
+<div class="formula">eff(m) = ab / (1 + a + b)².</div>
+<p>هذه الكمية لا تتجاوز 1/4، لأن ab ≤ ((a+b)/2)² ≤ (1+a+b)²/4. ويقترب الحد الأعلى عندما يتقارب حجما الفرعين ويصبح مجموعهما كبيراً مقارنة بالواحد.</p>
+<h3>2.3 الكميات المقارنة</h3>
+<div class="formula">R<sub>D</sub> = M<sub>D</sub>(16) / M<sub>D</sub>(40)</div>
+<div class="formula">B<sub>D</sub>(16) = s<sub>D</sub>(32) / s<sub>D</sub>(5), &nbsp;&nbsp; B<sub>D</sub>(40) = s<sub>D</sub>(80) / s<sub>D</sub>(13).</div>
+<p>تعكس B<sub>D</sub> مدى تقارب حجمي الفرعين عند كل من 16 و40. ويجب عدم الخلط بين هذه النسبة وبين eff، فهما مقياسان مختلفان.</p>
+<h3>2.4 النتائج العددية المبلّغ عنها</h3>
+<p>الجدول التالي يسجل القيم المنقولة من تشغيل Code118 للأعماق المحددة. وهي نتائج عددية محدودة وليست برهاناً على سلوك حدّي.</p>
+<table>
+<thead><tr><th>D</th><th>N</th><th>M(16)</th><th>M(40)</th><th>M(16)/M(40)</th><th>رتبة 16</th><th>حصة 16</th><th>eff(16)</th><th>eff(40)</th></tr></thead>
+<tbody>
+<tr><td>18</td><td>212</td><td>10,913</td><td>2,079</td><td>5.249</td><td>1</td><td>48.79%</td><td>0.2475</td><td>0.2402</td></tr>
+<tr><td>20</td><td>342</td><td>28,709</td><td>6,071</td><td>4.729</td><td>1</td><td>49.23%</td><td>0.2483</td><td>0.2431</td></tr>
+<tr><td>22</td><td>546</td><td>73,681</td><td>16,444</td><td>4.481</td><td>1</td><td>49.52%</td><td>0.2490</td><td>0.2451</td></tr>
+<tr><td>24</td><td>868</td><td>186,983</td><td>43,615</td><td>4.287</td><td>1</td><td>49.69%</td><td>0.2493</td><td>0.2461</td></tr>
+<tr><td>26</td><td>1,382</td><td>475,169</td><td>115,124</td><td>4.127</td><td>1</td><td>49.79%</td><td>0.2495</td><td>0.2468</td></tr>
+<tr><td>28</td><td>2,208</td><td>1,214,999</td><td>299,583</td><td>4.056</td><td>1</td><td>49.87%</td><td>0.2497</td><td>0.2471</td></tr>
+<tr><td>30</td><td>3,518</td><td>3,087,545</td><td>773,127</td><td>3.994</td><td>1</td><td>49.91%</td><td>0.2498</td><td>0.2476</td></tr>
+<tr><td>32</td><td>5,618</td><td>7,879,085</td><td>1,992,899</td><td>3.954</td><td>1</td><td>49.94%</td><td>0.2498</td><td>0.2481</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>D</th><th>s(32)</th><th>s(5)</th><th>s(80)</th><th>s(13)</th><th>توازن 16</th><th>توازن 40</th></tr></thead>
+<tbody>
+<tr><td>26</td><td>673</td><td>704</td><td>374</td><td>306</td><td>95.6%</td><td>81.8%</td></tr>
+<tr><td>28</td><td>1,079</td><td>1,124</td><td>603</td><td>495</td><td>96.0%</td><td>82.1%</td></tr>
+<tr><td>30</td><td>1,721</td><td>1,792</td><td>963</td><td>801</td><td>96.0%</td><td>83.2%</td></tr>
+<tr><td>32</td><td>2,752</td><td>2,861</td><td>1,532</td><td>1,299</td><td>96.2%</td><td>84.8%</td></tr>
+</tbody>
+</table>
+<h3>2.5 القراءة المسموح بها</h3>
+<ul>
+<li>في الأعماق الثمانية المعروضة، احتلت العقدة 16 المرتبة الأولى وفق قيمة M.</li>
+<li>انخفضت النسبة M(16)/M(40) في نقاط الاختبار من 5.249 إلى 3.954.</li>
+<li>اقترب مقياس التوازن للفرعين عند 16 من 1 أكثر من نظيره عند 40 في القيم المعروضة.</li>
+<li>لا تثبت هذه البيانات أن النسبة تتقارب إلى 4، ولا تثبت بقاء 16 في المرتبة الأولى عند جميع الأعماق.</li>
+</ul>
+<div class="caution"><strong>حد الاستدلال:</strong> نجاح assertions أو ظهور عبارة DEEP AUDIT: PASSED يثبت أن الاختبارات البرمجية المحددة لم ترصد مخالفة ضمن مدخلاتها. ولا يثبت بمفرده قانوناً رياضياً عاماً.</div>
+<h3>2.6 العلاقة بين العقد 5 و16 و40</h3>
+<div class="formula">40 → 20 → 10 → 5 → 16 → 8 → 4 → 2 → 1</div>
+<p>السهم هنا يتبع التحويل الأمامي T. وفي الشجرة العكسية تكون العلاقة معكوسة: 16 تقع أعلى 5 في اتجاه الأب، بينما 40 تقع ضمن حوض 5. لذلك فالمقارنة بين 16 و40 ليست مقارنة بين حوضين منفصلين.</p>
+</section>
+
+<section>
+<h2>3. Code121 — عدم محدودية حوض 5</h2>
+<h3>3.1 عائلة لا نهائية</h3>
+<p>لكل عدد صحيح k ≥ 0، عرّف:</p>
+<div class="formula">n<sub>k</sub> = 5 · 2<sup>k</sup>.</div>
+<p>بما أن n<sub>k</sub> زوجي لكل k ≥ 1، فإن تطبيق T للقسمة على 2 عدد k من المرات يعطي:</p>
+<div class="formula">T<sup>k</sup>(5 · 2<sup>k</sup>) = 5.</div>
+<p>والأعداد n<sub>k</sub> مختلفة مثنى مثنى. ومن ثم يحتوي حوض 5 على عدد لا نهائي من العقد.</p>
+<h3>3.2 حد أدنى خطي</h3>
+<p>عمق 5 في الشجرة الجذرية هو 5، وعمق 5·2<sup>k</sup> هو 5+k. لذلك، لكل D ≥ 5، تنتمي العقد المقابلة للقيم 0 ≤ k ≤ D−5 إلى الحوض المقتطع عند العمق D. وبذلك:</p>
+<div class="formula">s<sub>D</sub>(5) ≥ D − 4.</div>
+<p>ينتج مباشرة:</p>
+<div class="formula">lim<sub>D→∞</sub> s<sub>D</sub>(5) = ∞.</div>
+<p>هذه نتيجة برهانية مستقلة عن أي تشغيل حاسوبي.</p>
+<h3>3.3 بيانات عددية مبلّغ عنها</h3>
+<table>
+<thead><tr><th>D</th><th>s<sub>D</sub>(5)</th><th>D−4</th><th>s<sub>D</sub>(5)/D</th></tr></thead>
+<tbody>
+<tr><td>18</td><td>106</td><td>14</td><td>5.9</td></tr>
+<tr><td>20</td><td>173</td><td>16</td><td>8.7</td></tr>
+<tr><td>24</td><td>440</td><td>20</td><td>18.3</td></tr>
+<tr><td>28</td><td>1,124</td><td>24</td><td>40.1</td></tr>
+<tr><td>32</td><td>2,861</td><td>28</td><td>89.4</td></tr>
+<tr><td>36</td><td>7,303</td><td>32</td><td>202.9</td></tr>
+</tbody>
+</table>
+<p>هذه القيم العددية لا تثبت وحدها أن s<sub>D</sub>(5)/D يتجه إلى اللانهاية؛ إثبات النمو فوق الخطي يحتاج إلى حجة مستقلة. ويُقدّم Code122-B في القسم التالي حداً أدنى تربيعياً.</p>
+</section>
+
+<section>
+<h2>4. Code122-B — حد تربيعي أدنى لحوض 5</h2>
+<p><strong>العنوان البحثي:</strong> Quadratic Lower Bound for the Basin of 5 — Constructive Disjoint-Family Proof.</p>
+<p><strong>الحالة:</strong> برهان بنائي للحد الأدنى، مع تحقق عددي داعم.</p>
+<h3>4.1 إنشاء العائلة</h3>
+<p>لكل عدد صحيح t ≥ 0، عرّف:</p>
+<div class="formula">A<sub>t</sub> = 40 · 4<sup>t</sup>, &nbsp;&nbsp; P<sub>t</sub> = (A<sub>t</sub> − 1)/3.</div>
+<p>العدد A<sub>t</sub> زوجي، والعدد P<sub>t</sub> فردي موجب. كما أن:</p>
+<div class="formula">T(P<sub>t</sub>) = 3P<sub>t</sub> + 1 = A<sub>t</sub>.</div>
+<p>وبما أن A<sub>t</sub>=40·2<sup>2t</sup>، فإن تطبيق القسمة على 2 عدد 2t من المرات يصل إلى 40، ثم:</p>
+<div class="formula">P<sub>t</sub> → A<sub>t</sub> → ··· → 40 → 20 → 10 → 5.</div>
+<p>وعليه فإن P<sub>t</sub> يقع في حوض 5، وعمقه هو:</p>
+<div class="formula">depth(P<sub>t</sub>) = 9 + 2t.</div>
+<p>ولكل t، عرّف السلسلة:</p>
+<div class="formula">C<sub>t</sub> = {P<sub>t</sub> · 2<sup>s</sup> : s ≥ 0}.</div>
+<p>كل عنصر في C<sub>t</sub> ينتمي إلى حوض 5، وعمقه 9+2t+s.</p>
+<h3>4.2 برهان انفصال السلاسل</h3>
+<p>افترض أن:</p>
+<div class="formula">P<sub>t</sub> · 2<sup>s</sup> = P<sub>u</sub> · 2<sup>v</sup>.</div>
+<p>بما أن P<sub>t</sub> وP<sub>u</sub> فرديان، فإن فرادة التحليل إلى الجزء الفردي وقوة العدد 2 تعطي s=v ثم P<sub>t</sub>=P<sub>u</sub>. ومن تعريف P<sub>t</sub> ينتج 40·4<sup>t</sup>=40·4<sup>u</sup>، ومنه t=u. لذلك يكون التطبيق (t,s) ↦ P<sub>t</sub>·2<sup>s</sup> حقنياً، والسلاسل C<sub>t</sub> متباينة زوجياً.</p>
+<p>هذا هو مبرر جمع أحجام السلاسل دون تداخل. أما استخدام set في البرنامج فيمثل تحققاً حسابياً إضافياً ولا يحل محل البرهان.</p>
+<h3>4.3 اشتقاق الحد الأدنى</h3>
+<p>لكي تقع العقدة P<sub>t</sub>·2<sup>s</sup> ضمن العمق D، يجب أن يتحقق:</p>
+<div class="formula">9 + 2t + s ≤ D.</div>
+<p>عرّف:</p>
+<div class="formula">q = ⌊(D − 9)/2⌋.</div>
+<p>لكل t من 0 إلى q، يوجد بالضبط D−8−2t اختياراً مسموحاً لـs، أي s=0,…,D−9−2t. وبما أن العائلات متباينة، فإن مجموع هذه الأعداد يعطي حداً أدنى لحجم الحوض:</p>
+<div class="formula">L<sub>D</sub> = Σ<sub>t=0</sub><sup>q</sup> (D − 8 − 2t)<br>= (q+1)(D − 8 − q).</div>
+<p>ومن ثم:</p>
+<div class="formula">s<sub>D</sub>(5) ≥ L<sub>D</sub> = D²/4 + O(D), &nbsp;&nbsp; D → ∞.</div>
+<p>والصياغة الدقيقة هي أن L<sub>D</sub> حد أدنى صريح، وليس مساواة لحجم الحوض نفسه.</p>
+<h3>4.4 التحقق العددي المبلّغ عنه</h3>
+<table>
+<thead><tr><th>D</th><th>q</th><th>L<sub>D</sub></th><th>عدد عناصر العائلة المعدودة</th><th>s<sub>D</sub>(5)</th></tr></thead>
+<tbody>
+<tr><td>18</td><td>4</td><td>30</td><td>30</td><td>106</td></tr>
+<tr><td>24</td><td>7</td><td>72</td><td>72</td><td>440</td></tr>
+<tr><td>32</td><td>11</td><td>156</td><td>156</td><td>2,861</td></tr>
+<tr><td>36</td><td>13</td><td>210</td><td>210</td><td>7,303</td></tr>
+</tbody>
+</table>
+<p>يتطابق عدد عناصر العائلة المنشأة مع L<sub>D</sub> في الأعماق الأربعة المعروضة. هذا فحص لتنفيذ العدّ، بينما صحة الحد الأدنى تعتمد على البرهان البنائي والانفصال السابقين.</p>
+<h3>4.5 لمّة المصالحة Code123 — هوية الفرق</h3>
+<p>المسار من 5 إلى 40 في الشجرة العكسية هو 5 ← 10 ← 20 ← 40. وتفرعات هذا المسار هي:</p>
+<div class="formula">children(5) = [10], &nbsp;&nbsp; children(20) = [40], &nbsp;&nbsp; children(10) = [20, 3].</div>
+<p>العقدة 10 لها فرع جانبي إضافي هو 3. وهذا الفرع لا يدخل في حوض 40. لذلك يكون تفكيك الفرق:</p>
+<div class="formula">B<sub>D</sub>(5) ∖ B<sub>D</sub>(40) = {5, 10, 20} ⊔ B<sub>D</sub>(3).</div>
+<p><strong>الفرع الجانبي عند 10 ليس تفصيلاً في الرسم؛ بل هو بالضبط مصدر الحد D−3، ومنه تأتي المصالحة بين حجمي الحوضين.</strong></p>
+<p>وحوض 3 سلسلة بلا تفرع، لأن كل عقدة فيه مضاعف لـ 3، فيكون باقيها على 6 هو 0 أو 3، أبدًا 4، فلا يظهر فرع فردي. وعمق 3 هو 7، وحوضه هو بالضبط B<sub>D</sub>(3) = {3·2<sup>k</sup> : 0 ≤ k ≤ D−7}، إذن:</p>
+<div class="formula">s<sub>D</sub>(3) = D − 6, &nbsp;&nbsp; D ≥ 7.</div>
+<p>وبأخذ الأحجام:</p>
+<div class="formula">s<sub>D</sub>(5) − s<sub>D</sub>(40) = 3 + s<sub>D</sub>(3) = 3 + (D − 6) = D − 3, &nbsp;&nbsp; D ≥ 8.</div>
+<p>هذه هوية بنيوية لكل D ≥ 8، وليست مجرد تطابق عددي. والصيغة القديمة «الفرق يساوي 3» كانت ناتجة عن إغفال فرع 3، وتم حذفها نهائيًا. والتصحيح من D ≥ 7 إلى D ≥ 8 جاء من أن عمق 40 هو 8، فعند D=7 لا توجد العقدة 40 أصلاً.</p>
+<table>
+<thead><tr><th>D</th><th>s<sub>D</sub>(3)</th><th>s<sub>D</sub>(5)−s<sub>D</sub>(40)</th><th>s<sub>D</sub>(40)/s<sub>D</sub>(5)</th></tr></thead>
+<tbody>
+<tr><td>18</td><td>12</td><td>15</td><td>0.858491</td></tr>
+<tr><td>24</td><td>18</td><td>21</td><td>0.952273</td></tr>
+<tr><td>32</td><td>26</td><td>29</td><td>0.989864</td></tr>
+<tr><td>36</td><td>30</td><td>33</td><td>0.995481</td></tr>
+<tr><td>50</td><td>44</td><td>47</td><td>0.999757</td></tr>
+</tbody>
+</table>
+<h3>4.6 النتيجة الحدّية الناتجة عن الحد التربيعي وهوية الفرق</h3>
+<p>بما أن L<sub>D</sub>=D²/4+O(D)، فإن:</p>
+<div class="formula">(D−3)/s<sub>D</sub>(5) ≤ (D−3)/L<sub>D</sub> → 0.</div>
+<p>وباستخدام هوية Code123 المثبتة في 4.5، s<sub>D</sub>(5)=s<sub>D</sub>(40)+D−3، نحصل على:</p>
+<div class="formula">s<sub>D</sub>(40)/s<sub>D</sub>(5) = 1 − (D−3)/s<sub>D</sub>(5) → 1.</div>
+<div class="caution"><strong>تنبيه:</strong> الحد الخطي في Code121 وحده لا يكفي لإثبات هذه النهاية، لأن (D−3)/(D−4) → 1، لا إلى صفر. إثبات النهاية يحتاج الحد التربيعي من Code122-B. والحوضان ليسا متساويين؛ الفرق ينمو خطيًا بينما الحوض ينمو تربيعيًا على الأقل، فيصبح الفرق ضئيلًا نسبيًا دون أن يكون صفرًا.</div>
+<h3>4.7 التحقق العام Code124</h3>
+<p>يوسّع Code124 فحص Code123-B من 4 أعماق إلى كل الأعماق من 8 إلى 50. ويتحقق عند كل عمق من: تفكيك المجموعات بوصفه مساواة مجموعات، والانفصال الصريح، وأن B<sub>D</sub>(3) = {3·2<sup>k</sup>}، وهوية الفرق D−3، والحد L<sub>D</sub>. نتيجته: <strong>CODE124: PASSED</strong>. وهذا تحقق عددي موسّع يدعم البرهان البنيوي، ولا يحل محله.</p>
+</section>
+
+<section>
+<h2>5. خوارزمية بناء الشجرة والتحقق</h2>
+<p>الخوارزمية التالية هي النواة البرمجية المنقولة من Code118. وهي تبني الشجرة العكسية حتى عمق محدد، وتتحقق من علاقة الأب، ثم تحسب أحجام الأحواض من الأوراق صعوداً.</p>
+<pre>from collections import deque
+
+def T(n):
+    return n // 2 if n % 2 == 0 else 3*n + 1
+
+def build_tree(max_depth):
+    MEMORY = {1: {"parent": None, "depth": 0, "H": [1]}}
+    queue = deque([1])
+    children_map = {1: []}
+
+    while queue:
+        y = queue.popleft()
+
+        if MEMORY[y]["depth"] >= max_depth:
+            continue
+
+        children = [2*y]
+
+        if y % 6 == 4:
+            p = (y - 1) // 3
+            if p >= 1 and p % 2 == 1:
+                children.append(p)
+
+        for child in children:
+            if child <= 1:
+                continue
+
+            assert T(child) == y
+
+            if child not in MEMORY:
+                MEMORY[child] = {
+                    "parent": y,
+                    "depth": MEMORY[y]["depth"] + 1,
+                    "H": MEMORY[y]["H"] + [child]
+                }
+                children_map[y].append(child)
+                children_map[child] = []
+                queue.append(child)
+            else:
+                assert MEMORY[child]["parent"] == y
+
+    subtree_size = {}
+
+    for n in sorted(MEMORY, key=lambda x: -MEMORY[x]["depth"]):
+        s = 1
+        for c in children_map[n]:
+            s += subtree_size[c]
+        subtree_size[n] = s
+
+    return MEMORY, children_map, subtree_size
+
+def meet_of(m, children_map, subtree_size):
+    cs = [subtree_size[c] for c in children_map[m]]
+
+    if len(cs) < 2:
+        return 0
+
+    return cs[0]*cs[1] + cs[0] + cs[1]
+
+def efficiency(m, children_map, subtree_size):
+    cs = [subtree_size[c] for c in children_map[m]]
+
+    if len(cs) < 2:
+        return 0
+
+    s = subtree_size[m]
+    return (cs[0]*cs[1]) / (s*s)
+</pre>
+<h3>5.1 حدود ما يثبته الكود</h3>
+<ul>
+<li>التحقق T(child)=y يثبت صحة كل حافة مولّدة بالنسبة إلى التحويل الأمامي.</li>
+<li>فحص الأب عند تكرار العقدة يكشف تعارضاً في بنية الشجرة، ولا يغني عن اختبار اكتمال التوليد.</li>
+<li>حساب subtree_size يعطي أحجام الأحواض داخل الشجرة المحدودة التي بُنيت فعلياً.</li>
+<li>الدوال meet_of وefficiency تحسبان الكميتين المعرفتين في القسم الثاني، ولا تثبتان سلوكهما عند أعماق غير منتهية.</li>
+</ul>
+<div class="caution"><strong>متطلب إعادة الإنتاج:</strong> المقتطف أعلاه يعرّف الدوال الأساسية، لكنه لا يتضمن حلقة التشغيل الكاملة التي أنتجت كل الجداول. لذلك يجب إرفاق سكربت التشغيل الفعلي، وإصدار Python، وقيم الأعماق، وسجل المخرجات الخام عند إعداد إصدار قابل لإعادة الإنتاج. ويشمل ذلك تشغيل Code123-B وCode124 أيضاً، بما فيه: بناء children_map، واستخراج s<sub>D</sub>(5) وs<sub>D</sub>(40) وs<sub>D</sub>(3)، والتحقق من التفكيك B<sub>D</sub>(5) ∖ B<sub>D</sub>(40) = {5,10,20} ⊔ B<sub>D</sub>(3) بوصفه مساواة مجموعات، لا مجرد مقارنة أحجام، مع فحوص الانفصال الصريح B40 ⊆ B5 و B3 ∩ B40 = ∅ و {5,10,20} ∩ B3 = ∅، وفحص الهوية s<sub>D</sub>(5) − s<sub>D</sub>(40) = D − 3 عند أعماق متعددة. نتيجة Code123-B عند D = 18, 24, 32, 36 هي: RECONCILIATION LEMMA: PASSED. ونتيجة Code124 عند كل D من 8 إلى 50 هي: CODE124: PASSED.</div>
+</section>
+
+<section>
+<h2>6. سجل الادعاءات والحالة العلمية</h2>
+<table>
+<thead><tr><th>الادعاء</th><th>الأساس</th><th>الحالة</th></tr></thead>
+<tbody>
+<tr><td>وجود السابق الزوجي 2y لكل y موجب</td><td>تعريف T</td><td class="proved">مثبت مباشرة</td></tr>
+<tr><td>شرط السابق الفردي y ≡ 4 (mod 6)</td><td>حل 3x+1=y مع x فردي موجب</td><td class="proved">مثبت مباشرة</td></tr>
+<tr><td>حوض 5 غير محدود</td><td>العائلة 5·2<sup>k</sup></td><td class="proved">مثبت بنائياً</td></tr>
+<tr><td>s<sub>D</sub>(5) ≥ D−4</td><td>عدّ السلسلة 5·2<sup>k</sup></td><td class="proved">مثبت بنائياً</td></tr>
+<tr><td>s<sub>D</sub>(5) ≥ L<sub>D</sub> = D²/4+O(D)</td><td>عائلة P<sub>t</sub>·2<sup>s</sup> المتباينة</td><td class="proved">مثبت بنائياً</td></tr>
+<tr><td>تطابق العدّ مع L<sub>D</sub> للأعماق المعروضة</td><td>Code122-B</td><td>تحقق عددي مبلّغ عنه</td></tr>
+<tr><td>احتلال 16 المرتبة الأولى في قيم M المعروضة</td><td>Code118، للأعماق 18–32</td><td>تحقق عددي محدود</td></tr>
+<tr><td>تقارب M(16)/M(40) إلى 4</td><td>ثماني نقاط عددية</td><td class="open">مفتوح</td></tr>
+<tr><td>بقاء 16 في المرتبة الأولى لكل عمق</td><td>لا يوجد برهان عام في هذه الوثيقة</td><td class="open">مفتوح</td></tr>
+<tr><td>هوية الفرق D−3 بين s<sub>D</sub>(5) وs<sub>D</sub>(40)</td><td>تفكيك الحوضين + s<sub>D</sub>(3)=D−6 (Code123)، لكل D ≥ 8</td><td class="proved">مثبت بنيويًا</td></tr>
+<tr><td>نسبة s<sub>D</sub>(40)/s<sub>D</sub>(5) إلى 1</td><td>هوية Code123 + الحد التربيعي Code122-B</td><td class="proved">مثبت</td></tr>
+<tr><td>فحص تفكيك المجموعات Code123-B</td><td>مساواة مجموعات + انفصال صريح عند D = 18, 24, 32, 36</td><td class="proved">اجتاز: RECONCILIATION LEMMA: PASSED</td></tr>
+<tr><td>التحقق العام Code124</td><td>مساواة مجموعات + B3 سلسلة عند كل D من 8 إلى 50</td><td class="proved">اجتاز: CODE124: PASSED</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>7. المسائل المفتوحة وخطة الاستكمال</h2>
+<ol>
+<li><strong>Code123 — نتيجة مثبتة:</strong> ثبتت هوية الفرق s<sub>D</sub>(5) − s<sub>D</sub>(40) = D − 3 بنيوياً لكل D ≥ 8. يلزم إرفاق النص الأصلي لـ Code120 وتوثيق علاقته بهذه الهوية المصححة، دون افتراض محتواه أو إسقاطه من السجل التاريخي.</li>
+<li><strong>إعادة إنتاج Code118:</strong> نشر حلقة التشغيل الكاملة والبيانات الخام التي أنتجت الجداول، والتحقق من ترتيب العقد وكميات M وeff.</li>
+<li><strong>توسيع دراسة ترتيب عقد الالتقاء:</strong> فحص أعماق إضافية مع تجنب تحويل الاتجاه العددي إلى حدس برهاني.</li>
+<li><strong>دراسة النسبة M(16)/M(40):</strong> صياغة فرضية دقيقة ثم البحث عن اشتقاق مستقل يحدد إن كان الحد 4 صحيحاً أو لا.</li>
+<li><strong>تحليل عام للتوازن:</strong> ربط كفاءة الفرعين بتوزيع أحجام الأحواض، مع فصل النتائج الخاصة بالعقدتين 16 و40 عن أي تعميم.</li>
+</ol>
+</section>
+
+<section>
+<h2>8. الخلاصة</h2>
+<p>تثبت البنية الإنشائية في Code121 أن حوض 5 غير محدود. ويقدم Code122-B برهاناً بنائياً أقوى، إذ يثبت حداً أدنى تربيعياً لحجم الحوض عبر عائلة لا نهائية من السلاسل المتباينة. ويثبت Code123 هوية الفرق s<sub>D</sub>(5) − s<sub>D</sub>(40) = D − 3 بتفكيك الحوضين لكل D ≥ 8، وبهما معًا تثبت نهاية النسبة s<sub>D</sub>(40)/s<sub>D</sub>(5) → 1. ويؤكد سجل التحقق Code123-B هذا التفكيك بوصفه مساواة مجموعات عند الأعماق المختبرة، ويوسّعه Code124 إلى كل الأعماق من 8 إلى 50.</p>
+<p>أما Code118 فيقدم قياسات عددية لأزواج الالتقاء وتوازن الفروع، تُظهر تفوق العقدة 16 ضمن الأعماق التي اختُبرت، من دون أن تثبت قانوناً عاماً لترتيب العقد أو حداً تقاربياً لنسبة أزواج الالتقاء.</p>
+<p><strong>التسلسل المثبت:</strong> 118 → 119 → 120 → 121 → 122-B → 123 → 123-B → 124.</p>
+</section>
+
+<footer>
+<p>وثيقة مرجعية لإعداد نسخة LaTeX. جميع القيم العددية الواردة من سجلات التشغيل السابقة موسومة بوصفها نتائج مبلّغاً عنها، ولم يُرفق في هذه الوثيقة سجل تشغيل خام مستقل لها. يجب تحديث رقم الإصدار ومعرّف الإيداع وروابط المستودع عند اعتماد الإصدار للنشر.</p>
+</footer>
+</main>
+</body>
+</html>

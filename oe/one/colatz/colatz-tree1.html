@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jabri-tree — OE v9.2.0</title>
+<link rel="canonical" href="https://jabri-com.vercel.app/oe/one/colatz/colatz-tree1.html">
+<style>
+:root{--bg:#fff;--line:#b0b0b0;--node-bg:#fff;--node-border:#888;--node-text:#333;--red:#e63946;--green:#2a9d8f;--gold:#B48A00;--blue:#1d3557}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Arial,sans-serif;background:#f9f9f9;color:#1a1a1a;margin:0;padding:12px;line-height:1.6}
+h1{font-size:20px;text-align:center;margin:0 0 4px}
+.sub{text-align:center;font-size:12px;color:#666;margin-bottom:16px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-bottom:16px}
+select,input{padding:8px 12px;border:1px solid #ccc;border-radius:6px;font-family:inherit;font-size:14px}
+button{padding:8px 16px;border:none;border-radius:6px;font-family:inherit;font-size:14px;cursor:pointer;background:var(--blue);color:#fff}
+button.secondary{background:#666}
+button.gold{background:var(--gold)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.cards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:16px}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px 16px;min-width:220px;flex:1;max-width:360px}
+.card h3{margin:0 0 6px;font-size:15px}
+.card p{margin:4px 0;font-size:13px;word-break:break-word}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;color:#fff}
+.badge.green{background:var(--green)}
+.badge.red{background:var(--red)}
+.badge.gold{background:var(--gold)}
+.badge.blue{background:var(--blue)}
+#treeWrap{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px;overflow:auto;min-height:320px}
+#tree{position:relative;min-height:300px}
+.node{position:absolute;min-width:44px;height:34px;padding:4px 8px;border:1.5px solid var(--node-border);border-radius:20px;background:var(--node-bg);color:var(--node-text);text-align:center;font-size:13px;font-weight:700;line-height:22px;cursor:pointer;transform:translate(-50%,-50%);z-index:2}
+.node:hover{border-color:var(--blue)}
+.node.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.node.path{background:var(--gold);color:#fff;border-color:var(--gold)}
+.node.current{background:var(--red);color:#fff;border-color:var(--red)}
+.node.root{background:var(--green);color:#fff;border-color:var(--green)}
+svg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.log{background:#111;color:#0f0;padding:12px;border-radius:10px;font-family:monospace;font-size:12px;white-space:pre-wrap;direction:ltr;text-align:left;max-height:240px;overflow:auto;margin-top:12px}
+.legend{text-align:center;font-size:12px;color:#666;margin:8px 0}
+.legend span{display:inline-block;margin:0 6px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-left:4px}
+.footer{text-align:center;font-size:12px;color:#888;margin-top:16px}
+</style>
+</head>
+
+<p><b>تاريخ:</b> 3 ديسمبر 2026 — ليلة 109 → 117 + 35-B</p>
+
+<body>
+
+<img src="jabri-tree.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+
+<img src="oe-tree1.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+<img src="oe-tree2.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+
+<img src="oe-tree3.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+
+
+<h1>🌳 jabri-tree — OE v9.2.0</h1>
+<div class="sub">من عرف طريق الصعود، عرف كيف يهبط — Upward History ⟹ Downward Trajectory — بشرط: سجل الفرع الكامل</div>
+
+<div class="controls">
+  <label>العمق:
+    <select id="depth">
+      <option value="4">4</option>
+      <option value="5" selected>5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+    </select>
+  </label>
+  <label>الهدف n:
+    <input id="targetInput" type="number" min="1" value="16" style="width:100px">
+  </label>
+  <button id="buildBtn">بناء الشجرة</button>
+  <button id="climbBtn" class="gold">🧗 صعود — اختر n ثم اضغط</button>
+  <button id="descendBtn">🎿 هبوط — عكس السجل</button>
+  <button id="resetBtn" class="secondary">إعادة</button>
+</div>
+
+<div class="legend">
+  <span><i class="dot" style="background:#2a9d8f"></i> الجذر 1</span>
+  <span><i class="dot" style="background:#B48A00"></i> مسار الصعود</span>
+  <span><i class="dot" style="background:#e63946"></i> الحالي</span>
+  <span><i class="dot" style="background:#1d3557"></i> محدد</span>
+  <span>اضغط أي عقدة لاختيارها</span>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <h3>📍 الحالة</h3>
+    <p>العقدة الحالية: <b id="curNode">1</b></p>
+    <p>الهدف: <b id="targetNode">16</b></p>
+    <p>الحالة: <span class="badge blue" id="statusBadge">جاهز</span></p>
+  </div>
+  <div class="card">
+    <h3>🧗 سجل الصعود H(n)</h3>
+    <p id="historyText">— لم يبدأ الصعود —</p>
+    <p>طول السجل: <b id="historyLen">0</b></p>
+    <p>كامل؟ <b id="historyFull">لا</b></p>
+  </div>
+  <div class="card">
+    <h3>🎿 مسار الهبوط المستعاد</h3>
+    <p id="downText">— اضغط هبوط بعد الصعود —</p>
+    <p>تحقق: <b id="downCheck">—</b></p>
+  </div>
+  <div class="card">
+    <h3>🔀 فروع المعكوس من العقدة الحالية</h3>
+    <p id="branchesText">—</p>
+    <p>ملاحظة: <span id="branchNote">D دائماً موجود. U فقط إذا كان y ≡ 4 (mod 6)</span></p>
+  </div>
+</div>
+
+<div id="treeWrap"><div id="tree"></div><svg id="edges"></svg></div>
+
+<div class="log" id="log">jabri-tree v9.2.0 ready.
+Rule: T(n)=n/2 if even, 3n+1 if odd.
+Inverse: D -> 2y always. U -> (y-1)/3 only if y % 6 == 4.
+History = branch choices. Endpoint alone is NOT enough.
+</div>
+
+<div class="footer">OE v9.2.0 — عبدالله الجبري — باحث مستقل — صنعاء، اليمن — Jabri62018@gmail.com<br>لا ادعاء بحل كولاتز 1 &amp; 2. البرهان العام مفتوح. هذه محاكاة تعليمية، ليست برهاناً.</div>
+
+<script>
+// ---------- Core math — identical to Code106 ----------
+function T(n){ return n % 2 === 0 ? n/2 : 3*n+1; }
+function inverseBranches(y){
+  const out = [{c:'D', to: 2*y, label:`D: ${y} → ${2*y} (×2)`}];
+  if(y % 6 === 4){
+    const u = (y-1)/3;
+    if(u % 2 === 1) out.push({c:'U', to: u, label:`U: ${y} → ${u} ((y-1)/3)`});
+  }
+  return out;
+}
+function climbWithHistory(n, history){
+  let x = 1; const path = [1];
+  for(const c of history){
+    if(c === 'D'){ x = 2*x; }
+    else if(c === 'U'){
+      if(x % 6 !== 4) return null;
+      x = (x-1)/3;
+      if(x % 2 === 0) return null;
+    } else return null;
+    path.push(x);
+  }
+  return x === n ? path : null;
+}
+function descendFromHistory(n, history){
+  let x = n; const path = [n];
+  for(let k = history.length-1; k >= 0; k--){
+    const c = history[k];
+    if(c === 'D'){ if(x % 2 !== 0) return null; x = x/2; }
+    else if(c === 'U'){ x = 3*x+1; }
+    path.push(x);
+  }
+  return path;
+}
+
+// ---------- State ----------
+let nodes = new Map(); // value -> {value, depth, parent, branch, x, y}
+let childrenMap = new Map();
+let selected = 1;
+let current = 1;
+let history = [];
+let upPath = [];
+let downPath = [];
+let target = 16;
+
+const treeEl = document.getElementById('tree');
+const edgesEl = document.getElementById('edges');
+const logEl = document.getElementById('log');
+function log(msg){ logEl.textContent += "\n" + msg; logEl.scrollTop = logEl.scrollHeight; }
+function setBadge(id, text, cls){ const el = document.getElementById(id); el.textContent = text; el.className = 'badge ' + cls; }
+
+// ---------- Build tree ----------
+function buildTree(maxDepth){
+  nodes.clear(); childrenMap.clear();
+  nodes.set(1, {value:1, depth:0, parent:null, branch:null});
+  childrenMap.set(1, []);
+  // BFS by depth, avoid duplicates: keep first parent (canonical)
+  let frontier = [1];
+  for(let d=0; d<maxDepth; d++){
+    const next = [];
+    for(const y of frontier){
+      for(const br of inverseBranches(y)){
+        const to = br.to;
+        if(!nodes.has(to)){
+          nodes.set(to, {value:to, depth:d+1, parent:y, branch:br.c});
+          if(!childrenMap.has(y)) childrenMap.set(y, []);
+          childrenMap.get(y).push(to);
+          next.push(to);
+        }
+      }
+    }
+    frontier = next;
+  }
+  // Layout: x by inorder, y by depth
+  const levels = {};
+  nodes.forEach(n=>{ if(!levels[n.depth]) levels[n.depth]=[]; levels[n.depth].push(n.value); });
+  Object.keys(levels).forEach(d=> levels[d].sort((a,b)=>a-b));
+  const W = 1100, H = 60 + maxDepth*72;
+  treeEl.style.height = H + 'px';
+  treeEl.style.width = W + 'px';
+  // Assign x: spread each level evenly
+  Object.keys(levels).forEach(d=>{
+    const arr = levels[d];
+    arr.forEach((v, idx)=>{
+      const node = nodes.get(v);
+      node.x = arr.length===1 ? W/2 : 50 + (W-100) * (idx/(arr.length-1));
+      node.y = 30 + (+d)*72;
+    });
+  });
+  renderTree();
+  log(`Tree built: depth=${maxDepth} nodes=${nodes.size}`);
+  updatePanels();
+}
+
+function renderTree(){
+  // Clear
+  treeEl.querySelectorAll('.node').forEach(e=>e.remove());
+  // Edges
+  let svgNS = 'http://www.w3.org/2000/svg';
+  edgesEl.innerHTML = '';
+  edgesEl.setAttribute('viewBox', `0 0 ${treeEl.offsetWidth||1100} ${treeEl.offsetHeight||400}`);
+  edgesEl.style.width = treeEl.style.width;
+  edgesEl.style.height = treeEl.style.height;
+  nodes.forEach(n=>{
+    if(n.parent !== null){
+      const p = nodes.get(n.parent);
+      if(!p) return;
+      const line = document.createElementNS(svgNS, 'line');
+      line.setAttribute('x1', p.x); line.setAttribute('y1', p.y);
+      line.setAttribute('x2', n.x); line.setAttribute('y2', n.y);
+      line.setAttribute('stroke', '#b0b0b0'); line.setAttribute('stroke-width', '1.2');
+      edgesEl.appendChild(line);
+      const tx = (p.x+n.x)/2, ty = (p.y+n.y)/2;
+      const txt = document.createElementNS(svgNS, 'text');
+      txt.setAttribute('x', tx); txt.setAttribute('y', ty-4);
+      txt.setAttribute('font-size', '11'); txt.setAttribute('fill', '#888');
+      txt.setAttribute('text-anchor', 'middle');
+      txt.textContent = n.branch;
+      edgesEl.appendChild(txt);
+    }
+  });
+  nodes.forEach(n=>{
+    const div = document.createElement('div');
+    div.className = 'node';
+    if(n.value === 1) div.classList.add('root');
+    if(n.value === selected) div.classList.add('active');
+    if(upPath.includes(n.value)) div.classList.add('path');
+    if(n.value === current) div.classList.add('current');
+    div.textContent = n.value;
+    div.style.left = n.x + 'px';
+    div.style.top = n.y + 'px';
+    div.title = `n=${n.value} depth=${n.depth} parent=${n.parent} branch=${n.branch||'-'} | D→${2*n.value}` + (n.value%6===4 ? ` | U→${(n.value-1)/3}` : '');
+    div.onclick = ()=>{ selected = n.value; current = n.value; updatePanels(); renderTree(); log(`Selected node ${n.value}. Branches: ${inverseBranches(n.value).map(b=>b.label).join(' | ')}`); };
+    treeEl.appendChild(div);
+  });
+}
+
+function historyFromRootTo(v){
+  // Reconstruct branch history from 1 to v using parent pointers (canonical first parent)
+  if(!nodes.has(v)) return null;
+  const hist = []; const path = [v];
+  let cur = v;
+  while(cur !== 1){
+    const node = nodes.get(cur);
+    if(!node || node.parent === null) return null;
+    hist.unshift(node.branch);
+    cur = node.parent;
+    path.unshift(cur);
+  }
+  return {history: hist, path};
+}
+
+function updatePanels(){
+  document.getElementById('curNode').textContent = current;
+  document.getElementById('targetNode').textContent = target;
+  document.getElementById('historyText').textContent = history.length ? history.join(' → ') + `  |  Path: ${upPath.join(' → ')}` : '— لم يبدأ الصعود —';
+  document.getElementById('historyLen').textContent = history.length;
+  document.getElementById('historyFull').textContent = upPath.length && upPath[upPath.length-1] === target ? 'نعم — كامل' : 'لا';
+  document.getElementById('downText').textContent = downPath.length ? downPath.join(' → ') : '— اضغط هبوط بعد الصعود —';
+  const brs = inverseBranches(current);
+  document.getElementById('branchesText').textContent = brs.map(b=>b.label).join('  |  ');
+}
+
+// ---------- Buttons ----------
+document.getElementById('buildBtn').onclick = ()=>{
+  const d = parseInt(document.getElementById('depth').value, 10);
+  target = parseInt(document.getElementById('targetInput').value, 10) || 16;
+  selected = 1; current = 1; history=[]; upPath=[]; downPath=[];
+  setBadge('statusBadge','جاهز','blue');
+  document.getElementById('downCheck').textContent = '—';
+  buildTree(d);
+  log(`Target set to ${target}. Click a node or press Climb.`);
+};
+
+document.getElementById('climbBtn').onclick = ()=>{
+  target = parseInt(document.getElementById('targetInput').value, 10) || selected;
+  selected = target; current = target;
+  const res = historyFromRootTo(target);
+  if(!res){
+    setBadge('statusBadge','خارج الشجرة','red');
+    document.getElementById('historyText').textContent = `الهدف ${target} خارج الشجرة المعروضة. زد العمق أو اختر عقدة موجودة.`;
+    log(`Climb FAILED: ${target} not in displayed tree. Increase depth.`);
+    updatePanels(); renderTree(); return;
+  }
+  history = res.history; upPath = res.path; downPath = [];
+  // Verify climb — إعادة بناء الصعود من السجل
+  const check = climbWithHistory(target, history);
+  const ok = check && check.join(',') === upPath.join(',');
+  setBadge('statusBadge', ok ? 'صعد ✅' : 'خطأ في الصعود', ok ? 'green' : 'red');
+  document.getElementById('downCheck').textContent = '—';
+  log(`🧗 CLIMB to ${target}: H = [${history.join(',')}] | Path = ${upPath.join(' → ')} | Verified: ${ok}`);
+  log(`مبدأ التزحلق: D = reverse(H) جاهز. اضغط هبوط.`);
+  updatePanels(); renderTree();
+};
+
+document.getElementById('descendBtn').onclick = ()=>{
+  if(!history.length || !upPath.length){
+    setBadge('statusBadge','اصعد أولاً','gold');
+    log(`DESCEND FAILED: no history. Press Climb first.`);
+    return;
+  }
+  // التزحلق = عكس السجل — بلا إعادة حساب T من الصفر
+  const down = descendFromHistory(target, history);
+  if(!down){
+    setBadge('statusBadge','فشل الهبوط','red');
+    document.getElementById('downCheck').textContent = '❌ فشل';
+    log(`DESCEND FAILED for ${target}`);
+    updatePanels(); renderTree(); return;
+  }
+  downPath = down;
+  current = 1; // وصلنا الجذر
+  // تحقق: كل وصلة تحقق T(D_i) = D_{i+1}
+  let valid = true;
+  for(let i=0;i<down.length-1;i++){
+    if(T(down[i]) !== down[i+1]){ valid = false; break; }
+  }
+  const endsAtRoot = down[down.length-1] === 1;
+  const startsAtTarget = down[0] === target;
+  const isReverse = down.join(',') === [...upPath].reverse().join(',');
+  const allOk = valid && endsAtRoot && startsAtTarget && isReverse;
+  document.getElementById('downCheck').textContent = allOk
+    ? `✅ D = reverse(H) | T(D_i)=D_{i+1} لكل وصلة | ينتهي عند 1`
+    : `❌ تحقق فاشل: valid=${valid} root=${endsAtRoot} reverse=${isReverse}`;
+  setBadge('statusBadge', allOk ? 'هبط ✅ — تزحلق' : 'خطأ', allOk ? 'green' : 'red');
+  log(`🎿 DESCEND from ${target}: D = ${down.join(' → ')}`);
+  log(`Check: reverse(H)=${isReverse} | T-step=${valid} | ends at 1=${endsAtRoot} | ${allOk ? 'PASSED ✅' : 'FAILED ❌'}`);
+  updatePanels(); renderTree();
+};
+
+document.getElementById('resetBtn').onclick = ()=>{
+  selected = 1; current = 1; history=[]; upPath=[]; downPath=[];
+  target = parseInt(document.getElementById('targetInput').value, 10) || 16;
+  setBadge('statusBadge','جاهز','blue');
+  document.getElementById('downCheck').textContent = '—';
+  document.getElementById('downText').textContent = '— اضغط هبوط بعد الصعود —';
+  log(`Reset. Target=${target}.`);
+  updatePanels(); renderTree();
+};
+
+// ---------- Init ----------
+buildTree(5);
+log(`Try: target=16 → Climb → Descend. Then try 5, 21, 22.`);
+</script>
+</body>
+</html>

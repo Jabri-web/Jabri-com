@@ -1,0 +1,346 @@
+% colatz-general5-ar.tex
+% Compile with XeLaTeX ONLY
+% OE Version: v9.2.0 - Replaces v9.1.0
+% Def. 0.0 - S compressed, S(n) always odd
+% Identity block from /oe/one/root-general.tex; this edition: OE v9.2.0.
+% Fixes vs. the pasted draft: (1) tcolorbox boxes made breakable (unbreakable boxes
+% pushed content and left blank pages); (2) polyglossia moved AFTER amsmath/tabularx/hyperref/fancyhdr
+% (loading it first breaks \leqno/\eqno in several TeX versions). Nothing else changed.
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{margin=2.2cm,headheight=14pt,footskip=28pt}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+% polyglossia (and bidi) must come AFTER amsmath / tabularx / hyperref / fancyhdr
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\newfontfamily\englishfont{Latin Modern Roman}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\definecolor{myblue}{RGB}{234,241,248}
+\definecolor{mygreen}{RGB}{238,247,240}
+\definecolor{gold}{HTML}{B48A00}
+\newtcolorbox{notebox}{colback=myblue,colframe=blue!40!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm,breakable}
+\newtcolorbox{okbox}{colback=mygreen,colframe=green!50!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm,breakable}
+\lstset{
+  basicstyle=\color{white}\ttfamily\small,
+  backgroundcolor=\color{black!90},
+  breaklines=true,
+  frame=single,
+  language=Python,
+  showstringspaces=false,
+  keywordstyle=\color{cyan},
+  commentstyle=\color{gray},
+  stringstyle=\color{yellow}
+}
+% ===== Header & Footer - v9.2.0 - بسيط عشان ما تطلع صفحات بيضاء =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small OE v9.2.0}
+\fancyhead[R]{\small عبدالله محمد ناصر الجبري}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\title{البنية الهرمية لشجرة كولاتز العكسية\\[2mm]
+\large الأحواض، وأزواج الالتقاء، والحدود الدنيا لحجم الحوض\\[4pt]
+\normalsize \textenglish{Root General - Collatz Basin Structure - OE v9.2.0}}
+\author{م/ عبدالله محمد ناصر الجبري \\[4pt] \small باحث مستقل \\[2pt] \small صنعاء - الجمهورية اليمنية \\[2pt] \small \textenglish{Email: jabri62018@gmail.com} \\[2pt] \small \textenglish{ORCID: 0009-0003-3319-3822} \\[2pt] \small \textenglish{Website: jabri-com.vercel.app} \\[2pt] \small \textenglish{OE Version: v9.2.0 --- Def. 0.0}}
+\date{الإصدار 9.2.0 - 3 ديسمبر 2026 - تحل محل v9.1.0}
+\begin{document}
+\maketitle
+\begin{center}
+\begin{tabular}{ll}
+المعرّف: & \textenglish{colatz-general5} \\
+الملف المرجعي: & \textenglish{/oe/one/colatz/colatz-general5.html} \\
+الحالة: & نسخة نهائية معتمدة - \textenglish{PAPER READY} \\
+إعادة الإنتاج: & \textenglish{reproduce\_all.py} - \textenglish{ALL PASSED} \\
+بيئة التشغيل: & \textenglish{Python 3.13.18} \\
+\textenglish{Product1}: & \textenglish{Colatz-product1.ipynb} - \textenglish{ALL PASSED} \\
+\textenglish{Product2}: & \textenglish{Colatz-product2.ipynb} - \textenglish{ALL PASSED} \\
+\end{tabular}
+\end{center}
+\noindent\textbf{الكلمات المفتاحية:} كولاتز، الشجرة العكسية، حوض 5، حد تربيعي، أزواج الالتقاء، \textenglish{Collatz, Inverse Tree, Basin, Quadratic Bound, Meet Pairs}.
+\section{المقدمة}
+تدرس هذه الوثيقة الشجرة العكسية للتحويل الكلاسيكي لكولاتز. لا ندعي هنا إثبات حدسية كولاتز، ولا ندعي أن كل عدد يصل إلى 1. ما ندرسه هو بنية الشجرة نفسها: كيف تنمو أحواضها، وكيف تتفرع، وما هو الفرق الدقيق بين حوض 5 وحوض 40.
+\section{مشكلة البحث}
+السؤالان المركزيان هما:
+\begin{enumerate}
+\item ما هو الحد الأدنى لحجم حوض 5 عند العمق $D$؟
+\item ما هو الفرق الدقيق $s_D(5) - s_D(40)$، وما هي نهاية النسبة $s_D(40)/s_D(5)$؟
+\end{enumerate}
+\section{الملخص}
+تدرس هذه الوثيقة الشجرة العكسية للتحويل الكلاسيكي لكولاتز، مع التركيز على أحواض العقد 5 و16 و40، وعلى نمو أحجام الأحواض المحدودة بالعمق، وعدد أزواج المسارات التي يكون التقاءها الأدنى عند عقدة معينة. وتجمع الوثيقة النتائج البنيوية والتحقق العددي المرتبط بالأكواد \textenglish{Code107} حتى \textenglish{Code130}.
+تتضمن النتيجة البنّاءة الأساسية أربع عائلات لا نهائية من السلاسل المتباينة داخل حوض 5، وتنتج منها حدود دنيا تربيعية لحجم الحوض عند العمق $D$، بالصيغة $s_D(5) \ge D^2 - O(D)$. ويثبت \textenglish{Code123} هوية الفرق بين حوضي 5 و40، ويغلق \textenglish{Code130} هذه الهوية بمساواة مجموعات لكل العناصر، ويثبت نهاية النسبة بين الحوضين.
+\begin{okbox}
+\textbf{إعادة إنتاج موثقة:} تم تشغيل \textenglish{reproduce\_all.py} في ملفي \textenglish{Colab}: \textenglish{Product1} و \textenglish{Product2}. النتيجة في كليهما: \textenglish{ALL PASSED}.
+\end{okbox}
+\section{الفرضيات وحدود البحث}
+\begin{itemize}
+\item لا ندعي إثبات حدسية كولاتز.
+\item لا ندعي أن النمو الحقيقي لحوض 5 تربيعي، بل نثبت حدًا أدنى تربيعيًا فقط. النمو الحقيقي أسي.
+\item لا ندعي حدًا عامًا لنسبة $M(16)/M(40)$، ولا بقاء 16 في المرتبة الأولى لكل عمق. هذان مفتوحان.
+\item كل نتائج \textenglish{Code118} عددية محدودة بالأعماق 18 إلى 32.
+\end{itemize}
+\section{المنهجية}
+المنهجية ثلاثية:
+\begin{enumerate}
+\item \textbf{بناء عكسي:} من الجذر 1 بقانون السوابق $2y$ و $(y-1)/3$.
+\item \textbf{برهان جبري:} استقلال العائلات عبر الجزء الفردي $\operatorname{odd}(a)$.
+\item \textbf{تحقق عددي:} الأكواد تتحقق من التنفيذ ولا تحل محل البرهان. الكود يتحقق فقط من أن التنفيذ لم يخطئ في الأعماق المختبرة.
+\end{enumerate}
+
+\section{التعريفات}
+لتكن $T$ تحويل كولاتز:
+\[T(n) = n/2 \text{ إذا كان } n \text{ زوجيًا،} \quad T(n) = 3n+1 \text{ إذا كان } n \text{ فرديًا}.\]
+ولتكن $T_D$ الشجرة العكسية المقتطعة عند العمق $D$، الجذر فيها هو 1، وعمق العقدة هو عدد حواف مسارها إلى الجذر.
+
+ولتكن $B_D(m)$ حوض $m$ في $T_D$، أي $m$ وجميع أحفاده العكسيين حتى العمق $D$. وليكن $s_D(m) = |B_D(m)|$.
+
+\textbf{قانون السوابق العكسية:} لكل $y$، السابق الزوجي هو $2y$ دائمًا. والسابق الفردي موجود إذا وفقط إذا كان $y \equiv 4 \pmod 6$، وهو عندئذ $(y-1)/3$.
+
+\textbf{أزواج الالتقاء:} لعقدة $m$، عدد أزواج المسارات التي يكون التقاءها الأدنى عند $m$ هو $M(m) = s_1 \cdot s_2 + s_1 + s_2$، حيث $s_1$ و $s_2$ حجما فرعي العقدة. والكفاءة $\operatorname{eff}(m) = (s_1 \cdot s_2)/(s(m)^2)$، وحدها الأقصى النظري $0.25$ ويتحقق عندما $s_1 = s_2$.
+
+\section{البنية الهرمية: المسار 5-10-20-40 وحوض 3}
+\subsection{لمّة 1: أبناء المسار 5-10-20-40}
+المسار الأمامي هو:
+\[40 \to 20 \to 10 \to 5\]
+وفي الشجرة العكسية، أبناء هذه العقد هي:
+\[\operatorname{children}(5) = [10], \quad \operatorname{children}(10) = [20, 3], \quad \operatorname{children}(20) = [40]\]
+البرهان: السابق الزوجي لكل منها هو الضعف. أما السابق الفردي فيوجد فقط عندما يكون $y \equiv 4 \pmod 6$:
+\begin{itemize}
+\item 5 $\equiv$ 5، فلا سابق فردي.
+\item 10 $\equiv$ 4، وسابقه الفردي $(10-1)/3 = 3$.
+\item 20 $\equiv$ 2، فلا سابق فردي.
+\end{itemize}
+وهذا يثبت أن الفرع الوحيد الذي يخرج من هذا المسار هو فرع 3 عند العقدة 10.
+
+\subsection{لمّة 2: حوض 3 سلسلة}
+\[B_D(3) = \{3 \cdot 2^{k} : 0 \le k \le D-7\}, \quad D \ge 7\]
+البرهان بالاستقراء على $k$: الأساس: 3 $\pmod 6 = 3$، فلا سابق فردي لـ 3. الخطوة: لكل $k \ge 1$، العدد $3 \cdot 2^{k}$ مضاعف لـ 6، أي $\equiv 0 \pmod 6$، فلا سابق فردي له أبدًا.
+
+إذن كل عقدة في حوض 3 لها ابن عكسي واحد فقط، وهو ضعفها. والحوض سلسلة لا تتفرع. ومنها مباشرة:
+\[s_D(3) = D-6, \quad D \ge 7\]
+
+\section{أزواج الالتقاء: من Code107 إلى Code118}
+\subsection{Code107--Code117: التحقق من البنية}
+تحققت الأكواد \textenglish{Code107} حتى \textenglish{Code117} من البنية الأساسية: صحة المسار المعكوس، قانون الانعكاس والذاكرة، اللقاء العميق، مساواة \textenglish{LCA} للصيغة، استقلال الالتقاء عن العمق، تشريح 16، وإعادة عدّ كاملة. و\textenglish{Code35-B} مثال \textenglish{OE} عام منفصل (ليس كولاتز) يؤكد أن البنية ليست خاصة بكولاتز وحده.
+
+\subsection{Code118: التوازن بين نقطتي الالتقاء 16 و40}
+نتيجة بنيوية: ليست مجرد زيادة في عدد العقد؛ إنها علاقة التوازن بين 16 و40. السؤال: هل يستطيع فرع 40 أن يحقق توازنًا داخليًا يقترب تدريجيًا من توازن 16؟
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|X|X|}
+\hline
+\textbf{العمق} & \textbf{M16} & \textbf{M40} & \textbf{النسبة} \\ \hline
+18 & 10,913 & 2,079 & 5.249 \\ \hline
+20 & 28,709 & 6,071 & 4.729 \\ \hline
+22 & 73,681 & 16,444 & 4.481 \\ \hline
+24 & 186,983 & 43,615 & 4.287 \\ \hline
+26 & 475,169 & 115,124 & 4.127 \\ \hline
+28 & 1,214,999 & 299,583 & 4.056 \\ \hline
+30 & 3,087,545 & 773,127 & 3.994 \\ \hline
+32 & 7,879,085 & 1,992,899 & 3.954 \\ \hline
+\end{tabularx}
+\end{center}
+\textbf{اكتشاف التوازن:} العقدة 16: 96.2\% توازن الفرعين عند العمق 32. العقدة 40: 84.8\%. و16 لا تتفوق فقط بكبر حجم الفروع، بل بامتلاك فرعين متقاربين جدًا في الحجم.
+
+\textbf{علاقة بنيوية:} $16 \to 5 \to 10 \to 20 \to 40$ في اتجاه الهبوط؛ أي أن 40 تقع داخل حوض 16 في شجرة الصعود. فالمقارنة ليست بين عقدتين مستقلتين.
+
+\textbf{حكم Code118:} ثبت عدديًا ضمن الأعماق المختبرة: تفوق 16 في عدد أزواج الالتقاء، والمركز الأول لـ16، وتحسن توازن الفرعين، وتناقص نسبة التفوق. ومفتوح رياضيًا: هل توجد قاعدة عامة تفسر اقتراب النسبة من 4؟
+
+\section{العائلات الأربع: الصيغ العامة والانفصال}
+\subsection{الصيغة العامة}
+لكل بذرة بنائية $a$:
+\[Q_a(t) = (a \cdot 4^{t} - 1)/3, \quad d(Q_a(t)) = d(a) + 1 + 2t\]
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|X|X|X|X|}
+\hline
+\textbf{العائلة} & \textbf{البذرة البنائية a} & \textbf{a mod 3} & \textbf{الجزء الفردي odd(a)} & \textbf{d(a)} & \textbf{نطاق t} \\ \hline
+F1 & 40 & 1 & 5 & 8 & t $\ge$ 0 \\ \hline
+F2 & 13 & 1 & 13 & 9 & t $\ge$ 1 \\ \hline
+F3 & 37 & 1 & 37 & 21 & t $\ge$ 1 \\ \hline
+F4 & 61 & 1 & 61 & 19 & t $\ge$ 1 \\ \hline
+\end{tabularx}
+\end{center}
+\textbf{ضبط التعريف:} البذرة البنائية (تدخل في الصيغة، وكلها $\equiv 1 \pmod 3$) غير اللامتغير (الجزء الفردي $\operatorname{odd}(a)$ الذي يثبت الانفصال). ونطاق الأس: $t \ge 0$ للبذرة 40 وحدها؛ وللأخريات $t \ge 1$، لأنها عند $t=0$ تعطي أعدادًا زوجية (4، 12، 20) ليست فروعًا فردية جديدة.
+
+\textbf{تصحيحات موثّقة:} عمق 61 هو 19 لا 29 (تعليق قديم كان خطأ، والكود استخدم 19). واللامتغير الصحيح هو $\operatorname{odd}(a \cdot 4^{t}) = \operatorname{odd}(a)$ لا $a$ --- فـ $\operatorname{odd}(40 \cdot 4^{t}) = 5$. و $33/7303$ تقريبها $0.004519$ لا $0.004518$.
+
+\subsection{لمّة 3: العائلات الأربع منفصلة --- البرهان الجبري}
+لكل بذرة $a$ تحقق $a \equiv 1 \pmod 3$ و $a \cdot 4^{t} \equiv 4 \pmod 6$، عرّف $Q_a(t) = (a \cdot 4^{t} - 1)/3$. المسار: $Q_a(t) \to a \cdot 4^{t} \to a \to 5$، بعد $2t$ قسمة على 2 ثم مسار $a$ إلى 5. والعمق: $d(Q_a(t)) = d(a) + 1 + 2t$.
+
+الاستقلال: لو تساوى عنصران من سلسلتين: $Q_a(t) \cdot 2^{s} = Q_b(u) \cdot 2^{r}$، وبما أن $Q_a(t)$ و $Q_b(u)$ فرديان، فإن فرادة التحليل إلى جزء فردي وقوة 2 تعطي $Q_a(t) = Q_b(u)$، ومنه $a \cdot 4^{t} = b \cdot 4^{u}$. وبأخذ الجزء الفردي، لأن $4^{t}$ و $4^{u}$ قوتا 2: $\operatorname{odd}(a) = \operatorname{odd}(b)$. لكن الأجزاء الفردية متميزة، إذن $a=b$، ومنه $t=u$، ومنه $s=r$.
+
+إذن العائلات الأربع وسلاسل مضاعفاتها منفصلة تمامًا. وهذا برهان جبري لكل $t$، لا فحص لعدد محدود من $t$.
+
+وهنا النقطة الحاسمة: الثابت هو $\operatorname{odd}(a)$، وليس $a$ نفسها. مثال: $\operatorname{odd}(40) = \operatorname{odd}(10) = 5$، فالعائلتان من 40 و 10 ليستا مستقلتين.
+
+\section{هوية الفرق: Code123 و Code124}
+\subsection{النظرية 1: هوية الفرق --- لكل $D \ge 8$}
+\[B_D(5) \setminus B_D(40) = \{5,10,20\} \sqcup B_D(3)\]
+\[s_D(5) - s_D(40) = D-3\]
+البرهان: من لمّة 1، الشجرة تحت 5 تنقسم عند 10 إلى فرعين: فرع 20 الذي يحتوي 40، وفرع 3. أي عقدة في $B_D(5)$ إما أن تكون في $B_D(40)$، أو تكون على المسار $\{5,10,20\}$ نفسه، أو تكون في $B_D(3)$. والمجموعات منفصلة:
+\begin{itemize}
+\item $B_D(40) \subset B_D(5)$
+\item $B_D(3) \cap B_D(40) = \emptyset$، لأن مسار 3 لا يمر بـ 40
+\item $\{5,10,20\} \cap B_D(3) = \emptyset$
+\item $\{5,10,20\} \cap B_D(40) = \emptyset$
+\end{itemize}
+إذن هي مساواة مجموعات لكل العناصر، لا عينة ولا فحص عددي. وبأخذ الأحجام، وباستعمال لمّة 2:
+\[s_D(5) - s_D(40) = 3 + s_D(3) = 3 + (D-6) = D-3\]
+وهذا لكل $D \ge 8$. وشرط $D \ge 8$ ضروري، لأن عمق 40 هو 8، فعند $D=7$ لا توجد 40 أصلًا. انتهى برهان الهوية. لم نستعمل أي كود هنا.
+
+\subsection{Code123 و Code124: التحقق}
+\textenglish{Code123} لمّة المصالحة: تجزئة الفرق وتصحيح الوثيقة، مع فحوص انفصال صريحة. و\textenglish{Code124 (FINAL v2)} تحقق عام لجميع $D$ في $[8، 50]$: الهوية تصمد في كل الأعماق المختبرة. الكود يتحقق فقط من أن التنفيذ لم يخطئ؛ هو لا يثبت، ولا يحل محل البرهان.
+
+\section{الحد التربيعي: Code125 إلى Code129}
+\subsection{النظرية 2: الحد التربيعي --- لكل $D$}
+\[s_D(5) \ge D^2 - O(D), \quad \liminf s_D(5)/D^2 \ge 1\]
+البرهان: لكل عائلة، عدد عناصر سلسلة مضاعفاتها حتى العمق $D$ هو:
+\[L_a = \sum_t (D - d(Q_a(t)) + 1) = D^2/4 - O(D)\]
+لأن $d(Q_a(t)) = d(a)+1+2t$، والمجموع على $t$ حتى $(D-d(a)-1)/2$ هو مجموع حسابي تربيعي. وبما أن العائلات الأربع منفصلة باللمّة 3، نجمعها دون تداخل:
+\[s_D(5) \ge L_1 + L_2 + L_3 + L_4 = D^2 - O(D)\]
+ومنها $\liminf s_D(5)/D^2 \ge 1$. وهذا حد أدنى فقط، وليس مساواة. لم ندّع أن النمو الحقيقي تربيعي، النمو الحقيقي أسي، ونحن أثبتنا حدًا أدنى تربيعيًا.
+
+\subsection{التدرج: عائلة، ثم اثنتان، ثم ثلاث، ثم أربع}
+\textenglish{Code122-B}: العائلة الأولى وحدها تعطي $D^2/4$. \textenglish{Code126-B}: العائلة الثانية المستقلة ترفع الحد إلى $D^2/2$. \textenglish{Code127}: العائلة الثالثة من فرع 37 ترفعه إلى $3D^2/4$. \textenglish{Code128}: العائلة الرابعة من فرع 61 ترفعه إلى $D^2$. و\textenglish{Code129}: تدقيق استقلال العائلات الأربع والحد التربيعي المركب.
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|X|X|X|X|X|}
+\hline
+\textbf{D} & \textbf{L1} & \textbf{L2} & \textbf{L3} & \textbf{L\_total} & \textbf{s5} & \textbf{L\_total/D$^2$} \\ \hline
+24 & 72 & 49 & 1 & 122 & 440 & 0.2118 \\ \hline
+32 & 156 & 121 & 25 & 302 & 2861 & 0.2949 \\ \hline
+36 & 210 & 169 & 49 & 428 & 7303 & 0.3302 \\ \hline
+50 & 462 & 400 & 196 & 1058 & 193160 & 0.4232 \\ \hline
+\end{tabularx}
+\end{center}
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|X|X|X|X|X|X|}
+\hline
+\textbf{D} & \textbf{L1} & \textbf{L2} & \textbf{L3} & \textbf{L4} & \textbf{L\_total} & \textbf{s5} & \textbf{L\_total/D$^2$} \\ \hline
+32 & 156 & 121 & 25 & 36 & 338 & 2861 & 0.3301 \\ \hline
+36 & 210 & 169 & 49 & 64 & 492 & 7303 & 0.3796 \\ \hline
+50 & 462 & 400 & 196 & 225 & 1283 & 193160 & 0.5132 \\ \hline
+60 & 702 & 625 & 361 & 400 & 2088 & 2007096 & 0.5800 \\ \hline
+\end{tabularx}
+\end{center}
+\textbf{ملاحظة صدق:} صف $D=60$ مسجل من تشغيل \textenglish{Colab}؛ التحقق هنا توقف عند $D=50$ لكلفة الحساب. والمبدأ العام: كل فرع فردي $a$ في حوض 5 بشرط $a \equiv 1 \pmod 3$ و $a$ ليس قوة 4 مضروبة في فرع سابق، يعطي عائلة جديدة $D^2/4$.
+
+\section{نهاية النسبة: Code130}
+\subsection{النظرية 3: نهاية النسبة --- لكل $D$}
+\[\lim s_D(40)/s_D(5) = 1\]
+البرهان: من النظرية 1: $s_D(5) = s_D(40) + D - 3$. ومنها:
+\[1 - s_D(40)/s_D(5) = (D-3)/s_D(5)\]
+ومن النظرية 2: $s_D(5) \ge D^2 - O(D)$. إذن:
+\[0 \le 1 - s_D(40)/s_D(5) \le (D-3)/(D^2 - O(D)) \to 0\]
+فالنهاية تساوي 1.
+
+وهنا يتضح المبدأ الحاكم في الصورة:
+\begin{itemize}
+\item الهوية أثبتناها بالتفكيك الشجري، لا بالكود.
+\item النهاية أثبتناها بالهوية + الحد التربيعي، لا بالكود.
+\item الكود --- \textenglish{Code123-B} و \textenglish{Code124} و \textenglish{Code130} --- يتحقق فقط من أن التنفيذ لم يخطئ في الأعماق المختبرة. هو لا يثبت، ولا يحل محل البرهان.
+\end{itemize}
+
+\section{الاشتقاق الجبري --- الحد التربيعي السفلي لحوض 5}
+\subsection{1. بناء العائلة}
+لكل بذرة $a \equiv 1 \pmod 3$، السلسلة $Q_a(t) = (a \cdot 4^{t} - 1)/3$ تحقق $3Q_a(t) + 1 = a \cdot 4^{t}$، و $a \cdot 4^{t} \equiv 4 \pmod 6$، و $Q_a(t)$ فردي، و $T(Q_a(t)) = a \cdot 4^{t}$. فالسلسلة تدخل حوض 5 عبر $a$.
+
+\subsection{2. احتواء العائلة في حوض 5}
+كل $Q_a(t)$ يصل إلى $a$ ثم إلى 5 بمسار حتمي، فهو في $B_D(5)$ متى كان عمقه $\le D$. وعمقه $d(a)+1+2t$.
+
+\subsection{3. انفصال السلاسل --- إغلاق جبري صريح}
+كما في لمّة 3: التساوي بين عنصرين من سلسلتين مختلفتين يستلزم تساوي الجزأين الفرديين، وهو مستحيل لأن $\{5، 13، 37، 61\}$ متميزة. إذن لا تداخل.
+
+\subsection{4. العدّ التحليلي --- مجموع أطوال السلاسل}
+سلسلة العائلة $a$ تحتوي $D - d(a) - 2t$ عنصرًا لكل $t$ مسموح، والمجموع على $t$ حسابي تربيعي: $L_a = D^2/4 - O(D)$.
+
+\subsection{5. النتيجة المجمعة --- مع هوية Code123}
+جمع العائلات الأربع المنفصلة: $s_D(5) \ge D^2 - O(D)$. ومع الهوية $s_D(5) - s_D(40) = D-3$، تتبع نهاية النسبة $1$.
+
+\textbf{بنية البرهان الحقيقية --- أربع حقائق فقط:} (1) قانون السوابق. (2) حوض 3 سلسلة. (3) انفصال العائلات بالجزء الفردي. (4) المجموع الحسابي التربيعي. كل ما عداها تحقق.
+
+\section{النتائج: ما أُثبت وما بقي مفتوحًا}
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\textbf{النتيجة} & \textbf{الحالة} \\ \hline
+هوية الفرق $s_D(5) - s_D(40) = D-3$ & \textbf{مبرهنة} --- مساواة مجموعات لكل $D \ge 8$ \\ \hline
+الحد التربيعي $s_D(5) \ge D^2 - O(D)$ & \textbf{مبرهن} --- أربع عائلات منفصلة \\ \hline
+نهاية النسبة $s_D(40)/s_D(5) \to 1$ & \textbf{مبرهنة} --- بالهوية + الحد \\ \hline
+انفصال العائلات الأربع & \textbf{مبرهن} --- بالجزء الفردي \\ \hline
+تفوق 16 على 40 في أزواج الالتقاء & ثبت عدديًا للأعماق 18--32؛ قاعدة عامة \textbf{مفتوحة} \\ \hline
+حد عام لنسبة $M(16)/M(40)$ & \textbf{مفتوح} \\ \hline
+بقاء 16 في المرتبة الأولى لكل عمق & \textbf{مفتوح} \\ \hline
+حدسية كولاتز العامة & \textbf{غير مدعاة} في هذه الورقة \\ \hline
+\end{tabularx}
+\end{center}
+
+\section{المناقشة والخاتمة}
+الخطأ القديم «الفرق = 3» هو القيمة عند $D=6$، ظُنّت ثابتًا؛ والهوية $D-3$ تشرح من أين جاءت الثلاثة ولماذا لا تبقى.
+
+والمعبر الوحيد هو 10، لأن $10 \equiv 4 \pmod 6$، وسابقه الفردي الوحيد هو 3؛ وبنية الشجرة تفرض هذا، لا الصدفة.
+
+وتصحيح المعامل من 4 إلى 1 غيّر الثابت المدعى للنمو؛ والثابت المصحح $0.004519$ هو ثابت العائلات الأربع مجتمعة.
+
+\textbf{الخلاصة:} هوية الفرق مبرهنة، والحد التربيعي مبرهن، ونهاية النسبة مبرهنة. والورقة تقدم تفسيرًا بنيويًا كاملًا لكمية كانت تُحسب فقط. الحالة: \textenglish{PAPER READY}.
+
+\section{المراجع}
+\textbf{سكربتات إعادة الإنتاج:}
+\begin{itemize}
+\item \texttt{reproduce\_all.py} --- حزمة إعادة الإنتاج الكاملة --- \textenglish{ALL PASSED}.
+\item \texttt{reproduce\_102\_130.py} --- \textenglish{Codes 102 to 130}.
+\item \texttt{reproduce\_107\_116\_35B.py} --- \textenglish{Codes 107 to 116 and Code35-B}.
+\item \texttt{reproduce\_128\_130.py} --- \textenglish{Codes 128 to 130}.
+\item موضعها في المستودع المذكور أدناه (الإصدارات والإيداع).
+\end{itemize}
+
+\textbf{دفاتر التحقق:}
+\begin{itemize}
+\item \href{https://colab.research.google.com/drive/19-CK9fWerI3E\_8fWBYUiYlYIZQ6nzxwS\#scrollTo=54cBFRUrZ5Ts}{Colatz-product1} --- دفتر تحقق.
+\item \href{https://colab.research.google.com/drive/17NZTecLhaHuTrE6B7HYCYmltyyY38JHm\#scrollTo=ZQccvLQ-ifYE}{Code107--Code116 (original)} --- دفتر تحقق.
+\item \href{https://colab.research.google.com/drive/1h9lSeYcyqbixmKEvodaIOSzH861EI4n\_\#scrollTo=rFOMRI0Dk15W}{Code35-B} --- دفتر تحقق.
+\item \href{https://colab.research.google.com/drive/1BCgalOLNLRX6L3m-GB45HcdtAEl-K10A\#scrollTo=ninyxX3-8pnp}{Code128 (original)} --- دفتر تحقق.
+\end{itemize}
+
+\textbf{الإصدارات والإيداع:}
+\begin{itemize}
+\item \texttt{Jabri\_Checkout} v8.0.0 --- \textenglish{Zenodo: \href{https://doi.org/10.5281/zenodo.24601729}{10.5281/zenodo.24601729}}
+\item \texttt{Jabri\_Checkout} v9.0.0 --- \textenglish{Zenodo: \href{https://doi.org/10.5281/zenodo.24729703}{10.5281/zenodo.24729703}}
+\item v9.1.0 --- \textenglish{Zenodo: \href{https://doi.org/10.5281/zenodo.24733787}{10.5281/zenodo.24733787}}
+\item \textenglish{Legal identifier: \href{https://doi.org/10.5281/zenodo.23924915}{10.5281/zenodo.23924915}}
+\item \textenglish{Repository: \href{https://github.com/Jabri-web/jabri62018.github.io}{github.com/Jabri-web/jabri62018.github.io}}
+\end{itemize}
+
+\textbf{المنصة:}
+\begin{itemize}
+\item \href{https://jabri-com.vercel.app/}{واحة الجبري --- \textenglish{jabri-com.vercel.app}}
+\item \href{https://t.me/jabri2025}{قناة \textenglish{Telegram} --- \textenglish{t.me/jabri2025}}
+\end{itemize}
+
+\subsection*{التوثيق والإيداع وإعادة الإنتاجية}
+الإصدار 9.2.0 --- \textenglish{OE v9.2.0} --- الخميس 3 ديسمبر 2026. تحل محل v9.1.0. الملفات: \textenglish{colatz-general5-ar.tex} (عربي)، \textenglish{colatz-general5.html} (عربي).
+
+الإيداع الأخير: v9.1.0 --- \textenglish{DOI: \href{https://doi.org/10.5281/zenodo.24733787}{doi.org/10.5281/zenodo.24733787}} --- \textenglish{Release: \href{https://github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}{github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}}.
+
+الأرشيف القديم محفوظ: v9.0.0 --- \textenglish{DOI: \href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}}.
+
+إعادة الإنتاجية: تشغيل \textenglish{reproduce\_all.py} يعيد كل الأرقام؛ ودفاتر التحقق تعيد الجداول.
+
+\textenglish{© 2026 Abdulla Mohammed Nasser Al-Jabri --- All Rights Reserved}
+
+\textenglish{Sinbad Unified Theory: Z + C + A = 1}
+
+\end{document}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شجرة الجبري — هو يولّد</title>
+<link rel="canonical" href="https://jabri-com.vercel.app/oe/one/colatz/colatz-tree2.html">
+
+
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial,sans-serif;background:#f9f9f9;margin:0;padding:12px;line-height:1.6}
+h1{font-size:20px;text-align:center;margin:0}
+.sub{text-align:center;font-size:12px;color:#666;margin-bottom:14px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:14px}
+select,input,button{padding:8px 12px;border-radius:6px;font-family:inherit;font-size:14px}
+select,input{border:1px solid #ccc} button{border:none;background:#333;color:#fff;cursor:pointer}
+button.green{background:#2a9d8f}
+#tree-container{position:relative;width:100%;max-width:1100px;background:#fff;border:1px solid #ddd;border-radius:8px;overflow:scroll;margin:0 auto}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.edge{stroke:#b0b0b0;stroke-width:1.2;fill:none}
+.node{position:absolute;width:var(--ns,28px);height:var(--ns,28px);margin-left:calc(var(--ns,28px)/-2);margin-top:calc(var(--ns,28px)/-2);border-radius:50%;background:#fff;border:1.5px solid #888;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.node.branch{border-color:#2a9d8f;border-width:2px}
+.node.onpath{background:#ffe066;border-color:#b58900}
+.table-wrap{overflow-x:auto;margin-top:28px;max-width:1100px;margin-left:auto;margin-right:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}
+th,td{border:1px solid #ddd;padding:6px 8px;text-align:center} th{background:#f0f0f0}
+.path-cell{direction:ltr;text-align:left;font-family:monospace;font-size:11px;word-break:break-all}
+.verify{max-width:1100px;margin:14px auto 0;background:#eef7ee;border:1px solid #8fc48f;border-radius:8px;padding:12px;font-size:13px}
+#status{max-width:1100px;margin:10px auto 0;text-align:center;font-size:13px;color:#555}
+.pathbox{max-width:1100px;margin:12px auto 0;background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px;font-size:13px;direction:ltr;text-align:left;font-family:monospace;word-break:break-all}
+</style>
+</head>
+<body>
+  
+  
+<h1>شجرة الجبري — هو يولّد</h1>
+<div class="sub">القانون فقط — هو يولّد الأعضاء، </div>
+<div class="verify"><b>تحقق:</b> <span id="verify-text">…</span></div>
+
+<p><b>تاريخ:</b> 3 ديسمبر 2026 — ليلة 109 → 117 + 35-B</p>
+
+
+<img src="jabri-tree.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+
+<img src="oe-tree1.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+<img src="oe-tree2.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+
+<img src="oe-tree3.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+
+
+
+<p id="status">…</p>
+<div class="controls">
+<label><b>N:</b></label>
+<select id="nMax"><option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="110" selected>110</option></select>
+<button id="btn-gen" class="green">توليد</button>
+<label><b>n للمسار:</b></label>
+<input id="nPath" type="number" value="27" min="1" style="width:90px">
+<button id="btn-path">مسار</button>
+</div>
+<div id="tree-container" dir="ltr"><svg id="tree-svg"></svg><div id="tree-nodes"></div></div>
+<div class="pathbox" id="pathbox">…</div>
+<div class="table-wrap"><h3>السطور — مولّدة منه</h3><table id="rows-table"><thead><tr><th>السطر</th><th>العدد</th><th>الأعضاء</th></tr></thead><tbody></tbody></table></div>
+<div class="table-wrap"><h3>المسارات — مولّدة منه</h3><table id="paths-table"><thead><tr><th>n</th><th>الطول</th><th>المسار</th></tr></thead><tbody></tbody></table></div>
+<script>
+(function(){
+"use strict";
+// ===== القانون فقط =====
+function T(y){ return y%2===0 ? y/2 : 3*y+1; }
+// ===== هو يولّد — بلا ترقيع =====
+function build(N){
+  const map=new Map([[1,{val:1, children:[], depth:0}]]);
+  const depth=new Map([[1,0]]);
+  for(let n=1;n<=N;n++){
+    let y=n, prev=null, d=0;
+    const path=[n];
+    while(y!==1){ y=T(y); path.push(y); }
+    // العمق من المسار نفسه
+    for(let i=0;i<path.length;i++){
+      const v=path[i];
+      if(!map.has(v)) map.set(v,{val:v, children:[], depth:0});
+      map.get(v).depth=path.length-1-i;
+    }
+    for(let i=0;i<path.length-1;i++){
+      const parent=map.get(path[i+1]);
+      if(!parent.children.includes(path[i])) parent.children.push(path[i]);
+    }
+  }
+  return map;
+}
+function crownToRoot(n){ const p=[n]; let y=n; while(y>1){ y=T(y); p.push(y); } return p; }
+const container=document.getElementById('tree-container');
+const svg=document.getElementById('tree-svg'), box=document.getElementById('tree-nodes');
+let tree=null, N=110, pathSet=new Set();
+function render(){
+  const nodes=[...tree.values()];
+  const maxDepth=Math.max(...nodes.map(n=>n.depth));
+  const H=Math.max(500, maxDepth*30+120);
+  container.style.height=Math.min(H,1400)+'px';
+  const W=container.clientWidth||900;
+  container.style.setProperty('--ns','28px');
+  const PADX=20, PADY=30;
+  const leaves=nodes.filter(n=>n.children.length===0).sort((a,b)=>a.val-b.val);
+  const li=new Map(leaves.map((n,i)=>[n.val,i]));
+  const xm=new Map();
+  (function ax(v){
+    const n=tree.get(v);
+    if(!n.children.length){ xm.set(v,li.get(v)); return li.get(v); }
+    const xs=n.children.map(ax);
+    const m=(Math.min(...xs)+Math.max(...xs))/2; xm.set(v,m); return m;
+  })(1);
+  const pos=new Map();
+  for(const n of nodes){
+    const px=leaves.length<=1?W/2:PADX+(xm.get(n.val)/(leaves.length-1))*(W-2*PADX);
+    const py=H-PADY-(n.depth/Math.max(1,maxDepth))*(H-2*PADY);
+    pos.set(n.val,{x:px,y:py});
+  }
+  svg.innerHTML=''; box.innerHTML='';
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  for(const n of nodes) for(const c of n.children){
+    const a=pos.get(n.val), b=pos.get(c);
+    const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',a.x); l.setAttribute('y1',a.y);
+    l.setAttribute('x2',b.x); l.setAttribute('y2',b.y);
+    l.setAttribute('class','edge'); svg.appendChild(l);
+  }
+  for(const n of nodes){
+    const p=pos.get(n.val);
+    const d=document.createElement('div');
+    d.className='node'+(n.children.length>=2?' branch':'')+(pathSet.has(n.val)?' onpath':'');
+    d.style.left=p.x+'px'; d.style.top=p.y+'px'; d.textContent=n.val;
+    box.appendChild(d);
+  }
+  // التحقق منه هو — ما أضفت شي
+  const inRange=[...tree.values()].filter(n=>n.val<=N).length;
+  document.getElementById('verify-text').textContent=`N=${N}: هو ولّد ${tree.size} عقدة، منها ${inRange} ≤ N. أول تفرع منه: ${tree.get(16).children}`;
+  document.getElementById('status').textContent=`تم — هو ولّد كل شي.`;
+  const rows=new Map();
+  for(let i=1;i<=N;i++){ const d=crownToRoot(i).length-1; if(!rows.has(d)) rows.set(d,[]); rows.get(d).push(i); }
+  document.querySelector('#rows-table tbody').innerHTML=[...rows.entries()].sort((a,b)=>a[0]-b[0]).map(([d,a])=>`<tr><td>${d}</td><td>${a.length}</td><td>${a.join(', ')}</td></tr>`).join('');
+  let pr='';
+  for(let i=1;i<=N;i++){ const p=crownToRoot(i); pr+=`<tr><td>${i}</td><td>${p.length}</td><td class="path-cell">${p.join(' → ')}</td></tr>`; }
+  document.querySelector('#paths-table tbody').innerHTML=pr;
+}
+function gen(){ N=parseInt(document.getElementById('nMax').value,10); tree=build(N); pathSet=new Set(); render(); }
+function showPath(){
+  const n=parseInt(document.getElementById('nPath').value,10); if(!n||n<1) return;
+  const p=crownToRoot(n); pathSet=new Set(p);
+  document.getElementById('pathbox').textContent=`${n} → 1: ${p.join(' → ')}`;
+  render();
+}
+document.getElementById('btn-gen').onclick=gen;
+document.getElementById('btn-path').onclick=showPath;
+window.addEventListener('resize',()=>{ if(tree) render(); });
+gen();
+})();
+</script>
+</body>
+</html>

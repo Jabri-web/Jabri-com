@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OE v9.2.0 — الذاكرة والالتقاء في الشجرة العكسية المحدودة</title>
+<link rel="canonical" href="https://jabri-com.vercel.app/oe/one/colatz/colatz-general1.html">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#2a2f3a;--txt:#e8eaf0;--mut:#9aa3b2;--acc:#7ee787;--warn:#f2cc60;--red:#ff7b72}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}
+  header{max-width:900px;margin:auto;padding:36px 20px 10px}
+  h1{font-size:30px;margin:0 0 8px}
+  .sub{color:var(--mut)}
+  main{max-width:900px;margin:auto;padding:10px 20px 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}
+  h2{margin-top:0;color:var(--acc);font-size:22px}
+  h3{color:#fff;margin-bottom:4px}
+  code{background:#0b0d11;border:1px solid var(--line);padding:2px 7px;border-radius:6px;direction:ltr;display:inline-block}
+  pre{background:#0b0d11;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;direction:ltr;text-align:left}
+  pre code{border:0;padding:0;background:none}
+  table{width:100%;border-collapse:collapse;margin:12px 0;direction:ltr;text-align:center}
+  th,td{border:1px solid var(--line);padding:8px}
+  th{background:#20242e}
+  .ok{color:var(--acc);font-weight:700}
+  .open{color:var(--warn);font-weight:700}
+  .no{color:var(--red);font-weight:700}
+  .box{border-right:4px solid var(--acc);padding:10px 14px;background:#10141a;border-radius:8px;margin:12px 0}
+  .warnbox{border-right:4px solid var(--warn);padding:10px 14px;background:#181407;border-radius:8px;margin:12px 0}
+  .motto{border:2px solid var(--acc);border-radius:14px;padding:20px;background:#101a12;font-size:22px;text-align:center;margin:16px 0}
+  .motto small{display:block;font-size:14px;color:var(--mut);margin-top:8px}
+  .small{color:var(--mut);font-size:14px}
+  footer{max-width:900px;margin:auto;padding:0 20px 40px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>الذاكرة والالتقاء في الشجرة العكسية المحدودة</h1>
+  <p class="sub">دراسة بنيوية — وليست نظرية عامة عن كل الأعداد الطبيعية.</p>
+  <p class="sub">OE v9.2.0 — سجل الليلة: 3 ديسمبر 2026 — Codes 107 إلى 117 + Code 35-B</p>
+  <p class="sub">هذا الملف توثيق لما أثبته الكود، وفصل صارم بينه وبين ما بقي مفتوحًا. صنعاء-31 نوفمبر 2026م.</p>
+</header>
+
+<main>
+
+<div class="motto">
+  «من عرف يتسلق الشجرة، فحتمًا لديه مقلوب سجل الصعود — ليتزحلق حتى بدون قدمين.»
+  <small>مبدأ التسلق والتزحلق — صياغة الليلة، 3 ديسمبر 2026</small>
+</div>
+
+<section>
+  <h2>0. الفكرة في سطر واحد</h2>
+  <p>مسارات كولاتز لا تتصادم. هي تلتقي. والذاكرة هي ما يمنع الخلط رغم الالتقاء الكثيف.</p>
+  <div class="box">
+    <b>قبل الالتقاء:</b> مساران مختلفان.<br>
+    <b>من الالتقاء فصاعدًا:</b> طريق واحد.<br>
+    <b>لكن التوقيعان مختلفان:</b> الهوية محفوظة.
+  </div>
+</section>
+
+<section>
+  <h2>1. مبدأ التسلق والتزحلق</h2>
+  <p>التسلق عمل. التزحلق استرجاع.</p>
+  <p>من صعد من الجذر <code>1</code> إلى عقدة <code>n</code>، ترك سجل صعود:</p>
+  <pre><code>H(n) = [1, ..., n]        سجل الصعود
+D(n) = reverse(H(n))     سجل الهبوط = مقلوب سجل الصعود</code></pre>
+  <div class="box">
+    <b>المبدأ:</b> من عرف التسلق، لا يحتاج أن يحسب الهبوط.<br>
+    الهبوط ليس حسابًا جديدًا — هو قراءة مقلوب ما سُجّل أصلًا.<br>
+    لذلك يتزحلق «حتى بدون قدمين»: لا خطوات <code>T</code>، لا بحث، لا إعادة حساب — مجرد قلب السجل.
+  </div>
+  <h3>الصياغة الصارمة</h3>
+  <pre><code>إذا كان H(n) معروفًا في الذاكرة، فإن:
+  get_descent(n) = reversed(MEMORY[n].H)
+  بلا تطبيق T(n) ولا مرة واحدة.</code></pre>
+  <p>وهذا هو الفرق بين طريقتين للوصول إلى الجذر:</p>
+  <table>
+    <tr><th>الطريقة</th><th>ماذا تفعل؟</th><th>تكلفتها</th></tr>
+    <tr><td>التسلق / الحساب</td><td>تطبّق <code>T</code> خطوة بخطوة</td><td>تحتاج قدمين — عمل في كل خطوة</td></tr>
+    <tr><td>التزحلق / الاسترجاع</td><td>تقرأ مقلوب السجل المسجّل</td><td>بلا قدمين — السجل موجود أصلًا</td></tr>
+  </table>
+  <h3>لماذا هذا ليس حيلة لفظية؟</h3>
+  <ul>
+    <li>في Codes 107–108 أثبتناه: <code>D(n)</code> المحسوبة بـ <code>T</code> = <code>reversed(H(n))</code> من الذاكرة، لكل عقدة.</li>
+    <li>في Code 109 صار الهبوط استخراجًا لا حسابًا: <code>get_descent</code> لا تستدعي <code>T</code> أبدًا.</li>
+    <li>في Code 110 بقي التوقيع مختلفًا رغم اللاحقة المشتركة — فالتزحلق لا يمحو الهوية.</li>
+  </ul>
+  <p>والنتيجة الأعمق: <b>الالتقاء لا يكسر التزحلق.</b> إذا التقى مساران عند <code>m</code>، فمن <code>m</code> إلى الجذر لهما مقلوب سجل واحد — يتزحلقان معًا، وكلٌّ يحتفظ بسجل صعوده الخاص قبل الالتقاء.</p>
+</section>
+
+<section>
+  <h2>2. التعريف والبناء العكسي</h2>
+  <pre><code>T(n) = n/2        إذا كان n زوجيًا
+     = 3n + 1     إذا كان n فرديًا</code></pre>
+  <p>نبني الشجرة من الجذر <code>1</code> عكسيًا. لكل عقدة <code>y</code>:</p>
+  <ul>
+    <li>ابن زوجي دائمًا: <code>2y</code> — فرع <code>E</code></li>
+    <li>ابن فردي إذا تحقق <code>y % 6 == 4</code>: <code>p = (y-1)/3</code> فردي — فرع <code>O</code></li>
+  </ul>
+  <p>كل عقدة مولّدة لها طريق معروف إلى الجذر بحكم البناء. هذا هو حدّ المنهج: نحن ندرس الشجرة المولّدة، لا نثبت أن كل عدد طبيعي يدخلها.</p>
+</section>
+
+<section>
+  <h2>3. الذاكرة: سجل واحد</h2>
+  <p>لكل عقدة <code>n</code> نخزّن مرة واحدة:</p>
+  <pre><code>MEMORY[n] = {
+  parent:     الأب المباشر,
+  depth:      العمق من الجذر,
+  branch_sig: توقيع الفرع — سلسلة E/O من الجذر,
+  H:          المسار الصاعد [1, ..., n]
+}</code></pre>
+  <h3>الاستخراج من الذاكرة فقط</h3>
+  <pre><code>get_ascent(n)  = MEMORY[n].H
+get_descent(n) = reversed(MEMORY[n].H)
+get_branch_signature(n) = MEMORY[n].branch_sig</code></pre>
+  <p>مثال محقق — Codes 109 / 110:</p>
+  <pre><code>Sig(21) = EEEEEEO
+Sig(5)  = EEEEO
+D(21)[-5:] = D(5)[-5:] = [16, 8, 4, 2, 1]
+Sig(21) != Sig(5)</code></pre>
+  <p>لاحقة مشتركة، وتوقيعان مختلفان. الذاكرة لم تخلط.</p>
+</section>
+
+<section>
+  <h2>4. مبدأ الحفظ والالتقاء — تصحيح التعريف</h2>
+  <p>في شجرة الجذر <code>1</code>، المسار من الجذر إلى العقدة هو مسار الأسلاف المعكوس. لذلك:</p>
+  <div class="box">
+    <b>التعريف الصحيح:</b><br>
+    <code>m = LCA(a, b) = first common node on D(a), D(b)</code><br>
+    أي: أول عقدة مشتركة عند السير من كل تاج نحو الجذر — وليس أول التقاء عند السير من الجذر إلى التاج.
+  </div>
+  <p>لكل زوج <code>a, b</code> مع أول التقاء <code>m</code> من جهة التاج:</p>
+  <pre><code>D(a) = Pa || D(m)
+D(b) = Pb || D(m)</code></pre>
+  <ul>
+    <li><code>Pa, Pb</code> مختلفان — الماضي المختلف.</li>
+    <li><code>D(m)</code> متطابق — المستقبل المشترك.</li>
+  </ul>
+  <h3>مثال محقق — 18 مقابل 19</h3>
+  <pre><code>D(18) = [18, 9, 28, 14, 7] || [22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+D(19) = [19, 58, 29, 88, 44] || [22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+First meeting = 22
+Sig(18) = EEEEOEEEOEEOEOEOEEOE
+Sig(19) = EEEEOEEEOEEOEOEEEOEO</code></pre>
+</section>
+
+<section>
+  <h2>5. التدقيق المستقل بـ LCA — Code 112</h2>
+  <p>حُسب أول التقاء بطريقتين مستقلتين:</p>
+  <ul>
+    <li>من جهة الهبوط: أول عنصر مشترك في <code>D(a)</code> و <code>D(b)</code>.</li>
+    <li>من جهة الصعود: أعمق سلف مشترك <code>LCA</code> من سلاسل الآباء.</li>
+  </ul>
+  <div class="box">النتيجة على عمق 22: تطابق في كل الأزواج <code>148,785</code> — صفر مخالفة.</div>
+  <p class="small">عدد الأزواج: C(546, 2) = 148,785. عدد عقد الالتقاء المتميزة: 433.</p>
+</section>
+
+<section>
+  <h2>6. صيغة الالتقاء — Code 113</h2>
+  <p>لكل عقدة <code>m</code> مع أحجام أشجار فرعية لأبنائها <code>s_i</code>:</p>
+  <pre><code>Meet(m) = Σ(i&lt;j) s_i × s_j  +  Σ(i) s_i
+        = cross + with_m</code></pre>
+  <ul>
+    <li><code>cross</code>: أزواج عابرة بين أبناء مختلفين.</li>
+    <li><code>with_m</code>: أزواج أحد طرفيها <code>m</code> نفسها.</li>
+  </ul>
+  <p>الصيغة صحيحة في أي شجرة جذرية منتهية. وتحققت بالعد المباشر على كل عقدة — بما فيها الأوراق ذات القيمة صفر.</p>
+  <h3>قانون العمق</h3>
+  <p>التوزيع غير متدرج مع العمق. القفزات تحدث عند عقد التفرع التي تقسم الشجرة إلى فرعين كبيرين. عقد الحافة عند العمق الأقصى لها <code>Meet = 0</code> لأنها مقطوعة، لا لأنها أوراق نهائية بالضرورة.</p>
+</section>
+
+<section>
+  <h2>7. تشريح 16 — Codes 114 / 115 / 116</h2>
+  <p>عند كل عمق من 18 إلى 26، بقيت <code>16</code> متصدرة، والترتيب <code>16 &gt; 40 &gt; 256</code> ثابتًا:</p>
+  <table>
+    <tr><th>Depth</th><th>Registry</th><th>Pairs</th><th>Share 16</th><th>Share 40</th><th>Share 256</th></tr>
+    <tr><td>18</td><td>212</td><td>22,366</td><td>48.79%</td><td>9.30%</td><td>8.20%</td></tr>
+    <tr><td>20</td><td>342</td><td>58,311</td><td>49.23%</td><td>10.41%</td><td>9.05%</td></tr>
+    <tr><td>22</td><td>546</td><td>148,785</td><td>49.52%</td><td>11.05%</td><td>9.94%</td></tr>
+    <tr><td>24</td><td>868</td><td>376,278</td><td>49.69%</td><td>11.59%</td><td>10.42%</td></tr>
+    <tr><td>26</td><td>1,382</td><td>954,271</td><td>49.79%</td><td>12.06%</td><td>10.68%</td></tr>
+  </table>
+  <p>في Code 116 أُغلقت ثغرة العينة: عدّ كامل عند عمق 24 و 26، وتصنيف مغلق — كل زوج يلتقي عند 16 هو إما عابر بين الفرعين أو أحد طرفيه 16، لا نوع ثالث.</p>
+
+  <h3>Code 117 — تشريح المنافسين والانقسام الأعلى</h3>
+  <p>لم نكتفِ بقياس 16؛ بل قارنّاها بأربعة مراكز منافسة: 40 و 256 و 1024 و 160.</p>
+  <p><b>نتائج العمق 26:</b></p>
+  <table>
+    <tr><th>Node</th><th>Children sizes</th><th>Cross</th><th>Meet</th></tr>
+    <tr><td>16</td><td>32: 673، 5: 704</td><td>473,792</td><td>475,169</td></tr>
+    <tr><td>40</td><td>80: 374، 13: 306</td><td>114,444</td><td>115,124</td></tr>
+    <tr><td>256</td><td>512: 388، 85: 261</td><td>101,268</td><td>101,917</td></tr>
+    <tr><td>1024</td><td>2048: 152، 341: 234</td><td>35,568</td><td>35,954</td></tr>
+    <tr><td>160</td><td>320: 152، 53: 220</td><td>33,440</td><td>33,812</td></tr>
+  </table>
+  <h3>النتائج</h3>
+  <ol>
+    <li>بقي الترتيب <code>16 &gt; 40 &gt; 256</code> ثابتًا في الأعماق الخمسة المختبرة.</li>
+    <li>تبادل <code>1024</code> و <code>160</code> المركزين الرابع والخامس، مع تعادل عند العمق 20 (<code>1849 = 1849</code>).</li>
+    <li>تقع المراكز المنافسة داخل أحد فرعي 16، بينما تقع 16 عند الانقسام الأعلى بين الفرعين 32 و 5.</li>
+    <li>عند 16، الأزواج العابرة بين الفرعين تمثل <code>99.71%</code> من <code>Meet(16)</code> عند العمق 26.</li>
+    <li>تقلصت نسبة <code>Meet(16)/Meet(40)</code> من <code>5.25</code> إلى <code>4.13</code> بين العمقين 18 و 26.</li>
+  </ol>
+  <h3>التفسير البنيوي المرشح — ليس برهانًا عامًا</h3>
+  <div class="warnbox">
+    تجمع 16 بين خاصيتين:<br>
+    <b>أولًا — موضع الانقسام الأعلى:</b> تقع عند الانقسام الأعلى بين فرعي 32 و 5، الذي يتيح لها احتساب الأزواج العابرة بين الفرعين.<br>
+    <b>ثانيًا — كفاءة الانقسام:</b> حجما الفرعين متقاربان، فيكون حاصل ضربهما قريبًا من الحد الأعلى عند مجموع ثابت.<br><br>
+    هاتان الخاصيتان تفسّران النتائج العددية المرصودة، لكنهما لا تثبتان وحدهما استمرار سيادة 16 عند كل عمق.
+  </div>
+  <p><b>التصنيف:</b> تشريح المراكز الخمسة — ثبت عدديًا في الأعماق 18–26. الترتيب المرصود — ثبت عدديًا. الحد الجبري للأزواج داخل الشجرة الفرعية — ثبت من صيغة الالتقاء. تفسير السيادة على جميع المراكز — مفتوح. استمرار السيادة إلى اللانهاية — مفتوح.</p>
+</section>
+
+<section>
+  <h2>8. الجسر: مستقبلات متعددة — Code 35-B</h2>
+  <p>اختبار بنيوي مستقل لمفهوم تعدد المستقبلات في شجرة محدودة. يوضح هذا النموذج أن أول مستقبل قد يختلف من عقدة إلى أخرى، وأن شرط العمق يمكن أن يتحقق مع وجود عدة مستقبلات. ولا يُعد هذا الاختبار برهانًا على قانون المستقبلات في شجرة كولاتز نفسها.</p>
+  <p>في النموذج: <code>M* = {N3, Q1, Q2}</code>. زوجان من فرع واحد يلتقيان عند مستقبل فرعي، وزوجان من فرعين مختلفين يلتقيان عند الجذر المشترك. ولكل عقدة خارجية:</p>
+  <pre><code>S = dist(v) − k = 4   ثابت لكل v</code></pre>
+  <p>الاستقبال لا يغيّر المسافة المتبقية، بل يوحّدها. وبلغة الليلة: المستقبل هو أول محطة تزحلق مشتركة.</p>
+</section>
+
+<section>
+  <h2>9. جدول التصنيف النهائي — الصياغة الأدق</h2>
+  <table>
+    <tr><th>الادعاء</th><th>الحالة</th></tr>
+    <tr><td>من عرف الصعود يملك مقلوبه سجل للهبوط</td><td class="ok">ثبت — استخراج لا حساب</td></tr>
+    <tr><td>صيغة Meet(m) في أي شجرة جذرية منتهية</td><td class="ok">ثبت رياضيًا</td></tr>
+    <tr><td>تطابق الصيغة والعد المباشر في السجلات</td><td class="ok">ثبت عدديًا</td></tr>
+    <tr><td>16 الأكبر في الأعماق 18–26</td><td class="ok">ثبت عدديًا</td></tr>
+    <tr><td>توازن فرعي 16 في الأعماق المختبرة</td><td class="ok">ثبت عدديًا</td></tr>
+    <tr><td>الانقسام الأعلى مع التوازن تفسير لسيادة 16</td><td class="open">تفسير بنيوي مرشح — مدعوم عدديًا، غير مثبت عامًا</td></tr>
+    <tr><td>سيادة 16 على كل المراكز عند كل عمق</td><td class="open">مفتوح</td></tr>
+    <tr><td>قانون عام لتوزيع الالتقاء حسب العمق</td><td class="open">مفتوح</td></tr>
+    <tr><td>كل عدد طبيعي يصل إلى 1</td><td class="no">غير مثبت هنا</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>10. سجل الأكواد</h2>
+  <ul>
+    <li><b>107:</b> انعكاس مسار.</li>
+    <li><b>108:</b> انعكاس شجرة.</li>
+    <li><b>109:</b> سجل واحد + ذاكرة.</li>
+    <li><b>110:</b> التقاء عميق + ذاكرة.</li>
+    <li><b>111:</b> كل الأزواج + هندسة الالتقاء.</li>
+    <li><b>112:</b> تدقيق مستقل بـ LCA.</li>
+    <li><b>113:</b> توزيع الالتقاء وقانون العمق.</li>
+    <li><b>114:</b> تدقيق الالتقاء عبر أعماق متعددة.</li>
+    <li><b>115:</b> تشريح 16.</li>
+    <li><b>116:</b> عد كامل عند 24 و 26.</li>
+    <li><b>117:</b> تشريح المنافسين والانقسام الأعلى — 16 و 40 و 256 و 1024 و 160.</li>
+    <li><b>35-B:</b> اختبار بنيوي مستقل لتعدد المستقبلات — نموذج شجري محدود، ليس شجرة كولاتز.</li>
+  </ul>
+  <p class="small">ملاحظة توثيقية: المخرجات السابقة التي عُنونت Code 112 بينما مصدرها Code 113 وُحّدت هنا: 113 هو قانون التوزيع، و 114 هو التدقيق عبر الأعماق.</p>
+</section>
+
+</main>
+
+<footer>🇾🇪________________________
+  OE v9.2.0 — colatz-general.html — الذاكرة والالتقاء في الشجرة العكسية المحدودة — دراسة بنيوية، لا برهان حدسية.
+  <br>الليلة اكتشفنا شيئًا عن بنية الالتقاء، لا عن وصول كل عدد إلى 1. وهذا فرق يستحق أن نحافظ عليه.... م/عبدالله الجبري (صنعاء-اليمن) 2026
+</footer>
+
+</body>
+</html>

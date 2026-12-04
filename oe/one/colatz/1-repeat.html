@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OE / ONE — 1-repeat.html — سجل One-repeat</title>
+<style>body{font-family:Tahoma,Arial,sans-serif;max-width:980px;margin:24px auto;padding:0 16px;line-height:1.9;background:#fbfaf7;color:#1a1a1a}
+h1{font-size:26px}h2{font-size:20px;margin-top:36px;border-bottom:2px solid #111;padding-bottom:6px}h3{font-size:17px;margin-top:26px}
+.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px 18px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff}th,td{border:1px solid #ddd;padding:8px 10px;text-align:right;font-size:14px}th{background:#f3f1ea}
+code{background:#f0eee8;padding:2px 6px;border-radius:6px;direction:ltr;display:inline-block}
+pre{background:#111;color:#f5f5f5;padding:14px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;font-size:13px;line-height:1.6}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:bold}
+.ok{background:#e6f6ec;color:#0a7a42}.open{background:#fde8e8;color:#a11}.warn{background:#fff3cd;color:#9a6a00}
+.small{font-size:13px;color:#666}hr{border:0;border-top:1px solid #ddd;margin:28px 0}</style></head><body>
+<h1>OE / ONE — 1-repeat.html — سجل One-repeat</h1>
+<p><b>18:31 – الاثنين – 30 نوفمبر 2026م</b></p>
+<p><b>File:</b> <code>/oe/1-repeat.html</code> &nbsp;·&nbsp; <b>المصدر:</b> الأكواد <code>ONE_REPEAT_01.py</code> و <code>ONE_REPEAT_02.py</code> و <code>ONE_MARGIN_03.py</code> و <code>ONE_STRUCTURE_03.py</code> (Code 4 = إعادة تشغيله) و <code>ONE_BRIDGE_04.py</code> (Code 05) و <code>ONE_BRIDGE_06.py</code> (Code 06) و <code>الملحق الجبري</code> (Code 01–06) &nbsp;·&nbsp; <b>النطاق:</b> فردي <code>3 ≤ c &lt; 500000</code> &nbsp;·&nbsp; <b>المرجع النسخي:</b> DOI 10.5281/zenodo.23924915</p>
+<div class="card"><b>قاعدة التسجيل:</b> هذا الملف يسجّل ما تم قياسه فقط. كل نتيجة مكتوب بجانبها: <b>مقاسة</b> أم <b>مثبتة جبرياً</b> أم <b>مفتوحة</b>. لا يُنسب للقياس ما هو للبرهان. الرسم يصف ما بنيناه، ولا يثبت ما لم نبرهنه. <b>تأكيد حسابي شامل للمجال المختبر</b> لا يعني ضماناً رياضياً.</div>
+<p><span class="badge ok">One-repeat-01 — مقاس حتى 500K</span> <span class="badge ok">One-repeat-02 — مقاس حتى 500K</span> <span class="badge ok">Margin-03 — مقاس حتى 500K</span> <span class="badge open">البرهان العام مفتوح</span></p>
+
+<h2>0 — فهرس</h2><ol><li><a href="#r01">One-repeat-01 — إعادة بناء المسار والهوية</a></li><li><a href="#r02">One-repeat-02 — قانون الانتقال وآخر خطوة</a></li><li><a href="#lemma">الاكتشاف البنيوي — k_last لا يمكن أن يكون 1</a></li><li><a href="#limits">ما لم نثبته — حدود التسجيل</a></li><li><a href="#status">سجل الحالة النهائي</a></li></ol>
+
+<h2 id="r01">1 — One-repeat-01 — إعادة بناء المسار والهوية</h2>
+<h3>1.1 ما يفعله الكود</h3><div class="card"><p>يعيد بناء المسار من الصفر، ويتحقق في كل خطوة من:</p><p><code>m_{r+1} = (3m_r+1) / 2^k</code> ، حيث <code>k = v2(3m_r+1)</code></p><p><code>2^{K_r} · m_r = 3^r · c + D_r</code></p><p><code>Q_r = 2^{K_r} − 3^r</code></p><p>ويتوقف عند <b>أول</b> <code>Q &gt; 0</code> فقط، ويتحقق من التكافؤ <code>m_{r_Q} &lt; c ⟺ D_{r_Q} &lt; c·Q_{r_Q}</code> بـ <code>assert</code>، فأي خرق كان سيوقف التشغيل لا يُسجَّل فشلاً صامتاً.</p><p><b>لا float في أي مقارنة حاسمة.</b> الـ <code>float</code> يظهر عند الطباعة فقط.</p></div>
+<h3>1.2 النتيجة المقاسة — المجال كاملاً</h3><table><tr><th>المؤشر</th><th>النتيجة</th></tr>
+<tr><td>الأعداد الفردية المختبرة</td><td>249,999</td></tr><tr><td>العبور عند العودة الأولى</td><td>249,999</td></tr><tr><td>حالات عدم العبور</td><td>0</td></tr><tr><td>حالات Timeout</td><td>0</td></tr><tr><td>أكبر زمن عودة أولى</td><td>109 عند c = 381,727</td></tr><tr><td>أكبر نسبة m_after / c</td><td>0.990672706232 عند c = 432,923</td></tr></table>
+<h3>1.3 الحالات العشر — مطابقة لإعادة التشغيل</h3><table><tr><th>c</th><th>r_Q</th><th>K_before</th><th>k</th><th>m_before</th><th>m_after</th><th>D</th><th>Q</th></tr>
+<tr><td>3</td><td>2</td><td>1</td><td>4</td><td>5</td><td>1</td><td>5</td><td>23</td></tr>
+<tr><td>7</td><td>4</td><td>4</td><td>3</td><td>13</td><td>5</td><td>73</td><td>47</td></tr>
+<tr><td>27</td><td>37</td><td>56</td><td>3</td><td>61</td><td>23</td><td>1100931843921811423</td><td>126176846412426125</td></tr>
+<tr><td>63</td><td>34</td><td>50</td><td>4</td><td>325</td><td>61</td><td>48215861999407177</td><td>1337216809815415</td></tr>
+<tr><td>97</td><td>1</td><td>0</td><td>2</td><td>97</td><td>73</td><td>1</td><td>1</td></tr>
+<tr><td>165</td><td>1</td><td>0</td><td>4</td><td>165</td><td>31</td><td>1</td><td>13</td></tr>
+<tr><td>171</td><td>3</td><td>3</td><td>2</td><td>193</td><td>145</td><td>23</td><td>5</td></tr>
+<tr><td>313</td><td>1</td><td>0</td><td>2</td><td>313</td><td>235</td><td>1</td><td>1</td></tr>
+<tr><td>871</td><td>22</td><td>32</td><td>3</td><td>2125</td><td>797</td><td>51808559857</td><td>2978678759</td></tr>
+<tr><td>432923</td><td>94</td><td>144</td><td>5</td><td>4574773</td><td>428885</td><td>1133428331626942952789852065599134903240657533</td><td>6658797337875234031939788887132653648015943</td></tr></table>
+<p>كلها <code>crossed = True</code> و <code>algebraic = True</code>.</p>
+<h3>1.4 ما تحقق فعلياً</h3><div class="card"><p>أهم نجاح في الكود ليس عدد الحالات وحده، بل التحقق من الهوية:</p><p><code>2^{K_r} m_r = 3^r c + D_r</code></p><p>ومنها:</p><p><code>m_r &lt; c ⟺ D_r &lt; c(2^{K_r} − 3^r)</code></p><p>أي:</p><p><code>m_r &lt; c ⟺ D_r &lt; c Q_r</code></p><p>وقد تحقق التطابق بين المقارنة المباشرة والمقارنة الجبرية في جميع الحالات المختبرة.</p><p><b>القيد المنهجي:</b> هذا تحقق حسابي لهوية جبرية، وليس اختبارين مستقلين تماماً؛ لأن الطرفين مرتبطان بالهوية نفسها.</p></div>
+<h3>1.5 ملاحظة المقاييس — لا نخلط بينهما</h3><p>أقصى نسبة <code>m_after/c</code> هنا <code>0.99067</code> عند <code>c=432923</code> ليست نفس مقياس <code>Code22</code>، وهو أقصى <code>R/c = D/Q / c = 0.572331</code> عند <code>c=63</code>. الأول يقيس <code>m</code> نفسه، والثاني يقيس <code>R = D/Q</code>. المقياسان مختلفان، ولا يناقض أحدهما الآخر.</p>
+
+<h2 id="r02">2 — One-repeat-02 — قانون الانتقال وآخر خطوة</h2>
+<h3>2.1 السؤال</h3><p>لا نعيد مسح الأعداد بالطريقة نفسها. ننتقل من مراقبة النتيجة إلى اكتشاف البنية التي تفرضها. نختبر قانون انتقال <code>Q</code>، وندرس خصوصاً آخر خطوة قبل العودة الأولى.</p>
+<h3>2.2 قانون الانتقال — Lemma 4 (مثبت جبرياً، ومُتحقق عددياً هنا)</h3><div class="card"><p><code>Q_{r+1} = 2^{k_{r+1}} · Q_r + 3^r · (2^{k_{r+1}} − 3)</code></p><p>الكود يتحقق من هذا القانون في <b>كل خطوة</b>، لا عند العودة فقط، بتحقق صحيح تماماً.</p></div>
+<h3>2.3 آخر خطوة قبل العودة الأولى</h3><p><code>Q_{r_Q-1} ≤ 0</code> ، <code>Q_{r_Q} &gt; 0</code> ، <code>k = k_{r_Q}</code> ، <code>m_before = m_{r_Q-1}</code> ، <code>m_after = m_{r_Q}</code> ، <code>drop = c − m_after</code>.</p><p>شهود القسمة الفعلية في كل حالة: <code>3·m_before + 1 = m_after · 2^k</code>، ولا يقبل القسمة على <code>2^{k+1}</code>، و <code>m_before</code> فردي.</p>
+<h3>2.4 النتيجة المقاسة — المجال كاملاً</h3><table><tr><th>المؤشر</th><th>النتيجة</th></tr>
+<tr><td>المختبر</td><td>249,999</td></tr><tr><td>تحقق قانون الانتقال</td><td>249,999</td></tr><tr><td>فشل عبور (m_after ≥ c)</td><td>0</td></tr><tr><td>Timeout</td><td>0</td></tr><tr><td>أقصى نسبة m_after / c</td><td>428885/432923 = 0.990672706232 عند c=432923 ، r_Q=94 ، k=5</td></tr><tr><td>أصغر هبوط مطلق</td><td>drop = 2 عند c=3 ، m: 5 → 1</td></tr><tr><td>أصغر Q_after</td><td>1 عند c=9 ، r_Q=1 ، k=2 ، Q_before=0</td></tr><tr><td>أكبر |Q_before|</td><td>عند c=381727 ، r_Q=109 ، k=3 ، Q_before = −388236560269037166449074934989293545943177603833713</td></tr></table>
+<h3>2.5 توزيع الأس الأخير k_last</h3><table><tr><th>k_last</th><th>الحالات</th><th>فشل</th></tr>
+<tr><td>2</td><td>76,067</td><td>0</td></tr><tr><td>3</td><td>76,086</td><td>0</td></tr><tr><td>4</td><td>46,061</td><td>0</td></tr><tr><td>5</td><td>25,160</td><td>0</td></tr><tr><td>6</td><td>13,112</td><td>0</td></tr><tr><td>7</td><td>6,750</td><td>0</td></tr><tr><td>8</td><td>3,296</td><td>0</td></tr><tr><td>9</td><td>1,776</td><td>0</td></tr><tr><td>10</td><td>860</td><td>0</td></tr><tr><td>11</td><td>418</td><td>0</td></tr><tr><td>12</td><td>206</td><td>0</td></tr><tr><td>13</td><td>106</td><td>0</td></tr><tr><td>14</td><td>37</td><td>0</td></tr><tr><td>15</td><td>40</td><td>0</td></tr><tr><td>16</td><td>11</td><td>0</td></tr><tr><td>17</td><td>6</td><td>0</td></tr><tr><td>18</td><td>4</td><td>0</td></tr><tr><td>20</td><td>3</td><td>0</td></tr></table>
+<p><b>ملاحظة:</b> لا توجد حالة <code>k_last = 1</code>، ولا حالة <code>k_last = 19</code> في هذا المجال. غياب <code>k=1</code> مبرهن أدناه، وغياب <code>k=19</code> مجرد غياب عددي في المجال، لا قاعدة.</p>
+<h3>2.6 أصغر Q_after لكل k — تنبيه منهجي</h3><p>أصغر <code>Q_after</code> لكل <code>k</code> في القياس جاء كله من حالات <code>r_Q = 1</code>، أي <code>Q_before = 0</code>، حيث <code>Q_after = 2^k − 3</code> بالضبط. مثال: <code>k=2 → 1</code>، <code>k=3 → 5</code>، <code>k=4 → 13</code>، <code>k=5 → 29</code>، <code>k=6 → 61</code>، <code>k=7 → 125</code>، <code>k=8 → 253</code>، <code>k=9 → 509</code>، <code>k=10 → 1021</code>.</p><p><b>هذا حدّ تافه لحالة <code>r=0</code>، لا حدّ عام لحالة <code>r &gt; 0</code>.</b> الحدّ العام لـ <code>Q_after</code> عند <code>r_Q &gt; 1</code> ما زال مفتوحاً، وهو جوهر اللمّة التي نبحث عنها.</p>
+
+<h2 id="lemma">3 — الاكتشاف البنيوي — k_last لا يمكن أن يكون 1</h2>
+<div class="card"><p><b>اللمّة الجزئية المثبتة (من قانون الانتقال، لا من القياس):</b></p><p>إذا كان <code>Q_r ≤ 0</code> و <code>k_{r+1} = 1</code>، فإن:</p><p><code>Q_{r+1} = 2 Q_r + 3^r (2 − 3) = 2 Q_r − 3^r &lt; 0</code></p><p>فلا يمكن أن يصير موجباً. لذلك كل عودة أولى تستلزم <code>k_last ≥ 2</code>.</p><p>القياس أكد ذلك: <code>0</code> حالة <code>k_last = 1</code> من <code>249,999</code>.</p><p><b>ما لا تثبته هذه اللمّة:</b> لا تثبت وحدها أن العودة تُنزل <code>m</code> تحت <code>c</code>. هي تستبعد أساً واحداً، لا تفرض الهبوط.</p></div>
+<h3>3.1 الخطوة التالية المقترحة — لا نعلن اللمّة الآن</h3><p>نركّز على حالات <code>r_Q &gt; 1</code> وحدها، ونبحث عن قيد يربط <code>Q_before</code> و <code>k_last</code> و <code>m_before</code>، لا على حالات <code>r_Q = 1</code> التي تشرح نفسها بنفسها.</p><p>الهدف: لمّة تقول لماذا لا تستطيع الكتلة السالبة الأولى أن تعود إلى <code>Q &gt; 0</code> دون أن تُنزل <code>m</code> تحت <code>c</code>. هذه اللمّة ما زالت مفتوحة؛ نبحث عن شروطها أولاً.</p>
+
+
+<h2 id="structure02">6 — One-repeat-02.ipynb — بنية العودة الأولى (Structure-02)</h2>
+<p><b>المصدر:</b> <code>ONE_STRUCTURE_02.py</code> — الكود الثاني للبنية، لا إعادة مسح بالأسلوب نفسه. <b>التحقق المستقل:</b> أُعيد تشغيل المنطق كاملاً حتى <code>500K</code>، وطابقت كل الأرقام أدناه مخرجات <code>Colab</code>.</p>
+<h3>6.1 ما يختبره الكود</h3><div class="card"><p>في كل خطوة: قانون الانتقال <code>Q_{r} = 2^k·Q_{r-1} + 3^{r-1}·(2^k − 3)</code>، وقابلية القسمة <code>3·m_before + 1 = 2^k·m_after</code>، والهوية <code>2^{K_r}·m_r = 3^r·c + D_r</code>.</p><p>عند العودة الأولى فقط يسجّل: <code>Q_before</code> و <code>k_return</code> و <code>Q_return</code> و <code>m_before</code> و <code>m_after</code> و <code>drop = c − m_after</code> و <code>drop/c</code>، وشرط العودة بالعدد الصحيح: <code>3^{rQ-1}·(2^k − 3) &gt; 2^k·|Q_before|</code>.</p></div>
+<h3>6.2 النتيجة [1] — الثلاثة تحققت في كل الحالات</h3><table><tr><th>الاختبار</th><th>النتيجة</th></tr><tr><td>قانون الانتقال</td><td>249,999 / 249,999</td></tr><tr><td>قابلية القسمة</td><td>249,999 / 249,999</td></tr><tr><td>شرط العودة</td><td>249,999 / 249,999</td></tr><tr><td>أمثلة مضادة للعبور عند العودة الأولى [7]</td><td>0</td></tr></table>
+<h3>6.3 النتيجة [3] — |Q_before| يقترب من حده النظري ولا يبلغه</h3><p>الحد النظري من شرط العودة: <code>|Q_before| / 3^{rQ-1} &lt; 1 − 3/2^k</code>. القيم القصوى المرصودة تقترب منه كثيراً عند <code>k</code> الصغيرة، ثم تبتعد عند <code>k</code> الكبيرة لقلة الحالات:</p><table><tr><th>k</th><th>أقصى مرصود</th><th>الحد النظري</th><th>الفجوة</th></tr>
+<tr><td>2</td><td>0.241353</td><td>0.250000</td><td>0.008647</td></tr><tr><td>3</td><td>0.620677</td><td>0.625000</td><td>0.004323</td></tr><tr><td>4</td><td>0.810338</td><td>0.812500</td><td>0.002162</td></tr><tr><td>5</td><td>0.905367</td><td>0.906250</td><td>0.000883</td></tr><tr><td>6</td><td>0.952585</td><td>0.953125</td><td>0.000540</td></tr><tr><td>7</td><td>0.975969</td><td>0.976562</td><td>0.000594</td></tr><tr><td>8</td><td>0.987984</td><td>0.988281</td><td>0.000297</td></tr><tr><td>9</td><td>0.992783</td><td>0.994141</td><td>0.001358</td></tr></table>
+<p><b>القراءة:</b> شرط العودة وحده لا يمنع <code>|Q_before|</code> من الاقتراب جداً من حده. الفجوة الصغيرة عند <code>k=5,6,8</code> تعني أن الكتلة السالبة تستطيع أن تكون عميقة جداً قبل العودة، ومع ذلك يحدث الهبوط. هذا يضعف أي أمل في برهان يعتمد على أن <code>|Q_before|</code> صغير.</p>
+<h3>6.4 النتيجة [4] — أصغر Q_return: كلها حالات r_Q = 1</h3><p>أصغر <code>Q_return = 1</code> عند <code>c = 9, 17, 25, 33, 41, 49, 57, 65, 73, 81</code>، كلها <code>r_Q = 1</code> و <code>k = 2</code> و <code>Q_before = 0</code>، و <code>drop = 2, 4, 6, 8, 10, 12, 14, 16, 18, 20</code> على الترتيب. هذه ليست حالات خطرة بنيوياً؛ هي حالات <code>r=0</code> التافهة، كما نُبّه في القسم 2.6.</p>
+<h3>6.5 النتيجة [5] — أخطر حالات الهبوط: عنقود واحد مشترك</h3><table><tr><th>c</th><th>r_Q</th><th>k</th><th>m_after</th><th>drop</th><th>drop/c</th><th>Q_after</th></tr>
+<tr><td>432923</td><td>94</td><td>5</td><td>428885</td><td>4038</td><td>0.009327</td><td>6658797337875234031939788887132653648015943</td></tr>
+<tr><td>4591</td><td>41</td><td>3</td><td>4541</td><td>50</td><td>0.010891</td><td>420491770248316829</td></tr>
+<tr><td>42703</td><td>41</td><td>3</td><td>42221</td><td>482</td><td>0.011287</td><td>420491770248316829</td></tr>
+<tr><td>35295</td><td>41</td><td>3</td><td>34895</td><td>400</td><td>0.011333</td><td>420491770248316829</td></tr>
+<tr><td>26623</td><td>41</td><td>3</td><td>26321</td><td>302</td><td>0.011344</td><td>420491770248316829</td></tr>
+<tr><td>71451</td><td>41</td><td>4</td><td>70639</td><td>812</td><td>0.011364</td><td>420491770248316829</td></tr>
+<tr><td>74431</td><td>41</td><td>2</td><td>73585</td><td>846</td><td>0.011366</td><td>420491770248316829</td></tr>
+<tr><td>154079</td><td>41</td><td>3</td><td>152327</td><td>1752</td><td>0.011371</td><td>420491770248316829</td></tr>
+<tr><td>86175</td><td>41</td><td>4</td><td>85195</td><td>980</td><td>0.011372</td><td>420491770248316829</td></tr>
+<tr><td>154863</td><td>41</td><td>3</td><td>153101</td><td>1762</td><td>0.011378</td><td>420491770248316829</td></tr></table>
+<p><b>الملاحظة البنيوية الجديدة:</b> 9 من أخطر 10 حالات تشترك في <code>r_Q = 41</code> و <code>Q_after = 420491770248316829</code> نفسه، رغم اختلاف <code>c</code> و <code>k</code>. هذا يعني أن مسارات مختلفة تلتقي في ذيل مشترك قبل العودة، وأن أخطر هبوط ليس حالة شاذة واحدة بل عائلة كاملة تشترك في نفس البنية الأخيرة. هذا هو الاتجاه الذي يجب أن تبحث فيه اللمّة: لماذا يفرض الذيل المشترك نفسه هبوطاً ولو ضئيلاً؟</p>
+<h3>6.6 النتيجة [6] — الكتلة السالبة ترفع m كثيراً، ثم تعود وتهبط</h3><table><tr><th>c</th><th>r_Q</th><th>k</th><th>m_before</th><th>m_before/c</th><th>m_after</th><th>Q_before</th></tr>
+<tr><td>228799</td><td>29</td><td>11</td><td>38083925</td><td>166.45</td><td>55787</td><td>−22739353501489</td></tr>
+<tr><td>366363</td><td>22</td><td>11</td><td>57105749</td><td>155.87</td><td>83651</td><td>−10393244339</td></tr>
+<tr><td>109055</td><td>20</td><td>9</td><td>15109973</td><td>138.55</td><td>88535</td><td>−1153872859</td></tr>
+<tr><td>412159</td><td>20</td><td>11</td><td>57105749</td><td>138.55</td><td>83651</td><td>−1153872859</td></tr>
+<tr><td>134299</td><td>25</td><td>9</td><td>17662805</td><td>131.52</td><td>103493</td><td>−280282052833</td></tr></table>
+<p><b>القراءة:</b> الكتلة السالبة الأولى تستطيع أن ترفع <code>m</code> إلى <code>166</code> ضعف <code>c</code> قبل العودة، ثم خطوة واحدة بأس كبير (<code>k = 9, 11</code>) تُنزله تحت <code>c</code>. لذلك أي لمّة لا تستطيع أن تفترض أن <code>m_before</code> قريب من <code>c</code>؛ يجب أن تتعامل مع <code>m_before</code> كبيراً جداً، وأن تشرح كيف يكفي أس واحد كبير لكسره.</p>
+<h3>6.7 ما الذي أضافه Structure-02 إلى البحث عن اللمّة</h3><div class="card"><p><b>ما استُبعد:</b> أن تكون <code>|Q_before|</code> صغيرة، أو أن يكون <code>m_before</code> قريباً من <code>c</code>، أو أن يكون <code>Q_after</code> صغيراً عند <code>r_Q &gt; 1</code> — كلها غير صحيحة عددياً.</p><p><b>ما بقي مرشحاً:</b> الربط بين <code>Q_before</code> و <code>m_before</code> عبر الهوية نفسها، لا كل على حدة؛ والذيل المشترك في أخطر الحالات (<code>r_Q = 41</code>)؛ وكون <code>k_last ≥ 2</code> مبرهناً، مع أن <code>k</code> الكبير هو الذي ينقذ الحالات ذات <code>m_before</code> الضخم.</p><p><b>الحكم:</b> اللمّة ما زالت مفتوحة. Structure-02 لم يثبتها، لكنه ضيّق مكان البحث: ليست في صغر <code>|Q_before|</code> ولا في قرب <code>m_before</code>، بل في العلاقة بينهما عند آخر خطوة.</p></div>
+
+
+<h2 id="margin03">7 — One-repeat-03 — تحليل الهامش M = c·Q − D (Margin-03)</h2>
+<p><b>المصدر:</b> <code>ONE_MARGIN_03.py</code>. <b>التحقق المستقل:</b> أُعيد تشغيل المنطق كاملاً على شريحتين حتى <code>500K</code>، وطابقت كل الأرقام أدناه.</p>
+<h3>7.0 تصحيح ضروري قبل التسجيل — لا نسجّل التسمية الخاطئة</h3><div class="card" style="border:2px solid #a11"><p><b>الخطأ في الكود الأصلي:</b> الكود يعرّف <code>M_over_cQ = M / (c·Q)</code> ويكتب في تعليقه أنها تساوي <code>drop/c</code>. <b>هذا غير صحيح.</b></p><p>من الهوية: <code>M = 2^{K}·(c − m)</code>، إذن:</p><p><code>M / (c·Q) = (c − m)/c · 2^{K} / Q</code></p><p>ولأن <code>Q = 2^{K} − 3^{r} &lt; 2^{K}</code>، فإن العامل <code>2^{K}/Q &gt; 1</code>، فيكون <code>M/(cQ) &gt; drop/c</code> دائماً، لا مساوياً له.</p><p><b>الدليل العددي:</b> عند <code>c=63</code>: <code>drop/c = 2/63 = 0.031746</code>، بينما <code>M/(cQ) = 0.427669</code>. عند <code>c=432923</code>: <code>drop/c = 0.009327</code>، بينما <code>M/(cQ) = 0.999607</code>. لو سجّلنا <code>M/(cQ)</code> على أنها <code>drop/c</code> لقلبنا ترتيب أخطر الحالات رأساً على عقب.</p><p><b>ما هو صحيح:</b> <code>M/Q = c − D/Q = c − R</code> صحيح. <code>M/(cQ) = 1 − D/(cQ) = 1 − R/c</code> صحيح. <code>drop/c = 1 − m/c</code> مقياس مختلف، وقد سُجّل صحيحاً في الأقسام السابقة.</p><p><b>أثر التصحيح على أقسام الكود:</b> القسم [1] صحيح كقيم <code>M</code> لكن تفسيره كـ «أقرب إلى عدم العبور» مضلّل، لأن <code>M</code> يتضخم بعامل <code>2^{K}</code>. القسمان [2] و [3] و [5] في الكود الأصلي مرتبة بـ <code>M/(cQ)</code> على أنها <code>drop/c</code>، فترتيبهما غير صحيح كترتيب للهبوط النسبي. نسجّل هنا القيم الصحيحة بالتسمية الصحيحة.</p></div>
+<h3>7.1 تعريف الهامش — فصل العودة عن الهبوط</h3><div class="card"><p><code>M = c·Q_{rQ} − D_{rQ} = 2^{K_{rQ}}·(c − m_{rQ})</code></p><p><code>Q &gt; 0</code>: عودة موجبة. <code>M &gt; 0</code>: هبوط فعلي تحت <code>c</code>. الأولى لا تستلزم الثانية جبرياً. نبحث عن نمط جبري يفرض <code>M &gt; 0</code> عند العودة الأولى.</p><p>النتيجة المقاسة: <code>M &gt; 0</code> في <code>249,999 / 249,999</code>، و <code>M ≤ 0</code> في <code>0</code>.</p></div>
+<h3>7.2 القيم الصحيحة — الحالات الست</h3><table><tr><th>c</th><th>r_Q</th><th>k</th><th>m_before → m_after</th><th>Q</th><th>D</th><th>M</th><th>M/(cQ) الصحيح</th><th>drop/c الصحيح</th><th>M/Q = c − R</th></tr>
+<tr><td>9</td><td>1</td><td>2</td><td>9 → 7</td><td>1</td><td>1</td><td>8</td><td>0.888889</td><td>0.222222</td><td>8.0</td></tr>
+<tr><td>27</td><td>37</td><td>3</td><td>61 → 23</td><td>126176846412426125</td><td>1100931843921811423</td><td>2305843009213693952</td><td>0.676840</td><td>0.148148</td><td>18.274692</td></tr>
+<tr><td>63</td><td>34</td><td>4</td><td>325 → 61</td><td>1337216809815415</td><td>48215861999407177</td><td>36028797018963968</td><td>0.427669</td><td>0.031746</td><td>26.943123</td></tr>
+<tr><td>171</td><td>3</td><td>2</td><td>193 → 145</td><td>5</td><td>23</td><td>832</td><td>0.973099</td><td>0.152047</td><td>166.4</td></tr>
+<tr><td>4591</td><td>41</td><td>3</td><td>12109 → 4541</td><td>420491770248316829</td><td>85803309839067400339</td><td>1844674407370955161600</td><td>0.955553</td><td>0.010891</td><td>4386.945329</td></tr>
+<tr><td>432923</td><td>94</td><td>5</td><td>4574773 → 428885</td><td>6658797337875234031939788887132653648015943</td><td>1133428331626942952789852065599134903240657533</td><td>2881613091573332999856679372318530680356765433856</td><td>0.999607</td><td>0.009327</td><td>432752.784828</td></tr></table>
+<h3>7.3 [1] أصغر M مطلقاً — تفسيره محدود</h3><p>أصغر <code>M</code>: <code>8</code> عند <code>c=9</code>، ثم <code>16</code> عند <code>c=17</code>، ثم <code>24</code> عند <code>c=25</code>، ثم <code>32</code> عند <code>c=33</code>، ثم <code>40</code> عند <code>c=41</code>. كلها حالات <code>r_Q=1</code> و <code>Q=1</code> و <code>K</code> صغير. <b>لا يعني صغر <code>M</code> هنا قرباً من عدم العبور نسبياً</b>، لأن <code>M</code> يتضخم بعامل <code>2^{K}</code>. المقياس النسبي الصحيح للهبوط هو <code>drop/c</code>، وقد سُجّل في القسم 6.5: أصغره <code>0.009327</code> عند <code>c=432923</code>.</p>
+<h3>7.4 [2] الترتيب الصحيح لأخطر هبوط نسبي — drop/c لا M/(cQ)</h3><p>بـ <code>drop/c</code> الصحيح، أخطر 5 حالات هي نفسها في القسم 6.5: <code>432923 (0.009327)</code>، <code>4591 (0.010891)</code>، <code>42703 (0.011287)</code>، <code>35295 (0.011333)</code>، <code>26623 (0.011344)</code>. أما ترتيب الكود الأصلي بـ <code>M/(cQ)</code> فيضع <code>c=63</code> أولاً بـ <code>0.427669</code>، وهو ترتيب خاطئ كترتيب للهبوط النسبي، لأن <code>c=63</code> هبوطه النسبي الحقيقي <code>0.031746</code> فقط.</p>
+<h3>7.5 [3] أكبر M/(cQ) — ليس «أقوى هبوط»</h3><p>أكبر <code>M/(cQ)</code> يقترب من <code>1</code>، مثل <code>c=349525</code> بـ <code>0.999999999997</code> و <code>m_after=1</code>. هذا يعني <code>R = D/Q</code> صغير جداً نسبة إلى <code>c</code>، لا أن الهبوط النسبي <code>drop/c</code> هو الأكبر بالضرورة. لا نسجّل هذا القسم على أنه «أقوى هبوط».</p>
+<h3>7.6 [4] القرب من حد العودة لا يضيّق الهامش — نتيجة عكسية مهمة</h3><p>أقرب 10 حالات إلى حد العودة (<code>closeness</code> حتى <code>0.999700</code> عند <code>c=472175</code>) لها <code>M/(cQ)</code> قريب من <code>1</code> أيضاً (مثل <code>0.999789</code> عند <code>c=472175</code>). أي أن الاقتراب من حد <code>Q</code> لا يعني اقتراب <code>D</code> من <code>c·Q</code>. <b>هذا يفصل المتغيرين فصلاً حاسماً:</b> حد العودة يتحكم في <code>Q</code>، ولا يتحكم وحده في هامش <code>M</code>. اللمّة لا تستطيع أن تأتي من حد العودة وحده.</p>
+<h3>7.7 [5] متوسط M/(cQ) لكل k — بالتسمية الصحيحة</h3><p>المتوسط قريب من <code>1</code> لكل <code>k</code> تقريباً (مثل <code>k=2: 0.9999</code>، <code>k=3: 0.9999</code>، <code>k=4: 1.0</code> تقريباً)، والحد الأدنى الحقيقي لهذا المقياس هو <code>0.427669</code> عند <code>k=4</code> (حالة <code>c=63</code>). هذا المقياس يقيس <code>1 − R/c</code>، لا <code>drop/c</code>، فلا يُقرأ كمتوسط هبوط.</p>
+<h3>7.8 [6] أصغر M/Q = c − R — D/Q الأقرب إلى c</h3><table><tr><th>c</th><th>r_Q</th><th>k</th><th>M/Q</th><th>M</th><th>Q</th><th>D/Q = R</th></tr>
+<tr><td>3</td><td>2</td><td>4</td><td>2.782609</td><td>64</td><td>23</td><td>0.217391</td></tr>
+<tr><td>5</td><td>1</td><td>4</td><td>4.923077</td><td>64</td><td>13</td><td>0.076923</td></tr>
+<tr><td>7</td><td>4</td><td>3</td><td>5.446809</td><td>256</td><td>47</td><td>1.553191</td></tr>
+<tr><td>9</td><td>1</td><td>2</td><td>8.0</td><td>8</td><td>1</td><td>1.0</td></tr>
+<tr><td>11</td><td>3</td><td>3</td><td>10.378378</td><td>384</td><td>37</td><td>0.621622</td></tr>
+<tr><td>63</td><td>34</td><td>4</td><td>26.943123</td><td>36028797018963968</td><td>1337216809815415</td><td>36.056877</td></tr></table>
+<p><b>تنبيه:</b> ترتيب <code>M/Q</code> عبر <code>c</code> مختلفة غير منظّم، لأن <code>M/Q</code> يتضخم مع <code>c</code>. أصغر <code>M/Q</code> يأتي من أصغر <code>c</code>، لا من أقرب <code>R</code> إلى <code>c</code> نسبياً. المقياس المنظّم هو <code>R/c = 1 − M/(cQ)</code>.</p>
+<h3>7.9 [7] أكثر Q_return تكراراً — عائلات r_Q = 1</h3><table><tr><th>Q</th><th>التكرار</th><th>مثال c</th></tr>
+<tr><td>1</td><td>62,499</td><td>9, 17, 25, 33, 41</td></tr>
+<tr><td>5</td><td>46,874</td><td>13, 29, 43, 45, 55</td></tr>
+<tr><td>13</td><td>22,460</td><td>5, 37, 69, 95, 101</td></tr>
+<tr><td>7</td><td>15,625</td><td>19, 51, 83, 115, 147</td></tr>
+<tr><td>23</td><td>7,813</td><td>3, 67, 131, 195, 259</td></tr></table>
+<p><code>Q=1, 5, 13</code> هي حالات <code>r_Q=1</code> مع <code>k=2, 3, 4</code>، أي <code>Q = 2^k − 3</code>. تكرارها الكبير لا يعني بنية عميقة؛ هو انعكاس لكثرة حالات العودة الفورية.</p>
+<h3>7.10 ما الذي أضافه Margin-03 إلى البحث عن اللمّة</h3><div class="card"><p><b>الفصل الحاسم:</b> العودة (<code>Q &gt; 0</code>) والهامش (<code>M &gt; 0</code>) متغيران مختلفان. حد العودة لا يضيّق الهامش، والقرب من حد العودة لا يعني قرب <code>D</code> من <code>c·Q</code>.</p><p><b>ما استُبعد:</b> أن يكون <code>M/(cQ)</code> هو <code>drop/c</code>، وأن يكون صغر <code>M</code> المطلق دليلاً على القرب من عدم العبور، وأن يكون أكبر <code>M/(cQ)</code> هو أقوى هبوط.</p><p><b>ما بقي مرشحاً:</b> الربط بين <code>D</code> و <code>Q</code> و <code>m_before</code> معاً عند آخر خطوة، لا كل على حدة؛ والذيل المشترك في أخطر الحالات (<code>r_Q=41</code>) من القسم 6.5.</p><p><b>الحكم:</b> اللمّة ما زالت مفتوحة. Margin-03 لم يثبتها، لكنه منع خطأ تسمية كان سيضلّل البحث عنها.</p></div>
+
+
+<h2 id="structure03">8 — Code 03 — هل يقيّد Q_before أسّ العودة؟ (Structure-03)</h2>
+<p><b>المصدر:</b> <code>ONE_STRUCTURE_03.py</code>. <b>السؤال المضبوط قبل الكود:</b> لا نختبر صيغة دائرية فيها <code>k</code> في الطرفين، بل عائلات عتبات مستقلة: <code>m_before &gt; 2^j·c ⟹ k_return ≥ j+1 ؟</code>، ونبحث عن أول مثال مضاد إن وجد. <b>التحقق المستقل:</b> أُعيد تشغيل المنطق كاملاً على شريحتين حتى <code>500K</code>، وطابقت كل الأرقام أدناه.</p>
+<h3>8.1 [1] اختبار العتبات — نجح عددياً، 0 مثال مضاد</h3><table><tr><th>j</th><th>المختارة m_before &gt; 2^j·c</th><th>الفشل (k &lt; j+1)</th><th>أصغر k مرصود</th></tr>
+<tr><td>1</td><td>48,986</td><td>0</td><td>3</td></tr><tr><td>2</td><td>10,870</td><td>0</td><td>4</td></tr><tr><td>3</td><td>2,769</td><td>0</td><td>5</td></tr><tr><td>4</td><td>711</td><td>0</td><td>6</td></tr><tr><td>5</td><td>165</td><td>0</td><td>7</td></tr><tr><td>6</td><td>38</td><td>0</td><td>8</td></tr><tr><td>7</td><td>5</td><td>0</td><td>9</td></tr><tr><td>8 وما فوق</td><td>0</td><td>—</td><td>—</td></tr></table>
+<p>أمثلة على الحد الأدنى: <code>j=1</code>: <code>c=27</code>، <code>m_before=61</code>، <code>k=3</code>. <code>j=2</code>: <code>c=63</code>، <code>m_before=325</code>، <code>k=4</code>. <code>j=3</code>: <code>c=1983</code>، <code>m_before=16949</code>، <code>k=5</code>.</p>
+<h3>8.2 [2] متباينة Q — تمريرها تحصيل حاصل، لا دليل</h3><div class="card"><p>المتباينة المختبرة: <code>2^k·(Q_before + 3^s) &gt; 3^{s+1}</code>، حيث <code>s = r_Q − 1</code>. النتيجة: <code>249,999 / 249,999</code>.</p><p><b>التصحيح المنهجي:</b> هذه المتباينة هي نفسها <code>Q_return &gt; 0</code> بعد إعادة الترتيب:</p><p><code>Q_return = 2^k·(Q_before + 3^s) − 3^{s+1} &gt; 0 ⟺ 2^k·(Q_before + 3^s) &gt; 3^{s+1}</code></p><p>فتمريرها لا يثبت شيئاً جديداً؛ هو إعادة كتابة تعريف العودة الأولى. لا نسجّلها كدليل على أن <code>Q_before</code> يقيّد <code>k</code>.</p></div>
+<h3>8.3 [3] توزيع m_before/c لكل k — الحد الأعلى يتبع الهبوط نفسه</h3><table><tr><th>k</th><th>العدد</th><th>أقصى m_before/c</th><th>الوسيط</th></tr>
+<tr><td>2</td><td>76,067</td><td>1.3182</td><td>1.0000</td></tr><tr><td>3</td><td>76,086</td><td>2.6376</td><td>1.2829</td></tr><tr><td>4</td><td>46,061</td><td>5.2727</td><td>1.5000</td></tr><tr><td>5</td><td>25,160</td><td>10.5672</td><td>1.5000</td></tr><tr><td>6</td><td>13,112</td><td>21.0904</td><td>1.5000</td></tr><tr><td>7</td><td>6,750</td><td>41.6133</td><td>1.5000</td></tr><tr><td>8</td><td>3,296</td><td>83.2257</td><td>1.5000</td></tr><tr><td>9</td><td>1,776</td><td>138.5537</td><td>1.6875</td></tr><tr><td>10</td><td>860</td><td>97.3109</td><td>1.5031</td></tr><tr><td>11</td><td>418</td><td>166.4514</td><td>1.5000</td></tr></table>
+<p><b>القراءة:</b> الأقصى يتضاعف تقريباً مع <code>k</code>، لكن هذا أيضاً يتبع الهبوط نفسه، لا يسبقه: من <code>m_after &lt; c</code> ينتج <code>m_before &lt; (c·2^k − 1)/3</code>، أي <code>m_before/c &lt; 2^k/3</code>. كل القيم المرصودة تحترم هذا الحد (مثل <code>k=2: 1.3182 &lt; 1.333</code>، <code>k=3: 2.6376 &lt; 2.667</code>).</p>
+<h3>8.4 [4] فراغ العودة (slack) — لا يتنبأ بالهبوط وحده</h3><p><code>slack = Q_return / (2^k·3^s)</code>، موجب تماماً عند العودة. أصغر فراغ لكل <code>k</code>: <code>k=2: 0.008647</code>، <code>k=3: 0.004323</code>، <code>k=4: 0.002162</code>، <code>k=5: 0.000883</code>، <code>k=6: 0.000540</code>، <code>k=8: 0.000297</code>. الوسيط يقترب من <code>0.66</code> عند <code>k</code> الكبيرة. الفراغ الصغير يعني <code>Q_return</code> صغيراً نسبة إلى مقياسه، لا يعني <code>M</code> صغيراً — وهذا هو الفصل نفسه من القسم 7.6.</p>
+<h3>8.5 [5] أكبر الكتل قبل العودة — كما في القسم 6.6</h3><p>أكبر <code>m_before/c</code>: <code>166.45</code> عند <code>c=228799</code> (<code>k=11</code>)، ثم <code>155.87</code> عند <code>c=366363</code>، ثم <code>138.55</code> عند <code>c=109055</code>. لا حالة تتجاوز <code>2^8 = 256</code>، لذلك لا توجد مختارة عند <code>j ≥ 8</code> في القسم 8.1 — وهذا غياب عددي في المجال، لا قاعدة عامة.</p>
+<h3>8.6 التصحيح الحاسم — العتبة نتيجة للهبوط، لا سبب له</h3><div class="card" style="border:2px solid #a11"><p><b>النتيجة العددية صحيحة، والاستنتاج السببي مرفوض.</b></p><p>لو افترضنا الهبوط نفسه، أي <code>m_after &lt; c</code>، فإن:</p><p><code>(3·m_before + 1) / 2^k &lt; c ⟹ 3·m_before + 1 &lt; c·2^k</code></p><p>وإذا كان <code>m_before &gt; 2^j·c</code>، فإن <code>3·2^j·c &lt; c·2^k</code>، أي <code>2^k &gt; 3·2^j</code>، ومنها <code>k ≥ j+2</code> (لأن <code>k</code> صحيح و <code>2^{j+1} = 2·2^j &lt; 3·2^j</code>).</p><p><b>وهذا أقوى من الفرضية المختبرة (<code>k ≥ j+1</code>)، ويطابق تماماً أصغر <code>k</code> المرصود: <code>3, 4, 5, 6, 7, 8, 9</code> عند <code>j = 1..7</code>.</b></p><p><b>إذن:</b> العتبة ليست لمّة مستقلة تفرضها <code>Q_before</code> على <code>k</code>، بل هي <b>نتيجة مباشرة لافتراض الهبوط نفسه</b>. لا يمكن استخدامها لإثبات الهبوط، لأنها تفترضه. هذا دور منطقي (Circular Reasoning) إن استُخدمت في اتجاه البرهان.</p><p><b>ما بقي مفتوحاً:</b> إثبات <code>m_after &lt; c</code> من <code>Q_before</code> و <code>k</code> و <code>m_before</code> <b>دون</b> افتراضه. الصيغة المرشحة للبحث هي:</p><p><code>m_s &gt; 2^j·c ⟹ k_{s+1} ≥ j+1</code> <b>كمقياس عددي</b>، لا كمبرهنة بعد. اشتقاقها يجب أن يأتي من <code>3m_s + 1 = 2^{k_{s+1}}·m_{s+1}</code> ومن شروط المسار الفعلية، لا من <code>Q</code> وحده، ولا من افتراض <code>m_{s+1} &lt; c</code>.</p></div>
+<h3>8.7 [7] سلامة النتائج</h3><p><code>Q_before ≤ 0</code> في كل الحالات، و <code>Q_return &gt; 0</code> في كل الحالات، و <code>m_after &lt; c</code> في كل الحالات المختبرة. لا يُستنتج من المسح أي مبرهنة عامة.</p>
+
+
+<h2 id="code4">9 — Code 4 — إعادة تشغيل Structure-03 (تأكيد، لا اختبار جديد)</h2>
+<p><b>الملاحظة الأولى قبل التسجيل:</b> كود <code>Code 4</code> هو <b>نفس كود <code>ONE_STRUCTURE_03.py</code></b> حرفياً — نفس السؤال، نفس الأقسام السبعة، نفس حدود المسح. لذلك هو <b>إعادة تشغيل مستقلة (Colab)</b>، لا اختبار بنيوي جديد، ولا دليل إضافي على فرضية جديدة.</p>
+<h3>9.1 المطابقة الكاملة مع القسم 8</h3><table><tr><th>المؤشر</th><th>مخرجات Code 4 (Colab)</th><th>المسجّل في القسم 8</th><th>الحكم</th></tr>
+<tr><td>الحالات</td><td>249,999</td><td>249,999</td><td>مطابق</td></tr>
+<tr><td>[1] j=1 مختارة / فشل</td><td>48,986 / 0</td><td>48,986 / 0</td><td>مطابق</td></tr>
+<tr><td>[1] j=2 مختارة / فشل</td><td>10,870 / 0</td><td>10,870 / 0</td><td>مطابق</td></tr>
+<tr><td>[1] j=3 مختارة / فشل</td><td>2,769 / 0</td><td>2,769 / 0</td><td>مطابق</td></tr>
+<tr><td>[1] j=4 مختارة / فشل</td><td>711 / 0</td><td>711 / 0</td><td>مطابق</td></tr>
+<tr><td>[1] j=5 مختارة / فشل</td><td>165 / 0</td><td>165 / 0</td><td>مطابق</td></tr>
+<tr><td>[1] j=6 مختارة / فشل</td><td>38 / 0</td><td>38 / 0</td><td>مطابق</td></tr>
+<tr><td>[1] j=7 مختارة / فشل</td><td>5 / 0</td><td>5 / 0</td><td>مطابق</td></tr>
+<tr><td>[1] j≥8 مختارة</td><td>0</td><td>0</td><td>مطابق</td></tr>
+<tr><td>[2] متباينة Q</td><td>249,999 / 249,999</td><td>249,999 / 249,999</td><td>مطابق</td></tr>
+<tr><td>[3] k=2: عدد / أقصى / وسيط</td><td>76,067 / 1.3182 / 1.0000</td><td>76,067 / 1.3182 / 1.0000</td><td>مطابق</td></tr>
+<tr><td>[3] k=11: عدد / أقصى / وسيط</td><td>418 / 166.4514 / 1.5000</td><td>418 / 166.4514 / 1.5000</td><td>مطابق</td></tr>
+<tr><td>[4] k=2: أصغر فراغ / وسيط</td><td>0.00864663885646 / 0.25</td><td>0.008647 / 0.25</td><td>مطابق (تقريب)</td></tr>
+<tr><td>[4] k=8: أصغر فراغ / وسيط</td><td>0.00029682899715 / 0.654947916667</td><td>0.000297 / 0.654947</td><td>مطابق (تقريب)</td></tr>
+<tr><td>[5] أكبر m_before/c</td><td>166.4514 عند c=228799</td><td>166.4514 عند c=228799</td><td>مطابق</td></tr>
+<tr><td>[6] الحدود: min k عند j=1..7</td><td>3, 4, 5, 6, 7, 8, 9</td><td>3, 4, 5, 6, 7, 8, 9</td><td>مطابق</td></tr>
+<tr><td>[7] سلامة</td><td>كل العودات موجبة وعابرة، لا مبرهنة عامة</td><td>نفس الحكم</td><td>مطابق</td></tr></table>
+<h3>9.2 ما الذي تضيفه إعادة التشغيل، وما الذي لا تضيفه</h3><div class="card"><p><b>ما تضيفه:</b> تأكيد استنساخ (Reproducibility): نفس الكود على بيئة ثانية يعطي نفس الأرقام رقماً برقم. هذا يقوّي الثقة في صحة التنفيذ، لا في صحة الفرضية.</p><p><b>ما لا تضيفه:</b> لا تغيّر حكم القسم 8.6. العتبة ما زالت <b>نتيجة للهبوط نفسه</b>، لا سبباً له: من <code>m_after &lt; c</code> ينتج <code>k ≥ j+2</code>، وهو أقوى من <code>k ≥ j+1</code> المختبر، ويطابق أصغر <code>k</code> المرصود. والمتباينة [2] ما زالت تحصيل حاصل: هي نفسها <code>Q_return &gt; 0</code> بعد إعادة الترتيب.</p><p><b>الخلاصة المسجّلة:</b> <code>Code 4 = Code 3 (إعادة تشغيل)</code>. لا لمّة جديدة. السؤال المفتوح لم يتغير: إثبات <code>m_after &lt; c</code> من <code>Q_before</code> و <code>k</code> و <code>m_before</code> <b>دون</b> افتراضه.</p></div>
+
+
+<h2 id="strongbridge">10 — ONE — Strong Bridge Lemma — تثبيت (مع التدقيق الأخير)</h2>
+<p><b>ملاحظة أرشيفية ضرورية:</b> النسخة المتزامنة من الملف كانت تنتهي عند القسم 9 (Code 4). أقسام الجسر (Code 05 و Code 06 والتثبيت) سُجّلت في المحادثة لكنها لم تبق في الملف المتزامن. لذلك يُعاد تثبيت الخلاصة هنا في قسم واحد موحّد، بلا تكرار للأقسام الوسيطة، مع التدقيق الأخير قبل التجميد.</p>
+<h3>10.1 نص اللمّة — الصياغة المجمّدة</h3><div class="card" style="border:2px solid #0a7a42"><p><b>Strong Bridge Lemma.</b> لتكن <code>c</code> فردية موجبة، وعند العودة الأولى نملك <code>3·m_before + 1 = 2^k·m_after</code>. عرّف <code>j = floor(log2(m_before/c))</code>. إذا تحقق شرط النزول <code>m_after &lt; c</code>، فإن:</p><p><code>k ≥ j + 2</code></p><p><b>الاشتقاق:</b> من تعريف الجزء الصحيح: <code>2^j·c ≤ m_before &lt; 2^{j+1}·c</code>. ومن شرط النزول:</p><p><code>2^k·c &gt; 2^k·m_after = 3·m_before + 1 ≥ 3·2^j·c + 1</code></p><p>وبالقسمة على <code>c</code>: <code>2^k &gt; 3·2^j + 1/c &gt; 3·2^j</code>. ولأن <code>2^{j+1} &lt; 3·2^j &lt; 2^{j+2}</code> و <code>k</code> صحيح: <code>k ≥ j+2</code>.</p><p><b>دقة:</b> الاشتقاق يستعمل الحد الأدنى فقط (<code>m_before ≥ 2^j·c</code>)، لا الحد الأعلى (<code>m_before &lt; 2^{j+1}·c</code>). الحد الأعلى هو ما يجعل <code>j</code> معرّفاً جيداً ويجعل النسبة في <code>[1, 2)</code>، لكنه لا يدخل في البرهان.</p><p><b>ما لا يحتاجه الاشتقاق:</b> لا يحتاج إلى <code>Q</code> ولا إلى <code>D</code>. هذان المتغيران يحددان بنية العودة، أما الجسر نفسه فينتج من هوية الانتقال وشرط النزول فقط. لذلك اللمّة صحيحة عند <b>أي</b> خطوة انتقال نازلة، لا عند العودة الأولى فقط.</p></div>
+<h3>10.2 فصل الأدلة</h3><table><tr><th>البند</th><th>الحالة</th></tr>
+<tr><td>اشتقاق Strong Bridge</td><td>مثبت جبرياً، شرطياً على النزول</td></tr>
+<tr><td>Code 06 — ONE_BRIDGE_06.py</td><td>تدقيق عددي مباشر: 249,999 حالة</td></tr>
+<tr><td>إخفاقات الجسر في العينة</td><td>صفر</td></tr>
+<tr><td>تحقق المساواة <code>k = j+2</code></td><td>93,174 حالة (37.27%)</td></tr>
+<tr><td>تحقق مساواة عتبة التضخم <code>m_before = 2^j·c</code></td><td>124,999 حالة — كلها <code>j=0</code> و <code>m_before = c</code> (عودة فورية)</td></tr>
+<tr><td>الوجود العام لعودة نازلة</td><td><span class="badge open">مفتوح</span></td></tr></table>
+<p><b>توزيع الحد الأقوى حسب <code>j</code> (مختبر صراحةً في Code 06):</b> <code>j=0: 201,013 / أقل k=2</code>، <code>j=1: 38,116 / 3</code>، <code>j=2: 8,101 / 4</code>، <code>j=3: 2,058 / 5</code>، <code>j=4: 546 / 6</code>، <code>j=5: 127 / 7</code>، <code>j=6: 33 / 8</code>، <code>j=7: 5 / 9</code>. الحد الأقوى يطابق أصغر مرصود في كل مستوى، وهو حاد في <code>37.27%</code> من الحالات — لذلك هو لمّة ذات محتوى، لا حد مريح.</p>
+<h3>10.3 نوعا المساواة — مستقلان (جدول التقاطع)</h3><table><tr><th></th><th><code>k = j+2</code></th><th><code>k &gt; j+2</code></th></tr>
+<tr><td><code>m_before = 2^j·c</code></td><td><code>62,499</code> (مثل <code>c=9, k=2</code>)</td><td><code>62,500</code> (مثل <code>c=5, k=4</code>)</td></tr>
+<tr><td><code>m_before &gt; 2^j·c</code></td><td><code>30,675</code> (مثل <code>c=27, j=1, k=3</code>)</td><td><code>94,325</code></td></tr></table>
+<p>الخلايا الأربع كلها غير فارغة — لا تستلزم إحدى المساواتين الأخرى. لا يُدمجان في تصنيف واحد.</p>
+<h3>10.4 القيد الاصطلاحي — «تدقيق مستقل» بمعنى دقيق فقط</h3><div class="card"><p><b>اللمّة مثبتة:</b> لا تحتاج إلى المسح العددي كي تصح؛ برهانها جبري.</p><p><b>اللمّة مدققة عددياً:</b> Code 06 اختبر توافقها مع تنفيذ المسار في المجال المحدد.</p><p><b>القيد:</b> وصف Code 06 بأنه «تدقيق مستقل» مناسب بمعنى أنه <b>اختبار مباشر للجسر</b>، لا بمعنى أنه برهان مستقل عن تعريفات المسار أو هوية الانتقال التي يستعملها الكود. الكود يستعمل التعريفات نفسها التي تستعملها اللمّة؛ استقلاله هو في مباشرة الاختبار، لا في استقلاله عن التعريفات.</p></div>
+<h3>10.5 الجسر المفتوح — السؤال الحقيقي</h3><div class="card"><p><code>Q_{r_Q} &gt; 0 ⟹ m_{r_Q} &lt; c ؟</code></p><p>هذا هو الجسر المفتوح. والقيد المنهجي عليه: <b>لا نريد إثباته بالتدوير حول تعريف <code>Q</code>، ولا بإعادة كتابة شرط النزول بصيغة <code>D</code></b> (فـ <code>D_r &lt; c·Q_r</code> هو نفسه شرط النزول عبر الهوية، لا سبباً له). نريد سبباً بنيوياً مستقلاً من ديناميكية المسار.</p><p>الحلقة المرشحة التي بقيت من العمل السابق: قيد <code>D_s</code> على الخطوات قبل العودة، واختباره الصحيح هو <code>D_s/(c·3^s)</code> على <b>كل خطوة قبل العودة</b>، لا على الأخيرة فقط — على أن يُشتق من شرط <code>Q_i ≤ 0</code>، لا من التوزيع.</p><p><b>الخلاصة:</b> اللمّة ثبتت؛ أما الطريق إلى النزول العام فما زال مفتوحاً. لا نرفع نتيجة المسح إلى مبرهنة عامة.</p></div>
+
+
+<h2 id="boundary-detail">11 — التفصيل الكامل: الحد الفاصل بين m_before و k والحلقة المفقودة (D_s)</h2>
+<p><b>السؤال:</b> لا نكرر المسح نفسه. نختبر الحد الفاصل مباشرة: الحالات الأقرب إلى العتبات <code>2^j·c</code>، لا الأكبر فقط، وأصغر <code>k</code> عند كل مستوى، وحالات المساواة، والاشتقاق من هوية المسار لا من التوزيع.</p>
+<h3>11.1 اشتقاق قيد Q — مثبت، لكنه لا يربط بـ m_before وحده</h3><div class="card"><p>ضع <code>s = r_Q − 1</code>: <code>Q_{s+1} = 2^{K_s+k} − 3^{s+1} = 2^k·(Q_s + 3^s) − 3^{s+1}</code>.</p><p>إذن: <code>Q_{s+1} &gt; 0 ⟺ 2^{K_s+k} &gt; 3^{s+1} ⟺ k &gt; (s+1)·log<sub>2</sub>3 − K_s</code>. متباينة مثبتة، لكنها تعطي حداً على <code>k</code> بدلالة <code>K_s</code>، ولا تثبت وحدها <code>m_before &gt; 2^j·c ⟹ k ≥ j+1</code>.</p></div>
+<h3>11.2 حالات المساواة — لا توجد عند j ≥ 1، والسبب بديهي</h3><p><code>m_before = 2^j·c</code> مستحيلة عند <code>j ≥ 1</code>: <code>m_before</code> فردي، و <code>2^j·c</code> زوجي. ما يُفحص هو <b>الفائض الأصغر</b> فوق العتبة.</p>
+<h3>11.3 الحالات الأقرب إلى العتبات من الأعلى</h3><table><tr><th>j</th><th>العتبة</th><th>أقرب حالة</th><th>m_before/c</th><th>الفائض</th><th>k</th><th>m_after/c</th></tr>
+<tr><td>1</td><td>2</td><td>c=477423, r=54</td><td>2.004187</td><td>0.004187</td><td>3</td><td>0.751570</td></tr>
+<tr><td>2</td><td>4</td><td>c=187839, r=54</td><td>4.008395</td><td>0.008395</td><td>4</td><td>0.751574</td></tr>
+<tr><td>3</td><td>8</td><td>c=471039, r=54</td><td>8.016774</td><td>0.016774</td><td>7</td><td>0.187893</td></tr>
+<tr><td>4</td><td>16</td><td>c=300063, r=54</td><td>16.033610</td><td>0.033610</td><td>10</td><td>0.046973</td></tr>
+<tr><td>5</td><td>32</td><td>c=478367, r=13</td><td>32.436663</td><td>0.436663</td><td>7</td><td>0.760234</td></tr>
+<tr><td>6</td><td>64</td><td>c=470655, r=13</td><td>64.873313</td><td>0.873313</td><td>12</td><td>0.047515</td></tr>
+<tr><td>7</td><td>128</td><td>c=134299, r=25</td><td>131.518515</td><td>3.518515</td><td>9</td><td>0.770616</td></tr></table>
+<p>عند <code>j=1..4</code> يقترب الفائض من الصفر (حتى <code>0.004</code>)، ومع ذلك يبقى <code>k ≥ j+2</code> صامداً.</p>
+<h3>11.4 الحد الآخر — أقصى m_before/c عند k = j+1</h3><table><tr><th>j</th><th>k = j+1</th><th>أقصى m_before/c</th><th>حد العبور 2^{j+1}/3</th><th>عند c</th><th>m_after/c</th></tr>
+<tr><td>1</td><td>2</td><td>1.318174</td><td>1.333333</td><td>74431</td><td>0.988634</td></tr>
+<tr><td>2</td><td>3</td><td>2.637552</td><td>2.666667</td><td>4591</td><td>0.989109</td></tr>
+<tr><td>3</td><td>4</td><td>5.272718</td><td>5.333333</td><td>71451</td><td>0.988636</td></tr>
+<tr><td>4</td><td>5</td><td>10.567175</td><td>10.666667</td><td>432923</td><td>0.990673</td></tr>
+<tr><td>5</td><td>6</td><td>21.090397</td><td>21.333333</td><td>326847</td><td>0.988612</td></tr>
+<tr><td>6</td><td>7</td><td>41.613321</td><td>42.666667</td><td>115199</td><td>0.975312</td></tr>
+<tr><td>7</td><td>8</td><td>83.225730</td><td>85.333333</td><td>472175</td><td>0.975302</td></tr></table>
+<p>حد العبور وحده <code>2^{j+1}/3 = (2/3)·2^j &lt; 2^j</code> أضعف من العتبة، فلا يفسرها.</p>
+<h3>11.5 الحلقة المفقودة — قيد D_s (مرشح اللمّة للجسر المفتوح)</h3><div class="card"><p><b>الفرضية المرشحة (مفتوحة):</b> لأي <code>s</code> قبل العودة الأولى (<code>Q_s ≤ 0</code>): <code>D_s ≤ (1/2)·c·3^s</code>.</p><p><b>لماذا تكفي لإثبات العتبة؟</b> افترض <code>m_before &gt; 2^j·c</code> و <code>Q_{s+1} &gt; 0</code>، وافترض للتناقض <code>k ≤ j+1</code>. من الهوية: <code>2^{K_s}·m_before = 3^s·c + D_s ≤ (3/2)·c·3^s</code>، ومن <code>m_before &gt; 2^j·c</code>: <code>2^{K_s} &lt; 3^{s+1}/2^{j+1}</code>. إذن عند <code>k ≤ j+1</code>: <code>2^{K_s+k} &lt; 3^{s+1}</code>، أي <code>Q_{s+1} &lt; 0</code> — تناقض. فينتج <code>k ≥ j+2</code>.</p><p><b>الدليل العددي:</b> عند <code>s = r_Q − 1</code>، أقصى <code>D_s/(c·3^s)</code> هو <code>0.111111</code> عند <code>c=3, s=1</code>، ثم <code>0.100529</code> عند <code>c=7</code>، ثم <code>0.084628</code> عند <code>c=27</code>. صفر حالة تتجاوز <code>0.5</code>.</p><p><b>التنبيه:</b> القيد غير صحيح لكل <code>s</code> مطلقاً (مثال <code>c=1, s=2</code>: <code>D_2 = 7 &gt; 4.5</code>)، لذلك يجب أن يُصاغ مقيداً بسابق العودة، لا عاماً. الاختبار الصحيح له: <code>D_s/(c·3^s)</code> على <b>كل خطوة قبل العودة</b>، لا على الأخيرة فقط.</p></div>
+
+<h2 id="bridge05-detail">12 — التفصيل الكامل: Code 05 — الجسر Bridge (ONE_BRIDGE_04.py)</h2>
+<p><b>التعريف الدقيق:</b> <code>j = floor(log2(m_before/c))</code>، أي <code>2^j·c ≤ m_before &lt; 2^{j+1}·c</code>، و <code>ratio = m_before/(2^j·c) ∈ [1, 2)</code>. الفرضية المختبرة: <code>k ≥ j+1</code>.</p>
+<h3>12.1 النتيجة — الجسر صحيح، لكنه ليس حاداً</h3><div class="card"><p>الجسر يتحقق: <code>249,999 / 249,999</code>، إخفاق <code>0</code>. القيد الجبري يتحقق: <code>249,999 / 249,999</code>.</p><p><b>الحالات الحادة <code>k = j+1</code>: <code>0 / 249,999 (0.00%)</code> في كل مستوى.</b> أصغر <code>k − (j+1)</code> هو <code>1</code>، أي <code>k ≥ j+2</code> دائماً. الصيغة الحادة هي نفسها نتيجة العبور من القسم 8.6، لا لمّة جديدة.</p></div>
+<h3>12.2 الحالات الست — مطابقة</h3><table><tr><th>c</th><th>r_Q</th><th>s</th><th>K_s</th><th>m_before</th><th>m_after</th><th>j</th><th>ratio</th><th>k</th></tr>
+<tr><td>3</td><td>2</td><td>1</td><td>1</td><td>5</td><td>1</td><td>0</td><td>1.666667</td><td>4</td></tr>
+<tr><td>27</td><td>37</td><td>36</td><td>56</td><td>61</td><td>23</td><td>1</td><td>1.129630</td><td>3</td></tr>
+<tr><td>63</td><td>34</td><td>33</td><td>50</td><td>325</td><td>61</td><td>2</td><td>1.289683</td><td>4</td></tr>
+<tr><td>171</td><td>3</td><td>2</td><td>3</td><td>193</td><td>145</td><td>0</td><td>1.128655</td><td>2</td></tr>
+<tr><td>228799</td><td>29</td><td>28</td><td>37</td><td>38083925</td><td>55787</td><td>7</td><td>1.300402</td><td>11</td></tr>
+<tr><td>432923</td><td>94</td><td>93</td><td>144</td><td>4574773</td><td>428885</td><td>3</td><td>1.320897</td><td>5</td></tr></table>
+<h3>12.3 [1] العتبات — مع تنبيه تعريفي</h3><table><tr><th>j</th><th>الحالات m_before &gt; 2^j·c</th><th>أصغر k</th><th>إخفاق</th></tr>
+<tr><td>0</td><td>125,000</td><td>2</td><td>0</td></tr><tr><td>1</td><td>48,986</td><td>3</td><td>0</td></tr><tr><td>2</td><td>10,870</td><td>4</td><td>0</td></tr><tr><td>3</td><td>2,769</td><td>5</td><td>0</td></tr><tr><td>4</td><td>711</td><td>6</td><td>0</td></tr><tr><td>5</td><td>165</td><td>7</td><td>0</td></tr><tr><td>6</td><td>38</td><td>8</td><td>0</td></tr><tr><td>7</td><td>5</td><td>9</td><td>0</td></tr></table>
+<p>عدد حالات <code>j=0</code> هنا <code>125,000</code> (الشرط الصارم <code>m_before &gt; c</code>)، بينما عدد حالات <code>floor-j = 0</code> هو <code>201,013</code> (يشمل <code>m_before = c</code>). الفرق تعريفي.</p>
+<h3>12.4 [2] الأقرب إلى العتبة</h3><table><tr><th>j</th><th>العدد (floor-j)</th><th>أقرب حالة</th><th>أصغر ratio</th><th>k</th></tr>
+<tr><td>0</td><td>201,013</td><td>c=5, m_before=5</td><td>1.000000</td><td>4</td></tr>
+<tr><td>1</td><td>38,116</td><td>c=477423, m_before=956845</td><td>1.002094</td><td>3</td></tr>
+<tr><td>2</td><td>8,101</td><td>c=187839, m_before=752933</td><td>1.002099</td><td>4</td></tr>
+<tr><td>3</td><td>2,058</td><td>c=471039, m_before=3776213</td><td>1.002097</td><td>7</td></tr>
+<tr><td>4</td><td>546</td><td>c=300063, m_before=4811093</td><td>1.002101</td><td>10</td></tr>
+<tr><td>5</td><td>127</td><td>c=478367, m_before=15516629</td><td>1.013646</td><td>7</td></tr>
+<tr><td>6</td><td>33</td><td>c=470655, m_before=30532949</td><td>1.013646</td><td>9</td></tr>
+<tr><td>7</td><td>5</td><td>c=134299, m_before=17662805</td><td>1.027488</td><td>9</td></tr></table>
+<p>النسبتان المتكررتان <code>1.00209</code> و <code>1.013646</code> تظهران في مستويات مختلفة لنفس قيم <code>m_before</code> — مسارات مختلفة تلتقي في ذيل مشترك.</p>
+<h3>12.5 [3] الحالات الحادة — صفر في كل مستوى</h3><p><code>k = j+1</code>: <code>0</code> في كل مستوى من <code>j=0</code> إلى <code>j=7</code>. الحد المختبر ليس حاداً أبداً.</p>
+<h3>12.6 [4] أكبر فائض — k لا تحدده m_before/c وحدها</h3><p>أكبر <code>k − (j+1)</code> هو <code>19</code> عند <code>c=184111, 276167, 349525</code> (كلها <code>j=0, k=20</code>). ونفس النسبة <code>ratio = 1.0</code> تعطي <code>k</code> من <code>2</code> إلى <code>20</code>. لا توجد دالة <code>k = f(m_before/c)</code>؛ الجسر استلزام في اتجاه واحد فقط.</p>
+<h3>12.7 [5] أصغر فراغ جبري S</h3><p>أصغر <code>S = Q_return/(2^k·3^s)</code>: <code>0.000297</code> عند <code>c=472175</code>، ثم <code>0.000461</code> عند <code>c=21919</code>، ثم <code>0.000540</code> عند <code>c=254911</code> و <code>c=326847</code>. <code>S</code> هو <code>Q_return</code> مطبّعاً، لا مقياساً مستقلاً.</p>
+<h3>12.8 [6] تصحيح ضروري — القسم كما طُبع لا يختبر ما يظنه</h3><div class="card" style="border:2px solid #a11"><p><b>الخطأ:</b> الكود يطبع <code>D_s/3^s</code> (غير منظّم بـ <code>c</code>)، ويقدّمه كأن «<code>D</code> الكبير يفرض <code>m_before</code> الكبير». القيم <code>6.58, 6.37, 6.33...</code> تبدو كبيرة، لكنها ليست المقياس الصحيح.</p><p><b>المقياس الصحيح هو <code>D_s/(c·3^s)</code>.</b> لهذه الحالات نفسها: <code>c=366015: 0.000018</code>، <code>c=336667: 0.000019</code>، <code>c=437247: 0.000014</code> — صغيرة جداً. والترتيب الصحيح ما زال: أكبر <code>D_s/(c·3^s)</code> هو <code>0.111111</code> عند <code>c=3</code>. القسم [6] لا يبطل قيد <code>D_s</code> ولا يثبته؛ هو فقط يقيس الكمية الخطأ.</p></div>
+
+<h2 id="bridge06-detail">13 — التفصيل الكامل: Code 06 الكامل (ONE_BRIDGE_06.py)</h2>
+<h3>13.1 [0] الاختبارات الأربعة — صفر إخفاق</h3><table><tr><th>الاختبار</th><th>النتيجة</th></tr>
+<tr><td>الجسر القوي: <code>m_after &lt; c</code> لكن <code>k &lt; j+2</code></td><td><code>0</code></td></tr>
+<tr><td>هوية الانتقال: <code>3·m_before + 1 ≠ 2^k·m_after</code></td><td><code>0</code></td></tr>
+<tr><td>نزول العودة الأولى: <code>m_after ≥ c</code></td><td><code>0</code></td></tr>
+<tr><td>الجسر الضعيف: <code>k &lt; j+1</code></td><td><code>0</code></td></tr>
+<tr><td><code>all(m_after &lt; c)</code> / <code>all(k ≥ j+2)</code> / <code>all(3·m_before+1 = 2^k·m_after)</code></td><td>True / True / True</td></tr></table>
+<h3>13.2 [1] الجسر القوي حسب المستوى — مختبر صراحةً</h3><table><tr><th>j</th><th>الحالات</th><th>أقل k</th><th>مطلوب ≥ j+2</th><th>إخفاق</th></tr>
+<tr><td>0</td><td>201,013</td><td>2</td><td>2</td><td>0</td></tr><tr><td>1</td><td>38,116</td><td>3</td><td>3</td><td>0</td></tr><tr><td>2</td><td>8,101</td><td>4</td><td>4</td><td>0</td></tr><tr><td>3</td><td>2,058</td><td>5</td><td>5</td><td>0</td></tr><tr><td>4</td><td>546</td><td>6</td><td>6</td><td>0</td></tr><tr><td>5</td><td>127</td><td>7</td><td>7</td><td>0</td></tr><tr><td>6</td><td>33</td><td>8</td><td>8</td><td>0</td></tr><tr><td>7</td><td>5</td><td>9</td><td>9</td><td>0</td></tr></table>
+<h3>13.3 [2] الحالات الحادة للجسر القوي — k = j+2 (37.27%)</h3><p><code>93,174 / 249,999 (37.27%)</code>.</p><table><tr><th>j</th><th>حادة / الكل</th><th>النسبة</th></tr>
+<tr><td>0</td><td>76,067 / 201,013</td><td>37.8%</td></tr><tr><td>1</td><td>13,553 / 38,116</td><td>35.6%</td></tr><tr><td>2</td><td>2,649 / 8,101</td><td>32.7%</td></tr><tr><td>3</td><td>677 / 2,058</td><td>32.9%</td></tr><tr><td>4</td><td>178 / 546</td><td>32.6%</td></tr><tr><td>5</td><td>40 / 127</td><td>31.5%</td></tr><tr><td>6</td><td>8 / 33</td><td>24.2%</td></tr><tr><td>7</td><td>2 / 5</td><td>40.0%</td></tr></table>
+<p>الحد <code>k ≥ j+2</code> حاد فعلاً — أكثر من ثلث الحالات تبلغه بالمساواة، في كل مستوى تقريباً.</p>
+<h3>13.4 [3] المساواة عند العتبة — 124,999 حالة، كلها j=0</h3><p><code>m_before = 2^j·c</code>: <code>124,999</code>، كلها <code>j=0</code> و <code>m_before = c</code> (عودة فورية). أمثلة: <code>c=5 (k=4)</code>، <code>c=9 (k=2)</code>، <code>c=13 (k=3)</code>، <code>c=17 (k=2)</code>، <code>c=21 (k=6)</code>. عند <code>j ≥ 1</code> لا توجد مساواة أبداً.</p>
+<h3>13.5 [4] الأقرب من فوق بعد استبعاد المساواة</h3><table><tr><th>j</th><th>أقرب حالة (ratio &gt; 1)</th><th>ratio</th><th>k</th><th>مطلوب ≥</th></tr>
+<tr><td>0</td><td>c=294911</td><td>1.00209555</td><td>2</td><td>2</td></tr>
+<tr><td>1</td><td>c=477423</td><td>1.00209353</td><td>3</td><td>3</td></tr>
+<tr><td>2</td><td>c=187839</td><td>1.00209887</td><td>4</td><td>4</td></tr>
+<tr><td>3</td><td>c=471039</td><td>1.00209669</td><td>7</td><td>5</td></tr>
+<tr><td>4</td><td>c=300063</td><td>1.00210060</td><td>10</td><td>6</td></tr>
+<tr><td>5</td><td>c=478367</td><td>1.01364571</td><td>7</td><td>7</td></tr>
+<tr><td>6</td><td>c=470655</td><td>1.01364551</td><td>12</td><td>8</td></tr>
+<tr><td>7</td><td>c=134299</td><td>1.02748840</td><td>9</td><td>9</td></tr></table>
+<p>عند <code>j=0</code> أقرب حالة بعد استبعاد المساواة هي <code>c=294911</code> — حالة حادة للجسر القوي وعلى حافة العتبة معاً.</p>
+<h3>13.6 [5] التحقق خطوة بخطوة لأخطر حالة (c=432923)</h3><table><tr><th>الكمية</th><th>القيمة</th></tr>
+<tr><td><code>3·m_before + 1</code></td><td>13,724,320</td></tr>
+<tr><td><code>2^k·m_after</code></td><td>13,724,320</td></tr>
+<tr><td><code>2^k·c</code></td><td>13,853,536</td></tr>
+<tr><td><code>3·2^j·c + 1</code></td><td>10,390,153</td></tr>
+<tr><td><code>2^k·c &gt; 3·2^j·c + 1</code>؟</td><td>True</td></tr>
+<tr><td><code>2^k &gt; 3·2^j</code>؟ (<code>32 &gt; 24</code>)</td><td>True</td></tr></table>
+
+
+<h2 id="algebraic">14 — الملحق الجبري — كل الاشتقاقات من Code 01 إلى Code 06</h2>
+<p><b>هذا الملحق:</b> بلا مسح، بلا إحصاء، بلا <code>float</code>. فقط الاشتقاقات التي ثبتت جبرياً، والفصل بين المثبت والمدقق والمفتوح. الأرقام العددية تظهر فقط في جدول فصل الأدلة، موسومةً بأنها «مدقق عددياً»، لا برهاناً.</p>
+<h3>التعريفات المجمّدة</h3><div class="card"><p>لتكن <code>c</code> فردياً موجباً. نعرّف:</p><p><code>m_0 = c, &nbsp; m_{r+1} = T(m_r) = (3·m_r + 1) / 2^{k_{r+1}}</code> حيث <code>k_{r+1} = v_2(3·m_r + 1) ≥ 1</code></p><p><code>K_0 = 0, &nbsp; K_r = Σ_{i=1}^{r} k_i</code></p><p><code>D_0 = 0, &nbsp; D_{r+1} = 3·D_r + 2^{K_r}</code></p><p><code>Q_r = 2^{K_r} − 3^r</code></p><p><b>ملاحظة:</b> <code>D_r</code> معرّف بالتكرار، لا بالهوية. لا دائرية.</p></div>
+
+<h3>Code 01 — صيغة المسار + شرط الهبوط</h3>
+<h4>الاشتقاق 1.1: صيغة المسار</h4><div class="card"><p><b>الادعاء:</b> <code>m_r = (3^r·c + D_r) / 2^{K_r}</code> لكل <code>r ≥ 0</code>.</p><p><b>البرهان — بالاستقراء على <code>r</code>:</b> الأساس <code>r=0</code>: <code>m_0 = c = (c+0)/1</code>. الفرضية: الصيغة عند <code>r</code>. الخطوة:</p><p><code>m_{r+1} = (3·m_r + 1) / 2^{k_{r+1}} = (3·(3^r·c + D_r)/2^{K_r} + 1) / 2^{k_{r+1}} = (3^{r+1}·c + 3·D_r + 2^{K_r}) / 2^{K_r + k_{r+1}}</code></p><p>وبما أن <code>K_{r+1} = K_r + k_{r+1}</code> و <code>D_{r+1} = 3·D_r + 2^{K_r}</code>، إذن <code>m_{r+1} = (3^{r+1}·c + D_{r+1}) / 2^{K_{r+1}}</code>. ∎</p><p><b>نتيجة جانبية:</b> <code>D_r = Σ_{j=0}^{r-1} 3^{r-1-j}·2^{K_j}</code></p></div>
+<h4>الاشتقاق 1.2: D_r ≥ 0</h4><p>من التعريف: <code>D_0 = 0</code> و <code>D_{r+1} = 3·D_r + 2^{K_r} ≥ 0</code>. إذن بالاستقراء <code>D_r ≥ 0</code> لكل <code>r</code>.</p>
+<h4>الاشتقاق 1.3: شرط الهبوط</h4><div class="card"><p><b>الادعاء:</b> <code>m_r &lt; c ⟺ D_r &lt; c·Q_r</code>.</p><p><b>البرهان:</b> <code>m_r &lt; c ⟺ (3^r·c + D_r)/2^{K_r} &lt; c ⟺ 3^r·c + D_r &lt; c·2^{K_r} ⟺ D_r &lt; c·(2^{K_r} − 3^r) ⟺ D_r &lt; c·Q_r</code>.</p><p>وبما أن <code>D_r ≥ 0</code>، فإن <code>D_r &lt; c·Q_r</code> يستلزم <code>Q_r &gt; 0</code> تلقائياً (لأن لو <code>Q_r ≤ 0</code>، لكان <code>c·Q_r ≤ 0 ≤ D_r</code>).</p><p>إذن: <code>m_r &lt; c ⟺ Q_r &gt; 0 ∧ D_r &lt; c·Q_r</code>. ∎</p></div>
+<h4>الاشتقاق 1.4: الاستقراء القوي</h4><div class="card"><p><b>الادعاء:</b> إذا تحقق لكل <code>c</code> فردي <code>&gt; 1</code> وجود <code>r ≥ 1</code> بحيث <code>m_r &lt; c</code>، فإن كل <code>c</code> يصل إلى <code>1</code>.</p><p><b>البرهان:</b> بالاستقراء القوي على <code>c</code>. الأساس <code>c=1</code> واضح. افترض أن كل فردي <code>&lt; c</code> يصل إلى <code>1</code>. بفرض المقدمة، يوجد <code>r</code> بحيث <code>m_r &lt; c</code>. وحيث أن <code>m_r</code> فردي موجب، فبحسب الفرضية الاستقرائية، <code>m_r</code> يصل إلى <code>1</code>. وبما أن <code>m_r</code> على مسار <code>c</code>، فإن <code>c</code> يصل إلى <code>1</code>. ∎</p></div>
+
+<h3>Code 02 — قانون انتقال Q + شرط العودة + k ≥ 2</h3>
+<h4>الاشتقاق 2.1: قانون الانتقال</h4><div class="card"><p><b>الادعاء:</b> <code>Q_{r+1} = 2^{k_{r+1}}·Q_r + 3^r·(2^{k_{r+1}} − 3)</code>.</p><p><b>البرهان:</b> <code>Q_{r+1} = 2^{K_{r+1}} − 3^{r+1} = 2^{k_{r+1}}·2^{K_r} − 3·3^r</code>، ومن <code>2^{K_r} = Q_r + 3^r</code>: <code>= 2^{k_{r+1}}·(Q_r + 3^r) − 3·3^r = 2^{k_{r+1}}·Q_r + 3^r·(2^{k_{r+1}} − 3)</code>. ∎</p><p>هذه صيغة فعلية، لا إعادة تعريف.</p></div>
+<h4>الاشتقاق 2.2: شرط العودة</h4><div class="card"><p>لتكن <code>r_Q</code> أول <code>r ≥ 1</code> بحيث <code>Q_r &gt; 0</code>. ضع <code>s = r_Q − 1</code>، <code>k = k_{r_Q}</code>. إذن <code>Q_s ≤ 0</code>، <code>Q_{s+1} &gt; 0</code>. من قانون الانتقال: <code>Q_{s+1} = 2^k·Q_s + 3^s·(2^k − 3) &gt; 0</code>، وبما أن <code>Q_s ≤ 0</code>:</p><p><code>2^k·|Q_s| &lt; 3^s·(2^k − 3)</code></p><p>هذا هو شرط العودة. وهو مكافئ جبري لـ <code>Q_{r_Q} &gt; 0</code>، وليس لمّة مستقلة عنه.</p></div>
+<h4>الاشتقاق 2.3: k_{r_Q} ≥ 2</h4><div class="card"><p><b>الادعاء:</b> <code>k_{r_Q} ≥ 2</code>.</p><p><b>البرهان:</b> لو كان <code>k = 1</code>، لكان <code>Q_{s+1} = 2·Q_s + 3^s·(2 − 3) = 2·Q_s − 3^s &lt; 0</code>، لأن <code>Q_s ≤ 0</code> و <code>3^s &gt; 0</code>. وهذا يناقض <code>Q_{s+1} &gt; 0</code>. إذن <code>k ≠ 1</code>. وبما أن <code>k ≥ 1</code> دائماً، فإن <code>k ≥ 2</code>. ∎</p><p>هذه نتيجة عامة، وليست ملاحظة من الجدول.</p></div>
+<h4>الاشتقاق 2.4: صيغة بديلة لشرط العودة</h4><p>من <code>Q_{s+1} = 2^{K_s + k} − 3^{s+1}</code>: <code>Q_{s+1} &gt; 0 ⟺ 2^{K_s + k} &gt; 3^{s+1} ⟺ k &gt; log_2(3^{s+1}) − K_s</code>. متباينة جبرية مثبتة. لكنها تعطي حداً على <code>k</code> بدلالة <code>K_s</code>، ولا تثبت وحدها قانون الجسر.</p>
+
+<h3>Code 03 — الهامش M_c</h3>
+<h4>الاشتقاق 3.1: تعريف الهامش</h4><div class="card"><p><b>الادعاء:</b> <code>M_c = c·Q_{r_Q} − D_{r_Q} = 2^{K_{r_Q}}·(c − m_{r_Q})</code>.</p><p><b>البرهان:</b> من صيغة المسار: <code>2^{K_r}·m_r = 3^r·c + D_r</code>، إذن <code>2^{K_r}·c − 2^{K_r}·m_r = c·2^{K_r} − 3^r·c − D_r = c·(2^{K_r} − 3^r) − D_r = c·Q_r − D_r</code>. وضع <code>r = r_Q</code> يعطي الصيغة. ∎</p></div>
+<h4>الاشتقاق 3.2: الفصل بين العودة والهبوط</h4><p><code>Q_r &gt; 0</code>: عودة موجبة. <code>c·Q_r &gt; D_r ⟺ M_c &gt; 0</code>: هبوط فعلي تحت <code>c</code>. الأولى لا تستلزم الثانية بمجرد التعريف. والمسح وجد أن الثانية تحققت عند أول عودة موجبة في جميع الحالات المختبرة، لكننا لم نشتق بعد لماذا يجب أن تتحقق دائماً.</p>
+<h4>الاشتقاق 3.3: نسب الهامش — مصحّحة</h4><div class="card" style="border:2px solid #a11"><p><b>تصحيح تدقيقي (قبل التجميد):</b> الصيغة الأصلية المقترحة لهذا القسم كانت <code>M_c/(c·Q_{r_Q}) = (c − m_{r_Q})/c</code>. هذه <b>خاطئة</b>. التحقق العددي عند <code>c=432923</code>: <code>M_c/(c·Q) = 0.999607</code> بينما <code>drop/c = 0.009327</code>.</p><p><b>الصيغ الصحيحة:</b></p><p><code>M_c / Q_{r_Q} = c − D_{r_Q}/Q_{r_Q}</code> (صحيحة: <code>432752.785 = 432752.785</code> عند <code>c=432923</code>).</p><p><code>(c − m_{r_Q})/c = drop/c = M_c / (c·2^{K_{r_Q}})</code> (لأن <code>M_c = 2^{K}·(c − m)</code>).</p><p>أما <code>M_c/(c·Q_{r_Q}) = 1 − D_{r_Q}/(c·Q_{r_Q})</code> فهي نسبة مختلفة تماماً: قرب <code>1</code> عندما يكون <code>D</code> صغيراً بالنسبة إلى <code>c·Q</code>. لا تُخلط بالنزول النسبي.</p></div>
+
+<h3>Code 04 / 05 — الجسر الضعيف + القيد الجبري</h3>
+<h4>الاشتقاق 4.1: تعريف مستوى التضخم</h4><p><code>j = floor(log_2(m_before/c))</code>، حيث <code>m_before = m_{r_Q − 1}</code>. من تعريف الجزء الصحيح: <code>2^j·c ≤ m_before &lt; 2^{j+1}·c</code>.</p>
+<h4>الاشتقاق 4.2: الجسر الضعيف — غير مثبت وحده</h4><p>النمط المرصود في Code 04/05 كان: <code>m_before &gt; 2^j·c ⟹ k_return ≥ j+1</code>. هذا <b>لم يثبت جبرياً</b> من <code>Q</code> وحده. القيد الجبري <code>2^{K_s + k} &gt; 3^{s+1}</code> لا يعطي هذا مباشرة. والمسح أظهر <code>0</code> إخفاق، لكن هذا مسح، لا برهان.</p>
+<h4>الاشتقاق 4.3: الـ slack</h4><p><code>S = Q_return / (2^k·3^s)</code>. الـ slack هو مقدار موجب مطبّع لنتيجة العودة، وليس مقياساً مستقلاً عن <code>Q_return</code>.</p>
+
+<h3>Code 06 — Strong Bridge Lemma</h3>
+<h4>الاشتقاق 6.1: Strong Bridge Lemma — مثبت جبرياً شرطياً</h4><div class="card"><p><b>الصياغة المجمّدة:</b> لتكن <code>c</code> فردية موجبة، وعند العودة الأولى نملك <code>3·m_before + 1 = 2^k·m_after</code>، ولنعرّف <code>j = floor(log_2(m_before/c))</code>. إذا تحقق شرط النزول <code>m_after &lt; c</code>، فإن <code>k ≥ j+2</code>.</p><p><b>البرهان:</b> من تعريف <code>j</code>: <code>2^j·c ≤ m_before &lt; 2^{j+1}·c</code>. ومن شرط النزول: <code>2^k·c &gt; 2^k·m_after = 3·m_before + 1 ≥ 3·2^j·c + 1</code>. إذن <code>2^k &gt; 3·2^j + 1/c &gt; 3·2^j</code>. ولأن <code>k</code> و <code>j</code> عددان صحيحان، ولأن <code>2^{j+1} &lt; 3·2^j &lt; 2^{j+2}</code>، نحصل على <code>k ≥ j+2</code>. ∎</p><p><b>ملاحظة:</b> الاشتقاق لا يحتاج إلى <code>Q</code> ولا إلى <code>D</code>. الجسر نفسه ينتج من هوية الانتقال وشرط النزول. الاشتقاق يستعمل الحد الأدنى فقط (<code>m_before ≥ 2^j·c</code>)؛ الحد الأعلى يجعل <code>j</code> معرّفاً جيداً، لكنه لا يدخل في البرهان.</p></div>
+<h4>الاشتقاق 6.2: ما الذي لم يثبته Strong Bridge</h4><p>لا يثبت: <code>∀ c &gt; 1</code> فردي، <code>∃ r &lt; ∞: Q_r &gt; 0 ∧ D_r &lt; c·Q_r</code>. هو يشرح ما يترتب على النزول عندما يحدث، ولا يثبت أن النزول يحدث.</p>
+
+<h3>فصل الأدلة — المجمّد</h3><table><tr><th>البند</th><th>الحالة</th></tr>
+<tr><td>صيغة المسار <code>m_r = (3^r·c + D_r)/2^{K_r}</code></td><td><b>مثبت جبرياً</b></td></tr>
+<tr><td>قانون انتقال <code>Q</code></td><td><b>مثبت جبرياً</b></td></tr>
+<tr><td>شرط الهبوط <code>m_r &lt; c ⟺ D_r &lt; c·Q_r</code></td><td><b>مثبت جبرياً</b></td></tr>
+<tr><td><code>k_{r_Q} ≥ 2</code></td><td><b>مثبت جبرياً</b></td></tr>
+<tr><td>الهامش <code>M_c = 2^{K}·(c − m)</code></td><td><b>مثبت جبرياً</b></td></tr>
+<tr><td>Strong Bridge <code>m_after &lt; c ⟹ k ≥ j+2</code></td><td><b>مثبت جبرياً، شرطياً على النزول</b></td></tr>
+<tr><td>Code 01-06</td><td><b>تدقيق عددي</b>: 249,999 حالة حتى 500,000، صفر إخفاقات</td></tr>
+<tr><td>تحقق المساواة <code>k = j+2</code></td><td>93,174 حالة (37.27%) — مدقق عددياً</td></tr>
+<tr><td>تحقق مساواة عتبة التضخم <code>m_before = 2^j·c</code></td><td>124,999 حالة — مدقق عددياً، مستقل عن المساواة السابقة</td></tr>
+<tr><td>الوجود العام لعودة نازلة</td><td><b>مفتوح</b></td></tr></table>
+<h3>ملاحظة أرشيفية</h3><div class="card"><p>فرق مهم بين عبارتين: <b>اللمّة مثبتة:</b> لا تحتاج إلى المسح العددي كي تصح؛ برهانها جبري. <b>اللمّة مدققة عددياً:</b> Code 06 اختبر توافقها مع تنفيذ المسار في المجال المحدد.</p><p>ووصف Code 06 بأنه «تدقيق مستقل» مناسب بمعنى أنه اختبار مباشر للجسر، لا بمعنى أنه برهان مستقل عن تعريفات المسار أو هوية الانتقال التي يستعملها الكود.</p></div>
+<h3>السؤال المفتوح — الجسر الحقيقي</h3><div class="card"><p><code>Q_{r_Q} &gt; 0 ⟹ m_{r_Q} &lt; c ؟</code></p><p>لا نريد إثباته بالتدوير حول تعريف <code>D_r</code>، ولا بإعادة كتابة شرط النزول بصيغة <code>c·Q_r &gt; D_r</code>. نريد سبباً بنيوياً مستقلاً من ديناميكية المسار.</p><p><b>اللمّة ثبتت؛ أما الطريق إلى النزول العام فما زال مفتوحاً.</b></p><p><b>مجمّد: كل الاشتقاقات من Code 01 إلى Code 06 — الجبري منها مثبت، والعددي منها مدقق، والمفتوح منها مفتوح.</b></p></div>
+
+<h2 id="limits">4 — ما لم نثبته — حدود التسجيل</h2><div class="card"><p>لم نثبت بعد:</p><p><code>∀ c &gt; 1 ، r_Q موجود</code></p><p>ولا أثبتنا:</p><p><code>m_{r_Q} &lt; c</code> لكل فردي <code>c</code>.</p><p><b>النتيجة المثبتة عددياً هي:</b> لكل فردي في المجال <code>3 ≤ c &lt; 500000</code>، وُجدت عودة موجبة أولى ضمن حد البحث، وحدث عندها هبوط صارم.</p><p>الكودان تنفيذان مستقلان للكود، لكنهما يستخدمان نفس الصيغ المجمّدة، فهما تدقيق عددي مستقل، لا برهان مستقل بالمعنى الرياضي.</p></div>
+
+<h2 id="status">5 — سجل الحالة النهائي</h2><table><tr><th>البند</th><th>الحكم</th></tr>
+<tr><td>صيغة المسار + الهوية <code>2^{K_r}m_r = 3^r c + D_r</code></td><td>مبرهنة — ومُتحقق عددياً</td></tr>
+<tr><td>قانون الانتقال <code>Q_{r+1} = 2^k Q_r + 3^r(2^k − 3)</code></td><td>مبرهن — ومُتحقق عددياً في كل خطوة</td></tr>
+<tr><td>k_last ≥ 2 عند العودة الأولى</td><td>مبرهن من قانون الانتقال</td></tr>
+<tr><td>العبور عند العودة الأولى حتى 500K</td><td>مؤكد عددياً — 249,999 / 249,999</td></tr>
+<tr><td>العبور عند العودة الأولى لكل c</td><td><span class="badge open">مفتوح</span></td></tr>
+<tr><td>وجود r_Q لكل c</td><td><span class="badge open">مفتوح</span></td></tr>
+<tr><td>لمّة الكتلة السالبة الأولى (لماذا تعود دون أن ترفع m)</td><td><span class="badge open">مفتوحة — نبحث عن شروطها</span></td></tr>
+<tr><td>Structure-02: قانون الانتقال + شرط العودة + القسمة</td><td>مُتحقق عددياً — 249,999 / 249,999 لكل اختبار</td></tr>
+<tr><td>الذيل المشترك في أخطر الحالات (r_Q=41)</td><td>ملاحظة بنيوية مقاسة — لمّة مفتوحة</td></tr>
+<tr><td>Margin-03: M = c·Q − D</td><td>مُتحقق عددياً — M &gt; 0 في 249,999 / 249,999 · مع تصحيح: M/(cQ) ≠ drop/c</td></tr>
+<tr><td>Structure-03: عتبة m_before و k_return</td><td>نجحت عددياً (0 مثال مضاد حتى j=7) · لكنها نتيجة للهبوط نفسه، لا سبب له — لا تُستخدم لإثباته</td></tr>
+<tr><td>Code 4 = إعادة تشغيل Structure-03</td><td>مطابق تماماً للقسم 8 — تأكيد استنساخ، لا اختبار جديد ولا لمّة جديدة</td></tr>
+<tr><td>Strong Bridge Lemma — تثبيت</td><td>لمّة شرطية مثبتة جبرياً — m_after &lt; c ⟹ k ≥ j+2 · Code 06 تدقيق عددي مباشر (لا برهان مستقل عن التعريفات) · الوجود العام للعودة النازلة مفتوح</td></tr>
+<tr><td>التعريفات المجمّدة</td><td>لم تُعدَّل</td></tr></table>
+<p><b>قاعدة الملف:</b> لا نرفع القياس إلى مبرهنة. لا نخلط بين العبور عند <code>r_Q</code> والعبور في الخطوة التالية. لا نعدّل التعريفات المجمّدة.</p>
+<hr><p class="small">OE / ONE — 1-repeat.html · التعريف يُجمّد، والرسم يستكشف، والبرهان يُكتسب · لا نحمي النتيجة؛ نحمي سلامة الاختبار.</p>
+</body></html>

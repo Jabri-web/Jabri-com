@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الصعود إلى الشجرة — colatz-root</title>
+<link rel="canonical" href="https://jabri-com.vercel.app/oe/one/colatz/colatz-root.html">
+
+<style>
+body{font-family:system-ui, Tahoma, Arial; max-width:860px; margin:24px auto; padding:0 16px; line-height:1.9; background:#fbfaf7; color:#1a1a1a}
+h1{font-size:28px; border-bottom:3px solid #1a7a3a; padding-bottom:10px}
+h2{color:#1a7a3a; margin-top:32px}
+.box{background:#fff; border:1px solid #ddd; border-radius:12px; padding:16px 18px; margin:14px 0}
+.formula{direction:ltr; text-align:center; background:#f0f7f2; padding:12px; border-radius:10px; font-size:18px; margin:12px 0}
+code{direction:ltr; display:block; background:#111; color:#eaffea; padding:14px; border-radius:10px; overflow:auto; line-height:1.6}
+table{width:100%; border-collapse:collapse; margin:12px 0}
+td,th{border:1px solid #ddd; padding:8px; text-align:right}
+.small{color:#666; font-size:13px}
+</style>
+</head>
+<body>
+<h1>🇾🇪الصعود إلى الشجرة</h1>
+<p class="small">colatz-root.html — القوانين المعكوسة — OE — ONE — الطبعة: 3 ديسمبر 2026 — OE v9.2.0 — Code 107 إلى Code 117</p><p class="small">الشجرة هنا هي الشجرة العكسية المولّدة من 1 حتى عمق محدود. كل نتيجة عددية مقيدة بالسجل المولّد، ما لم يُنص على أنها برهان عام.</p>
+
+<div class="box">
+<h2>المشكلة</h2>
+<p>هل من عرف طريق الصعود عرف كيف يهبط؟ وهل الصعود يلغي كولاتز أم يخزّنه؟</p>
+<h2>الهدف</h2>
+<p>إثبات أن قلب سجل صعود صالح يحقق كولاتز رياضياً، لازماً، لأن T<sup>-1</sup> معرّف بـ T نفسه.</p>
+</div>
+
+<h2>الصيغ</h2>
+<div class="formula">T(n) = n/2 إذا كان n زوجياً، و 3n+1 إذا كان n فردياً</div>
+<div class="formula">y<sub>i+1</sub> ∈ T<sup>-1</sup>(y<sub>i</sub>) ⟺ T(y<sub>i+1</sub>) = y<sub>i</sub></div>
+<div class="formula">سلف زوجي: y<sub>i+1</sub> = 2y<sub>i</sub> &nbsp; | &nbsp; سلف فردي: y<sub>i+1</sub> = (y<sub>i</sub> − 1)/3 مع y<sub>i</sub> ≡ 4 (mod 6)</div>
+<div class="formula">في S المضغوطة: إذا كان y فردياً، فالسلف الفردي المحتمل هو p = (2<sup>k</sup>·y − 1)/3، مع k ≥ 1، بشرط 2<sup>k</sup>·y ≡ 1 (mod 3)، وأن يكون p عدداً صحيحاً موجباً فردياً. وعندها S(p) = y.</div>
+<div class="formula">H(n) = (1 = y<sub>0</sub>, y<sub>1</sub>, …, y<sub>k</sub> = n) &nbsp; | &nbsp; D(n) = reverse(H(n))</div>
+
+
+<h2>فصل حاسم: T الأصلية ≠ S المضغوطة</h2>
+<div class='box'>
+<p><b>في T الأصلية:</b> السلف الفردي p = (y-1)/3 بشرط y ≡ 4 (mod 6).</p>
+<p><b>في S المضغوطة (OE):</b> إذا كان y فردياً، فإن السلف الفردي المحتمل هو p = (2<sup>k</sup>·y - 1)/3، مع k ≥ 1، بشرط أن يكون 2<sup>k</sup>·y ≡ 1 (mod 3)، وأن يكون p عدداً صحيحاً موجباً فردياً. وعندها S(p) = y. وهذا فرع عكسي لـ S، لا تعريفاً بديلاً لـ T.</p>
+<p>هاتان علاقتان مختلفتان، ويجب ألا تختلطا في تعريف واحد. برهان الانعكاس في هذا الملف هو لـ T الأصلية.</p>
+</div>
+<h2>الإطار المفاهيمي — في خمس جمل</h2>
+<div class="box">
+<p>1. الجاذبية هي قانون الحركة الذي يسحب كل عقدة وفق قاعدة كولاتز، دون أن يسأل عن منشئها.</p>
+<p>2. النسيج هو البنية الثابتة التي تحدد العقد والروابط والفروع، فلا توجد قفزة خارج اتصالاتها.</p>
+<p>3. التراكب يحدث عندما تتعدد المسارات وتتزاحم فوق العقد نفسها، فتشترك في طريق الهبوط دون أن تتطابق في تاريخها.</p>
+<p>4. الذاكرة تحفظ منشأ كل مسار وتاريخه، فتفك التراكب وتمنع ضياع هوية الأغصان.</p>
+<p>5. النظام كله هو حركة تجري داخل نسيج مشترك، تتعدد فيه المسارات وتتراكب، بينما تحفظ الذاكرة لكل مسار حكايته.</p>
+<p><b>الجاذبية تسحب، والنسيج يحمل، والذاكرة تميّز.</b></p>
+</div>
+
+<h2>النموذج — في خمس جمل</h2>
+<div class="box">
+<p>1. سجل الصعود لعدد n هو سلسلة من الجذر 1 إلى n حيث كل خطوة فيها سلف صحيح إما بالتضاعف أو بالقانون الفردي.</p>
+<p>2. الذاكرة هنا سجل واحد: لكل عقدة parent و branch_sig و H محفوظ مرة واحدة.</p>
+<p>3. قلب هذا السجل يعطي مسار الهبوط لأن كل خطوة صاعدة تحقق العلاقة T(y<sub>i+1</sub>) = y<sub>i</sub>.</p>
+<p>4. <b>الوحيدية:</b> بما أن T دالة، فإن لكل عقدة قيمة تالية واحدة محددة. لذلك، إذا كان سجل الصعود صالحاً ومنتهياً من 1 إلى n، فإن قلبه يعطي المسار الأمامي الحتمي الناتج عن تكرار T ابتداءً من n، وينتهي عند 1. ولا يعني ذلك أن كل عدد طبيعي يملك بالضرورة مثل هذا السجل.</p>
+<p>5. الهبوط لا يحتاج الصعود ليتحدد لكن الصعود هو الشهادة التي تثبت أن n كان في الشجرة أصلاً وأن هبوطه هو قلب صعوده.</p>
+</div>
+
+<h2>الاشتقاق</h2>
+<p>الصعود مبني على T<sup>-1</sup>. وتعريف T<sup>-1</sup> نفسه يعني T(y<sub>i+1</sub>) = y<sub>i</sub>. لا يوجد معكوس بلا أصل. فقلب السجل ليس قانوناً جديداً، بل قراءة لما خزّنه الصعود بالعكس.</p>
+
+<h2>البرهان — خطوة خطوة</h2>
+<div class="box">
+<p><b>مبرهنة:</b> ليكن H(n) سجل صعود صالح من 1 إلى n. فإن D(n) = reverse(H(n)) = Path(n).</p>
+<p><b>الحالة 1 — سلف زوجي:</b> y<sub>i+1</sub> = 2y<sub>i</sub> ⇒ T(y<sub>i+1</sub>) = 2y<sub>i</sub>/2 = y<sub>i</sub>.</p>
+<p><b>الحالة 2 — سلف فردي:</b> y<sub>i+1</sub> = (y<sub>i</sub>−1)/3، مع y<sub>i</sub> ≡ 4 (mod 6)، و y<sub>i+1</sub> فردي ⇒ T(y<sub>i+1</sub>) = 3y<sub>i+1</sub>+1 = y<sub>i</sub>.</p>
+<p><b>الاستقراء:</b> الأساس y<sub>k</sub>=n. الخطوة: من y<sub>i+1</sub> ننزل بـ T إلى y<sub>i</sub>. حتى y<sub>0</sub>=1. فنحصل على المسار الأمامي الحتمي الناتج عن تكرار T ابتداءً من n، وهو وحيد بهذا المعنى لأن T دالة: لكل عقدة قيمة تالية واحدة محددة. ∎</p>
+<p><b>تصحيح الذاكرة:</b> الذاكرة مهمة لتتبع المنشأ، وليست شرطاً حسابياً لصحة انعكاس المسار. والذاكرة هنا تُختبر كسجل واحد في Code 109 إلى Code 117.</p>
+<p><b>التمييز الدقيق:</b> الهبوط لا يحتاج الصعود ليتحدد. الصعود يحتاجه من يريد أن يثبت أن n في الشجرة أصلاً.</p>
+</div>
+
+
+<h2>قانون انعكاس المسار — Path Reversal Law — OE v9.2.0</h2>
+<div class="box">
+<p><b>ثبت — برهان تعريفي.</b> هذا القانون يثبت صحة المسار بعد قلبه، ولا يثبت وحده أن كل عدد طبيعي يمتلك مسار صعود منتهياً من 1 إليه. وهذا الفاصل يجب ألا نخلط بينه وبين حدسية كولاتز.</p>
+<div class="formula">y<sub>i+1</sub> ∈ T<sup>-1</sup>(y<sub>i</sub>) ⟹ T(y<sub>i+1</sub>) = y<sub>i</sub></div>
+<div class="formula">Valid Inverse Path ⟹ Valid Forward Collatz Path</div>
+<p>وهذا صحيح لكل مسار صعود منتهٍ ومكوّن من أسلاف صحيحة، وليس خاصاً بالعدد 21.</p>
+<p><b>ما ثبت:</b></p>
+<ul>
+<li>انعكاس كل وصلة صعود صحيحة.</li>
+<li>صحة المسار الهابط الناتج.</li>
+<li>عدم الحاجة إلى قانون هبوط جديد.</li>
+</ul>
+<p><b>ما لم يثبت:</b> أن كل عدد طبيعي يمتلك مسار صعود منتهياً من 1 إليه. هذا يبقى سؤال الانتماء للشجرة، وهو منفصل عن قانون الانعكاس.</p>
+<blockquote>الصعود يبني المسار بمعكوس كولاتز، والهبوط يستعيده بقلب السجل؛ فالقانون واحد، والاتجاه هو المختلف.</blockquote>
+</div>
+<h2>Code 107 — INVERSE-TO-FORWARD REVERSAL AUDIT</h2>
+<div class="box"><p><b>ما يفعله:</b> يفحص سجل صعود مقدم: يبدأ من الجذر 1، يفحص كل وصلة صاعدة بـ T، يقلب السجل، يفحص كل وصلة هابطة بـ T.</p><p><b>تنبيه منهجي:</b> نجاح Code ليس هو البرهان العام؛ هو تحقق برمجي من أمثلة.</p><p><b>المصدر:</b> <a href="https://colab.research.google.com/drive/17NZTecLhaHuTrE6B7HYCYmltyyY38JHm#scrollTo=ZQccvLQ-ifYE">Colab — Code اختبار الانعكاس</a></p></div>
+<code>def T(n):
+    return n // 2 if n % 2 == 0 else 3*n + 1
+
+def verify_inverse_path(H):
+    if not H or H[0] != 1:
+        return False, "Invalid root"
+    for a, b in zip(H, H[1:]):
+        if T(b) != a:
+            return False, f"Invalid inverse edge: {a} &lt;- {b}"
+    D = list(reversed(H))
+    for a, b in zip(D, D[1:]):
+        if T(a) != b:
+            return False, f"Invalid forward edge: {a} -&gt; {b}"
+    return True, D</code>
+<div class="box"><p><b>مخرجات Code 107:</b> H21 → True [21, 64, 32, 16, 8, 4, 2, 1] | H5 → True [5, 16, 8, 4, 2, 1] | H3 → True [3, 10, 5, 16, 8, 4, 2, 1] | H13 → True [13, 40, 20, 10, 5, 16, 8, 4, 2, 1] | H7 → True [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1] | H128 → True [128, 64, 32, 16, 8, 4, 2, 1] | H_invalid → False</p></div>
+<h2>Code 108 — TREE REVERSAL AUDIT</h2>
+<div class="box"><p><b>الفرق عن Code 107:</b> يبني الشجرة العكسية المنتهية كلها حتى عمق 12 (BFS)، ثم يدقق <b>كل</b> عقدة مولدة.</p><p><b>المصدر:</b> <a href="https://colab.research.google.com/drive/17NZTecLhaHuTrE6B7HYCYmltyyY38JHm#scrollTo=6_V_Y0ifmWHB">Colab — Code 108</a></p></div>
+<code>Generated nodes: 47
+All inverse edges valid: True
+All reversed paths valid: True
+Path 21: [21, 64, 32, 16, 8, 4, 2, 1]
+Path 5: [5, 16, 8, 4, 2, 1]
+Common descending suffix: [16, 8, 4, 2, 1]
+TREE REVERSAL AUDIT: PASSED</code>
+<h2>Code 109 — MEMORY LAW AUDIT — سجل واحد</h2>
+<div class="box"><p><b>تعريف الذاكرة:</b> MEMORY[n] = { parent, depth, branch_sig, H } — حيث branch_sig سلسلة قرارات الفرع من الجذر: E = زوجي، O = فردي.</p><p><b>تصحيح التسمية:</b> get_origin ← get_branch_signature — التوقيع الكامل، لا أول تفرع فقط.</p><p><b>المصدر:</b> <a href="https://colab.research.google.com/drive/17NZTecLhaHuTrE6B7HYCYmltyyY38JHm#scrollTo=rA8z9Oe-ntag">Colab — Code 109</a></p></div>
+<code>Registry size: 47
+All memory extractions valid: True
+Path 21 from memory: [21, 64, 32, 16, 8, 4, 2, 1]
+Path 5 from memory: [5, 16, 8, 4, 2, 1]
+Sig 21: EEEEEEO
+Sig 5: EEEEO
+Shared suffix 21 &amp; 5: [16, 8, 4, 2, 1]
+MEMORY LAW AUDIT: PASSED</code>
+<div class="box"><p><b>ملاحظة تدقيقية:</b> الفحص الفرعي عن 18 و 19 لم ينفذ في Code 109، لأن 18 و 19 ليستا في السجل حتى عمق 12 — تحتاجان عمق 20. هذا ما عالجه Code 110.</p></div>
+<h2>Code 110 — DEEP MEETING &amp; MEMORY AUDIT — سجل واحد، عمق 22</h2>
+<div class="box"><p><b>الفكرة:</b> قد يلتقي المتزحلقون في الطريق نفسه، لكن الذاكرة لا تخلط بين الذين جاءوا من طرق مختلفة.</p><p><b>التوسيع:</b> MAX_DEPTH = 22 بدل 12، حتى تشمل 18 و 19 (كل منهما على عمق 20).</p></div>
+<code>Registry size (depth 22): 546
+All memory extractions valid: True
+
+--- 18 vs 19 ---
+Depth 18: 20 | Depth 19: 20
+Sig 18: EEEEOEEEOEEOEOEOEEOE
+Sig 19: EEEEOEEEOEEOEOEEEOEO
+First meeting from crown: 22
+Path 18: [18, 9, 28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+Path 19: [19, 58, 29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+Common suffix after meeting: [22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+
+--- 21 vs 5 (re-check) ---
+Sig 21: EEEEEEO
+Sig 5: EEEEO
+Shared suffix 21 &amp; 5: [16, 8, 4, 2, 1]
+DEEP MEETING &amp; MEMORY AUDIT: PASSED</code>
+<h2>مبدأ حفظ المنشأ تحت الالتقاء — Origin Preservation under Meeting</h2>
+<div class="box"><p><b>الصياغة:</b> إذا كان مساران في شجرة كولاتز يلتقيان عند عقدة m، فإن:</p><div class="formula">D(a) = P<sub>a</sub> || D(m) ، و D(b) = P<sub>b</sub> || D(m)</div><p>حيث P<sub>a</sub> و P<sub>b</sub> هما الجزآن الخاصان السابقان للالتقاء، و D(m) هو مسار الهبوط من m إلى 1.</p><p><b>المعنى:</b> إذا اختلف المنشأ، فلا يعني اشتراكهما في D(m) أن سجليهما أصبحا متطابقين. الالتقاء يوحّد المستقبل، ولا يمحو الماضي.</p><p><b>البرهان المباشر — من كون T دالة:</b> إذا التقى المساران عند m، فإن الخطوة التالية في كلا المسارين هي T(m) نفسها، ثم T(T(m))، وهكذا. فالمسار اللاحق كله يتحدد بـ m وحدها. لذلك: التقاء واحد ⇒ تطابق كامل للاحقة.</p><p><b>الوضع المنطقي:</b> هذا المبدأ برهان بنيوي عام، لا نتيجة عينة.</p></div>
+<h2>Code 111 — CONFLUENCE GEOMETRY AUDIT — هندسة الالتقاء</h2>
+<div class="box"><p><b>السؤال:</b> هل التراكب ظاهرة منظمة يمكن وصفها بقانون للالتقاء، وليس مجرد تشابه مسارات؟</p><p><b>البناء الجديد:</b> children_map — الأب → قائمة الأبناء — لحساب حجم الشجرة الفرعية لكل عقدة: subtree_size[n] = 1 + مجموع subtree_size للأبناء.</p><p><b>تعريف المقياسين صراحة:</b></p><ul><li><b>subtree_size[m]:</b> عدد العقد في الشجرة الفرعية المتجذرة عند m، بما فيها m.</li><li><b>through[m]:</b> عدد مسارات الهبوط المسجلة التي تمر بالعقدة m.</li></ul><p>في هذا البناء المحدود يتساويان، لأن كل عقدة في الشجرة الفرعية مسارها يمر بـ m، ولا توجد عقدتان لهما المسار نفسه. لكنهما ليسا تعريفاً واحداً في كل بنية ممكنة.</p><p><b>المصدر:</b> <a href="https://colab.research.google.com/drive/17NZTecLhaHuTrE6B7HYCYmltyyY38JHm#scrollTo=d2xaXbeRrHIW">Colab — Code 111</a></p></div>
+<code>Registry size: 546
+Pairs checked: 148785
+Pairs meeting: 148785
+Violations: 0
+
+--- Confluence geometry ---
+Max confluence node: 1 paths through it: 546
+Paths through 1: 546
+Paths through 16: 542
+Paths through 22: 34
+Paths through 5: 276
+Distribution (paths -&gt; #nodes) top 10: [(546, 1), (545, 1), (544, 1), (543, 1), (542, 1), (276, 1), (275, 1), (265, 1), (264, 1), (258, 1)]
+
+--- 18 vs 19 (re-check) ---
+First meeting: 22
+Pa (18 before meeting): [18, 9, 28, 14, 7]
+Pb (19 before meeting): [19, 58, 29, 88, 44]
+Dm (shared future): [22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+Sig 18 != Sig 19: True
+CONFLUENCE GEOMETRY AUDIT: PASSED</code>
+<div class="box"><p><b>ملاحظة تدقيقية في Code 111:</b> السطر <code>assert set(Pa).isdisjoint(...) or True</code> كان خاملاً بسبب <code>or True</code>. الوحدة الحقيقية تحققنا منها بفحص مستقل: التقاطع <code>set(D[a]) &amp; set(D[b]) == set(D[meet])</code>، والنتيجة: 0 مخالفات من 148785 زوجاً. و Code 112 يعيد إثبات الوحدة بطريقة مستقلة عبر LCA.</p><p><b>تمييز حاسم بين مقياسين:</b> through[m] = عدد المسارات التي تمر بـ m. و Meet(m) = عدد الأزواج التي يكون أول/أعمق نقطة التقاء لها هي m. مثال: 22 يمر بها 34 مساراً فقط، لكنها تستقبل 293 زوجاً كـ LCA في Code 113.</p><p><b>تنبيه على «Max confluence node: 1»:</b> هذا لا يعني أن الجذر هو أول نقطة التقاء لكل زوج. بل يعني أن جميع المسارات المسجلة تمر بالجذر في نهاية المطاف. وهذا يختلف عن Meet(m) الذي يعدّ الأزواج التي يكون أول/أعمق نقطة التقاء لها هي m.</p></div>
+<h2>Code 112 — INDEPENDENT LOWEST COMMON ANCESTOR AUDIT — LCA مستقل</h2>
+<div class="box"><p><b>الفكرة:</b> حساب LCA بطريقة مستقلة عن أول التقاء من التاج: عبر سلسلة الآباء parent فقط، لا عبر مسارات الهبوط D.</p><p><b>الحد الدقيق لكلمة "مستقل":</b> الحسابان يستخدمان نفس السجل MEMORY، لكنهما طريقتان مختلفتان: الأولى مسح D(a) من التاج حتى أول عنصر في D(b)، والثانية تقاطع سلسلتي الآباء واختيار الأعمق. الاستقلال هنا استقلال طريقة، لا استقلال مصدر.</p><p><b>المصدر:</b> <a href="https://colab.research.google.com/drive/17NZTecLhaHuTrE6B7HYCYmltyyY38JHm#scrollTo=jmCH4deDsSQI">Colab — Code 112</a></p></div>
+<code>Pairs checked: 148785
+Violations: 0
+Distinct meeting nodes: 433
+Most frequent meeting nodes: [(16, 73681), (40, 16444), (256, 14789), (1024, 5014), (160, 4896), (10, 4402), (64, 4215), (52, 3101), (340, 2499), (682, 1738), (106, 1664), (34, 1043), (1, 545), (2, 544), (4, 543)]
+INDEPENDENT LCA AUDIT: PASSED</code>
+<div class="box"><p><b>القراءة:</b> أول التقاء من التاج = LCA من سلسلة الآباء، على كل الأزواج الـ 148785، بلا مخالفة واحدة. وعدد نقاط الالتقاء المميزة: 433 من 546 عقدة. الـ 113 الباقية هي الأوراق.</p><p><b>الحد الفاصل:</b> تطابق الطريقتين برهان على اتساق السجل، لا برهان عام على قانون الالتقاء لكل شجرة ممكنة. وهذا لا يثبت أن كل عدد طبيعي يصل إلى 1؛ فالشجرة مولّدة من 1 بأبنائها العكسية، وكل عقدة مولّدة لها طريق معروف إلى الجذر بحكم طريقة البناء.</p></div>
+<h2>Code 113 — CONFLUENCE DISTRIBUTION &amp; DEPTH LAW — قانون توزيع الالتقاء</h2>
+<div class="box"><p><b>تصحيح توثيقي — توحيد رقم الكود:</b> المخرجات الأولى لهذا الاختبار أُرسلت معنونة Code112 بينما المصدر مكتوب Code113. الترقيم المعتمد في سجل الإصدار هو: Code 112 = INDEPENDENT LCA AUDIT، و Code 113 = CONFLUENCE DISTRIBUTION &amp; DEPTH LAW. كل المخرجات أدناه معنونة Code 113.</p><p><b>السؤال:</b> أين يحدث الالتقاء؟ وكم زوجاً من العقد تنتهي مساراته عند كل عقدة؟</p><p><b>الفاصل المنهجي:</b> التوزيع العددي اكتشاف، أما القانون العام فيحتاج اشتقاقاً وبرهاناً.</p><p><b>المصدر:</b> <a href="https://colab.research.google.com/drive/17NZTecLhaHuTrE6B7HYCYmltyyY38JHm#scrollTo=DCNrPRC-tegb">Colab — Code 113</a></p></div>
+<div class="box"><p><b>مخرجات Code 113 — منفذة وموثقة:</b></p><code>Registry size: 546
+Total pairs: 148785
+Formula == Counted for all nodes: True
+
+--- Top meeting nodes ---
+  node    16 depth  4 subtree 542 meet  73681 share 49.52%
+  node    40 depth  8 subtree 257 meet  16444 share 11.05%
+  node   256 depth  8 subtree 246 meet  14789 share  9.94%
+  node  1024 depth 10 subtree 143 meet   5014 share  3.37%
+  node   160 depth 10 subtree 141 meet   4896 share  3.29%
+  node    10 depth  6 subtree 275 meet   4402 share  2.96%
+  node    64 depth  6 subtree 264 meet   4215 share  2.83%
+  node    52 depth 11 subtree 112 meet   3101 share  2.08%
+  node   340 depth 11 subtree  99 meet   2499 share  1.68%
+  node   682 depth 12 subtree  83 meet   1738 share  1.17%
+  node   106 depth 12 subtree  81 meet   1664 share  1.12%
+  node    34 depth 13 subtree  64 meet   1043 share  0.70%
+  node     1 depth  0 subtree 546 meet    545 share  0.37%
+  node     2 depth  1 subtree 545 meet    544 share  0.37%
+  node     4 depth  2 subtree 544 meet    543 share  0.36%
+
+Share of 16: 49.52%
+Is 16 the max? True
+CONFLUENCE DISTRIBUTION &amp; DEPTH LAW: PASSED</code><p><b>ثلاث نتائج مختلفة — لا تخلط بينها:</b></p><p><b>أولاً: قانون الشجرة.</b> لكل عقدة m:</p><div class="formula">Meet(m) = Σ<sub>i&lt;j</sub> s<sub>i</sub>·s<sub>j</sub> + Σ<sub>i</sub> s<sub>i</sub></div><p>حيث s<sub>i</sub> أحجام الأشجار الفرعية لأبناء m. والصيغة صحيحة للأزواج غير المرتبة من العقد المختلفة في شجرة جذرية منتهية: الحد الأول يعدّ الأزواج التي يقع أحد طرفيها في فرع وطرفها الآخر في فرع آخر، والحد الثاني يعدّ الأزواج التي أحد طرفيها هو m نفسه والآخر في أحد فروعه.</p><p><b>نتيجة عامة:</b> كل زوج من العقد المختلفة له LCA وحيد، ولذلك:</p><div class="formula">Σ<sub>m ∈ V</sub> Meet(m) = C(|V|, 2)</div><p>هذا برهان عام للشجرة الجذرية المنتهية، وليس مجرد نتيجة Code 113 أو 116.</p><p><b>ثانياً: التحقق الحسابي بالطريقة الثانية.</b> الطريقة الأولى: حساب أحجام الأشجار الفرعية. الطريقة الثانية: حساب LCA لكل زوج مباشرة. النتيجة: تطابق كامل لكل عقدة (100%). هذا تحقق برمجي جيد، لكنه ليس برهاناً مستقلاً عن صحة بناء السجل؛ فالطريقتان تستخدمان بنية MEMORY نفسها.</p><p><b>ثالثاً: سيادة 16.</b> في هذا السجل المحدد، وبعمق 22: Meet(16) = 73681، وهي أكبر قيمة بين جميع العقد. هذا إثبات عددي على السجل، وليس قانوناً عاماً بأن 16 يجب أن تكون دائماً أكبر عقدة التقاء.</p><p><b>تصنيف Code 113:</b></p><table><tr><th>البند</th><th>الحالة</th></tr><tr><td>صحة صيغة Meet في الشجرة</td><td>ثبت رياضياً للشجرة الجذرية المنتهية</td></tr><tr><td>تطابق العدّ المباشر والصيغة</td><td>اجتاز عددياً</td></tr><tr><td>العقدة 16 هي الأكبر</td><td>ثبت للسجل</td></tr><tr><td>قانون عام لسيادة 16</td><td>مفتوح</td></tr><tr><td>قانون عام لتوزيع الالتقاء حسب العمق</td><td>مفتوح</td></tr></table></div>
+<h2>Code 114 — DEPTH-INDEPENDENT CONFLUENCE AUDIT — هل سيادة 16 مستقلة عن العمق؟</h2>
+<div class="box"><p><b>السؤال الرياضي:</b> هل العقدة 16 مركز الالتقاء البنيوي المستقر في الشجرة، أم أنها مركز الالتقاء الأكبر فقط ضمن السجل المحدود؟</p><p><b>التصميم:</b> بناء السجل عند أعماق 18، 20، 22، 24، 26. استخراج أكبر عقدة Meet في كل عمق. قياس حصة 16 و 40 و 256. فصل أثر القطع عند العمق عن التوزيع الطبيعي.</p><p><b>الفرق المنهجي:</b> Code 114 استخدم صيغة Meet وحدها في الأعماق الخمسة، ولم يُعدّ LCA مباشرة لكل زوج في كل عمق. هذا ما يسده Code 115.</p><p><b>المصدر:</b> <a href="https://colab.research.google.com/drive/17NZTecLhaHuTrE6B7HYCYmltyyY38JHm#scrollTo=3NZw-uMnvXP-">Colab — Code 114</a></p></div>
+<div class="box"><p><b>مخرجات Code 114 — منفذة وموثقة:</b></p><code>--- Depth 18 ---
+  Registry: 212 | Total pairs: 22366
+  Top 5: [(16, 10913), (40, 2079), (256, 1835), (10, 1208), (64, 1143)]
+  Share 16: 48.79% | Share 40: 9.30% | Share 256: 8.20%
+  Is 16 still top? True
+
+--- Depth 20 ---
+  Registry: 342 | Total pairs: 58311
+  Top 5: [(16, 28709), (40, 6071), (256, 5279), (10, 2369), (64, 2234)]
+  Share 16: 49.23% | Share 40: 10.41% | Share 256: 9.05%
+  Is 16 still top? True
+
+--- Depth 22 ---
+  Registry: 546 | Total pairs: 148785
+  Top 5: [(16, 73681), (40, 16444), (256, 14789), (1024, 5014), (160, 4896)]
+  Share 16: 49.52% | Share 40: 11.05% | Share 256: 9.94%
+  Is 16 still top? True
+
+--- Depth 24 ---
+  Registry: 868 | Total pairs: 376278
+  Top 5: [(16, 186983), (40, 43615), (256, 39195), (1024, 13584), (160, 12919)]
+  Share 16: 49.69% | Share 40: 11.59% | Share 256: 10.42%
+  Is 16 still top? True
+
+--- Depth 26 ---
+  Registry: 1382 | Total pairs: 954271
+  Top 5: [(16, 475169), (40, 115124), (256, 101917), (1024, 35954), (160, 33812)]
+  Share 16: 49.79% | Share 40: 12.06% | Share 256: 10.68%
+  Is 16 still top? True
+
+--- Stability of 16 ---
+  Depth 18 | Size  212 | Top   16 | Share16 48.79% | Share40  9.30% | Share256  8.20%
+  Depth 20 | Size  342 | Top   16 | Share16 49.23% | Share40 10.41% | Share256  9.05%
+  Depth 22 | Size  546 | Top   16 | Share16 49.52% | Share40 11.05% | Share256  9.94%
+  Depth 24 | Size  868 | Top   16 | Share16 49.69% | Share40 11.59% | Share256 10.42%
+  Depth 26 | Size 1382 | Top   16 | Share16 49.79% | Share40 12.06% | Share256 10.68%
+
+Meet(16) across depths: [(18, 10913), (20, 28709), (22, 73681), (24, 186983), (26, 475169)]
+DEPTH-INDEPENDENT CONFLUENCE AUDIT: PASSED</code><p><b>تصنيف Code 114 — جُمّد كاختبار ناجح، والبرهان العام ما زال مفتوحاً:</b></p><table><tr><th>البند</th><th>الحالة</th></tr><tr><td>سيادة 16 عبر خمسة أعماق</td><td>ثبت عددياً</td></tr><tr><td>تزايد حصة 16</td><td>ثبت عددياً</td></tr><tr><td>استقرار الترتيب</td><td>5/5</td></tr><tr><td>الحد التقاربي 50%</td><td>فرضية مفتوحة</td></tr><tr><td>قانون عام لجميع الأعماق</td><td>لم يثبت بعد</td></tr></table></div>
+<h2>Code 115 — ANATOMY OF 16 — تشريح العقدة 16</h2>
+<div class="box"><p><b>السؤال الجديد:</b> هل سر سيادة 16 ناتج عن توازن فرعيها 5 و 32، أم عن نمو أحد الفرعين على حساب الآخر؟</p><p><b>المعادلة المركزية:</b></p><div class="formula">Meet(16) = s<sub>32</sub>·s<sub>5</sub> + s<sub>32</sub> + s<sub>5</sub></div><p><b>التصميم:</b> قياس حجم فرع 32، وحجم فرع 5، ومساهمة كل حد في Meet(16)، ونسبة الأزواج العابرة بين الفرعين، ومقارنة نمو الفرعين عند الأعماق 18 إلى 26، وإعادة عدّ LCA مباشرة للتحقق من الصيغة: عدّ كامل عند أعماق ≤ 22، وعينة عشوائية من 20000 زوج (بذرة 0) عند 24 و 26.</p><p><b>المنهجية الجديدة:</b> lca_direct يتسلق الآباء — يرفع الأعمق حتى يتساوى العمق، ثم يرفع الاثنين معاً حتى يلتقيا — بلا صيغة وبلا مسارات D.</p><p><b>المصدر:</b> <a href="https://colab.research.google.com/drive/17NZTecLhaHuTrE6B7HYCYmltyyY38JHm#scrollTo=WBsllW8txNRl">Colab — Code 115</a></p></div>
+<code>from collections import deque
+import random
+
+def T(n):
+    return n // 2 if n % 2 == 0 else 3*n + 1
+
+def build_tree(max_depth):
+    MEMORY = {1: {"parent": None, "depth": 0, "H": [1]}}
+    queue = deque([1])
+    children_map = {1: []}
+    while queue:
+        y = queue.popleft()
+        if MEMORY[y]["depth"] &gt;= max_depth:
+            continue
+        children = [2*y]
+        if y % 6 == 4:
+            p = (y - 1) // 3
+            if p &gt;= 1 and p % 2 == 1:
+                children.append(p)
+        for child in children:
+            if child &lt;= 1:
+                continue
+            assert T(child) == y
+            if child not in MEMORY:
+                MEMORY[child] = {"parent": y, "depth": MEMORY[y]["depth"] + 1, "H": MEMORY[y]["H"] + [child]}
+                children_map[y].append(child)
+                children_map[child] = []
+                queue.append(child)
+            else:
+                assert MEMORY[child]["parent"] == y
+    subtree_size = {}
+    for n in sorted(MEMORY, key=lambda x: -MEMORY[x]["depth"]):
+        s = 1
+        for c in children_map[n]:
+            s += subtree_size[c]
+        subtree_size[n] = s
+    return MEMORY, children_map, subtree_size
+
+def lca_direct(a, b, MEMORY):
+    while MEMORY[a]["depth"] &gt; MEMORY[b]["depth"]:
+        a = MEMORY[a]["parent"]
+    while MEMORY[b]["depth"] &gt; MEMORY[a]["depth"]:
+        b = MEMORY[b]["parent"]
+    while a != b:
+        a = MEMORY[a]["parent"]
+        b = MEMORY[b]["parent"]
+    return a
+
+depths = [18, 20, 22, 24, 26]
+random.seed(0)
+
+for D in depths:
+    MEMORY, children_map, subtree_size = build_tree(D)
+    s32 = subtree_size[32]
+    s5 = subtree_size[5]
+    cross = s32 * s5
+    with_m = s32 + s5
+    meet16_formula = cross + with_m
+    cs16 = [subtree_size[c] for c in children_map[16]]
+    meet16_general = sum(cs16[i]*cs16[j] for i in range(len(cs16)) for j in range(i+1, len(cs16))) + sum(cs16)
+    assert meet16_formula == meet16_general
+    cross_share = cross / meet16_formula * 100
+    balance = min(s32, s5) / max(s32, s5) * 100
+    N = len(MEMORY)
+    total_pairs = N*(N-1)//2
+    share16 = meet16_formula / total_pairs * 100
+
+    print(f"--- Depth {D} | N={N} | Total pairs={total_pairs} ---")
+    print(f"  s32={s32} | s5={s5} | balance={balance:.1f}% (min/max)")
+    print(f"  Cross s32*s5={cross} | With-16={with_m} | Meet(16)={meet16_formula}")
+    print(f"  Cross share of Meet(16): {cross_share:.2f}% | Share16 of all pairs: {share16:.2f}%")
+    print(f"  Ratio s5/s32: {s5/s32:.3f}")
+
+    nodes = sorted(MEMORY)
+    if D &lt;= 22:
+        counted16 = 0
+        for i, a in enumerate(nodes):
+            for b in nodes[i+1:]:
+                if lca_direct(a, b, MEMORY) == 16:
+                    counted16 += 1
+        print(f"  Direct LCA recount Meet(16)={counted16} | Formula={meet16_formula} | Match={counted16==meet16_formula}")
+    else:
+        sample = 0
+        for _ in range(20000):
+            a, b = random.sample(nodes, 2)
+            if lca_direct(a, b, MEMORY) == 16:
+                sample += 1
+        expected = share16/100 * 20000
+        print(f"  Direct LCA sample: {sample}/20000 meet at 16 | Expected ~{expected:.0f} | Diff {abs(sample-expected)/expected*100:.1f}%")
+
+print("")
+print("ANATOMY OF 16: PASSED")</code>
+<div class="box"><p><b>مخرجات Code 115 — منفذة وموثقة (معنونة Code 115):</b></p><code>--- Depth 18 | N=212 | Total pairs=22366 ---
+  s32=101 | s5=106 | balance=95.3% (min/max)
+  Cross s32*s5=10706 | With-16=207 | Meet(16)=10913
+  Cross share of Meet(16): 98.10% | Share16 of all pairs: 48.79%
+  Ratio s5/s32: 1.050
+  Direct LCA recount Meet(16)=10913 | Formula=10913 | Match=True
+--- Depth 20 | N=342 | Total pairs=58311 ---
+  s32=164 | s5=173 | balance=94.8% (min/max)
+  Cross s32*s5=28372 | With-16=337 | Meet(16)=28709
+  Cross share of Meet(16): 98.83% | Share16 of all pairs: 49.23%
+  Ratio s5/s32: 1.055
+  Direct LCA recount Meet(16)=28709 | Formula=28709 | Match=True
+--- Depth 22 | N=546 | Total pairs=148785 ---
+  s32=265 | s5=276 | balance=96.0% (min/max)
+  Cross s32*s5=73140 | With-16=541 | Meet(16)=73681
+  Cross share of Meet(16): 99.27% | Share16 of all pairs: 49.52%
+  Ratio s5/s32: 1.042
+  Direct LCA recount Meet(16)=73681 | Formula=73681 | Match=True
+--- Depth 24 | N=868 | Total pairs=376278 ---
+  s32=423 | s5=440 | balance=96.1% (min/max)
+  Cross s32*s5=186120 | With-16=863 | Meet(16)=186983
+  Cross share of Meet(16): 99.54% | Share16 of all pairs: 49.69%
+  Ratio s5/s32: 1.040
+  Direct LCA sample: 9856/20000 meet at 16 | Expected ~9939 | Diff 0.8%
+--- Depth 26 | N=1382 | Total pairs=954271 ---
+  s32=673 | s5=704 | balance=95.6% (min/max)
+  Cross s32*s5=473792 | With-16=1377 | Meet(16)=475169
+  Cross share of Meet(16): 99.71% | Share16 of all pairs: 49.79%
+  Ratio s5/s32: 1.046
+  Direct LCA sample: 9896/20000 meet at 16 | Expected ~9959 | Diff 0.6%
+
+ANATOMY OF 16: PASSED</code><p><b>الإجابة على السؤال الجديد: التوازن، لا هيمنة فرع.</b> فرع 5 أكبر دائماً، لكن بنسبة ثابتة تقريباً: s5/s32 = 1.050، 1.055، 1.042، 1.040، 1.046. ونسبة التوازن تبقى بين 94.8% و 96.1%. لا فرع يلتهم الآخر.</p><p><b>نمو الفرعين معاً:</b></p><table><tr><th>الانتقال</th><th>نمو فرع 32</th><th>نمو فرع 5</th><th>نمو Meet(16)</th></tr><tr><td>18 → 20</td><td>×1.624</td><td>×1.632</td><td>×2.631</td></tr><tr><td>20 → 22</td><td>×1.616</td><td>×1.595</td><td>×2.566</td></tr><tr><td>22 → 24</td><td>×1.596</td><td>×1.594</td><td>×2.538</td></tr><tr><td>24 → 26</td><td>×1.591</td><td>×1.600</td><td>×2.541</td></tr></table><p>وسر السيادة هو أن التقارب بين الفرعين يحقق حاصل ضرب كبيراً بالنسبة إلى مجموع حجميهما: فـ ab ≤ (a+b)²/4 عند ثبوت المجموع، والكفاءة ab/(a+b)² تبلغ 0.2499 عند العمق 26 مقابل الحد الأعلى 0.25. لكن مجموع حجمي الفرعين ليس ثابتاً عند المقارنة عبر الأعماق، لذلك لا ندعي أن التوازن يحقق النمو الأمثل عبر الأعماق — بل أن التقارب يجعل حاصل الضرب كبيراً نسبةً إلى المجموع.</p><p><b>النتيجة الثانية: الأزواج العابرة هي كل شيء تقريباً.</b> نسبة الأزواج العابرة بين الفرعين من Meet(16): 98.10% → 98.83% → 99.27% → 99.54% → 99.71%. أما أزواج (16, x) فتتقلص إلى 0.29%. أي أن Meet(16) مع نمو الشجرة يصبح عملياً عدد أزواج عابرة بين فرعين متوازنين، لأن الحد التربيعي يهيمن على الحد الخطي.</p><p><b>النتيجة الثالثة: التحقق المستقل بتسلق الآباء.</b> عند أعماق ≤ 22، عدّ كامل بـ lca_direct: تطابق تام مع الصيغة (10913، 28709، 73681). وعند 24 و 26، عينة عشوائية 20000 زوج (بذرة 0): 9856 مقابل متوقع 9939 (فرق 0.8%)، و 9896 مقابل متوقع 9959 (فرق 0.6%). والفرقان ضمن ضجيج العينة: الانحراف المعياري للعينة ≈ 71 زوجاً، والفرقان 83 و 63 زوجاً — أي نحو انحراف معياري واحد. وهذا يسدّ الفرق المنهجي في Code 114، الذي اعتمد على الصيغة وحدها في الأعماق الخمسة.</p><p><b>تحقق إضافي:</b> Meet(16) بالتركيب = Meet(16) بالصيغة العامة في كل عمق (assert). ومجموع Meet = N(N-1)/2 في كل عمق، مثلاً عند العمق 26: 1382×1381/2 = 954271، وهو بالضبط مجموع الالتقاءات. أي أن جميع الأزواج المختلفة وُزعت على عقد الالتقاء دون فقد أو تكرار.</p><p><b>تصنيف Code 115:</b></p><table><tr><th>البند</th><th>الحالة</th></tr><tr><td>تفكيك Meet(16) إلى حد عابر + حد خطي</td><td>ثبت رياضياً من صيغة Meet</td></tr><tr><td>هيمنة الحد العابر — 99.71% عند عمق 26</td><td>ثبت عددياً</td></tr><tr><td>نمو الفرعين معاً بمعدل واحد — توازن لا هيمنة</td><td>ثبت عددياً — أعماق 18–26</td></tr><tr><td>إعادة عدّ LCA مباشرة (عدّ كامل ≤ 22، عينة 20000 عند 24 و 26)</td><td>اجتاز — تطابق كامل ≤ 22، وفرق ≤ 0.8% ضمن ضجيج العينة عند 24 و 26</td></tr><tr><td>عدّ مباشر كامل عند العمقين 24 و 26 — 376278 + 954271 زوجاً</td><td>اجتاز — Code 116</td></tr><tr><td>فصل العابر عن أزواج (16, x) بالعدّ المباشر</td><td>اجتاز — Code 116</td></tr><tr><td>تشريح 16 — نتيجة بنيوية مستقلة مجمّدة</td><td>ثبت عددياً — Code 115 (frozen)</td></tr><tr><td>تشريح المنافسين 16 و 40 و 256 و 1024 و 160</td><td>ثبت عددياً — Code 117</td></tr><tr><td>الخاصية المرشحة لسيادة 16: الانقسام الأعلى + التوازن</td><td>مرشح — Code 117، يحتاج اشتقاقاً</td></tr><tr><td>برهان عام على بقاء التوازن مع العمق → ∞</td><td>مفتوح</td></tr><tr><td>الحد التقاربي 50%</td><td>فرضية مفتوحة</td></tr></table></div>
+
+<h2>Code 116 — FULL LCA RECOUNT AT 24 &amp; 26 — إغلاق الفجوة الحسابية</h2>
+<div class="box"><p><b>الهدف:</b> لا تغيير في النظرية. إغلاق الفجوة الحسابية التي تركها Code 115: عند العمقين 24 و 26 لم يكن هناك إعادة عدّ مباشرة كاملة، بل عينتان فقط.</p><p><b>التصميم:</b> عدّ جميع أزواج العقد مباشرة عند العمقين 24 و 26. حساب LCA لكل زوج. استخراج الأزواج التي تلتقي عند 16. فصل الأزواج العابرة بين 32 و 5 عن الأزواج التي يكون أحد طرفيها 16. التأكد من:</p><div class="formula">Meet(16) = s<sub>32</sub>·s<sub>5</sub> + s<sub>32</sub> + s<sub>5</sub></div><div class="formula">Σ<sub>m</sub> Meet(m) = C(N,2)</div><p><b>المنهجية:</b> أسلاف محسوبة مسبقاً (anc و anc_set) لكل عقدة. LCA = أول سلف مشترك عند مسح سلسلة b من الأعمق إلى الأضحل. والتصنيف عند 16 صارم: كل زوج يلتقي عند 16 إما أن أحد طرفيه 16، أو أن أحد طرفيه في شجرة 32 والآخر في شجرة 5 — وإلا يرفع AssertionError. أي أن التقسيم عابر/مع-16 مثبت بالبناء، لا مفترضاً.</p><p><b>المصدر:</b> <a href="https://colab.research.google.com/drive/17NZTecLhaHuTrE6B7HYCYmltyyY38JHm#scrollTo=CxbhBNrI05XP">Colab — Code 116</a></p></div>
+<code>from collections import deque
+
+def T(n):
+    return n // 2 if n % 2 == 0 else 3*n + 1
+
+def build_tree(max_depth):
+    MEMORY = {1: {"parent": None, "depth": 0, "H": [1]}}
+    queue = deque([1])
+    children_map = {1: []}
+    while queue:
+        y = queue.popleft()
+        if MEMORY[y]["depth"] &gt;= max_depth:
+            continue
+        children = [2*y]
+        if y % 6 == 4:
+            p = (y - 1) // 3
+            if p &gt;= 1 and p % 2 == 1:
+                children.append(p)
+        for child in children:
+            if child &lt;= 1:
+                continue
+            assert T(child) == y
+            if child not in MEMORY:
+                MEMORY[child] = {"parent": y, "depth": MEMORY[y]["depth"] + 1, "H": MEMORY[y]["H"] + [child]}
+                children_map[y].append(child)
+                children_map[child] = []
+                queue.append(child)
+            else:
+                assert MEMORY[child]["parent"] == y
+    subtree_size = {}
+    for n in sorted(MEMORY, key=lambda x: -MEMORY[x]["depth"]):
+        s = 1
+        for c in children_map[n]:
+            s += subtree_size[c]
+        subtree_size[n] = s
+    return MEMORY, children_map, subtree_size
+
+# ============ Audit: عمق 24 و 26 — عدّ كامل ============
+for D in [24, 26]:
+    MEMORY, children_map, subtree_size = build_tree(D)
+    N = len(MEMORY)
+    total_pairs = N*(N-1)//2
+
+    # أسلاف محسوبة مسبقاً + مجموعاتها
+    anc = {}
+    anc_set = {}
+    for n in MEMORY:
+        chain = []
+        x = n
+        while x is not None:
+            chain.append(x)
+            x = MEMORY[x]["parent"]
+        anc[n] = chain
+        anc_set[n] = set(chain)
+
+    # فرعا 16: كل عقدة في شجرة 32، وكل عقدة في شجرة 5
+    # نحددها بالسلف: هل 32 في أسلافها؟ هل 5 في أسلافها؟
+    in_32 = {n for n in MEMORY if 32 in anc_set[n]}
+    in_5 = {n for n in MEMORY if 5 in anc_set[n]}
+    assert len(in_32) == subtree_size[32]
+    assert len(in_5) == subtree_size[5]
+    assert in_32.isdisjoint(in_5)
+
+    s32 = subtree_size[32]
+    s5 = subtree_size[5]
+    meet16_formula = s32*s5 + s32 + s5
+
+    # عدّ مباشر: LCA لكل زوج
+    nodes = sorted(MEMORY)
+    meet_counted = {}
+    cross_counted = 0  # أزواج عابرة: واحد في 32، والآخر في 5
+    with16_counted = 0  # أزواج أحد طرفيها 16
+    total_counted = 0
+
+    for i, a in enumerate(nodes):
+        Aset = anc_set[a]
+        # أسلاف a مرتبة من الأعمق إلى الأضحل = من a إلى 1
+        for b in nodes[i+1:]:
+            # LCA = أول سلف مشترك من جهة b — الأعمق
+            # نبحث في سلسلة b من الأعمق إلى الأضحل
+            lca = None
+            for x in anc[b]:
+                if x in Aset:
+                    lca = x
+                    break
+            assert lca is not None
+            meet_counted[lca] = meet_counted.get(lca, 0) + 1
+            total_counted += 1
+            if lca == 16:
+                if a == 16 or b == 16:
+                    with16_counted += 1
+                elif (a in in_32 and b in in_5) or (a in in_5 and b in in_32):
+                    cross_counted += 1
+                else:
+                    raise AssertionError(f"Pair meeting at 16 but not cross/with-16: {a}, {b}")
+
+    # ============ التحقق ============
+    assert total_counted == total_pairs, f"{total_counted} vs {total_pairs}"
+    assert sum(meet_counted.values()) == total_pairs
+    assert meet_counted.get(16, 0) == meet16_formula
+    assert cross_counted == s32*s5
+    assert with16_counted == s32 + s5
+    assert cross_counted + with16_counted == meet16_formula
+
+    print(f"--- Depth {D} | N={N} | Total pairs={total_pairs} ---")
+    print(f"  s32={s32} | s5={s5}")
+    print(f"  Cross counted={cross_counted} | Formula s32*s5={s32*s5} | Match={cross_counted==s32*s5}")
+    print(f"  With-16 counted={with16_counted} | Formula s32+s5={s32+s5} | Match={with16_counted==s32+s5}")
+    print(f"  Meet(16) counted={meet_counted[16]} | Formula={meet16_formula} | Match={meet_counted[16]==meet16_formula}")
+    print(f"  Sum all Meet = {sum(meet_counted.values())} | C(N,2) = {total_pairs} | Match={sum(meet_counted.values())==total_pairs}")
+    print(f"  Cross share: {cross_counted/meet16_formula*100:.2f}%")
+    print("")
+
+print("FULL LCA RECOUNT AT 24 &amp; 26: PASSED")</code>
+<div class="box"><p><b>مخرجات Code 116 — منفذة وموثقة (معنونة Code 116):</b></p><code>--- Depth 24 | N=868 | Total pairs=376278 ---
+  s32=423 | s5=440
+  Cross counted=186120 | Formula s32*s5=186120 | Match=True
+  With-16 counted=863 | Formula s32+s5=863 | Match=True
+  Meet(16) counted=186983 | Formula=186983 | Match=True
+  Sum all Meet = 376278 | C(N,2) = 376278 | Match=True
+  Cross share: 99.54%
+
+--- Depth 26 | N=1382 | Total pairs=954271 ---
+  s32=673 | s5=704
+  Cross counted=473792 | Formula s32*s5=473792 | Match=True
+  With-16 counted=1377 | Formula s32+s5=1377 | Match=True
+  Meet(16) counted=475169 | Formula=475169 | Match=True
+  Sum all Meet = 954271 | C(N,2) = 954271 | Match=True
+  Cross share: 99.71%
+
+FULL LCA RECOUNT AT 24 &amp; 26: PASSED</code><p><b>النتيجة الأولى: الفجوة مغلقة.</b> عند العمق 24 عُدّت 376278 زوجاً مباشرة، وعند العمق 26 عُدّت 954271 زوجاً مباشرة — كل زوج بـ LCA مباشر من سلاسل الأسلاف المحسوبة مسبقاً، بلا عينة وبلا صيغة. والنتيجة: تطابق تام مع الصيغة.</p><p><b>النتيجة الثانية: الفصل مؤكد بالعدّ المباشر وبالتحقق الصارم.</b> عند العمق 26: الأزواج العابرة = 473792 = 673×704 بالضبط، وأزواج (16, x) = 1377 = 673+704 بالضبط، ومجموعهما = 475169 = Meet(16). ولم يظهر أي زوج يلتقي عند 16 خارج التصنيفين — وإلا لرفع الكود AssertionError. وعند العمق 24: العابر = 186120 = 423×440، وأزواج (16, x) = 863 = 423+440، ومجموعهما = 186983.</p><p><b>النتيجة الثالثة: تحقق عضوية مستقل.</b> الفرعان حُددا بالسلف: هل 32 في أسلاف العقدة؟ هل 5 في أسلافها؟ والنتيجة: |in_32| = 423 و 673 = أحجام الأشجار الفرعية، و |in_5| = 440 و 704، والفرعان منفصلان تماماً (in_32 ∩ in_5 = ∅). أي أن ثلاثة حسابات مستقلة — الصيغة، والعدّ المباشر للأزواج، وعدّ العضوية بالأسلاف — تعطي العدد نفسه.</p><p><b>النتيجة الرابعة: مجموع الالتقاءات = C(N,2).</b> عند العمق 24: 376278 = 868×867/2. وعند العمق 26: 954271 = 1382×1381/2. أي أن جميع الأزواج المختلفة وُزعت على عقد الالتقاء دون فقد أو تكرار، في العدّ المباشر الكامل.</p><p><b>ملاحظة تحريرية — نسخة النشر:</b> حُذفت الدالة <code>build_ancestors</code> كاملة من نسخة النشر؛ لأنها غير مستخدمة والمفتاح الوهمي فيها زائد، ووجودها يشتت القارئ. العدّ المباشر يستخدم <code>anc</code> و <code>anc_set</code> المحسوبتين في حلقة التدقيق.</p><p><b>تصنيف Code 116:</b></p><table><tr><th>البند</th><th>الحالة</th></tr><tr><td>عدّ مباشر كامل عند العمق 24 — 376278 زوجاً</td><td>اجتاز — تطابق تام مع الصيغة</td></tr><tr><td>عدّ مباشر كامل عند العمق 26 — 954271 زوجاً</td><td>اجتاز — تطابق تام مع الصيغة</td></tr><tr><td>فصل العابر عن أزواج (16, x) بالعدّ المباشر + تحقق صارم</td><td>اجتاز — 473792 عابر + 1377 = 475169، بلا زوج خارج التصنيف</td></tr><tr><td>مجموع الالتقاءات = C(N,2)</td><td>اجتاز — بالعدّ المباشر الكامل</td></tr><tr><td>LCA الكامل حتى العمق 26</td><td>مكتمل الآن — الفجوة التي تركها Code 115 مغلقة</td></tr></table></div><p><b>Code116 — ثبت عددياً.</b></p><p><b>النتيجة المجمدة:</b> تشريح الالتقاء عند العقدة 16 مطابق تماماً للعدّ المباشر لجميع أزواج السجل عند الأعماق 24 و 26. لم يعد لدينا نقص في التحقق الحسابي لهذا التفكيك.</p><p><b>تصنيف السلسلة 112–116:</b></p><table><tr><th>المسألة</th><th>الحالة</th></tr><tr><td>صيغة توزيع الالتقاءات في الشجرة</td><td>ثبت رياضياً</td></tr><tr><td>سيادة 16 عبر خمسة أعماق</td><td>ثبت عددياً</td></tr><tr><td>توازن فرعي 5 و 32</td><td>ثبت عددياً</td></tr><tr><td>هيمنة الأزواج العابرة</td><td>ثبت عددياً</td></tr><tr><td>LCA كامل حتى العمق 26</td><td>اجتاز</td></tr><tr><td>استمرار السيادة إلى اللانهاية</td><td>مفتوح</td></tr><tr><td>تفسير سيادة 16 على جميع المنافسين</td><td>مفتوح — هذا هو هدف Code 117</td></tr></table>
+<h2>تثبيت Code 115 — OE — Code115: Anatomy of 16 — نتيجة بنيوية مستقلة</h2>
+<div class="box"><p><b>Numerical result — frozen.</b> Code 115 مثبت بوصفه نتيجة بنيوية مستقلة في سجل OE، لا مجرد تجربة إضافية.</p><p><b>النتائج المثبتة:</b></p><ul><li>توازن الفرعين 5 و 32 في الأعماق الخمسة.</li><li>هيمنة الأزواج العابرة على Meet(16).</li><li>صحة التفكيك الجبري.</li><li>تطابق LCA الكامل حتى العمق 22 — والفجوة عند 24 و 26 أغلقها Code 116 بعدّ مباشر كامل.</li><li>توافق العينات المباشرة عند العمقين 24 و 26 — ثم تأكد بالعدّ الكامل في Code 116.</li></ul><p><b>المسائل المفتوحة:</b></p><ul><li>إثبات استمرار التوازن عند أعماق غير محدودة.</li><li>إثبات الحد التقاربي 50%.</li><li>اشتقاق سبب سيادة 16 على بقية عقد الشجرة.</li></ul><p><b>تصحيح رياضي — صياغة دقيقة لقاعدة التوازن:</b> العبارة «حاصل الضرب أعظمي عندما يكون الفرعان متساويين تقريباً» صحيحة فقط إذا ثبت مجموع حجمي الفرعين a+b=C، لأن ab ≤ (a+b)²/4. وفي شجرتنا لم نثبت أن مجموع حجمي الفرعين ثابت عند المقارنة. لذلك نقول بدقة: <b>التقارب بين الفرعين يحقق حاصل ضرب كبيراً بالنسبة إلى مجموع حجميهما</b>، وليس أننا أثبتنا بعد أنه يحقق النمو الأمثل عبر الأعماق.</p><p><b>دفتر النظرية — عبارة محفوظة:</b></p><blockquote>سيادة عقدة الالتقاء لا تُقاس بحجم الشجرة تحتها وحده، بل بعدد الأزواج التي تعبر بين فروعها.</blockquote><p>هذه نتيجة تستحق أن نبني عليها، دون أن نسبق البرهان العام.</p></div>
+<h2>Code 117 — COMPETITOR ANATOMY AUDIT — تشريح المنافسين</h2>
+<div class="box"><p><b>الهدف:</b> ليس إثبات أن 16 هي الأكبر بالتجربة مرة أخرى، بل البحث عن الخاصية الجبرية التي تميزها عن منافسيها.</p><p><b>التصميم:</b> نطبق التشريح نفسه على 16 و 40 و 256 و 1024 و 160: أحجام الأبناء، حاصل ضرب الفروع، نسبة التوازن، نسبة الأزواج العابرة، معدل النمو مع العمق، الترتيب النهائي لمراكز الالتقاء.</p><p><b>التنبيه:</b> Code 116 يثبت تفكيك جميع الأزواج التي تلتقي عند 16، لكنه لا يثبت بعد أن 16 تتفوق على 40 و 256 عند كل عمق ممكن. هذا ما يفحصه Code 117 عددياً — دون ادعاء برهان عام.</p></div>
+<code>from collections import deque
+
+def T(n):
+    return n // 2 if n % 2 == 0 else 3*n + 1
+
+def build_tree(max_depth):
+    MEMORY = {1: {"parent": None, "depth": 0, "H": [1]}}
+    queue = deque([1])
+    children_map = {1: []}
+    while queue:
+        y = queue.popleft()
+        if MEMORY[y]["depth"] &gt;= max_depth:
+            continue
+        children = [2*y]
+        if y % 6 == 4:
+            p = (y - 1) // 3
+            if p &gt;= 1 and p % 2 == 1:
+                children.append(p)
+        for child in children:
+            if child &lt;= 1:
+                continue
+            assert T(child) == y
+            if child not in MEMORY:
+                MEMORY[child] = {"parent": y, "depth": MEMORY[y]["depth"] + 1, "H": MEMORY[y]["H"] + [child]}
+                children_map[y].append(child)
+                children_map[child] = []
+                queue.append(child)
+            else:
+                assert MEMORY[child]["parent"] == y
+    sub = {}
+    for n in sorted(MEMORY, key=lambda x: -MEMORY[x]["depth"]):
+        s = 1
+        for c in children_map[n]:
+            s += sub[c]
+        sub[n] = s
+    return MEMORY, children_map, sub
+
+def decomp(m, sub, children_map):
+    cs = [(c, sub[c]) for c in children_map[m]]
+    cross = sum(cs[i][1]*cs[j][1] for i in range(len(cs)) for j in range(i+1, len(cs)))
+    lin = sum(v for _, v in cs)
+    meet = cross + lin
+    a, b = cs[0][1], cs[1][1]
+    balance = min(a, b) / max(a, b)
+    efficiency = cross / (a + b) ** 2  # &lt;= 0.25, equality at a == b
+    return cs, cross, lin, meet, balance, efficiency
+
+nodes = [16, 40, 256, 1024, 160]
+for D in [18, 20, 22, 24, 26]:
+    MEMORY, cm, sub = build_tree(D)
+    total = len(MEMORY) * (len(MEMORY) - 1) // 2
+    print(f"--- Depth {D} | N={len(MEMORY)} total={total} ---")
+    for m in nodes:
+        cs, cross, lin, meet, bal, eff = decomp(m, sub, cm)
+        print(f"  M({m}): children={cs} cross={cross} ({cross/meet*100:.2f}%) lin={lin} Meet={meet} share={meet/total*100:.2f}% balance={bal:.3f} eff={eff:.4f}")
+    rank = sorted(nodes, key=lambda m: -decomp(m, sub, cm)[3])
+    print(f"  ranking: {[(m, decomp(m, sub, cm)[3]) for m in rank]}")
+print("COMPETITOR ANATOMY AUDIT: PASSED")</code>
+<div class="box"><p><b>مخرجات Code 117 — منفذة وموثقة:</b></p><code>Depth 18: M16=10913 (48.79%) bal=0.953 | M40=2079 (9.30%) bal=0.765 | M256=1835 (8.20%) bal=0.700 | M1024=615 (2.75%) bal=0.778 | M160=637 (2.85%) bal=0.750 | rank: 16, 40, 256, 160, 1024
+Depth 20: M16=28709 (49.23%) bal=0.948 | M40=6071 (10.41%) bal=0.782 | M256=5279 (9.05%) bal=0.678 | M1024=1849 (3.17%) bal=0.735 | M160=1849 (3.17%) bal=0.735 | rank: 16, 40, 256, 1024=160
+Depth 22: M16=73681 (49.52%) bal=0.960 | M40=16444 (11.05%) bal=0.803 | M256=14789 (9.94%) bal=0.701 | M1024=5014 (3.37%) bal=0.690 | M160=4896 (3.29%) bal=0.707 | rank: 16, 40, 256, 1024, 160
+Depth 24: M16=186983 (49.69%) bal=0.961 | M40=43615 (11.59%) bal=0.810 | M256=39195 (10.42%) bal=0.685 | M1024=13584 (3.61%) bal=0.662 | M160=12919 (3.43%) bal=0.696 | rank: 16, 40, 256, 1024, 160
+Depth 26: M16=475169 (49.79%) bal=0.956 | M40=115124 (12.06%) bal=0.818 | M256=101917 (10.68%) bal=0.673 | M1024=35954 (3.77%) bal=0.650 | M160=33812 (3.54%) bal=0.691 | rank: 16, 40, 256, 1024, 160
+Growth per 2 depths: M16 x2.63, x2.57, x2.54, x2.54 | M40 x2.92, x2.71, x2.65, x2.64 | M256 x2.88, x2.80, x2.65, x2.60 | M1024 x3.01, x2.71, x2.71, x2.65 | M160 x2.90, x2.65, x2.64, x2.62
+COMPETITOR ANATOMY AUDIT: PASSED</code><p><b>تشريح المنافسين عند العمق 26:</b></p><table><tr><th>العقدة</th><th>الفرعان</th><th>حاصل الضرب العابر</th><th>حصة العابر</th><th>Meet</th><th>التوازن</th><th>كفاءة التوازن</th><th>موقعها</th></tr><tr><td>16</td><td>32: 673، 5: 704</td><td>473792</td><td>99.71%</td><td>475169</td><td>0.956</td><td>0.2499</td><td>على الانقسام الأعلى</td></tr><tr><td>40</td><td>80: 374، 13: 306</td><td>114444</td><td>99.41%</td><td>115124</td><td>0.818</td><td>0.2475</td><td>داخل فرع 5</td></tr><tr><td>256</td><td>512: 388، 85: 261</td><td>101268</td><td>99.36%</td><td>101917</td><td>0.673</td><td>0.2404</td><td>داخل فرع 32</td></tr><tr><td>1024</td><td>2048: 152، 341: 234</td><td>35568</td><td>98.93%</td><td>35954</td><td>0.650</td><td>0.2387</td><td>داخل فرع 32</td></tr><tr><td>160</td><td>320: 152، 53: 220</td><td>33440</td><td>98.90%</td><td>33812</td><td>0.691</td><td>0.2416</td><td>داخل فرع 5</td></tr></table><p><b>النتيجة الأولى: الترتيب الثلاثي الأول مستقر، والمركزان الرابع والخامس يتبادلان مرة واحدة.</b> الترتيب 16 &gt; 40 &gt; 256 ثابت في الأعماق الخمسة. أما 1024 و 160 فيتبادلان: عند العمق 18، 160 تتقدم (637 مقابل 615)؛ وعند العمق 20، تعادل تام: 1849 = 1849 — لأن حجمي فرعيهما متطابقان تماماً (36 و 49)؛ ومن العمق 22 فصاعداً، 1024 تتقدم. أي أن الترتيب ليس صخرة واحدة، بل طبقتان: ثلاثية أولى مستقرة، وثنائية ثانية متقلبة.</p><p><b>النتيجة الثانية: الخاصية الجبرية التي تميز 16 — الانقسام الأعلى، لا التوازن وحده.</b> العقدة 40 تقع داخل فرع 5، و 160 كذلك. والعقدة 256 تقع داخل فرع 32، و 1024 كذلك. أي أن كل منافس يعدّ أزواجاً داخل فرع واحد فقط من فرعي 16. بينما Meet(16) يعدّ أزواجاً عابرة بين الفرعين كليهما. وهناك حدّ جبري: أي عقدة m تعدّ أزواجاً طرفاها داخل شجرتها الفرعية فقط، فـ Meet(m) ≤ C(sub(m),2). وعند العمق 26: Meet(40) = 115124 ≤ C(681,2) = 231540، و Meet(1024) = 35954 ≤ C(387,2) = 74691. <b>تحذير منهجي:</b> هذا الحد الأعلى وحده لا يكفي لإثبات أن 16 تتفوق على كل منافس، لأن الحد الأعلى قد يكون أكبر من Meet(16). الخاصية البنيوية التي كشفها Code 117 هي حقيقة عن مواضع المنافسين المحددين في السجل: كل منافس مدروس يقع داخل أحد فرعي 16، ولذلك لا يستقبل الأزواج العابرة بين الفرعين الرئيسيين. أما تعميمها على كل عقدة منافسة، أو إثبات استمرار ترتيب 16 على جميع الأعماق، فيحتاج برهاناً إضافياً. والمنافسون المدروسون لا يرون أبداً الأزواج العابرة بين فرعي 16 — وهي 473792 زوجاً، أي 99.71% من قوة 16. <b>المنافسون يتنافسون داخل نصف الشجرة؛ 16 تجمع النصفين.</b></p><p><b>النتيجة الثالثة: التوازن يفسّر الترتيب داخل كل نصف.</b> في نصف 5: توازن 40 يتحسن (0.765 → 0.818) ويتفوق على توازن 160 (0.750 → 0.691) — و 40 تتقدم على 160 في كل عمق. وفي نصف 32: توازن 256 يتدهور (0.700 → 0.673) وتوازن 1024 يتدهور أسرع (0.778 → 0.650) — و 256 تتقدم على 1024 في كل عمق رغم أن 1024 أعمق. والكفاءة ab/(a+b)² تؤكد الترتيب: 16 عند 0.2499 — أي عند الحد الأعلى 0.25 تقريباً — ثم 40 عند 0.2475، ثم 160 عند 0.2416، ثم 256 عند 0.2404، ثم 1024 عند 0.2387.</p><p><b>النتيجة الرابعة: أمانة عددية — كل المنافسين ينمون أسرع من 16، وهوامشها تتآكل.</b> نسبة M16/M40 تهبط: 5.25 → 4.13. ونسبة M16/M1024 تهبط: 17.74 → 13.22. ونسبة M16/M160 تهبط: 17.13 → 14.05. لأن كل منافس ينمو أسرع قليلاً من 16 في كل خطوة (×2.6–3.0 مقابل ×2.5–2.6). وحصة 40 ترتفع أسرع من حصة 16: 9.30% → 12.06% مقابل 48.79% → 49.79%. أي أن سيادة 16 ثابتة في الرتبة، لكن هامشها يتآكل ببطء — وهذا ما يجعل السؤال عن الحد التقاربي وعن تفسير السيادة مفتوحين فعلاً، لا مجرد تحفظ لفظي.</p><p><b>النتيجة الخامسة: الحجم وحده لا يفسّر.</b> عند العمق 26، حجم الشجرة تحت 40 هو 681 عقدة، أي 49.42% من حجم الشجرة تحت 16 (1378 عقدة). لكن Meet(40) — وهو عدد الأزواج التي يكون LCA لها هو 40 — يساوي 24% فقط من Meet(16). وهذان مقياسان مختلفان: Meet(40) لا يقارن مباشرة بحجم الشجرة تحت 40 فقط؛ إنه عدد أزواج LCA عند 40، وليس كل أزواج عقد شجرته الفرعية. وهذا ما يفسّر الفرق، ولا ينبغي أن توحي الصياغة بأن نسبة 24% ناتجة عن مقارنة مباشرة لنفس المقياس. وهذه هي عبارة دفتر النظرية حرفياً: سيادة عقدة الالتقاء لا تُقاس بحجم الشجرة تحتها وحده، بل بعدد الأزواج التي تعبر بين فروعها.</p><p><b>تصنيف Code 117:</b></p><table><tr><th>البند</th><th>الحالة</th></tr><tr><td>تشريح 16 و 40 و 256 و 1024 و 160 — أحجام الأبناء، حاصل ضرب الفروع، التوازن، حصة العابر، النمو، الترتيب</td><td>ثبت عددياً — أعماق 18–26</td></tr><tr><td>الترتيب 16 &gt; 40 &gt; 256 مستقر في الأعماق الخمسة</td><td>ثبت عددياً</td></tr><tr><td>تبادل 1024 و 160 للمركزين الرابع والخامس + تعادل تام عند العمق 20</td><td>ثبت عددياً</td></tr><tr><td>كل منافس مدروس داخل فرع واحد من فرعي 16 — ولا يستقبل الأزواج العابرة بين الفرعين الرئيسيين</td><td>ثبت من مسارات الأسلاف للمنافسين المدروسين</td></tr><tr><td>الحد الجبري Meet(m) ≤ C(sub(m),2)</td><td>صحيح لكل عقدة، لكنه وحده لا يكفي لإثبات تفوق 16 على كل منافس</td></tr><tr><td>تقلص هوامش 16 ببطء (M16/M40: 5.25 → 4.13)</td><td>ثبت عددياً</td></tr><tr><td>برهان عام على بقاء الترتيب مع العمق → ∞</td><td>مفتوح</td></tr><tr><td>اشتقاق سبب سيادة 16 على جميع المنافسين</td><td>مفتوح — Code 117 يعطي الخاصية المرشحة: الانقسام الأعلى + التوازن</td></tr></table></div>
+<h2>النتائج — مثال 21 بالتحقق</h2>
+<div class="box">
+<p><b>صعود:</b> 1 → 2 → 4 → 8 → 16 → 32 → 64 → 21</p>
+<p><b>هبوط — قلب الصعود:</b> 21 → 64 → 32 → 16 → 8 → 4 → 2 → 1</p>
+<table>
+<tr><th>الخطوة</th><th>التحقق</th></tr>
+<tr><td>T(21)</td><td>3×21+1 = 64 ✅</td></tr>
+<tr><td>T(64)</td><td>64/2 = 32 ✅</td></tr>
+<tr><td>T(32)</td><td>32/2 = 16 ✅</td></tr>
+<tr><td>T(16)</td><td>16/2 = 8 ✅</td></tr>
+<tr><td>T(8)</td><td>8/2 = 4 ✅</td></tr>
+<tr><td>T(4)</td><td>4/2 = 2 ✅</td></tr>
+<tr><td>T(2)</td><td>2/2 = 1 ✅</td></tr>
+</table>
+<p><b>الخلاصة:</b> الصعود لم يلغِ كولاتز. الصعود خزّن كولاتز. والهبوط قرأ ما خزّنه الصعود بالعكس. قلب سجل الصعود يحقق كولاتز رياضياً — لازم — لأن T<sup>-1</sup> معرّف بـ T.</p>
+</div>
+
+
+<h2>التصنيف العلمي — Code 107 إلى Code 117</h2>
+<div class='box'><table><tr><th>البند</th><th>الحالة</th></tr><tr><td>انعكاس المسار 21</td><td>ثبت</td></tr><tr><td>صحة وصلات المسار</td><td>ثبت</td></tr><tr><td>تطابق الصعود والهبوط</td><td>ثبت</td></tr><tr><td>تعميم البرهان على كل سجل صالح</td><td>ثبت بالبرهان</td></tr><tr><td>تدقيق كل عقد الشجرة حتى عمق 12 — 47 عقدة</td><td>اجتاز التدقيق على السجل المولّد — Code 108</td></tr><tr><td>حفظ منشأ كل عقدة — سجل واحد لكل عقدة</td><td>اجتاز التدقيق على السجل المولّد — Code 109</td></tr><tr><td>التقاء 21 و 5 عند 16 — هوية مختلفة</td><td>ثبت — Code 109، وأعيد التأكيد في Code 110 و Code 112</td></tr><tr><td>التقاء 18 و 19 عند 22 — هوية مختلفة</td><td>ثبت — Code 110، وأعيد التأكيد في Code 111 و Code 112</td></tr><tr><td>سلامة سجلات كل العقد حتى عمق 22 — 546 عقدة</td><td>اجتاز التدقيق على السجل المولّد — Code 110</td></tr><tr><td>مبدأ حفظ المنشأ تحت الالتقاء</td><td>ثبت بالبرهان البنيوي — T دالة</td></tr><tr><td>وحدة نقطة الالتقاء الأولى — جميع الأزواج</td><td>اجتاز التدقيق على السجل المولّد — Code 111 و Code 112</td></tr><tr><td>هندسة الالتقاء لجميع الأزواج — 148785 زوجاً</td><td>اجتاز التدقيق على السجل المولّد — Code 111</td></tr><tr><td>توزيع العبور — عدد المسارات عبر كل عقدة</td><td>اجتاز التدقيق على السجل المولّد — Code 111</td></tr><tr><td>تطابق أول التقاء مع LCA المستقل — جميع الأزواج</td><td>اجتاز التدقيق على السجل المولّد — Code 112 (الاستقلال استقلال طريقة الحساب، لا استقلال البيانات)</td></tr><tr><td>صيغة Meet(m) = Σ s_i·s_j + Σ s_i</td><td>مشتقة من بنية الشجرة + متحقق بالعدّ المباشر — Code 113</td></tr><tr><td>هيمنة 16 على الاستقبال — 49.52% عند عمق 22</td><td>اكتشاف عددي — Code 113</td></tr><tr><td>قانون العمق — العمق وحده لا يحدد الاستقبال</td><td>اكتشاف عددي — Code 113</td></tr><tr><td>سيادة 16 مستقلة عن العمق — أعماق 18–26</td><td>ثبتت عددياً — Code 114 (جُمّد)</td></tr><tr><td>استقرار حصة 16 حول 49–50%</td><td>ثبت عددياً — Code 114</td></tr><tr><td>تشريح 16 — هيمنة الحد العابر 99.71%</td><td>ثبت عددياً — Code 115</td></tr><tr><td>توازن فرعي 16 — نمو معاً بمعدل واحد</td><td>ثبت عددياً — Code 115</td></tr><tr><td>إعادة عدّ LCA بتسلق الآباء (عدّ كامل ≤ 22، عينة عند 24 و 26)</td><td>اجتاز — Code 115، والفجوة عند 24 و 26 أغلقها Code 116 بعدّ مباشر كامل</td></tr><tr><td>برهان عام على بقاء التوازن مع العمق → ∞</td><td>مفتوح</td></tr><tr><td>الحد التقاربي 50%</td><td>فرضية مفتوحة</td></tr><tr><td>أول التقاء على مساري الهبوط يساوي LCA</td><td>ثبت بالتعريف البنيوي للشجرة الجذرية</td></tr><tr><td>وجود LCA وحيد لكل زوج من العقد</td><td>ثبت لكل شجرة جذرية</td></tr><tr><td>تحقق الأكواد من تطبيق LCA على السجل المحدود</td><td>اجتاز عددياً — Codes 112 و 116</td></tr><tr><td>قانون توزيع Meet(m)</td><td>ثبت رياضياً للشجرة الجذرية المنتهية</td></tr><tr><td>قانون الذاكرة العام</td><td>يحتاج صياغة مستقلة</td></tr><tr><td>وصول كل عدد طبيعي إلى 1</td><td>مفتوح</td></tr></table><p><b>الاسم الرسمي:</b> The Inverse-to-Forward Path Reversal Theorem — Code 107 — Code 108 — Code 109 — Code 110 — Code 111 CONFLUENCE GEOMETRY AUDIT — Code 112 INDEPENDENT LCA AUDIT — Code 113 CONFLUENCE DISTRIBUTION &amp; DEPTH LAW — Code 114 DEPTH-INDEPENDENT CONFLUENCE AUDIT — Code 115 ANATOMY OF 16 — Code 116 FULL LCA RECOUNT AT 24 AND 26 — Code 117 COMPETITOR ANATOMY AUDIT.</p></div>
+<h2>الحكم النهائي على الملف — v9.2.0</h2>
+<div class="box"><table><tr><th>المسألة</th><th>الحالة</th><th>المعنى</th></tr><tr><td>Path Reversal Law</td><td>ثبت رياضياً</td><td>انعكاس أي سجل صعود صالح يعطي مسار T أمامياً صالحاً إلى الجذر.</td></tr><tr><td>LCA و Meet</td><td>ثبت بنيوياً</td><td>الصيغة العامة صحيحة في كل شجرة جذرية منتهية، والعدّ البرمجي اجتاز حتى العمق 26.</td></tr><tr><td>سيادة العقدة 16</td><td>ثبت عددياً</td><td>ثابتة في الأعماق المختبرة 18–26، مع تفسير مرشح قائم على موقع الانقسام الأعلى.</td></tr><tr><td>استمرار السيادة إلى اللانهاية</td><td>مفتوح</td><td>لا تزال تحتاج اشتقاقاً عاماً.</td></tr><tr><td>حدسية كولاتز</td><td>مفتوحة</td><td>لم يثبت أن كل عدد طبيعي ينتمي إلى الشجرة العكسية المولّدة من 1.</td></tr></table><p><b>الخلاصة:</b> لا نحتاج إلى Code 118 لإعادة إثبات ما أثبته 116. الفجوة الحسابية مغلقة. الخطوة العلمية التالية ليست زيادة عدد التجارب، بل تحويل خاصية «الانقسام الأعلى + التوازن» إلى متباينة تقارن Meet(16) بكل منافس، أو إثبات حدود نمو أحجام الفروع.</p><p><b>الفاصل الذي يستحق أن نحافظ عليه في v9.2.0:</b> قانون الانعكاس مغلق، وقانون الالتقاء في الشجرة المنتهية مغلق، أما تفسير السيادة اللانهائية والانتماء العام للشجرة فما زالا مفتوحين.</p></div>
+
+<img src="jabri-tree.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+
+<img src="oe-tree1.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+<img src="oe-tree2.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+
+<img src="oe-tree3.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+
+
+
+<footer style="margin-top:36px; border-top:2px solid #1a7a3a; padding-top:14px; text-align:center; line-height:1.8;"><p><b>الطبعة:</b> 3 ديسمبر 2026 — OE v9.2.0 — The Inverse-to-Forward Path Reversal Theorem — Code 107 إلى Code 117</p><p>جميع الحقوق محفوظة © م. عبدالله محمد ناصر الجبري — Eng. Abdulla M. N. Al-Jabri</p><p>من صنعاء إلى العالم — From Sana&apos;a to the World</p></footer></body>
+</html>

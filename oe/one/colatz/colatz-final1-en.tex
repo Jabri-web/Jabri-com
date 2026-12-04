@@ -1,0 +1,588 @@
+% colatz-general5-en.tex
+% Compile with: pdflatex colatz-general5-en.tex (or xelatex)
+% OE Version: v9.2.0 - Replaces v9.1.0
+% Def. 0.0 - S compressed, S(n) always odd
+% Repo Release: jabri62018.github.io v9.2.0
+% Zenodo v9.1.0: 10.5281/zenodo.24733787 - archive
+% Old archive kept: 10.5281/zenodo.24729703 - v9.0.0
+% DOI for v9.2.0: to be minted on Zenodo deposit
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{margin=2.2cm,headheight=14pt,footskip=34pt}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\definecolor{myblue}{RGB}{234,241,248}
+\definecolor{mygreen}{RGB}{238,247,240}
+\definecolor{gold}{HTML}{B48A00}
+\newtcolorbox{notebox}{colback=myblue,colframe=blue!40!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm}
+\newtcolorbox{okbox}{colback=mygreen,colframe=green!50!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm}
+\lstset{
+  basicstyle=\color{white}\ttfamily\small,
+  backgroundcolor=\color{black!90},
+  breaklines=true,
+  frame=single,
+  language=Python,
+  showstringspaces=false,
+  keywordstyle=\color{cyan},
+  commentstyle=\color{gray},
+  stringstyle=\color{yellow}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Odd-Even --- OE | v9.2.0}
+\fancyhead[R]{\small Abdulla Mohammed Nasser Al-Jabri}
+\fancyfoot[C]{\small Sana'a - Yemen | jabri-com.vercel.app | Page \thepage\ of \pageref{LastPage} \\ \tiny Release: \href{https://github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.2.0}{github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.2.0} \\ \tiny Repo: \href{https://github.com/Jabri-web/jabri62018.github.io}{github.com/Jabri-web/jabri62018.github.io} | Zenodo v9.1.0: \href{https://zenodo.org/records/24733787}{zenodo.org/records/24733787} | DOI v9.1.0: \href{https://doi.org/10.5281/zenodo.24733787}{doi.org/10.5281/zenodo.24733787}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\title{The Hierarchical Structure of the Inverse Collatz Tree\\[2mm]
+\large Basins, Meeting Pairs, and Lower Bounds for Basin Size\\[4pt]
+\normalsize Root General - Collatz Basin Structure - OE v9.2.0}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri\\ Independent Researcher\\ Sana'a - Republic of Yemen\\ Email: jabri62018@gmail.com\\ ORCID: 0009-0003-3319-3822\\ Website: jabri-com.vercel.app\\ OE Version: v9.2.0 --- Def. 0.0}
+\date{Version 9.2.0 - 3 December 2026 - Replaces v9.1.0}
+\begin{document}
+\maketitle
+\begin{center}
+\begin{tabular}{ll}
+ID: & colatz-general5 \\
+Reference file: & /oe/one/colatz/colatz-general5.html \\
+Status: & Final approved version - PAPER READY \\
+Reproduction: & reproduce\_all.py - ALL PASSED \\
+Runtime: & Python 3.13.18 \\
+Product1: & Colatz-product1.ipynb - ALL PASSED \\
+Product2: & Colatz-product2.ipynb - ALL PASSED \\
+\end{tabular}
+\end{center}
+\noindent\textbf{Keywords:} Collatz, Inverse Tree, Basin of 5, Quadratic Bound, Meeting Pairs, OE Theory.
+\section{Introduction}
+This document studies the inverse tree of the classical Collatz map. We do not claim here a proof of the Collatz conjecture, and we do not claim that every number reaches 1. What we study is the structure of the tree itself: how its basins grow, how they branch, and what is the exact difference between the basin of 5 and the basin of 40.
+\section{Research Problem}
+The two central questions are:
+\begin{enumerate}
+\item What is a lower bound for the size of the basin of 5 at depth $D$?
+\item What is the exact difference $s_D(5) - s_D(40)$, and what is the limit of the ratio $s_D(40)/s_D(5)$?
+\end{enumerate}
+\section{Abstract}
+This document studies the inverse tree of the classical Collatz map, focusing on the basins of nodes 5, 16, and 40, on the growth of depth-bounded basin sizes, and on the number of path pairs whose lowest meeting point is a given node. It collects the structural results and the numerical verification associated with Codes Code107 to Code130.
+The main constructive result contains four infinite families of disjoint chains inside the basin of 5, yielding quadratic lower bounds for the basin size at depth $D$, in the form $s_D(5) \ge D^2 - O(D)$. Code123 proves the difference identity between the basins of 5 and 40, and Code130 closes this identity as a set equality for all elements, and proves the limit of the ratio between the two basins.
+\begin{okbox}
+\textbf{Documented reproduction:} reproduce\_all.py was run in two Colab files: Product1 and Product2. The result in both was: ALL PASSED.
+\end{okbox}
+\section{Hypotheses and Limits of the Study}
+\begin{itemize}
+\item We do not claim a proof of the Collatz conjecture.
+\item We do not claim that the true growth of the basin of 5 is quadratic; we prove a quadratic lower bound only. The true growth is exponential.
+\item We do not claim a general limit for the ratio $M(16)/M(40)$, nor that 16 stays first at every depth. Both are open.
+\item All Code118 results are numerical, limited to depths 18 to 32.
+\end{itemize}
+\section{Methodology}
+The methodology has three parts:
+\begin{enumerate}
+\item \textbf{Inverse construction:} From root 1 by the predecessor rule $2y$ and $(y-1)/3$.
+\item \textbf{Algebraic proof:} Independence of families via the odd part $\text{odd}(a)$.
+\item \textbf{Numerical verification:} Codes verify the implementation; they do not replace the proof.
+\end{enumerate}
+\section{Definitions and Conventions}
+\subsection{Forward Collatz map}
+\[
+T(n) = \begin{cases}
+n/2 & \text{ if } n \text{ is even} \\
+3n+1 & \text{ if } n \text{ is odd}
+\end{cases}
+\]
+The map is defined on positive integers. The inverse tree is built from root 1, where node $x$ is a child of node $y$ if and only if $T(x)=y$.
+\subsection{Inverse predecessors}
+For every positive node $y$ there is always the even predecessor $2y$. There is an additional positive odd predecessor if and only if $y \equiv 4 \pmod 6$, and then it is:
+\[
+x = (y-1)/3.
+\]
+The congruence condition guarantees that $x$ is an odd integer; we also require $x \ge 1$.
+\subsection{Depth and bounded basin}
+The depth of a node is the number of edges on its unique path to root 1. For a positive integer $D$, let $T_D$ denote the tree truncated at depth $D$. The basin of node $m$ in this tree is the set of $m$ and all its inverse descendants, within $T_D$. Its size is denoted $s_D(m)$.
+In this document, unless stated otherwise, $s_D(m)$ denotes the number of nodes in the basin truncated at the global depth $D$, not a subtree whose depth was locally reset at $m$.
+\subsection{Reference node depths}
+The depths used in the reconciliation lemma are: $\text{depth}(5)=5$, $\text{depth}(3)=7$, $\text{depth}(40)=8$. Therefore the difference identity $s_D(5)-s_D(40)=D-3$ is defined for all $D \ge 8$, because node 40 does not exist in the tree at $D=7$. The formula $s_D(3)=D-6$ alone starts at $D \ge 7$.
+\subsection{Tree structure}
+Since $T$ is a function, every positive node has one forward parent. Therefore the inverse tree, after removing node duplication, is a rooted tree; the same node may not be recorded under two different parents.
+\subsection{Odd part}
+The odd part $\text{odd}(n)$ is $n$ after removing all factors of 2. It is the decisive invariant in the proof of independence of the four families. The correct formula is $\text{odd}(a \cdot 4^t)=\text{odd}(a)$, not $a$ itself, because $a$ may be even, as in $a=40$ where $\text{odd}(40)=5$.
+\section{Preliminary Basis: Code107 to Code116}
+These codes are the basis on which Code118 was built. They prove reversal, the memory law, LCA uniqueness, and agreement of the Meet formula with direct counting. All were reproduced in file Colatz-product1.ipynb.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Code & Result & Status \\
+\midrule
+Code107 & Reversal check for path 21 & Reproduced \\
+Code108 & 47 nodes at depth 12 & Reproduced \\
+Code109 & Memory law: Sig 21 = EEEEEEO & Reproduced \\
+Code110 & Depth 22: 546 nodes, first meeting of 18 and 19 is 22 & Reproduced \\
+Code111 & 148785 pairs, 0 violations, Meet(16)=73681 & Reproduced \\
+Code112 & Independent LCA = first meeting, 433 meeting nodes & Reindented only \\
+Code113 & Meet formula = direct count & Reproduced \\
+Code114 & 16 stays first at depths 18, 20, 22, 24, 26 & Reproduced \\
+Code115 & Anatomy of 16: Cross is 98.10\% to 99.71\% & Reproduced \\
+Code116 & Full LCA count at 24 and 26 & Reproduced \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Preliminary reproduction notes:} Code112 was reindented only, because the pasted version had lost indentation. Code116 contained an unused dead function which was removed. Code115 contained a dummy total line with if False which was removed.
+\textbf{Code35-B:} A separate generic OE tree, not Collatz, with leaves A2, B1, C2, D2, and $M^* = \{N3, Q2, Q1\}$. It was reproduced as is, and must not be mixed with the Collatz tree in this document.
+\textbf{Code35-B print-order note:} In Colab output, the order of $V_{out}$ appeared once as A1, C1, D1, B1, and once as B1, A1, D1, C1. This is only a tie-order difference at equal depth. The set itself, and the values $R$, $k$, $S$, $ok$ are exactly the same.
+\section{Code118 - Meeting Pairs and Balance Structure}
+\subsection{Definition of meeting pairs}
+Let $m$ be a node with two inverse children, and let the basin sizes under those two children be $a$ and $b$. The number of unordered pairs of nodes whose lowest meeting point is $m$, allowing one of the pair to be $m$ itself, is:
+\[
+M(m) = ab + a + b = (a+1)(b+1)-1.
+\]
+The term $ab$ counts pairs whose elements lie in different branches. The terms $a$ and $b$ count pairs consisting of $m$ and one node from one branch. Pairs of nodes inside the same branch are not counted in $M(m)$, because their lowest meeting point lies below $m$.
+\subsection{Balance efficiency}
+If the basin size at $m$ is $s(m)=1+a+b$, the efficiency quantity used in Code118 is:
+\[
+\text{eff}(m) = ab / (1+a+b)^2.
+\]
+This quantity does not exceed $1/4$, because $ab \le ((a+b)/2)^2 \le (1+a+b)^2/4$.
+\subsection{Comparison quantities}
+\[
+R_D = M_D(16)/M_D(40)
+\]
+\[
+B_D(16) = s_D(32)/s_D(5), \quad B_D(40) = s_D(80)/s_D(13).
+\]
+$B_D$ measures how close the two branch sizes are at each of 16 and 40. It must not be confused with $\text{eff}$; they are different measures.
+\subsection{Reported numerical results}
+\begin{center}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$D$ & $N$ & $M(16)$ & $M(40)$ & $M(16)/M(40)$ & Rank 16 & Share 16 & $\text{eff}(16)$ & $\text{eff}(40)$ \\
+\midrule
+18 & 212 & 10913 & 2079 & 5.249 & 1 & 48.79\% & 0.2475 & 0.2402 \\
+20 & 342 & 28709 & 6071 & 4.729 & 1 & 49.23\% & 0.2483 & 0.2431 \\
+22 & 546 & 73681 & 16444 & 4.481 & 1 & 49.52\% & 0.2490 & 0.2451 \\
+24 & 868 & 186983 & 43615 & 4.287 & 1 & 49.69\% & 0.2493 & 0.2461 \\
+26 & 1382 & 475169 & 115124 & 4.127 & 1 & 49.79\% & 0.2495 & 0.2468 \\
+28 & 2208 & 1214999 & 299583 & 4.056 & 1 & 49.87\% & 0.2497 & 0.2471 \\
+30 & 3518 & 3087545 & 773127 & 3.994 & 1 & 49.91\% & 0.2498 & 0.2476 \\
+32 & 5618 & 7879085 & 1992899 & 3.954 & 1 & 49.94\% & 0.2498 & 0.2481 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$D$ & $s(32)$ & $s(5)$ & $s(80)$ & $s(13)$ & Balance 16 & Balance 40 \\
+\midrule
+26 & 673 & 704 & 374 & 306 & 95.6\% & 81.8\% \\
+28 & 1079 & 1124 & 603 & 495 & 96.0\% & 82.1\% \\
+30 & 1721 & 1792 & 963 & 801 & 96.0\% & 83.2\% \\
+32 & 2752 & 2861 & 1532 & 1299 & 96.2\% & 84.8\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Permitted reading}
+\begin{itemize}
+\item In the eight displayed depths, node 16 ranked first by $M$ value.
+\item The ratio $M(16)/M(40)$ decreased in the test points from 5.249 to 3.954.
+\item The branch-balance measure at 16 was closer to 1 than its counterpart at 40 in the displayed values.
+\end{itemize}
+\subsection{Relation between nodes 5, 16, 40}
+\[
+40 - 20 - 10 - 5 - 16 - 8 - 4 - 2 - 1
+\]
+The arrow here follows the forward map $T$. In the inverse tree the relation is reversed: 16 lies above 5 toward the parent, while 40 lies inside the basin of 5.
+\section{Code121 - Unboundedness of the Basin of 5}
+\subsection{Infinite family}
+For every integer $k \ge 0$, define:
+\[
+n_k = 5 \cdot 2^k.
+\]
+Since $n_k$ is even for every $k \ge 1$, applying $T$ by division by 2 $k$ times gives:
+\[
+T^k(5 \cdot 2^k) = 5.
+\]
+The numbers $n_k$ are pairwise distinct. Hence the basin of 5 contains infinitely many nodes.
+\subsection{Linear lower bound}
+The depth of 5 in the rooted tree is 5, and the depth of $5 \cdot 2^k$ is $5+k$. Therefore, for every $D \ge 5$:
+\[
+s_D(5) \ge D-4.
+\]
+It follows directly:
+\[
+\lim s_D(5) = \infty \text{ as } D \to \infty.
+\]
+\subsection{Reported numerical data}
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$D$ & $s_D(5)$ & $D-4$ & $s_D(5)/D$ \\
+\midrule
+18 & 106 & 14 & 5.9 \\
+20 & 173 & 16 & 8.7 \\
+24 & 440 & 20 & 18.3 \\
+28 & 1124 & 24 & 40.1 \\
+32 & 2861 & 28 & 89.4 \\
+36 & 7303 & 32 & 202.9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\section{Code122-B - Quadratic Lower Bound for the Basin of 5}
+\textbf{Research title:} Quadratic Lower Bound for the Basin of 5 - Constructive Disjoint-Family Proof.
+\textbf{Status:} Constructive proof of the lower bound, with supporting numerical verification.
+\subsection{Family construction}
+For every integer $t \ge 0$, define:
+\[
+A_t = 40 \cdot 4^t, \quad P_t = (A_t - 1)/3.
+\]
+The number $A_t$ is even, and $P_t$ is a positive odd number. Moreover:
+\[
+T(P_t) = 3P_t + 1 = A_t.
+\]
+Since $A_t = 40 \cdot 2^{2t}$, applying division by 2 $2t$ times reaches 40, then:
+\[
+P_t - A_t - \dots - 40 - 20 - 10 - 5.
+\]
+Hence $P_t$ lies in the basin of 5, and its depth is:
+\[
+\text{depth}(P_t) = 9 + 2t.
+\]
+For each $t$, define the chain:
+\[
+C_t = \{ P_t \cdot 2^s : s \ge 0 \}.
+\]
+Every element of $C_t$ belongs to the basin of 5, and its depth is $9+2t+s$.
+\subsection{Proof of chain disjointness}
+Suppose:
+\[
+P_t \cdot 2^s = P_u \cdot 2^v.
+\]
+Since $P_t$ and $P_u$ are odd, unique decomposition into odd part and power of 2 gives $s=v$ and then $P_t=P_u$. From the definition of $P_t$ we get $40 \cdot 4^t = 40 \cdot 4^u$, hence $t=u$. Therefore the map $(t,s) \mapsto P_t \cdot 2^s$ is injective, and the chains $C_t$ are pairwise disjoint.
+\subsection{Derivation of the lower bound}
+For node $P_t \cdot 2^s$ to lie within depth $D$, we need:
+\[
+9 + 2t + s \le D.
+\]
+Define:
+\[
+q = \lfloor (D-9)/2 \rfloor.
+\]
+For each $t$ from 0 to $q$, there are exactly $D-8-2t$ admissible choices for $s$. Since the families are disjoint, the sum of these numbers gives a lower bound for the basin size:
+\[
+L_D = \sum_{t=0}^{q} (D-8-2t) = (q+1)(D-8-q).
+\]
+Hence:
+\[
+s_D(5) \ge L_D = D^2/4 + O(D) \text{ as } D \to \infty.
+\]
+The precise formulation is that $L_D$ is an explicit lower bound, not an equality for the basin size itself.
+\subsection{Reported numerical verification}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$D$ & $q$ & $L_D$ & Counted family elements & $s_D(5)$ \\
+\midrule
+18 & 4 & 30 & 30 & 106 \\
+24 & 7 & 72 & 72 & 440 \\
+32 & 11 & 156 & 156 & 2861 \\
+36 & 13 & 210 & 210 & 7303 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Reconciliation Lemma Code123 - Difference Identity}
+The path from 5 to 40 in the inverse tree is $5-10-20-40$. The branchings on this path are:
+\[
+\text{children}(5)=[10], \quad \text{children}(20)=[40], \quad \text{children}(10)=[20,3].
+\]
+Node 10 has an additional side branch, namely 3. This branch does not enter the basin of 40. Therefore the decomposition of the difference, for every $D \ge 8$, is a set equality:
+\[
+B_D(5) \setminus B_D(40) = \{5,10,20\} \sqcup B_D(3).
+\]
+With explicit disjointness conditions: $B_D(40) \subset B_D(5)$, and $B_D(3) \cap B_D(40) = \emptyset$, and $\{5,10,20\} \cap B_D(3) = \emptyset$, and $\{5,10,20\} \cap B_D(40) = \emptyset$.
+\textbf{The side branch at 10 is not a drawing detail; it is exactly the source of the term $D-3$, and from it comes the reconciliation between the two basin sizes.}
+The basin of 3 is a chain without branching, because every node in it is a multiple of 3, so its residue mod 6 is 0 or 3, never 4, so no odd branch appears. The depth of 3 is 7, and its basin is exactly $B_D(3) = \{3 \cdot 2^k : 0 \le k \le D-7\}$, hence:
+\[
+s_D(3) = D-6, \quad D \ge 7.
+\]
+Taking sizes, for every $D \ge 8$:
+\[
+s_D(5) - s_D(40) = 3 + s_D(3) = 3 + (D-6) = D-3.
+\]
+This is a structural identity for every $D \ge 8$, not merely a numerical coincidence. The old formula difference equals 3 came from omitting branch 3, and was deleted permanently.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$D$ & $s_D(3)$ & $s_D(5)-s_D(40)$ & $s_D(40)/s_D(5)$ \\
+\midrule
+18 & 12 & 15 & 0.858491 \\
+24 & 18 & 21 & 0.952273 \\
+32 & 26 & 29 & 0.989864 \\
+36 & 30 & 33 & 0.995481 \\
+50 & 44 & 47 & 0.999757 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Limit Result from the Quadratic Bound and the Difference Identity}
+Since $L_D = D^2/4 + O(D)$, we have:
+\[
+(D-3)/s_D(5) \le (D-3)/L_D \to 0.
+\]
+Using the Code123 identity proved, $s_D(5)=s_D(40)+D-3$, we get:
+\[
+s_D(40)/s_D(5) = 1 - (D-3)/s_D(5) \to 1.
+\]
+Proving the limit needs the quadratic bound from Code122-B. The two basins are not equal; the difference grows linearly while the basin grows at least quadratically, so the difference becomes relatively negligible without being zero.
+\subsection{General Verification Code124}
+Code124 extends the Code123-B check from 4 depths to every depth from 8 to 50. At each depth it verifies: set decomposition as a set equality, explicit disjointness, that $B_D(3) = \{3 \cdot 2^k\}$, the difference identity $D-3$, and the bound $L_D$. Its result: \textbf{CODE124: PASSED}.
+\subsection{Quadratic Bound with Four Families - Frozen Theorem 129}
+\textbf{Title:} Four-Family Quadratic Lower Bound - Frozen Theorem 129.
+\textbf{Codes:} Code125, Code126-B, Code127, Code128, Code129.
+General construction: for every seed $a$ satisfying $a \equiv 1 \pmod 3$ and $a \cdot 4^t \equiv 4 \pmod 6$, define:
+\[
+Q_a(t) = (a \cdot 4^t - 1)/3.
+\]
+\textbf{Range:} For $a=40$: $t \ge 0$. For odd $a$: $t \ge 1$, because $t=0$ gives an even number.
+\textbf{Path:} $Q_a(t) - a \cdot 4^t - a - 5$, after $2t$ divisions by 2 then the seed path to 5.
+\textbf{Depth:} $d(Q_a(t)) = d(a) + 1 + 2t$.
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+Family & Seed $a$ & $\text{odd}(a)$ & $d(a)$ & $Q_a(t)$ & $d(Q_a(t))$ & Code \\
+\midrule
+First & 40 & 5 & 8 & $(40 \cdot 4^t-1)/3$ & $9+2t$ & Code125 \\
+Second & 13 & 13 & 9 & $(13 \cdot 4^t-1)/3$ & $10+2t$ & Code126-B \\
+Third & 37 & 37 & 21 & $(37 \cdot 4^t-1)/3$ & $22+2t$ & Code127 \\
+Fourth & 61 & 61 & 19 & $(61 \cdot 4^t-1)/3$ & $20+2t$ & Code128 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Two documented corrections:}
+\begin{itemize}
+\item The family $(160 \cdot 4^t - 1)/3$ is not new, because it equals $P_{t+1}$ from the first family. It was removed in Code126-B.
+\item In Code128 a comment wrote $d(61)=29$, and the correct value from the tree itself is $d(61)=19$, because 61 reaches 5 in 14 steps and $d(5)=5$. The code itself used the correct value.
+\end{itemize}
+\subsubsection{Algebraic Independence Proof - Code129}
+If two elements from two chains are equal:
+\[
+Q_a(t) \cdot 2^s = Q_b(u) \cdot 2^r
+\]
+Since $Q_a(t)$ and $Q_b(u)$ are odd, the odd part gives $Q_a(t)=Q_b(u)$, hence:
+\[
+a \cdot 4^t = b \cdot 4^u
+\]
+Taking the odd part, because $4^t$ and $4^u$ are powers of 2:
+\[
+\text{odd}(a) = \text{odd}(b)
+\]
+But the odd parts $\{5,13,37,61\}$ are pairwise distinct. Hence the four families and their doubling chains are completely disjoint.
+The invariant is $\text{odd}(a)$, not $a$ itself. Example: $\text{odd}(40)=\text{odd}(10)=5$, so the families from 40 and 10 are not independent. Any new seed must have a new odd part.
+\subsubsection{Frozen Bound}
+For each family, the sum of doubling-chain lengths is:
+\[
+L_a = \sum_t (D - d(Q_a(t)) + 1) = D^2/4 - O(D).
+\]
+By algebraic independence, the four sums are disjoint, so:
+\[
+s_D(5) \ge L_1 + L_2 + L_3 + L_4 = D^2 - O(D).
+\]
+\[
+\liminf s_D(5)/D^2 \ge 1 \text{ as } D \to \infty.
+\]
+\subsubsection{Exact Sum Formulas}
+\[
+L_1 = (q_1+1)(D-8-q_1), \quad q_1 = \lfloor (D-9)/2 \rfloor.
+\]
+\[
+L_2 = q_2(D-10-q_2), \quad q_2 = \lfloor (D-10)/2 \rfloor.
+\]
+\[
+L_3 = q_3(D-22-q_3), \quad q_3 = \lfloor (D-22)/2 \rfloor.
+\]
+\[
+L_4 = \sum_t (D-19-2t), \text{ with } 20+2t \le D.
+\]
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$D$ & $L1$ & $L2$ & $L3$ & $L4$ & $L_{total}$ & $s_D(5)$ & $L_{total}/D^2$ \\
+\midrule
+32 & 156 & 121 & 25 & 36 & 338 & 2861 & 0.3301 \\
+36 & 210 & 169 & 49 & 64 & 492 & 7303 & 0.3796 \\
+50 & 462 & 400 & 196 & 225 & 1283 & 193160 & 0.5132 \\
+60 & 702 & 625 & 361 & 400 & 2088 & 2007096 & 0.5800 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Final Audit Code130 - Code123 Identity and Ratio}
+\textbf{Status:} CLOSING AUDIT: PASSED - PAPER READY. The independence of the four families is not reopened.
+The structure verified by Code130 is:
+\[
+\text{children}(5)=[10], \quad \text{children}(10)=[20,3], \quad \text{children}(20)=[40].
+\]
+From it, by tree decomposition, for every $D \ge 8$, set equality:
+\[
+B_D(5) \setminus B_D(40) = \{5,10,20\} \sqcup B_D(3).
+\]
+This is a set equality for all elements, not a sample.
+\textbf{Induction for the $B_3$ chain:} $3 \pmod 6 = 3$, so there is no odd predecessor for 3. And for every $k \ge 1$: $3 \cdot 2^k \equiv 0 \pmod 6$, so there is no odd predecessor for any of its elements. Hence by induction:
+\[
+B_D(3) = \{3 \cdot 2^k : 0 \le k \le D-7\}, \quad |B_D(3)| = D-6, \text{ for } D \ge 7.
+\]
+Hence the Code123 identity, for every $D \ge 8$:
+\[
+s_D(5) - s_D(40) = 3 + (D-6) = D-3.
+\]
+\textbf{Ratio:} The ratio is not proved by the bound alone, nor by the identity alone. It needs both together: the identity gives numerator $D-3$, and the Code129 bound gives denominator $D^2 - O(D)$.
+\[
+1 - s_D(40)/s_D(5) = (D-3)/s_D(5) \le (D-3)/(D^2 - O(D)) \to 0.
+\]
+\[
+\lim s_D(40)/s_D(5) = 1 \text{ as } D \to \infty.
+\]
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$D$ & $s_D(5)$ & $s_D(40)$ & $s_D(5)-s_D(40)$ & $1 - s_D(40)/s_D(5)$ \\
+\midrule
+18 & 106 & 91 & 15 & 0.141509 \\
+24 & 440 & 419 & 21 & 0.047727 \\
+32 & 2861 & 2832 & 29 & 0.010136 \\
+36 & 7303 & 7270 & 33 & 0.004519 \\
+50 & 193160 & 193113 & 47 & 0.000243 \\
+60 & 2007096 & 2007039 & 57 & 0.000028 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Implementation note Code130 FIXED:} The original version built the tree 6 times up to $D=60$. The corrected version builds the tree once up to 60, then computes each $D$ by filtering from the same tree. The logic is the same, and the results match the table above. The correct value at $D=36$ is 0.004519, because $33/7303 = 0.0045186909$.
+\section{Tree Construction Algorithm and Verification}
+The following algorithm is the programmatic core taken from Code118. It builds the inverse tree up to a given depth, verifies the parent relation, then computes basin sizes from the leaves upward.
+\begin{lstlisting}
+from collections import deque
+def T(n):
+    return n // 2 if n % 2 == 0 else 3*n + 1
+def build_tree(max_depth):
+    MEMORY = {1: {"parent": None, "depth": 0, "H": [1]}}
+    queue = deque([1])
+    children_map = {1: []}
+    while queue:
+        y = queue.popleft()
+        if MEMORY[y]["depth"] >= max_depth:
+            continue
+        children = [2*y]
+        if y % 6 == 4:
+            p = (y - 1) // 3
+            if p >= 1 and p % 2 == 1:
+                children.append(p)
+        for child in children:
+            if child <= 1:
+                continue
+            assert T(child) == y
+            if child not in MEMORY:
+                MEMORY[child] = {"parent": y, "depth": MEMORY[y]["depth"] + 1, "H": MEMORY[y]["H"] + [child]}
+                children_map[y].append(child)
+                children_map[child] = []
+                queue.append(child)
+            else:
+                assert MEMORY[child]["parent"] == y
+    subtree_size = {}
+    for n in sorted(MEMORY, key=lambda x: -MEMORY[x]["depth"]):
+        s = 1
+        for c in children_map[n]:
+            s += subtree_size[c]
+        subtree_size[n] = s
+    return MEMORY, children_map, subtree_size
+def meet_of(m, children_map, subtree_size):
+    cs = [subtree_size[c] for c in children_map[m]]
+    if len(cs) < 2:
+        return 0
+    return cs[0]*cs[1] + cs[0] + cs[1]
+def efficiency(m, children_map, subtree_size):
+    cs = [subtree_size[c] for c in children_map[m]]
+    if len(cs) < 2:
+        return 0
+    s = subtree_size[m]
+    return (cs[0]*cs[1]) / (s*s)
+\end{lstlisting}
+\subsection{What the code proves}
+\begin{itemize}
+\item Verification $T(\text{child})=y$ proves the correctness of every generated edge with respect to the forward map.
+\item Parent checking on node repetition detects a conflict in the tree structure, and does not replace a completeness test for generation.
+\item Computing subtree\_size gives basin sizes inside the finite tree actually built.
+\item The functions meet\_of and efficiency compute the quantities defined in Section 2, and do not prove their behaviour at unbounded depths.
+\end{itemize}
+\begin{okbox}
+\textbf{Final reproduction log:} Product1: REPRODUCTION 107-116 + 35-B: ALL PASSED. Product2: REPRODUCTION 128-130: ALL PASSED. Result of Code123-B at $D = 18, 24, 32, 36$ is: RECONCILIATION LEMMA: PASSED. Result of Code124 at every $D$ from 8 to 50 is: CODE124: PASSED. Result of Code130 at $D = 18, 24, 32, 36, 50, 60$ is: CLOSING AUDIT: PASSED - PAPER READY.
+\end{okbox}
+\section{Claim Log and Scientific Status}
+\begin{center}
+\begin{longtable}{p{4.5cm}p{5cm}p{4cm}}
+\toprule
+Claim & Basis & Status \\
+\midrule
+\endhead
+Existence of even predecessor $2y$ & Definition of $T$ & Proved directly \\
+Condition for odd predecessor $y \equiv 4 \pmod 6$ & Solving $3x+1=y$ & Proved directly \\
+Basin of 5 is unbounded & Family $5 \cdot 2^k$ & Proved constructively \\
+$s_D(5) \ge D-4$ & Counting chain $5 \cdot 2^k$ & Proved constructively \\
+$s_D(5) \ge L_D = D^2/4+O(D)$ & Disjoint family $P_t \cdot 2^s$ & Proved constructively \\
+Count matches $L_D$ & Code122-B & Reported numerical verification \\
+16 ranks first & Code118, depths 18-32 & Limited numerical verification \\
+Convergence of $M(16)/M(40)$ to 4 & Eight numerical points & Open \\
+16 stays first at every depth & No general proof & Open \\
+Difference identity $D-3$ & Basin decomposition + $s_D(3)=D-6$ & Proved structurally \\
+Ratio $s_D(40)/s_D(5)$ to 1 & Code123 identity + quadratic bound & Proved \\
+Set decomposition check Code123-B & Set equality at $D=18,24,32,36$ & RECONCILIATION LEMMA: PASSED \\
+General verification Code124 & Set equality at every $D$ from 8 to 50 & CODE124: PASSED \\
+Second family $a=13$ independent & $\text{odd}(13)=13$ & Proved algebraically \\
+Third family $a=37$ independent & $\text{odd}(37)=37$ & Proved algebraically \\
+Fourth family $a=61$ independent & $\text{odd}(61)=61$ & Proved algebraically \\
+Independence of four families & Distinct $\{5,13,37,61\}$ & Proved algebraically - FROZEN \\
+Bound $s_D(5) \ge D^2 - O(D)$ & Sum of four families & Proved - FROZEN \\
+$\liminf s_D(5)/D^2 \ge 1$ & From four-family bound & Proved \\
+Final audit Code130 & Set equality + $B_3$ induction + identity + ratio & CLOSING AUDIT: PASSED \\
+\bottomrule
+\end{longtable}
+\end{center}
+\textbf{Figures:} Not applicable in this text version. Handwritten tree images are in the separate file colatz-tree2.html, and are not used as proof.
+\section{Discussion}
+Why is the bound only quadratic, although the true growth is exponential? Because we counted only four families, and each family gives $D^2/4$. This is enough to prove that the difference $D-3$ becomes relatively negligible, and enough to prove the limit of the ratio. We did not claim this is the full growth.
+And code does not prove. Code verifies implementation. The general proof in the previous sections is what proves for every $D$.
+\section{Open Problems and Completion Plan}
+\begin{enumerate}
+\item \textbf{Code123 - proved result, closed in Code130:} The difference identity $s_D(5)-s_D(40)=D-3$ was proved structurally for every $D \ge 8$, and Code130 closed the set decomposition, $B_3$ induction, and ratio. The original text of Code120 must be attached.
+\item \textbf{Reproduction of Code118:} Done in reproduce\_all.py, with raw data in Colatz-product1.ipynb and Colatz-product2.ipynb.
+\item \textbf{Extending the study of meeting-node ranking:} Checking additional depths while avoiding turning a numerical trend into proof intuition.
+\item \textbf{Studying the ratio $M(16)/M(40)$:} Formulating a precise hypothesis then searching for an independent derivation.
+\item \textbf{General balance analysis:} Relating branch efficiency to basin-size distribution.
+\item \textbf{Possible fifth family:} Any new seed must have a new prime odd part not dividing previous seeds, otherwise we fall into the 40 versus 10 trap. This is an open direction, not part of the frozen result.
+\end{enumerate}
+\section{Conclusion}
+The constructive structure in Code121 proves that the basin of 5 is unbounded. Code122-B gives a stronger constructive proof, proving a quadratic lower bound for basin size through an infinite family of disjoint chains. Codes 125-129 add three independent families, raising the bound to $s_D(5) \ge D^2 - O(D)$, with $\liminf \ge 1$. Code123 proves the difference identity $s_D(5)-s_D(40)=D-3$ by basin decomposition for every $D \ge 8$, and together they prove the limit of the ratio $s_D(40)/s_D(5) \to 1$, and Code130 closes this path with set equality and induction on the $B_3$ chain.
+The verification record Code123-B confirms this decomposition as a set equality at the tested depths, Code124 extends it to every depth from 8 to 50, and Code130 closes it at depths 18, 24, 32, 36, 50, 60.
+Code118 gives numerical measurements of meeting pairs and branch balance, showing the dominance of node 16 within the tested depths, without proving a general law for node ranking or a convergent limit for the meeting-pair ratio.
+\textbf{Proved sequence:} 107 - 108 - 109 - 110 - 111 - 112 - 113 - 114 - 115 - 116 - 118 - 119 - 120 - 121 - 122-B - 123 - 123-B - 124 - 125 - 126-B - 127 - 128 - 129 - 130.
+\textbf{Two frozen results:} Four-Family Quadratic Lower Bound - Frozen Theorem 129, and CLOSING AUDIT Code130 - PAPER READY.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{author2026} Al-Jabri, A. M. N. \textit{The Hierarchical Structure of the Inverse Collatz Tree - colatz-general5, OE v9.2.0.} 2026.
+\bibitem{repro} Al-Jabri, A. M. N. \textit{reproduce\_all.py, Colatz-product1.ipynb, Colatz-product2.ipynb.} ALL PASSED, Python 3.13.18.
+\bibitem{root920} Al-Jabri, A. M. N. \textit{Al-Jabri's Odd-Even Number Theory --- OE v9.2.0. Root General - The Leaf-to-Barrier Theorem + Basin Receiver Theorem.} Replaces v9.1.0. DOI for v9.2.0 to be minted on Zenodo deposit.
+\bibitem{github-v910} Al-Jabri, A. M. N. \textit{Al-Jabri Odd-Even Number Theory --- OE v9.1.0.} GitHub Release v9.1.0, jabri62018.github.io. \href{https://github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}{github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.1.0}
+\bibitem{github-repo} Al-Jabri, A. M. N. \textit{Al-Jabri Odd-Even Number Theory.} GitHub Repository. \href{https://github.com/Jabri-web/jabri62018.github.io}{github.com/Jabri-web/jabri62018.github.io}
+\bibitem{zenodo-v910} Al-Jabri, A. M. N. \textit{Al-Jabri Odd-Even Number Theory --- OE v9.1.0.} Zenodo Record 24733787. \href{https://zenodo.org/records/24733787}{zenodo.org/records/24733787}
+\bibitem{doi-v910} Al-Jabri, A. M. N. \textit{Al-Jabri Odd-Even Number Theory --- OE v9.1.0.} DOI: \href{https://doi.org/10.5281/zenodo.24733787}{doi.org/10.5281/zenodo.24733787}
+\bibitem{zenodo-v900} Al-Jabri, A. M. N. \textit{Al-Jabri Odd-Even Number Theory --- OE v9.0.0 (Old archive kept).} DOI: \href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}
+\end{thebibliography}
+\vspace{1cm}
+\begin{center}
+\rule{0.8\textwidth}{0.4pt} \\ \small \textbf{Eng. Abdulla Mohammed Nasser Al-Jabri} \\ \small Sana'a - Republic of Yemen | jabri62018@gmail.com | ORCID: 0009-0003-3319-3822 \\ \small jabri-com.vercel.app | @jabri2025 \\ \small Sinbad Unified Theory: Z + C + A = 1 \\ \small \textcopyright\ 2026 Abdulla Mohammed Nasser Al-Jabri — All Rights Reserved \\ \small Odd-Even --- OE --- v9.2.0 --- \today
+\end{center}
+\noindent\small \textbf{Documentation and deposit data:} Version 9.2.0, 3 December 2026. Replaces v9.1.0. Deposit: https://jabri-com.vercel.app/oe/one/colatz/colatz-general5.html. Reproduction: reproduce\_all.py on Python 3.13.18. Status: Closed definitionally + experimentally on the bounded basin | General proof open.
+\end{document}

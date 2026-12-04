@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الصعود إلى الشجرة — colatz-general4</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;max-width:920px;margin:24px auto;padding:0 16px;line-height:1.95;background:#fff;color:#111}
+h1,h2,h3{line-height:1.45} code,pre{direction:ltr;text-align:left}
+pre{background:#111;color:#f2f2f2;padding:14px;overflow:auto;border-radius:10px}
+table{border-collapse:collapse;width:100%;margin:14px 0} th,td{border:1px solid #bbb;padding:8px;text-align:center}
+.note{background:#f3f7ff;border:1px solid #bcd;padding:12px;border-radius:10px}
+.warn{background:#fff7e6;border:1px solid #e6c87a;padding:12px;border-radius:10px}
+.chain{direction:ltr;text-align:center;font-size:20px;font-weight:700;margin:14px 0}
+.formula{background:#f3f7ff;border:1px solid #bcd;padding:12px;border-radius:10px;direction:ltr;text-align:left}
+.pass{color:#0a7a2f;font-weight:700}
+.open{color:#b07a00;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1px solid #bbb;border-radius:10px;padding:12px;text-align:center}
+.big{font-size:34px;font-weight:800}
+</style>
+</head>
+<body>
+<p><b>الخميس — 3 ديسمبر 2026م — صنعاء — اليمن</b></p>
+<h1>الصعود إلى الشجرة</h1>
+<p><b>الملف:</b> <code>/oe/one/colatz/colatz-general4.html</code></p>
+<p><b>القاعدة:</b> التسجيل من الآن في هذا الملف فقط. الشجرة ليست معكوسة؛ القوانين هي المعكوسة.</p>
+<p><b>التاريخ الكامل:</b> الخميس — 3 ديسمبر 2026م — صنعاء — اليمن</p>
+
+<h2>Code122-B — مراجعة التجميد: الحد التربيعي مثبت</h2>
+<p><b>العنوان المجمّد:</b></p>
+<pre>Quadratic Lower Bound for the Basin of 5 — Constructive Disjoint-Family Proof.</pre>
+<div class="note"><b>قرار المراجعة:</b> Code122-B صالح للتجميد بوصفه برهان الحد التربيعي الأدنى. والفرق المهم الآن: لم نعد نقول إن الشجرة «تبدو» أسرع من الخطّي؛ بل بنينا عائلة لا نهائية من السلاسل المنفصلة، وعددنا عقدها تحليلياً، واستخرجنا منها الحد التربيعي.</div>
+
+<h3>1. التدقيق الرياضي</h3>
+<p>العائلة:</p>
+<pre>A_t = 40 · 4^t  ,  P_t = (A_t - 1) / 3</pre>
+<pre>T(P_t) = A_t  ,  depth(P_t) = 9 + 2t</pre>
+<p>وكل سلسلة:</p>
+<pre>C_t = { P_t · 2^s : s ≥ 0 }</pre>
+<p>تقع داخل حوض 5.</p>
+<p><b>الانفصال مثبت:</b> إذا كان <code>P_t·2^s = P_u·2^v</code>، فإن فرادة التحليل إلى الجزء الفردي وقوة 2 تعطي <code>s = v</code> و <code>P_t = P_u</code> و <code>t = u</code>. إذن يمكن جمع أحجام السلاسل دون تداخل.</p>
+
+<h3>2. الحد الأدنى الدقيق</h3>
+<p>بوضع <code>q = ⌊(D - 9)/2⌋</code> نحصل على:</p>
+<pre>L_D = Σ_{t=0}^{q} (D - 8 - 2t) = (q+1)(D - 8 - q)</pre>
+<p>ومن ثم:</p>
+<pre>s_D(5) ≥ L_D
+L_D = D²/4 + O(D)</pre>
+<p>هذا هو الجزء البرهاني الأساسي، ولا يعتمد على نتائج التشغيل.</p>
+
+<h3>3. مطابقة المخرجات</h3>
+<table>
+<tr><th>D</th><th>L_D</th><th>counted</th><th>s_D(5)</th></tr>
+<tr><td>18</td><td>30</td><td>30</td><td>106</td></tr>
+<tr><td>24</td><td>72</td><td>72</td><td>440</td></tr>
+<tr><td>32</td><td>156</td><td>156</td><td>2861</td></tr>
+<tr><td>36</td><td>210</td><td>210</td><td>7303</td></tr>
+</table>
+<p>النتائج متطابقة مع الصيغة النظرية في جميع الأعماق المختبرة.</p>
+
+<h3>4. النتيجة الحدّية — مع شرطها</h3>
+<p>من الحد التربيعي:</p>
+<pre>0 ≤ (D-3)/s_D(5) ≤ (D-3)/L_D ~ 4/D → 0</pre>
+<p>ومن هوية Code120:</p>
+<pre>s_D(5) = s_D(40) + D - 3</pre>
+<p>ينتج:</p>
+<pre>lim_{D → ∞} s_D(40)/s_D(5) = 1</pre>
+<p><b>الشرط:</b> هذه النتيجة الحدّية تعتمد على إثبات هوية Code120، وليس على Code122-B وحده. والشرط في تعليق الكود صحيح منهجياً.</p>
+
+<h3>5. سجل التجميد — Code122-B</h3>
+<table>
+<tr><th>البند</th><th>الحالة</th></tr>
+<tr><td>بناء العائلة</td><td>ثبت</td></tr>
+<tr><td>الوصول إلى حوض 5</td><td>ثبت</td></tr>
+<tr><td>انفصال السلاسل</td><td>ثبت</td></tr>
+<tr><td>صيغة العمق</td><td>ثبت</td></tr>
+<tr><td>الحد التربيعي</td><td>ثبت</td></tr>
+<tr><td>مطابقة العدّ عند الأعماق الأربعة</td><td>تحقق عددي</td></tr>
+<tr><td>حد النسبة</td><td>ثبت بشرط هوية Code120</td></tr>
+<tr><td>تصدّر 16</td><td>مفتوح</td></tr>
+</table>
+<div class="note"><b>الخلاصة:</b> ثبت الحد التربيعي. أما سؤال 16، فلم نلمسه بعد.</div>
+
+
+<h2>Code122-B — الحد التربيعي الأدنى (مجمّد): s_D(5) ≥ L_D = D²/4 + O(D)</h2>
+<div class="note"><b>النسخة المجمّدة:</b> هذه هي نسخة Code122-B. تحل محل الصياغات السابقة من Code122، مع إبقاء التصحيحات: المعامل <code>D²/4</code> لا <code>D²/8</code>، و <code>L_D</code> صيغة حد أدنى لا مساواة لحجم الشجرة.</div>
+<p><b>العائلة:</b> <code>A_t = 40·4^t</code> ، <code>P_t = (A_t - 1)/3</code> ، <code>depth(P_t) = 9 + 2t</code></p>
+<p><b>الحقن:</b> <code>P_t·2^s = P_u·2^v ⇒ s = v</code> و <code>P_t = P_u ⇒ t = u</code> — بالتحليل الفريد إلى جزء فردي وقوة 2. السلاسل منفصلة بالبرهان، لا بـ <code>set()</code>. و <code>set()</code> في الكود تحقق حسابي داعم فقط.</p>
+<pre>q = (D - 9) // 2
+L_D = (q + 1) * (D - 8 - q)
+s_D(5) ≥ L_D = D²/4 + O(D)</pre>
+<table>
+<tr><th>D</th><th>q</th><th>L_D</th><th>counted</th><th>تطابق</th><th>s_D(5)</th><th>الفجوة الفعلية</th><th>الحد الأعلى</th><th>4/D</th></tr>
+<tr><td>18</td><td>4</td><td>30</td><td>30</td><td>نعم</td><td>106</td><td>0.141509</td><td>0.500000</td><td>0.2222</td></tr>
+<tr><td>24</td><td>7</td><td>72</td><td>72</td><td>نعم</td><td>440</td><td>0.047727</td><td>0.291667</td><td>0.1667</td></tr>
+<tr><td>32</td><td>11</td><td>156</td><td>156</td><td>نعم</td><td>2861</td><td>0.010136</td><td>0.185897</td><td>0.1250</td></tr>
+<tr><td>36</td><td>13</td><td>210</td><td>210</td><td>نعم</td><td>7303</td><td>0.004519</td><td>0.157143</td><td>0.1111</td></tr>
+</table>
+<h3>Code122-B — الكود المجمّد</h3>
+<pre># Code122-B — QUADRATIC LOWER BOUND (FROZEN)
+for D in [18, 24, 32, 36]:
+    MEMORY, children_map, subtree_size = build_tree(D)
+    s5 = subtree_size[5]
+    s40 = subtree_size[40]
+    q = (D - 9) // 2
+    L = (q + 1) * (D - 8 - q)
+    counted = set()
+    for t in range(q + 1):
+        P = (40 * (4**t) - 1) // 3
+        assert MEMORY[P]["depth"] == 9 + 2*t
+        s = 0
+        while 9 + 2*t + s <= D:
+            node = P * (2**s)
+            assert node in MEMORY
+            counted.add(node)
+            s += 1
+    assert s5 - s40 == D - 3, "Code120 identity required"
+    actual = (D - 3) / s5
+    bound = (D - 3) / L
+    print(D, q, L, len(counted), len(counted) == L, actual, bound)
+print("QUADRATIC LOWER BOUND (FROZEN): PASSED")</pre>
+<h3>الحكم النهائي — Code122-B</h3>
+<pre>s_D(5) ≥ L_D = D²/4 + O(D)   [L_D صيغة الحد الأدنى، لا s_D(5) نفسها]
+(D-3)/s_D(5) ≤ (D-3)/L_D ~ 4/D → 0
+lim_{D → ∞} s_D(40)/s_D(5) = 1   [مشروط بهوية Code120: s_D(5) = s_D(40) + D - 3]</pre>
+<div class="note"><b>الفصل المجمّد:</b> الحد التربيعي برهان بنائي؛ أما الأرقام فهي تحقق للحساب، وليست مصدر البرهان. وهوية Code120 مرجع مستقل، وتبقى ظاهرة في التوثيق.</div>
+
+
+<h2>الصيغة القانونية النهائية — Code122 المصحح: حد النسبة = 1</h2>
+<div class="warn"><b>تصحيح مجمّد:</b> معامل <code>D²/8</code> كان خاطئاً. الصحيح <code>D²/4</code>. و <code>bound</code> القديم كان يُعطي مقام 1 — لا يثبت شيئاً. هذه هي النسخة المصححة النهائية كما يجب أن تُجمّد.</div>
+<p><b>النتيجة القانونية:</b> الجزء الذي يمثله حوض 40 يقترب نسبياً من كامل حجم حوض 5 كلما زاد العمق.</p>
+<pre>lim_{D → ∞} s_D(40) / s_D(5) = 1</pre>
+<div class="warn"><b>فصل:</b> تصدّر العقدة 16 لجميع الأعماق سؤال مستقل ومفتوح؛ لا نخلطه بنتيجة النسبة هذه.</div>
+
+<h3>1. العائلة والعمق</h3>
+<pre>A_t = 40 · 4^t
+P_t = (40 · 4^t - 1) / 3
+T(P_t) = A_t
+depth(40) = 8
+depth(A_t) = 8 + 2t
+depth(P_t) = 9 + 2t</pre>
+<p>العقد كلها في حوض 5، لأن <code>P_t → A_t → ... → 40 → 20 → 10 → 5</code>. وعمق 40 يساوي 8 من المسار <code>40 → 20 → 10 → 5 → 16 → 8 → 4 → 2 → 1</code>.</p>
+
+<h3>2. برهان الحقن — انفصال السلاسل</h3>
+<p><code>counted.add(node)</code> يمنع التكرار في الكود، لكن <code>match=True</code> وحده لا يثبت أن التحويل من الزوج <code>(t,s)</code> إلى العقدة حقني لكل القيم. إثبات الانفصال الرياضي هو الذي يكمل هذه النقطة:</p>
+<pre>إذا كان P_t · 2^s = P_u · 2^v
+فإن التحليل إلى الجزء الفردي وقوة 2 يعطي:
+s = v  ،  P_t = P_u
+ومن تميز P_t:
+t = u</pre>
+<p>إذن لا يوجد تداخل بين السلاسل. والتحويل <code>(t,s) ↦ P_t·2^s</code> حقني.</p>
+
+<h3>3. العدّ القانوني</h3>
+<p>لكي تكون العقدة داخل العمق <code>D</code> يجب أن يتحقق <code>9 + 2t + s ≤ D</code>. ونضع:</p>
+<pre>q = ⌊(D - 9)/2⌋
+L_D = Σ_{t=0}^{q} (D - 8 - 2t) = (q+1)(D - 8 - q)</pre>
+<p>والصياغة الدقيقة — تصحيح صياغة الحد:</p>
+<pre>s_D(5) ≥ L_D = D²/4 + O(D)</pre>
+<p>لأن <code>L_D</code> هنا جزء من صيغة الحد الأدنى المحسوبة، وليس حداً مساوياً لحجم الشجرة.</p>
+<table>
+<tr><th>D</th><th>q</th><th>L_D</th><th>counted</th><th>s_D(5)</th><th>الهوية s5-s40=D-3</th></tr>
+<tr><td>18</td><td>4</td><td>30</td><td>30</td><td>106</td><td>متحققة</td></tr>
+<tr><td>24</td><td>7</td><td>72</td><td>72</td><td>440</td><td>متحققة</td></tr>
+<tr><td>32</td><td>11</td><td>156</td><td>156</td><td>2861</td><td>متحققة</td></tr>
+<tr><td>36</td><td>13</td><td>210</td><td>210</td><td>7303</td><td>متحققة</td></tr>
+</table>
+<p>العدّ <code>counted</code> يطابق <code>L_D</code> في كل اختبار.</p>
+
+<h3>4. الحكم الرياضي النهائي</h3>
+<pre>(D-3)/s_D(5) ≤ (D-3)/L_D ~ 4/D → 0</pre>
+<p>وبالاعتماد على هوية Code120:</p>
+<pre>s_D(5) = s_D(40) + D - 3
+lim_{D → ∞} s_D(40)/s_D(5) = 1</pre>
+
+<h3>5. سجل التجميد النهائي</h3>
+<table>
+<tr><th>الادعاء</th><th>الحالة</th></tr>
+<tr><td>بناء <code>P_t</code></td><td>ثبت</td></tr>
+<tr><td>مسارات إلى 5</td><td>ثبت</td></tr>
+<tr><td>العمق <code>depth(P_t) = 9+2t</code></td><td>ثبت</td></tr>
+<tr><td>انفصال السلاسل — الحقن</td><td>ثبت</td></tr>
+<tr><td>الحد التربيعي <code>s_D(5) ≥ L_D</code></td><td>ثبت</td></tr>
+<tr><td>تطابق العدّ عند الأعماق المختبرة</td><td>ثبت عددياً</td></tr>
+<tr><td>حد النسبة = 1</td><td>ثبت اشتقاقياً، مشروط بهوية Code120</td></tr>
+<tr><td>تصدّر 16 في كل الأعماق</td><td>مفتوح</td></tr>
+</table>
+<div class="note"><b>الحكم النهائي:</b> Code122 المصحح صالح للتجميد بوصفه برهاناً على حد تربيعي أدنى لحوض 5، مع سجل تحقق عددي داعم. والنتيجة الحدّية تعتمد على صحة هوية Code120، ولذلك تبقى هذه الإحالة ظاهرة في التوثيق.</div>
+<div class="note"><b>الفصل المهم:</b> الحد التربيعي برهان بنائي؛ أما الأرقام فهي تحقق للحساب، وليست مصدر البرهان.</div>
+
+
+<h2>المسألة</h2>
+<p>Code118 يحمل نتيجة بنيوية مهمة. والأهم أن النتيجة ليست مجرد زيادة في عدد العقد؛ إنها تكشف علاقة التوازن بين نقطتي الالتقاء 16 و40.</p>
+<p>السؤال: هل يستطيع فرع 40 أن يحقق توازناً داخلياً يقترب تدريجياً من توازن 16؟ ولماذا تنتج 16 هذا التوازن شبه الكامل بينما لا تزال 40 أقل توازناً؟</p>
+
+<h2>الأهداف</h2>
+<ul>
+<li>فصل ما أثبته الكود عما لم يثبته بعد.</li>
+<li>قياس عدد أزواج اللقاء عند 16 و40 حتى عمق 32.</li>
+<li>قياس توازن الفرعين وكفاءة التوازن.</li>
+<li>تجهيز اختبار Code119 الذي يميز بين الاحتمالات الثلاثة.</li>
+</ul>
+
+<h2>الصيغ</h2>
+<pre>T(n) = n/2 إذا كان n زوجياً، و 3n+1 إذا كان n فردياً</pre>
+<p>السابقان في الصعود: <code>2y</code> دائماً، و <code>(y-1)/3</code> إذا كان <code>y ≡ 4 (mod 6)</code> وكان السابق فردياً موجباً.</p>
+<pre>M(m) = s1*s2 + s1 + s2 = (s1+1)*(s2+1) - 1
+eff(m) = (s1*s2) / (s(m)^2)</pre>
+<p>الحد الأقصى النظري للكفاءة هو <code>0.25</code> ويتحقق عندما <code>s1 = s2</code>.</p>
+<pre>R_D = M(16) / M(40)
+B_D(16) = s(32) / s(5)
+B_D(40) = s(80) / s(13)</pre>
+
+<h2>1. النتيجة الأساسية</h2>
+<p>نتيجة عددية قوية حتى العمق 32.</p>
+<table>
+<tr><th>العمق</th><th>M16</th><th>M40</th><th>النسبة</th></tr>
+<tr><td>18</td><td>10,913</td><td>2,079</td><td>5.249</td></tr>
+<tr><td>20</td><td>28,709</td><td>6,071</td><td>4.729</td></tr>
+<tr><td>22</td><td>73,681</td><td>16,444</td><td>4.481</td></tr>
+<tr><td>24</td><td>186,983</td><td>43,615</td><td>4.287</td></tr>
+<tr><td>26</td><td>475,169</td><td>115,124</td><td>4.127</td></tr>
+<tr><td>28</td><td>1,214,999</td><td>299,583</td><td>4.056</td></tr>
+<tr><td>30</td><td>3,087,545</td><td>773,127</td><td>3.994</td></tr>
+<tr><td>32</td><td>7,879,085</td><td>1,992,899</td><td>3.954</td></tr>
+</table>
+<ul>
+<li>16 تحتفظ بالمركز الأول في جميع الأعماق.</li>
+<li>نسبة <code>M16/M40</code> تتناقص باستمرار في الاختبارات الثمانية.</li>
+<li>النسبة تقترب من 4، لكنها لم تصل إليها.</li>
+</ul>
+<p>هذا يعني أن تفوق 16 العددي يتراجع نسبياً، لكنه لم يختفِ.</p>
+
+<h2>2. اكتشاف التوازن</h2>
+<div class="two">
+<div class="card"><h3>العقدة 16</h3><div class="big">96.2%</div><p>توازن الفرعين عند العمق 32</p><p>32 = 2752</p><p>5 = 2861</p></div>
+<div class="card"><h3>العقدة 40</h3><div class="big">84.8%</div><p>توازن الفرعين عند العمق 32</p><p>80 = 1532</p><p>13 = 1299</p></div>
+</div>
+<p>العقدة 16 لا تتفوق فقط بكبر حجم الفروع، بل بامتلاك فرعين متقاربين جداً في الحجم. وهذا يفسر ارتفاع حاصل الضرب العابر: كلما اقترب حجما الفرعين من بعضهما، ارتفع حاصل الضرب عند ثبات مجموع الحجم.</p>
+
+<h2>3. ماذا تقول الشجرة؟</h2>
+<p>هناك علاقة بنيوية يجب ألا نغفلها:</p>
+<div class="chain">16 → 5 → 10 → 20 → 40</div>
+<p>هذه علاقة في اتجاه الهبوط، أي أن 40 تقع داخل حوض 16 في شجرة الصعود. وبالتالي فإن المقارنة بين 16 و40 ليست مقارنة بين عقدتين مستقلتين؛ إنهما عقدتان إحداهما داخل فرع الأخرى.</p>
+<p>وهذا يجعل السؤال أكثر إثارة: هل يستطيع فرع 40 أن يحقق توازناً داخلياً يقترب تدريجياً من توازن 16؟ الأرقام تقول إن التوازن يتحسن عند العقدتين، لكنهما لا يتحسنان بالمعدل نفسه.</p>
+
+<h2>4. التدقيق الرياضي للكود</h2>
+<ul>
+<li><code>T(child) == y</code> يتحقق من صحة علاقة الأب والابن.</li>
+<li>منع تكرار العقدة مع التحقق من الأب يمنع ازدواجية التسجيل.</li>
+<li><code>meet_of</code> يحسب أزواج العقد التي يكون التقاء مساراتها الأول عند العقدة <code>m</code>، وفق بنية الشجرة.</li>
+<li><code>efficiency</code> يقيس حاصل ضرب حجمي الفرعين نسبةً إلى مربع حجم الشجرة الفرعية.</li>
+</ul>
+<div class="warn">
+<b>حدود مهمة:</b>
+<ul>
+<li>الأحجام محسوبة داخل شجرة محدودة بالعمق <code>D</code>، وليست أحجاماً نهائية.</li>
+<li>تناقص النسبة في ثماني نقاط لا يثبت أنها ستتقارب إلى 4.</li>
+<li>عبارة <code>DEEP AUDIT: PASSED</code> تعني نجاح تنفيذ الاختبارات والـ assertions، ولا تعني إثبات قانون عام.</li>
+</ul>
+</div>
+
+<h2>5. الاختبار الذي أراه ضرورياً الآن — Code119</h2>
+<p>لا نحتاج إلى تكرار Code118 فقط عند أعماق أكبر. نحتاج إلى اختبار يميز بين ثلاثة احتمالات:</p>
+<ul>
+<li>استمرار تفوق 16 مع اقتراب النسبة من 4.</li>
+<li>ظهور حد أعلى مختلف للنسبة.</li>
+<li>تغير ترتيب العقد، وظهور عقدة تتجاوز 16.</li>
+</ul>
+<p>نقيس:</p>
+<pre>R_D = M(16) / M(40)</pre>
+<p>مع قياس مستقل لنمو أحجام الفروع:</p>
+<pre>B_D(16) = s(32) / s(5)
+B_D(40) = s(80) / s(13)</pre>
+<p>ثم نراقب هل العلاقة بين النسبتين ثابتة أم تتغير.</p>
+
+<h2>حكمي على Code118</h2>
+<h3>ثبت عددياً ضمن الأعماق المختبرة</h3>
+<ul>
+<li>تفوق 16 في عدد أزواج الالتقاء.</li>
+<li>المركز الأول لـ16 في ترتيب العقد الثنائية.</li>
+<li>تحسن توازن الفرعين عند 16 و40.</li>
+<li>تناقص نسبة تفوق 16 على 40.</li>
+</ul>
+<h3>مفتوح رياضياً</h3>
+<p>هل توجد قاعدة عامة تفسر اقتراب النسبة من 4؟</p>
+<p>وربما لم يعد السؤال هو لماذا تلتقي الفروع عند 16، بل لماذا تنتج 16 هذا التوازن شبه الكامل بينما لا تزال 40 أقل توازناً؟ هذه هي النقطة التي تستحق Code119.</p>
+
+<h2>Code118 — الكود الكامل</h2>
+<pre>from collections import deque
+
+def T(n):
+    return n // 2 if n % 2 == 0 else 3*n + 1
+
+def build_tree(max_depth):
+    MEMORY = {1: {"parent": None, "depth": 0, "H": [1]}}
+    queue = deque([1])
+    children_map = {1: []}
+    while queue:
+        y = queue.popleft()
+        if MEMORY[y]["depth"] &gt;= max_depth:
+            continue
+        children = [2*y]
+        if y % 6 == 4:
+            p = (y - 1) // 3
+            if p &gt;= 1 and p % 2 == 1:
+                children.append(p)
+        for child in children:
+            if child &lt;= 1:
+                continue
+            assert T(child) == y
+            if child not in MEMORY:
+                MEMORY[child] = {"parent": y, "depth": MEMORY[y]["depth"] + 1, "H": MEMORY[y]["H"] + [child]}
+                children_map[y].append(child)
+                children_map[child] = []
+                queue.append(child)
+            else:
+                assert MEMORY[child]["parent"] == y
+    subtree_size = {}
+    for n in sorted(MEMORY, key=lambda x: -MEMORY[x]["depth"]):
+        s = 1
+        for c in children_map[n]:
+            s += subtree_size[c]
+        subtree_size[n] = s
+    return MEMORY, children_map, subtree_size
+
+def meet_of(m, children_map, subtree_size):
+    cs = [subtree_size[c] for c in children_map[m]]
+    if len(cs) &lt; 2:
+        return 0
+    return cs[0]*cs[1] + cs[0] + cs[1]
+
+def efficiency(m, children_map, subtree_size):
+    cs = [subtree_size[c] for c in children_map[m]]
+    if len(cs) &lt; 2:
+        return 0
+    s = subtree_size[m]
+    return (cs[0]*cs[1]) / (s*s)
+</pre>
+
+<h2>النتائج الكاملة</h2>
+<table>
+<tr><th>العمق</th><th>N</th><th>M16</th><th>M40</th><th>M16/M40</th><th>رتبة 16</th><th>حصة 16</th><th>eff16</th><th>eff40</th></tr>
+<tr><td>18</td><td>212</td><td>10913</td><td>2079</td><td>5.249</td><td>#1</td><td>48.79%</td><td>0.2475</td><td>0.2402</td></tr>
+<tr><td>20</td><td>342</td><td>28709</td><td>6071</td><td>4.729</td><td>#1</td><td>49.23%</td><td>0.2483</td><td>0.2431</td></tr>
+<tr><td>22</td><td>546</td><td>73681</td><td>16444</td><td>4.481</td><td>#1</td><td>49.52%</td><td>0.2490</td><td>0.2451</td></tr>
+<tr><td>24</td><td>868</td><td>186983</td><td>43615</td><td>4.287</td><td>#1</td><td>49.69%</td><td>0.2493</td><td>0.2461</td></tr>
+<tr><td>26</td><td>1382</td><td>475169</td><td>115124</td><td>4.127</td><td>#1</td><td>49.79%</td><td>0.2495</td><td>0.2468</td></tr>
+<tr><td>28</td><td>2208</td><td>1214999</td><td>299583</td><td>4.056</td><td>#1</td><td>49.87%</td><td>0.2497</td><td>0.2471</td></tr>
+<tr><td>30</td><td>3518</td><td>3087545</td><td>773127</td><td>3.994</td><td>#1</td><td>49.91%</td><td>0.2498</td><td>0.2476</td></tr>
+<tr><td>32</td><td>5618</td><td>7879085</td><td>1992899</td><td>3.954</td><td>#1</td><td>49.94%</td><td>0.2498</td><td>0.2481</td></tr>
+</table>
+
+<table>
+<tr><th>العمق</th><th>s32</th><th>s5</th><th>s80</th><th>s13</th><th>توازن 16</th><th>توازن 40</th></tr>
+<tr><td>26</td><td>673</td><td>704</td><td>374</td><td>306</td><td>95.6%</td><td>81.8%</td></tr>
+<tr><td>28</td><td>1079</td><td>1124</td><td>603</td><td>495</td><td>96.0%</td><td>82.1%</td></tr>
+<tr><td>30</td><td>1721</td><td>1792</td><td>963</td><td>801</td><td>96.0%</td><td>83.2%</td></tr>
+<tr><td>32</td><td>2752</td><td>2861</td><td>1532</td><td>1299</td><td>96.2%</td><td>84.8%</td></tr>
+</table>
+
+<div class="note"><b>القراءة:</b> تناقص النسبة يتباطأ: 0.52 ثم 0.25 ثم 0.19 ثم 0.16 ثم 0.07 ثم 0.06 ثم 0.04. والسبب الرئيسي ليس ضعف 16، بل تحسّن توازن 40.</div>
+
+<div class="note"><b>استعادة:</b> هذا قسم Code121 من النسخة الأولى (28KB). كان قد سقط في التحريرات الوسيطة، وهو ما يفسر نقص حجم الملف الأخير. حد النسبة فيه كان مشروطاً وقتها، وقد أُغلق بعد ذلك بـ Code122-B أعلاه.</div>
+
+<h2>Code121 — حوض 5 غير محدود: lim s_D(5) = ∞</h2>
+<p><b>الادعاء:</b> <code>lim_{D → ∞} s_D(5) = ∞</code></p>
+<h3>1. السلسلة اللانهائية — بالتعريف وحده، بلا شجرة</h3>
+<p>السلسلة <code>5·2^k</code> لانهائية، وعناصرها مختلفة مثنى مثنى، وكلها في حوض 5، لأن:</p>
+<pre>T^k(5·2^k) = 5</pre>
+<p>بتطبيق القسمة على 2 عدد <code>k</code> من المرات نصل إلى 5. لذلك لكل <code>K</code> توجد <code>K+1</code> عقدة مختلفة في حوض 5. حوض 5 لانهائي — بلا افتراض، بالبناء.</p>
+<table>
+<tr><th>k</th><th>n = 5·2^k</th><th>T^k(n)</th></tr>
+<tr><td>0</td><td>5</td><td>5</td></tr>
+<tr><td>1</td><td>10</td><td>5</td></tr>
+<tr><td>2</td><td>20</td><td>5</td></tr>
+<tr><td>3</td><td>40</td><td>5</td></tr>
+<tr><td>4</td><td>80</td><td>5</td></tr>
+<tr><td>5</td><td>160</td><td>5</td></tr>
+<tr><td>6</td><td>320</td><td>5</td></tr>
+<tr><td>7</td><td>640</td><td>5</td></tr>
+<tr><td>8</td><td>1280</td><td>5</td></tr>
+<tr><td>9</td><td>2560</td><td>5</td></tr>
+<tr><td>10</td><td>5120</td><td>5</td></tr>
+</table>
+<h3>2. الحد الأدنى الخطي</h3>
+<p>عمق 5 هو 5، وعمق <code>5·2^k</code> هو <code>5+k</code>. لذلك عند عمق <code>D</code> تكون كل قيم <code>k = 0 .. D-5</code> موجودة في الشجرة، أي:</p>
+<pre>s_D(5) ≥ D - 4</pre>
+<p>وهذا وحده يكفي لإثبات التباعد: <code>s_D(5) → ∞</code> عندما <code>D → ∞</code>.</p>
+<table>
+<tr><th>D</th><th>s_D(5)</th><th>الحد الأدنى D-4</th><th>s_D(5)/(D-3)</th><th>s_D(5)/D</th></tr>
+<tr><td>18</td><td>106</td><td>14</td><td>7.1</td><td>5.9</td></tr>
+<tr><td>20</td><td>173</td><td>16</td><td>10.2</td><td>8.7</td></tr>
+<tr><td>24</td><td>440</td><td>20</td><td>21.0</td><td>18.3</td></tr>
+<tr><td>28</td><td>1124</td><td>24</td><td>45.0</td><td>40.1</td></tr>
+<tr><td>32</td><td>2861</td><td>28</td><td>98.7</td><td>89.4</td></tr>
+<tr><td>36</td><td>7303</td><td>32</td><td>221.3</td><td>202.9</td></tr>
+</table>
+<h3>3. حد النسبة: الفصل الحاسم</h3>
+<p>من هوية Code120 المجمّدة:</p>
+<pre>s40/s5 = 1 - (D-3)/s_D(5)</pre>
+<table>
+<tr><th>D</th><th>s40/s5</th><th>1-(D-3)/s5</th><th>الفجوة (D-3)/s5</th></tr>
+<tr><td>18</td><td>0.858491</td><td>0.858491</td><td>0.141509</td></tr>
+<tr><td>24</td><td>0.952273</td><td>0.952273</td><td>0.047727</td></tr>
+<tr><td>32</td><td>0.989864</td><td>0.989864</td><td>0.010136</td></tr>
+<tr><td>36</td><td>0.995481</td><td>0.995481</td><td>0.004519</td></tr>
+</table>
+<div class="warn"><b>الفصل الدقيق — لا نخلط بين أمرين:</b>
+<ul>
+<li><b>التباعد ثبت:</b> <code>s_D(5) → ∞</code> من السلسلة والحد الخطي.</li>
+<li><b>حد النسبة ما زال مشروطاً:</b> الحد الخطي وحده يعطي <code>(D-3)/s_D(5) ≤ (D-3)/(D-4) → 1</code>، وهذا لا يكفي. نحتاج <code>s_D(5)/D → ∞</code>، أي نمواً فوق خطي.</li>
+<li>عددياً <code>s_D(5)/D</code> ينمو: 5.9 ثم 18.3 ثم 89.4 ثم 202.9، لكن هذا دليل عددي، لا إثبات نمو فوق خطي.</li>
+</ul></div>
+<h3>سجل الحالة بعد Code121</h3>
+<table>
+<tr><th>البند</th><th>الحالة</th></tr>
+<tr><td>حوض 5 لانهائي</td><td>ثبت بالبناء: سلسلة <code>5·2^k</code></td></tr>
+<tr><td><code>lim s_D(5) = ∞</code></td><td>ثبت من الحد الأدنى <code>s_D(5) ≥ D-4</code></td></tr>
+<tr><td>هوية Code120</td><td>مجمّدة</td></tr>
+<tr><td><code>s_D(5)/D → ∞</code> (نمو فوق خطي)</td><td>مفتوح — عددياً مدعوم، غير مثبت</td></tr>
+<tr><td>حد <code>s40/s5 = 1</code></td><td>مشروط بإثبات النمو فوق الخطي</td></tr>
+</table>
+<div class="note"><b>الخلاصة:</b> <code>BASIN UNBOUNDED: PASSED</code> للتباعد. أما <code>RATIO LIMIT</code> فما زال مشروطاً. الخطوة التالية ليست تكبير الشجرة، بل إثبات النمو فوق الخطي لـ <code>s_D(5)</code>.</div>
+
+<h2>Code 122-B — Quadratic Lower Bound for the Basin of 5 — Constructive Disjoint-Family Proof</h2>
+<p><b>الحالة:</b> مجمّد — برهان بنائي + تحقق عددي داعم.</p>
+
+<h3>العائلة</h3>
+<div class="formula">
+  A_t = 40·4^t , P_t = (A_t - 1)/3<br>
+  T(P_t) = A_t , depth(P_t) = 9 + 2t<br>
+  C_t = { P_t·2^s : s ≥ 0 } — داخل حوض 5
+</div>
+
+<h3>الانفصال — بالبرهان، لا بالمجموعة</h3>
+<div class="formula">
+  P_t·2^s = P_u·2^v  =&gt;  s = v , P_t = P_u , t = u
+</div>
+<p>فرادة التحليل إلى جزء فردي × قوة 2. السلاسل منفصلة، فيجوز جمع أحجامها دون تداخل.</p>
+
+<h3>الحد الأدنى الدقيق</h3>
+<div class="formula">
+  q = floor((D-9)/2)<br>
+  L_D = Σ_{t=0}^{q} (D-8-2t) = (q+1)(D-8-q)<br>
+  s_D(5) ≥ L_D = D^2/4 + O(D)
+</div>
+<p><b>تنبيه صياغة:</b> L_D جزء من صيغة الحد الأدنى المحسوبة، ليس مساواة لحجم الشجرة.</p>
+
+<h3>مطابقة العدّ — تحقق داعم، ليس مصدر البرهان</h3>
+<table>
+<tr><th>العمق</th><th>L_D</th><th>counted</th><th>s_5</th></tr>
+<tr><td>18</td><td>30</td><td>30</td><td>106</td></tr>
+<tr><td>24</td><td>72</td><td>72</td><td>440</td></tr>
+<tr><td>32</td><td>156</td><td>156</td><td>2861</td></tr>
+<tr><td>36</td><td>210</td><td>210</td><td>7303</td></tr>
+</table>
+
+<h3>النتيجة الحدّية — بشرطها</h3>
+<div class="formula">
+  0 ≤ (D-3)/s_D(5) ≤ (D-3)/L_D ~ 4/D → 0<br>
+  lim s_D(40)/s_D(5) = 1
+</div>
+<p><b>الشرط الظاهر:</b> هذه النتيجة تعتمد على هوية Code 120: s_D(5) = s_D(40) + D - 3. وليست على Code 122-B وحده.</p>
+
+<h3>سجل التجميد</h3>
+<table>
+<tr><th>البند</th><th>الحالة</th></tr>
+<tr><td>بناء العائلة</td><td class="pass">ثبت</td></tr>
+<tr><td>الوصول إلى حوض 5</td><td class="pass">ثبت</td></tr>
+<tr><td>انفصال السلاسل</td><td class="pass">ثبت</td></tr>
+<tr><td>صيغة العمق</td><td class="pass">ثبت</td></tr>
+<tr><td>الحد التربيعي</td><td class="pass">ثبت</td></tr>
+<tr><td>مطابقة العدّ</td><td class="pass">تحقق عددي</td></tr>
+<tr><td>حد النسبة</td><td class="pass">ثبت بشرط هوية Code 120</td></tr>
+<tr><td>تصدّر 16</td><td class="open">مفتوح — لم نلمسه بعد</td></tr>
+</table>
+
+<h3>ما الذي تغير الليلة؟</h3>
+<table>
+<tr><th>قبل</th><th>بعد Code 122-B</th></tr>
+<tr><td>«حوض 5 يبدو غير محدود»</td><td>✅ حوض 5 غير محدود — بسلسلة 5·2^k</td></tr>
+<tr><td>«يبدو أسرع من خطي»</td><td>✅ s_D(5) ≥ D^2/4 + O(D) — بعائلة منفصلة معدودة تحليلياً</td></tr>
+<tr><td>«النسبة تقترب من 1»</td><td>✅ lim s_40/s_5 = 1 — من التربيعي + هوية Code 120</td></tr>
+<tr><td>«16 متصدرة»</td><td>⏸️ مفتوح — لم نلمسه بعد</td></tr>
+</table>
+<div class="note"><b>الخلاصة:</b> ثبت الحد التربيعي. أما سؤال 16، فلم نلمسه بعد. 🌳</div>
+
+</body>
+</html>

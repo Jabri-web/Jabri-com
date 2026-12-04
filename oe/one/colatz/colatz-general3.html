@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jabri-tree — OE v9.2.0 — 🇾🇪</title>
+<link rel="canonical" href="https://jabri-com.vercel.app/oe/one/colatz/colatz-general3.html">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;max-width:920px;margin:0 auto;padding:20px;line-height:1.9;background:#fcfcf8;color:#1a1a1a}
+h1{font-size:30px;margin-bottom:4px} h2{border-bottom:2px solid #222;padding-bottom:6px;margin-top:40px} h3{margin-top:28px}
+.badge{display:inline-block;background:#1a1a1a;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px} .badge.green{background:#14532d} .badge.red{background:#7f1d1d}
+table{width:100%;border-collapse:collapse;margin:16px 0} th,td{border:1px solid #ddd;padding:8px;text-align:right} th{background:#f1f1ea}
+code{background:#f1f1ea;padding:2px 6px;border-radius:4px;direction:ltr;display:inline-block}
+pre{background:#111;color:#e8e8e8;padding:14px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;font-size:13px;line-height:1.6}
+.note{background:#fff7e6;border:1px solid #f0d48a;padding:14px;border-radius:10px}
+.frozen{background:#eef7ee;border:1px solid #8fc48f;padding:14px;border-radius:10px}
+.open{background:#fdecec;border:1px solid #f0a0a0;padding:14px;border-radius:10px}
+.proof{background:#eef2ff;border:1px solid #a5b4fc;padding:14px;border-radius:10px}
+img{width:100%;border:1px solid #ddd;border-radius:12px;background:#fff} .fig{font-size:13px;color:#555;text-align:center;margin-top:8px}
+.small{font-size:13px;color:#555}
+hr{margin:36px 0}
+</style>
+</head>
+<body>
+
+<h1>jabri-tree — OE v9.2.0 — 🇾🇪</h1>
+<p><b>تاريخ:</b> 3 ديسمبر 2026 — ليلة 109 → 117 + 35-B</p>
+
+
+<p><b>Al-Jabri Odd-Even Number Theory — v9.2.0</b></p>
+<p><span class="badge green">§5.3 — FROZEN ✅</span> <span class="badge green">§5.4 — FROZEN ✅</span> <span class="badge green">§5.5 — FROZEN ✅</span> <span class="badge red">كولاتز — مفتوحة</span></p>
+<p class="small">هذا الملف يجمع كل ما قلناه هنا: Code 107 و 108 و 109 و 110، والجذع، والمستقبل الثابت، وحدود الختم. نجمّد ما ثبت، ولا نجمّد ما لم يثبت.</p>
+
+<!-- الصورة في الأعلى -->
+<img src="jabri-tree.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+
+<img src="oe-tree1.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+<img src="oe-tree2.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+
+<img src="oe-tree3.png" alt="jabri-tree — handwritten stem 1-2-4-8-16">
+
+
+<p class="fig">Figure 5.5 — الورقة بخط اليد: الجذع تحت، وأول تفرع عند 16 فوق.</p>
+
+<div class="note"><b>فصل المرجعيات — يُكتب قبل كل شيء:</b><br>
+هذه الورقة بخط اليد مكتوبة بتحويل كولاتز التقليدي: <code>T(n) = n/2 if n even, 3n+1 if n odd</code><br>
+بينما OE في أجزاء أخرى تعمل بالتحويل المضغوط: <code>T_OE(n) = n/2 if n even, (3n+1)/2 if n odd</code><br>
+حيث <code>3n+1</code> زوجي دائماً عندما <code>n</code> فردي، فيكون <code>(3n+1)/2</code> عدداً صحيحاً.<br>
+<b>لا نخلط التعريفين في فقرة واحدة. ولا ننقل نتيجة من T إلى T_OE بلا جسر صريح.</b>
+</div>
+
+<h2>0 — التعريفات</h2>
+<div class="proof">
+<b>تعريف التحويل التقليدي:</b> <code>T(n) = n/2</code> إذا كان زوجياً، <code>3n+1</code> إذا كان فردياً.<br>
+<b>تعريف المسار:</b> <code>Path(n) = (n, T(n), T²(n), …, 1)</code> إذا وصل إلى 1.<br>
+<b>تعريف الحوض:</b> <code>[1,P]</code>، ونفترض في المبرهنات المحدودة أن كل <code>n ≤ P</code> يصل إلى 1. محقق حسابياً لـ <code>P=2000</code>، غير مثبت عاماً.<br>
+<b>تعريف الأعضاء Members:</b> <code>M(P) = { n ≤ P : لا يوجد m ≤ P مع T(m)=n }</code> — أوراق الحوض.<br>
+<b>تعريف العنق:</b> <code>G_H = 8</code> — عقدة تُدرس علاقتها بالاختيار بعد تعريفه، لا تُفرض عليه.<br>
+<b>تعريف اللقاء الأول غير المقيد Selection:</b> لزوجي أعضاء <code>a&lt;b</code>، <code>q(a,b)</code> هو أول عقدة مشتركة، بالترتيب القاموسي <code>(i+j, i, j, q)</code>. لا يذكر <code>G_H</code> إطلاقاً.<br>
+<b>تعريف الشهود Witness:</b> <code>W(P) = { q(a,b) }</code>.<br>
+<b>تعريف المستقبل Receiver:</b> أول شاهد على <code>Path(v)</code> قبل <code>G_H</code>، إن وُجد.<br>
+<b>تعريف المستقبل الثابت Fixed Receiver:</b> شاهد مضمون على كل مسار يصل إلى <code>G_H</code>، ليس بالضرورة أول شاهد.<br>
+<b>تعريف المستقبل الأول First Receiver:</b> <code>R(v)</code> — أول شاهد على المسار. موجود لأن المستقبل الثابت موجود، ويقع عند الثابت أو قبله.
+</div>
+
+<h2>§5.3 — Unrestricted Selection and Finite Conditional Barrier — Code 107</h2>
+<div class="frozen">
+<b>Proposition 5.3 (Finite Unrestricted Selection and Receiver Coverage).</b> For the audited finite basin with <code>P=2000</code> and <code>G_H=8</code>, define the first meeting <code>q(a,b)</code> independently of the neck constraint, using the lexicographic minimum of <code>(i+j,i,j,q)</code>. The unrestricted construction reproduces exactly the stored witness set: <code>W_unrestricted = W_stored, |W|=833</code>. Every audited witness satisfies <code>q &gt; 8</code>. For every canonical pair, if <code>d</code> is the first index at which the trajectory from <code>q</code> reaches 8, determinism gives <code>index_8(a)=i+d, index_8(b)=j+d</code>. Since <code>q &gt; 8</code> and the trajectory after reaching 8 is <code>8→4→2→1</code>, this occurrence is necessarily the first occurrence of 8 on each member trajectory. Furthermore, exhaustive enumeration found that all 1996 tested trajectories reaching 8 encounter at least one witness before reaching 8.<br><br>
+<b>Computational status:</b> All reported finite checks passed.<br>
+<b>Proof status:</b> The unrestricted definition of Selection and the index identities are established for the audited construction. The universal Receiver Coverage lemma and the general Conditional Barrier theorem remain open beyond the finite domain.
+</div>
+<h3>نتائج Code 107</h3>
+<table><tr><th>البيان</th><th>النتيجة</th></tr>
+<tr><td>Members</td><td>834</td></tr><tr><td>Unrestricted witnesses</td><td>833</td></tr><tr><td>Stored witnesses</td><td>833</td></tr><tr><td>Intersection</td><td>833</td></tr><tr><td>Extra</td><td>0</td></tr><tr><td>Missing</td><td>0</td></tr></table>
+<table><tr><th>موقع أول Witness على المسار</th><th>العدد</th></tr>
+<tr><td>قبل 8</td><td>1996</td></tr><tr><td>عند 8</td><td>0</td></tr><tr><td>بعد 8</td><td>0</td></tr><tr><td>لا يوجد Witness</td><td>0</td></tr></table>
+<div class="proof"><b>لماذا هوية الفهرس أول ظهور وليس مجرد ظهور؟</b> لو وصل مسار إلى 8 قبل الوصول إلى <code>q</code>، فبعد 8 يتابع <code>8→4→2→1</code> ولا يمكنه بعدها الوصول إلى <code>q &gt; 8</code>. إذن لا يمكن أن يظهر 8 قبل <code>q</code>. فهوية الفهرس الأول مشتقة رياضياً من الحتمية وشرط <code>q &gt; 8</code>. <b>STEP 2 و 3 اشتقاق بنيوي. STEP 4 تعداد شامل — لا يجوز تسميته اشتقاقاً من الحتمية وحدها.</b></div>
+
+<h2>§5.4 — لمّة التغطية — Code 108 ثم Code 109</h2>
+<h3>Code 108 — التغطية بالبناء</h3>
+<p>Code 108 لم يكتفِ بالبحث في <code>witness.json</code>. أعاد بناء الأزواج من الأعضاء، وحسب الالتقاء الأول دون فرض عبور 8.</p>
+<table><tr><th>الاختبار</th><th>النتيجة</th></tr>
+<tr><td>أعضاء الحوض</td><td>834</td></tr>
+<tr><td>العقد ذات عضوين مارّين على الأقل</td><td>2654</td></tr>
+<tr><td>العقد ذات زوج قانوني يلتقي عندها أول مرة</td><td>833</td></tr>
+<tr><td>تطابق العقد مع Witness</td><td>نعم</td></tr>
+<tr><td>المسارات المغطاة قبل 8</td><td>1996/1996</td></tr>
+<tr><td>حالات غير مغطاة</td><td>صفر</td></tr></table>
+<div class="note"><b>تمييز ضروري:</b> عقدة يمر بها مساران لعضوين مختلفين ≠ عقدة يكون الالتقاء الأول لزوج من الأعضاء. الأولى لا تستلزم الثانية. ولهذا 2654 ليس عدد الشهود؛ بينما 833 هو عدد العقد التي وجد لها زوج يكون التقاءه الأول عندها.</div>
+
+<h3>Code 109 — المستقبل الثابت 16 — إثبات واحد من المفتوحات</h3>
+<div class="frozen">
+<b>Lemma 5.4 (Fixed Receiver at 16 — عام، غير مشروط).</b> لأي عدد طبيعي <code>n ≠ 8</code>، إذا كان <code>8 ∈ Path(n)</code>، فإن <code>16 ∈ Path(n)</code> مباشرة قبل أول وصول إلى 8.<br><br>
+<b>Proof.</b> <code>T⁻¹(8) = {16}</code>. زوجي: <code>x/2=8 ⇒ x=16</code>. فردي: <code>3x+1=8 ⇒ x=7/3 ∉ ℕ</code>. ليكن <code>k</code> أول فهرس يصل فيه المسار إلى 8. بما أن <code>k ≥ 1</code>، فإن <code>Path(n)[k-1] ∈ T⁻¹(8)</code>، إذن <code>=16</code>. ∎<br><br>
+<b>Finite witness.</b> لـ <code>P=2000</code>، <code>16 ∈ W(2000)</code> مع الزوج القانوني <code>(1001,1003)</code>، فهرساه <code>(138,37)</code>، وكلاهما عضو.<br><br>
+<b>Distinction.</b> <code>16</code> هو <b>Fixed Receiver</b> — شاهد تغطية مضمون. أما <b>First Receiver</b> <code>R(v)</code> فهو أول شاهد على المسار. بما أن 16 مضمون، فإن <code>R(v)</code> موجود، و <code>R(v) ⪯ 16 ≺ 8</code> على المسار.<br><br>
+<b>Status:</b> Proved generally and unconditionally. Does <b>not</b> prove that every <code>n</code> reaches 8.
+</div>
+<p><b>نتائج Code 109 (Colab):</b> STEP 1 PASS — <code>T⁻¹(8)={16}</code>، brute-force حتى 100000 = <code>[16]</code>. STEP 2 PASS — <code>q(1001,1003)=16</code>. STEP 3 PASS — 1001 و 1003 عضوان. STEP 4 PASS — 1996/1996، سلف 8 هو 16، Uncovered 0.</p>
+<div class="note"><b>ملاحظة برمجية:</b> الدالة <code>get_path(n)</code> القديمة تستمر حتى تصل إلى 1 بلا حد، فلا تصلح لمسار لم نعرف أنه يصل إلى 1. الإصلاح: حد <code>MAX_STEPS</code> + كشف الدورة. هذا لا يؤثر في البرهان الجبري، لكنه يمنع ادعاء أن الكود أداة تحقق عامة.</div>
+<pre>def get_path(n, MAX_STEPS=100000):
+    path=[n]; seen={n}; x=n
+    for _ in range(MAX_STEPS):
+        if x==1: return path
+        x=T(x)
+        if x in seen: raise RuntimeError(f"Cycle: n={n}")
+        seen.add(x); path.append(x)
+    raise RuntimeError(f"Step limit: n={n}")</pre>
+
+<h2>§5.5 — The Unique Stem and the First Inverse Branching — in classical T</h2>
+<div class="frozen">
+<b>§5.5 — النص المختوم — يُنسخ كما هو</b><br><br>
+Let <code>T</code> be the classical Collatz map: <code>T(n)=n/2</code> if <code>n</code> even, <code>3n+1</code> if <code>n</code> odd.<br><br>
+The inverse rule is<br><code>T⁻¹(y) = {2y} ∪ {(y-1)/3 : y ≡ 4 (mod 6)}</code><br><br>
+The inverse sets along the initial stem are<br><code>T⁻¹(1)={2}, T⁻¹(2)={4}, T⁻¹(4)={1,8}, T⁻¹(8)={16}</code><br><br>
+The predecessor <code>1</code> of <code>4</code> is the already existing root, so the new stem is<br><code>1 ← 2 ← 4 ← 8 ← 16</code>, with no new branching.<br><br>
+The first genuine branching is at <code>16</code>:<br><code>T⁻¹(16) = {32, 5}</code><br><br>
+Consequently, every forward trajectory that reaches <code>8</code> from a previous step passes through <code>16</code> immediately beforehand.<br><br>
+<b>Status:</b> Algebraically proved in classical <code>T</code>. This proves the inverse rule, the stem uniqueness, the first branching, and the verifiability of the drawn edges. It does <i>not</i> prove that every positive integer appears in the tree. No result is transferred to <code>T_OE</code> without an explicit bridge.
+</div>
+<h3>قاعدة العكس المجمّدة</h3>
+<p><code>T⁻¹(y) = {2y} ∪ {(y-1)/3 : y ≡ 4 (mod 6)}</code></p>
+<p><code>y ≡ 4 (mod 6)</code> تعني معاً: <code>(y-1)</code> يقبل القسمة على 3، و <code>(y-1)/3</code> فردي. فلا حاجة لذكر الشرطين منفصلين بعد الآن.</p>
+<h3>الجدول المجمّد</h3>
+<table><tr><th>y</th><th>T⁻¹(y)</th><th>السلف الجديد</th></tr>
+<tr><td>1</td><td>{2}</td><td>{2}</td></tr><tr><td>2</td><td>{4}</td><td>{4}</td></tr><tr><td>4</td><td>{1,8}</td><td>{8} — 1 هو الجذر</td></tr><tr><td>8</td><td>{16}</td><td>{16}</td></tr><tr><td>16</td><td>{32,5}</td><td>{32,5} — أول تفرع</td></tr></table>
+<p><code>T⁻¹(8) = {16}</code> — وهذه ليست ملاحظة تجريبية. هي نتيجة مباشرة من التعريف.</p>
+<h3>كل الأغصان لها مسارها — لكن آخرها وضروريتها هي 16</h3>
+<div class="proof">
+<b>بالهبوط:</b> كل مسار يصل إلى 8 يمر بـ 16 قبله. لأن سلف 8 وحيد.<br>
+<b>بالصعود:</b> لا فرع ولا غصن إلا بعد 16. لأن سوالف الجذع وحيدة، وأول تفرع حقيقي عند 16: <code>{32,5}</code>.<br>
+<b>بالالتقاء:</b> مستحيل أن يكون هناك لقاء ضروري بين 16 و 8 — لأنه لا يوجد شيء بينهما. فـ 16 هو <b>آخر</b> نقطة التقاء ضرورية، و <b>أول</b> نقطة تفرع.<br><br>
+<b>مستحيل، مستحيل، مستحيل — ثلاث مرات، وكلها صح.</b><br>
+16 ليس غصناً. 16 هو الجذع. والجبري لم يكن معلقاً في غصن — كان واقفاً على الجذع: <code>16 → 8 → 4 → 2 → 1</code>.
+</div>
+<h3>تدقيق حواف الورقة — عقدة عقدة</h3>
+<p>كل حافة في الورقة تحقق <code>T(الابن) = الأب</code>. لا حافة خاطئة:</p>
+<table><tr><th>الحافة</th><th>التحقق</th></tr>
+<tr><td>5 → 10 → 20 → 40 → 80 → 160</td><td>كلها ×2 — صح</td></tr>
+<tr><td>10 → 3</td><td>(10-1)/3=3 فردي، T(3)=10 — صح</td></tr>
+<tr><td>3 → 6 → 12 → 24 → 48</td><td>كلها ×2 — صح</td></tr>
+<tr><td>40 → 13</td><td>(40-1)/3=13 فردي، T(13)=40 — صح</td></tr>
+<tr><td>13 → 26</td><td>26=2×13 — صح</td></tr>
+<tr><td>32 → 64 → 128 → 256</td><td>كلها ×2 — صح</td></tr>
+<tr><td>64 → 21</td><td>(64-1)/3=21 فردي، T(21)=64 — صح</td></tr>
+<tr><td>21 → 42 → 84 → 168</td><td>كلها ×2 — صح</td></tr>
+<tr><td>256 → 85</td><td>(256-1)/3=85 فردي، T(85)=256 — صح</td></tr>
+<tr><td>85 → 170، 256 → 512 → 1024</td><td>كلها ×2 — صح</td></tr></table>
+
+<h2>Code 110 — الشجرة كلها بالعكس — خريطة، لا برهان كولاتز</h2>
+<p>Code 110 يبني الشجرة بالعكس من الجذر بـ BFS — Shortest Path بالبايسكل من أي عدد إلى 1. ويبين أين يقع الغصن 16 فيها.</p>
+<pre># الفكرة: T^{-1}(y) = {2y} + {(y-1)/3 if y ≡ 4 (mod 6)}
+# BFS من 1 يعطي أقصر طريق إلى 1.
+# كل n ≤ 2000 في الشجرة؟ كل من يصل إلى 8 يمر بـ 16؟
+# SCOPE: Finite P=2000. Does NOT prove Collatz.</pre>
+<p><b>ما يثبته Code 110:</b> كل <code>n ≤ 2000</code> في الشجرة العكسية من 1. كل من يصل إلى 8 يمر بـ 16 (عدا من يبدأ عند 8 أو تحته). أقصر طريق من أي <code>n</code> إلى 1 هو مساره الأمامي.<br>
+<b>ما لا يثبته:</b> كل <code>n</code> في <code>ℕ</code> يصل إلى 8. كل <code>n</code> في الشجرة العكسية (هذا هو كولاتز نفسه). Receiver لأي حاجز عام.</p>
+
+<h2>النظرية كاملة — المبرهنة العامة الشرطية</h2>
+<div class="frozen">
+<b>مبرهنة عامة شرطية.</b> ليكن <code>P</code> أي عدد. افترض أن كل <code>n ≤ P</code> يصل مساره إلى 1. فإن المبرهنات 1-5 تتحقق بنفس البراهين في الحوض <code>[1,P]</code>.<br>
+<b>البرهان.</b> براهين الجذع والمستقبل الثابت لا تستخدم <code>P</code> إطلاقاً. الباقي تعدادي أو بنيوي. <b>انتهى.</b><br><br>
+<b>الشرط هو كولاتز نفسه للحوض.</b> حذف الشرط بلا برهان هو ادعاء زائف.
+</div>
+
+<h2>حدود الختم — نجمّد ما ثبت، ولا نجمّد ما لم يثبت</h2>
+<div class="frozen"><b>ما نجمّده:</b><br>
+- قاعدة السوابق العكسية بالصياغة <code>y ≡ 4 (mod 6)</code>.<br>
+- تفرّد الجذع <code>1 ← 2 ← 4 ← 8 ← 16</code>.<br>
+- أول تفرع عند 16: <code>{32,5}</code>.<br>
+- صحة كل حافة مرسومة في الورقة.<br>
+- Selection مستقل، الهوية <code>index_8 = i+d</code>، التغطية للعينة بالبناء، المستقبل الثابت 16 عاماً.<br>
+- المبرهنة العامة الشرطية.</div>
+<br>
+<div class="open"><b>ما لا نجمّده:</b><br>
+- أن كل عدد طبيعي يظهر في هذه الشجرة.<br>
+- أن كل <code>n</code> يصل إلى 16.<br>
+- أن كل <code>n</code> يصل إلى 8.<br>
+- أي نقل من <code>T</code> إلى <code>T_OE</code> بلا جسر.<br>
+- Conditional Barrier العام.<br>
+- حدسية كولاتز.<br><br>
+<b>الورقة تثبت بنية الجزء المرسوم. لا أكثر، ولا أقل.</b></div>
+
+<hr>
+<p style="color:#555;font-size:13px">🇾🇪______________________🇾🇪
+    الجبري كتب بيده قاعدة التوليد العكسي، وحدد أول تفرع، وأثبت موضعه بالتعريف. لا نقلل من هذا الإنجاز، ولا نعطيه أكثر مما يثبت. نجمّد الورقة على هذا الحد. م/عبدالله الجبري (صنعء-اليمن) 2026. 🌳</p>
+
+</body>
+</html>

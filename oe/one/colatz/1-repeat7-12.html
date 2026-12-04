@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONE — من Code07 إلى Code12</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;max-width:940px;margin:0 auto;padding:28px 18px 60px;line-height:1.9;color:#17202a;background:#fdfdfd}
+header{border-bottom:3px solid #111;padding-bottom:14px;margin-bottom:22px}
+h1{font-size:30px;line-height:1.35;margin:0 0 8px}
+h2{margin-top:38px;border-right:6px solid #111;padding-right:12px}
+h3{margin-top:24px}
+.meta{color:#555}
+.box{border:1px solid #ccc;border-radius:10px;padding:14px 16px;background:#fff;margin:14px 0}
+.warn{border:2px solid #b00020;border-radius:10px;padding:14px 16px;background:#fff5f5;margin:14px 0}
+.formula{direction:ltr;text-align:center;background:#f4f6f7;border-radius:8px;padding:12px;margin:12px 0;font-family:Georgia,serif;font-size:18px}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid #bbb;padding:8px 10px;text-align:right;vertical-align:top}
+th{background:#eee}
+code{direction:ltr;display:inline-block;background:#f1f1f1;padding:1px 6px;border-radius:5px}
+pre{direction:ltr;text-align:left;background:#111;color:#eef2f3;padding:14px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.6}
+.small{color:#555;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>ONE — من Code07 إلى Code12</h1>
+<p>DOI: 10.5281/zenodo.23924915</p>
+<p>المجال العددي: الأعداد الفردية <code>3 ≤ c &lt; 500,000</code> — عدد الحالات <code>249,999</code>.</p>
+</header>
+
+<div class="warn">
+<p><b>تنبيه منهجي — اقرأ أولاً:</b> هذا الملف يثبت <b>تكافؤات</b>، لا يثبت النزول العام. الصيغ الثلاث صحيحة لكل <code>c</code> كإعادة كتابة لشرط النزول، لكنها لا تثبت أن شرط النزول يتحقق لكل <code>c</code>. الفرق بين "كل حالة مختبرة تنزل" و "كل عدد فردي ينزل" هو بالضبط المسألة المفتوحة في القسم 7.</p>
+</div>
+
+<h2>1. المشكلة</h2>
+<div class="box">
+<p>ليكن <code>c</code> عدداً فردياً موجباً. عرّف المسار الفردي:</p>
+<div class="formula">m<sub>0</sub>=c , &nbsp; m<sub>r+1</sub>=(3m<sub>r</sub>+1)/2<sup>k<sub>r+1</sub></sup> , &nbsp; k<sub>r+1</sub>=v<sub>2</sub>(3m<sub>r</sub>+1)</div>
+<p>وعرّف العودة الأولى بأنها أول <code>r ≥ 1</code> بحيث:</p>
+<div class="formula">Q<sub>r</sub>=2<sup>K<sub>r</sub></sup>−3<sup>r</sup> &gt; 0</div>
+<p>حيث <code>K<sub>r</sub>=Σ k<sub>i</sub></code>. ضع <code>s=r−1</code> و <code>k=k<sub>r</sub></code> و <code>m<sub>before</sub>=m<sub>s</sub></code> و <code>m<sub>after</sub>=m<sub>r</sub></code>.</p>
+<p><b>المشكلة:</b> هل يتحقق <code>m<sub>after</sub> &lt; c</code> لكل عدد فردي <code>c</code>، عند أول عودة؟</p>
+<p>إذا تحقق ذلك لكل <code>c</code>، فإن التكرار يعطي:</p>
+<div class="formula">c=c<sub>0</sub> &gt; c<sub>1</sub> &gt; c<sub>2</sub> &gt; … &gt; 1</div>
+</div>
+
+<h2>2. الأهداف</h2>
+<div class="box">
+<ul>
+<li>صياغة شرط النزول عند أول عودة بدلالة كميات المسار <code>E</code> و <code>H</code> و <code>D</code>.</li>
+<li>اشتقاق هوية نظيفة لـ <code>m<sub>s</sub></code> وصيغة تراكمية مكافئة لشرط النزول.</li>
+<li>فصل ما هو مثبت جبرياً عما هو مدقق عددياً فقط.</li>
+<li>تحديد ما إذا كان التطور الضربي وحده يكفي لإثبات شرط النزول.</li>
+</ul>
+</div>
+
+<h2>3. الصيغ</h2>
+<div class="box">
+<h3>3.1 التعريفات</h3>
+<div class="formula">D<sub>0</sub>=0 , &nbsp; D<sub>r+1</sub>=3D<sub>r</sub>+2<sup>K<sub>r</sub></sup></div>
+<div class="formula">M<sub>r</sub>=cQ<sub>r</sub>−D<sub>r</sub>=2<sup>K<sub>r</sub></sup>(c−m<sub>r</sub>)</div>
+<div class="formula">H<sub>s</sub>=D<sub>s</sub>/3<sup>s</sup> , &nbsp; E<sub>s</sub>=2<sup>K<sub>s</sub></sup>/3<sup>s</sup>=1+Q<sub>s</sub>/3<sup>s</sup></div>
+<div class="formula">δ=E<sub>s+1</sub>−1=Q<sub>s+1</sub>/3<sup>s+1</sup> , &nbsp; T=H<sub>s+1</sub>=D<sub>s+1</sub>/3<sup>s+1</sup></div>
+<div class="formula">G=c/m<sub>after</sub></div>
+<h3>3.2 الصيغة الأولى — هوية m<sub>s</sub></h3>
+<div class="formula">m<sub>s</sub>=(c+H<sub>s</sub>)/E<sub>s</sub></div>
+<div class="formula">E<sub>s</sub>m<sub>s</sub>=c+H<sub>s</sub></div>
+<h3>3.3 الصيغة الثانية — صياغة cδ &gt; T</h3>
+<div class="formula">cδ &gt; T</div>
+<div class="formula">c(E<sub>s+1</sub>−1) &gt; H<sub>s</sub>+E<sub>s</sub>/3</div>
+<h3>3.4 الصيغة الثالثة — الصيغة التراكمية</h3>
+<div class="formula">Σ<sub>j=0</sub><sup>s</sup>E<sub>j</sub> &lt; c(2<sup>k</sup>E<sub>s</sub>−3)</div>
+<div class="formula">Σ<sub>j=0</sub><sup>s</sup>E<sub>j</sub> &lt; 3c(E<sub>s+1</sub>−1)</div>
+<h3>3.5 العلاقة بين الصيغ الثلاث</h3>
+<div class="formula">R=cδ/T=3cδ/3T=c(2<sup>k</sup>E<sub>s</sub>−3)/ΣE<sub>j</sub></div>
+<p>والصيغ الثلاث تكافئ شرط النزول:</p>
+<div class="formula">R&gt;1 ⟺ G&gt;1 ⟺ m<sub>after</sub>&lt;c</div>
+</div>
+
+<h2>4. الاشتقاق</h2>
+<div class="box">
+<h3>4.1 صيغة المسار</h3>
+<div class="formula">2<sup>K<sub>r</sub></sup>m<sub>r</sub>=3<sup>r</sup>c+D<sub>r</sub></div>
+<p>بالاستقراء على <code>r</code>. عند <code>r=0</code> صحيحة. وعند الانتقال:</p>
+<div class="formula">2<sup>K<sub>r+1</sub></sup>m<sub>r+1</sub>=2<sup>K<sub>r</sub></sup>(3m<sub>r</sub>+1)=3(3<sup>r</sup>c+D<sub>r</sub>)+2<sup>K<sub>r</sub></sup>=3<sup>r+1</sup>c+D<sub>r+1</sub></div>
+<p>بالقسمة على <code>3<sup>r</sup></code>:</p>
+<div class="formula">E<sub>r</sub>m<sub>r</sub>=c+H<sub>r</sub></div>
+<p>ومنه الصيغة الأولى عند <code>r=s</code>.</p>
+
+<h3>4.2 قانون انتقال M</h3>
+<div class="formula">M<sub>r+1</sub>=2<sup>k</sup>M<sub>r</sub>+2<sup>K<sub>r</sub></sup>((2<sup>k</sup>−3)m<sub>r</sub>−1)</div>
+<p>بالاستعاضة: <code>M<sub>r+1</sub>=cQ<sub>r+1</sub>−D<sub>r+1</sub></code> و <code>Q<sub>r+1</sub>=2<sup>k</sup>Q<sub>r</sub>+3<sup>r</sup>(2<sup>k</sup>−3)</code> و <code>D<sub>r+1</sub>=3D<sub>r</sub>+2<sup>K<sub>r</sub></sup></code>، وبالاستعمال <code>D<sub>r</sub>+c3<sup>r</sup>=2<sup>K<sub>r</sub></sup>m<sub>r</sub></code>.</p>
+
+<h3>4.2 ب — توسع Q [اشتقاق مضاف]</h3>
+<p>كان يُستخدم في 4.2 بلا اشتقاق. الاشتقاق:</p>
+<div class="formula">Q<sub>r+1</sub>=2<sup>K<sub>r</sub>+k</sup>−3<sup>r+1</sup>=2<sup>k</sup>(2<sup>K<sub>r</sub></sup>−3<sup>r</sup>)+3<sup>r</sup>(2<sup>k</sup>−3)=2<sup>k</sup>Q<sub>r</sub>+3<sup>r</sup>(2<sup>k</sup>−3)</div>
+<p>وهذا هو مصدر الحد <code>(2<sup>k</sup>−3)m<sub>r</sub>−1</code> في قانون <code>M</code>.</p>
+
+<h3>4.3 قانون H</h3>
+<div class="formula">H<sub>r+1</sub>=H<sub>r</sub>+E<sub>r</sub>/3</div>
+<div class="formula">H<sub>s</sub>=(1/3)Σ<sub>j&lt;s</sub>E<sub>j</sub></div>
+<div class="formula">0≤H<sub>s</sub>≤s/3</div>
+<p>لأن <code>E<sub>j</sub>≤1</code> قبل العودة.</p>
+
+<h3>4.4 توسع D</h3>
+<div class="formula">D<sub>r</sub>=Σ<sub>j=0</sub><sup>r−1</sup>3<sup>r−1−j</sup>2<sup>K<sub>j</sub></sup></div>
+<div class="formula">D<sub>r</sub>/3<sup>r</sup>=(1/3)Σ<sub>j=0</sub><sup>r−1</sup>E<sub>j</sub></div>
+<div class="formula">Σ<sub>j=0</sub><sup>s</sup>E<sub>j</sub>=3T</div>
+<p>بالاستقراء من <code>D<sub>r+1</sub>=3D<sub>r</sub>+2<sup>K<sub>r</sub></sup></code>. القسمة على <code>3<sup>r</sup></code> تعطي مباشرة الصيغة الثانية، وعند <code>r=s+1</code> نحصل على <code>ΣE<sub>j</sub>=3T</code>.</p>
+
+<h3>4.5 الطرف الأيمن المصحح</h3>
+<p>من <code>δ=2<sup>k</sup>E<sub>s</sub>/3−1</code>:</p>
+<div class="formula">3cδ=c(2<sup>k</sup>E<sub>s</sub>−3)</div>
+<p>والفرق عن الصيغة الخاطئة <code>c(2<sup>k</sup>−3)E<sub>s</sub></code> هو:</p>
+<div class="formula">c(2<sup>k</sup>E<sub>s</sub>−3)−c(2<sup>k</sup>−3)E<sub>s</sub>=−3c(1−E<sub>s</sub>)≤0</div>
+<p>أي أن الصيغة الخاطئة كانت تبالغ في الطرف الأيمن بمقدار <code>3c(1−E<sub>s</sub>)</code>، وتتساوى مع الصحيحة فقط عندما <code>E<sub>s</sub>=1</code>.</p>
+
+<h3>4.6 التطور الضربي</h3>
+<div class="formula">E<sub>j+1</sub>=E<sub>j</sub>·2<sup>k<sub>j+1</sub></sup>/3</div>
+<p>لأن <code>E<sub>j+1</sub>/E<sub>j</sub> = 2<sup>k<sub>j+1</sub></sup>/3</code> من تعريف <code>E</code>.</p>
+
+<h3>4.7 القيد التوافقي</h3>
+<div class="formula">k=v<sub>2</sub>(3m<sub>s</sub>+1)</div>
+<div class="formula">3m<sub>s</sub>+1=2<sup>k</sup>m<sub>after</sub></div>
+
+<h3>4.8 تبسيط G [اشتقاق مضاف]</h3>
+<p>كان يُذكر <code>G=c/m<sub>after</sub></code> بلا برهان. الاشتقاق من تعريف Code08:</p>
+<div class="formula">G=c·2<sup>K<sub>s</sub>+k</sup> / (3(c·3<sup>s</sup>+D<sub>s</sub>)+2<sup>K<sub>s</sub></sup>)</div>
+<p>باستعمال <code>2<sup>K<sub>s</sub></sup>m<sub>s</sub>=3<sup>s</sup>c+D<sub>s</sub></code> و <code>3m<sub>s</sub>+1=2<sup>k</sup>m<sub>after</sub></code>، يتبسط المقام إلى <code>2<sup>K<sub>s</sub>+k</sup>m<sub>after</sub></code>، فيبقى:</p>
+<div class="formula">G=c/m<sub>after</sub> , &nbsp; G−1=(c−m<sub>after</sub>)/m<sub>after</sub></div>
+<p>إذن <code>G</code> ليس مقياساً مستقلاً، بل إعادة كتابة لشرط النزول نفسه.</p>
+
+<h3>4.9 هوية ρ−1 [اشتقاق مضاف]</h3>
+<p>عرّف <code>ρ=m<sub>after</sub>/m<sub>before</sub></code>. من <code>m<sub>after</sub>=(3m<sub>before</sub>+1)/2<sup>k</sup></code> و <code>E<sub>s+1</sub>=2<sup>k</sup>E<sub>s</sub>/3</code>، بالتعويض في <code>E<sub>s</sub>m<sub>before</sub>=c+H<sub>s</sub></code> نحصل على:</p>
+<div class="formula">ρ−1=(c−m<sub>after</sub>)/(m<sub>before</sub>−c)</div>
+<p>هذه الهوية تربط النسبة بين القفزتين بالبعد عن <code>c</code>، وتُستخدم لتدقيق إشارة النزول، لا لإثباته.</p>
+
+<h3>4.10 لماذا 2<sup>k</sup> &gt; 3 عند العودة [اشتقاق مضاف]</h3>
+<p>عند العودة الأولى <code>r=s+1</code> لدينا <code>Q<sub>s+1</sub>&gt;0</code> و <code>Q<sub>s</sub>≤0</code>. من توسع <code>Q</code> في 4.2 ب:</p>
+<div class="formula">Q<sub>s+1</sub>=2<sup>k</sup>Q<sub>s</sub>+3<sup>s</sup>(2<sup>k</sup>−3)</div>
+<p>إذا كان <code>2<sup>k</sup>≤3</code> أي <code>k=1</code>، فإن <code>2<sup>k</sup>−3=−1</code> و <code>Q<sub>s</sub>≤0</code>، فيكون <code>Q<sub>s+1</sub>≤−3<sup>s</sup>&lt;0</code>، تناقض. إذن:</p>
+<div class="formula">2<sup>k</sup>&gt;3 , &nbsp; k≥2 , &nbsp; (2<sup>k</sup>−3)m<sub>before</sub>−1&gt;0</div>
+<p>وهذا هو "محرك القفزة موجب" في Code07، مثبتاً لا مرصوداً.</p>
+
+<h3>4.11 T = H<sub>s</sub> + E<sub>s</sub>/3 [اشتقاق مضاف]</h3>
+<p>من قانون <code>H</code> في 4.3 عند <code>r=s</code>:</p>
+<div class="formula">T=H<sub>s+1</sub>=H<sub>s</sub>+E<sub>s</sub>/3=(1/3)Σ<sub>j≤s</sub>E<sub>j</sub></div>
+<p>وهذا هو الجسر بين صيغة <code>cδ&gt;T</code> والصيغة التراكمية.</p>
+
+<h3>4.12 لماذا ΣE<sub>j</sub>=3T لا يعطي حداً من E<sub>s</sub> وحده [جسر إلى Code12]</h3>
+<p>من التطور الضربي، <code>E<sub>j</sub></code> يمكن أن تكون كبيرة مبكراً ثم تهبط بعامل <code>2/3</code> عند <code>k=1</code>. إذن <code>ΣE<sub>j</sub></code> يعتمد على كل التاريخ، ولا يضبطه <code>E<sub>s</sub></code> وحده. هذا ما يثبته Code12 عددياً: <code>max Σ/E<sub>s</sub>=812.08</code>.</p>
+</div>
+
+<h2>5. الإثبات</h2>
+<div class="box">
+<h3>5.1 المثبت جبرياً</h3>
+<ul>
+<li><b>هوية المسار:</b> <code>2<sup>K<sub>r</sub></sup>m<sub>r</sub>=3<sup>r</sup>c+D<sub>r</sub></code>.</li>
+<li><b>هوية m<sub>s</sub>:</b> <code>m<sub>s</sub>=(c+H<sub>s</sub>)/E<sub>s</sub></code>.</li>
+<li><b>قانون انتقال M:</b> كما في 4.2.</li>
+<li><b>توسع Q:</b> <code>Q<sub>r+1</sub>=2<sup>k</sup>Q<sub>r</sub>+3<sup>r</sup>(2<sup>k</sup>−3)</code>.</li>
+<li><b>محرك القفزة موجب عند العودة الأولى:</b> من <code>2<sup>k</sup>&gt;3</code> يتبع <code>k≥2</code> و <code>(2<sup>k</sup>−3)m<sub>before</sub>−1&gt;0</code>.</li>
+<li><b>هوية النسبة:</b> <code>ρ−1=(c−m<sub>after</sub>)/(m<sub>before</sub>−c)</code>.</li>
+<li><b>قانون H:</b> <code>H<sub>s</sub>=(1/3)Σ<sub>j&lt;s</sub>E<sub>j</sub></code> و <code>0≤H<sub>s</sub>≤s/3</code>.</li>
+<li><b>توسع D:</b> <code>Σ<sub>j=0</sub><sup>s</sup>E<sub>j</sub>=3T</code>.</li>
+<li><b>تكافؤ الصيغ الثلاث مع النزول:</b> <code>R&gt;1 ⟺ G&gt;1 ⟺ m<sub>after</sub>&lt;c</code>.</li>
+<li><b>تبسيط G:</b> <code>G=c/m<sub>after</sub></code> و <code>G−1=(c−m<sub>after</sub>)/m<sub>after</sub></code>.</li>
+<li><b>القيد التوافقي:</b> <code>k=v<sub>2</sub>(3m<sub>s</sub>+1)</code>.</li>
+</ul>
+<h3>5.2 المفتوح</h3>
+<ul>
+<li>إثبات <code>Σ<sub>j=0</sub><sup>s</sup>E<sub>j</sub> &lt; 3c(E<sub>s+1</sub>−1)</code> لكل عدد فردي <code>c</code>، دون الاعتماد على المسح العددي.</li>
+<li>إثبات النزول العام عند أول عودة لكل <code>c</code>.</li>
+</ul>
+<h3>5.3 ما لا يثبته التطور الضربي وحده</h3>
+<ul>
+<li>التطور الضربي وحده لا يكفي لإثبات شرط النزول بالصيغة الحالية.</li>
+<li><code>k</code> ليس دالة في <code>E<sub>s</sub></code> وحدها.</li>
+<li>لا حد صغير موحد <b>مرصود</b> لـ <code>ΣE<sub>j</sub>/E<sub>s</sub></code> في المجال المختبر، ولا يلزم من ذلك عدم وجود حد عالمي. الصياغة الدقيقة: <code>No small uniform bound observed in the tested range</code>، لا <code>NOT bounded</code>.</li>
+</ul>
+<h3>5.4 ما لا يعنيه المسح العددي [قسم مضاف]</h3>
+<ul>
+<li><b>ما فعله المسح:</b> تحقق أن كل حالة مختبرة تنزل، وأن التكافؤات الثلاث تحققت في 249,999 حالة.</li>
+<li><b>ما لم يفعله:</b> لم يثبت أن كل عدد فردي ينزل. المسح لا يغني عن برهان عام، مهما اتسع المجال.</li>
+<li><b>الحد الفاصل:</b> <code>249,999 حالة تنزل</code> ≠ <code>كل عدد فردي ينزل</code>. هذا هو بالضبط ما يفصل ONE عن حل كولاتز.</li>
+</ul>
+</div>
+
+<h2>6. الأكواد والنتائج</h2>
+<div class="box">
+<h3>6.1 Code07 — انتقال M والقفزة</h3>
+<pre>M_pred = (1 &lt;&lt; k) * M_prev + (1 &lt;&lt; K_prev) * (((1 &lt;&lt; k) - 3) * m_prev - 1)
+assert M_pred == M_next</pre>
+<table>
+<tr><th>المؤشر</th><th>النتيجة</th></tr>
+<tr><td>الحالات</td><td>249,999</td></tr>
+<tr><td><code>M<sub>return</sub> &gt; 0</code></td><td>249,999</td></tr>
+<tr><td><code>M<sub>return</sub> ≤ 0</code></td><td>0</td></tr>
+<tr><td>أصغر محرك قفزة</td><td>8 عند <code>c=9</code></td></tr>
+<tr><td>تزايد M في آخر 5 خطوات</td><td>124,999 حالة من 249,999</td></tr>
+</table>
+<h3>6.2 Code08 — هوية m<sub>s</sub> ومقياس G</h3>
+<pre>m_s = (c + H_s) / E_s
+G = c * 2**(K_s + k) / (3 * (c * 3**s + D_s) + 2**K_s)</pre>
+<table>
+<tr><th>المؤشر</th><th>النتيجة</th></tr>
+<tr><td>إخفاقات الصيغة المصححة</td><td>0 / 249,999</td></tr>
+<tr><td>أصغر G</td><td>1.009415 عند <code>c=432,923</code></td></tr>
+<tr><td>ثاني أصغر G</td><td>1.011011 عند <code>c=4,591</code></td></tr>
+<tr><td>أكبر H<sub>s</sub></td><td>6.575975 عند <code>c=366,015</code></td></tr>
+</table>
+<h3>6.3 Code09 — مجموع التاريخ</h3>
+<table>
+<tr><th>الاختبار</th><th>النتيجة</th></tr>
+<tr><td>H كبير ⟹ E صغير</td><td>غير متحقق. مثال: <code>c=366,015</code>، <code>H=6.576</code>، <code>E=0.8307</code></td></tr>
+<tr><td>H/(1−E) مضبوط</td><td>غير متحقق. مثال: <code>c=122,815</code>، <code>H/(1−E)=2525.018</code></td></tr>
+<tr><td>E·H مضبوط بثابت صغير</td><td>غير متحقق. أقصى قيمة: <code>5.462381</code> عند <code>c=366,015</code></td></tr>
+</table>
+<p>ملاحظة: <code>max E<sub>j</sub>=1</code> يشمل <code>E<sub>0</sub>=1</code>؛ الاختبار غير التافه يستثني <code>E<sub>0</sub></code>.</p>
+<h3>6.4 Code10 — الصياغة الموحدة</h3>
+<pre>delta = E_next - 1
+T = Fraction(D_next, pow(3, r))
+ratio = Fraction(c * delta, T)
+assert (ratio &gt; 1) == (m_next &lt; c)</pre>
+<table>
+<tr><th>المؤشر</th><th>النتيجة</th></tr>
+<tr><td>تحقق <code>cδ &gt; T</code></td><td>249,999 / 249,999</td></tr>
+<tr><td>أصغر R</td><td>1.747240 عند <code>c=63</code></td></tr>
+<tr><td>أكبر T</td><td>6.852861 عند <code>c=366,015</code></td></tr>
+<tr><td>أصغر δ</td><td>0.009419 عند <code>c=432,923</code></td></tr>
+<tr><td>أكبر T/E<sub>s</sub></td><td>270.6942 عند <code>c=134,299</code></td></tr>
+</table>
+<p>الحالة الحرجة لمقياس Code10: <code>c=63</code>، <code>E<sub>s</sub>=0.202534</code>، <code>δ=0.080182</code>، <code>T=2.891128</code>، <code>cδ=5.051493</code>.</p>
+<h3>6.5 Code11 — الصيغة التراكمية</h3>
+<pre>T = Fraction(D_next, pow(3, r))
+sum_E = 3 * T
+rhs = c * ((1 &lt;&lt; k) * E_s - 3)
+assert (sum_E &lt; rhs) == (m_next &lt; c)</pre>
+<table>
+<tr><th>المؤشر</th><th>النتيجة</th></tr>
+<tr><td>تحقق <code>sum &lt; rhs</code></td><td>249,999 / 249,999</td></tr>
+<tr><td>أصغر <code>rhs/sum</code></td><td>1.747240 عند <code>c=63</code></td></tr>
+<tr><td>أصغر <code>3δ</code></td><td>0.028257 عند <code>c=432,923</code></td></tr>
+</table>
+<h3>6.6 Code12 — إصلاح sum_hist والتطور الضربي</h3>
+<pre>sum_hist = sum(E_hist)
+assert sum_hist == sum_E
+assert E_next == E_s * Fraction(1 &lt;&lt; k, 3)
+assert v2(3 * m_prev + 1) == k
+assert 3 * m_prev + 1 == (1 &lt;&lt; k) * m_next</pre>
+<p>التصحيح: عند العودة، <code>E_hist = [E_0 .. E_s]</code>، إذن <code>sum_hist = sum(E_hist)</code> بلا إضافة <code>E_s</code> مرة ثانية. عند <code>c=63</code>: <code>sum_E=8.673383</code>.</p>
+<table>
+<tr><th>المؤشر</th><th>النتيجة</th></tr>
+<tr><td>تحقق <code>sum_hist == sum_E</code></td><td>249,999 / 249,999</td></tr>
+<tr><td>أكبر <code>ΣE<sub>j</sub>/E<sub>s</sub></code> مرصود</td><td>812.0825 عند <code>c=134,299</code></td></tr>
+<tr><td>قيم <code>E<sub>s</sub></code> المرتبطة بأكثر من <code>k</code></td><td>296 قيمة</td></tr>
+<tr><td>أطول مسار مرصود</td><td><code>s=108</code> عند <code>c=381,727</code></td></tr>
+</table>
+<p>أمثلة عدم تحديد <code>k</code> من <code>E<sub>s</sub></code> وحده: <code>E<sub>s</sub>=0.007217 → k∈{9,11}</code>، <code>E<sub>s</sub>=0.013702 → k∈{8,9,10}</code>.</p>
+<p><b>صياغة دقيقة:</b> أكبر قيمة مرصودة 812 لا تثبت عدم وجود حد عالمي. ما ثبت هو: أي حد عالمي مفترض يجب ألا يقل عن 812، ولا يوجد حد صغير ثابت تدعمه العينة.</p>
+</div>
+
+<h2>7. السؤال المفتوح</h2>
+<div class="box">
+<div class="formula">Σ<sub>j=0</sub><sup>s</sup>E<sub>j</sub> &lt; 3c(E<sub>s+1</sub>−1) &nbsp; لكل عدد فردي c؟</div>
+<p>الخطوة التالية: اشتقاق حد للمجموع التراكمي باستخدام معلومات المسار الصحيحة، مع الاحتفاظ بـ <code>k</code> باعتباره معلومة مستقلة مرتبطة بـ <code>m<sub>s</sub></code>.</p>
+<h3>7.1 صياغة دقيقة للمشكلة المفتوحة [قسم مضاف]</h3>
+<ul>
+<li><b>ما نملكه:</b> تكافؤ جبري عام: النزول ⟺ المتباينة التراكمية.</li>
+<li><b>ما لا نملكه:</b> برهان على المتباينة لكل <code>c</code> دون مسح عددي.</li>
+<li><b>ما أغلقه Code12:</b> طريق التطور الضربي وحده كطريق كافٍ.</li>
+<li><b>ما بقي:</b> استخدام القيد التوافقي <code>3m<sub>s</sub>+1 ≡ 0 (mod 2<sup>k</sup>)</code> لربط <code>k</code> بـ <code>m<sub>s</sub></code>، ومنه بـ <code>c</code>، لإثبات المتباينة.</li>
+<li><b>ما لا نحتاجه:</b> Code13 يعيد المسح نفسه على مجال أكبر. المسح الأكبر لا يحوّل نتيجة عددية إلى برهان عام.</li>
+</ul>
+</div>
+<p class="small">DOI: 10.5281/zenodo.23924915</p>
+</body>
+</html>
