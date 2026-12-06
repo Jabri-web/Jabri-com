@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST - Jabri Structural Theory | Theorem 2 مجمد + JST-Definitions</title>
+<link rel="canonical" href="https://jabri-com.vercel.app/jst-tree-wa.html">
+<meta name="description" content="JST = Jabri Structural Theory — ملف مستقل. Theorem 2 مجمد بالبرهان التحليلي الكامل. OE ≠ JST.">
+<meta property="og:title" content="JST — Jabri Structural Theory | jst-tree.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jabri-com.vercel.app/jst-tree.html">
+<meta name="author" content="Eng. Abdulla Mohammed Nasser Al-Jabri">
+<style>
+  body{font-family:Tahoma,Arial,sans-serif;background:#0f1a12;color:#e8f5e9;margin:0;padding:20px;line-height:1.9}
+  .wrap{max-width:900px;margin:auto}
+  h1{color:#a5d6a7;text-align:center}
+  h2{color:#fff59d;border-bottom:2px solid #2e7d32;padding-bottom:6px}
+  .card{background:#1b2e1f;border:1px solid #2e7d32;border-radius:14px;padding:16px;margin:14px 0}
+  .num{font-size:22px;font-weight:bold;color:#ffcc80;text-align:center}
+  .def{color:#c8e6c9}
+  .oe{color:#81d4fa}
+  .jst{color:#ffab91}
+  pre{background:#0a120c;color:#dcedc8;padding:14px;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left;font-size:13px}
+  code{color:#a5d6a7}
+  .badge{display:inline-block;background:#2e7d32;color:#fff;padding:4px 12px;border-radius:20px;font-size:13px}
+  .nmerge{background:#4a1a1a;border:1px solid #c62828;padding:12px;border-radius:12px;text-align:center;font-weight:bold}
+  .canonical{background:#10251a;border:1px dashed #a5d6a7;border-radius:12px;padding:14px;margin:14px 0;text-align:center}
+  .canonical b{color:#fff59d}
+  table{width:100%;border-collapse:collapse;text-align:center}
+  th,td{border:1px solid #2e7d32;padding:8px}
+  footer{text-align:center;color:#888;margin-top:20px}
+  
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🌳 JST = Jabri Structural Theory</h1>
+<p style="text-align:center"><span class="badge">ملف مستقل - لا دمج مع OE</span></p>
+<div class="canonical">
+  <b>Canonical — النسخة الأصلية المعتمدة</b><br>
+  الملف: <code>jst-tree.html</code><br>
+  معرّف JST: <code>JST-CANONICAL-2026-12-05</code><br>
+  مرجع OE المستخدم كمثال فقط: <code>OE v9.3.0 — DOI: 10.5281/zenodo.24843146</code><br>
+  المعرّفان منفصلان. JST ليست إصداراً من OE، و OE ليست إصداراً من JST.<br>
+  المصدر المعتمد: <code>https://jabri-com.vercel.app/jst-tree.html</code><br>
+  <span style="color:#ffab91">OE ≠ JST — نقل منظم، لا دمج.</span>
+</div>
+<div class="nmerge">OE ≠ JST. لا دمج بين النظريتين. العلاقة: نقل منظم للنتائج والأسئلة في الاتجاهين، دون توحيد التعريفات أو الملفات.</div>
+
+<h2>0) تصنيف أقسام JST — قبل التعريفات</h2>
+<div class="card">
+<table>
+<tr><th>التصنيف</th><th>المعنى</th></tr>
+<tr><td>تعريف</td><td>مصطلح بنيوي محدد بدقة</td></tr>
+<tr><td>هوية حسابية</td><td>مساواة عددية صحيحة</td></tr>
+<tr><td>ملاحظة بنيوية</td><td>علاقة ظهرت في مثال أو عائلة</td></tr>
+<tr><td>فرضية JST</td><td>تعميم ينتظر البرهان</td></tr>
+<tr><td>مبرهنة JST</td><td>تعميم له برهان مستقل</td></tr>
+<tr><td>نقل من OE</td><td>نتيجة مثبتة في OE تستخدم لبناء سؤال أو نموذج في JST</td></tr>
+</table>
+<p><b>قاعدة:</b> النتائج المثبتة في OE لا تصبح تلقائياً مبرهنات عامة في JST. التعميم يحتاج تعريفات مستقلة وبراهين مستقلة.</p>
+</div>
+
+<h2>1) تعريفات الأرقام — JST Definitions</h2>
+<p>في OE: هذه أرقام في شجرة كولاتز.<br>في JST: هذه ملاحظات بنيوية أولية، مستمدة من مثال OE، وليست قوانين عامة مثبتة بعد.</p>
+<div class="card">
+  <div class="num">16 + 5 = 21</div>
+  <p class="def"><b>JST — ملاحظة عددية استكشافية فقط، ليست لمّة بنيوية:</b> اللقاء + البذرة = 21</p>
+  <p><span class="oe">OE:</span> 16 = عقدة اللقاء M. 5 = البذرة S. 21 = قيمة عددية فقط.</p>
+  <p><span class="jst">JST — تصحيح مثبت:</span> 21 ليست عقدة انشقاق في هذه البنية، لأن <code>Children(21) = {42}</code>، أي ابن واحد فقط. الانشقاق الفعلي عند <code>Sp = 10</code>، لأن <code>Children(10) = {20,3}</code>. لا يوجد اشتقاق يربط <code>M + S</code> بـ <code>Sp</code>. تفسير 21 كعقدة انشقاق ملغى.</p>
+</div>
+<div class="card">
+  <div class="num">360 / 22.5 = 16</div>
+  <p class="def"><b>JST — هوية حسابية صحيحة، لا اشتقاق بنيوي:</b> الكل / الخطوة = 16</p>
+  <p><span class="oe">OE:</span> 360 = الدائرة الكاملة. 22.5 = نصف ربعها. 16 = عقدة اللقاء.</p>
+  <p><span class="jst">JST:</span> لا يوجد حتى الآن اشتقاق يفسّر اختيار 360 و 22.5 من بنية الشجرة. تبقى ملاحظة عددية.</p>
+</div>
+<div class="card">
+  <div class="num">4 + 1 = 5</div>
+  <p class="def"><b>JST — وصف حدسي، ليس قانوناً:</b> البناء + الجذر = البذرة</p>
+  <p><span class="oe">OE:</span> 4 = 2². 1 = الجذر. 5 = البذرة.</p>
+  <p><span class="jst">JST:</span> لا يسمى قانوناً قبل تعريف «البناء الزوجي» و «الجذر» تعريفاً مستقلاً واشتقاق العلاقة منه.</p>
+</div>
+
+<h2>1.1) JST-Lemma1 — لمّة الانشقاق</h2>
+<div class="card">
+    <p><b>المعرف:</b> <code>JST-Lemma1</code></p>
+    <p><b>التصنيف:</b> نقل من OE — فرضية JST عامة، وليست مبرهنة JST بعد.</p>
+    <p><code>M = 16</code> = عقدة اللقاء</p>
+    <p><code>S = 5</code> = البذرة</p>
+    <p><code>Sp = 10</code> = عقدة الانشقاق الفعلية</p>
+    <p><code>M ≠ Sp</code> — لا تدمج الرمزين.</p>
+    <p><b>المسار في مثال OE:</b> <code>16 → 5 → 10</code> ثم الانشقاق عند 10: <code>10 → 20 → 40</code> و <code>10 → 3 → 6 → 12</code></p>
+    <p><b>في مثال OE:</b> <code>B_D(5) \ B_D(40) = {5,10,20} ∪ B_D(3)</code></p>
+    <p><b>قاعدة الصياغة العامة في JST:</b> في التعميم العام، لكل من M و Sp تعريف مستقل، ولا يُفترض أنهما نفس العقدة. كون M=16 و Sp=10 في هذا المثال لا يعني أن M=Sp في أي شجرة أخرى.</p>
+    <p><b>المرجع المثبت:</b> OE v9.3.0 - DOI: 10.5281/zenodo.24843146 - داخل V فقط.</p>
+</div>
+
+<h2>1.2) JST-Lemma2 — لمّة حوض الفرع الجانبي</h2>
+<div class="card">
+    <p><b>المعرف:</b> <code>JST-Lemma2</code></p>
+    <p><b>التصنيف:</b> نقل من OE — فرضية JST عامة قيد التأسيس. ليست مبرهنة بعد.</p>
+    <p><b>السؤال:</b> إذا كان الفرع الجانبي سلسلة أحادية، فهل يمكن تحديد حوضه بالكامل من عقدة بدايته وعمقها؟</p>
+    <p><b>المثال المثبت في OE:</b> <code>B_D(3) = {3·2^k : 0 ≤ k ≤ D-7}</code> ، <code>|B_D(3)| = D-6 , D ≥ 7</code></p>
+    <p><b>القيد:</b> نتيجة OE مثبتة داخل المركبة V. التعميم في JST فرضية حتى يُشتق من تعريفات JST المستقلة.</p>
+</div>
+
+<h2>2) أخواتهن — Sisters</h2>
+<div class="card">
+  <p><b>10 = 2 × 5</b> — عقدة الانشقاق Sp.<br>
+  <b>20 = 2 × 10</b> — مضاعف عقدة الانشقاق.<br>
+  <b>40 = 2 × 20</b> — بداية الفرع الرئيسي بعد الانشقاق عند 10.<br>
+  <b>32 = 2 × 16</b> — فرع اللقاء الآخر.<br>
+  <b>3 = الفرع الجانبي</b> — الاستثناء الذي يصنع القاعدة. هو الذي يجعل الفرق D-3 لا 3.<br>
+  <b>3 × 2<sup>k</sup></b> — سلسلة حوض 3: سلسلة أحادية الفرع داخل الشجرة العكسية المعرفة.</p>
+</div>
+
+<h2>3) قواعد JST — JST Rules</h2>
+<div class="card">
+  <p>1) <b>OE تقدم مثالاً مثبتاً، و JST تسعى إلى بناء تعريفات قابلة للتطبيق على فئة محددة من البنى.</b></p>
+  <p>2) <b>OE تعطي JST مثالاً مثبتاً. JST تعطي OE لغة عامة.</b></p>
+  <p>3) <b>لا دمج. نقل منظم في الاتجاهين.</b></p>
+  <p>4) <b>الكود يتحقق من البرهان، ولا يحل محله.</b></p>
+  <p>5) <b>نقل النتيجة من OE إلى JST لا ينقل صفة الإثبات.</b></p>
+  <p>6) <b>M ≠ Sp. عقدة اللقاء ليست عقدة الانشقاق.</b></p>
+</div>
+
+<h2>4) Code131 — نسخة إنتاجية سابقة</h2>
+<p>Code131 ليس المرجع النهائي. المرجع النهائي هو Code132-B. بلا <code>assert</code>، بلا <code>print</code>، بناء واحد إلى 60، مع <code>logging</code>.</p>
+<div class="card" style="border-color:#c62828">
+<p><b>قيود معروفة في Code131 — لا ترجع إليها:</b></p>
+<p>1) في <code>in_basin</code>، غياب الأب كان يظهر <code>KeyError</code>. في Code132-B يُفحص الوجود أولاً ويرفع <code>RuntimeError</code> برسالة واضحة.</p>
+<p>2) <code>depths = depths or [...]</code> يجعل <code>[]</code> تستخدم الافتراضي. في Code132-B: <code>None</code> فقط يستخدم الافتراضي، و <code>[]</code> مرفوضة.</p>
+<p>Code131 سجل إنتاج سابق، وليس بديلاً عن Code132-B.</p>
+</div>
+
+<h2>5) سجل النشر — OE v9.3.0</h2>
+<div class="card">
+  <p><b>العنوان:</b> v9.3.0 - Structural Basin Identity and Quadratic Growth<br>
+  <b>المؤلف:</b> Eng. Abdulla Mohammed Nasser Al-Jabri — Sana'a, Republic of Yemen<br>
+  <b>DOI:</b> <a style="color:#81d4fa" href="https://doi.org/10.5281/zenodo.24843146">10.5281/zenodo.24843146</a><br>
+  <b>Zenodo:</b> <a style="color:#81d4fa" href="https://zenodo.org/records/24843146">zenodo.org/records/24843146</a><br>
+  <b>GitHub:</b> <a style="color:#81d4fa" href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.3.0">Jabri_Checkout v9.3.0</a></p>
+  <p><b>ما ثبت في v9.3.0:</b> هوية فرق الأحواض، الحد التربيعي، النسبة الحدية داخل V. وهذا ليس برهاناً على حدسية كولاتز.</p>
+</div>
+
+<h2>5.1) سجل النشر السابق — OE v9.2.0</h2>
+<div class="card">
+  <p><b>العنوان:</b> v9.2.0 - Jabri Structural Tree of OE (odd-eve)<br>
+  <b>DOI:</b> <a style="color:#81d4fa" href="https://doi.org/10.5281/zenodo.24833659">10.5281/zenodo.24833659</a></p>
+</div>
+
+<h2>6) تسلسل نسخ التدقيق</h2>
+<div class="card">
+  <p><b>Code131:</b> نسخة إنتاجية سابقة، دون سجل تشغيل موثق. ليست المرجع النهائي.</p>
+  <p><b>Code132:</b> تنفيذ ناجح برمز خروج <code>0</code>، دون أسطر تفصيلية موثقة.</p>
+  <p><b>Code132-A:</b> نفس الحساب، مع <code>force=True</code> وطباعة رمز الخروج.</p>
+  <p><b>Code132-B:</b> النسخة النهائية المرجعية. الحساب مطابق لـ Code132-A، مع إصلاح التحقق من القائمة الفارغة. مغلق، لا يعاد فتحه.</p>
+</div>
+
+<h2>7) نتائج التدقيق الحسابي — Code132-A و Code132-B</h2>
+<div class="card">
+  <table style="direction:ltr">
+    <tr><th>D</th><th>s5</th><th>s40</th><th>s3</th><th>s5-s40</th><th>gap</th></tr>
+    <tr><td>18</td><td>106</td><td>91</td><td>12</td><td>15</td><td>0.141509</td></tr>
+    <tr><td>24</td><td>440</td><td>419</td><td>18</td><td>21</td><td>0.047727</td></tr>
+    <tr><td>32</td><td>2,861</td><td>2,832</td><td>26</td><td>29</td><td>0.010136</td></tr>
+    <tr><td>36</td><td>7,303</td><td>7,270</td><td>30</td><td>33</td><td>0.004519</td></tr>
+    <tr><td>50</td><td>193,160</td><td>193,113</td><td>44</td><td>47</td><td>0.000243</td></tr>
+    <tr><td>60</td><td>2,007,096</td><td>2,007,039</td><td>54</td><td>57</td><td>0.000028</td></tr>
+  </table>
+  <p>تحقق: <code>s_D(5) - s_D(40) = D - 3</code>، <code>B40 ⊆ B5</code>، <code>B3 ∩ B40 = ∅</code>، <code>B5 - B40 = {5, 10, 20} ∪ B3</code>.</p>
+</div>
+
+<h2>8) Code132-B — النسخة النهائية</h2>
+<div class="card">
+  <p><b>تنبيه برمجي — لا يمس سجل التشغيل:</b> فحص <code>children.get(10) != [20, 3]</code> يعتمد على ترتيب القائمة، لا على مجموعة الأبناء فقط. الحقيقة الرياضية المستقلة هي <code>Children(10) = {20,3}</code> كمجموعة، و <code>|Children(10)| = 2</code>.</p>
+  <p><b>سجل التشغيل — Code132-B</b></p>
+  <pre style="direction:ltr;text-align:left">2026-12-04 16:15:34,454 | INFO | Building tree once to D=60
+2026-12-04 16:15:54,281 | INFO | Children check: PASSED
+2026-12-04 16:15:58,148 | INFO | D=18 | s5=106 | s40=91 | s3=12 | s5-s40=15 | gap=0.141509 | OK
+2026-12-04 16:15:58,545 | INFO | D=24 | s5=440 | s40=419 | s3=18 | s5-s40=21 | gap=0.047727 | OK
+2026-12-04 16:15:59,058 | INFO | D=32 | s5=2861 | s40=2832 | s3=26 | s5-s40=29 | gap=0.010136 | OK
+2026-12-04 16:15:59,853 | INFO | D=36 | s5=7303 | s40=7270 | s3=30 | s5-s40=33 | gap=0.004519 | OK
+2026-12-04 16:16:10,358 | INFO | D=50 | s5=193160 | s40=193113 | s3=44 | s5-s40=47 | gap=0.000243 | OK
+2026-12-04 16:18:39,348 | INFO | D=60 | s5=2007096 | s40=2007039 | s3=54 | s5-s40=57 | gap=0.000028 | OK
+2026-12-04 16:18:39,349 | INFO | CLOSING AUDIT: PASSED - COMPUTATIONAL CHECKS ONLY
+PROCESS EXIT CODE: 0</pre>
+</div>
+
+<h2>9) Code132-B — المصدر الكامل</h2>
+<pre>
+# Code132-B - PRODUCTION - FINAL - CLOSED, DO NOT REOPEN
+from __future__ import annotations
+import logging, sys
+from collections import deque
+from dataclasses import dataclass
+logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s", stream=sys.stdout, force=True)
+log = logging.getLogger("basin_audit")
+def T(n: int) -> int:
+    if n &lt;= 0: raise ValueError(f"T undefined for n={n}")
+    return n // 2 if n % 2 == 0 else 3 * n + 1
+@dataclass(frozen=True)
+class BasinResult:
+    D: int; s5: int; s40: int; s3: int; gap: float; ok: bool
+def build_tree(max_depth: int):
+    if not isinstance(max_depth, int) or max_depth &lt; 7: raise ValueError(f"max_depth must be int &gt;= 7, got {max_depth}")
+    depth = {1: 0}; children: dict[int, list[int]] = {1: []}; queue = deque([1])
+    while queue:
+        y = queue.popleft(); dy = depth[y]
+        if dy &gt;= max_depth: continue
+        kids = [2 * y]
+        if y % 6 == 4 and y > 4:
+            p = (y - 1) // 3
+            if p &gt;= 1 and p % 2 == 1: kids.append(p)
+        for child in kids:
+            if child &lt;= 1: continue
+            if child not in depth:
+                if T(child) != y: raise RuntimeError(f"Parent mismatch: T({child}) != {y}")
+                depth[child] = dy + 1; children[y].append(child); children[child] = []; queue.append(child)
+    return depth, children
+def in_basin(parent, n: int, m: int) -> bool:
+    y = n; seen = 0
+    while True:
+        if y == m: return True
+        if y == 1: return False
+        if y not in parent: raise RuntimeError(f"Missing parent for node {y}")
+        y = parent[y]; seen += 1
+        if seen &gt; 10000: raise RuntimeError(f"Parent chain too long for n={n}")
+def build_parent(children):
+    parent = {1: 0}
+    for y, kids in children.items():
+        for c in kids: parent[c] = y
+    return parent
+def audit_one_D(depth, parent, D: int) -> BasinResult:
+    if D &lt; 7: raise ValueError(f"D must be &gt;= 7, got {D}")
+    nodes = [n for n, d in depth.items() if d &lt;= D]
+    B5, B40, B3 = set(), set(), set()
+    for n in nodes:
+        if in_basin(parent, n, 5): B5.add(n)
+        if in_basin(parent, n, 40): B40.add(n)
+        if in_basin(parent, n, 3): B3.add(n)
+    errors = []
+    if not B40.issubset(B5): errors.append("B40 not subset of B5")
+    if not B3.isdisjoint(B40): errors.append("B3 intersects B40")
+    if B5 - B40 != ({5, 10, 20} | B3): errors.append("Reconciliation set equality failed")
+    if B3 != {3 * (2 ** k) for k in range(0, D - 6)}: errors.append(f"B3 != chain at D={D}")
+    s5, s40, s3 = len(B5), len(B40), len(B3)
+    if s5 - s40 != D - 3: errors.append(f"s5-s40 != D-3 at D={D}")
+    if errors: raise RuntimeError(f"D={D} failed: {'; '.join(errors)}")
+    gap = (s5 - s40) / s5 if s5 else 0.0
+    return BasinResult(D=D, s5=s5, s40=s40, s3=s3, gap=gap, ok=True)
+def validate_depths(depths) -&gt; list[int]:
+    if not isinstance(depths, (list, tuple)) or len(depths) == 0: raise ValueError(f"depths must be non-empty list, got {depths}")
+    out = []
+    for d in depths:
+        if not isinstance(d, int) or isinstance(d, bool) or d &lt; 7: raise ValueError(f"Each depth must be int &gt;= 7, got {d}")
+        out.append(d)
+    return out
+def main(depths=None) -&gt; int:
+    if depths is None: depths = [18, 24, 32, 36, 50, 60]
+    try: depths = validate_depths(depths)
+    except ValueError as e: log.error("Invalid depths: %s", e); return 1
+    max_d = max(depths); log.info("Building tree once to D=%d", max_d)
+    depth, children = build_tree(max_d)
+    if children.get(5) != [10] or children.get(10) != [20, 3] or children.get(20) != [40]:
+        log.error("Children check failed"); return 1
+    log.info("Children check: PASSED"); parent = build_parent(children)
+    for D in depths:
+        try:
+            r = audit_one_D(depth, parent, D)
+            log.info("D=%d | s5=%d | s40=%d | s3=%d | s5-s40=%d | gap=%.6f | OK", r.D, r.s5, r.s40, r.s3, r.s5-r.s40, r.gap)
+        except (ValueError, RuntimeError) as e: log.error("D=%d FAILED: %s", D, e); return 1
+    log.info("CLOSING AUDIT: PASSED - COMPUTATIONAL CHECKS ONLY"); return 0
+exit_code = main()
+print("PROCESS EXIT CODE:", exit_code)
+</pre>
+
+<h2>10) Code132-B — الحكم النهائي</h2>
+<div class="card">
+  <p><b>Code132-B مغلق حسابياً، لا يعاد فتحه.</b> ما ثبت حسابياً: أبناء 5 و 10 و 20، الاحتواء، الانفصال، مساواة الفرق، الهوية عند الأعماق الستة. ما ثبت بالبرهان العام في v9.3.0: الهوية لكل D، الحد التربيعي، حد النسبة داخل V. لم يثبت: أن كل عدد طبيعي في V، ولا حدسية كولاتز.</p>
+</div>
+
+<h2>11) Lemma — هوية فرق الأحواض</h2>
+<div class="card">
+  <p><b>الحالة:</b> مبرهن ومنشور في OE v9.3.0. مستقل عن البرنامج.</p>
+  <p><b>تعريف الشجرة:</b> المركبة المعكوسة المتصلة بالجذر 1، رؤوسها <code>V</code>. لكل <code>y</code> في <code>V</code>، الأبناء <code>2y</code>، مع ابن فردي <code>(y-1)/3</code> إذا <code>y ≡ 4 (mod 6)</code> و <code>y &gt; 4</code>. استُثني الرأس 1 من أبناء 4 لإزالة الدورة <code>1 → 4 → 2 → 1</code>.</p>
+  <p><b>تعريف الحوض:</b> <code>B_D(m)</code> = عقد V ذات عمق ≤ D يمر مسار أسلافها بـ <code>m</code>. <code>s_D(m) = |B_D(m)|</code>. لا نفترض أن كل عدد طبيعي في V.</p>
+  <p><b>Lemma:</b> لكل <code>D ≥ 7</code>: <code>B_D(5) ∖ B_D(40) = {5, 10, 20} ∪ B_D(3)</code> ، <code>s_D(5) - s_D(40) = D - 3</code></p>
+</div>
+<div class="card">
+  <p><b>البرهان — 1:</b> <code>Children(5)={10}</code>، <code>Children(10)={20,3}</code>، <code>Children(20)={40}</code>.</p>
+  <p><b>البرهان — 2:</b> حوض 3 سلسلة مضاعفة فقط، لأن 3 لا تحقق ≡4، وكل <code>3·2^k</code> لـ k≥1 مضاعف 6. عمق 3 = 7، إذن <code>|B_D(3)| = D-6</code>.</p>
+  <p><b>البرهان — 3:</b> أي <code>n ∈ B_D(5)</code> ينزل إجبارياً 5→10، ثم فرع 20→40 أو فرع 3. الفرعان منفصلان.</p>
+  <p><b>البرهان — 4:</b> المساواة المجموعية ثابتة بالاتجاهين، والعد: <code>3 + (D-6) = D-3</code>.</p>
+</div>
+
+<h2>12) القسم الرياضي — Theorem 2 مجمد بالبرهان الكامل</h2>
+<div class="card">
+  <p><b>الموضع:</b> بعد Code132-B. هذا القسم برهان بنيوي مستقل، وليس إعادة صياغة لنتائج Code132-B.</p>
+  <p><b>الفصل:</b> مثبت: هوية فرق الأحواض وسلسلة حوض 3. مثبت بالاشتقاق أدناه: الحد التربيعي وحد النسبة. حسابي: نتائج Code132-B عند الأعماق الستة.</p>
+</div>
+<div class="card">
+  <p><b>Lemma 1 — هوية فرق الأحواض.</b> لكل <code>D ≥ 7</code>: <code>B_D(5) ∖ B_D(40) = {5,10,20} ⊔ B_D(3)</code>.</p>
+  <p><b>Lemma 2 — حوض 3.</b> <code>B_D(3) = {3·2^k : 0 ≤ k ≤ D-7}</code> ، <code>|B_D(3)| = D-6</code>.</p>
+  <p><b>Theorem 1.</b> <code>s_D(5) - s_D(40) = D-3</code> لكل <code>D ≥ 7</code>.</p>
+</div>
+<div class="card">
+  <p><b>الإعداد — العائلات الأربع.</b></p>
+  <p>البذور: <code>40</code> (عمق 8)، <code>13</code> (عمق 9)، <code>37</code> (عمق 21)، <code>61</code> (عمق 19). كلها تمر عبر 5.</p>
+  <p><code>Q_a(t) = (a·4^t - 1)/3</code></p>
+  <p><code>t_a = 0</code> إذا <code>a=40</code> ، و <code>t_a = 1</code> إذا <code>a ∈ {13,37,61}</code></p>
+  <p><code>F_a(D) = { 2^s Q_a(t) : s ≥ 0 , t ≥ t_a , d(a)+1+2t+s ≤ D }</code></p>
+</div>
+<div class="card">
+  <p><b>Lemma A — صلاحية عناصر العائلة.</b></p>
+  <p>1) <code>Q_a(t)</code> عدد صحيح موجب فردي. البرهان: <code>a·4^t ≡ 4 (mod 6)</code> في الحالات المقبولة، إذن <code>a·4^t - 1</code> يقبل القسمة على 3، والناتج فردي لأن <code>a·4^t</code> زوجي.</p>
+  <p>2) <code>T(Q_a(t)) = a·4^t</code>. البرهان: مباشر من التعريف <code>3Q_a(t)+1 = a·4^t</code>.</p>
+  <p>3) <code>d(2^s Q_a(t)) = d(a)+1+2t+s</code>. البرهان: من <code>Q_a(t)</code> نصعد خطوة إلى <code>a·4^t</code>، ثم <code>2t</code> قسمة على 2 نصل إلى <code>a</code>، ثم <code>s</code> قسمة إضافية. إذن عناصر <code>F_a(D)</code> في حوض <code>a</code>، ومنه في حوض 5.</p>
+</div>
+<div class="card">
+  <p><b>Lemma B — انفصال العائلات — الصياغة المصححة.</b></p>
+  <p>إذا <code>2^s Q_a(t) = 2^r Q_b(u)</code>، وبما أن <code>Q_a(t)</code> و <code>Q_b(u)</code> فرديان، فإن <code>s = r</code>، ثم <code>Q_a(t) = Q_b(u)</code>، ومنها <code>a·4^t = b·4^u</code>.</p>
+  <p>بأخذ الجزء الفردي: <code>oddpart(a) = oddpart(b)</code>.</p>
+  <p><code>oddpart(40)=5, oddpart(13)=13, oddpart(37)=37, oddpart(61)=61</code> — متميزة. إذن <code>a = b</code>، ثم <code>t = u</code>. التمثيل وحيد، والعائلات منفصلة.</p>
+  <p>تنبيه: هذا لا يدّعي أن مسارات العائلات لا تلتقي إلا عند الجذر. ذاك ادعاء أقوى وغير مطلوب.</p>
+</div>
+<div class="card">
+  <p><b>Lemma C — العد الدقيق والثوابت الصريحة.</b></p>
+  <p>لكل <code>t</code> ثابت، عدد قيم <code>s</code> هو <code>D - d(a) - 2t</code>، لأن <code>0 ≤ s ≤ D - d(a) - 1 - 2t</code>.</p>
+  <p><code>L_a(D) = Σ_{t=t_a}^{⌊(D-d(a)-1)/2⌋} (D - d(a) - 2t)</code></p>
+  <p>ضع <code>N_a = ⌊(D-d(a)-1)/2⌋</code>. الصيغة المغلقة:</p>
+  <p style="direction:ltr;text-align:center"><code>L_a(D) = (N_a - t_a + 1)(D - d(a)) - ( N_a(N_a+1) - t_a(t_a-1) )</code></p>
+  <p>بما أن <code>(D-d(a)-2)/2 ≤ N_a ≤ (D-d(a)-1)/2</code>، نحصل بالتعويض المباشر على حد أدنى صريح:</p>
+  <p style="direction:ltr;text-align:center"><code>L_a(D) ≥ D²/4 - C_a·D &nbsp; (D ≥ D_a)</code></p>
+  <p>حيث يمكن أخذ <code>C_a = d(a) + 3</code> و <code>D_a = 2·d(a) + 12</code>. التحقق روتيني بالتعويض في الصيغة المغلقة، وهو إلزامي في النسخة المجمدة ولا يُترك لـ <code>O(D)</code> وحدها.</p>
+  <p>القيم العددية: <code>(C_40,D_40)=(11,28)</code> ، <code>(C_13,D_13)=(12,30)</code> ، <code>(C_37,D_37)=(24,54)</code> ، <code>(C_61,D_61)=(22,50)</code>.</p>
+</div>
+<div class="card">
+  <p><b>Theorem 2 — الحد التربيعي — مجمد.</b></p>
+  <p>بجمع العائلات الأربع المنفصلة:</p>
+  <p style="direction:ltr;text-align:center"><code>s_D(5) ≥ Σ_a L_a(D) ≥ D² - C·D &nbsp; (D ≥ 54)</code></p>
+  <p>حيث <code>C = 11+12+24+22 = 69</code>، و <code>D ≥ 54</code> هو أكبر <code>D_a</code>. هذا برهان تحليلي، لا نتيجة تجريبية.</p>
+  <p><b>Corollary — حد النسبة — مجمد.</b></p>
+  <p><code>1 - s_D(40)/s_D(5) = (D-3)/s_D(5)</code></p>
+  <p><code>0 ≤ 1 - s_D(40)/s_D(5) ≤ (D-3)/(D² - 69D) → 0</code></p>
+  <p style="direction:ltr;text-align:center"><code>lim_{D→∞} s_D(40)/s_D(5) = 1 &nbsp; داخل V</code></p>
+  <p>ليس حكماً على جميع الأعداد الطبيعية.</p>
+</div>
+<div class="card">
+  <p><b>مسارات الأسلاف — توثيق أعماق البذور</b></p>
+  <p>40 (عمق 8): <code>1 → 2 → 4 → 8 → 16 → 5 → 10 → 20 → 40</code></p>
+  <p>13 (عمق 9): <code>1 → 2 → 4 → 8 → 16 → 5 → 10 → 20 → 40 → 13</code></p>
+  <p>37 (عمق 21): <code>1 → 2 → 4 → 8 → 16 → 5 → 10 → 20 → 40 → 13 → 26 → 52 → 17 → 34 → 11 → 22 → 7 → 14 → 28 → 56 → 112 → 37</code></p>
+  <p>61 (عمق 19): <code>1 → 2 → 4 → 8 → 16 → 5 → 10 → 20 → 40 → 80 → 160 → 53 → 106 → 35 → 70 → 23 → 46 → 92 → 184 → 61</code></p>
+  <p>كل خطوة إما مضاعفة، أو خطوة فردية <code>y ↦ (y-1)/3</code> مع <code>y ≡ 4 (mod 6)</code> و <code>y &gt; 4</code>.</p>
+</div>
+
+<h2>13) JST — التأسيس: JST-Definition 1 إلى 4</h2>
+<div class="card">
+  <p><b>JST-Definition 1 — الشجرة البنيوية.</b> شجرة <code>T = (V, root)</code>، مع دالة أبناء <code>Children: V → P(V)</code>، ودالة عمق <code>d: V → ℕ</code> حيث <code>d(root)=0</code> و <code>d(child)=d(parent)+1</code>. التعريف مستقل عن كولاتز. لا يُفترض أن كل عدد طبيعي في V.</p>
+  <p><b>JST-Definition 2 — البذرة والحوض.</b> بذرة <code>S ∈ V</code>. حوضها <code>B_D(S) = { v ∈ V : d(v) ≤ D ومسار أسلاف v يمر بـ S }</code>. العدد <code>s_D(S) = |B_D(S)|</code>. الانتماء يُحدد بالمسار، لا بالقيمة العددية وحدها.</p>
+  <p><b>JST-Definition 3 — اللقاء M.</b> عقدة <code>M ∈ V</code> تسمى عقدة لقاء إذا وُجد مساران متميزان من عقدتين متميزتين يلتقيان عند M، مع تعريف صريح للمسارين. لا يُكتفى بوصف «مركز توازن».</p>
+  <p><b>JST-Definition 4 — الانشقاق Sp.</b> عقدة <code>Sp ∈ V</code> تسمى عقدة انشقاق إذا كان <code>|Children(Sp)| ≥ 2</code>. يُميّز بين أول انشقاق على مسار معين وأي انشقاق لاحق. في مثال OE: أول انشقاق بعد S=5 هو Sp=10.</p>
+</div>
+<div class="card">
+  <p><b>JST-Lemma 1 — علاقة اللقاء والانشقاق — فرضية، ليست مبرهنة.</b> بعد التعريفات، نختبر هل توجد علاقة عامة بين M و Sp على فئة محددة من الأشجار. لا نفترض مسبقاً أن العلاقة جمع عددي. في مثال OE: M=16 ، Sp=10 ، M ≠ Sp.</p>
+  <p><b>JST-Lemma 2 — الحوض الجانبي — فرضية، ليست مبرهنة.</b> سلسلة أحادية: سلسلة كل عقدة فيها لها ابن واحد فقط. ثم نشتق <code>|B_D|</code> من عمق بدايتها وشروط الأبناء. لا يُعمم مثال OE قبل هذا الاشتقاق.</p>
+  <p><b>JST-Theorem 1 — قانون بنيوي عام.</b> لا يصدر إلا بعد إثبات اللمّات على فئة محددة بوضوح من الأشجار، لا على مثال OE وحده.</p>
+</div>
+
+<h2>14) الحكم النهائي — جدول التثبيت</h2>
+<div class="card">
+  <table>
+    <tr><th>القسم</th><th>الحكم</th></tr>
+    <tr><td>فصل OE عن JST</td><td>سليم — معرّفان منفصلان</td></tr>
+    <tr><td>تفسير 21 كانشقاق</td><td>ملغى — ملاحظة عددية فقط</td></tr>
+    <tr><td>JST-Lemma1</td><td>نقل من OE؛ التعميم فرضية — M ≠ Sp</td></tr>
+    <tr><td>JST-Lemma2</td><td>نقل من OE؛ التعميم فرضية</td></tr>
+    <tr><td>Code132-B</td><td>مغلق حسابياً — لا يعاد فتحه</td></tr>
+    <tr><td>Lemma 1 و 2 في OE</td><td>مثبتان داخل V</td></tr>
+    <tr><td>Theorem 1</td><td>مثبت داخل V</td></tr>
+    <tr><td>Theorem 2</td><td>مجمد — Lemma A + B + C بالثوابت الصريحة</td></tr>
+    <tr><td>Corollary</td><td>مجمد — نتيجة مشتقة داخل V</td></tr>
+    <tr><td>JST-Definition 1-4</td><td>مؤسسة — قبل أي قانون عام</td></tr>
+  </table>
+  <p><b>الخلاصة:</b> الوثيقة معتمدة بهذه الصياغة. لا يعاد فتح Code132-B، ولا يعاد فتح Theorem 2. الخطوة التالية في JST فقط: إثبات JST-Lemma 1 و 2 على فئة محددة من الأشجار.</p>
+</div>
+<footer>JST — Jabri Structural Theory | OE ≠ JST | نقل منظم، لا دمج | 5 ديسمبر 2026<br>Canonical: JST-CANONICAL-2026-12-05 / jst-tree.html | مرجع OE: v9.3.0</footer>
+</div>
+
+
+<!-- ============================================================
+     Appendix: Figures - JST Trees, OE Trees, and Physical Model
+     Paste this BEFORE </body> - at the end of the HTML file
+     Required files in same folder:
+     jabri-tree.png, oe-tree1.png, oe-tree2.png,
+     oe-tree3.png, oe-tree4.png, jst-tree6.png
+     ============================================================ -->
+<section id="appendix-figures" class="appendix">
+  <hr>
+  <h2>Appendix: Figures</h2>
+  
+  <!-- A. Jabri's Inverse Tree (Collatz) -->
+  <h3>A. Jabri's Inverse Tree (Collatz)</h3>
+  <figure id="fig-jst-tree-full">
+    <img src="jabri-tree.png" alt="Jabri's Full Inverse Tree" style="width:92%;max-width:900px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 1 — Jabri's Full Inverse Tree (<i>P</i><sub>full</sub>).</strong>
+      The complete tree up to depth <i>D</i>, including the cycle
+      1 &rarr; 4 &rarr; 2 &rarr; 1.
+      This represents the raw graph generated by the full predecessor set
+      <i>P</i><sub>full</sub>, as documented in JST-4B.
+    </figcaption>
+  </figure>
+  
+  <!-- B. OE Tree Examples (Generic Cases) -->
+  <h3>B. OE Tree Examples (Generic Cases)</h3>
+  <p>
+    The following figures are from the OE (Other Example) family, which are
+    <strong>not</strong> Collatz trees but generic tree structures used to verify
+    that the LCA formula works independently of the Collatz dynamics.
+  </p>
+  
+  <figure id="fig-oe-tree1">
+    <img src="oe-tree1.png" alt="OE Tree 1" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 2 — OE Tree 1.</strong>
+      A simple generic tree used to test the LCA formula.
+    </figcaption>
+  </figure>
+  
+  <figure id="fig-oe-tree2">
+    <img src="oe-tree2.png" alt="OE Tree 2" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 3 — OE Tree 2.</strong>
+      A deeper tree showing the set of meeting nodes
+      <i>M*</i> = {N3, Q1, Q2}.
+    </figcaption>
+  </figure>
+  
+  <figure id="fig-oe-tree3">
+    <img src="oe-tree3.png" alt="OE Tree 3" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 4 — OE Tree 3.</strong>
+      Verification example from Code35-B.
+    </figcaption>
+  </figure>
+  
+  <figure id="fig-oe-tree4">
+    <img src="oe-tree4.png" alt="OE Tree 4" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 5 — OE Tree 4.</strong>
+      The closure of the OE example.
+    </figcaption>
+  </figure>
+  
+  <!-- C. Physical Model: Optical Branching Network -->
+  <h3>C. Physical Model: Optical Branching Network — THEORETICAL</h3>
+  <p>
+    The physical model proposed in this paper uses an optical branching network
+    to represent the inverse tree structure. The image below shows the experimental setup.
+    This model is <strong>theoretical</strong>, not measured, and proves nothing mathematically.
+  </p>
+  
+  <figure id="fig-physical-model">
+    <img src="jst-tree6.png" alt="Optical Branching Network Setup" style="width:98%;max-width:950px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 6 — Optical Branching Network Setup.</strong>
+      The experimental design for testing the inverse tree structure.
+      A pump laser generates photon pairs via a BBO crystal.
+      The photons pass through beam splitters (BS) in waveguides,
+      and are detected by Avalanche Photodiodes (APD's) to measure coincidences.
+      This setup corresponds to the physical model discussed in Section 7 (THEORETICAL).
+    </figcaption>
+  </figure>
+  
+</section>
+<!-- ============================================================
+     End of Appendix
+     ============================================================ -->
+
+
+
+<div class="audit-box" style="background:#fff; border:2px solid #339;">
+
+  <div class="proof-window phys">
+    <h3>الإثبات proof1</h3>
+    <p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p>
+    <a href="jst-proof-1.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof1 كامل</a>
+  </div>
+    <div class="proof-window phys">
+    <h3>الإثبات pproof2</h3>
+    <p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p>
+    <a href="jst-proof-2.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof2 كامل</a>
+  </div>
+    <div class="proof-window phys"><h3>الإثبات pproof4</h3><p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p><a href="jst-proof4.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof4 كامل</a>
+  </div>
+  <div class="proof-window phys"><h3>الإثبات pproof</h3><p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p><a href="jst-proof.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof كامل</a>
+  </div>
+</div>
+
+<div class="nmerge">الاحد 6 ديسمبر 2026م
+26 رجب 1448 هجري<br>JST-Jabri Structural Theory-v9.4.0</div><br>Eng. Abdulla Al-Jabri... 🇾🇪(Sanaa-Yemen)🇾🇪</br>
+
+<div class="container">
+  <header>
+    <div class="logo">
+      <img src="/image/Jabri-photo.png" alt="Heaven Al-Jabri Logo" onerror="this.src='https://avatars.githubusercontent.com/u/200000000?v=4'">
+      <h1>🏛️ Heaven Al-Jabri</h1>
+    </div>
+    
+    
+    <nav>
+      <ul class="nav-menu">
+        <!-- 1. الرئيسية -->
+        <li><a href="/index.html">Home</a></li>
+        
+        <!-- 2. عن الواحة -->
+        <li class="dropdown">
+          <a href="/about.html" class="active">About ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="/founder.html">Founder</a></li>
+            <li><a href="/Author-cv.html">C.V</a></li>
+            <li><a href="/profile.html">Profile</a></li>
+            <li><a href="/profile.html">بروفايل عربي</a></li>
+            <li><a href="/manifesto-en.html">Manifesto Z(x)</a></li>
+            <li><a href="/about-zx-en.html">About Z(x)</a></li>
+          </ul>
+        </li>
+        
+        <!-- 3. الأبحاث - تم إصلاح روابط المجلدين -->
+        <li class="dropdown">
+          <a href="/research.html">Research ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/frame1.html">Frame 1</a></li>
+            <li><a href="https://jabri-com.vercel.app/tree/tree2.html">Frame 2</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/frame3.html">Frame 3</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/frame4.html">Frame 4</a></li>
+            <li><a href="https://jabri-com.vercel.app/tree/frame5.html">Frame 5</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/review.html">Review</a></li>
+            <li><a href="/calculator.html">Calculator</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/calculator-v5.html">Calc-v5</a></li>
+          </ul>
+        </li>
+        
+        <!-- 4. التراث -->
+        <li class="dropdown">
+          <a href="/catalog.html">Catalogue ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="/yemen-photo.html">Yemen Photo</a></li>
+            <li><a href="/taraif.html">Jouke</a></li>
+            <li><a href="/wonder.html">Life</a></li>
+          </ul>
+        </li>
+        
+        <!-- 5. الروابط - تم إصلاح روابط المجلدين -->
+        <li class="dropdown">
+          <a href="/all-links.html">Links ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="/Page10.html">10-Heaven Al-Jabri</a></li>
+            <li><a href="/Page4.html">4-Heaven Al-Jabri</a></li>
+            <li><a href="/brand-identity.html">Brand Identity</a></li>
+            <li><a href="/explore.html">Explore</a></li>
+            <li><a href="/note.html">Note</a></li>
+            <li><a href="/news-01.html">News</a></li>
+            <li><a href="/monitor.html">Monitor</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/zx-simulate.html">Zx simulate</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/zx-simulate-z3.html">Zx simulate-z3</a></li>
+            <li><a href="/publish-status.html">Publish Status</a></li>
+            <li><a href="/Check.html">Check</a></li>
+            <li><a href="https://jabri-com.vercel.app/zx/zx-waha.html">Zx</a></li>
+            <li><a href="https://jabri-com.vercel.app/zx/en/zx-waha.html">Zx-en</a></li>
+            <li><a href="https://jabri-com.vercel.app/oe.html">Odd-even</a></li>
+            <li><a href="https://jabri-com.vercel.app/oe-en.html">Odd-even-en</a></li>
+            
+          </ul>
+        </li>
+        
+        <!-- 6. اتصال -->
+        <li><a href="/gateway.html">Gateway</a></li>
+        <li><a href="/jst/jst-theory-proof.html">JST</a></li>
+        
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+</div>
+
+<div class="location-box" style="background:#fff;border:3px solid #ffd700;border-radius:20px;padding:20px;text-align:center">
+    <h2 style="color:#000">📍 منزلنا - عبدالله الجبري</h2>
+    <p style="color:#333;font-weight:700">اليمن-صنعاء-صافية حزيز - شرق مطعم ليالي العرب  ومول نجوم العاصمة صنعاء<br>جوار جامع القاسم - 67M4+MR</p>
+    <iframe src="https://www.google.com/maps?q=15.2342173,44.2570646&z=17&output=embed" width="100%" height="360" style="border:0;border-radius:15px"></iframe>
+    <br>
+    <a href="https://www.google.com/maps/search/?api=1&query=15.2342173,44.2570646" target="_blank" style="display:inline-block;margin-top:15px;background:#0a0a0f;color:#ffd700;padding:12px 25px;border-radius:50px;text-decoration:none;font-weight:800">🗺️ افتح في جوجل ماب - 67M4+MR</a>
+</div>
+
+<figure class="atlas-hero">
+    <img src="/image/jabri-card-f.png" 
+         onerror="this.src='/image/icon-192.png'; this.alt='صورة بديلة';"
+         alt="بطاقة واحة الجبري - الوجه الأمامي" 
+         width="1200" height="800"
+         loading="eager" decoding="async" fetchpriority="high">
+    <figcaption>
+        <strong>💳 بطاقة واحة الجبري (الوجه الأمامي)</strong>
+        الهوية البصرية · شعار الواحة
+    </figcaption>
+</figure>
+
+<figure class="atlas-hero">
+    <img src="/image/jabri-card-b.png" 
+         onerror="this.src='/image/icon-512.png'; this.alt='صورة بديلة';"
+         alt="بطاقة واحة الجبري - الوجه الخلفي" 
+         width="1200" height="800"
+         loading="eager" decoding="async" fetchpriority="high">
+    <figcaption>
+        <strong>💳 بطاقة واحة الجبري (الوجه الخلفي)</strong>
+        من صنعاء إلى الكون — اليمن الحضارة والتاريخ
+    </figcaption>
+</figure>
+
+
+
+
+
+
+
+<div id="header-placeholder"></div>
+<div id="footer-placeholder"></div>
+
+<script src="/js/init-page-root.js" defer></script>
+
+
+
+
+
+</body>
+</html>

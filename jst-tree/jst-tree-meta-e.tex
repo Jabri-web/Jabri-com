@@ -1,0 +1,514 @@
+% jst-tree-en.tex
+% Compile with XeLaTeX ONLY
+% JST Version: v8 Final - English version of jst-tree.tex
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{margin=2.2cm,headheight=14pt,footskip=28pt}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setotherlanguage{arabic}
+\setmainfont{Latin Modern Roman}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[breakable]{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\definecolor{myblue}{RGB}{234,241,248}
+\definecolor{mygreen}{RGB}{238,247,240}
+\newtcolorbox{notebox}{colback=myblue,colframe=blue!40!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm,breakable}
+\newtcolorbox{okbox}{colback=mygreen,colframe=green!50!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm,breakable}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{black!90},breaklines=true,frame=single,language=Python,showstringspaces=false,keywordstyle=\color{cyan},commentstyle=\color{gray},stringstyle=\color{yellow},extendedchars=true}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small JST v8 Final}
+\fancyhead[R]{\small Abdulla Mohammed Nasser Al-Jabri}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\title{JST --- Jabri Tree\\[2mm]\large Branching, Cut, and Equivalence: From the Given Diagram to the Cut Tree\\[4pt]\normalsize Jabri Structural Theory - JST v8 Final}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri \\[4pt] \small Independent Researcher \\[2pt] \small Sanaa - Republic of Yemen \\[2pt] \small Email: jabri62018@gmail.com \\[2pt] \small ORCID: 0009-0003-3319-3822 \\[2pt] \small Website: jabri-com.vercel.app \\[2pt] \small JST Version: v8 Final}
+\date{Version v8 Final - 5 December 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\begin{tabular}{ll}
+Identifier: & jst-tree \\
+Reference file: & jst-tree.html \\
+Status: & Final approved version - PAPER READY \\
+Reproduction: & jst\_full\_reproduction.py - ALL PASSED \\
+Runtime: & Python 3 \\
+\end{tabular}
+\end{center}
+\noindent\textbf{Keywords:} Jabri Tree, Branching, Cut, Equivalence, Predecessors, Layers, Arrival Time, JST.
+\section*{1. Problem}
+Does the branching shape change when we move from a node to its child? Can the structural CUT be distinguished from NO CUT by one testable rule?
+\section*{2. Objectives}
+\begin{itemize}
+\item Test the rule on all given edges, without exception.
+\item Distinguish $d_{\mathrm{direct}}$ from $d_{\mathrm{effective}}$.
+\item Group cuts into Levels with the same change pattern.
+\end{itemize}
+\section*{3. Definitions --- Summary}
+\textbf{Core / phase / mirror / velocity:} Core = phase $= \theta + 1$ = image at $\theta = 0$ $|$ $-1$ = shadow at $\theta = \pi$ $|$ return at $\theta = 2\pi$ is $s''$, not $s$. And $X$ before $V$: $X' = $ mirror$(X)$, and $V = dX/dt$.
+\textbf{Code JST-4B definitions:}
+\begin{itemize}
+\item \textbf{Definition 1:} $d_{\mathrm{direct}}(v) = $ number of direct children.
+\item \textbf{Definition 2:} $d_{\mathrm{effective}}(v) = 0$ if $d_{\mathrm{direct}} \le 1$, else $= d_{\mathrm{direct}}$ --- non-branching excluded.
+\item \textbf{Rule:} Edge $u \to v$ is CUT if $d(u) \ne d(v)$, else NO CUT.
+\end{itemize}
+\section*{3B. What Was Done, and What Remains Open --- Open Questions (JST Domain Only)}
+\textbf{Editorial principle:}
+\begin{itemize}
+\item Contributions and results are presented as they are.
+\item Independent mathematical proofs are presented without mixing them with code-execution results.
+\item Numerical results are presented with their actual ranges.
+\item Unresolved matters are placed in the Open Questions section.
+\end{itemize}
+\textbf{Done:}
+\begin{itemize}
+\item Predecessor definition, edge deletion, fundamental lemma, equivalence theorem, M1, M2, M3, unique-parent property inside the tree.
+\item Numerical checks: no duplicates up to depth 24, arrival of numbers up to 100,000, layer sizes up to depth 24.
+\item Physical model: presented as a model, with its available results --- diagram drawn, no experiment performed, no measurement taken.
+\end{itemize}
+\textbf{What remains open --- Open Questions, in the JST domain only:}
+\begin{itemize}
+\item Open question: is there a general bound for the ratio $|L_{d+1}| / |L_d|$?
+\item Open question: does 16 remain first for every depth?
+\item Open question (JST-5): do the levels $(0,2)$ and $(2,0)$ stay stable on a new tree not used in JST-4B?
+\item Current numerical verification range for JST-22-A and JST-23: depths 16 to 24.
+\end{itemize}
+\textbf{Domain:} the open questions above are the part to complete next, inside JST. What is outside JST is not collected here as an undone task.
+\section*{4. Tested Tree}
+Root --- trunk --- branches --- crown, and its mirror $s''$: mirror --- branches --- trunk --- root.
+\textbf{Convention:} The diagram is a directed diagram with a merge, because node 21 has two parents; it becomes a rooted tree after deleting edge $32 \to 21$.
+\textbf{Scope:} This describes the original given diagram (raw) before deletion in JST-11-B / JST-12. Deletion happens later, not in JST-4B.
+\begin{center}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Node} & \textbf{Children} \\ \hline
+1 & 2 \\ \hline
+2 & 4 \\ \hline
+4 & 8 \\ \hline
+8 & 16 \\ \hline
+16 & 32, 5 \\ \hline
+5 & 10 \\ \hline
+10 & 20, 3 \\ \hline
+20 & 40 \\ \hline
+3 & 6 \\ \hline
+32 & 64, 21 \\ \hline
+40 & 80 \\ \hline
+6 & 12 \\ \hline
+64 & 128, 21 \\ \hline
+21 & 42 \\ \hline
+\end{tabularx}
+\end{center}
+Node 21 appears as a child of both 32 and 64 in the given test data (raw diagram), and is kept as is in JST-4B without merging or deletion. Deletion happens in JST-11-B / JST-12.
+\section*{5. Code JST-4B --- Complete}
+\begin{lstlisting}
+# JST-4B - Corrected Structural Rule - Test
+children = {
+    1:[2], 2:[4], 4:[8], 8:[16],
+    16:[32,5], 5:[10], 10:[20,3],
+    20:[40], 3:[6], 32:[64,21],
+    40:[80], 6:[12], 64:[128,21], 21:[42]
+}
+def d_direct(v):
+    return len(children.get(v, []))
+def d_effective(v):
+    d = d_direct(v)
+    return 0 if d <= 1 else d
+def test(d_func, name):
+    print(name)
+    cuts = []
+    no_cuts = []
+    for u in children:
+        for v in children[u]:
+            if d_func(u) != d_func(v):
+                cuts.append((u, v, d_func(u), d_func(v)))
+            else:
+                no_cuts.append((u, v, d_func(u), d_func(v)))
+    print("CUTS:", len(cuts))
+    for u, v, du, dv in cuts:
+        print(f"  {u} -> {v} : d={du} vs {dv} => CUT")
+    print("NO CUTS:", len(no_cuts))
+    for u, v, du, dv in no_cuts:
+        print(f"  {u} -> {v} : d={du} vs {dv} => NO CUT")
+    levels = {}
+    for u, v, du, dv in cuts:
+        k = (du, dv)
+        if k not in levels: levels[k] = []
+        levels[k].append((u, v))
+    print("LEVELS:")
+    for k in levels: print(f"  Level {k} : {levels[k]}")
+test(d_direct, "d_direct = number of direct children")
+test(d_effective, "d_effective = after excluding non-branching")
+\end{lstlisting}
+\section*{6. Code JST-4B Outputs --- Complete}
+\textbf{With $d_{\mathrm{direct}}$: 11 CUT vs 7 NO CUT.}
+\begin{itemize}
+\item Cuts: $8 \to 16$ (1 vs 2), $16 \to 5$ (2 vs 1), $5 \to 10$ (1 vs 2), $10 \to 20$ (2 vs 1), $10 \to 3$ (2 vs 1), $32 \to 21$ (2 vs 1), $40 \to 80$ (1 vs 0), $6 \to 12$ (1 vs 0), $64 \to 128$ (2 vs 0), $64 \to 21$ (2 vs 1), $21 \to 42$ (1 vs 0).
+\item Levels: $(1,2)$: $(8,16)$, $(5,10)$; $(2,1)$: $(16,5)$, $(10,20)$, $(10,3)$, $(32,21)$, $(64,21)$; $(1,0)$: $(40,80)$, $(6,12)$, $(21,42)$; $(2,0)$: $(64,128)$.
+\end{itemize}
+\textbf{With $d_{\mathrm{effective}}$: 8 CUT vs 10 NO CUT.}
+\begin{itemize}
+\item Cuts: $8 \to 16$ (0 vs 2), $16 \to 5$ (2 vs 0), $5 \to 10$ (0 vs 2), $10 \to 20$ (2 vs 0), $10 \to 3$ (2 vs 0), $32 \to 21$ (2 vs 0), $64 \to 128$ (2 vs 0), $64 \to 21$ (2 vs 0).
+\item Levels: $(0,2)$: $(8,16)$, $(5,10)$; $(2,0)$: $(16,5)$, $(10,20)$, $(10,3)$, $(32,21)$, $(64,128)$, $(64,21)$.
+\end{itemize}
+\section*{7. Reading}
+$d_{\mathrm{direct}}$: 11 CUT vs 7 NO CUT. Cuts include leaf edges ($d=0$) such as $40 \to 80$, $6 \to 12$, $21 \to 42$. $d_{\mathrm{effective}}$: 8 CUT vs 10 NO CUT. Leaf edges became NO CUT because non-branching became $0 = 0$. Stable in both definitions: the upward level ($8 \to 16$) and ($5 \to 10$) stays CUT, and the downward level from branching to non-branching stays CUT. Levels: in $d_{\mathrm{effective}}$ only two levels remain: $(0,2)$ for ascent to branching, and $(2,0)$ for exit from branching.
+\textbf{Scope:} JST-4B results classify edges of the given diagram only.
+\section*{8. Next Step}
+Code JST-5: test the same rule on a new tree not used in JST-4B, to check whether levels $(0,2)$ and $(2,0)$ stay stable or change.
+\textbf{Numbering note:} JST-5 and JST-6 do not exist in the record; the sequence jumps from JST-4B to JST-7. The gap is kept as is.
+\section*{9. JST-7 --- Axis Classification (on the original diagram before edge correction)}
+$C(v) = C_{\mathrm{in}} + C_{\mathrm{out}}$, and $H(v) = (C_{\mathrm{in}}, C_{\mathrm{out}}, \deg^{-}, \deg^{+})$.
+\begin{itemize}
+\item Branch: 10, 16, 32, 64. Merge: 21. Mixed: none.
+\item Path without cut: 1, 2, 4. Path with cut: 3, 5, 6, 8, 20, 40. Leaf: 12, 42, 80, 128.
+\item Discovery: $H(16) = (1,1,1,2)$ and $H(21) = (2,1,2,1)$ --- number alone does not suffice.
+\end{itemize}
+This is on the original diagram with edge $32 \to 21$; the final classification was recomputed in JST-12.
+\section*{10. JST-8 / JST-9 / JST-10 --- Dominance and Double Control}
+\textbf{JST-8:} Dominance by transitivity through paths: 1 dominates all. In the original diagram: 16 and 32 dominate 21, and 64 does not dominate it.
+\textbf{JST-9:} $\mathrm{Parents}(21) = \{32, 64\}$ but $\mathrm{idom}(21) = 32$ in the original diagram. Post-Dominance: 16 post-dominates 8, 4, 2, 1, and 10 post-dominates 5.
+\textbf{JST-10:} $\mathrm{SC}(v) \iff |D^{+}(v)| > 1$ and $|P^{-}(v)| > 1$. \textbf{Correction:} what was called $\mathrm{Inter}(v)$ was $\{v\}$ for every node. On the original diagram: $\mathrm{SC} = \{2, 4, 6, 8, 10, 16, 40\}$. Exits: EXITS $= \{12, 42, 80, 128\}$.
+\textbf{Scope:} JST-8, JST-9, JST-10 were computed on the raw uncorrected diagram, before rejecting $32 \to 21$. Corrected values (idom, SC) are in JST-12.
+\section*{11. JST-11 / JST-11-B / JST-12 --- Prison and Legal Diagram}
+\textbf{JST-11:} Adding edge $4 \to 5$ is rejected: $T(5) = 16 \ne 4$, and $\mathrm{Preimages}(4) = \{8, 1\}$. \textbf{Frozen rule:} every edge requires a derivation certificate from Collatz or its inverse. No certificate $\Rightarrow$ PRISON.
+\textbf{JST-11-B:} Certifying all edges with $T(v) = u$: 17 correct, one rejected: $32 \to 21$, because $T(21) = 64$ and $21 \in \mathrm{Preimages}(64)$ and $21 \notin \mathrm{Preimages}(32)$.
+\textbf{JST-12:} After deletion: $\mathrm{Parents}(21) = \{64\}$, $\mathrm{idom}(21) = 64$ instead of 32, and the forced path became $32 \to 64 \to 21$. idom unique 17/17. New SC $= \{2, 4, 6, 8, 10, 16, 40, 64\}$.
+\section*{12. JST-13 / JST-14 --- Diagram Integrity and Generalisation}
+\textbf{JST-13 (INTEGRITY PASS):} Edge law 17 edges with no violation, reachability from root 18/18, no cycles, 4 correct exits, every node reaches an exit 18/18. $|V|=18$, $|E|=17$ (corrected diagram).
+\textbf{JST-14:} Forward construction up to $N=110$: 259 nodes, 258 edges, 0 violations, 20 exits. Up to $N=500$: 1066 nodes, 1065 edges, 0 violations, 95 exits. Prison: 6 proposed edges all rejected. We freeze the prison rule.
+\section*{13. JST-15 / JST-16 --- Generator Agreement, and the Infinity Question}
+\textbf{JST-15:} Forward and inverse generators agree in nodes and edges at $D = 6, 8, 10, 12$, with certificate $T(v) = u$ for every edge.
+\textbf{JST-16:} 8 comparisons ($N = 2000$ and $10000 \times D = 6, 8, 10, 12$) passed all four. Infinity: $N = \infty$ is not a number in a loop; the solution is a lazy generator: $L_0 = \{1\}$, and $L_{d+1} = (\bigcup_{u \in L_d} P(u)) \setminus \bigcup_{j \le d} L_j$. And equivalence: $\bigcup L_d = \mathbb{N}^{+} \iff \forall n \, \exists k: T^k(n) = 1$.
+\section*{14. JST-17 --- Frozen Review v3}
+\textbf{Established:} predecessor definition, each level finite, $|L_d| \le 2^d$, generation completeness for each finite level by definition, edge and parent correctness and depth consistency numerically. \textbf{Open in JST domain:} see Section 3B.
+\textbf{Error in the displayed v3:} T\_big and preimages\_big were written with wrong multiplication: $3n \cdot n + 1n = 3n^2+1$ not $3n+1$, and $2n \cdot n = 2n^2$ not $2n$. At $n=27$ they give 2188 instead of 82, and 1458 instead of 54. Correct: $3n + 1n$ and $2n$. And a parent certificate must check the edge itself (PARENT\_EDGE\_MISSING).
+\section*{15. JST-18 / JST-19 --- Height, Three Theorems, Two Windows}
+\textbf{JST-18:} $N=50000$: defined $=108172$ and unresolved $=0$, and $h(n) = h(T(n)) + 1$ holds. $h(27)=111$, $h(16)=4$, $h(5)=5$, $h(21)=7$. And $h$ is defined on every $n$ that reached 1 by definition; its existence on all $\mathbb{N}^{+}$ is equivalent to every $n$ reaching 1.
+\textbf{JST-19 --- PROVED:}
+\begin{itemize}
+\item \textbf{M1:} $|P_{\mathrm{full}}(n)| = 2 \iff n \equiv 4 \pmod 6$ else 1 --- algebraic proof in JST-26, numerical check up to 2000 with no violation. \textbf{Note:} this is for $P_{\mathrm{full}}$; $P_{\mathrm{cut}}$ excludes $n = 4$ because $|P_{\mathrm{cut}}(4)| = 1$.
+\item \textbf{M2:} Unique parent and predecessor bounds --- proof in JST-26.
+\item \textbf{M3:} $|L_{d+1}| = |L_d| + |\{u \in L_d : u \equiv 4 \pmod 6, \, u \ne 4\}|$ --- algebraic derivation in JST-26, checked numerically up to depth 14. Hence $|L_d| \le |L_{d+1}| \le 2|L_d|$ and $|L_d| \le 2^d$.
+\end{itemize}
+\textbf{Physical window:} THEORETICAL --- Section 20 gives the proposed model.
+\section*{16. JST-20 --- ACCEPTED WITH NOTES}
+Thm3 PASS up to depth 16 with sizes $[1, 1, 1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 10, 14, 18, 24, 29]$. Independent $h$: nodes $=132$, mismatch $=[]$, unresolved $=[]$. Frontier at 16: 29 nodes --- cut boundaries, all with children in $L_{17}$ (size 36). missingParents $=[]$.
+\textbf{Physics --- v5:} (1) Two independent quantities: $Q(d) = N_0 \cdot \eta^d$ tests $\eta$ only; the test that tests JST is $D(d) = $ number of active detectors, with prediction $D(d) = |L_d|$ and $D(d+1)/D(d) \in [1, 2]$. (2) $Q(d)$ is an expected value, not an exact equality; Poisson example: at $Q \approx 453597$, $1\sigma \approx 673$. (3) If layer efficiencies differ, $Q(d) = N_0 \cdot \prod \eta_j$ with independent measurement of $\eta_j$ per layer, measurements in separate experiments or with suitable monitoring. No actual measurements exist.
+\section*{17. JST-21 --- Unique Parent Property, and Cycle Detection}
+Up to depth 16, on 132 nodes: every non-root node has exactly one parent, every node is in exactly one layer, each node's parent is in the previous layer with $T(\text{child}) = $ parent, children of each layer partition the next layer, and $h_{\mathrm{forward}} = h_{\mathrm{inverse}}$ on 132/132.
+\textbf{Cycle detection:} The only regeneration attempt in $P_{\mathrm{full}}$ is $(1, \text{generator } 4, \text{level } 3, \text{first appearance } 0)$ --- cycle edge $1 \to 4 \to 2 \to 1$. Corrected test formulation: $\mathrm{duplicates} == [(1, 0, 3)] \iff $ PASS; the old ``no duplication'' test will forever fail on the correct answer.
+\textbf{M4 naming correction:} $h(v) = d$ on the built tree is PROVED inside the tree by induction. Total $h$ on all $\mathbb{N}^{+}$ is outside the JST domain; the JST-domain open questions are in Section 3B.
+\section*{18. JST-21-B --- Hand Diagram ($P_{\mathrm{full}}$) vs Code}
+Hand-diagram vs code match: trunk $1$-$2$-$4$-$8$-$16$-$5$-$10$-$20$-$40$-$80$-$160$: PASS. Branch $10 \leftarrow \{20, 3\}$: PASS, and $P(10) = [20, 3]$. Chain $3 \to 6 \to 12 \to 24$: PASS. Chain $16 \to 32 \to 64 \to 128 \to 256 \to 512$: PASS. Branch $256 \leftarrow \{512, 85\}$ then $85 \to 170 \to 340$: PASS, and $P(256) = [512, 85]$, and $h(340)=11$. All 23 nodes are in $P_{\mathrm{cut}}$ levels up to depth 11. Branch 85 shows $P_{\mathrm{cut}}$ deleted only 1.
+\textbf{Direction:} The curved arrow in the diagram is the forward $T$ arrow $1 \to 4$. The deleted edge in the inverse diagram goes from 4 to 1. See Section 19.
+\section*{19. JST-22 --- Cycle Removal Certification: PASS}
+\textbf{Adopted definitions:} $P_{\mathrm{full}}$ includes all predecessors, including $P_{\mathrm{full}}(4) = \{8, 1\}$, so it contains cycle $1 \to 4 \to 2 \to 1$ in forward $T$ direction. $P_{\mathrm{cut}}(n) = P_{\mathrm{full}}(n) \setminus \{1\}$ if $n = 4$, and $P_{\mathrm{full}}(n)$ otherwise. Hence $P_{\mathrm{cut}}(4) = \{8\}$. Node 1 stays as root --- we delete the edge, not the node.
+\begin{itemize}
+\item Inverse edge $4 \to 1$ (i.e. $1 \in P(4)$): deleted in $P_{\mathrm{cut}}$.
+\item Forward edge $1 \to 4$ (i.e. $T(1) = 4$): kept in $T$.
+\end{itemize}
+\textbf{Four tests:} C1 PASS --- $P_{\mathrm{full}}(4)=\{8, 1\}$, $P_{\mathrm{cut}}(4)=\{8\}$, $T(1)=4$. C2 PASS --- up to 5000. C3 PASS --- $\mathrm{multi}=\{\}$. C4 PASS --- 132 nodes, $\mathrm{bad}=[]$, and $\mathrm{steps} = d$ for every node. C2 checks the definition itself, and C3 checks layers built with a guard that prevents duplication. The content behind C3 is cycle detection in JST-21. Modified image file: jabri-tree-cut.png: version after striking the curved arrow.
+\section*{20. JST-22-A --- Independent Duplication Audit: PASS --- Certificate Frozen}
+The gap was real: in original JST-22 the guard prevented duplication before it reached the layers, so $\mathrm{multi} = \{\}$ was a result of prevention, not observation. JST-22-A records every regeneration attempt in duplicate\_hits before ignoring it.
+\textbf{Outputs:} C1 PASS, C2 PASS, C3 PASS, Duplicate attempts: [], Parent consistency: PASS, C4 PASS, Bad nodes: [], layer sizes up to 16, Total nodes: 132, Frontier: 29.
+\textbf{Control:} The same audit on $P_{\mathrm{full}}$ caught the single duplication: $[(1, 0, 3, 4)]$ --- the cut edge itself. Extension to depth 20: duplication attempts $= []$, total nodes $= 342$. \textbf{Protected principle:} The test passes although the code was watching for the error and recording it.
+\section*{21. JST-23 --- Deeper Audit + Forward Coverage: PASS}
+\textbf{JST-23-A:} nodes $=868$, duplicate\_attempts $=[]$ --- PASS. Sizes up to 24: $[1, 1, 1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 10, 14, 18, 24, 29, 36, 44, 58, 72, 91, 113, 143, 179]$.
+\textbf{JST-23-B:} $N=100000$, not\_reached $=[]$, max\_h $=350$ at $n=77031$.
+\textbf{JST-23-C:} missing $=[]$ --- PASS. And the control on $P_{\mathrm{full}}$ up to $D=24$ still catches the single duplication $(1, 0, 3, 4)$. Exact formula M3 held up to $D=24$. JST-23-C is a consistency result; any $n$ with $h(n) \le 24$ must be in the tree by construction. Witness: $h(27)=111$ and $h(97)=118$, both outside the tree up to 24, as expected.
+\section*{22. JST-24 --- Depth Matches Arrival Time: PASS}
+T1 PASS, T2 PASS, T3 PASS, Generated nodes: 868. (1) Of 100000 numbers, only 734 have $h \le 24$ --- so T1 checks 734, not 100000. (2) The three tests are one face of M4: $h(v) = \mathrm{depth}(v)$. The value is the intersection of two implementations on 868 nodes + 734 numbers.
+\section*{23. Equivalence Theorem (Unified) --- Cut Tree = Numbers Reaching 1: PROVED}
+\subsection*{Core Lemma --- Forward-Inverse}
+For every $n$ with $h(n) = d < \infty$, the forward path $n = v_0 \to v_1 \to \cdots \to v_d = 1$ satisfies: $\boxed{v_i \in P_{\mathrm{cut}}(v_{i+1})} \qquad 0 \le i < d$.
+\textbf{Proof:} For each step $v_i \to v_{i+1}$, we have $T(v_i) = v_{i+1}$.
+\begin{itemize}
+\item If $v_i$ is even: $v_i = 2v_{i+1}$, so $v_i \in P_{\mathrm{full}}(v_{i+1})$.
+\item If $v_i$ is odd: $v_{i+1} = 3v_i + 1$, so $v_i = (v_{i+1} - 1)/3$ positive odd, so $v_i \in P_{\mathrm{full}}(v_{i+1})$.
+\end{itemize}
+So $v_i \in P_{\mathrm{full}}(v_{i+1})$ in all cases. It remains to exclude that the step is the deleted step. The deleted step is $v_i = 1$ and $v_{i+1} = 4$, i.e. $1 \to 4$ forward. But this path is a first-arrival path to 1, so 1 appears in it only at its end $v_d$. So $v_i = 1$ is impossible for any $i < d$. Hence no step is affected by deletion. So $v_i \in P_{\mathrm{cut}}(v_{i+1})$ for all $i < d$. This proves the lemma. \qed
+\subsection*{Second Direction: $h(n) = d \Rightarrow n \in L_d$}
+By induction on $d$:
+\begin{itemize}
+\item Base $d = 0$: $h(n) = 0 \Rightarrow n = 1 \in L_0$.
+\item Step: let $h(n) = d+1$. Then $h(T(n)) = d$. By induction $T(n) \in L_d$. By the lemma $n \in P_{\mathrm{cut}}(T(n))$. Since $n$ cannot be in an earlier layer --- otherwise $h(n) \le d$ by the first direction below --- then $n \in L_{d+1}$. \qed
+\end{itemize}
+\subsection*{First Direction: $n \in L_d \Rightarrow h(n) = d$ --- Explicit Induction}
+By induction on $d$:
+\begin{itemize}
+\item Base $d = 0$: $L_0 = \{1\}$, and $h(1) = 0$.
+\item Step: let $v \in L_{d+1}$. By layer definition, there is $u \in L_d$ with $v \in P_{\mathrm{cut}}(u)$. Since $P_{\mathrm{cut}}(u) \subseteq P_{\mathrm{full}}(u)$, then $T(v) = u$. By induction $h(u) = d$. So $\boxed{h(v) = h(u)+1 = d+1}$.
+\end{itemize}
+This proves first-arrival time to 1 equals node depth, without relying on the code's duplication-prevention mechanism. And every inverse edge represents a correct forward step. \qed
+\begin{center}
+\boxed{n \in L_d \iff h(n) = d} \qquad \boxed{\bigcup_{d \ge 0} L_d = \{n \in \mathbb{N}^{+}: h(n) < \infty\}}
+\end{center}
+This is a theorem about the finite basin.
+\section*{24. JST-25 --- Regression Audit for the Auxiliary Lemma: PASS}
+After the equivalence theorem, JST-25 is not a test of the theorem --- it is a general theorem. Its role: a regression audit checking that every first-arrival path to 1 stays inside $P_{\mathrm{cut}}$, i.e. the auxiliary lemma holds in implementation, with audit of edge cases at 1 and 4.
+\begin{lstlisting}
+def audit_one(n):
+    path = [n]
+    y = n
+    steps = 0
+    while y != 1 and steps < 100000:
+        y = T(y)
+        path.append(y)
+        steps += 1
+    if y != 1: return ("no-arrival", path)
+    bad = []
+    for i in range(len(path) - 1):
+        vi = path[i]
+        parent = path[i + 1]
+        if vi not in P_cut(parent): bad.append((vi, parent))
+    return ("ok" if not bad else "bad-reverse", path, bad)
+\end{lstlisting}
+\textbf{Edge cases:} Path of 4 is $[4, 2, 1]$ --- and $4 \in P_{\mathrm{cut}}(2) = \{4\}$, and $2 \in P_{\mathrm{cut}}(1) = \{2\}$. Path of 1 is $[1]$ --- no steps, no violation. The only step that could ever fail is $(1, 4)$ --- i.e. the orbit passing through 1 before the end --- and it did not appear in any of the 20000 paths.
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\textbf{Item} & \textbf{Status} \\ \hline
+JST-25-A --- every first-arrival path inside $P_{\mathrm{cut}}$ (20000 numbers) & \textbf{PASS} \\ \hline
+Edge cases 1 and 4 & \textbf{PASS} --- ok / ok \\ \hline
+Equivalence theorem & \textbf{PROVED} \\ \hline
+\end{tabularx}
+\end{center}
+\textbf{Note:} The full orbit after reaching 1 passes again through forward edge $1 \to 4$, which corresponds to the deleted inverse edge; deletion is from the tree representation, not from the forward map.
+\textbf{Rule:} Computation is one thing, interpretation another, proof a third.
+\section*{25. JST-26 --- Formal Proof Closure: M1 / M2 / M3: PROVED}
+Here we write algebraic and inductive proofs for M1, M2, M3, and place them in a ``proved'' record separate from the ``numerical'' record. Previous numerical checks remain independent confirmation.
+\subsection*{0. Fixed Definitions}
+\textbf{Forward map:} $T(n) = n/2$ if $n$ is even, and $3n + 1$ if $n$ is odd, for all $n \in \mathbb{N}^{+}$.
+\textbf{First-arrival time:} $h(n) = \min\{k \ge 0 : T^k(n) = 1\}$, defined only if the set is non-empty, i.e. if $n$ reached 1.
+\begin{notebox}
+$P_{\mathrm{full}}(m) = \{2m\} \cup \{(m-1)/3\}$ if $m \equiv 4 \pmod 6$, else $\{2m\}$.\\
+$P_{\mathrm{cut}}(4) = \{8\}$, and $P_{\mathrm{cut}}(m) = P_{\mathrm{full}}(m)$ when $m \ne 4$.\\
+$L_0 = \{1\}$, and $L_{d+1} = (\bigcup_{u \in L_d} P_{\mathrm{cut}}(u)) \setminus (\bigcup_{j=0}^{d} L_j)$.
+\end{notebox}
+Thus ``first layer in which a node appears'' becomes part of the mathematical definition.
+\subsection*{M1 --- Number of Predecessors (for $P_{\mathrm{full}}$)}
+\textbf{Statement:}
+\[\boxed{|P_{\mathrm{full}}(m)| = 2 \iff m \equiv 4 \pmod 6} \qquad \boxed{|P_{\mathrm{full}}(m)| = 1 \iff m \not\equiv 4 \pmod 6}\]
+\textbf{Proof:} The even predecessor $2m$ always exists, because $T(2m) = m$. The odd predecessor exists $\iff$ there is positive odd $x$ with $3x + 1 = m \iff$ $m - 1$ is divisible by 3 and $(m - 1)/3$ is odd. And $m - 1 \equiv 0 \pmod 3 \iff m \equiv 1 \pmod 3$. And $(m - 1)/3$ odd $\iff$ $m - 1 \equiv 3 \pmod 6 \iff m \equiv 4 \pmod 6$. So the odd predecessor exists $\iff$ $m \equiv 4 \pmod 6$. \qed
+\textbf{Statement --- for $P_{\mathrm{cut}}$:} $|P_{\mathrm{cut}}(4)| = 1$, and $|P_{\mathrm{cut}}(m)| = |P_{\mathrm{full}}(m)|$ when $m \ne 4$. So for $P_{\mathrm{cut}}$: $|P_{\mathrm{cut}}(m)| = 2 \iff m \equiv 4 \pmod 6$ and $m \ne 4$.
+\subsection*{M2 --- Unique Parent and Predecessor Bounds}
+\textbf{Claim:} (a) For every $v \ne 1$ in the tree, it has a unique forward parent $T(v)$. (b) For every $m$: $|P_{\mathrm{full}}(m)| \in \{1,2\}$, and $|P_{\mathrm{cut}}(m)| \in \{1,2\}$ with exception $|P_{\mathrm{cut}}(4)| = 1$.
+\textbf{Proof:} (a) $T$ is a function, so $T(v)$ is unique by definition. (b) From M1: the even predecessor is always one, and the odd predecessor is at most one, because it is the unique solution of $3x + 1 = m$. \qed
+\subsection*{M3 --- Layer Size Relation}
+\textbf{Statement:}
+\[\boxed{|L_{d+1}| = |L_d| + |\{u \in L_d: u \equiv 4 \pmod 6,\ u \ne 4\}|}\]
+\textbf{Proof:} Every node $u \in L_d$ generates an even child $2u$, always in $P_{\mathrm{cut}}(u)$. And it generates an extra odd child iff $u \equiv 4 \pmod 6$ and $u \ne 4$ --- because $P_{\mathrm{cut}}(4)$ does not contain the deleted odd predecessor. Children of two distinct nodes do not collide, because every child has a unique forward parent under $T$: if $v \in P_{\mathrm{cut}}(u_1) \cap P_{\mathrm{cut}}(u_2)$, then $T(v) = u_1 = u_2$. And the child cannot be in an earlier layer, because that would mean $h(\text{child}) \le d$, while $h(\text{child}) = h(u) + 1 = d + 1$ by the first direction of the equivalence theorem. So the number of new children = number of nodes in $L_d$ + number of nodes with an extra odd predecessor. This is exactly M3. \qed
+\textbf{Result:} M3 is proved by derivation, and numerical check up to depth 14 is independent confirmation.
+\subsection*{Code JST-26 --- Independent Numerical Confirmation}
+Proofs in the text are general. The code here is independent numerical confirmation.
+\begin{lstlisting}
+# CODE JST-26 - Formal Proof Closure: Numerical Check of Proofs
+def T(n):
+    return n // 2 if n % 2 == 0 else 3 * n + 1
+def P_full(n):
+    r = {2 * n}
+    if (n - 1) % 3 == 0:
+        m = (n - 1) // 3
+        if m > 0 and m % 2 == 1:
+            r.add(m)
+    return r
+def P_cut(n):
+    r = P_full(n)
+    if n == 4:
+        r.discard(1)
+    return r
+def L_layers(D):
+    L = [{1}]
+    for d in range(D):
+        nxt = set()
+        for u in L[-1]:
+            for v in P_cut(u):
+                if not any(v in x for x in L):
+                    nxt.add(v)
+        L.append(nxt)
+    return L
+m1_bad = []
+m1c_bad = []
+for n in range(1, 5001):
+    if (len(P_full(n)) == 2) != (n % 6 == 4):
+        m1_bad.append(n)
+    if (len(P_cut(n)) == 2) != (n % 6 == 4 and n != 4):
+        m1c_bad.append(n)
+print(f"M1 P_full: bad={m1_bad} -> {'PASS' if not m1_bad else 'FAIL'}")
+print(f"M1 P_cut : bad={m1c_bad} -> {'PASS' if not m1c_bad else 'FAIL'}")
+m2_bad = []
+for n in range(1, 5001):
+    if len(P_full(n)) not in (1, 2) or len(P_cut(n)) not in (1, 2):
+        m2_bad.append(n)
+    for v in P_full(n):
+        if T(v) != n:
+            m2_bad.append((n, v))
+print(f"M2 uniqueness/bounds: bad={m2_bad} -> {'PASS' if not m2_bad else 'FAIL'}")
+L = L_layers(24)
+m3_bad = []
+for d in range(len(L) - 1):
+    pred = len(L[d]) + sum(1 for u in L[d] if u % 6 == 4 and u != 4)
+    if pred != len(L[d + 1]):
+        m3_bad.append((d, pred, len(L[d + 1])))
+print(f"M3 layer recurrence: bad={m3_bad} -> {'PASS' if not m3_bad else 'FAIL'}")
+print(f"|L_d|={[len(x) for x in L]}")
+\end{lstlisting}
+\textbf{Outputs:}
+\begin{verbatim}
+M1 P_full: bad=[] -> PASS
+M1 P_cut : bad=[] -> PASS
+M2 uniqueness/bounds: bad=[] -> PASS
+M3 layer recurrence: bad=[] -> PASS
+|L_d|=[1, 1, 1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 10, 14, 18, 24, 29, 36, 44, 58, 72, 91, 113, 143, 179]
+\end{verbatim}
+Implementation: Google Colab --- \url{https://colab.research.google.com/drive/18F-fPWvMeOwLMeW2JSMXL8kOJPdrRYvL#scrollTo=8fmdRR5QAtAU}
+\subsection*{Classification Record after JST-26}
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\textbf{Item} & \textbf{Verdict} & \textbf{Basis} \\ \hline
+Definition of $P_{\mathrm{full}}$ & \textbf{PROVED} & Algebraic proof \\ \hline
+Edge deletion & \textbf{PROVED} & Definitional \\ \hline
+Lemma 2 & \textbf{PROVED} & General \\ \hline
+Depth / arrival-time equivalence & \textbf{PROVED} & Explicit induction in Section 23 \\ \hline
+M1 (predecessor count) & \textbf{PROVED} & Algebraic proof --- for $P_{\mathrm{full}}$ \\ \hline
+M2 (unique parent and predecessor bounds) & \textbf{PROVED} & $T$ is a function + M1 \\ \hline
+M3 (layer sizes) & \textbf{PROVED} & Algebraic derivation \\ \hline
+Unique parent property & \textbf{PROVED} & For numbers entering the tree \\ \hline
+No duplication up to depth 24 & \textbf{NUMERICAL} & Within scope only \\ \hline
+Arrival of numbers up to 100,000 & \textbf{NUMERICAL} & Within scope only \\ \hline
+\end{tabularx}
+\end{center}
+\textbf{Conclusion:} The cut inverse tree represents exactly the numbers that reach 1.
+\section*{26. Reproduction Appendix: JST-4B to JST-26}
+Full reproduction script jst\_full\_reproduction.py re-executes all sections from JST-4B to JST-26 in one record. Result: \textbf{REPRODUCTION JST-4B TO JST-26: ALL PASSED} --- 347 output lines, 18 PASS, 13 REPRODUCED, 0 FAIL. Highlights: JST-23-B: $N=100000$, not\_reached $=[]$, max\_h $=350$ at $n=77031$; JST-25-A: $N=20000$, no\_arrival $=[]$, bad\_reverse $=[]$ --- PASS.
+Full code and full outputs are in companion files: jst\_full\_reproduction.py and jst-reproduction.html, Implementation: Google Colab --- \url{https://colab.research.google.com/drive/14bDr8D4g5_OHCbVptC5EPuvFz8CuIsOF#scrollTo=En6JaTe4Vlg5}
+\textbf{Rule:} Computation confirms, proof proves, conjecture stays open.
+\clearpage
+\section*{27. References}
+\textbf{Separation note:} This list separates JST materials from OE materials. OE materials belong to a separate work (OE v9.2.0), mentioned here for preamble only, and its DOI is not the DOI of this JST paper. This JST paper has no dedicated DOI.
+\textbf{JST verification notebooks:}
+\begin{itemize}
+\item \href{https://colab.research.google.com/drive/18F-fPWvMeOwLMeW2JSMXL8kOJPdrRYvL#scrollTo=8fmdRR5QAtAU}{Code JST-26} --- verification notebook.
+\item \href{https://colab.research.google.com/drive/14bDr8D4g5_OHCbVptC5EPuvFz8CuIsOF#scrollTo=En6JaTe4Vlg5}{JST Full Reproduction} --- verification notebook.
+\end{itemize}
+\textbf{Reproduction scripts:}
+\begin{itemize}
+\item \texttt{jst\_full\_reproduction.py} --- full reproduction package --- ALL PASSED.
+\item \texttt{jst-reproduction.html} --- full code and full outputs.
+\end{itemize}
+\textbf{OE sources --- separate work (preamble only):}
+\begin{itemize}
+\item \texttt{reproduce\_all.py} --- full reproduction package --- ALL PASSED.
+\item \texttt{reproduce\_102\_130.py} --- Codes 102 to 130.
+\item \texttt{reproduce\_107\_116\_35B.py} --- Codes 107 to 116 and Code35-B.
+\item \texttt{reproduce\_128\_130.py} --- Codes 128 to 130.
+\end{itemize}
+\textbf{OE verification notebooks:}
+\begin{itemize}
+\item \href{https://colab.research.google.com/drive/19-CK9fWerI3E\_8fWBYUiYlYIZQ6nzxwS\#scrollTo=54cBFRUrZ5Ts}{Colatz-product1} --- verification notebook.
+\item \href{https://colab.research.google.com/drive/17NZTecLhaHuTrE6B7HYCYmltyyY38JHm\#scrollTo=ZQccvLQ-ifYE}{Code107--Code116 (original)} --- verification notebook.
+\item \href{https://colab.research.google.com/drive/1h9lSeYcyqbixmKEvodaIOSzH861EI4n\_\#scrollTo=rFOMRI0Dk15W}{Code35-B} --- verification notebook.
+\item \href{https://colab.research.google.com/drive/1BCgalOLNLRX6L3m-GB45HcdtAEl-K10A\#scrollTo=ninyxX3-8pnp}{Code128 (original)} --- verification notebook.
+\end{itemize}
+\textbf{Versions and deposit:}
+\begin{itemize}
+\item \texttt{Jabri\_Checkout} v8.0.0 --- Zenodo: \href{https://doi.org/10.5281/zenodo.24601729}{10.5281/zenodo.24601729}
+\item \texttt{Jabri\_Checkout} v9.0.0 --- Zenodo: \href{https://doi.org/10.5281/zenodo.24729703}{10.5281/zenodo.24729703}
+\item v9.1.0 --- Zenodo: \href{https://doi.org/10.5281/zenodo.24733787}{10.5281/zenodo.24733787}
+\item Legal identifier: \href{https://doi.org/10.5281/zenodo.23924915}{10.5281/zenodo.23924915}
+\item Repository: \href{https://github.com/Jabri-web/jabri62018.github.io}{github.com/Jabri-web/jabri62018.github.io}
+\end{itemize}
+\textbf{Platform:}
+\begin{itemize}
+\item \href{https://jabri-com.vercel.app/}{Al-Jabri Oasis --- jabri-com.vercel.app}
+\item \href{https://t.me/jabri2025}{Telegram channel --- t.me/jabri2025}
+\end{itemize}
+\subsection*{Documentation, Deposit, Reproducibility}
+Version JST v8 Final --- 5 December 2026. Files: jst-tree.tex, jst-tree.html, jst\_full\_reproduction.py, jst-reproduction.html.
+Reproducibility: running jst\_full\_reproduction.py reproduces all numbers; verification notebooks reproduce the tables.
+© 2026 Abdulla Mohammed Nasser Al-Jabri --- All Rights Reserved
+Sinbad Unified Theory: Z + C + A = 1
+\clearpage
+\section*{28. Publication Record --- JST (No DOI)}
+\textbf{This JST paper has no dedicated DOI.} Do not cite any OE DOI as the DOI of this paper.
+\textbf{To cite this JST paper:} cite title and version (JST v8 Final) and file name until deposit.
+\textbf{OE record --- separate work (tracking only):} The following v9.2.0 record belongs to OE work, not this JST paper. It is mentioned here only so the two records are not mixed:
+\begin{enumerate}
+  \item \textbf{GitHub repository:}
+  \url{https://github.com/Jabri-web/jabri62018.github.io}
+  \item \textbf{Release v9.2.0 link:}
+  \url{https://github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.2.0}
+  \item \textbf{Zenodo record (OE):}
+  \url{https://zenodo.org/records/24833659}
+  \item \textbf{DOI (OE, not JST):}
+  \url{https://doi.org/10.5281/zenodo.24833659}
+  \item \textbf{OpenAIRE record (OE):}
+  \url{https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.24833659}
+\end{enumerate}
+\vspace{1em}
+\noindent
+\textbf{OE citation (for OE work only, not for this JST paper):}
+\begin{quote}
+Jabri. (2026). \textit{Jabri Inverse Tree for Collatz: Memory, Meeting, Reconciliation, Four Families.} Version v9.2.0. Zenodo. \url{https://doi.org/10.5281/zenodo.24833659}
+\end{quote}
+\clearpage
+\section*{Appendix: Figures}
+\addcontentsline{toc}{section}{Appendix: Figures}
+\subsection*{A. Jabri's Inverse Tree (Collatz)}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{jabri-tree.png}
+  \caption{\textbf{Jabri's Inverse Tree, schematic.} The diagram generated from the predecessor law $P_{\mathrm{full}}$, as documented in JST-4B. The cycle and its cut are in the text in JST-21 / JST-22. The cut version is $P_{\mathrm{cut}}$, where only the inverse edge $4 \to 1$ is deleted; the forward edge $1 \to 4$ stays in $T$.}
+  \label{fig:jst-tree-full}
+\end{figure}
+\subsection*{B. OE Tree Examples (Generic Cases)}
+The following figures are from the OE (Other Example) family, which are generic tree structures used to verify that the LCA formula works independently of the Collatz dynamics.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree1.png}
+  \caption{\textbf{OE Tree 1.} A simple generic tree used to test the LCA formula.}
+  \label{fig:oe-tree1}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree2.png}
+  \caption{\textbf{OE Tree 2.} A deeper tree showing the set of meeting nodes \(M^* = \{N3, Q1, Q2\}\).}
+  \label{fig:oe-tree2}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree3.png}
+  \caption{\textbf{OE Tree 3.} Verification example from Code35-B.}
+  \label{fig:oe-tree3}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree4.png}
+  \caption{\textbf{OE Tree 4.} The closure of the OE example.}
+  \label{fig:oe-tree4}
+\end{figure}
+\subsection*{C. Physical Model: Optical Branching Network --- Theoretical Diagram}
+The diagram below is a theoretical proposal. It illustrates, by analogy, how the branching structure of the inverse tree could be mapped onto a branching network. See the physical-window note in JST-19 / JST-20.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{jst-tree6.png}
+  \caption{\textbf{Optical Branching Network --- conceptual diagram.} A proposed schematic mapping of tree branching onto an optical branching network: a source, beam splitters (BS) in waveguides, and detectors. The diagram is an analogy for the branching structure.}
+  \label{fig:physical-model}
+\end{figure}
+\clearpage
+\end{document}

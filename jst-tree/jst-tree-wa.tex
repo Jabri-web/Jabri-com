@@ -1,0 +1,340 @@
+% jst-tree.tex
+% Compile with XeLaTeX ONLY
+% JST Version: v1.4.1
+% JST-4B to JST-26 + Backup 1 / Theorem 2 - Arabic Edition
+% القاعدة التحريرية: خليك بدومينك وتفنن وابدع فيه.
+% ما أُنجز يُنسب إلى العمل، وما بقي يُترك لاستكماله داخل الدومين.
+% البرهان، والحساب، والتفسير، معروضة منفصلة.
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{margin=2.2cm,headheight=14pt,footskip=28pt}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+% polyglossia (and bidi) must come AFTER amsmath / tabularx / hyperref / fancyhdr
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\newfontfamily\englishfont{Latin Modern Roman}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\definecolor{myblue}{RGB}{234,241,248}
+\definecolor{mygreen}{RGB}{238,247,240}
+\newtcolorbox{notebox}{colback=myblue,colframe=blue!40!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm,breakable}
+\newtcolorbox{okbox}{colback=mygreen,colframe=green!50!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm,breakable}
+\lstset{
+  basicstyle=\color{white}\ttfamily\small,
+  backgroundcolor=\color{black!90},
+  breaklines=true,
+  frame=single,
+  language=Python,
+  showstringspaces=false,
+  keywordstyle=\color{cyan},
+  commentstyle=\color{gray},
+  stringstyle=\color{yellow}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small JST v1.4.1}
+\fancyhead[R]{\small عبدالله محمد ناصر الجبري}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\title{شجرة JST --- البنية الهيكلية والطبقات\\[2mm]
+\large من JST-4B إلى JST-26 + النسخة الاحتياطية 1 / النظرية 2\\[4pt]
+\normalsize \textenglish{JST Tree - JST-4B to JST-26 + Backup 1 / Theorem 2 - JST v1.4.1}}
+\author{م/ عبدالله محمد ناصر الجبري \\[4pt] \small باحث مستقل \\[2pt] \small صنعاء - الجمهورية اليمنية \\[2pt] \small \textenglish{Email: jabri62018@gmail.com} \\[2pt] \small \textenglish{ORCID: 0009-0003-3319-3822} \\[2pt] \small \textenglish{Website: jabri-com.vercel.app} \\[2pt] \small \textenglish{JST Version: v1.4.1 --- Def. JST-17 Unified}}
+\date{الإصدار 1.4.1 - 6 ديسمبر 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\begin{tabular}{ll}
+المعرّف: & \textenglish{jst-tree} \\
+الملف المرجعي: & \textenglish{/oe/one/jst/jst-tree.html} \\
+إعادة الإنتاج: & \textenglish{jst-reproduct.ipynb} + \textenglish{Code132-B} \\
+بيئة التشغيل: & \textenglish{Python 3.13.18} \\
+الملف الأصل: & \textenglish{jst\_full\_reproduction.py} \\
+\end{tabular}
+\end{center}
+\noindent\textbf{الكلمات المفتاحية:} شجرة JST، القطع الهيكلي، الهيمنة، الطبقات العكسية، كولاتز.
+\section{الملخص}
+تدرس هذه الوثيقة شجرة JST، وهي الشجرة العكسية للتحويل الكلاسيكي لكولاتز بعد إزالة الحافة العكسية الدورية عند العقدة 4. وتقدم قاعدة القطع المصححة، وتصنيف العقد، وشجرة المهيمن على الرسم الخام، والرسم المصحح، وتدقيق الطبقات المقطوعة مقابل الارتفاع الأمامي حتى العمق 24، والنسخة الاحتياطية 1: هوية فرق الأحواض، والعائلات الأربع، وانفصالها، والحد التربيعي داخل المركبة $C$. والبراهين والفحوص العددية والأسئلة المفتوحة معروضة في أقسام منفصلة.
+\section{المقدمة}
+هذه الورقة تدرس شيئاً واحداً قابلاً للفحص: الشجرة العكسية المبنية من 1 بقانون السوابق. وسؤالان يقودان العمل: ما هي قاعدة القطع الصحيحة، وهل طبقات القطع تطابق الارتفاع الأمامي؟ والورقة منظمة كسجل مختبر: JST-4B إلى JST-10 تدقق الرسم الخام، و JST-11 إلى JST-12 تصححه، و JST-13 إلى JST-26 تدقق الطبقات المصححة، ثم تأتي النسخة الاحتياطية 1 بالنتائج التربيعية داخل المركبة. وقسم أخير يعرض الأسئلة المفتوحة داخل دوميننا.
+\section{المساهمات}
+\begin{itemize}
+\item قاعدة القطع المصححة، بفصل الورقة $-1$ عن المسار $1$.
+\item تدقيق الرسم الخام بـ 18 حافة، وتصحيحه إلى 17 حافة بحذف $32 \to 21$.
+\item شجرة المهيمن على الرسم الخام، مع $\text{idom}(21)=32$.
+\item تكافؤ الطبقات مع الارتفاع على مجموعة الأعداد التي تصل إلى 1.
+\item هوية فرق الأحواض داخل $C$، وأربع عائلات منفصلة، و $s_D(5) \ge D^{2}-69D$ لـ $D \ge 54$، وحد النسبة $1$.
+\item تصميم شبكة تفرع بصرية، موضحة في الملحق.
+\end{itemize}
+\section{مشكلة البحث}
+\begin{enumerate}
+\item ما هو تعريف القطع الهيكلي الصحيح الذي يميز العقد المتفرعة عن المسار والورقة؟
+\item هل طبقات السوابق المقطوعة $L_d$ تطابق الارتفاع الأمامي $h(n)$ لكل $n$ في النطاق المختبر، وهل الوالد فريد بعد القطع؟
+\end{enumerate}
+\section{المنهجية}
+\begin{enumerate}
+\item \textbf{بناء عكسي:} من الجذر 1 بقانون السوابق $2y$ و $(y-1)/3$.
+\item \textbf{برهان جبري:} قانون السوابق، وتفكيك الشجرة، والجزء الفردي.
+\item \textbf{فحص عددي:} الأكواد تفحص التنفيذ على الأعماق والنطاقات المذكورة.
+\end{enumerate}
+\section{التعريفات}
+لتكن $T$ تحويل كولاتز:
+\[T(n) = n/2 \text{ إذا كان } n \text{ زوجيًا،} \quad T(n) = 3n+1 \text{ إذا كان } n \text{ فرديًا}.\]
+ولتكن السوابق الكاملة:
+\[P_{\text{full}}(n) = \{2n\} \cup \{(n-1)/3 \text{ إذا كان } (n-1)/3 \text{ فردياً موجباً}\}.\]
+ولتكن السوابق المقطوعة:
+\[P_{\text{cut}}(n) = P_{\text{full}}(n) \setminus \{1\} \text{ إذا كان } n=4، \text{ وإلا } P_{\text{full}}(n).\]
+ولتكن الطبقات:
+\[L_0 = \{1\}, \quad L_{d+1} = \{v \in P_{\text{cut}}(u) : u \in L_d, v \notin \cup_{i \le d} L_i\}.\]
+ولتكن $h(n)$ الارتفاع الأمامي: عدد خطوات $T$ من $n$ إلى 1، إذا وصل $n$ إلى 1، وإلا غير معرف.
+\textbf{العمق:} $d(1)=0$، و $d(v)=d(u)+1$ إذا كان $v \in P_{\text{cut}}(u)$.
+\textbf{الجزء الفردي:} اكتب $n = \operatorname{oddpart}(n) \cdot 2^{k}$ مع $k \ge 0$، حيث $\operatorname{oddpart}(n)$ فردي. وهو وحيد بفرادة التحليل إلى عوامل أولية.
+\textbf{المركبة:} لتكن $C$ المركبة المتصلة لـ 1 في الشجرة المقطوعة. النظرية 2 مثبتة داخل $C$.
+\textbf{قانون السوابق:} السابق الزوجي $2y$ دائماً. والسابق الفردي موجود إذا وفقط إذا كان $y \equiv 4 \pmod 6$، وهو عندئذ $(y-1)/3$.
+\begin{notebox}
+\textbf{اتفاق الرسم:} الأقسام JST-4B إلى JST-10 تدقق \textbf{الرسم الخام} بـ 18 حافة، بما فيها الحافة $32 \to 21$. والأقسام JST-11-B و JST-12 ترفض تلك الحافة. والأقسام JST-13 فصاعداً تستعمل \textbf{الرسم المصحح} بـ 17 حافة.
+\end{notebox}
+\section{JST-4B: قاعدة القطع المصححة --- تدقيق الرسم الخام}
+\subsection{الرسم الخام، 18 حافة}
+\[\text{children}_{\text{raw}} = \{1:[2], 2:[4], 4:[8], 8:[16], 16:[32,5], 5:[10], 10:[20,3], 20:[40], 3:[6], 32:[64,21], 40:[80], 6:[12], 64:[128,21], 21:[42]\}\]
+ولتكن $d_{\text{direct}}(v)$ عدد الأبناء المباشرين، و $d_{\text{effective}}(v) = 0$ إذا كان $d_{\text{direct}} \le 1$ وإلا $d_{\text{direct}}$.
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\textbf{الدالة} & \textbf{عدد القطوع} & \textbf{عدد غير القطوع} \\ \hline
+$d_{\text{direct}}$ & 11 & 7 \\ \hline
+$d_{\text{effective}}$ & 8 & 10 \\ \hline
+\end{tabularx}
+\end{center}
+القطوع تحت $d_{\text{direct}}$ هي: $(8,16)$، $(16,5)$، $(5,10)$، $(10,20)$، $(10,3)$، $(32,21)$، $(40,80)$، $(6,12)$، $(64,128)$، $(64,21)$، $(21,42)$.
+\section{JST-5: الاختبار الثالث --- التفرع المنمّط --- تدقيق الرسم الخام}
+\[d_{\text{branch}}(v) = d_{\text{direct}}(v) \text{ إذا كان } \ge 2 \text{ وإلا } 0, \quad d_{\text{typed}}(v) = -1 \text{ إذا ورقة، } 1 \text{ إذا مسار، } d_{\text{direct}} \text{ إذا تفرع}.\]
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\textbf{الدالة} & \textbf{قطوع} & \textbf{غير قطوع} \\ \hline
+$d_{\text{direct}}$ & 11 & 7 \\ \hline
+$d_{\text{branch}}$ & 8 & 10 \\ \hline
+$d_{\text{typed}}$ & 11 & 7 \\ \hline
+\end{tabularx}
+\end{center}
+أصناف القطوع تحت $d_{\text{typed}}$: $(1,2)$ مرتان، $(2,1)$ خمس مرات، $(1,-1)$ ثلاث مرات، $(2,-1)$ مرة واحدة. وتمييز الورقة $-1$ ضروري.
+\section{JST-6: التحقق من القطع الهيكلي --- تدقيق الرسم الخام}
+لكل عقدة $v$، القطوع الواردة من آبائها والقطوع الصادرة إلى أبنائها تحت $d_{\text{typed}}$. مثال العقدة 10: وارد واحد من 5 وهو قطع، وصادران إلى 20 و 3 وهما قطعان، فالمجموع 3. والجدول الكامل في \textenglish{jst-reproduct.ipynb}.
+\section{JST-7: تصنيف العقد حسب $H(v)$ --- تدقيق الرسم الخام}
+لكل $v$، $H = (C_{\text{in}}, C_{\text{out}}, \text{deg}_{\text{in}}, \text{deg}_{\text{out}})$. التصنيف: ورقة إذا $d=0$، فرع متشعب إذا $\text{deg}_{\text{out}}>1$، اندماج إذا $\text{deg}_{\text{in}}>1$، وإلا عقدة مسار عادية. وعلى الرسم الخام، 21 عقدة اندماج لأن لها أبوين 32 و 64 في البيانات الخام. وهذا التصنيف يُراجع بعد JST-12.
+\section{JST-8: تدقيق الهيمنة --- تدقيق الرسم الخام}
+$a$ يهيمن على $b$ إذا كان $a$ على كل مسار من 1 إلى $b$ في الرسم الخام.
+\begin{itemize}
+\item 16 يهيمن على 21: نعم، على الرسم الخام.
+\item 32 يهيمن على 21: نعم، على الرسم الخام، لأن 64 نفسها تحت 32.
+\item 64 يهيمن على 21: لا، لأن المسار الخام عبر $32 \to 21$ لا يمر بـ 64.
+\end{itemize}
+\section{JST-9: شجرة المهيمن --- تدقيق الرسم الخام}
+المهيمن المباشر $\text{idom}(b)$ هو أعمق مهيمن صارم على $b$ على الرسم الخام. النتائج على الرسم الخام: $\text{idom}(21)=32$، و $\text{idom}(3)=10$، و $\text{idom}(12)=6$. والهيمنة اللاحقة على الرسم الخام: 16 تهيمن لاحقاً على 8 و 4 و 2 و 1، و 10 تهيمن لاحقاً على 5.
+\section{JST-10: الهيمنة $\cap$ الهيمنة اللاحقة --- تدقيق الرسم الخام}
+عقدة التحكم الهيكلي هي التي يزيد فيها كل من عدد المهيمن عليها وعدد المهيمن عليها لاحقاً عن 1. على الرسم الخام: $[2,4,6,8,10,16,40]$ وعددها 7.
+\section{JST-11 و JST-11-B و JST-12: الالتفاف والرسم القانوني}
+\subsection{JST-11: الالتفاف}
+الحافة $32 \to 21$ مرفوضة لأن $T(21)=64 \ne 32$. والحافة الصحيحة الوحيدة إلى 21 هي $64 \to 21$.
+\subsection{JST-11-B: الاتجاه}
+$4 \to 5$ صعوداً مرفوض لأن $T(5)=16 \ne 4$. و $5 \to 16$ هبوطاً صحيح لأن $T(5)=16$. و $3 \to 10$ هبوطاً صحيح لأن $T(3)=10$.
+\subsection{JST-12: الرسم المصحح، 17 حافة}
+\[\text{children}_{\text{corr}} = \{1:[2], 2:[4], 4:[8], 8:[16], 16:[32,5], 5:[10], 10:[20,3], 20:[40], 3:[6], 32:[64], 40:[80], 6:[12], 64:[128,21], 21:[42]\}\]
+كل حوافه تحقق $T(v)=u$. وأب 21 الوحيد هو 64. وعلى الرسم المصحح تصبح عقد التحكم $[2,4,6,8,10,16,40,64]$ وعددها 8.
+\section{JST-13 و JST-14 و JST-15 و JST-16: السلامة والمولدات --- الرسم المصحح}
+بناء أمامي من 1 إلى 2000 و 10000، وبناء عكسي حتى الأعماق 6 و 8 و 10 و 12: العقد والحواف متساوية في كل الأعماق على الرسم المصحح.
+\section{JST-17 و JST-18 و JST-19: المراجعة المجمدة والارتفاع}
+\subsection{JST-19: المبرهنات الأساسية}
+\textbf{M1:} $|P_{\text{full}}(n)| = 2$ إذا وفقط إذا كان $n \equiv 4 \pmod 6$. \textbf{M2:} $|P_{\text{full}}(n)| \in \{1,2\}$ و $|P_{\text{cut}}(n)| \in \{1,2\}$ و $T(v)=n$ لكل $v \in P_{\text{full}}(n)$. \textbf{M3:} $|L_d| \le |L_{d+1}| \le 2|L_d|$ و $|L_d| \le 2^d$.
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\textbf{العمق} & \textbf{$|L_d|$} \\ \hline
+0--14 & 1, 1, 1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 10, 14, 18 \\ \hline
+\end{tabularx}
+\end{center}
+و $h(27)=111$ و $h(16)=4$ و $h(5)=5$ و $h(21)=7$.
+\section{JST-20 و JST-21: مستقل $h$ والوالد الفريد}
+بناء $L$ حتى 16: عدد العقد 132، عدم تطابق $h$ يساوي $[]$، غير محلولة $[]$، واتساق الوالد \textenglish{PASS}. والحدود عند 16: 29 عقدة.
+\section{JST-22-A: إزالة الدورة والتدقيق المستقل}
+أربع شروط: \textbf{C1:} $1 \in P_{\text{full}}(4)$ و $1 \notin P_{\text{cut}}(4)$ و $T(1)=4$. \textbf{C2:} $P_{\text{cut}}(n) = P_{\text{full}}(n) - \{1\}$ إذا $n=4$ وإلا $P_{\text{full}}(n)$ لكل $n$ حتى 5000. \textbf{C3:} لا محاولات مكررة. \textbf{C4:} $h(v) = d$ لكل $v$. النتيجة: الأربعة \textenglish{PASS} على سجل التشغيل.
+\section{JST-23 و JST-24: تدقيق أعمق وتطابق العمق}
+بناء حتى 24: عدد العقد 868، ومحاولات مكررة $[]$. و $|L_d|$ حتى 24 هي: 1, 1, 1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 10, 14, 18, 24, 29, 36, 44, 58, 72, 91, 113, 143, 179. وفحص $N=100000$: لم يصل $[]$، و $\max h = 350$ عند $n=77031$. وفحص 1 إلى 1000 حتى 24: مفقود $[]$. و \textenglish{JST-24}: عدم تطابق العمق $[]$.
+\subsection{JST-24: برهان التكافؤ}
+\textbf{الخطوة 1.} إذا كان $n \in L_d$ فإن $h(n)=d$. بالاستقراء على $d$: $L_0=\{1\}$ و $h(1)=0$. وإذا كان $n \in L_{d+1}$، فإن $n \in P_{\text{cut}}(u)$ لبعض $u \in L_d$، فيكون $T(n)=u$، وبالاستقراء $h(u)=d$، فيكون $h(n)=d+1$.
+\textbf{الخطوة 2.} إذا كان $h(n)=d$ ووصل $n$ إلى 1، فإن $n \in L_d$. بالاستقراء على $d$: $h(n)=0$ يعطي $n=1 \in L_0$. وإذا كان $h(n)=d+1$، فإن $T(n)$ ارتفاعه $d$، فيكون $T(n) \in L_d$ بالاستقراء، و $n \in P_{\text{cut}}(T(n))$ لأن الحافة الأمامية سابقة مقطوعة قانونية. فيكون $n \in L_{d+1}$.
+\textbf{الخطوة 3.} التكافؤ والحوض المنتهي. إذن، على مجموعة الأعداد التي تصل إلى 1:
+\[
+\boxed{n \in L_d \iff h(n)=d}
+\]
+\[
+\boxed{
+\bigcup_{d\ge0}L_d
+=
+\{n\in\mathbb{N}^{+}:h(n)<\infty\}
+}
+\]
+\section{JST-25 و JST-26: التدقيق النهائي}
+\textenglish{JST-25}: تدقيق $N=20000$: لا وصول $[]$ ولا عكس سيئ $[]$. \textenglish{JST-26}: \textbf{M1} للكامل والمقطوع $[]$، \textbf{M2} $[]$، \textbf{M3} تكرار الطبقات $[]$ حيث التنبؤ $|L_d| + \#\{u \in L_d : u \equiv 4 \pmod 6, u \ne 4\} = |L_{d+1}|$.
+\begin{okbox}
+\textbf{نتيجة سجل التشغيل:} \textenglish{REPRODUCTION JST-4B TO JST-26: ALL PASSED}.
+\end{okbox}
+\section{النسخة الاحتياطية 1: هوية فرق الأحواض --- Theorem 1 داخل $C$}
+لتكن $B_D(m)$ حوض $m$ حتى العمق $D$، و $s_D(m)=|B_D(m)|$.
+\textbf{النظرية 1:} داخل المركبة $C$، لكل $D \ge 8$:
+\[B_D(5) \setminus B_D(40) = \{5,10,20\} \sqcup B_D(3)\]
+\[s_D(5) - s_D(40) = D-3\]
+البرهان: الفرع الخارج من 10 ينقسم إلى فرع 20 وهو داخل حوض 40، وفرع 3 وهو حوض 3. وبما أن عمق 3 هو 7، فإن $B_D(3) = \{3 \cdot 2^{k} : 0 \le k \le D-7\}$، فيكون $s_D(3)=D-6$. ومنه $3+(D-6)=D-3$.
+\section{النسخة الاحتياطية 1: بناء العائلات الأربع --- Lemma A}
+\textbf{Lemma A:} لكل $a \equiv 1 \pmod 3$ و $t \ge 0$ كما في الوثيقة، $Q_a(t) = (a \cdot 4^{t} - 1)/3$ عدد صحيح فردي موجب، و $T(Q_a(t)) = a \cdot 4^{t}$.
+البرهان: بما أن $a \equiv 1 \pmod 3$ و $4^{t} \equiv 1 \pmod 3$، فإن $a \cdot 4^{t} \equiv 1 \pmod 3$، فيقبل القسمة على 3. والقاسم 3 فردي، والعدد الفردي إذا قُسم قسمة صحيحة على عدد فردي كان الناتج فردياً. إذن $Q_a(t)$ فردي. وأخيراً $3Q_a(t)+1 = a \cdot 4^{t}$، فيكون $T(Q_a(t)) = a \cdot 4^{t}$ لأن $Q_a(t)$ فردي. ثم تؤدي القسمة المتكررة على 2 إلى $a$، فيكون $d(2^{s}Q_a(t)) = d(a)+1+2t+s$. العائلات الأربع: $a=40$ و $13$ و $37$ و $61$، وأجزاؤها الفردية $5$ و $13$ و $37$ و $61$ متميزة.
+\section{النسخة الاحتياطية 1: انفصال العائلات --- Lemma B}
+لو تساوى عنصران: $2^{s}Q_a(t) = 2^{r}Q_b(u)$، وبما أن كلا الحدين فردي بعد إزالة قوى 2، نحصل على $Q_a(t) = Q_b(u)$، ومنه $a \cdot 4^{t} = b \cdot 4^{u}$. وبأخذ الجزء الفردي: $\operatorname{oddpart}(a) = \operatorname{oddpart}(b)$. والقيم الأربع متميزة، فلا تتداخل العائلات الأربع.
+\section{النسخة الاحتياطية 1: الحد التربيعي --- Lemma C}
+\textbf{Lemma C:} لعائلة بذرتها $a$، عدد عناصرها حتى العمق $D$ هو $L_a(D) = D^{2}/4 - O(D)$.
+البرهان: العمق $d(2^{s}Q_a(t)) = d(a)+1+2t+s$. ولـ $t$ ثابت، $s$ يجري $0 \le s \le D-d(a)-1-2t$، فيعطي $D-d(a)-2t$ عنصراً. وجمع $t$ من 0 إلى $(D-d(a)-1)/2$ يعطي مجموعاً حسابياً: $\sum_{t} (D-d(a)-2t) = D^{2}/4 - O(D)$. وحد $O(D)$ يعتمد على $d(a)$ فقط، لا على $D^{2}$. وجمع العائلات الأربع المنفصلة يعطي $s_D(5) \ge D^{2} - 69D$ لـ $D \ge 54$، حيث 69 مجموع الثوابت الأربع من $d(a)$.
+\section{النسخة الاحتياطية 1: النظرية 2 --- مثبتة داخل $C$}
+\textbf{النظرية 2:} داخل المركبة $C$، لـ $D \ge 54$:
+\[s_D(5) \ge D^{2} - 69D, \qquad \lim_{D \to \infty} \frac{s_D(40)}{s_D(5)} = 1\]
+البرهان: من النظرية 1: $1 - s_D(40)/s_D(5) = (D-3)/s_D(5) \le (D-3)/(D^{2}-69D) \to 0$.
+\section{Code132-B: فحص عددي}
+النطاق: ستة أعماق. الكود يبني الشجرة مرة واحدة حتى العمق الأقصى، ويتحقق من علاقة الأب والابن بواسطة $T$، ومن الاحتواء $B_D(40) \subset B_D(5)$، ومن انفصال $B_D(3)$ عن $B_D(40)$، ومن مساواة الفرق المجموعي، ومن عدد عناصر حوض 3، ويرفض قائمة أعماق فارغة بدل تحويلها إلى افتراضيات. وفحص الأبناء على المجموعة:
+\begin{lstlisting}
+if set(children.get(10, [])) != {20, 3}:
+    print("FAIL: children(10) structure")
+print("PROCESS EXIT CODE:", exit_code)
+\end{lstlisting}
+هذا القسم يسجل فحصاً عددياً. النظرية 2 أعلاه مثبتة باستقلال عنه.
+\section{النتائج العددية ونطاقاتها}
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\textbf{الفحص} & \textbf{النطاق} \\ \hline
+JST-20 / JST-21: الطبقات مقابل $h$، الوالد الفريد & الأعماق 0 إلى 16، 132 عقدة \\ \hline
+JST-22-A: إزالة الدورة، $P_{\text{cut}}$ & $n$ حتى 5000 \\ \hline
+JST-23: تدقيق أعمق & الأعماق 16 إلى 24، 868 عقدة \\ \hline
+JST-23: فحص الارتفاع & $N=100000$، و $\max h = 350$ عند $n=77031$ \\ \hline
+JST-25: التدقيق النهائي & $N=20000$ \\ \hline
+Code132-B & ستة أعماق \\ \hline
+\end{tabularx}
+\end{center}
+\section{ما لم يُحسم بعد --- الأسئلة المفتوحة --- في دوميننا}
+\begin{itemize}
+\item \textbf{السؤال المفتوح:} هل يمتد حد النسبة إلى بذور أخرى خارج العائلات الأربع المثبتة هنا؟
+\item \textbf{السؤال المفتوح:} هل يبقى العدد 16 في المرتبة الأولى للأعماق من 25 إلى 40؟
+\item \textbf{السؤال المفتوح:} هل تمتد Lemma C إلى العائلة التالية بعد $a=61$؟
+\item \textbf{السؤال المفتوح:} ماذا يقيس الجهاز البصري عند بنائه للأعماق من 16 إلى 24؟
+\item \textbf{السؤال المفتوح:} هل يمكن تمديد Code132-B من ستة أعماق إلى الأعماق من 16 إلى 24؟
+\end{itemize}
+\section{المناقشة}
+الخطأ القديم كان دمج الورقة مع المسار في $d$. والتصحيح بفصل الورقة $-1$ يعيد 3 قطوع كانت ضائعة. والخطأ الثاني كان تقديم هيمنة الرسم الخام باعتبارها هيمنة شجرة مصححة. والتصحيح يفصل الرسمين: 18 حافة خام، 17 حافة مصححة. والمعبر الوحيد هو 10، لأن $10 \equiv 4 \pmod 6$، وسابقه الفردي الوحيد هو 3. والحافة $32 \to 21$ كانت وهماً بصرياً، لأن $T(21)=64$.
+\section{الخاتمة}
+القطع مصحح والحافة غير القانونية مرفوعة. والطبقات مطابقة للارتفاع الأمامي حتى 24، والحد التربيعي قائم داخل المركبة $C$. والأسئلة المفتوحة مذكورة في القسم السابق، داخل دوميننا.
+% ============================================================
+% ملحق الصور - ملحق واحد فقط
+% الملفات: jabri-tree.png, oe-tree1.png, oe-tree2.png, oe-tree3.png, oe-tree4.png, jst-tree6.png
+% ============================================================
+\clearpage
+\section*{ملحق الصور}
+\addcontentsline{toc}{section}{ملحق الصور}
+\subsection*{أ. شجرة الجبري العكسية (كولاتز)}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{jabri-tree.png}
+  \caption{\textbf{شجرة الجبري العكسية الكاملة (\(P_{\text{full}}\)).} الشجرة الكاملة حتى العمق $D$، بما فيها الدورة $1 \to 4 \to 2 \to 1$. وتمثل الرسم الخام المولد بمجموعة السوابق الكاملة $P_{\text{full}}$، كما هو موثق في JST-4B.}
+  \label{fig:jst-tree-full}
+\end{figure}
+\subsection*{ب. أمثلة أشجار عامة}
+الأشكال التالية من عائلة OE، وهي \textbf{ليست} أشجار كولاتز، بل بنى شجرية عامة تستعمل للتحقق من أن صيغة اللقاء $LCA$ تعمل باستقلال عن ديناميكية كولاتز.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree1.png}
+  \caption{\textbf{شجرة OE الأولى.} شجرة عامة بسيطة تستعمل لاختبار صيغة اللقاء $LCA$.}
+  \label{fig:oe-tree1}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree2.png}
+  \caption{\textbf{شجرة OE الثانية.} شجرة أعمق تبين مجموعة عقد اللقاء $M^* = \{N3, Q1, Q2\}$.}
+  \label{fig:oe-tree2}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree3.png}
+  \caption{\textbf{شجرة OE الثالثة.} مثال تحقق من Code35-B.}
+  \label{fig:oe-tree3}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree4.png}
+  \caption{\textbf{شجرة OE الرابعة.} إغلاق مثال OE.}
+  \label{fig:oe-tree4}
+\end{figure}
+\subsection*{ج. النموذج الفيزيائي: شبكة تفرع بصرية}
+النموذج الفيزيائي يستعمل شبكة تفرع بصرية لتمثيل بنية الشجرة العكسية. والصورة أدناه تبين التصميم التجريبي.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{jst-tree6.png}
+  \caption{\textbf{تصميم شبكة التفرع البصرية.} التصميم التجريبي لاختبار بنية الشجرة العكسية. ليزر مضخة يولد أزواج فوتونات عبر بلورة BBO. والفوتونات تمر عبر مقسمات حزمة (BS) في موجهات، وتُكشف بواسطة ثنائيات انهيارية (APD) لقياس التزامن.}
+  \label{fig:physical-model}
+\end{figure}
+\clearpage
+\section{المراجع}
+\textbf{سكربتات إعادة الإنتاج:}
+\begin{itemize}
+\item \texttt{jst\_full\_reproduction.py} --- حزمة إعادة الإنتاج الكاملة --- \textenglish{ALL PASSED}.
+\item \texttt{jst-reproduct.ipynb} --- دفتر التحقق --- \textenglish{ALL PASSED}.
+\item \texttt{Code132-B} --- تدقيق حسابي عند ستة أعماق.
+\end{itemize}
+\textbf{دفاتر التحقق:}
+\begin{itemize}
+\item \href{https://colab.research.google.com/drive/14bDr8D4g5_OHCbVptC5EPuvFz8CuIsOF\#scrollTo=En6JaTe4Vlg5}{jst-reproduct}
+\end{itemize}
+\textbf{أعمال OE ذات الصلة:}
+\begin{itemize}
+\item \textenglish{OE v9.3.0} و \textenglish{OE v9.2.0} --- مرجع خارجي.
+\item \textenglish{Zenodo DOI 10.5281/zenodo.24833659} --- عمل OE ذو صلة.
+\item \textenglish{Legal identifier: \href{https://doi.org/10.5281/zenodo.23924915}{10.5281/zenodo.23924915}}
+\item \textenglish{Repository: \href{https://github.com/Jabri-web/jabri62018.github.io}{github.com/Jabri-web/jabri62018.github.io}}
+\end{itemize}
+\textbf{المنصة:}
+\begin{itemize}
+\item \href{https://jabri-com.vercel.app/}{واحة الجبري --- \textenglish{jabri-com.vercel.app}}
+\item \href{https://t.me/jabri2025}{قناة \textenglish{Telegram} --- \textenglish{t.me/jabri2025}}
+\end{itemize}
+\subsection*{التوثيق والإيداع وإعادة الإنتاجية}
+الإصدار 1.4.1 --- \textenglish{JST v1.4.1} --- السبت 6 ديسمبر 2026. الملفات: \textenglish{jst-tree.tex} (عربي).
+\textenglish{© 2026 Abdulla Mohammed Nasser Al-Jabri --- All Rights Reserved}
+\textenglish{Sinbad Unified Theory: Z + C + A = 1}
+\clearpage
+\section*{سجل النشر --- الإصدار v1.4.1}
+\addcontentsline{toc}{section}{سجل النشر --- الإصدار v1.4.1}
+\begin{enumerate}
+  \item \textbf{مستودع GitHub:}
+  \url{https://github.com/Jabri-web/jabri62018.github.io}
+  \item \textbf{المنصة:}
+  \url{https://jabri-com.vercel.app/}
+\end{enumerate}
+\vspace{1em}
+\noindent
+\textbf{للاستشهاد بهذا العمل:}
+\begin{quote}
+Jabri. (2026). \textit{شجرة JST --- البنية الهيكلية والطبقات: من JST-4B إلى JST-26 + النسخة الاحتياطية 1.} الإصدار v1.4.1.
+\end{quote}
+\end{document}

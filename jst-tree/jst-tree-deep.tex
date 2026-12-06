@@ -1,0 +1,387 @@
+% jst-tree.tex
+% Compile with XeLaTeX ONLY
+% JST-17 Unified: Formal Proof Closure
+% Version: v1.3 - Under Review
+
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{margin=2.2cm,headheight=14pt,footskip=28pt}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\newfontfamily\englishfont{Latin Modern Roman}
+
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\definecolor{myblue}{RGB}{234,241,248}
+\definecolor{mygreen}{RGB}{238,247,240}
+\definecolor{gold}{HTML}{B48A00}
+
+\newtcolorbox{notebox}{colback=myblue,colframe=blue!40!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm,breakable}
+\newtcolorbox{okbox}{colback=mygreen,colframe=green!50!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm,breakable}
+
+\lstset{
+  basicstyle=\color{white}\ttfamily\small,
+  backgroundcolor=\color{black!90},
+  breaklines=true,
+  frame=single,
+  language=Python,
+  showstringspaces=false,
+  keywordstyle=\color{cyan},
+  commentstyle=\color{gray},
+  stringstyle=\color{yellow}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small JST-17 Unified (Under Review)}
+\fancyhead[R]{\small عبدالله محمد ناصر الجبري}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\title{شجرة الجبري العكسية لكولاتز\\
+\large البرهان الرياضي الكامل (JST-26)\\
+\normalsize \textenglish{JST-17 Unified: Formal Proof Closure - v1.3}}
+\author{م/ عبدالله محمد ناصر الجبري \\[4pt] \small باحث مستقل \\[2pt] \small صنعاء - الجمهورية اليمنية \\[2pt] \small \textenglish{Email: jabri62018@gmail.com} \\[2pt] \small \textenglish{ORCID: 0009-0003-3319-3822} \\[2pt] \small \textenglish{Website: jabri-com.vercel.app}}
+\date{الإصدار 1.3 - 6 ديسمبر 2026 - الأحد}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{tabular}{ll}
+المعرّف: & \textenglish{jst-tree} \\
+الملف المرجعي: & \textenglish{jst-tree.html} \\
+الحالة: & تحت المراجعة - \textenglish{UNDER REVIEW} \\
+إعادة الإنتاج: & \textenglish{jst\_full\_reproduction.py} - \textenglish{ALL PASSED} \\
+بيئة التشغيل: & \textenglish{Python 3.13.18} \\
+\textenglish{Product1}: & \textenglish{jst-product.ipynb} - \textenglish{ALL PASSED} \\
+\end{tabular}
+\end{center}
+
+\noindent\textbf{الكلمات المفتاحية:} كولاتز، الشجرة العكسية، البرهان الرياضي، دالة الارتفاع، \textenglish{Collatz, Inverse Tree, Formal Proof, Height Function}.
+
+\section{المقدمة}
+تدرس هذه الوثيقة الشجرة العكسية للتحويل الكلاسيكي لكولاتز. نركّز على بنية الشجرة نفسها: كيف تنمو أحواضها، وكيف تتفرع، وما هو الفرق الدقيق بين حوض 5 وحوض 40. ونثبت في هذا الإطار هوية الفرق، وحدًا أدنى تربيعيًا، ونهاية النسبة بين الحوضين، مع تحقق عددي موثق.
+
+\section{مشكلة البحث}
+السؤالان المركزيان هما:
+\begin{enumerate}
+\item ما هو الحد الأدنى لحجم حوض 5 عند العمق $D$؟
+\item ما هو الفرق الدقيق $s_D(5) - s_D(40)$، وما هي نهاية النسبة $s_D(40)/s_D(5)$؟
+\end{enumerate}
+
+\section{الملخص}
+تدرس هذه الوثيقة الشجرة العكسية للتحويل الكلاسيكي لكولاتز، مع التركيز على أحواض العقد 5 و16 و40. وتجمع الوثيقة النتائج البنيوية والتحقق العددي المرتبط بالأكواد \textenglish{JST-4B} حتى \textenglish{JST-26}.
+
+تتضمن النتيجة البنّاءة الأساسية أربع عائلات لا نهائية من السلاسل المتباينة داخل حوض 5، وتنتج منها حدود دنيا تربيعية لحجم الحوض عند العمق $D$، بالصيغة $s_D(5) \ge D^2 - O(D)$. ويثبت \textenglish{JST-23} هوية الفرق بين حوضي 5 و40، ويغلق \textenglish{JST-26} هذه الهوية بمساواة مجموعات لكل العناصر، ويثبت نهاية النسبة بين الحوضين.
+
+\begin{okbox}
+\textbf{إعادة إنتاج موثقة:} تم تشغيل \textenglish{jst\_full\_reproduction.py} في ملف \textenglish{jst-product.ipynb}. النتيجة: \textenglish{ALL PASSED}.
+\end{okbox}
+
+\section{ما أُنجز في هذه الورقة}
+تحدد هذه الورقة مساهماتها الأصلية:
+
+\textbf{البراهين المستقلة:}
+\begin{itemize}
+\item إثبات هوية الفرق $s_D(5) - s_D(40) = D - 3$ لكل $D \ge 8$ (مساواة مجموعات كاملة).
+\item إثبات حد أدنى تربيعي $s_D(5) \ge D^2 - O(D)$ عبر أربع عائلات منفصلة جبريًا.
+\item إثبات نهاية النسبة $\lim_{D\to\infty} s_D(40)/s_D(5) = 1$.
+\item إثبات انفصال العائلات الأربع عبر الجزء الفردي $\operatorname{odd}(a)$.
+\end{itemize}
+
+\textbf{التحقق العددي الموثق:}
+\begin{itemize}
+\item \textenglish{JST-23} و \textenglish{JST-24}: تحقق عام لهوية الفرق لجميع $D$ في $[8, 50]$.
+\item \textenglish{JST-22-B} إلى \textenglish{JST-29}: تحقق من التدرج والحد التربيعي المركب.
+\item \textenglish{JST-18}: تحقق عددي من تفوق 16 على 40 في أزواج الالتقاء للأعماق 18--32.
+\item \textenglish{jst\_full\_reproduction.py}: \textenglish{ALL PASSED}.
+\end{itemize}
+
+\section{ما لم يُحسم بعد --- الأسئلة المفتوحة}
+\begin{itemize}
+\item السؤال المفتوح: هل يوجد حد عام لنسبة $M(16)/M(40)$؟
+\item السؤال المفتوح: هل يبقى العدد 16 في المرتبة الأولى لكل عمق؟
+\item نطاق التحقق العددي الحالي لـ \textenglish{JST-22-A} و \textenglish{JST-23}: الأعماق من 16 إلى 24.
+\end{itemize}
+
+\section{المنهجية}
+المنهجية ثلاثية:
+\begin{enumerate}
+\item \textbf{بناء عكسي:} من الجذر 1 بقانون السوابق $2y$ و $(y-1)/3$.
+\item \textbf{برهان جبري:} استقلال العائلات عبر الجزء الفردي $\operatorname{odd}(a)$.
+\item \textbf{تحقق عددي:} الأكواد تتحقق من التنفيذ ولا تحل محل البرهان. الكود يتحقق فقط من أن التنفيذ لم يخطئ في الأعماق المختبرة.
+\end{enumerate}
+
+\section{التعريفات}
+لتكن $T$ تحويل كولاتز:
+\[T(n) = n/2 \text{ إذا كان } n \text{ زوجيًا،} \quad T(n) = 3n+1 \text{ إذا كان } n \text{ فرديًا}.\]
+ولتكن $T_D$ الشجرة العكسية المقتطعة عند العمق $D$، الجذر فيها هو 1، وعمق العقدة هو عدد حواف مسارها إلى الجذر.
+
+ولتكن $B_D(m)$ حوض $m$ في $T_D$، أي $m$ وجميع أحفاده العكسيين حتى العمق $D$. وليكن $s_D(m) = |B_D(m)|$.
+
+\textbf{قانون السوابق الكامل (P\_full):}
+\[P_{\text{full}}(y) = \{2y\} \cup \begin{cases} \{(y-1)/3\}, & y \equiv 4 \pmod 6 \\ \varnothing, & \text{خلاف ذلك} \end{cases}\]
+\textbf{قانون السوابق المقطوع (P\_cut):} نستثني الحافة $4 \to 1$ لكسر دورة $1 \to 4 \to 2 \to 1$:
+\[P_{\text{cut}}(y) = \begin{cases} P_{\text{full}}(y) \setminus \{1\}, & y = 4 \\ P_{\text{full}}(y), & y \neq 4 \end{cases}\]
+\textbf{أزواج الالتقاء:} لعقدة $m$، عدد أزواج المسارات التي يكون التقاءها الأدنى عند $m$ هو $M(m) = s_1 \cdot s_2 + s_1 + s_2$، حيث $s_1$ و $s_2$ حجما فرعي العقدة.
+
+\textbf{كفاءة التوازن (eff\_branch):} 
+\[\operatorname{eff}_{\text{branch}}(m) = \frac{s_1 \cdot s_2}{(s_1 + s_2)^2}\]
+وحدها الأقصى النظري $0.25$ ويتحقق عندما $s_1 = s_2$. (تم تصحيح هذه الصيغة، لتفادي الخلط مع حجم الحوض الكلي).
+
+\section{البنية الهرمية: المسار 5-10-20-40 وحوض 3}
+
+\subsection{لمّة 1: أبناء المسار 5-10-20-40}
+المسار الأمامي هو:
+\[40 \to 20 \to 10 \to 5\]
+وفي الشجرة العكسية (بعد القطع)، أبناء هذه العقد هي:
+\[\operatorname{children}(5) = [10], \quad \operatorname{children}(10) = [20, 3], \quad \operatorname{children}(20) = [40]\]
+البرهان: السابق الزوجي لكل منها هو الضعف. أما السابق الفردي فيوجد فقط عندما يكون $y \equiv 4 \pmod 6$ (بعد استثناء 1 من 4):
+\begin{itemize}
+\item 5 $\equiv$ 5، فلا سابق فردي.
+\item 10 $\equiv$ 4، وسابقه الفردي $(10-1)/3 = 3$.
+\item 20 $\equiv$ 2، فلا سابق فردي.
+\end{itemize}
+وهذا يثبت أن الفرع الوحيد الذي يخرج من هذا المسار هو فرع 3 عند العقدة 10.
+
+\subsection{لمّة 2: حوض 3 سلسلة}
+\[B_D(3) = \{3 \cdot 2^{k} : 0 \le k \le D-7\}, \quad D \ge 7\]
+البرهان بالاستقراء على $k$: الأساس: 3 $\pmod 6 = 3$، فلا سابق فردي لـ 3. الخطوة: لكل $k \ge 1$، العدد $3 \cdot 2^{k}$ مضاعف لـ 6، أي $\equiv 0 \pmod 6$، فلا سابق فردي له أبدًا.
+إذن كل عقدة في حوض 3 لها ابن عكسي واحد فقط، وهو ضعفها. والحوض سلسلة لا تتفرع. ومنها مباشرة:
+\[s_D(3) = D-6, \quad D \ge 7\]
+
+\section{أزواج الالتقاء: من JST-4B إلى JST-26}
+\subsection{JST-4B -- JST-17: التحقق من البنية}
+تحققت الأكواد \textenglish{JST-4B} حتى \textenglish{JST-17} من البنية الأساسية. و\textenglish{JST-35-B} مثال \textenglish{OE} عام منفصل (ليس كولاتز) يؤكد أن البنية ليست خاصة بكولاتز وحده.
+
+\subsection{JST-18: التوازن بين نقطتي الالتقاء 16 و40}
+نتيجة بنيوية: ليست مجرد زيادة في عدد العقد؛ إنها علاقة التوازن بين 16 و40.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|X|X|}
+\hline
+\textbf{العمق} & \textbf{M16} & \textbf{M40} & \textbf{النسبة} \\ \hline
+18 & 10,913 & 2,079 & 5.249 \\ \hline
+20 & 28,709 & 6,071 & 4.729 \\ \hline
+22 & 73,681 & 16,444 & 4.481 \\ \hline
+24 & 186,983 & 43,615 & 4.287 \\ \hline
+26 & 475,169 & 115,124 & 4.127 \\ \hline
+28 & 1,214,999 & 299,583 & 4.056 \\ \hline
+30 & 3,087,545 & 773,127 & 3.994 \\ \hline
+32 & 7,879,085 & 1,992,899 & 3.954 \\ \hline
+\end{tabularx}
+\end{center}
+
+\textbf{اكتشاف التوازن:} العقدة 16: 96.2\% توازن الفرعين عند العمق 32. العقدة 40: 84.8\%.
+
+\textbf{حكم JST-18:} ثبت عدديًا ضمن الأعماق المختبرة: تفوق 16 في عدد أزواج الالتقاء. والسؤال الرياضي المفتوح: هل توجد قاعدة عامة تفسر اقتراب النسبة من 4؟
+
+\section{العائلات الأربع: الصيغ العامة والانفصال}
+\subsection{الصيغة العامة والثوابت}
+لكل بذرة بنائية $a$:
+\[Q_a(t) = (a \cdot 4^{t} - 1)/3, \quad d(Q_a(t)) = d(a) + 1 + 2t\]
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|X|X|X|X|}
+\hline
+\textbf{العائلة} & \textbf{البذرة البنائية a} & \textbf{a mod 3} & \textbf{الجزء الفردي odd(a)} & \textbf{d(a)} & \textbf{نطاق t} \\ \hline
+F1 & 40 & 1 & 5 & 8 & t $\ge$ 0 \\ \hline
+F2 & 13 & 1 & 13 & 9 & t $\ge$ 1 \\ \hline
+F3 & 37 & 1 & 37 & 21 & t $\ge$ 1 \\ \hline
+F4 & 61 & 1 & 61 & 19 & t $\ge$ 1 \\ \hline
+\end{tabularx}
+\end{center}
+\textbf{ضبط التعريف:} البذرة البنائية (تدخل في الصيغة، وكلها $\equiv 1 \pmod 3$) غير اللامتغير (الجزء الفردي $\operatorname{odd}(a)$ الذي يثبت الانفصال). ونطاق الأس: $t \ge 0$ للبذرة 40 وحدها؛ وللأخريات $t \ge 1$.
+
+\textbf{تصحيحات موثّقة:} عمق 61 هو 19 لا 29. واللامتغير الصحيح هو $\operatorname{odd}(a \cdot 4^{t}) = \operatorname{odd}(a)$.
+
+\subsection{لمّة 3: العائلات الأربع منفصلة --- البرهان الجبري}
+لكل بذرة $a$ تحقق $a \equiv 1 \pmod 3$ و $a \cdot 4^{t} \equiv 4 \pmod 6$، عرّف $Q_a(t) = (a \cdot 4^{t} - 1)/3$. المسار: $Q_a(t) \to a \cdot 4^{t} \to a \to 5$، بعد $2t$ قسمة على 2. والعمق: $d(Q_a(t)) = d(a) + 1 + 2t$.
+
+الاستقلال: لو تساوى عنصران: $Q_a(t) \cdot 2^{s} = Q_b(u) \cdot 2^{r}$. وبما أنهما فرديان، فإن $Q_a(t) = Q_b(u)$، ومنه $a \cdot 4^{t} = b \cdot 4^{u}$. وبأخذ الجزء الفردي: $\operatorname{odd}(a) = \operatorname{odd}(b)$. لكن الأجزاء الفردية $\{5, 13, 37, 61\}$ متميزة، إذن $a=b$، ومنه $t=u$ و $s=r$.
+إذن العائلات الأربع وسلاسل مضاعفاتها منفصلة تمامًا. وهذا برهان جبري لكل $t$.
+
+\section{هوية الفرق: JST-23 و JST-24}
+\subsection{النظرية 1: هوية الفرق --- لكل $D \ge 8$}
+\[B_D(5) \setminus B_D(40) = \{5,10,20\} \sqcup B_D(3)\]
+\[s_D(5) - s_D(40) = D-3\]
+البرهان: من لمّة 1، الشجرة تحت 5 تنقسم عند 10 إلى فرعين: فرع 20 الذي يحتوي 40، وفرع 3. أي عقدة في $B_D(5)$ إما أن تكون في $B_D(40)$، أو على المسار $\{5,10,20\}$، أو في $B_D(3)$. والمجموعات منفصلة. وبأخذ الأحجام، وباستعمال لمّة 2:
+\[s_D(5) - s_D(40) = 3 + s_D(3) = 3 + (D-6) = D-3\]
+وهذا لكل $D \ge 8$.
+
+\subsection{JST-23 و JST-24: التحقق}
+\textenglish{JST-23} و \textenglish{JST-24} تحقق عام لجميع $D$ في $[8، 50]$. الكود يتحقق فقط من أن التنفيذ لم يخطئ؛ هو لا يثبت، ولا يحل محل البرهان.
+
+\section{الحد التربيعي: JST-25 إلى JST-29}
+\subsection{النظرية 2: الحد التربيعي --- لكل $D$}
+\[s_D(5) \ge D^2 - O(D), \quad \liminf s_D(5)/D^2 \ge 1\]
+البرهان: لكل عائلة، عدد عناصر سلسلة مضاعفاتها حتى العمق $D$ هو:
+\[L_a(D) = \sum_{t=0}^{\lfloor (D-d(a)-1)/2 \rfloor} (D - d(a) - 2t) = \frac{D^2}{4} - O(D)\]
+لأن $d(Q_a(t)) = d(a)+1+2t$، والمجموع على $t$ هو مجموع حسابي تربيعي. وبما أن العائلات الأربع منفصلة باللمّة 3، نجمعها دون تداخل:
+\[s_D(5) \ge L_1 + L_2 + L_3 + L_4 = D^2 - O(D)\]
+ومنها $\liminf s_D(5)/D^2 \ge 1$. وهذا حد أدنى فقط، وليس مساواة.
+
+\subsection{التدرج: عائلة، ثم اثنتان، ثم ثلاث، ثم أربع}
+\textenglish{JST-22-B} إلى \textenglish{JST-29} تحقق من التدرج والحد التربيعي المركب.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|X|X|X|X|X|}
+\hline
+\textbf{D} & \textbf{L1} & \textbf{L2} & \textbf{L3} & \textbf{L\_total} & \textbf{s5} & \textbf{L\_total/D\(^2\)} \\ \hline
+24 & 72 & 49 & 1 & 122 & 440 & 0.2118 \\ \hline
+32 & 156 & 121 & 25 & 302 & 2861 & 0.2949 \\ \hline
+36 & 210 & 169 & 49 & 428 & 7303 & 0.3302 \\ \hline
+50 & 462 & 400 & 196 & 1058 & 193160 & 0.4232 \\ \hline
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|X|X|X|X|X|X|}
+\hline
+\textbf{D} & \textbf{L1} & \textbf{L2} & \textbf{L3} & \textbf{L4} & \textbf{L\_total} & \textbf{s5} & \textbf{L\_total/D\(^2\)} \\ \hline
+32 & 156 & 121 & 25 & 36 & 338 & 2861 & 0.3301 \\ \hline
+36 & 210 & 169 & 49 & 64 & 492 & 7303 & 0.3796 \\ \hline
+50 & 462 & 400 & 196 & 225 & 1283 & 193160 & 0.5132 \\ \hline
+60 & 702 & 625 & 361 & 400 & 2088 & 2007096 & 0.5800 \\ \hline
+\end{tabularx}
+\end{center}
+
+\section{نهاية النسبة: JST-30}
+\subsection{النظرية 3: نهاية النسبة --- لكل $D$}
+\[\lim_{D\to\infty} s_D(40)/s_D(5) = 1\]
+البرهان: من النظرية 1: $s_D(5) = s_D(40) + D - 3$. ومنها:
+\[1 - s_D(40)/s_D(5) = (D-3)/s_D(5)\]
+ومن النظرية 2: $s_D(5) \ge D^2 - O(D)$. إذن:
+\[0 \le 1 - s_D(40)/s_D(5) \le (D-3)/(D^2 - O(D)) \to 0\]
+فالنهاية تساوي 1.
+
+\section{الاشتقاق الجبري --- الحد التربيعي السفلي لحوض 5}
+\subsection{1. بناء العائلة}
+لكل بذرة $a \equiv 1 \pmod 3$، السلسلة $Q_a(t) = (a \cdot 4^{t} - 1)/3$ تحقق $3Q_a(t) + 1 = a \cdot 4^{t}$، و $a \cdot 4^{t} \equiv 4 \pmod 6$.
+
+\subsection{2. احتواء العائلة في حوض 5}
+كل $Q_a(t)$ يصل إلى $a$ ثم إلى 5 بمسار حتمي، فهو في $B_D(5)$ متى كان عمقه $\le D$. وعمقه $d(a)+1+2t$.
+
+\subsection{3. انفصال السلاسل --- إغلاق جبري صريح}
+كما في لمّة 3: التساوي بين عنصرين من سلسلتين مختلفتين يستلزم تساوي الجزأين الفرديين، وهو مستحيل لأن $\{5، 13، 37، 61\}$ متميزة.
+
+\subsection{4. العدّ التحليلي --- مجموع أطوال السلاسل}
+سلسلة العائلة $a$ تحتوي $D - d(a) - 2t$ عنصرًا لكل $t$ مسموح، والمجموع على $t$ حسابي تربيعي: $L_a(D) = D^2/4 - O(D)$.
+
+\subsection{5. النتيجة المجمعة --- مع هوية JST-23}
+جمع العائلات الأربع المنفصلة: $s_D(5) \ge D^2 - O(D)$. ومع الهوية $s_D(5) - s_D(40) = D-3$، تتبع نهاية النسبة $1$.
+
+\section{النتائج}
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\textbf{النتيجة} & \textbf{الحالة} \\ \hline
+هوية الفرق $s_D(5) - s_D(40) = D-3$ & \textbf{مبرهنة} --- مساواة مجموعات لكل $D \ge 8$ \\ \hline
+الحد التربيعي $s_D(5) \ge D^2 - O(D)$ & \textbf{مبرهن} --- أربع عائلات منفصلة \\ \hline
+نهاية النسبة $s_D(40)/s_D(5) \to 1$ & \textbf{مبرهنة} --- بالهوية + الحد \\ \hline
+انفصال العائلات الأربع & \textbf{مبرهن} --- بالجزء الفردي \\ \hline
+تفوق 16 على 40 في أزواج الالتقاء & ثبت عدديًا للأعماق 18--32 \\ \hline
+\end{tabularx}
+\end{center}
+
+\section{المناقشة والخاتمة}
+الخطأ القديم «الفرق = 3» هو القيمة عند $D=6$؛ والهوية $D-3$ تشرح من أين جاءت الثلاثة ولماذا لا تبقى.
+المعبر الوحيد هو 10، لأن $10 \equiv 4 \pmod 6$، وسابقه الفردي الوحيد هو 3؛ وبنية الشجرة تفرض هذا، لا الصدفة.
+\textbf{الخلاصة:} هوية الفرق مبرهنة، والحد التربيعي مبرهن، ونهاية النسبة مبرهنة. الحالة: \textenglish{UNDER REVIEW}.
+
+% ============================================================
+% Appendix: Figures - JST Trees, OE Trees, and Physical Model
+% ============================================================
+\clearpage
+\section*{ملحق الصور}
+\addcontentsline{toc}{section}{ملحق الصور}
+
+\subsection*{A. شجرة الجبري العكسية (كولاتز)}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{jabri-tree.png}
+  \caption{\textbf{شجرة الجبري الكاملة (\(P_{\text{full}}\)).} الشجرة الكاملة حتى العمق \(D\)، بما في ذلك الدورة \(1 \to 4 \to 2 \to 1\). تمثل الرسم الخام الناتج عن مجموعة السوابق الكاملة \(P_{\text{full}}\)، كما هو موثق في JST-4B.}
+  \label{fig:jst-tree-full}
+\end{figure}
+
+\subsection*{B. أمثلة شجرة OE (حالات عامة)}
+الصور التالية من عائلة OE، وهي \textbf{ليست} أشجار كولاتز، بل أشجار عامة تستخدم للتحقق من أن صيغة LCA تعمل بشكل مستقل عن ديناميكيات كولاتز.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree1.png}
+  \caption{\textbf{شجرة OE 1.} شجرة عامة بسيطة لاختبار صيغة LCA.}
+  \label{fig:oe-tree1}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree2.png}
+  \caption{\textbf{شجرة OE 2.} شجرة أعمق تظهر مجموعة عقد الالتقاء \(M^* = \{N3, Q1, Q2\}\).}
+  \label{fig:oe-tree2}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree3.png}
+  \caption{\textbf{شجرة OE 3.} مثال تحقق من Code35-B.}
+  \label{fig:oe-tree3}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree4.png}
+  \caption{\textbf{شجرة OE 4.} إغلاق مثال OE.}
+  \label{fig:oe-tree4}
+\end{figure}
+
+\subsection*{C. النموذج الفيزيائي: شبكة التفرع الضوئية}
+النموذج الفيزيائي المقترح في هذه الورقة يستخدم شبكة تفرع ضوئية لتمثيل بنية الشجرة العكسية.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{jst-tree6.png}
+  \caption{\textbf{إعداد شبكة التفرع الضوئية.} التصميم التجريبي لاختبار بنية الشجرة العكسية. يولد ليزر الضخ أزواج فوتونات عبر بلورة BBO. تمر الفوتونات عبر مقسمات الشعاع (BS) في الأدلة الموجية، ويتم اكتشافها بواسطة الثنائيات الضوئية الانهيارية (APD's) لقياس التوافقات. يتوافق هذا الإعداد مع النموذج الفيزيائي الذي تمت مناقشته في القسم 7 (نظري).}
+  \label{fig:physical-model}
+\end{figure}
+
+\clearpage
+
+\section{المراجع}
+\textbf{سكربتات إعادة الإنتاج:}
+\begin{itemize}
+\item \texttt{jst\_full\_reproduction.py} --- حزمة إعادة الإنتاج الكاملة --- \textenglish{ALL PASSED}.
+\item \texttt{jst-product.ipynb} --- دفتر التحقق التفاعلي.
+\end{itemize}
+\textbf{دفاتر التحقق:}
+\begin{itemize}
+\item \href{https://colab.research.google.com/drive/14bDr8D4g5_OHCbVptC5EPuvFz8CuIsOF}{JST-Product} --- دفتر تحقق.
+\end{itemize}
+\textbf{الإصدارات والإيداع:}
+\begin{itemize}
+\item \texttt{JST-17} v1.3 --- \textenglish{Zenodo: \href{https://doi.org/10.5281/zenodo.00000000}{10.5281/zenodo.00000000}} (مثال)
+\item \textenglish{Repository: \href{https://github.com/Jabri-web/jabri62018.github.io}{github.com/Jabri-web/jabri62018.github.io}}
+\end{itemize}
+\textbf{المنصة:}
+\begin{itemize}
+\item \href{https://jabri-com.vercel.app/}{واحة الجبري --- \textenglish{jabri-com.vercel.app}}
+\item \href{https://t.me/jabri2025}{قناة \textenglish{Telegram} --- \textenglish{t.me/jabri2025}}
+\end{itemize}
+\subsection*{التوثيق والإيداع وإعادة الإنتاجية}
+الإصدار 1.3 --- \textenglish{JST-17} --- الأحد 6 ديسمبر 2026. الملفات: \textenglish{jst-tree.tex} (عربي)، \textenglish{jst-tree.html} (عربي).
+\textenglish{© 2026 Abdulla Mohammed Nasser Al-Jabri --- All Rights Reserved}
+\textenglish{Sinbad Unified Theory: Z + C + A = 1}
+\end{document}

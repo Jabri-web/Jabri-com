@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST — شجرة الجبري | Formal Proof Closure (v11)</title>
+<style>
+body{font-family:Tahoma,Arial,sans-serif;max-width:900px;margin:0 auto;padding:24px;line-height:1.9;background:#fbfaf7;color:#1a1a1a}
+h1{font-size:26px;margin-bottom:10px;} h2{border-bottom:2px solid #1a7a3a;padding-bottom:6px;margin-top:0;}
+h3 {font-size: 16px; color: #2c3e50; margin-top: 20px;}
+.card{border:1px solid #ddd;background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow: 0 2px 8px rgba(0,0,0,0.03);}
+pre{background:#111;color:#eaffea;padding:14px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;font-size:13px;line-height:1.5}
+code{font-family:Consolas,monospace; background: #eee; padding: 2px 4px; border-radius: 4px; color: #333;}
+pre code { background: transparent; color: inherit; padding: 0; }
+.small{color:#555;font-size:13px}
+.rule{background:#eef7f0;border-right:5px solid #1a7a3a;padding:12px;border-radius:8px;margin:10px 0;}
+.box{background:#f7f7f7;border:1px solid #ddd;border-radius:6px;padding:12px 14px;margin:10px 0;direction:ltr;text-align:left;font-family:"Cambria Math",Georgia,monospace;font-size:13px;overflow-x:auto}
+.badge{display:inline-block;padding:4px 12px;border-radius:12px;font-size:12px;color:#fff;font-weight:bold;}
+.PROVED{background:#1a7a3a}
+.NUMERICAL{background:#8a6d00}
+.OPEN{background:#b00020}
+table{width:100%;border-collapse:collapse;margin:10px 0;} th,td{border:1px solid #ddd;padding:8px;text-align:center;} th{background:#f2f2f2}
+ul{padding-right:20px;}
+
+/* تنسيق النوافذ المنبثقة (Modals) والأزرار */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.modal-overlay.active { display: flex; }
+.modal-content {
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.close-btn {
+  position: absolute;
+  top: 15px; left: 15px;
+  background: #f0f0f0; border: none;
+  font-size: 20px; cursor: pointer;
+  width: 35px; height: 35px; border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  font-family: Arial;
+}
+.close-btn:hover { background: #ddd; }
+.badge-btn {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.badge-btn:hover, .badge-btn:focus {
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+
+<!-- سجل الحالة النهائي (الملخص التنفيذي) -->
+<div class="card" style="border: 2px solid #1a7a3a;">
+  <h2 style="text-align:center; border-bottom:none;">سجل الحالة النهائي (JST-17 Unified)</h2>
+  <p class="small" style="text-align:center; margin-top:-10px;">اضغط على الأزرار الملونة لعرض تفاصيل الإثبات</p>
+  <table style="font-size:13px; text-align:right;">
+    <thead>
+      <tr>
+        <th>البند</th>
+        <th>الحالة</th>
+        <th>الحكم / التصنيف</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>تعريف P_full و P_cut</td>
+        <td><span class="badge PROVED">PROVED</span></td>
+        <td>جبرياً دقيق</td>
+      </tr>
+      <tr>
+        <td>حذف الحافة 4 → 1</td>
+        <td><span class="badge PROVED">PROVED</span></td>
+        <td>يكسر دورة التمثيل</td>
+      </tr>
+      <tr>
+        <td>M1: عدد السوابق</td>
+        <td><span class="badge PROVED">PROVED</span></td>
+        <td>اشتقاق جبري (§4)</td>
+      </tr>
+      <tr>
+        <td>M2: وحدانية الأب وحدود السوابق</td>
+        <td><span class="badge PROVED">PROVED</span></td>
+        <td>استقراء واشتقاق (§5)</td>
+      </tr>
+      <tr>
+        <td>M3: علاقة أحجام الطبقات</td>
+        <td><span class="badge PROVED">PROVED</span></td>
+        <td>اشتقاق جبري (§6)</td>
+      </tr>
+      <tr>
+        <td>لمّة التكافؤ (Lemma 2)</td>
+        <td><button class="badge PROVED badge-btn" onclick="openModal('modal-lemma2')">PROVED</button></td>
+        <td>برهان استقرائي كامل</td>
+      </tr>
+      <tr>
+        <td>JST-22-A / 23 / 24 / 25</td>
+        <td><button class="badge NUMERICAL badge-btn" onclick="openModal('modal-numerical')">NUMERICAL</button></td>
+        <td>اختبارات انحدار وتدقيق عددي</td>
+      </tr>
+      <tr style="background:#fff3cd;">
+        <td><b>شمول جميع الأعداد الموجبة (n ∈ ℕ⁺)</b></td>
+        <td><span class="badge OPEN">OPEN</span></td>
+        <td><b>حدسية كولاتز</b></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h1>🌳 JST — شجرة الجبري</h1>
+<p><b>الملف: <code>jst-tree.html</code> (v11 - Formal Proof Closure)</b> — الاختبارات من الصفر</p>
+
+<!-- الأقسام 1-23 (تم الاحتفاظ بها كما هي) -->
+<div class="card">
+<h2>1. المشكلة</h2>
+<p>هل يتغير شكل التفرع عندما ننتقل من عقدة إلى ابنها؟ وهل يمكن تمييز القطع البنيوي CUT عن الاستمرار NO CUT بقاعدة واحدة قابلة للاختبار؟</p>
+</div>
+
+<div class="card">
+<h2>2. الأهداف</h2>
+<ul>
+<li>اختبار القاعدة على جميع الحواف المعطاة، بلا استثناء.</li>
+<li>التمييز بين <b>d_direct</b> و <b>d_effective</b>.</li>
+<li>تجميع القطوع في مستويات Level بنفس نمط التغير.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>3. التعريفات — الخلاصة المصححة فقط</h2>
+<div class="rule">
+<b>Core = الطور = θ</b><br>
++1 = صورة عند θ = 0 &nbsp;|&nbsp; −1 = ظل عند θ = π &nbsp;|&nbsp; العودة عند θ = 2π هي س″، لا س.<br>
+<b>X قبل V:</b> X′ = مرآة(X) ، و V = dX/dt.
+</div>
+<p><b>ضبط:</b> تعريفات Core والطور والمرآة والسرعة ليست مبرهنات مثبتة في هذه الوثيقة، ولا تدخل في البرهان المنتهي على الشجرة.</p>
+<h3>تعريفات Code JST-4B</h3>
+<p><b>التعريف 1:</b> <code>d_direct(v) = عدد الأبناء المباشرين</code></p>
+<p><b>التعريف 2:</b> <code>d_effective(v) = 0 إذا كان d_direct ≤ 1 ، وإلا = d_direct</code> — نستبعد غير المتفرع.</p>
+<p><b>القاعدة:</b> الحافة <code>u → v</code> هي <b>CUT</b> إذا كان <code>d(u) ≠ d(v)</code>، وإلا فهي <b>NO CUT</b>.</p>
+</div>
+
+<div class="card">
+<h2>4. الشجرة المختبرة</h2>
+<p>جذر - ساق - أغصان - تاج، ومرآتها س″: مرآة - أغصان - ساق - جذر.</p>
+<p><b>ضبط اصطلاحي:</b> الرسم هنا ليس شجرة بالمعنى الرياضي قبل حذف الحافة، لأن العقدة 21 لها أبوان؛ هو رسم موجّه ذو التقاء، ويصبح شجرة جذرية بعد حذف الحافة غير القانونية 32→21.</p>
+<table>
+<tr><th>العقدة</th><th>أبناؤها</th></tr>
+<tr><td>1</td><td>2</td></tr>
+<tr><td>2</td><td>4</td></tr>
+<tr><td>4</td><td>8</td></tr>
+<tr><td>8</td><td>16</td></tr>
+<tr><td>16</td><td>32 , 5</td></tr>
+<tr><td>5</td><td>10</td></tr>
+<tr><td>10</td><td>20 , 3</td></tr>
+<tr><td>20</td><td>40</td></tr>
+<tr><td>3</td><td>6</td></tr>
+<tr><td>32</td><td>64 , 21</td></tr>
+<tr><td>40</td><td>80</td></tr>
+<tr><td>6</td><td>12</td></tr>
+<tr><td>64</td><td>128 , 21</td></tr>
+<tr><td>21</td><td>42</td></tr>
+</table>
+<p class="small">21 تظهر كابن لكل من 32 و 64 في بيانات الاختبار المعطاة، ونحافظ عليها كما هي بلا دمج ولا حذف.</p>
+</div>
+
+<div class="card">
+<h2>5. Code JST-4B — كاملاً</h2>
+<pre><code># JST-4B - Corrected Structural Rule - Test
+# نختبر القاعدة على جميع الحواف
+
+children = {
+    1:[2], 2:[4], 4:[8], 8:[16],
+    16:[32,5], 5:[10], 10:[20,3],
+    20:[40], 3:[6], 32:[64,21],
+    40:[80], 6:[12], 64:[128,21], 21:[42]
+}
+
+# التعريف 1: عدد الأبناء المباشرين
+def d_direct(v):
+    return len(children.get(v, []))
+
+# التعريف 2: عدد الفروع الفعالة - نستبعد غير المتفرع
+def d_effective(v):
+    d = d_direct(v)
+    return 0 if d &lt;= 1 else d
+
+def test(d_func, name):
+    print("\n=== " + name + " ===")
+    cuts = []
+    no_cuts = []
+    for u in children:
+        for v in children[u]:
+            if d_func(u) != d_func(v):
+                cuts.append((u, v, d_func(u), d_func(v)))
+            else:
+                no_cuts.append((u, v, d_func(u), d_func(v)))
+    print("CUTS - d(u) != d(v):")
+    for u, v, du, dv in cuts:
+        print(f"  {u} -&gt; {v} : d={du} vs {dv} =&gt; CUT")
+    print("NO CUT - d(u) == d(v):")
+    for u, v, du, dv in no_cuts:
+        print(f"  {u} -&gt; {v} : d={du} vs {dv} =&gt; NO CUT")
+    # تجميع القطوع في خطوط أفقية Level بنفس نمط التغير
+    levels = {}
+    for u, v, du, dv in cuts:
+        k = (du, dv)
+        if k not in levels:
+            levels[k] = []
+        levels[k].append((u, v))
+    print("LEVELS - نفس نمط التغير:")
+    for k in levels:
+        print(f"  Level {k} : {levels[k]}")
+
+test(d_direct, "d_direct = عدد الأبناء المباشرين")
+test(d_effective, "d_effective = بعد استبعاد غير المتفرع")</code></pre>
+</div>
+
+<div class="card">
+<h2>6. مخرجات Code JST-4B — كاملة</h2>
+<pre>=== d_direct = عدد الأبناء المباشرين ===
+CUTS - d(u) != d(v):
+  8 -&gt; 16 : d=1 vs 2 =&gt; CUT
+  16 -&gt; 5 : d=2 vs 1 =&gt; CUT
+  5 -&gt; 10 : d=1 vs 2 =&gt; CUT
+  10 -&gt; 20 : d=2 vs 1 =&gt; CUT
+  10 -&gt; 3 : d=2 vs 1 =&gt; CUT
+  32 -&gt; 21 : d=2 vs 1 =&gt; CUT
+  40 -&gt; 80 : d=1 vs 0 =&gt; CUT
+  6 -&gt; 12 : d=1 vs 0 =&gt; CUT
+  64 -&gt; 128 : d=2 vs 0 =&gt; CUT
+  64 -&gt; 21 : d=2 vs 1 =&gt; CUT
+  21 -&gt; 42 : d=1 vs 0 =&gt; CUT
+NO CUT - d(u) == d(v):
+  1 -&gt; 2 : d=1 vs 1 =&gt; NO CUT
+  2 -&gt; 4 : d=1 vs 1 =&gt; NO CUT
+  4 -&gt; 8 : d=1 vs 1 =&gt; NO CUT
+  16 -&gt; 32 : d=2 vs 2 =&gt; NO CUT
+  20 -&gt; 40 : d=1 vs 1 =&gt; NO CUT
+  3 -&gt; 6 : d=1 vs 1 =&gt; NO CUT
+  32 -&gt; 64 : d=2 vs 2 =&gt; NO CUT
+LEVELS - نفس نمط التغير:
+  Level (1, 2) : [(8, 16), (5, 10)]
+  Level (2, 1) : [(16, 5), (10, 20), (10, 3), (32, 21), (64, 21)]
+  Level (1, 0) : [(40, 80), (6, 12), (21, 42)]
+  Level (2, 0) : [(64, 128)]
+
+=== d_effective = بعد استبعاد غير المتفرع ===
+CUTS - d(u) != d(v):
+  8 -&gt; 16 : d=0 vs 2 =&gt; CUT
+  16 -&gt; 5 : d=2 vs 0 =&gt; CUT
+  5 -&gt; 10 : d=0 vs 2 =&gt; CUT
+  10 -&gt; 20 : d=2 vs 0 =&gt; CUT
+  10 -&gt; 3 : d=2 vs 0 =&gt; CUT
+  32 -&gt; 21 : d=2 vs 0 =&gt; CUT
+  64 -&gt; 128 : d=2 vs 0 =&gt; CUT
+  64 -&gt; 21 : d=2 vs 0 =&gt; CUT
+NO CUT - d(u) == d(v):
+  1 -&gt; 2 : d=0 vs 0 =&gt; NO CUT
+  2 -&gt; 4 : d=0 vs 0 =&gt; NO CUT
+  4 -&gt; 8 : d=0 vs 0 =&gt; NO CUT
+  16 -&gt; 32 : d=2 vs 2 =&gt; NO CUT
+  20 -&gt; 40 : d=0 vs 0 =&gt; NO CUT
+  3 -&gt; 6 : d=0 vs 0 =&gt; NO CUT
+  32 -&gt; 64 : d=2 vs 2 =&gt; NO CUT
+  40 -&gt; 80 : d=0 vs 0 =&gt; NO CUT
+  6 -&gt; 12 : d=0 vs 0 =&gt; NO CUT
+  21 -&gt; 42 : d=0 vs 0 =&gt; NO CUT
+LEVELS - نفس نمط التغير:
+  Level (0, 2) : [(8, 16), (5, 10)]
+  Level (2, 0) : [(16, 5), (10, 20), (10, 3), (32, 21), (64, 128), (64, 21)]</pre>
+</div>
+
+<div class="card">
+<h2>7. القراءة</h2>
+<ul>
+<li><b>d_direct:</b> 11 CUT مقابل 7 NO CUT. القطوع تشمل حواف الأوراق (d=0) مثل 40→80 و 6→12 و 21→42.</li>
+<li><b>d_effective:</b> 8 CUT مقابل 10 NO CUT. حواف الأوراق صارت NO CUT لأن غير المتفرع صار 0 = 0.</li>
+<li><b>الثابت في التعريفين:</b> المستوى الصاعد (8→16) و (5→10) يبقى CUT، والمستوى الهابط من متفرع إلى غير متفرع يبقى CUT.</li>
+<li><b>المستويات:</b> في d_effective بقي مستويان فقط: (0,2) للصعود إلى التفرع، و (2,0) للخروج من التفرع.</li>
+</ul>
+<p><b>ضبط النطاق:</b> نتائج JST-4B تصنّف حواف الرسم المعطى فقط، ولا تثبت أن المستويين (0,2) و (2,0) قانون عام لكل الأشجار.</p>
+</div>
+
+<div class="card">
+<h2>8. الخطوة التالية</h2>
+<p>Code JST-5: اختبار القاعدة نفسها على شجرة جديدة لم تُستخدم في JST-4B، للتحقق هل يبقى المستويان (0,2) و (2,0) ثابتين أم يتغيران.</p>
+<p class="small">من صنعاء إلى العالم — JST</p>
+</div>
+
+<div class="card">
+<h2>10. JST-7 — تصنيف المحاور (على الرسم الأصلي قبل تصحيح الحافة)</h2>
+<p>C(v) = C_in + C_out، و H(v) = (C_in, C_out, deg⁻, deg⁺). Branch: 10، 16، 32، 64. Merge: 21. Mixed: لا يوجد. Path بلا قطع: 1، 2، 4. Path مع قطع: 3، 5، 6، 8، 20، 40. Leaf: 12، 42، 80، 128. الاكتشاف: H(16) = (1,1,1,2) و H(21) = (2,1,2,1) — العدد وحده لا يكفي. هذا على الرسم الأصلي الذي فيه الحافة غير القانونية 32→21؛ التصنيف النهائي أُعيد حسابه في JST-12.</p>
+</div>
+
+<div class="card">
+<h2>11. JST-8 / JST-9 / JST-10 — السيادة والسيطرة المزدوجة</h2>
+<p><b>JST-8:</b> السيادة بالتعدي عبر المسارات: 1 تسيطر على الجميع. في الرسم الأصلي: 16 و 32 تسيطران على 21، و 64 لا تسيطر عليها.</p>
+<p><b>JST-9:</b> Parents(21) = {32, 64} لكن idom(21) = 32 في الرسم الأصلي. و Post-Dominance: 16 يسيطر رجعياً على 8 و 4 و 2 و 1، و 10 يسيطر رجعياً على 5.</p>
+<p><b>JST-10:</b> SC(v) ⟺ |D⁺(v)| &gt; 1 و |P⁻(v)| &gt; 1. <b>تصحيح:</b> ما سُمّي Inter(v) كان {v} لكل عقدة، وليس تقاطعاً بنيوياً. على الرسم الأصلي: SC = {2، 4، 6، 8، 10، 16، 40}. المخارج: EXITS = {12، 42، 80، 128}.</p>
+</div>
+
+<div class="card">
+<h2>12. JST-11 / JST-11-B / JST-12 — الحبس والرسم القانوني</h2>
+<p><b>JST-11:</b> إضافة حافة 4→5 مرفوضة: T(5) = 16 ≠ 4، و Preimages(4) = {8, 1}. <b>قاعدة مجمدة:</b> كل حافة مطالبة بشهادة اشتقاق من كولاتز أو معكوسه. No certificate ⇒ PRISON.</p>
+<p><b>JST-11-B:</b> تصديق جميع الحواف بشرط T(v) = u: 17 صحيحة، وواحدة مرفوضة: <b>32→21</b>، لأن T(21) = 64 و 21 ∈ Preimages(64) و 21 ∉ Preimages(32).</p>
+<p><b>JST-12:</b> بعد الحذف: Parents(21) = {64}، و idom(21) = 64 بدل 32، والمسار الإلزامي صار 32→64→21. idom وحيد 17/17. SC الجديد = {2، 4، 6، 8، 10، 16، 40، <b>64</b>}.</p>
+</div>
+
+<div class="card">
+<h2>13. JST-13 / JST-14 — سلامة الرسم والتعميم</h2>
+<p><b>JST-13 (INTEGRITY PASS):</b> قانون الحافة 17 حافة بلا مخالفة، الوصول من الجذر 18/18، لا دورات، المخارج 4 صحيحة، وصول كل عقدة إلى مخرج 18/18. |V|=18، |E|=17.</p>
+<p><b>JST-14:</b> بناء أمامي حتى N=110: 259 عقدة، 258 حافة، 0 مخالفة، 20 مخرجاً. حتى N=500: 1066 عقدة، 1065 حافة، 0 مخالفة، 95 مخرجاً. الحبس: 6 حواف مقترحة رُفضت جميعها. <b>نجمّد قاعدة الحبس، لا حدسية كولاتز.</b></p>
+</div>
+
+<div class="card">
+<h2>14. JST-15 / JST-16 — توافق المولدين، وسؤال اللانهاية</h2>
+<p><b>JST-15:</b> المولد الأمامي والعكسي متطابقان في العقد والحواف عند D = 6، 8، 10، 12، مع شهادة T(v) = u لكل حافة.</p>
+<p><b>JST-16:</b> 8 مقارنات (N = 2000 و 10000 × D = 6، 8، 10، 12) اجتازت الأربعة. <b>اللانهاية:</b> N = ∞ ليس عدداً في حلقة؛ الحل مولد كسول: L₀ = {1}، و L_{d+1} = (⋃_{u∈L_d} P(u)) ∖ ⋃_{j≤d} L_j. والتكافؤ: ⋃L_d = ℕ⁺ ⟺ ∀n ∃k: Tᵏ(n) = 1.</p>
+</div>
+
+<div class="card">
+<h2>15. JST-17 — Frozen Review v3: ما ثبت، وخطأ برمجي يجب إصلاحه</h2>
+<p><b>ثبت:</b> تعريف السوابق، منتهية كل مستوى، |L_d| ≤ 2^d، اكتمال التوليد لكل مستوى منتهٍ تعريفياً، صحة الحواف والآباء واتساق الأعماق عددياً. <b>OPEN:</b> ظهور جميع الأعداد، اكتمال الشجرة، الوصول العام إلى 1.</p>
+<p><b>⚠️ خطأ في نسخة v3 المعروضة:</b> T_big و preimages_big مكتوبتان بضرب خاطئ: <code>3n * n + 1n</code> = 3n²+1 لا 3n+1، و <code>2n*n</code> = 2n² لا 2n. عند n=27 تعطي 2188 بدل 82، و 1458 بدل 54. الصحيح <code>3n + 1n</code> و <code>2n</code>. وشهادة الأب يجب أن تتحقق من وجود الحافة نفسها (PARENT_EDGE_MISSING).</p>
+</div>
+
+<div class="card">
+<h2>16. JST-18 / JST-19 — الارتفاع، والمبرهنات الثلاث، والنافذتان</h2>
+<p><b>JST-18:</b> N=50000: defined=108172 و unresolved=0، و h(n) = h(T(n)) + 1 صحيح. h(27)=111، h(16)=4، h(5)=5، h(21)=7. و h معرّفة على كل n وصل إلى 1 بالتعريف؛ وجودها على كل ℕ⁺ مكافئ لوصول كل n إلى 1.</p>
+<p><b>JST-19 — PROVED:</b> M1: |P_full(n)| = 2 ⟺ n ≡ 4 (mod 6) وإلا 1 — برهان جبري في JST-26، وتحقق عددي حتى 2000 بلا مخالفة. ضبط: هذا لـ P_full؛ أما P_cut فيستثني n = 4 لأن |P_cut(4)| = 1. M2: h(v) = d على L_d بالاستقراء. M3: |L_{d+1}| = |L_d| + |{u ∈ L_d : u ≡ 4 (mod 6)، u ≠ 4}| — اشتقاق جبري في JST-26، وتحققت عددياً حتى العمق 14. ومنها |L_d| ≤ |L_{d+1}| ≤ 2|L_d| و |L_d| ≤ 2^d.</p>
+<p><b>النافذة الفيزيائية:</b> THEORETICAL — لم يُختبر. ما لا يوضع: طاقة محفوظة، إنتروبيا، طيف كمومي — لا هاملتوني ولا وحدات طاقة ولا قياس.</p>
+</div>
+
+<div class="card">
+<h2>17. JST-20 — ACCEPTED WITH NOTES</h2>
+<p> Thm3 PASS حتى العمق 16 بأحجام [1، 1، 1، 1، 1، 2، 2، 4، 4، 6، 6، 8، 10، 14، 18، 24، 29]. h المستقل: nodes=132، mismatch=[]، unresolved=[]. Frontier عند 16: 29 عقدة — حدود قطع ليست Exits، وكلها لها أبناء في L_17 (حجمها 36). missingParents=[] — اتساق، ليس اكتمالاً.</p>
+<p><b>ضبط كلمة Independent:</b> التنفيذ مستقل برمجياً، لكن الدليل الرياضي ليس مستقلاً، لأن العقد المختبرة اختيرت أصلاً من الشجرة المبنية من 1.</p>
+<p><b>الفيزياء — v5 متوافقة مع ثلاثة تحفظات:</b> (1) كميتان مستقلتان: Q(d) = N₀·η^d تختبر η فقط؛ والاختبار الذي يختبر JST هو D(d) = عدد الكواشف النشطة، بتنبؤ D(d) = |L_d| و D(d+1)/D(d) ∈ [1، 2]. (2) Q(d) قيمة متوقعة لا مساواة دقيقة؛ مثال بواسون: عند Q ≈ 453597 يكون 1σ ≈ 673. (3) إذا اختلفت كفاءة الطبقات صارت Q(d) = N₀·∏η_j مع قياس η_j مستقلاً لكل طبقة، والقياسات في تجارب منفصلة أو بوسائل رصد مناسبة. ولا توجد قياسات فعلية.</p>
+</div>
+
+<div class="card">
+<h2>18. JST-21 — خاصية الأب الفريد، وكشف الدورة</h2>
+<p>حتى العمق 16، على 132 عقدة: كل عقدة غير الجذر لها أب واحد بالضبط، وكل عقدة في طبقة واحدة فقط، وأب كل عقدة في الطبقة السابقة مع T(ابن) = أب، وأبناء كل طبقة تقسيم للطبقة التالية، و h_forward = h_inverse على 132/132.</p>
+<p><b>كشف الدورة:</b> محاولة إعادة التوليد الوحيدة في P_full هي (1، المولّد 4، المستوى 3، أول ظهور 0) — حافة الدورة 1→4→2→1. الصياغة المصححة للاختبار: duplicates == [(1، 0، 3)] ⟺ PASS؛ فاختبار «لا تكرار» بصياغته القديمة سيفشل إلى الأبد على الإجابة الصحيحة.</p>
+<p><b>تصحيح تسمية M4:</b> h(v) = d على الشجرة المبنية <b>PROVED داخل الشجرة</b> بالاستقراء، لا مجرد NUMERICAL. ما يبقى OPEN هو h الكلية: وجود h على كل ℕ⁺، أي ⋃L_d = ℕ⁺، أي كولاتز.</p>
+<p><b>ضبط:</b> هذه خاصية داخل الشجرة المبنية، لا ادعاء عن كل الأعداد.</p>
+</div>
+
+<div class="card">
+<h2>19. JST-21-B — الصورة اليدوية (P_full) مقابل الكود</h2>
+<p>مطابقة الصورة اليدوية مع الكود: الجذع 1-2-4-8-16-5-10-20-40-80-160: PASS. فرع 10 ← {20، 3}: PASS، و P(10) = [20، 3]. سلسلة 3→6→12→24: PASS. سلسلة 16→32→64→128→256→512: PASS. فرع 256 ← {512، 85} ثم 85→170→340: PASS، و P(256) = [512، 85]، و h(340)=11. العقد الـ 23 كلها في مستويات P_cut حتى العمق 11. فرع 85 يثبت أن P_cut لم يحذف إلا 1.</p>
+<p><b>ضبط الاتجاه (يُثبّت هنا):</b> السهم المنحني في الصورة هو سهم T الأمامي 1→4. الحافة المحذوفة في الرسم العكسي تتجه من 4 إلى 1. انظر القسم 20.</p>
+</div>
+
+<div class="card">
+<h2>20. JST-22 — Cycle Removal Certification: PASS</h2>
+<p><b>التعريفان المعتمدان:</b> P_full تتضمن جميع السوابق، بما فيها P_full(4) = {8، 1}، ولذلك تحتوي الدورة 1→4→2→1 بالاتجاه الأمامي لـ T. P_cut(n) = P_full(n) ∖ {1} إذا كان n = 4، و P_full(n) خلافه. وبالتالي P_cut(4) = {8}. <b>العقدة 1 باقية جذراً — نحذف الحافة، لا العقدة.</b></p>
+<table>
+<tr><th>الرسم</th><th>الحافة</th><th>الحالة</th></tr>
+<tr><td>عكسي</td><td>4 → 1 (أي 1 ∈ P(4))</td><td><b>محذوفة</b> في P_cut</td></tr>
+<tr><td>أمامي</td><td>1 → 4 (أي T(1) = 4)</td><td><b>باقية</b> في T</td></tr>
+</table>
+<p><b>الاختبارات الأربعة:</b> C1 PASS — P_full(4)={8، 1}، P_cut(4)={8}، T(1)=4. C2 PASS — حتى 5000. C3 PASS — multi={}. C4 PASS — 132 عقدة، bad=[]، و steps = d لكل عقدة.  C2 يتحقق من التعريف نفسه، و C3 يفحص طبقات بُنيت أصلاً بحارس يمنع التكرار — قيمتهما كاختباري انحدار. المحتوى الحقيقي وراء C3 هو كشف الدورة في JST-21.</p>
+<p><b>ملف الصورة المعدلة:</b> <code>jabri-tree-cut.png</code>: النسخة بعد شطب السهم المنحني.</p>
+</div>
+
+<div class="card">
+<h2>21. JST-22-A — تدقيق التكرار المستقل: PASS — والشهادة مجمّدة</h2>
+<p><b>الثغرة كانت حقيقية:</b> في JST-22 الأصلي كان الحارس يمنع التكرار قبل أن يصل إلى الطبقات، فكانت <code>multi = {}</code> نتيجة للمنع لا للرصد. JST-22-A يسجّل كل محاولة إعادة توليد في <code>duplicate_hits</code> قبل تجاهلها. المخرجات: C1 PASS، C2 PASS، C3 PASS، Duplicate attempts: []، Parent consistency: PASS، C4 PASS، Bad nodes: []، Layer sizes حتى 16، Total nodes: 132، Frontier: 29.</p>
+<p><b>الضابط:</b> نفس التدقيق على P_full أمسك التكرار الوحيد: <code>[(1, 0, 3, 4)]</code> — حافة القطع نفسها. وتمديد إلى العمق 20: محاولات تكرار = []، وإجمالي العقد = 342. <b>المبدأ المحمي:</b> لا نريد أن ينجح الاختبار لأن الكود منع ظهور الخطأ، بل أن ينجح رغم أن الكود كان يراقب ظهور الخطأ ويسجله.</p>
+</div>
+
+<div class="card">
+<h2>22. JST-23 — تدقيق أعمق + تغطية أمامية: PASS</h2>
+<p> JST-23-A: nodes=868 duplicate_attempts=[] — PASS. الأحجام حتى 24: [1، 1، 1، 1، 1، 2، 2، 4، 4، 6، 6، 8، 10، 14، 18، 24، 29، 36، 44، 58، 72، 91، 113، 143، 179]. JST-23-B: N=100000 not_reached=[] max_h=350 عند n=77031. JST-23-C: missing=[] — PASS. والضابط على P_full حتى D=24 ما زال يمسك التكرار الوحيد (1، 0، 3، 4). والصيغة الدقيقة M3 تحققت حتى D=24.  JST-23-C نتيجة اتساق لا دليل اكتمال؛ فأي n مع h(n) ≤ 24 يجب أن يكون في الشجرة بالبناء. الشاهد: h(27)=111 و h(97)=118، وكلاهما خارج الشجرة حتى 24، وهذا متوقع لا نقص.</p>
+</div>
+
+<div class="card">
+<h2>23. JST-24 — تطابق العمق مع زمن الوصول: PASS</h2>
+<p> T1 PASS، T2 PASS، T3 PASS، Generated nodes: 868.  (1) من بين 100000 عدد، فقط <b>734</b> لها h ≤ 24 — فـ T1 يفحص 734 لا 100000. (2) الاختبارات الثلاثة وجه واحد لـ M4: h(v) = depth(v). القيمة هي التقاطع بين تنفيذين على 868 عقدة + 734 عدداً، لا ثلاثة براهين.</p>
+</div>
+
+<!-- القسم 24 الجديد: Formal Proof Closure -->
+<div class="card">
+<h2>24. JST-26 — Formal Proof Closure (نظرية التكافؤ)</h2>
+<p><span class="badge PROVED">PROVED</span></p>
+<p>هذا القسم يقدم الإغلاق الرياضي النهائي (JST-26)، حيث نثبت جبرياً واستقرائياً ما توصلنا إليه.</p>
+
+<h3>1. التعريفات الصريحة</h3>
+<div class="box">
+P_full(m) = {2m} ∪ { (m-1)/3 }  if m ≡ 4 (mod 6) <br>
+P_full(m) = {2m}                otherwise<br><br>
+P_cut(m) = P_full(4) \ {1}      if m = 4<br>
+P_cut(m) = P_full(m)            if m ≠ 4<br><br>
+وبالتالي: P_full(m) \ P_cut(m) = {1} إذا m=4، و ∅ إذا m≠4.
+</div>
+<div class="box">
+L_0 = {1}<br>
+L_{d+1} = ( ⋃_{u∈L_d} P_cut(u) ) \ ( ⋃_{j=0}^{d} L_j )
+</div>
+
+<h3>2. المبرهنة المساعدة</h3>
+<p>المدار الأمامي من أي عدد يصل إلى 1 لا يستخدم حافة القطع أبداً — لأن استخدامها يعني مروراً بـ 1 قبل النهاية، ويناقض أن زمن الوصول هو أول وصول.</p>
+
+<h3>3. الاتجاه الأول: v ∈ L_d ⇒ h(v) = d</h3>
+<p><b>البرهان (بالاستقراء على d):</b></p>
+<ul>
+<li><b>الأساس:</b> v=1، h(1)=0.</li>
+<li><b>الخطوة:</b> إذا كان v ∈ L_{d+1}، فبحسب تعريف L_{d+1}، يوجد u ∈ L_d بحيث T(v) = u.</li>
+<li>بفرض الاستقراء، h(u) = d.</li>
+<li>بما أن T(v) = u، فإن h(v) = h(u) + 1 = d + 1.</li>
+<li>لماذا لا يصل v إلى 1 في خطوات أقل؟ لو حدث ذلك، لكان T(v)=u قد وصل في أقل من d خطوات، وهذا يناقض فرض الاستقراء. ∎</li>
+</ul>
+
+<h3>4. الاتجاه العكسي: h(v) = d ⇒ v ∈ L_d</h3>
+<p><b>البرهان (بالاستقراء على d):</b></p>
+<ul>
+<li><b>الأساس:</b> d=0، v=1، و 1 ∈ L_0.</li>
+<li><b>الخطوة:</b> إذا كان h(v) = d (حيث d ≥ 1)، فإن h(T(v)) = d - 1.</li>
+<li>بفرض الاستقراء، T(v) ∈ L_{d-1}.</li>
+<li>بما أن v سلف صحيح لـ T(v) (أي T(v) = u)، فإن v ∈ P_full(u).</li>
+<li>الاحتمال الوحيد أن يكون v خارج P_cut(u) هو أن يكون v = 1 و u = 4. لكن v = 1 يعطي h(v) = 0، ويناقض d ≥ 1.</li>
+<li>إذن v ∈ P_cut(u)، وبالتالي v ∈ L_d. ∎</li>
+</ul>
+
+<div class="rule">
+<b>النتيجة البنيوية:</b><br>
+n ∈ L_d ⟺ h(n) = d<br><br>
+⋃_{d≥0} L_d = {n ∈ ℕ⁺ : h(n) < ∞}
+</div>
+<p><b>ملاحظة:</b> هذا البرهان لا يثبت أن كل عدد يصل إلى 1 (وهي حدسية كولاتز المفتوحة OPEN)، بل يثبت أن الشجرة المقطوعة تمثل بدقة الحوض المنتهي (الأعداد التي تصل إلى 1).</p>
+</div>
+
+<div class="card">
+<h2>25. JST-25 — تدقيق انحدار للمبرهنة المساعدة: PASS</h2>
+<p> بعد نظرية التكافؤ، JST-25 ليس اختباراً للنظرية — فهي مبرهنة عامة. دوره: تدقيق انحدار يتحقق أن كل مسار وصول أول (وليس المدار الكامل) يبقى داخل P_cut، أي أن المبرهنة المساعدة تصمد في التنفيذ، مع تدقيق الحالات الحدية عند 1 و 4.</p>
+<pre>
+JST-25-A: N=20000 no_arrival=[] bad_reverse=[] -> PASS
+Edge cases: P_full(4)={8, 1} P_cut(4)={8} T(1)=4
+audit_one(1)=ok audit_one(4)=ok
+</pre>
+<p><b>تقييد هام:</b> المدار الكامل بعد الوصول إلى 1 يعيد المرور بالحافة الأمامية (1 → 4). هذا ليس تناقضاً، لأننا نحذف هذه الحافة من <b>تمثيل الشجرة العكسية</b> فقط، ولا نغيّر التحويل الأمامي T. JST-25 يختبر مسار <b>أول وصول</b> فقط، وهو المسار الخالي من هذه الحافة.</p>
+<p><b>القاعدة:</b> الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث. لا نمنح الشجرة صفة الاكتمال قبل البرهان.</p>
+<p class="small">من صنعاء إلى العالم — JST</p>
+</div>
+
+<!-- النوافذ المنبثقة (Modals) -->
+<div id="modal-lemma2" class="modal-overlay">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-lemma2')">✕</button>
+    <h2 style="color:#1a7a3a;">Lemma 2 — Full Proof</h2>
+    <p><b>التغطية الدقيقة الأمامية والعكسية (Exact Forward-Inverse Coverage):</b></p>
+    <p>لكل n ∈ ℕ⁺ مع h(n) = d < ∞، فإن مسار الوصول الأول يتحقق فيه: v_i ∈ P_cut(v_{i+1}).</p>
+    <p><b>البرهان:</b></p>
+    <ul>
+      <li>بحسب تعريف المسار، T(v_i) = v_{i+1}.</li>
+      <li>إذا كان v_i زوجياً، فإن v_{i+1} = v_i/2، أي v_i = 2v_{i+1} ∈ P_full(v_{i+1}).</li>
+      <li>إذا كان v_i فردياً، فإن v_{i+1} = 3v_i + 1، أي v_i = (v_{i+1}−1)/3 ∈ P_full(v_{i+1}).</li>
+      <li>الفرق الوحيد بين P_full و P_cut هو حذف السلف 1 من P(4).</li>
+      <li>الخطوة المحذوفة هي (1 → 4)، أي مرور المدار بـ 1 قبل نهايته. لكن المسار ينتهي عند أول وصول إلى 1، فلا يحتوي على 1 قبل نهايته.</li>
+      <li>إذن، الخطوة المحذوفة لا تحدث أبداً في مسار وصول أول. فكل خطوة في P_cut. ∎</li>
+    </ul>
+    <p><b>النتيجة:</b> الشجرة المقطوعة (P_cut) تغطي بالضبط الأعداد التي تصل إلى 1.</p>
+  </div>
+</div>
+
+<div id="modal-numerical" class="modal-overlay">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-numerical')">✕</button>
+    <h2 style="color:#8a6d00;">JST-22-A / 23 / 24 / 25 — Numerical Checks</h2>
+    <p><b>JST-22-A (تدقيق التكرار):</b></p>
+    <ul>
+      <li>العمق: 16.</li>
+      <li>العقد: 132.</li>
+      <li>محاولات التكرار: <code>[]</code> (لا يوجد).</li>
+      <li>المبدأ: الكود يسجل كل محاولة إعادة توليد قبل تجاهلها، بدلاً من إخفائها باستخدام <code>Set</code>.</li>
+    </ul>
+    <p><b>JST-23 (التغطية والعمق):</b></p>
+    <ul>
+      <li>لا تكرار حتى العمق 24 (868 عقدة).</li>
+      <li>تغطية أمامية حتى N=100,000 (أقصى عمق 350 للعدد 77031).</li>
+    </ul>
+    <p><b>JST-24 (تطابق العمق):</b></p>
+    <ul>
+      <li>تطابق العمق في الشجرة (depth) مع زمن الوصول الأمامي (h_forward) لكل عقدة (T1, T2, T3 = PASS).</li>
+    </ul>
+    <p><b>JST-25-A (تدقيق انحدار):</b></p>
+    <ul>
+      <li>20,000 عدداً، لا يوجد عدد لم يصل، ولا حافة أمامية فشل عكسها في P_cut.</li>
+      <li>الحالات الحدية (1 و 4) سليمة.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+function openModal(id) {
+  document.getElementById(id).classList.add('active');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
+window.onclick = function(event) {
+  if (event.target.classList.contains('modal-overlay')) {
+    event.target.classList.remove('active');
+  }
+}
+</script>
+
+
+<!-- ============================================================
+     Appendix: Figures - JST Trees, OE Trees, and Physical Model
+     Paste this BEFORE </body> - at the end of the HTML file
+     Required files in same folder:
+     jabri-tree.png, oe-tree1.png, oe-tree2.png,
+     oe-tree3.png, oe-tree4.png, jst-tree6.png
+     ============================================================ -->
+<section id="appendix-figures" class="appendix">
+  <hr>
+  <h2>Appendix: Figures</h2>
+  
+  <!-- A. Jabri's Inverse Tree (Collatz) -->
+  <h3>A. Jabri's Inverse Tree (Collatz)</h3>
+  <figure id="fig-jst-tree-full">
+    <img src="jabri-tree.png" alt="Jabri's Full Inverse Tree" style="width:92%;max-width:900px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 1 — Jabri's Full Inverse Tree (<i>P</i><sub>full</sub>).</strong>
+      The complete tree up to depth <i>D</i>, including the cycle
+      1 &rarr; 4 &rarr; 2 &rarr; 1.
+      This represents the raw graph generated by the full predecessor set
+      <i>P</i><sub>full</sub>, as documented in JST-4B.
+    </figcaption>
+  </figure>
+  
+  <!-- B. OE Tree Examples (Generic Cases) -->
+  <h3>B. OE Tree Examples (Generic Cases)</h3>
+  <p>
+    The following figures are from the OE (Other Example) family, which are
+    <strong>not</strong> Collatz trees but generic tree structures used to verify
+    that the LCA formula works independently of the Collatz dynamics.
+  </p>
+  
+  <figure id="fig-oe-tree1">
+    <img src="oe-tree1.png" alt="OE Tree 1" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 2 — OE Tree 1.</strong>
+      A simple generic tree used to test the LCA formula.
+    </figcaption>
+  </figure>
+  
+  <figure id="fig-oe-tree2">
+    <img src="oe-tree2.png" alt="OE Tree 2" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 3 — OE Tree 2.</strong>
+      A deeper tree showing the set of meeting nodes
+      <i>M*</i> = {N3, Q1, Q2}.
+    </figcaption>
+  </figure>
+  
+  <figure id="fig-oe-tree3">
+    <img src="oe-tree3.png" alt="OE Tree 3" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 4 — OE Tree 3.</strong>
+      Verification example from Code35-B.
+    </figcaption>
+  </figure>
+  
+  <figure id="fig-oe-tree4">
+    <img src="oe-tree4.png" alt="OE Tree 4" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 5 — OE Tree 4.</strong>
+      The closure of the OE example.
+    </figcaption>
+  </figure>
+  
+  <!-- C. Physical Model: Optical Branching Network -->
+  <h3>C. Physical Model: Optical Branching Network — THEORETICAL</h3>
+  <p>
+    The physical model proposed in this paper uses an optical branching network
+    to represent the inverse tree structure. The image below shows the experimental setup.
+    This model is <strong>theoretical</strong>, not measured, and proves nothing mathematically.
+  </p>
+  
+  <figure id="fig-physical-model">
+    <img src="jst-tree6.png" alt="Optical Branching Network Setup" style="width:98%;max-width:950px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 6 — Optical Branching Network Setup.</strong>
+      The experimental design for testing the inverse tree structure.
+      A pump laser generates photon pairs via a BBO crystal.
+      The photons pass through beam splitters (BS) in waveguides,
+      and are detected by Avalanche Photodiodes (APD's) to measure coincidences.
+      This setup corresponds to the physical model discussed in Section 7 (THEORETICAL).
+    </figcaption>
+  </figure>
+  
+</section>
+<!-- ============================================================
+     End of Appendix
+     ============================================================ -->
+<div class="audit-box" style="background:#fff; border:2px solid #339;">
+
+  <div class="proof-window phys">
+    <h3>الإثبات proof1</h3>
+    <p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p>
+    <a href="jst-proof-1.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof1 كامل</a>
+  </div>
+    <div class="proof-window phys">
+    <h3>الإثبات pproof2</h3>
+    <p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p>
+    <a href="jst-proof-2.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof2 كامل</a>
+  </div>
+    <div class="proof-window phys"><h3>الإثبات pproof4</h3><p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p><a href="jst-proof4.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof4 كامل</a>
+  </div>
+  <div class="proof-window phys"><h3>الإثبات pproof</h3><p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p><a href="jst-proof.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof كامل</a>
+  </div>
+</div>
+<div class="nmerge">الاحد 6 ديسمبر 2026م
+26 رجب 1448 هجري<br>JST-Jabri Structural Theory-v9.4.0</div><br>Eng. Abdulla Al-Jabri... 🇾🇪(Sanaa-Yemen)🇾🇪</br>
+
+
+</body>
+</html>

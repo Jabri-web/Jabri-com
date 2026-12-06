@@ -1,0 +1,339 @@
+% jst-tree-en.tex
+% Compile with XeLaTeX ONLY
+% JST Version: v1.4.1
+% JST-4B to JST-26 + Backup 1 / Theorem 2 - English Edition
+% Editorial rule: Stay in your domain. Be creative in it.
+% What is done is credited to the work. What remains is inside the domain.
+% Proof, computation, interpretation are presented separately.
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{margin=2.2cm,headheight=14pt,footskip=28pt}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+% polyglossia must come AFTER amsmath / tabularx / hyperref / fancyhdr
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setmainfont{Latin Modern Roman}
+\newfontfamily\englishfont{Latin Modern Roman}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\definecolor{myblue}{RGB}{234,241,248}
+\definecolor{mygreen}{RGB}{238,247,240}
+\newtcolorbox{notebox}{colback=myblue,colframe=blue!40!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm,breakable}
+\newtcolorbox{okbox}{colback=mygreen,colframe=green!50!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm,breakable}
+\lstset{
+  basicstyle=\color{white}\ttfamily\small,
+  backgroundcolor=\color{black!90},
+  breaklines=true,
+  frame=single,
+  language=Python,
+  showstringspaces=false,
+  keywordstyle=\color{cyan},
+  commentstyle=\color{gray},
+  stringstyle=\color{yellow}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small JST v1.4.1}
+\fancyhead[R]{\small Abdulla Mohammed Nasser Al-Jabri}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\title{JST Tree --- Structural and Layer Structure\\[2mm]
+\large From JST-4B to JST-26 + Backup 1 / Theorem 2\\[4pt]
+\normalsize JST Tree - JST-4B to JST-26 + Backup 1 / Theorem 2 - JST v1.4.1}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri \\[4pt] \small Independent Researcher \\[2pt] \small Sanaa - Republic of Yemen \\[2pt] \small Email: jabri62018@gmail.com \\[2pt] \small ORCID: 0009-0003-3319-3822 \\[2pt] \small Website: jabri-com.vercel.app \\[2pt] \small JST Version: v1.4.1 --- Def. JST-17 Unified}
+\date{Version 1.4.1 - 6 December 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\begin{tabular}{ll}
+Identifier: & jst-tree \\
+Reference file: & /oe/one/jst/jst-tree.html \\
+Reproduction: & jst-reproduct.ipynb + Code132-B \\
+Runtime: & Python 3.13.18 \\
+Source file: & jst\_full\_reproduction.py \\
+\end{tabular}
+\end{center}
+\noindent\textbf{Keywords:} JST Tree, Structural Cut, Dominance, Inverse Layers, Collatz.
+\section{Abstract}
+This paper studies the JST tree, the inverse tree of the classical Collatz map after removing the reverse cycle edge at node 4. It gives the corrected structural cut rule, the node classification, the dominator tree on the raw test graph, the corrected graph, the audit of cut layers against forward height up to depth 24, and Backup 1: the basin-difference identity, the four families, their disjointness, and the quadratic bound inside the component $C$. Proofs, numerical checks, and open questions are presented in separate sections.
+\section{Introduction}
+This paper studies one checkable object: the inverse tree built from 1 by the preimage law. Two questions guide the work: what is the correct cut rule, and do the cut layers match forward height? The paper is organised as a laboratory log: JST-4B to JST-10 audit the raw test graph, JST-11 to JST-12 correct it, JST-13 to JST-26 audit the corrected layers, then Backup 1 gives the quadratic results inside the component. A final section lists the open questions inside our domain.
+\section{Contributions}
+\begin{itemize}
+\item Corrected structural cut rule, separating leaf $-1$ from path $1$.
+\item Audit of the raw test graph with 18 edges, corrected to 17 edges by removing $32 \to 21$.
+\item Dominator tree on the raw graph, with $\text{idom}(21)=32$.
+\item Layer-height equivalence on the set of numbers that reach 1.
+\item Basin-difference identity inside $C$, four disjoint families, and $s_D(5) \ge D^{2}-69D$ for $D \ge 54$, with ratio limit $1$.
+\item Optical branching network design, shown in the appendix.
+\end{itemize}
+\section{Research Problem}
+\begin{enumerate}
+\item What is the correct definition of the structural cut that distinguishes branching nodes from path nodes and leaves?
+\item Do the cut preimage layers $L_d$ match the forward height $h(n)$ for every $n$ in the tested range, and is the parent unique after the cut?
+\end{enumerate}
+\section{Methodology}
+\begin{enumerate}
+\item \textbf{Inverse construction:} From root 1 by the preimage law $2y$ and $(y-1)/3$.
+\item \textbf{Algebraic proof:} Preimage law, tree decomposition, and odd part.
+\item \textbf{Numerical check:} Codes check the implementation on the stated depths and ranges.
+\end{enumerate}
+\section{Definitions}
+Let $T$ be the Collatz map:
+\[T(n) = n/2 \text{ if } n \text{ is even,} \quad T(n) = 3n+1 \text{ if } n \text{ is odd}.\]
+Let the full preimages be:
+\[P_{\text{full}}(n) = \{2n\} \cup \{(n-1)/3 \text{ if } (n-1)/3 \text{ is positive odd}\}.\]
+Let the cut preimages be:
+\[P_{\text{cut}}(n) = P_{\text{full}}(n) \setminus \{1\} \text{ if } n=4, \text{ otherwise } P_{\text{full}}(n).\]
+Let the layers be:
+\[L_0 = \{1\}, \quad L_{d+1} = \{v \in P_{\text{cut}}(u) : u \in L_d, v \notin \cup_{i \le d} L_i\}.\]
+Let $h(n)$ be the forward height: the number of $T$-steps from $n$ to 1, if $n$ reaches 1, otherwise undefined.
+\textbf{Depth:} $d(1)=0$, and $d(v)=d(u)+1$ if $v \in P_{\text{cut}}(u)$.
+\textbf{Odd part:} Write $n = \operatorname{oddpart}(n) \cdot 2^{k}$ with $k \ge 0$, where $\operatorname{oddpart}(n)$ is odd. It is unique by prime factorisation.
+\textbf{Component:} Let $C$ be the connected component of 1 in the cut tree. Theorem 2 is proved inside $C$.
+\textbf{Preimage Law:} The even preimage $2y$ always exists. The odd preimage exists if and only if $y \equiv 4 \pmod 6$, and is then $(y-1)/3$.
+\begin{notebox}
+\textbf{Graph convention:} Sections JST-4B to JST-10 audit the \textbf{raw test graph} with 18 edges, including the edge $32 \to 21$. Sections JST-11-B and JST-12 reject that edge. Sections JST-13 onward use the \textbf{corrected graph} with 17 edges.
+\end{notebox}
+\section{JST-4B: Corrected Structural Cut Rule --- RAW GRAPH AUDIT}
+\subsection{Raw graph, 18 edges}
+\[\text{children}_{\text{raw}} = \{1:[2], 2:[4], 4:[8], 8:[16], 16:[32,5], 5:[10], 10:[20,3], 20:[40], 3:[6], 32:[64,21], 40:[80], 6:[12], 64:[128,21], 21:[42]\}\]
+Let $d_{\text{direct}}(v)$ be the number of direct children, and $d_{\text{effective}}(v) = 0$ if $d_{\text{direct}} \le 1$ else $d_{\text{direct}}$.
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\textbf{Function} & \textbf{Cuts} & \textbf{Non-cuts} \\ \hline
+$d_{\text{direct}}$ & 11 & 7 \\ \hline
+$d_{\text{effective}}$ & 8 & 10 \\ \hline
+\end{tabularx}
+\end{center}
+The cuts under $d_{\text{direct}}$ are: $(8,16)$, $(16,5)$, $(5,10)$, $(10,20)$, $(10,3)$, $(32,21)$, $(40,80)$, $(6,12)$, $(64,128)$, $(64,21)$, $(21,42)$.
+\section{JST-5: Third Test --- Typed Branching --- RAW GRAPH AUDIT}
+\[d_{\text{branch}}(v) = d_{\text{direct}}(v) \text{ if } \ge 2 \text{ else } 0, \quad d_{\text{typed}}(v) = -1 \text{ if leaf, } 1 \text{ if path, } d_{\text{direct}} \text{ if branch}.\]
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\textbf{Function} & \textbf{Cuts} & \textbf{Non-cuts} \\ \hline
+$d_{\text{direct}}$ & 11 & 7 \\ \hline
+$d_{\text{branch}}$ & 8 & 10 \\ \hline
+$d_{\text{typed}}$ & 11 & 7 \\ \hline
+\end{tabularx}
+\end{center}
+Cut classes under $d_{\text{typed}}$: $(1,2)$ twice, $(2,1)$ five times, $(1,-1)$ three times, $(2,-1)$ once. Distinguishing the leaf $-1$ is necessary.
+\section{JST-6: Structural Cut Validation --- RAW GRAPH AUDIT}
+For each node $v$, incoming cuts from parents and outgoing cuts to children under $d_{\text{typed}}$. Example node 10: one incoming from 5 which is a cut, two outgoing to 20 and 3 which are cuts, total 3. Full table in \texttt{jst-reproduct.ipynb}.
+\section{JST-7: Hub Classification by $H(v)$ --- RAW GRAPH AUDIT}
+For each $v$, $H = (C_{\text{in}}, C_{\text{out}}, \text{deg}_{\text{in}}, \text{deg}_{\text{out}})$. Classification: leaf if $d=0$, branch hub if $\text{deg}_{\text{out}}>1$, merge hub if $\text{deg}_{\text{in}}>1$, otherwise ordinary path node. On the raw graph, 21 is a merge hub because it has two parents 32 and 64 in the raw data. This classification is revised after JST-12.
+\section{JST-8: Dominance Audit --- RAW GRAPH AUDIT}
+$a$ dominates $b$ if $a$ lies on every path from 1 to $b$ in the raw graph.
+\begin{itemize}
+\item 16 dominates 21: Yes, on the raw graph.
+\item 32 dominates 21: Yes, on the raw graph, because 64 itself is under 32.
+\item 64 dominates 21: No, because the raw path via $32 \to 21$ does not pass through 64.
+\item 64 does not dominate its child 21, while it dominates its child 128.
+\end{itemize}
+\section{JST-9: Dominator Tree --- RAW GRAPH AUDIT}
+The immediate dominator $\text{idom}(b)$ is the deepest strict dominator of $b$ on the raw graph. Results on the raw graph: $\text{idom}(21)=32$, $\text{idom}(3)=10$, $\text{idom}(12)=6$. Post-dominance on the raw graph: 16 post-dominates 8, 4, 2, 1, and 10 post-dominates 5.
+\section{JST-10: Dominance $\cap$ Post-Dominance --- RAW GRAPH AUDIT}
+A structural control node is one where both the number of dominated nodes and the number of post-dominated nodes exceed 1. On the raw graph: $[2,4,6,8,10,16,40]$, 7 nodes.
+\section{JST-11 and JST-11-B and JST-12: Bypass and Legal Graph}
+\subsection{JST-11: Bypass}
+The edge $32 \to 21$ is rejected because $T(21)=64 \ne 32$. The only correct edge to 21 is $64 \to 21$.
+\subsection{JST-11-B: Direction}
+$4 \to 5$ upward is rejected because $T(5)=16 \ne 4$. $5 \to 16$ downward is correct because $T(5)=16$. $3 \to 10$ downward is correct because $T(3)=10$.
+\subsection{JST-12: Corrected Graph, 17 Edges}
+\[\text{children}_{\text{corr}} = \{1:[2], 2:[4], 4:[8], 8:[16], 16:[32,5], 5:[10], 10:[20,3], 20:[40], 3:[6], 32:[64], 40:[80], 6:[12], 64:[128,21], 21:[42]\}\]
+All edges satisfy $T(v)=u$. The only parent of 21 is 64. On the corrected graph the control nodes become $[2,4,6,8,10,16,40,64]$, 8 nodes.
+\section{JST-13 and JST-14 and JST-15 and JST-16: Integrity and Generators --- CORRECTED GRAPH}
+Forward construction from 1 to 2000 and 10000, and inverse construction up to depths 6, 8, 10, 12: nodes and edges are equal at every depth on the corrected graph.
+\section{JST-17 and JST-18 and JST-19: Frozen Review and Height}
+\subsection{JST-19: Basic Theorems}
+\textbf{M1:} $|P_{\text{full}}(n)| = 2$ if and only if $n \equiv 4 \pmod 6$. \textbf{M2:} $|P_{\text{full}}(n)| \in \{1,2\}$ and $|P_{\text{cut}}(n)| \in \{1,2\}$ and $T(v)=n$ for every $v \in P_{\text{full}}(n)$. \textbf{M3:} $|L_d| \le |L_{d+1}| \le 2|L_d|$ and $|L_d| \le 2^d$.
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\textbf{Depth} & \textbf{$|L_d|$} \\ \hline
+0--14 & 1, 1, 1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 10, 14, 18 \\ \hline
+\end{tabularx}
+\end{center}
+And $h(27)=111$, $h(16)=4$, $h(5)=5$, $h(21)=7$.
+\section{JST-20 and JST-21: Independent $h$ and Unique Parent}
+Building $L$ up to 16: number of nodes 132, $h$ mismatch $[]$, unresolved $[]$, parent consistency PASS. Frontier at 16: 29 nodes.
+\section{JST-22-A: Cycle Removal and Independent Audit}
+Four conditions: \textbf{C1:} $1 \in P_{\text{full}}(4)$ and $1 \notin P_{\text{cut}}(4)$ and $T(1)=4$. \textbf{C2:} $P_{\text{cut}}(n) = P_{\text{full}}(n) - \{1\}$ if $n=4$ else $P_{\text{full}}(n)$ for all $n$ up to 5000. \textbf{C3:} No duplicate attempts. \textbf{C4:} $h(v) = d$ for every $v$. Result: all four PASS on the run log.
+\section{JST-23 and JST-24: Deeper Audit and Depth Matching}
+Building up to 24: number of nodes 868, duplicate attempts $[]$. $|L_d|$ up to 24 is: 1, 1, 1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 10, 14, 18, 24, 29, 36, 44, 58, 72, 91, 113, 143, 179. Checking $N=100000$: not reached $[]$, $\max h = 350$ at $n=77031$. Checking 1 to 1000 up to 24: missing $[]$. JST-24: depth mismatch $[]$.
+\subsection{JST-24: Equivalence Proof}
+\textbf{Step 1.} If $n \in L_d$ then $h(n)=d$. Proof by induction on $d$: $L_0=\{1\}$ and $h(1)=0$. If $n \in L_{d+1}$, then $n \in P_{\text{cut}}(u)$ for some $u \in L_d$, so $T(n)=u$, and by induction $h(u)=d$, hence $h(n)=d+1$.
+\textbf{Step 2.} If $h(n)=d$ and $n$ reaches 1, then $n \in L_d$. Proof by induction on $d$: $h(n)=0$ gives $n=1 \in L_0$. If $h(n)=d+1$, then $T(n)$ has height $d$, so $T(n) \in L_d$ by induction, and $n \in P_{\text{cut}}(T(n))$ because the forward edge is a legal cut preimage. Hence $n \in L_{d+1}$.
+\textbf{Step 3.} Equivalence and finite basin. Therefore, on the set of numbers that reach 1:
+\[
+\boxed{n \in L_d \iff h(n)=d}
+\]
+\[
+\boxed{
+\bigcup_{d\ge0}L_d
+=
+\{n\in\mathbb{N}^{+}:h(n)<\infty\}
+}
+\]
+\section{JST-25 and JST-26: Final Audit}
+JST-25: Audit $N=20000$: no arrival $[]$ and no bad reverse $[]$. JST-26: \textbf{M1} for full and cut $[]$, \textbf{M2} $[]$, \textbf{M3} layer recurrence $[]$ where the prediction is $|L_d| + \#\{u \in L_d : u \equiv 4 \pmod 6, u \ne 4\} = |L_{d+1}|$.
+\begin{okbox}
+\textbf{Run-log result:} REPRODUCTION JST-4B TO JST-26: ALL PASSED.
+\end{okbox}
+\section{Backup 1: Basin-Difference Identity --- Theorem 1 inside $C$}
+Let $B_D(m)$ be the basin of $m$ up to depth $D$, and $s_D(m)=|B_D(m)|$.
+\textbf{Theorem 1:} Inside the component $C$, for every $D \ge 8$:
+\[B_D(5) \setminus B_D(40) = \{5,10,20\} \sqcup B_D(3)\]
+\[s_D(5) - s_D(40) = D-3\]
+Proof: The branch from 10 splits into branch 20 which is inside basin 40, and branch 3 which is basin 3. Since depth of 3 is 7, $B_D(3) = \{3 \cdot 2^{k} : 0 \le k \le D-7\}$, so $s_D(3)=D-6$. Hence $3+(D-6)=D-3$.
+\section{Backup 1: Four Families --- Lemma A}
+\textbf{Lemma A:} For $a \equiv 1 \pmod 3$ and $t \ge 0$ as in the document, $Q_a(t) = (a \cdot 4^{t} - 1)/3$ is a positive odd integer, and $T(Q_a(t)) = a \cdot 4^{t}$.
+Proof: Since $a \equiv 1 \pmod 3$ and $4^{t} \equiv 1 \pmod 3$, $a \cdot 4^{t} \equiv 1 \pmod 3$, so it is divisible by 3. The divisor 3 is odd, and an odd integer divided exactly by an odd integer is odd. Hence $Q_a(t)$ is odd. Finally $3Q_a(t)+1 = a \cdot 4^{t}$, so $T(Q_a(t)) = a \cdot 4^{t}$ because $Q_a(t)$ is odd. Repeated division by 2 then leads to $a$, so $d(2^{s}Q_a(t)) = d(a)+1+2t+s$. The four families: $a=40, 13, 37, 61$, with distinct odd parts $5, 13, 37, 61$.
+\section{Backup 1: Disjointness --- Lemma B}
+If $2^{s}Q_a(t) = 2^{r}Q_b(u)$, removing powers of 2 gives $Q_a(t) = Q_b(u)$, hence $a \cdot 4^{t} = b \cdot 4^{u}$. Taking odd parts: $\operatorname{oddpart}(a) = \operatorname{oddpart}(b)$. The four values are distinct, so the four families do not overlap.
+\section{Backup 1: Quadratic Bound --- Lemma C}
+\textbf{Lemma C:} For a family with seed $a$, the number of its elements up to depth $D$ is $L_a(D) = D^{2}/4 - O(D)$.
+Proof: Depth is $d(2^{s}Q_a(t)) = d(a)+1+2t+s$. For fixed $t$, $s$ runs $0 \le s \le D-d(a)-1-2t$, giving $D-d(a)-2t$ elements. Summing $t$ from 0 to $(D-d(a)-1)/2$ gives an arithmetic sum: $\sum_{t} (D-d(a)-2t) = D^{2}/4 - O(D)$. The $O(D)$ term depends only on $d(a)$, not on $D^{2}$. Summing the four disjoint families gives $s_D(5) \ge D^{2} - 69D$ for $D \ge 54$, where 69 is the sum of the four $O(D)$ constants from $d(a)$.
+\section{Backup 1: Theorem 2 --- Proved inside $C$}
+\textbf{Theorem 2:} Inside the component $C$, for $D \ge 54$:
+\[s_D(5) \ge D^{2} - 69D, \qquad \lim_{D \to \infty} \frac{s_D(40)}{s_D(5)} = 1\]
+Proof: From Theorem 1: $1 - s_D(40)/s_D(5) = (D-3)/s_D(5) \le (D-3)/(D^{2}-69D) \to 0$.
+\section{Code132-B: Numerical Check}
+Scope: six depths. The code builds the tree once up to the maximum depth, checks parent-child by $T$, checks containment $B_D(40) \subset B_D(5)$, checks disjointness of $B_D(3)$ from $B_D(40)$, checks set-difference equality, checks basin-3 count, and rejects an empty depth list instead of converting it to defaults. Child check is on the set:
+\begin{lstlisting}
+if set(children.get(10, [])) != {20, 3}:
+    print("FAIL: children(10) structure")
+print("PROCESS EXIT CODE:", exit_code)
+\end{lstlisting}
+This section records a numerical check. Theorem 2 above is proved independently of it.
+\section{Numerical Results and Their Ranges}
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\textbf{Check} & \textbf{Range} \\ \hline
+JST-20 / JST-21: layer vs $h$, unique parent & Depths 0 to 16, 132 nodes \\ \hline
+JST-22-A: cycle removal, $P_{\text{cut}}$ & $n$ up to 5000 \\ \hline
+JST-23: deeper audit & Depths 16 to 24, 868 nodes \\ \hline
+JST-23: height check & $N=100000$, $\max h = 350$ at $n=77031$ \\ \hline
+JST-25: final audit & $N=20000$ \\ \hline
+Code132-B & Six depths \\ \hline
+\end{tabularx}
+\end{center}
+\section{Open Questions --- In Our Domain}
+\begin{itemize}
+\item \textbf{Open question:} Does the ratio bound extend to other seeds beyond the four families proved here?
+\item \textbf{Open question:} Does the number 16 remain in first place for depths 25 to 40?
+\item \textbf{Open question:} Does Lemma C extend to the next family after $a=61$?
+\item \textbf{Open question:} What does the optical branching network measure when built for depths 16 to 24?
+\item \textbf{Open question:} Can Code132-B be extended from six depths to depths 16 to 24?
+\end{itemize}
+\section{Discussion}
+The old error was merging the leaf with the path in $d$. The correction, separating the leaf $-1$, restores 3 lost cuts. The second error was presenting raw-graph dominance as corrected-tree dominance. The correction separates the two graphs: 18 edges raw, 17 edges corrected. The only gateway is 10, because $10 \equiv 4 \pmod 6$, and its only odd preimage is 3. The edge $32 \to 21$ was a visual illusion, because $T(21)=64$.
+\section{Conclusion}
+The cut is corrected and the illegal edge is removed. Layers match forward height up to depth 24, and the quadratic bound holds inside the component $C$. The open questions are listed in the previous section, inside our domain.
+% ============================================================
+% Appendix: Figures - ONE APPENDIX ONLY
+% Required files: jabri-tree.png, oe-tree1.png, oe-tree2.png, oe-tree3.png, oe-tree4.png, jst-tree6.png
+% ============================================================
+\clearpage
+\section*{Appendix: Figures}
+\addcontentsline{toc}{section}{Appendix: Figures}
+\subsection*{A. Jabri's Inverse Tree (Collatz)}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{jabri-tree.png}
+  \caption{\textbf{Jabri's Full Inverse Tree (\(P_{\text{full}}\)).} The complete tree up to depth \(D\), including the cycle \(1 \to 4 \to 2 \to 1\). This represents the raw graph generated by the full predecessor set \(P_{\text{full}}\), as documented in JST-4B.}
+  \label{fig:jst-tree-full}
+\end{figure}
+\subsection*{B. General Tree Examples}
+The following figures are from the OE family, which are \textbf{not} Collatz trees but generic tree structures used to verify that the LCA formula works independently of the Collatz dynamics.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree1.png}
+  \caption{\textbf{OE Tree 1.} A simple generic tree used to test the LCA formula.}
+  \label{fig:oe-tree1}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree2.png}
+  \caption{\textbf{OE Tree 2.} A deeper tree showing the set of meeting nodes \(M^* = \{N3, Q1, Q2\}\).}
+  \label{fig:oe-tree2}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree3.png}
+  \caption{\textbf{OE Tree 3.} Verification example from Code35-B.}
+  \label{fig:oe-tree3}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{oe-tree4.png}
+  \caption{\textbf{OE Tree 4.} The closure of the OE example.}
+  \label{fig:oe-tree4}
+\end{figure}
+\subsection*{C. Physical Model: Optical Branching Network}
+The physical model uses an optical branching network to represent the inverse tree structure. The image below shows the experimental setup.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{jst-tree6.png}
+  \caption{\textbf{Optical Branching Network Setup.} The experimental design for testing the inverse tree structure. A pump laser generates photon pairs via a BBO crystal. The photons pass through beam splitters (BS) in waveguides, and are detected by Avalanche Photodiodes (APD's) to measure coincidences.}
+  \label{fig:physical-model}
+\end{figure}
+\clearpage
+\section{References}
+\textbf{Reproduction scripts:}
+\begin{itemize}
+\item \texttt{jst\_full\_reproduction.py} --- full reproduction package --- ALL PASSED.
+\item \texttt{jst-reproduct.ipynb} --- verification notebook --- ALL PASSED.
+\item \texttt{Code132-B} --- computational audit at six depths.
+\end{itemize}
+\textbf{Verification notebooks:}
+\begin{itemize}
+\item \href{https://colab.research.google.com/drive/14bDr8D4g5_OHCbVptC5EPuvFz8CuIsOF\#scrollTo=En6JaTe4Vlg5}{jst-reproduct}
+\end{itemize}
+\textbf{Related OE works:}
+\begin{itemize}
+\item OE v9.3.0 and OE v9.2.0 --- external reference.
+\item Zenodo DOI 10.5281/zenodo.24833659 --- related OE work.
+\item Legal identifier: \href{https://doi.org/10.5281/zenodo.23924915}{10.5281/zenodo.23924915}
+\item Repository: \href{https://github.com/Jabri-web/jabri62018.github.io}{github.com/Jabri-web/jabri62018.github.io}
+\end{itemize}
+\textbf{Platform:}
+\begin{itemize}
+\item \href{https://jabri-com.vercel.app/}{Jabri Oasis --- jabri-com.vercel.app}
+\item \href{https://t.me/jabri2025}{Telegram Channel --- t.me/jabri2025}
+\end{itemize}
+\subsection*{Documentation and Reproducibility}
+Version 1.4.1 --- JST v1.4.1 --- Saturday 6 December 2026. Files: \texttt{jst-tree-en.tex} (English).
+© 2026 Abdulla Mohammed Nasser Al-Jabri --- All Rights Reserved
+Sinbad Unified Theory: Z + C + A = 1
+\clearpage
+\section*{Publication Record --- Version v1.4.1}
+\addcontentsline{toc}{section}{Publication Record --- Version v1.4.1}
+\begin{enumerate}
+  \item \textbf{GitHub Repository:}
+  \url{https://github.com/Jabri-web/jabri62018.github.io}
+  \item \textbf{Platform:}
+  \url{https://jabri-com.vercel.app/}
+\end{enumerate}
+\vspace{1em}
+\noindent
+\textbf{To cite this work:}
+\begin{quote}
+Jabri. (2026). \textit{JST Tree --- Structural and Layer Structure: From JST-4B to JST-26 + Backup 1.} Version v1.4.1.
+\end{quote}
+\end{document}

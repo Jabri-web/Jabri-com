@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST-17 — الإثبات الرياضي الكامل (v7 Final)</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial,sans-serif;background:#f4f4f4;margin:0;padding:16px;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{font-size:22px;color:#6a1b9a;margin:0 0 4px 0}
+.sub{font-size:12px;color:#666;margin-bottom:20px}
+h2{font-size:17px;color:#333;border-right:4px solid #6a1b9a;padding-right:10px;margin:24px 0 10px}
+h3{font-size:14px;color:#555;margin:16px 0 6px}
+.box{background:#f7f7f7;border:1px solid #ddd;border-radius:6px;padding:12px 14px;margin:10px 0;direction:ltr;text-align:left;font-family:"Cambria Math",Georgia,monospace;font-size:13px;overflow-x:auto}
+.status{display:inline-block;padding:2px 10px;border-radius:10px;color:#fff;font-size:11px;font-weight:700}
+.status.PROVED{background:#6a1b9a}
+.status.OPEN{background:#b58900}
+.status.CONDITIONAL{background:#c0392b}
+.status.NUMERICAL{background:#2a9d8f}
+.note{background:#fff8e1;border-right:4px solid #b58900;padding:10px 14px;margin:12px 0;font-size:13px}
+.warn{background:#fdeeee;border-right:4px solid #c0392b;padding:10px 14px;margin:12px 0;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th,td{border:1px solid #ccc;padding:6px 8px;text-align:right}
+th{background:#f0f0f0}
+ul{padding-right:22px}
+li{margin:4px 0}
+a.back{display:inline-block;margin-top:20px;color:#6a1b9a;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+  <!-- سجل الحالة النهائي (الملخص التنفيذي) -->
+<div class="audit-box" style="background:#fff; border:2px solid #333;">
+  <h3 style="margin:0 0 10px 0; text-align:center; color:#333;">سجل الحالة النهائي (JST-17 Unified)</h3>
+  <div class="nmerge">الاحد 6 ديسمبر 2026م<br>JST-Jabri Structural Theory-v9.4.0</div>
+  
+  <table style="font-size:13px; text-align:right;">
+    <thead>
+      <tr>
+        <th>البند</th>
+        <th>الحالة</th>
+        <th>الحكم / التصنيف</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>تعريف P_full</td>
+        <td><span class="badge PROVED">ثبت</span></td>
+        <td>معكوس دقيق لـ T</td>
+      </tr>
+      <tr>
+        <td>حذف الحافة 4 → 1</td>
+        <td><span class="badge PROVED">ثبت</span></td>
+        <td>يكسر دورة التمثيل</td>
+      </tr>
+      <tr>
+        <td>JST-22-A</td>
+        <td><span class="badge NUMERICAL">عددي</span></td>
+        <td>لا تكرار حتى العمق 16 عددياً</td>
+      </tr>
+      <tr>
+        <td>JST-23/24</td>
+        <td><span class="badge NUMERICAL">عددي</span></td>
+        <td>تطابق العمق عددياً ضمن النطاق</td>
+      </tr>
+      <tr>
+        <td>لمّة التكافؤ الأمامي والعكسي (Lemma 2)</td>
+        <td><span class="badge PROVED">ثبت</span></td>
+        <td>برهان عام للأعداد الواصلة إلى 1</td>
+      </tr>
+      <tr>
+        <td>JST-25-A</td>
+        <td><span class="badge NUMERICAL">عددي</span></td>
+        <td>20,000 عدد، دون إخفاق</td>
+      </tr>
+      <tr style="background:#fff3cd;">
+        <td><b>وصول كل n ∈ ℕ⁺ إلى 1</b></td>
+        <td><span class="badge OPEN">OPEN</span></td>
+        <td><b>حدسية كولاتز</b></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  
+<div class="wrap">
+<h1>الإثبات الرياضي الكامل — v7 Final</h1>
+<div class="sub">JST-17 — مبرهنات PROVED مستقلة عن حدسية كولاتز — مدمج مع JST Lemma 2</div>
+
+<p>هذا الملف يحتوي على ما يمكن إثباته رياضياً داخل JST-17، بلا افتراض دائري، وبلا إحالة إلى نتيجة عددية. كل مبرهنة مصنفة، وحدودها صريحة.</p>
+
+<div class="note">
+<b>ملاحظة الإصدار v7:</b> تمت ترقية المبرهنة 4 (M4) من CONDITIONAL إلى PROVED بناءً على البرهان الاستقرائي البنيوي. كما تمت إضافة <b>JST Lemma 2</b> التي تثبت التغطية الدقيقة بين البناء العكسي والبناء الأمامي.
+</div>
+
+<h2>التعريفات الأساسية</h2>
+<div class="box">
+T(n) = n/2  if n even<br>
+T(n) = 3n+1 if n odd<br><br>
+P_full(n) = { m ∈ ℕ⁺ : T(m) = n }<br><br>
+P_cut(n) = P_full(n) \ {1}  if n = 4<br>
+P_cut(n) = P_full(n)        if n ≠ 4<br><br>
+L_0 = {1}<br>
+L_{d+1} = ( ⋃_{u∈L_d} P_cut(u) ) \ ⋃_{j=0}^{d} L_j<br><br>
+𝒯_cut = ⋃_{d≥0} L_d
+</div>
+
+<h2>المبرهنة 1 — توصيف سوابق كولاتز (M1)</h2>
+<p><span class="status PROVED">PROVED</span></p>
+<div class="box">
+P_full(n) = {2n} ∪ { (n-1)/3 }  if n ≡ 4 (mod 6)<br>
+P_full(n) = {2n}                 otherwise
+</div>
+<p><b>البرهان:</b></p>
+<ul>
+<li>إذا كان m زوجياً و T(m)=n، فإن m/2=n، إذن m=2n. وهذه سابقة موجبة دائماً.</li>
+<li>إذا كان m فردياً و T(m)=n، فإن 3m+1=n، إذن m=(n-1)/3. ولتكون m صحيحة موجبة فردية، يجب n-1 ≡ 0 (mod 3) و (n-1)/3 فردي، أي n ≡ 4 (mod 6).</li>
+<li>لا توجد سوابق أخرى، لأن T تغطي حالتين فقط (زوجي/فردي).</li>
+</ul>
+<p><b>النتيجة:</b> |P_full(n)| = 2 ⟺ n ≡ 4 (mod 6)، وإلا 1.</p>
+<p><b>ما لا تثبته:</b> لا تثبت أن كل عدد يصل إلى 1.</p>
+
+<h2>المبرهنة 2 — حد التفرع (M2)</h2>
+<p><span class="status PROVED">PROVED</span></p>
+<div class="box">
+|L_d| ≤ 2^d   ∀ d ≥ 0
+</div>
+<p><b>البرهان بالاستقراء:</b> الأساس |L_0|=1. الخطوة: كل عقدة لها سابقتان على الأكثر، إذن |L_{d+1}| ≤ 2|L_d| ≤ 2^{d+1}.</p>
+<p><b>ما لا تثبته:</b> لا تثبت أن النمو أسي فعلاً، ولا أن ⋃L_d = ℕ⁺.</p>
+
+<h2>المبرهنة 3 — رتابة |L_d| (M3)</h2>
+<p><span class="status PROVED">PROVED</span></p>
+<div class="box">
+|L_{d+1}| ≥ |L_d|
+</div>
+<p><b>البرهان:</b> التطبيق φ(u) = 2u حقن من L_d إلى L_{d+1}.</p>
+<ul>
+<li>T(2u) = u، إذن 2u ∈ P_cut(u).</li>
+<li>2u لم يظهر قبل العمق d+1 (لأن ظهوره قبل u يناقض تعريف أول ظهور لـ u).</li>
+<li>الحقنية: 2u_1 = 2u_2 ⟹ u_1 = u_2.</li>
+</ul>
+
+<h2>المبرهنة 4 — h(v)=d على L_d (M4) — PROVED (v7)</h2>
+<p><span class="status PROVED">PROVED</span></p>
+<div class="box">
+h(v) = d   ∀ v ∈ L_d
+</div>
+<p><b>البرهان الاستقرائي البنيوي:</b></p>
+<ul>
+<li><b>الأساس:</b> L_0 = {1}، h(1)=0.</li>
+<li><b>الخطوة:</b> إذا كان v ∈ L_{d+1}، فبحسب البناء يوجد u ∈ L_d بحيث T(v)=u.</li>
+<li>ومن فرض الاستقراء: h(u)=d.</li>
+<li>وبما أن h(v) = 1 + h(T(v)) = 1 + h(u) = d+1.</li>
+<li>لماذا لا يصل v إلى 1 في خطوات أقل؟ لو حدث ذلك، لكان T(v)=u قد وصل في أقل من d خطوات، وهذا يناقض فرض الاستقراء.</li>
+<li>∎</li>
+</ul>
+<div class="note">
+<b>ملاحظة v7:</b> هذا البرهان الاستقرائي يزيل حالة "التحقق الدائري" التي كانت في JST-19، ويرفع المبرهنة إلى PROVED نهائياً.
+</div>
+
+<h2>JST Lemma 2 — التغطية الدقيقة الأمامية والعكسية</h2>
+<p><span class="status PROVED">PROVED</span></p>
+<p>هذه اللمّة تربط البناء العكسي (الشجرة) بالبناء الأمامي (مسارات كولاتز) بشكل قاطع.</p>
+
+<div class="box">
+لكل n ∈ ℕ⁺، إذا كان h(n) < ∞ (أي أن n يصل إلى 1)، فإن:<br><br>
+1. مسار الوصول الأول n → T(n) → ... → 1 يعكس تماماً حواف P_cut.<br>
+2. n ∈ L_d ⟺ h(n) = d<br><br>
+النتيجة: ⋃_{d≥0} L_d = { n ∈ ℕ⁺ : h(n) < ∞ }
+</div>
+
+<p><b>البرهان:</b></p>
+<ul>
+<li><b>الاتجاه الأول (∀i: v_i ∈ P_cut(v_{i+1})):</b> لكل خطوة v_i → v_{i+1} في المسار الأمامي، إما أن v_i زوجي (فيكون v_i = 2v_{i+1} ∈ P_full(v_{i+1}))، أو فردي (فيكون v_i = (v_{i+1}-1)/3 ∈ P_full(v_{i+1})). الحالة الوحيدة التي قد تُحذف هي 1 → 4. لكن المسار ينتهي عند 1 (أول وصول)، ولا يمكن أن يمر بـ 4 قبل الوصول إلى 1. إذن كل الحواف في المسار تنتمي إلى P_cut.</li>
+<li><b>الاتجاه الثاني (n ∈ L_d ⟺ h(n)=d):</b> ثبت في M4 بالاستقراء.</li>
+<li><b>النتيجة:</b> الشجرة P_cut لا تحتوي إلا على الأعداد التي تصل إلى 1، ولا تفقد أي عدد يصل إلى 1.</li>
+</ul>
+
+<div class="warn">
+<b>تمييز مهم (تدقيق حالة القطع):</b><br>
+الدالة الأمامية T لم تتغير. T(1) = 4 لا تزال صحيحة. القطع هو تعديل في <b>تمثيل الرسم البنيوي</b> (حذف الحافة العكسية 4→1 لكسر الدورة)، وليس تعديلاً في التحويل الأمامي. المسار الأمامي ينتهي عند 1، ولا يحتاج أبداً إلى الخطوة 1→4، لذا فحذفها من الشجرة لا يؤثر على تغطية الحوض.
+</div>
+
+<p><b>ما لا تثبته اللمّة:</b> لا تثبت أن كل عدد موجب ينتمي إلى الحوض (هذا هو OPEN = كولاتز).</p>
+
+<h2>مبرهنة الفصل</h2>
+<p><span class="status PROVED">PROVED (كتكافؤ)</span></p>
+<div class="box">
+𝒯_cut = ℕ⁺  ⟺  ∀ n ∈ ℕ⁺ ∃ k≥0 : T^k(n) = 1  ⟺  ∃ h: ℕ⁺ → ℕ  بشرط h(1)=0 و h(n)=h(T(n))+1
+</div>
+<p>هذه مبرهنة تكافؤ، لا تثبت أي طرف. تثبت فقط أن الأطراف الثلاثة متكافئة، وأن إثبات أي منها يثبت الباقي.</p>
+
+<h2>ما يبقى مفتوحاً</h2>
+<table>
+<tr><th>الادعاء</th><th>الحالة</th></tr>
+<tr><td>⋃L_d = ℕ⁺</td><td><span class="status OPEN">OPEN</span></td></tr>
+<tr><td>∀n ∃k: T^k(n)=1</td><td><span class="status OPEN">OPEN</span></td></tr>
+<tr><td>∃h: ℕ⁺ → ℕ كلياً</td><td><span class="status OPEN">OPEN</span></td></tr>
+<tr><td>الدورة الوحيدة في ℕ⁺ هي 1→4→2→1</td><td><span class="status OPEN">OPEN</span> (يعادل كولاتز جزئياً)</td></tr>
+</table>
+
+<div class="warn">
+<b>ملاحظة نهائية:</b> هذه المبرهنات لا تحل حدسية كولاتز. هي تصف البنية المولّدة (P_cut, L_d) بدقة، وتثبت خصائصها المنتهية. أما اكتمال الشجرة على ℕ⁺ فيبقى مفتوحاً.
+</div>
+
+<a href="jst-17.html" class="back">← العودة إلى JST-17</a>
+</div>
+
+<!-- ============================================================
+     Appendix: Figures - JST Trees, OE Trees, and Physical Model
+     Paste this BEFORE </body> - at the end of the HTML file
+     Required files in same folder:
+     jabri-tree.png, oe-tree1.png, oe-tree2.png,
+     oe-tree3.png, oe-tree4.png, jst-tree6.png
+     ============================================================ -->
+<section id="appendix-figures" class="appendix">
+  <hr>
+  <h2>Appendix: Figures</h2>
+  
+  <!-- A. Jabri's Inverse Tree (Collatz) -->
+  <h3>A. Jabri's Inverse Tree (Collatz)</h3>
+  <figure id="fig-jst-tree-full">
+    <img src="jabri-tree.png" alt="Jabri's Full Inverse Tree" style="width:92%;max-width:900px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 1 — Jabri's Full Inverse Tree (<i>P</i><sub>full</sub>).</strong>
+      The complete tree up to depth <i>D</i>, including the cycle
+      1 &rarr; 4 &rarr; 2 &rarr; 1.
+      This represents the raw graph generated by the full predecessor set
+      <i>P</i><sub>full</sub>, as documented in JST-4B.
+    </figcaption>
+  </figure>
+  
+  <!-- B. OE Tree Examples (Generic Cases) -->
+  <h3>B. OE Tree Examples (Generic Cases)</h3>
+  <p>
+    The following figures are from the OE (Other Example) family, which are
+    <strong>not</strong> Collatz trees but generic tree structures used to verify
+    that the LCA formula works independently of the Collatz dynamics.
+  </p>
+  
+  <figure id="fig-oe-tree1">
+    <img src="oe-tree1.png" alt="OE Tree 1" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 2 — OE Tree 1.</strong>
+      A simple generic tree used to test the LCA formula.
+    </figcaption>
+  </figure>
+  
+  <figure id="fig-oe-tree2">
+    <img src="oe-tree2.png" alt="OE Tree 2" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 3 — OE Tree 2.</strong>
+      A deeper tree showing the set of meeting nodes
+      <i>M*</i> = {N3, Q1, Q2}.
+    </figcaption>
+  </figure>
+  
+  <figure id="fig-oe-tree3">
+    <img src="oe-tree3.png" alt="OE Tree 3" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 4 — OE Tree 3.</strong>
+      Verification example from Code35-B.
+    </figcaption>
+  </figure>
+  
+  <figure id="fig-oe-tree4">
+    <img src="oe-tree4.png" alt="OE Tree 4" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 5 — OE Tree 4.</strong>
+      The closure of the OE example.
+    </figcaption>
+  </figure>
+  
+  <!-- C. Physical Model: Optical Branching Network -->
+  <h3>C. Physical Model: Optical Branching Network — THEORETICAL</h3>
+  <p>
+    The physical model proposed in this paper uses an optical branching network
+    to represent the inverse tree structure. The image below shows the experimental setup.
+    This model is <strong>theoretical</strong>, not measured, and proves nothing mathematically.
+  </p>
+  
+  <figure id="fig-physical-model">
+    <img src="jst-tree6.png" alt="Optical Branching Network Setup" style="width:98%;max-width:950px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 6 — Optical Branching Network Setup.</strong>
+      The experimental design for testing the inverse tree structure.
+      A pump laser generates photon pairs via a BBO crystal.
+      The photons pass through beam splitters (BS) in waveguides,
+      and are detected by Avalanche Photodiodes (APD's) to measure coincidences.
+      This setup corresponds to the physical model discussed in Section 7 (THEORETICAL).
+    </figcaption>
+  </figure>
+  
+</section>
+<!-- ============================================================
+     End of Appendix
+     ============================================================ -->
+<div class="audit-box" style="background:#fff; border:2px solid #333;">
+
+  <div class="proof-window phys">
+    <h3>الإثبات proof1</h3>
+    <p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p>
+    <a href="jst-proof-1.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof1 كامل</a>
+  </div>
+    <div class="proof-window phys">
+    <h3>الإثبات pproof2</h3>
+    <p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p>
+    <a href="jst-proof-2.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof2 كامل</a>
+  </div>
+    <div class="proof-window phys"><h3>الإثبات pproof4</h3><p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p><a href="jst-proof4.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof4 كامل</a>
+  </div>
+  <div class="proof-window phys"><h3>الإثبات pproof</h3><p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p><a href="jst-proof.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof كامل</a>
+  </div>
+</div>
+
+<div class="nmerge">الاحد 6 ديسمبر 2026م
+26 رجب 1448 هجري<br>JST-Jabri Structural Theory-v9.4.0</div><br>Eng. Abdulla Al-Jabri... 🇾🇪(Sanaa-Yemen)🇾🇪</br>
+
+
+
+
+<div class="container">
+  <header>
+    <div class="logo">
+      <img src="/image/Jabri-photo.png" alt="Heaven Al-Jabri Logo" onerror="this.src='https://avatars.githubusercontent.com/u/200000000?v=4'">
+      <h1>🏛️ Heaven Al-Jabri</h1>
+    </div>
+    
+    
+    <nav>
+      <ul class="nav-menu">
+        <!-- 1. الرئيسية -->
+        <li><a href="/index.html">Home</a></li>
+        
+        <!-- 2. عن الواحة -->
+        <li class="dropdown">
+          <a href="/about.html" class="active">About ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="/founder.html">Founder</a></li>
+            <li><a href="/Author-cv.html">C.V</a></li>
+            <li><a href="/profile.html">Profile</a></li>
+            <li><a href="/profile.html">بروفايل عربي</a></li>
+            <li><a href="/manifesto-en.html">Manifesto Z(x)</a></li>
+            <li><a href="/about-zx-en.html">About Z(x)</a></li>
+          </ul>
+        </li>
+        
+        <!-- 3. الأبحاث - تم إصلاح روابط المجلدين -->
+        <li class="dropdown">
+          <a href="/research.html">Research ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/frame1.html">Frame 1</a></li>
+            <li><a href="https://jabri-com.vercel.app/tree/tree2.html">Frame 2</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/frame3.html">Frame 3</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/frame4.html">Frame 4</a></li>
+            <li><a href="https://jabri-com.vercel.app/tree/frame5.html">Frame 5</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/review.html">Review</a></li>
+            <li><a href="/calculator.html">Calculator</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/calculator-v5.html">Calc-v5</a></li>
+          </ul>
+        </li>
+        
+        <!-- 4. التراث -->
+        <li class="dropdown">
+          <a href="/catalog.html">Catalogue ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="/yemen-photo.html">Yemen Photo</a></li>
+            <li><a href="/taraif.html">Jouke</a></li>
+            <li><a href="/wonder.html">Life</a></li>
+          </ul>
+        </li>
+        
+        <!-- 5. الروابط - تم إصلاح روابط المجلدين -->
+        <li class="dropdown">
+          <a href="/all-links.html">Links ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="/Page10.html">10-Heaven Al-Jabri</a></li>
+            <li><a href="/Page4.html">4-Heaven Al-Jabri</a></li>
+            <li><a href="/brand-identity.html">Brand Identity</a></li>
+            <li><a href="/explore.html">Explore</a></li>
+            <li><a href="/note.html">Note</a></li>
+            <li><a href="/news-01.html">News</a></li>
+            <li><a href="/monitor.html">Monitor</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/zx-simulate.html">Zx simulate</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/zx-simulate-z3.html">Zx simulate-z3</a></li>
+            <li><a href="/publish-status.html">Publish Status</a></li>
+            <li><a href="/Check.html">Check</a></li>
+            <li><a href="https://jabri-com.vercel.app/zx/zx-waha.html">Zx</a></li>
+            <li><a href="https://jabri-com.vercel.app/zx/en/zx-waha.html">Zx-en</a></li>
+            <li><a href="https://jabri-com.vercel.app/oe.html">Odd-even</a></li>
+            <li><a href="https://jabri-com.vercel.app/oe-en.html">Odd-even-en</a></li>
+            
+          </ul>
+        </li>
+        
+        <!-- 6. اتصال -->
+        <li><a href="/gateway.html">Gateway</a></li>
+        <li><a href="/jst/jst-theory-proof.html">JST</a></li>
+        
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    
+</div>
+
+
+
+</body>
+</html>

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code JST-17 — Frozen Review v2 (Reference + Proofs)</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial,sans-serif;background:#f4f4f4;margin:0;padding:12px;line-height:1.6}
+h1{font-size:20px;text-align:center;margin:0}
+.sub{text-align:center;font-size:12px;color:#666;margin-bottom:14px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:14px}
+select,input,button{padding:8px 12px;border-radius:6px;font-family:inherit;font-size:14px}
+select,input{border:1px solid #ccc} button{border:none;background:#333;color:#fff;cursor:pointer}
+button.green{background:#2a9d8f} button.amber{background:#b58900} button.red{background:#c0392b}
+button.purple{background:#6a1b9a} button.blue{background:#1565c0}
+#tree-container{position:relative;width:100%;max-width:1200px;background:#fff;border:1px solid #ddd;border-radius:8px;overflow:scroll;margin:0 auto;height:700px}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.edge{stroke:#b0b0b0;stroke-width:1.2;fill:none}
+.edge.onpath{stroke:#b58900;stroke-width:2.2}
+.node{position:absolute;width:var(--ns,26px);height:var(--ns,26px);margin-left:calc(var(--ns,26px)/-2);margin-top:calc(var(--ns,26px)/-2);border-radius:50%;background:#fff;border:1.5px solid #888;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+.node.branch{border-color:#2a9d8f;border-width:2px}
+.node.boundary{border-color:#b58900;border-style:dashed}
+.node.onpath{background:#ffe066;border-color:#b58900}
+.node.current{background:#2a9d8f;border-color:#0b5c53;color:#fff}
+.audit-box{max-width:1200px;margin:14px auto 0;background:#eef7ee;border:1px solid #8fc48f;border-radius:8px;padding:12px;font-size:12px}
+.audit-box.fail{background:#fdeeee;border-color:#d88}
+.audit-box table{width:100%;border-collapse:collapse;margin-top:8px;font-size:11px}
+.audit-box th,.audit-box td{border:1px solid #ccc;padding:4px 6px;text-align:center}
+.audit-box th{background:#e0e0e0}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;color:#fff}
+.badge.PROVED{background:#6a1b9a}
+.badge.NUMERICAL{background:#2a9d8f}
+.badge.FAIL{background:#c0392b}
+.badge.OPEN{background:#b58900}
+.runlog{max-width:1200px;margin:14px auto 0;background:#f0f4f8;border:1px solid #9bb7d4;border-radius:8px;padding:12px;font-size:12px}
+.runlog h3{margin:0 0 8px 0;font-size:14px}
+.runlog table{width:100%;border-collapse:collapse;font-size:11px}
+.runlog th,.runlog td{border:1px solid #c0d0e0;padding:4px 6px;text-align:center}
+.runlog th{background:#d9e6f2}
+.status{max-width:1200px;margin:10px auto 0;text-align:center;font-size:13px;color:#555}
+.pathbox{max-width:1200px;margin:12px auto 0;background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px;font-size:13px;direction:ltr;text-align:left;font-family:monospace;word-break:break-all}
+.pathbox.unresolved{background:#fff8e1;border-color:#b58900}
+.pathbox.warn{background:#fdeeee;border-color:#c0392b}
+.tabs{max-width:1200px;margin:14px auto 0;display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:#ddd;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px}
+.tab.active{background:#333;color:#fff}
+.tab-content{display:none;max-width:1200px;margin:8px auto 0;background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px;font-size:13px;direction:ltr;text-align:left;font-family:monospace;overflow-x:auto}
+.tab-content.active{display:block}
+.tab-content pre{margin:0;white-space:pre-wrap;word-break:break-all}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;padding:20px;z-index:1000;overflow-y:auto}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;border-radius:12px;max-width:900px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.4);overflow:hidden}
+.modal-header{padding:14px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700}
+.modal-header.math{background:#6a1b9a}
+.modal-header.phys{background:#1565c0}
+.modal-header button{background:transparent;border:none;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:0 6px}
+.modal-body{padding:18px;font-size:13px;direction:rtl;text-align:right;max-height:75vh;overflow-y:auto;line-height:1.75}
+.modal-body h3{margin:16px 0 6px;font-size:14px;color:#333;border-right:3px solid #888;padding-right:8px}
+.modal-body h3.math{border-color:#6a1b9a}
+.modal-body h3.phys{border-color:#1565c0}
+.modal-body .box{background:#f7f7f7;border:1px solid #ddd;border-radius:6px;padding:10px 12px;margin:8px 0;direction:ltr;text-align:left;font-family:"Cambria Math",Georgia,monospace;font-size:13px;overflow-x:auto}
+.modal-body .status-line{display:inline-block;padding:2px 10px;border-radius:10px;color:#fff;font-size:11px;font-weight:700;margin-right:6px}
+.modal-body .status-line.PROVED{background:#6a1b9a}
+.modal-body .status-line.OPEN{background:#b58900}
+.modal-body ul{margin:6px 0;padding-right:20px}
+.modal-body li{margin:4px 0}
+.modal-body .note{background:#fff8e1;border-right:4px solid #b58900;padding:8px 12px;margin:10px 0;font-size:12px}
+.modal-body .warn{background:#fdeeee;border-right:4px solid #c0392b;padding:8px 12px;margin:10px 0;font-size:12px}
+</style>
+</head>
+<body>
+<h1>Code JST-17 — Frozen Review v2 (Reference)</h1>
+<div class="nmerge">الاحد 6 ديسمبر 2026م<br>JST-Jabri Structural Theory-v9.4.0</div>
+
+
+
+
+<div class="sub">لوحة الادعاءات + سجل التشغيل + إثبات رياضي + اشتقاق فيزيائي</div>
+
+<div class="controls">
+  <label><b>عدد المستويات D:</b></label>
+  <select id="depthMax">
+    <option value="6">6</option><option value="8">8</option>
+    <option value="10" selected>10</option><option value="12">12</option>
+    <option value="14">14</option>
+  </select>
+  <button id="btn-gen" class="green">توليد المستويات</button>
+  <label><b>n للمسار:</b></label>
+  <input id="nPath" type="text" value="27" style="width:110px">
+  <button id="btn-path">مسار</button>
+  <button id="btn-down" class="amber">هبوط ↓</button>
+  <button id="btn-up" class="amber">صعود ↑</button>
+  <button id="btn-math" class="purple">🧮 إثبات رياضي</button>
+  <button id="btn-phys" class="blue">⚛️ اشتقاق فيزيائي</button>
+</div>
+
+<div class="audit-box" id="audit-box">
+  <b>لوحة الادعاءات (JST-17 Frozen Review v2):</b> <span id="audit-summary">…</span>
+  <table id="audit-table">
+    <thead><tr><th>الادعاء</th><th>التصنيف</th><th>الحالة</th><th>التفصيل</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<div class="runlog" id="runlog">
+  <h3>سجل التشغيل (Run Log) — لا يرفع تصنيف الادعاءات</h3>
+  <div id="runlog-content">…</div>
+</div>
+
+<p class="status" id="status">…</p>
+
+<div id="tree-container" dir="ltr"><svg id="tree-svg"></svg><div id="tree-nodes"></div></div>
+<div class="pathbox" id="pathbox">…</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="levels">المستويات</button>
+  <button class="tab" data-tab="edges">الحواف</button>
+  <button class="tab" data-tab="frontier">الحدود</button>
+  <button class="tab" data-tab="missing">شهادات الآباء والحواف</button>
+</div>
+<div class="tab-content active" id="tab-levels"><pre id="levels-pre">…</pre></div>
+<div class="tab-content" id="tab-edges"><pre id="edges-pre">…</pre></div>
+<div class="tab-content" id="tab-frontier"><pre id="frontier-pre">…</pre></div>
+<div class="tab-content" id="tab-missing"><pre id="missing-pre">…</pre></div>
+
+<!-- Modal: الإثبات الرياضي -->
+<div class="modal-backdrop" id="modal-math">
+  <div class="modal">
+    <div class="modal-header math">
+      <span>🧮 JST-17 — الإثبات الرياضي (PROVED فقط)</span>
+      <button onclick="document.getElementById('modal-math').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>هذا الإثبات مستقل تماماً عن الكود. لا يستخدم أي نتيجة عددية من سجل التشغيل. يثبت فقط الادعاءات المصنفة <span class="status-line PROVED">PROVED</span>.</p>
+
+      <h3 class="math">0) التعريفات</h3>
+      <div class="box">
+        T(n) = n/2  if n even<br>
+        T(n) = 3n+1 if n odd<br><br>
+        P(n) = { 2n } ∪ { (n-1)/3 : n ≡ 1 (mod 3), (n-1)/3 > 0, (n-1)/3 odd }<br><br>
+        L_0 = {1}<br>
+        L_{d+1} = ( ⋃_{u ∈ L_d} P(u) ) \ ⋃_{j=0}^{d} L_j<br><br>
+        𝒯 = ⋃_{d≥0} L_d
+      </div>
+
+      <h3 class="math">1) صحة تعريف السوابق</h3>
+      <p><span class="status-line PROVED">PROVED</span> لكل <em>u</em>، كل عنصر <em>v</em> في P(u) يحقق T(v)=u، وكل <em>v</em> موجب.</p>
+      <div class="box">
+        (i) v = 2u ⇒ T(v) = v/2 = u ✓<br>
+        (ii) v = (u-1)/3 مع v odd, v>0 ⇒ 3v+1 = u ⇒ T(v)=u ✓
+      </div>
+
+      <h3 class="math">2) كل مستوى منتهٍ</h3>
+      <p><span class="status-line PROVED">PROVED</span> بالاستقراء على d.</p>
+      <div class="box">
+        الأساس: |L_0| = 1 &lt; ∞.<br>
+        الخطوة: |P(u)| ≤ 2 لكل u، إذن<br>
+        |L_{d+1}| ≤ |⋃_{u∈L_d} P(u)| ≤ 2·|L_d|<br>
+        بالفرض |L_d|&lt;∞ ⇒ |L_{d+1}|&lt;∞. ∎
+      </div>
+
+      <h3 class="math">3) الحد العلوي |L_d| ≤ 2^d</h3>
+      <p><span class="status-line PROVED">PROVED</span> نتيجة مباشرة للاستقراء أعلاه.</p>
+      <div class="box">
+        |L_0| = 1 = 2^0.<br>
+        |L_{d+1}| ≤ 2·|L_d| ≤ 2·2^d = 2^{d+1}. ∎<br><br>
+        ملاحظة: هذا برهان رياضي مستقل عن أي تحقق عددي.
+      </div>
+
+      <h3 class="math">4) اكتمال كل مستوى مولّد (تعريفياً)</h3>
+      <p><span class="status-line PROVED">PROVED</span> المولد يفحص كل عناصر L_d وكل عناصر P(u)، ثم يستبعد ما ظهر سابقاً فقط.</p>
+      <div class="box">
+        L_{d+1} = ( ⋃_{u∈L_d} P(u) ) \ ⋃_{j≤d} L_j<br><br>
+        لا يوجد عنصر مؤهل في ⋃P(u) يُسقَط إلا إذا كان في مستوى سابق (وهذا مطلوب لتفرد المستوى). ∎
+      </div>
+
+      <h3 class="math">5) الشجرة لا نهائية</h3>
+      <p><span class="status-line PROVED">PROVED</span> مسار التضاعف لا ينتهي.</p>
+      <div class="box">
+        1 → 2 → 4 → 8 → 16 → …<br>
+        لكل k، 2^k ∈ L_k (لأن 2^{k+1} ∈ P(2^k) ولم يظهر قبل المستوى k+1).<br>
+        إذن |𝒯| ≥ |{2^k : k≥0}| = ∞. ∎
+      </div>
+
+      <h3 class="math">6) ما لا يثبته هذا الإثبات</h3>
+      <div class="warn">
+        <b>OPEN — غير مثبت هنا ولا في أي مكان:</b>
+        <ul>
+          <li>⋃L_d = ℕ⁺ (ظهور كل عدد طبيعي).</li>
+          <li>وصول كل عدد إلى 1 (حدسية كولاتز).</li>
+        </ul>
+        الادعاءان مكافئان منطقياً: كل n يظهر في 𝒯 ⟺ كل n يصل إلى 1 عبر T.
+      </div>
+
+      <h3 class="math">7) مبرهنة الفصل (Theorem of Separation)</h3>
+      <div class="box">
+        𝒯 = ℕ⁺  ⟺  ∀n ∈ ℕ⁺ ∃k≥0 : T^k(n) = 1
+      </div>
+      <p><b>البرهان:</b></p>
+      <ul>
+        <li>(⇒) إذا n ∈ 𝒯، فهو في مستوى ما L_d، وتتبّع الحواف الأمامية يعيده إلى 1 في d خطوات.</li>
+        <li>(⇐) إذا T^k(n)=1، فعكس المسار يولّد n في مستوى ≤ k.</li>
+      </ul>
+      <p>هذا يثبت أن <b>اكتمال الشجرة مكافئ لحدسية كولاتز</b>، ولهذا يبقى OPEN.</p>
+
+      <h3 class="math">8) خلاصة التصنيف</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:12px">
+        <tr style="background:#f0f0f0"><th style="border:1px solid #ccc;padding:4px">الادعاء</th><th style="border:1px solid #ccc;padding:4px">الحالة</th></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">تعريف السوابق</td><td style="border:1px solid #ccc;padding:4px">PROVED</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">|L_d| &lt; ∞</td><td style="border:1px solid #ccc;padding:4px">PROVED</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">|L_d| ≤ 2^d</td><td style="border:1px solid #ccc;padding:4px">PROVED</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">اكتمال التوليد التعريفي</td><td style="border:1px solid #ccc;padding:4px">PROVED</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">الشجرة لا نهائية</td><td style="border:1px solid #ccc;padding:4px">PROVED</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">⋃L_d = ℕ⁺</td><td style="border:1px solid #ccc;padding:4px">OPEN</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">وصول كل عدد إلى 1</td><td style="border:1px solid #ccc;padding:4px">OPEN</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: الاشتقاق الفيزيائي -->
+<div class="modal-backdrop" id="modal-phys">
+  <div class="modal">
+    <div class="modal-header phys">
+      <span>⚛️ JST-17 — الاشتقاق الفيزيائي (تفسير ديناميكي)</span>
+      <button onclick="document.getElementById('modal-phys').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>هذا ليس اشتقاق قانون فيزيائي تجريبي. كولاتز نظام رياضي مجرد. ما يمكن فعله هو <b>تفسير</b> الشجرة كنظام ديناميكي متقطع الزمن، مع توضيح الحدود.</p>
+
+      <h3 class="phys">1) التمثيل الديناميكي</h3>
+      <div class="box">
+        x_t ∈ ℕ⁺       (حالة النظام)<br>
+        x_{t+1} = T(x_t)  (قانون التطور)<br>
+        العمق d(v) = عدد الخطوات من v إلى 1<br>
+        الحافة v→u تعني T(v)=u (انتقال زمني أمامي)
+      </div>
+      <p>الشجرة العكسية 𝒯 هي <b>مخروط ماضٍ</b> (past cone) للجذر 1 في نظام ديناميكي متقطع. كل عقدة تمثل حالة، وكل حافة تمثل انتقالاً زمنياً أمامياً.</p>
+
+      <h3 class="phys">2) ماذا تمثل الشجرة؟</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:12px">
+        <tr style="background:#f0f0f0"><th style="border:1px solid #ccc;padding:4px">العنصر الرياضي</th><th style="border:1px solid #ccc;padding:4px">التفسير الديناميكي</th></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">العقدة v</td><td style="border:1px solid #ccc;padding:4px">حالة النظام x_t = v</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">الحافة v→u</td><td style="border:1px solid #ccc;padding:4px">انتقال زمني x_{t+1} = T(x_t)</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">العمق d(v)</td><td style="border:1px solid #ccc;padding:4px">زمن الوصول إلى الجذر</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">المستوى L_d</td><td style="border:1px solid #ccc;padding:4px">حالات تبعد d خطوة عن 1</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">𝒯</td><td style="border:1px solid #ccc;padding:4px">مخروط ماضٍ للجذر 1</td></tr>
+      </table>
+
+      <h3 class="phys">3) لماذا لا توجد "طاقة محفوظة" هنا؟</h3>
+      <div class="warn">
+        <b>تحذير صريح:</b> T(n) لا تحفظ أي كمية فيزيائية معروفة.
+        <ul>
+          <li>T(n) = n/2 للنصف الزوجي يقلل القيمة.</li>
+          <li>T(n) = 3n+1 للفردي يزيدها.</li>
+          <li>لا توجد كمية Q(n) تحقق Q(T(n)) = Q(n) إلا الثابتة تافهًا.</li>
+        </ul>
+        لذلك أي ادعاء بـ"حفظ طاقة" أو "إنتروبيا" هنا سيكون استعارة، لا اشتقاقاً.
+      </div>
+
+      <h3 class="phys">4) تفسير ديناميكي مقبول (بدون ادعاء فيزيائي)</h3>
+      <p>يمكن وصف النظام بأنه <b>نظام ديناميكي متقطع</b> مع دالة لابونوف (Lyapunov) <em>إذا وُجدت</em>:</p>
+      <div class="box">
+        V: ℕ⁺ → ℝ≥0<br>
+        V(1) = 0<br>
+        V(T(n)) &lt; V(n)  لكل n ≠ 1
+      </div>
+      <p>وجود V يعادل إثبات الوصول إلى 1 (لأن V تنقص صرماً على الأعداد الطبيعية ⇒ لا يمكن أن تستمر إلى ما لا نهاية).</p>
+      <div class="note">
+        وجود V ليس مبرهناً. هذا هو بالضبط الشكل الديناميكي لحدسية كولاتز. JST-18 (Structural Rank Function) يسأل عن وجود h(n)=d(n) كحالة خاصة من V.
+      </div>
+
+      <h3 class="phys">5) التمثيل الطيفي / الإنتروبي (استعارة، لا اشتقاق)</h3>
+      <p>يمكن وصف الشجرة بأنها تنمو أُسّياً:</p>
+      <div class="box">
+        |L_d| ≤ 2^d  ⇒  الإنتروبيا العلوية ≤ log 2 لكل مستوى
+      </div>
+      <p>هذا يصف <b>معدل التفرع</b>، وليس طاقة أو درجة حرارة. أي إسقاط على "إنتروبيا حرارية" يحتاج نظاماً فيزيائياً محدداً بوحدات وقياسات، وهذا غير موجود.</p>
+
+      <h3 class="phys">6) ماذا يمكن أن يكون "اشتقاقاً فيزيائياً" فعلياً؟</h3>
+      <p>لكي يصبح هذا اشتقاقاً فيزيائياً حقيقياً، نحتاج:</p>
+      <ul>
+        <li><b>نظام فيزيائي محدد</b> (جسيم، شبكة، بلورة، ...) له حالة مقابلة لـ n.</li>
+        <li><b>وحدات وقياسات</b> (طاقة، زمن، مسافة).</li>
+        <li><b>قانون تطور مقاس</b> يقابل T.</li>
+        <li><b>بروتوكول تجربة</b> يختبر التنبؤ.</li>
+      </ul>
+      <p>بدون هذه، كل "اشتقاق فيزيائي" هو تفسير رياضي بلغة فيزيائية، لا اشتقاق.</p>
+
+      <h3 class="phys">7) خلاصة التصنيف الفيزيائي</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:12px">
+        <tr style="background:#f0f0f0"><th style="border:1px solid #ccc;padding:4px">الادعاء</th><th style="border:1px solid #ccc;padding:4px">الحالة</th></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">تمثيل ديناميكي متقطع</td><td style="border:1px solid #ccc;padding:4px">PROVED (تعريف)</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">الشجرة = مخروط ماضٍ</td><td style="border:1px solid #ccc;padding:4px">PROVED (تعريف)</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">معدل نمو |L_d| ≤ 2^d</td><td style="border:1px solid #ccc;padding:4px">PROVED (رياضي)</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">وجود دالة لابونوف V</td><td style="border:1px solid #ccc;padding:4px">OPEN (يعادل كولاتز)</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">قانون حفظ طاقة</td><td style="border:1px solid #ccc;padding:4px">غير موجود / غير مشتق</td></tr>
+        <tr><td style="border:1px solid #ccc;padding:4px">اشتقاق تجريبي</td><td style="border:1px solid #ccc;padding:4px">غير متاح</td></tr>
+      </table>
+
+      <h3 class="phys">8) الربط بـ JST-18</h3>
+      <div class="note">
+        إذا وُجدت دالة h: ℕ⁺ → ℕ بشرط h(1)=0 و h(n)=h(T(n))+1، فإن V(n)=h(n) تكون دالة لابونوف صحيحة، ويصبح نظام كولاتز <b>مستقراً نحو 1</b> بمعنى ديناميكي دقيق.
+        إثبات وجود h كلياً = إثبات حدسية كولاتز. لهذا يبقى JST-18 مفتوحاً، ووجوده هو جوهر المسألة.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+// ===== القانون =====
+function T_big(n){ return n % 2n === 0n ? n / 2n : 3n * n + 1n; }
+function T(n){ return n % 2 === 0 ? n / 2 : 3 * n + 1; }
+function preimages(n){
+  const res=[2*n];
+  if((n-1)%3===0){ const m=(n-1)/3; if(m>0 && m%2===1) res.push(m); }
+  return res;
+}
+function preimages_big(n){
+  const res=[2n*n];
+  if((n-1n)%3n===0n){ const m=(n-1n)/3n; if(m>0n && m%2n===1n) res.push(m); }
+  return res;
+}
+
+// ===== المولد اللانهائي =====
+function* infiniteInverseTree(){
+  const seen = new Set([1]);
+  let frontier = [1], depth = 0, total = 1;
+  while(true){
+    yield {depth, frontier:[...frontier], total};
+    const nxt = [];
+    for(const u of frontier) for(const v of preimages(u))
+      if(!seen.has(v)){ seen.add(v); nxt.push(v); }
+    frontier = nxt; total += nxt.length; depth++;
+  }
+}
+function buildLimited(D){
+  const map = new Map(), levels = [], gen = infiniteInverseTree();
+  for(let d=0; d<=D; d++){
+    const {depth, frontier, total} = gen.next().value;
+    levels.push({depth, nodes:[...frontier], total});
+    for(const v of frontier) if(!map.has(v)) map.set(v, {val:v, children:[], depth});
+    if(d>0) for(const v of frontier){ const p=T(v); if(map.has(p)) map.get(p).children.push(v); }
+  }
+  return {map, levels};
+}
+
+// ===== تدقيق =====
+function audit(map, levels, D){
+  const nodes = [...map.values()];
+  let edges = 0; const badEdges = [], missingParents = [], missingParentEdges = [], depthViolations = [];
+  for(const n of nodes) for(const c of n.children){ edges++; if(T(c)!==n.val) badEdges.push(`${n.val}->${c}`); }
+  for(const [k, node] of map){
+    if(k===1) continue;
+    const pv = T(k), pn = map.get(pv);
+    if(!pn){ missingParents.push({node:k, expectedParent:pv, depth:node.depth}); continue; }
+    if(!pn.children.includes(k)) missingParentEdges.push({node:k, expectedParent:pv, depth:node.depth});
+    if(node.depth !== pn.depth+1) depthViolations.push({node:k, depth:node.depth, parentDepth:pn.depth});
+  }
+  const seen = new Set(), st=[1];
+  while(st.length){ const c=st.pop(); if(seen.has(c)) continue; seen.add(c); const nd=map.get(c); if(nd) st.push(...nd.children); }
+  const reachAll = seen.size === map.size;
+  let depthMonotone = true;
+  for(const n of nodes) for(const c of n.children){ const cn=map.get(c); if(!cn || cn.depth!==n.depth+1) depthMonotone=false; }
+  const boundaryLeaves = nodes.filter(n=>n.children.length===0).map(n=>n.val).sort((a,b)=>a-b);
+  let allReachBoundary = true;
+  for(const n of nodes){
+    const s=new Set(), stk=[n.val]; let hit=false;
+    while(stk.length){ const c=stk.pop(); if(s.has(c)) continue; s.add(c); const nd=map.get(c); if(!nd) continue; if(nd.children.length===0) hit=true; stk.push(...nd.children); }
+    if(!hit) allReachBoundary=false;
+  }
+  const upperBoundNumeric = levels.every(L => L.nodes.length <= Math.pow(2, L.depth));
+  return {edges, badEdges, missingParents, missingParentEdges, depthViolations,
+          reachAll, depthMonotone, boundaryLeaves, allReachBoundary, upperBoundNumeric, nodeCount:map.size, D};
+}
+
+// ===== لوحة الادعاءات =====
+function claimAudit(a){
+  return [
+    {cat:"PROVED", claim:"تعريف السوابق P(n)={2n}∪{(n-1)/3}", status:"PROVED", detail:"صحيح على ℕ⁺"},
+    {cat:"PROVED", claim:"كل مستوى منتهٍ |L_d|<∞", status:"PROVED", detail:"استقراء: |P(u)| ≤ 2"},
+    {cat:"PROVED", claim:"الحد العلوي |L_d| ≤ 2^d", status:"PROVED", detail:"نتيجة مباشرة من الاستقراء"},
+    {cat:"PROVED", claim:"اكتمال كل مستوى مولّد", status:"PROVED", detail:"وفق تعريف المولد"},
+    {cat:"PROVED", claim:"الشجرة لا نهائية", status:"PROVED", detail:"مسار 1,2,4,8,..."},
+
+    {cat:"NUMERICAL", claim:"قانون الحافة T(v)=u", status:a.badEdges.length===0?"NUMERICAL":"FAIL", detail:`حواف=${a.edges}، مخالفات=${a.badEdges.length}`},
+    {cat:"NUMERICAL", claim:"قيمة الأب = T(v)", status:a.missingParents.length===0?"NUMERICAL":"FAIL", detail:`آباء مفقودون=${a.missingParents.length}`},
+    {cat:"NUMERICAL", claim:"وجود الحافة داخل الرسم", status:a.missingParentEdges.length===0?"NUMERICAL":"FAIL", detail:`PARENT_EDGE_MISSING=${a.missingParentEdges.length}`},
+    {cat:"NUMERICAL", claim:"اتساق الأعماق", status:a.depthViolations.length===0?"NUMERICAL":"FAIL", detail:`مخالفات=${a.depthViolations.length}`},
+    {cat:"NUMERICAL", claim:"الوصولية من الجذر", status:a.reachAll?"NUMERICAL":"FAIL", detail:"كل العقد المولدة"},
+    {cat:"NUMERICAL", claim:"الوصول إلى حدود الرسم", status:a.allReachBoundary?"NUMERICAL":"FAIL", detail:"كل عقدة تصل إلى boundary leaf"},
+    {cat:"NUMERICAL", claim:"اتجاه العمق (يستلزم عدم دورة)", status:a.depthMonotone?"NUMERICAL":"FAIL", detail:"ليس كاشف دورات مستقلاً"},
+    {cat:"NUMERICAL", claim:"تحقق عددي |L_d| ≤ 2^d", status:a.upperBoundNumeric?"NUMERICAL":"FAIL", detail:"مساعدة — البرهان في PROVED"},
+
+    {cat:"OPEN", claim:"ظهور جميع الأعداد الطبيعية", status:"OPEN", detail:"مكافئ لحدسية كولاتز"},
+    {cat:"OPEN", claim:"اكتمال الشجرة على ℕ⁺", status:"OPEN", detail:"⋃L_d = ℕ⁺ مفتوح"},
+    {cat:"OPEN", claim:"وصول كل عدد إلى 1", status:"OPEN", detail:"حدسية كولاتز"},
+  ];
+}
+
+const STEP_LIMIT = 100000;
+function crownToRoot(nStr){
+  let nBig; try{ nBig = BigInt(nStr); }catch(e){ return {status:"INVALID", path:[], steps:0}; }
+  if(nBig < 1n) return {status:"INVALID", path:[], steps:0};
+  const path = [nBig]; let y = nBig, steps = 0;
+  while(y !== 1n && steps < STEP_LIMIT){ y = T_big(y); path.push(y); steps++; }
+  if(y !== 1n) return {status:"UNRESOLVED WITHIN LIMIT", path, steps};
+  return {status:"RESOLVED", path, steps};
+}
+
+// ===== الرسم =====
+const container = document.getElementById('tree-container');
+const svg = document.getElementById('tree-svg');
+const box = document.getElementById('tree-nodes');
+let tree=null, levelsData=null, D=10, pathSet=new Set(), currentNode=null, animTimer=null, lastAudit=null;
+function stopAnim(){ if(animTimer){ clearInterval(animTimer); animTimer=null; } }
+
+function render(){
+  if(!tree) return;
+  const nodes = [...tree.values()];
+  const maxDepth = Math.max(...nodes.map(n=>n.depth));
+  const H = Math.max(600, maxDepth*40 + 120);
+  container.style.height = Math.min(H, 1400) + 'px';
+  const W = container.clientWidth || 900;
+  container.style.setProperty('--ns', '26px');
+  const PADX = 20, PADY = 30;
+  const boundary = new Set(lastAudit ? lastAudit.boundaryLeaves : []);
+  const leaves = nodes.filter(n=>n.children.length===0).sort((a,b)=>a.val-b.val);
+  const li = new Map(leaves.map((n,i)=>[n.val,i]));
+  const xm = new Map();
+  (function ax(v){
+    const n = tree.get(v); if(!n) return 0;
+    if(!n.children.length){ xm.set(v, li.get(v) ?? 0); return li.get(v) ?? 0; }
+    const xs = n.children.map(ax); const m = (Math.min(...xs)+Math.max(...xs))/2;
+    xm.set(v, m); return m;
+  })(1);
+  const pos = new Map();
+  for(const n of nodes){
+    const px = leaves.length <= 1 ? W/2 : PADX + (xm.get(n.val)/(leaves.length-1))*(W-2*PADX);
+    const py = H - PADY - (n.depth/Math.max(1,maxDepth))*(H-2*PADY);
+    pos.set(n.val, {x:px, y:py});
+  }
+  svg.innerHTML=''; box.innerHTML='';
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  for(const n of nodes) for(const c of n.children){
+    const a = pos.get(n.val), b = pos.get(c); if(!a||!b) continue;
+    const l = document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',a.x); l.setAttribute('y1',a.y);
+    l.setAttribute('x2',b.x); l.setAttribute('y2',b.y);
+    const onPath = pathSet.has(String(n.val)) && pathSet.has(String(c));
+    l.setAttribute('class','edge'+(onPath?' onpath':'')); svg.appendChild(l);
+  }
+  for(const n of nodes){
+    const p = pos.get(n.val); if(!p) continue;
+    const isBoundary = boundary.has(n.val) && n.depth === maxDepth;
+    const d = document.createElement('div');
+    d.className = 'node'+(n.children.length>=2?' branch':'')+(isBoundary?' boundary':'')+(pathSet.has(String(n.val))?' onpath':'')+(currentNode===String(n.val)?' current':'');
+    d.style.left=p.x+'px'; d.style.top=p.y+'px'; d.textContent=n.val;
+    d.title = `depth=${n.depth}, T(${n.val})=${T(n.val)}`+(isBoundary?' [boundary]':'');
+    box.appendChild(d);
+  }
+}
+
+function generate(){
+  stopAnim();
+  D = parseInt(document.getElementById('depthMax').value, 10);
+  const built = buildLimited(D);
+  tree = built.map; levelsData = built.levels;
+  pathSet = new Set(); currentNode = null;
+  document.getElementById('pathbox').textContent = '…';
+  document.getElementById('pathbox').classList.remove('unresolved','warn');
+  document.getElementById('status').textContent = `تم توليد ${levelsData.length} مستوى.`;
+
+  let levelsTxt = '';
+  for(const L of levelsData){
+    const ub = Math.pow(2, L.depth);
+    levelsTxt += `Level ${L.depth}: nodes=${L.nodes.length}, total=${L.total}, numeric ub=2^${L.depth}=${ub}${L.nodes.length<=ub?' ✓':' ✗'}\n`;
+    levelsTxt += `  [${L.nodes.slice(0,20).join(', ')}${L.nodes.length>20?' …':''}]\n\n`;
+  }
+  document.getElementById('levels-pre').textContent = levelsTxt || '…';
+
+  let edgesTxt = '';
+  for(const n of tree.values()) for(const c of n.children) edgesTxt += `${n.val} -> ${c}  (T(${c})=${T(c)})\n`;
+  document.getElementById('edges-pre').textContent = edgesTxt || '…';
+
+  const a = audit(tree, levelsData, D); lastAudit = a;
+  const last = levelsData[levelsData.length-1];
+  document.getElementById('frontier-pre').textContent =
+    `Boundary at D=${last.depth}: ${last.nodes.length} nodes\n` +
+    `Total nodes: ${last.total}\nBoundary leaves: ${a.boundaryLeaves.length}\n` +
+    `allReachBoundary: ${a.allReachBoundary?'PASS':'FAIL'}\n` +
+    `First 50 boundary leaves: [${a.boundaryLeaves.slice(0,50).join(', ')}]\n` +
+    `Last 50 frontier nodes: [${last.nodes.slice(-50).join(', ')}]`;
+
+  let missingTxt = '';
+  if(!a.missingParents.length && !a.missingParentEdges.length && !a.depthViolations.length){
+    missingTxt = 'لا يوجد آباء مفقودون، لا حواف أب مفقودة، لا مخالفات عمق. PASS.\n';
+  } else {
+    missingTxt = `آباء مفقودون (${a.missingParents.length}):\n`;
+    for(const m of a.missingParents.slice(0,50)) missingTxt += `  node=${m.node}, expectedParent=${m.expectedParent}, depth=${m.depth}\n`;
+    missingTxt += `\nحواف أب مفقودة (${a.missingParentEdges.length}):\n`;
+    for(const m of a.missingParentEdges.slice(0,50)) missingTxt += `  node=${m.node}, parent=${m.expectedParent}, PARENT_EDGE_MISSING, depth=${m.depth}\n`;
+    missingTxt += `\nمخالفات عمق (${a.depthViolations.length}):\n`;
+    for(const v of a.depthViolations.slice(0,50)) missingTxt += `  node=${v.node}, depth=${v.depth}, parentDepth=${v.parentDepth}\n`;
+  }
+  document.getElementById('missing-pre').textContent = missingTxt;
+
+  const summary = document.getElementById('audit-summary');
+  const tbody = document.querySelector('#audit-table tbody');
+  const boxEl = document.getElementById('audit-box');
+  const hasFail = a.badEdges.length || a.missingParents.length || a.missingParentEdges.length || a.depthViolations.length || !a.reachAll || !a.depthMonotone;
+  boxEl.classList.toggle('fail', !!hasFail);
+
+  summary.textContent = `D=${D}: ${a.nodeCount} عقدة، ${a.edges} حافة — مخالفات: حواف=${a.badEdges.length}، آباء=${a.missingParents.length}، حواف أب=${a.missingParentEdges.length}، أعماق=${a.depthViolations.length}`;
+
+  tbody.innerHTML = claimAudit(a).map(r =>
+    `<tr><td>${r.claim}</td><td><span class="badge ${r.cat}">${r.cat}</span></td><td><span class="badge ${r.status}">${r.status}</span></td><td>${r.detail}</td></tr>`
+  ).join('');
+
+  document.getElementById('runlog-content').innerHTML =
+    `<table>
+      <thead><tr><th>D</th><th>عقد</th><th>حواف</th><th>badEdges</th><th>missingParents</th><th>PARENT_EDGE_MISSING</th><th>depthViolations</th><th>reachAll</th><th>depthMonotone</th><th>allReachBoundary</th><th>|L_d|≤2^d</th><th>boundaryLeaves</th></tr></thead>
+      <tbody><tr><td>${D}</td><td>${a.nodeCount}</td><td>${a.edges}</td><td>${a.badEdges.length}</td><td>${a.missingParents.length}</td><td>${a.missingParentEdges.length}</td><td>${a.depthViolations.length}</td><td>${a.reachAll?'✓':'✗'}</td><td>${a.depthMonotone?'✓':'✗'}</td><td>${a.allReachBoundary?'✓':'✗'}</td><td>${a.upperBoundNumeric?'✓':'✗'}</td><td>${a.boundaryLeaves.length}</td></tr></tbody>
+    </table>
+    <div style="margin-top:6px;font-size:11px;color:#456;">ملاحظة: هذا السجل لا يرقّي أي ادعاء OPEN إلى PROVED. النجاح العددي ≠ برهان.</div>`;
+
+  render();
+}
+
+function showPath(){
+  const nStr = document.getElementById('nPath').value.trim(); if(!nStr) return;
+  stopAnim(); const r = crownToRoot(nStr); const pb = document.getElementById('pathbox');
+  pb.classList.remove('warn','unresolved');
+  if(r.status === "UNRESOLVED WITHIN LIMIT"){
+    pb.classList.add('unresolved');
+    pb.textContent = `⚠️ UNRESOLVED WITHIN LIMIT — ${nStr} لم يصل إلى 1 خلال ${STEP_LIMIT} خطوة.\nليس دليلاً على مسار لا يصل إلى 1 — تجاوز حسابي فقط.`;
+    document.getElementById('status').textContent = `⚠️ ${nStr}: UNRESOLVED WITHIN LIMIT (${r.steps}).`;
+    pathSet = new Set(); currentNode = null; render(); return;
+  }
+  if(r.status === "INVALID"){ pb.textContent = `مدخل غير صالح: ${nStr}`; return; }
+  pathSet = new Set(r.path.map(String)); currentNode = null;
+  pb.textContent = `${nStr} → 1: ${r.path.map(String).join(' → ')}`;
+  document.getElementById('status').textContent = `مسار ${nStr} — ${r.path.length-1} خطوة. RESOLVED.`;
+  render();
+}
+
+function simulateDown(){
+  const nStr = document.getElementById('nPath').value.trim(); if(!nStr) return;
+  stopAnim(); const r = crownToRoot(nStr); const pb = document.getElementById('pathbox');
+  pb.classList.remove('warn','unresolved');
+  if(r.status !== "RESOLVED"){ pb.classList.add('unresolved'); pb.textContent = `لا يمكن محاكاة الهبوط: ${nStr} ${r.status}.`; return; }
+  const p = r.path.map(String); pathSet = new Set(p); let i = 0;
+  document.getElementById('status').textContent = `محاكاة هبوط: ${nStr} → 1.`;
+  animTimer = setInterval(() => {
+    currentNode = p[i];
+    const step = i+1 < p.length ? `T(${p[i]}) = ${p[i+1]}` : `وصلنا إلى 1`;
+    pb.textContent = `هبوط — خطوة ${i+1}/${p.length}: ${p[i]} — ${step} — المسار: ${p.join(' → ')}`;
+    render(); i++;
+    if(i >= p.length){ stopAnim(); document.getElementById('status').textContent = `انتهت محاكاة الهبوط: ${nStr} → 1 في ${p.length-1} خطوة.`; }
+  }, 600);
+}
+
+function simulateUp(){
+  const nStr = document.getElementById('nPath').value.trim(); if(!nStr) return;
+  stopAnim(); const r = crownToRoot(nStr); const pb = document.getElementById('pathbox');
+  pb.classList.remove('warn','unresolved');
+  if(r.status !== "RESOLVED"){ pb.classList.add('unresolved'); pb.textContent = `لا يمكن محاكاة الصعود: ${nStr} ${r.status}.`; return; }
+  const p = [...r.path].reverse(); pathSet = new Set(p.map(String)); let i = 0;
+  document.getElementById('status').textContent = `محاكاة صعود: 1 → ${nStr} (BigInt).`;
+  animTimer = setInterval(() => {
+    currentNode = String(p[i]);
+    const cur = p[i]; const nxtVal = i+1 < p.length ? p[i+1] : null;
+    const pre = preimages_big(cur).map(String);
+    const step = nxtVal !== null
+      ? `${nxtVal} ∈ P(${cur}) = [${pre.join(', ')}] ${pre.includes(String(nxtVal))?'✓':'✗'}`
+      : `وصلنا إلى ${nStr}`;
+    pb.textContent = `صعود — خطوة ${i+1}/${p.length}: ${cur} — ${step} — المسار: ${p.map(String).join(' → ')}`;
+    render(); i++;
+    if(i >= p.length){ stopAnim(); document.getElementById('status').textContent = `انتهت محاكاة الصعود: 1 → ${nStr} في ${p.length-1} خطوة.`; }
+  }, 600);
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  };
+});
+document.getElementById('btn-gen').onclick = generate;
+document.getElementById('btn-path').onclick = showPath;
+document.getElementById('btn-down').onclick = simulateDown;
+document.getElementById('btn-up').onclick = simulateUp;
+document.getElementById('btn-math').onclick = () => document.getElementById('modal-math').classList.add('open');
+document.getElementById('btn-phys').onclick = () => document.getElementById('modal-phys').classList.add('open');
+
+// إغلاق المودال بالضغط على الخلفية
+document.querySelectorAll('.modal-backdrop').forEach(bd => {
+  bd.addEventListener('click', e => { if(e.target === bd) bd.classList.remove('open'); });
+});
+window.addEventListener('resize', () => { if(tree) render(); });
+
+generate();
+})();
+</script>
+
+
+<!-- ============================================================
+     Appendix: Figures - JST Trees, OE Trees, and Physical Model
+     Paste this BEFORE </body> - at the end of the HTML file
+     Required files in same folder:
+     jabri-tree.png, oe-tree1.png, oe-tree2.png,
+     oe-tree3.png, oe-tree4.png, jst-tree6.png
+     ============================================================ -->
+<section id="appendix-figures" class="appendix">
+  <hr>
+  <h2>Appendix: Figures</h2>
+  
+  <!-- A. Jabri's Inverse Tree (Collatz) -->
+  <h3>A. Jabri's Inverse Tree (Collatz)</h3>
+  <figure id="fig-jst-tree-full">
+    <img src="jabri-tree.png" alt="Jabri's Full Inverse Tree" style="width:92%;max-width:900px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 1 — Jabri's Full Inverse Tree (<i>P</i><sub>full</sub>).</strong>
+      The complete tree up to depth <i>D</i>, including the cycle
+      1 &rarr; 4 &rarr; 2 &rarr; 1.
+      This represents the raw graph generated by the full predecessor set
+      <i>P</i><sub>full</sub>, as documented in JST-4B.
+    </figcaption>
+  </figure>
+  
+  <!-- B. OE Tree Examples (Generic Cases) -->
+  <h3>B. OE Tree Examples (Generic Cases)</h3>
+  <p>
+    The following figures are from the OE (Other Example) family, which are
+    <strong>not</strong> Collatz trees but generic tree structures used to verify
+    that the LCA formula works independently of the Collatz dynamics.
+  </p>
+  
+  <figure id="fig-oe-tree1">
+    <img src="oe-tree1.png" alt="OE Tree 1" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 2 — OE Tree 1.</strong>
+      A simple generic tree used to test the LCA formula.
+    </figcaption>
+  </figure>
+  
+  <figure id="fig-oe-tree2">
+    <img src="oe-tree2.png" alt="OE Tree 2" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 3 — OE Tree 2.</strong>
+      A deeper tree showing the set of meeting nodes
+      <i>M*</i> = {N3, Q1, Q2}.
+    </figcaption>
+  </figure>
+  
+  <figure id="fig-oe-tree3">
+    <img src="oe-tree3.png" alt="OE Tree 3" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 4 — OE Tree 3.</strong>
+      Verification example from Code35-B.
+    </figcaption>
+  </figure>
+  
+  <figure id="fig-oe-tree4">
+    <img src="oe-tree4.png" alt="OE Tree 4" style="width:85%;max-width:820px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 5 — OE Tree 4.</strong>
+      The closure of the OE example.
+    </figcaption>
+  </figure>
+  
+  <!-- C. Physical Model: Optical Branching Network -->
+  <h3>C. Physical Model: Optical Branching Network — THEORETICAL</h3>
+  <p>
+    The physical model proposed in this paper uses an optical branching network
+    to represent the inverse tree structure. The image below shows the experimental setup.
+    This model is <strong>theoretical</strong>, not measured, and proves nothing mathematically.
+  </p>
+  
+  <figure id="fig-physical-model">
+    <img src="jst-tree6.png" alt="Optical Branching Network Setup" style="width:98%;max-width:950px;display:block;margin:0 auto;">
+    <figcaption>
+      <strong>Figure 6 — Optical Branching Network Setup.</strong>
+      The experimental design for testing the inverse tree structure.
+      A pump laser generates photon pairs via a BBO crystal.
+      The photons pass through beam splitters (BS) in waveguides,
+      and are detected by Avalanche Photodiodes (APD's) to measure coincidences.
+      This setup corresponds to the physical model discussed in Section 7 (THEORETICAL).
+    </figcaption>
+  </figure>
+  
+</section>
+<!-- ============================================================
+     End of Appendix
+     ============================================================ -->
+     
+<div class="audit-box" style="background:#fff; border:2px solid #333;">
+
+  <div class="proof-window phys">
+    <h3>الإثبات proof1</h3>
+    <p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p>
+    <a href="jst-proof-1.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof1 كامل</a>
+  </div>
+    <div class="proof-window phys">
+    <h3>الإثبات pproof2</h3>
+    <p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p>
+    <a href="jst-proof-2.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof2 كامل</a>
+  </div>
+    <div class="proof-window phys"><h3>الإثبات pproof4</h3><p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p><a href="jst-proof4.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof4 كامل</a>
+  </div>
+  <div class="proof-window phys"><h3>الإثبات pproof</h3><p>نموذج الشبكة الضوئية — Q(d) = N_0 · η^d (مصحح v5) — تصنيف THEORETICAL</p><a href="jst-proof.md" target="_blank" class="proof-btn phys">⚛️ إثبات proof كامل</a>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <div class="logo">
+      <img src="/image/Jabri-photo.png" alt="Heaven Al-Jabri Logo" onerror="this.src='https://avatars.githubusercontent.com/u/200000000?v=4'">
+      <h1>🏛️ Heaven Al-Jabri</h1>
+    </div>
+    
+    
+    <nav>
+      <ul class="nav-menu">
+        <!-- 1. الرئيسية -->
+        <li><a href="/index.html">Home</a></li>
+        
+        <!-- 2. عن الواحة -->
+        <li class="dropdown">
+          <a href="/about.html" class="active">About ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="/founder.html">Founder</a></li>
+            <li><a href="/Author-cv.html">C.V</a></li>
+            <li><a href="/profile.html">Profile</a></li>
+            <li><a href="/profile.html">بروفايل عربي</a></li>
+            <li><a href="/manifesto-en.html">Manifesto Z(x)</a></li>
+            <li><a href="/about-zx-en.html">About Z(x)</a></li>
+          </ul>
+        </li>
+        
+        <!-- 3. الأبحاث - تم إصلاح روابط المجلدين -->
+        <li class="dropdown">
+          <a href="/research.html">Research ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/frame1.html">Frame 1</a></li>
+            <li><a href="https://jabri-com.vercel.app/tree/tree2.html">Frame 2</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/frame3.html">Frame 3</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/frame4.html">Frame 4</a></li>
+            <li><a href="https://jabri-com.vercel.app/tree/frame5.html">Frame 5</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/review.html">Review</a></li>
+            <li><a href="/calculator.html">Calculator</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/calculator-v5.html">Calc-v5</a></li>
+          </ul>
+        </li>
+        
+        <!-- 4. التراث -->
+        <li class="dropdown">
+          <a href="/catalog.html">Catalogue ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="/yemen-photo.html">Yemen Photo</a></li>
+            <li><a href="/taraif.html">Jouke</a></li>
+            <li><a href="/wonder.html">Life</a></li>
+          </ul>
+        </li>
+        
+        <!-- 5. الروابط - تم إصلاح روابط المجلدين -->
+        <li class="dropdown">
+          <a href="/all-links.html">Links ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="/Page10.html">10-Heaven Al-Jabri</a></li>
+            <li><a href="/Page4.html">4-Heaven Al-Jabri</a></li>
+            <li><a href="/brand-identity.html">Brand Identity</a></li>
+            <li><a href="/explore.html">Explore</a></li>
+            <li><a href="/note.html">Note</a></li>
+            <li><a href="/news-01.html">News</a></li>
+            <li><a href="/monitor.html">Monitor</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/zx-simulate.html">Zx simulate</a></li>
+            <li><a href="https://jabri-com.vercel.app/jabri_5/wells/zx-simulate-z3.html">Zx simulate-z3</a></li>
+            <li><a href="/publish-status.html">Publish Status</a></li>
+            <li><a href="/Check.html">Check</a></li>
+            <li><a href="https://jabri-com.vercel.app/zx/zx-waha.html">Zx</a></li>
+            <li><a href="https://jabri-com.vercel.app/zx/en/zx-waha.html">Zx-en</a></li>
+            <li><a href="https://jabri-com.vercel.app/oe.html">Odd-even</a></li>
+            <li><a href="https://jabri-com.vercel.app/oe-en.html">Odd-even-en</a></li>
+            
+          </ul>
+        </li>
+        
+        <!-- 6. اتصال -->
+        <li><a href="/gateway.html">Gateway</a></li>
+        <li><a href="/jst/jst-theory-proof.html">JST</a></li>
+        
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    
+
+</div>
+
+
+
+</body>
+</html>
