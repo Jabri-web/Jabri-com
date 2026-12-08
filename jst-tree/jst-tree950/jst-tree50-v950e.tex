@@ -1,0 +1,1636 @@
+% jst-tree50-v950-en.tex
+% Compile with XeLaTeX ONLY
+% JST v9.5.0 + JST-43.1 — Full Series JST-41 to JST-50
+% English Only — Complete Paper
+\documentclass[11pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{margin=2cm,headheight=14pt,footskip=28pt}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[breakable]{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setmainfont{Latin Modern Roman}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\definecolor{myblue}{RGB}{234,241,248}
+\definecolor{mygreen}{RGB}{238,247,240}
+\definecolor{mygray}{RGB}{245,245,245}
+
+\newtcolorbox{notebox}{colback=myblue,colframe=blue!40!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm,breakable}
+\newtcolorbox{okbox}{colback=mygreen,colframe=green!50!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm,breakable}
+\newtcolorbox{codebox}{colback=mygray,colframe=black!40,boxrule=0.5pt,arc=1mm,left=2mm,right=2mm,top=1mm,bottom=1mm,breakable}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{mygray},
+  breaklines=true,
+  frame=single,
+  language=Python,
+  showstringspaces=false,
+  keywordstyle=\color{blue!70!black},
+  commentstyle=\color{gray},
+  stringstyle=\color{red!60!black},
+  extendedchars=true,
+  numbers=left,
+  numberstyle=\tiny\color{gray}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small JST v9.5.0 + JST-43.1}
+\fancyhead[R]{\small Abdulla M. N. Al-Jabri}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\title{\textbf{JST — Jabri Structural Theory}\\[2mm]
+\large The Mirror--Tree Structural Framework\\[4mm]
+\normalsize Version v9.5.0 + JST-43.1 — Full Series JST-41 to JST-50\\[2mm]
+\normalsize English Edition}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri \\[4pt]
+\small Independent Researcher \\[2pt]
+\small Sana'a --- Republic of Yemen \\[2pt]
+\small Email: jabri62018@gmail.com \\[2pt]
+\small ORCID: 0009-0003-3319-3822 \\[2pt]
+\small Website: jabri-com.vercel.app}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{tabular}{ll}
+Identifier: & \texttt{jst-tree50-v950-en} \\
+Companion notebook: & \texttt{jst-50rproduct-v950.ipynb} \\
+Status: & UNDER REVIEW \\
+Reproduction: & \texttt{jst-50rproduct-v950.ipynb} --- ALL PASSED \\
+Runtime: & Python 3.13.18 \\
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Keywords:} Collatz, Inverse Tree, Structural Theory, Laminar Family, Dyadic Depth, Ancestor Convergence, Formal Proof.
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\part{Foundation}
+% ============================================================
+
+\section{General Framework}
+
+\subsection{The Transformation --- Uncompressed Only}
+
+We work in this file on the uncompressed transformation only:
+\[
+T(n) = \begin{cases} n/2 & \text{if } n \text{ is even} \\ 3n+1 & \text{if } n \text{ is odd} \end{cases}
+\]
+
+\textit{Methodological note:} The compressed OE transformation is another definition, and its laws are different. We do not transfer any result from here to OE without independent verification.
+
+\subsection{The Six Terms}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Term} & \textbf{Structural Definition} \\ \hline
+Ancestor & The node from which we reach another node according to the direction of the tree \\ \hline
+Successor & The node resulting from applying the relation \\ \hline
+Pair & Two nodes linked by a defined relation \\ \hline
+Child & A valid inverse ancestor of the node \\ \hline
+Node & A numerical element with a position and relations in the graph \\ \hline
+Basin & The set of nodes that reach a common root \\ \hline
+\end{tabularx}
+\end{center}
+
+\begin{notebox}
+A node = a bundle of lines, not a point.\\
+A line = a crossing position where the branching degree changes.\\
+A horizontal line = cuts that lie in the same level and have the same pattern of change.
+\end{notebox}
+
+\subsection{Journey Numbers --- A Map, Not a Proof}
+
+\begin{center}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Number} & \textbf{Structural Meaning} \\ \hline
+360 & The total frame --- your complete cycle \\ \hline
+22.5 & The structural angle --- the tilt of the gaze \\ \hline
+21 & The composition --- $16 + 5$ --- the Center + the Seed \\ \hline
+16 & The Center --- $2^4$ --- Stability \\ \hline
+5 & The Seed --- $4 + 1$ --- The new beginning \\ \hline
+3 & The odd relation --- $3x+1$ --- The transformation \\ \hline
+1 & The Root --- The origin and the reference \\ \hline
+\end{tabular}
+\end{center}
+
+\[
+360 / 22.5 = 16, \quad 16 + 5 = 21, \quad 4 + 1 = 5
+\]
+
+The computation is correct --- but the structural interpretation is the theory, not the computation.
+
+\subsection{The Journey --- From S to S'}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Journey} & \textbf{Path} \\ \hline
+S & Root $\leftarrow$ Stem $\leftarrow$ Branches $\leftarrow$ Crown (Mirror) \\ \hline
+S' & Mirror (DNA) $\leftarrow$ Branches $\leftarrow$ Stem $\leftarrow$ Root \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item \textit{Your front face:} your image $+1$ --- generates the successor.
+\item \textit{Your back face:} your shadow $-1$ --- recovers the ancestor.
+\end{itemize}
+
+% ============================================================
+\section{Predecessors, Cut, and Levels}
+
+\subsection{Full Predecessors}
+\[
+P_{\text{full}}(n) = \{2n\} \cup \begin{cases} \{(n-1)/3\} & \text{if } n \equiv 4 \pmod 6 \\ \varnothing & \text{otherwise} \end{cases}
+\]
+
+\subsection{The Cut --- To Break the Representation Cycle Only}
+\[
+P_{\text{cut}}(n) = \begin{cases} P_{\text{full}}(n) \setminus \{1\} & \text{if } n = 4 \\ P_{\text{full}}(n) & \text{if } n \neq 4 \end{cases}
+\]
+
+\subsection{Levels}
+\[
+L_0 = \{1\}, \quad L_{d+1} = \left(\bigcup_{u \in L_d} P_{\text{cut}}(u)\right) \setminus \bigcup_{j=0}^{d} L_j
+\]
+\[
+\mathcal{T}_{\text{cut}} = \bigcup_{d \ge 0} L_d
+\]
+
+\begin{notebox}
+\textbf{Important distinction:} The forward function $T$ has not changed. $T(1) = 4$ is still true. The cut is a modification in the structural graph representation (deleting the inverse edge $4 \to 1$ to break the cycle), and the forward path ends at 1 and never needs the step $1 \to 4$.
+\end{notebox}
+
+% ============================================================
+\section{JST Lemma 1 --- The Mirror Identity}
+
+\textit{Status: PROVED --- on the controlled domain.}
+
+\[
+f(x) = 3x + 1 \quad \text{where } x \text{ is a positive odd integer}
+\]
+\[
+Y = \{y \in 2\mathbb{N} : y \equiv 1 \pmod 3, \, y \ge 4\}
+\]
+\[
+g(y) = (y-1)/3
+\]
+
+\textbf{Claim:} $g(f(x)) = x$ and $f(g(y)) = y$.
+
+\textbf{Proof:}
+\[
+g(f(x)) = (3x+1-1)/3 = x
+\]
+\[
+f(g(y)) = 3 \cdot ((y-1)/3) + 1 = y
+\]
+
+\textit{Why does domain control matter?} Because $f$ does not take any even number, but only $Y$, and $g$ is not defined on any number, but only on $Y$ where the result is odd. Without this control, the identity is incomplete.
+
+\begin{okbox}
+Every valid forward image has a unique inverse mirror, and every correct return recovers its origin.
+\end{okbox}
+
+\textit{What the identity does not prove:} It does not prove that every number reaches the root.
+
+% ============================================================
+\section{The Four Theorems --- M1 to M4}
+
+\subsection{Theorem 1 --- Predecessor Characterisation (M1) --- PROVED}
+
+\[
+|P_{\text{full}}(n)| = 2 \iff n \equiv 4 \pmod 6, \quad \text{otherwise } 1
+\]
+
+\textbf{Proof:} The even predecessor $2n$ always exists. The odd predecessor $(n-1)/3$ exists only if $n-1 \equiv 0 \pmod 3$ and $(n-1)/3$ is odd, i.e.\ $n \equiv 4 \pmod 6$. \qed
+
+\subsection{Theorem 2 --- Branching Bound (M2) --- PROVED}
+
+\[
+|L_d| \le 2^d \quad \forall d \ge 0
+\]
+
+\textbf{Proof by induction:} Each node has at most two predecessors, so $|L_{d+1}| \le 2|L_d|$. \qed
+
+\subsection{Theorem 3 --- Level Monotonicity (M3) --- SUSPENDED by Committee Decision}
+
+\[
+|L_{d+1}| \ge |L_d|
+\]
+
+\textit{Status by committee decision:} Suspended until the logical dependency order is completed. It is not adopted as PROVED in this version.
+
+\textbf{The committee-approved order (not the previous order):}
+\begin{enumerate}
+\item Define $h$ as first-arrival time.
+\item Prove M4.
+\item Prove that $\varphi(u) = 2u$ really lies in $L_{d+1}$, using $h(2u) = h(u) + 1$.
+\item Prove injectivity.
+\item Conclude M3.
+\end{enumerate}
+
+Saying that $\varphi$ is injective alone is not enough --- we must prove that the image of the injection really lies in $L_{d+1}$, not only that it satisfies $T(2u) = u$. And this requires M4 first.
+
+\subsection{Theorem 4 --- Height Equals Depth (M4) --- PROVED on the Basin}
+
+\[
+h(v) = d \quad \forall v \in L_d
+\]
+
+Where $h$ is defined on the arrival basin only:
+\[
+B_1 = \{n \in \mathbb{N}^+ : \exists k \ge 0, T^k(n) = 1\}
+\]
+\[
+h: B_1 \to \mathbb{N}_0, \quad h(n) = \min\{k \ge 0 : T^k(n) = 1\}
+\]
+
+And then:
+\[
+n \in L_d \iff h(n) = d
+\]
+
+If the levels are defined by the cut inverse return starting from 1. In this way M4 becomes a proof on the basin $B_1$, not a prior assumption that every number reaches 1.
+
+\textbf{Proof by structural induction:} $v \in L_{d+1}$ has parent $u \in L_d$ by construction, and $h(u) = d$ by the induction hypothesis, and if $v$ reached 1 in fewer than $d+1$ steps then $u$ would reach it in fewer than $d$ --- a contradiction. \qed
+
+\begin{notebox}
+M4 is proved on the basin $\mathcal{T}_{\text{cut}}$ only, not on all $\mathbb{N}^+$.
+\end{notebox}
+
+% ============================================================
+\section{JST Lemma 2 --- Exact Coverage --- PROVED}
+
+For every $n \in \mathbb{N}^+$, if $h(n) < \infty$ (i.e.\ $n$ reaches 1), then:
+\begin{enumerate}
+\item The first-arrival path $n \to T(n) \to \cdots \to 1$ exactly reverses the $P_{\text{cut}}$ edges.
+\item $n \in L_d \iff h(n) = d$.
+\end{enumerate}
+
+\textbf{Result:}
+\[
+\bigcup_{d \ge 0} L_d = B_1 \quad \text{(PROVED --- structural result on the arrival basin)}
+\]
+\[
+\bigcup_{d \ge 0} L_d = \mathbb{N}^+ \quad \text{(OPEN --- linked to the Collatz conjecture)}
+\]
+
+\begin{notebox}
+\textbf{Important correction:} The cut inverse path may not use the edge $1 \to 4$, but it may pass through the number 4, like the inverse path $1 \to 2 \to 4 \to 8$, because the path stops at the first arrival at 1. (And not: it cannot pass through 4 --- for the path $8 \to 4 \to 2 \to 1$ passes through 4 and is correct.)
+\end{notebox}
+
+\textit{What the lemma does not prove:} It does not prove that every positive integer belongs to the basin.
+
+% ============================================================
+\section{The Separation Theorem --- PROVED as an Equivalence}
+
+\[
+\mathcal{T}_{\text{cut}} = \mathbb{N}^+ \iff \forall n \in \mathbb{N}^+ \, \exists k \ge 0 : T^k(n) = 1
+\]
+\[
+\iff \exists h: \mathbb{N}^+ \to \mathbb{N} \text{ such that } T^{h(n)}(n) = 1 \quad \forall n \in \mathbb{N}^+
+\]
+
+Where $h(n)$ is the first-arrival time --- the smallest number of steps that achieves arrival. In this way the Separation Theorem becomes a correct equivalence, not an independent claim proving Collatz.
+
+An equivalence theorem, it does not prove either side. It only proves that the three sides are equivalent, and that proving any one of them proves the rest.
+
+% ============================================================
+\section{The Big Discovery --- Horizontal Comparison | EXPLORATORY by Committee Decision}
+
+Everything that was done vertically:
+\[
+16 \to 5 \to 10 \to 20
+\]
+We compare the parent with the child --- and this shows us doubling, but it does not show us why branching appears here and disappears there.
+
+\textit{Horizontal comparison:} Compare the node with the one beside it on the same line, not with the one above it.
+
+\begin{itemize}
+\item \textit{One line:} 10 is the daughter of 5, and 64 is the daughter of 32 --- two parallel measures.
+  \begin{itemize}
+  \item 10 has two branches: 20 and 3.
+  \item 64 has two branches: 128 and 21.
+  \item Both branched --- but with completely different numbers.
+  \end{itemize}
+\item \textit{Sisters from the same mother:} The two daughters of 10 are 20 and 3.
+  \begin{itemize}
+  \item 20 has one branch: 40.
+  \item 3 has one branch: 6.
+  \item The mother branched, and the two daughters did not branch.
+  \end{itemize}
+\end{itemize}
+
+\begin{notebox}
+Branching is not a trait the mother passes to her daughters.\\
+Branching is a trait of the line itself --- a trait of the position.
+\end{notebox}
+
+\begin{itemize}
+\item Vertical comparison says: How is the node generated?
+\item Horizontal comparison says: Why did this node branch and its neighbour not branch?
+\item And both together show us the law.
+\end{itemize}
+
+% ============================================================
+\section{Cut and Hub --- JST-4B to JST-7}
+
+\subsection{Cut Rule}
+\[
+\text{CUT on edge } u \to v \iff t(u) \neq t(v)
+\]
+Where the structural type is:
+\[
+t(v) = \begin{cases} \text{Leaf} & \text{if } d(v) = 0 \\ \text{Path} & \text{if } d(v) = 1 \\ \text{Branch} & \text{if } d(v) \ge 2 \end{cases}
+\]
+
+\subsection{Three Definitions of Degree --- and the Difference Between Them is Proved}
+
+\begin{center}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Definition} & \textbf{Cuts on the sample (18 edges)} \\ \hline
+$d_{\text{direct}}$ --- number of direct children & 11 \\ \hline
+$d_{\text{branch}}$ --- 0 if $d < 2$ & 8 \\ \hline
+$d_{\text{typed}}$ --- $-1$ leaf / 1 path / $\ge 2$ branching & 11 \\ \hline
+\end{tabular}
+\end{center}
+
+$d_{\text{typed}}$ is more informative because it preserves the distinction between leaf, path, and branching. And the symbol $-1$ is a conventional classification for the leaf, not a negative branching degree.
+
+\subsection{Cut is a Property of the Edge, and Hub is a Property of the Node}
+\[
+C(v) = C_{\text{in}}(v) + C_{\text{out}}(v)
+\]
+
+\begin{itemize}
+\item \textit{10 is a branching hub:} It receives one cut ($5 \to 10$), and it emits two cuts ($10 \to 20$, $10 \to 3$).
+\item \textit{21 is a merging hub:} It receives two cuts ($32 \to 21$, $64 \to 21$), and it emits one cut ($21 \to 42$).
+\item Both have 3 incident cuts --- but the function is exactly reversed.
+\end{itemize}
+
+\begin{notebox}
+Equal cut counts do not mean equal structural function.
+\end{notebox}
+
+\textit{Hub vector:}
+\[
+H(v) = (C_{\text{in}}, C_{\text{out}}, \deg^-(v), \deg^+(v))
+\]
+Hub classification: Ordinary Path Node --- Branch Hub --- Merge Hub --- Mixed Hub --- Leaf.
+
+\begin{notebox}
+On the raw graph, 21 receives two edges and is classified as a Merge Hub. After the JST-12 correction (deleting $32 \to 21$), the cut counts must be recalculated on the corrected graph.
+\end{notebox}
+
+% ============================================================
+\section{The Physical Model --- A Proposal, Not a Proof}
+
+\textit{Classification: THEORETICAL --- testable, not tested.}
+
+An optical branching network: Each node = a beam splitter with one or two outputs. The second output exists if and only if $n \equiv 4 \pmod 6$ holds.
+
+\textit{The corrected equation:}
+\[
+Q(d) = N_0 \cdot \eta^d
+\]
+A beam splitter does not double the number of photons, so the total depends only on transfer efficiency, not on $|L_d|$. And the old equation $Q(d) = N_0 \cdot |L_d| \cdot \eta^d$ is rejected in the stated model: it is not justified in it, and it may lead to double counting if $N_0$ is the total number of photons and not the initial number per branch.
+
+\textit{What the model tests:} Conservation of photon number, and the number of effective outputs $= |L_d|$.\\
+\textit{What it does not test:} Monotonicity, nor completeness, nor Collatz.
+
+\textit{What must not be claimed:} Conserved energy, increasing entropy, quantum energy levels, a physical proof of Collatz. The correct title: A proposed model --- not a ``complete physical proof''.
+
+% ============================================================
+\section{General Note --- The Meaning of PASS}
+
+\begin{notebox}
+PASS results in codes mean passing the defined tests within the stated execution scope, and do not stand as a substitute for independent mathematical proofs.
+\end{notebox}
+
+And the title ``closing the proof'' must not be used for JST-26 in a way that suggests proving Collatz; the correct title is: ``M1/M2/M3 tests and numerical re-verification''.
+
+\newpage
+% ============================================================
+\part{JST-43.1 --- Universal Dyadic Depth Law}
+% ============================================================
+
+\section{JST-43.1 --- Universal Dyadic Depth Law --- The Full Corrected Proof}
+
+\textit{Executive number:} JST-43.1 | \textit{Research stage:} JST-28-B2.9\\
+\textit{Status:} PROVED for the corrected formulas below --- frozen in \texttt{jst-50rproduct-v950.ipynb}\\
+\textit{Judgment:} JST-43 in its original form is not to be frozen --- its L2 is wider than its proof. JST-43.1 in this form is PROVED.
+
+\subsection{Definitions --- No Proof Without Definitions}
+
+\textit{Definition 1 --- Basin.}
+\[
+B(r) = \{n \in \mathbb{N}^+ : \exists j \ge 0, T^j(n) = r\}
+\]
+That is: the set of all numbers whose forward path reaches $r$ at some time.
+
+\textit{Definition 2 --- First-arrival time.} For every $v \in B(r)$:
+\[
+\tau_r(v) = \min\{j \ge 0 : T^j(v) = r\}
+\]
+If $v \notin B(r)$ then $\tau_r(v)$ is undefined. Everything that follows is conditioned on $v \in B(r)$.
+
+\textit{Definition 3 --- Basin depth.}
+\[
+h(r) = \sup\{\tau_r(n) : n \in B(r)\}
+\]
+With the convention: if the set is unbounded above, then $h(r) = \infty$.
+
+\subsection{Theorem 0 --- Deterministic Division --- PROVED}
+
+\textbf{Claim.} For every $v \ge 1$ and every $k \ge 0$:
+\[
+T^k(2^k v) = v
+\]
+And more importantly, for every $j$ with $0 \le j \le k$:
+\[
+T^j(2^k v) = 2^{k-j} v
+\]
+
+\textbf{Proof.} By induction on $j$.
+\begin{itemize}
+\item Base $j=0$: $T^0(2^k v) = 2^k v = 2^{k-0} v$. Trivial.
+\item Step: Assume the formula holds at $j$ where $0 \le j < k$. Then $T^j(2^k v) = 2^{k-j} v$. And because $j < k$, then $k-j \ge 1$, so the number $2^{k-j} v$ is even. Therefore the next step of $T$ is division by 2: $T^{j+1}(2^k v) = T(2^{k-j} v) = 2^{k-j-1} v$. And this is what is required at $j+1$.
+\item At $j=k$ we obtain $T^k(2^k v) = v$. \qed
+\end{itemize}
+
+\textit{Conclusion:} The first $k$ steps of the path of $2^k v$ are deterministic division, there is no branch in them and no choice. The path does not branch here. This is the cornerstone of everything that follows.
+
+\subsection{Theorem 1 --- Universal Basin Depth Theorem --- PROVED}
+
+\textbf{Claim:}
+\[
+h(r) = \infty \quad \forall r \in \mathbb{N}^+
+\]
+
+\textbf{Proof.} Fix $r$. Look at the family:
+\[
+n_k = 2^k r, \quad k = 0, 1, 2, \ldots
+\]
+
+\textit{Step 1 --- The whole family is in the basin.} From Theorem 0 with $v = r$: $T^k(n_k) = T^k(2^k r) = r$. Therefore $n_k \in B(r)$ for every $k$.
+
+\textit{Step 2 --- The first-arrival time equals $k$ exactly.} We claim: $\tau_r(n_k) = k$.
+\begin{itemize}
+\item First, $k$ suffices: $T^k(n_k) = r$, so $\tau_r(n_k) \le k$.
+\item Second, no earlier arrival: Let $0 \le j < k$. From Theorem 0: $T^j(n_k) = 2^{k-j} r$. And because $k-j \ge 1$, then $2^{k-j} r \neq r$ (because the factor $2^{k-j} > 1$). Therefore $T^j(n_k) \neq r$ for every $j < k$. So the first $j$ that satisfies $T^j(n_k) = r$ is $j = k$ exactly.
+\end{itemize}
+
+\textit{Step 3 --- Taking the supremum.}
+\[
+\{\tau_r(n) : n \in B(r)\} \supseteq \{0, 1, 2, 3, \ldots\}
+\]
+Because $\tau_r(n_k) = k$ for every $k$. The set is unbounded above, so $h(r) = \infty$. And this for every $r$, without any assumption about Collatz. \qed
+
+\textit{What we proved and what we did not prove:}
+\begin{itemize}
+\item We proved: Every basin contains an infinite family with depths going to infinity.
+\item We did not prove: That every number belongs to basin 1. This is Collatz itself, and it is open.
+\item We did not prove: A closed formula for $\tau_r(v)$ for an arbitrary $v$ without computing its path.
+\end{itemize}
+
+\subsection{Why the General Formula $\forall r$ Is Wrong --- FALSE}
+
+The formula:
+\[
+\tau_r(2^k v) = k + \tau_r(v) \quad \forall r, v
+\]
+\textit{Is wrong.} One counterexample is enough:
+\begin{itemize}
+\item $r = 2, v = 1, k = 1$
+\item $\tau_2(1) = 2$ because $1 \to 4 \to 2$
+\item The formula claims: $\tau_2(2) = 1 + 2 = 3$
+\item But the truth is: $\tau_2(2) = 0$ because $2 = r$ itself
+\item $0 \neq 3$
+\end{itemize}
+
+Second example:
+\begin{itemize}
+\item $r = 4, v = 1, k = 2$
+\item $\tau_4(1) = 1$, $\tau_4(4) = 0 \neq 2 + 1$
+\end{itemize}
+
+\textit{The reason:} $\tau$ is the \emph{first} arrival, not the last arrival. The path of $2^k v$ may pass through $r$ during the first divisions, before it reaches $v$. In the example: $2^1 \cdot 1 = 2 = r$, so arrival happened at step $0$, not after $k + m$.
+
+\subsection{Theorem 2 --- Odd-Root Dyadic Shift Theorem --- PROVED}
+
+\textit{Assumption:} $r$ is odd, and $v \in B(r)$.
+
+\textbf{Claim:}
+\[
+\tau_r(2^k v) = k + \tau_r(v) \quad \forall k \ge 0
+\]
+
+\textbf{Proof.} Let $m = \tau_r(v)$. We prove the equality by two inequalities.
+
+\textit{First --- $\tau_r(2^k v) \le k + m$.} From Theorem 0: $T^k(2^k v) = v$. Then $T^m(v) = r$ by definition of $m$. Therefore $T^{k+m}(2^k v) = r$. So the first-arrival time is less than or equal to $k+m$.
+
+\textit{Second --- No earlier arrival than $k+m$.} We need: $T^j(2^k v) \neq r$ for every $j < k+m$. We divide into two cases.
+\begin{itemize}
+\item \textit{Case 1 --- $j < k$.} From Theorem 0: $T^j(2^k v) = 2^{k-j} v$. And because $k-j \ge 1$, the number is even. But $r$ is odd by assumption. Therefore $T^j(2^k v) \neq r$. This is the heart of the proof: the first divisions are all even, and the odd root cannot equal them.
+\item \textit{Case 2 --- $k \le j < k+m$.} Write $j = k + t$ where $0 \le t < m$. Then: $T^j(2^k v) = T^t(T^k(2^k v)) = T^t(v)$. And by definition of $m = \tau_r(v)$ as first arrival from $v$, we have $T^t(v) \neq r$ for every $t < m$. Therefore $T^j(2^k v) \neq r$.
+\end{itemize}
+
+Combining the two cases: No arrival before $k+m$. With the first inequality: $\tau_r(2^k v) = k + m = k + \tau_r(v)$. \qed
+
+\textit{Special result --- the Collatz case:} Because $r = 1$ is odd, the law holds for every $v \in B(1)$:
+\[
+\tau_1(2^k v) = k + \tau_1(v)
+\]
+And this is the case we really need in JST. The generalisation to $\forall r$ was the error, not the case $r=1$.
+
+\subsection{Theorem 3 --- The General Formula for Even Root --- PROVED}
+
+\textit{Assumption:} $v \in B(r)$, $k \ge 0$, without assuming that $r$ is odd.
+
+\textbf{Claim:}
+\[
+\tau_r(2^k v) = \min\left(k + \tau_r(v), \, \{k-a : r = 2^a v, \, 1 \le a \le k\}\right)
+\]
+With the convention: If there is no $a$ satisfying $r = 2^a v$, then the second term is absent, and $\tau = k + \tau_r(v)$ remains.
+
+\textit{Equivalent formula --- The Exception Classification:}
+\[
+\tau_r(2^k v) \neq k + \tau_r(v) \iff \exists a \in \{1, \ldots, k\} : r = 2^a v
+\]
+That is, the shift law fails exactly when the root is one of the nodes lying in the initial division chain. And this is a necessary and sufficient criterion.
+
+\textit{Note:} $a$ --- if it exists --- is unique, because $r/v$ is a specific power of 2.
+
+\textbf{Proof.} Let $m = \tau_r(v)$.
+\begin{itemize}
+\item \textit{Case A --- There is no $a$ satisfying $r = 2^a v$.} We repeat the proof of Theorem 2, but Case 1 needs modification: If $j < k$, then $T^j(2^k v) = 2^{k-j} v$. If it equalled $r$, we would have $r = 2^a v$ with $a = k-j$, $1 \le a \le k$, which is excluded by assumption. Therefore no arrival before $k$. And Case 2 as before: No arrival in $[k, k+m)$ by definition of $m$. Therefore $\tau = k + m$.
+\item \textit{Case B --- There is $a$ satisfying $r = 2^a v$, $1 \le a \le k$.} Then at step $j_0 = k - a$: $T^{j_0}(2^k v) = 2^{k-j_0} v = 2^a v = r$. So arrival happened at $k-a$. And we prove it is the first: If $j < k-a$, then $T^j(2^k v) = 2^{k-j} v$ with $k-j > a$, so it does not equal $2^a v = r$. And if $k-a < j < k+m$, then either $j < k$ so $T^j = 2^{k-j} v \neq r$ by the same argument, or $j \ge k$ so $j$ is after the first arrival anyway. Therefore the first arrival is $k-a$. And it is smaller than $k+m$, because $a \ge 1$ and $m \ge 0$. Therefore the $\min$ picks $k-a$, which is correct. \qed
+\end{itemize}
+
+\textit{Why is Theorem 2 a special case of Theorem 3?} If $r$ is odd, there cannot be $a \ge 1$ with $r = 2^a v$, because $2^a v$ is even. Therefore the second term in the general formula is always absent, and the formula becomes $\tau_r(2^k v) = k + \tau_r(v)$. And this is exactly Theorem 2. Theorem 2 is the odd special case of Theorem 3. This unifies the two results in one framework.
+
+\textit{Verification examples:}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Example} & \textbf{Old formula} & \textbf{Corrected formula} & \textbf{Truth} \\ \hline
+$r=2, v=1, k=1$ & 3 & $\min(3,0)=0$ & 0 \checkmark \\ \hline
+$r=4, v=1, k=2$ & 3 & $\min(3,0)=0$ & 0 \checkmark \\ \hline
+$r=4, v=2, k=1$ & 3 & $\min(3,0)=0$ & 0 \checkmark \\ \hline
+$r=1, v=3, k=2$ & 9 & 9 --- no $a$ & 9 \checkmark \\ \hline
+\end{tabular}
+\end{center}
+
+($12 \to 6 \to 3 \to 10 \to 5 \to 16 \to 8 \to 4 \to 2 \to 1$ in 9.)
+
+\subsection{Independent Numerical Verification --- JST-43.1}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Test} & \textbf{Result} \\ \hline
+Helper & Correct for all tested $v, k$ \\ \hline
+Theorem 1 & $\tau_r(2^k \cdot r) = k$ for all tested $r$ up to $k=9$ \\ \hline
+Theorem 2 (odd root) & Correct for all $(r,v,k)$ where $v$ is in the basin \\ \hline
+Theorem 3 (general formula) & 19,200 triples $(r,v,k)$, 0 mismatches \\ \hline
+\end{tabular}
+\end{center}
+
+This is numerical verification, it does not replace the analytic proof above.
+
+\subsection{Fixing \texttt{audit\_full} --- Passing \texttt{root}}
+
+The fix in JST-43-L3 is sound, with one correction that must enter JST-43.1: The old function assumed root 1, although \texttt{build\_layers} allows changing the root.
+
+\begin{lstlisting}
+def audit_full_fixed(nodes, edges, layers, root=1):
+    node_set = set(nodes)
+    seen = set()
+    overlap = []
+    for d, L in enumerate(layers):
+        inter = seen & set(L)
+        if inter:
+            overlap.append((d, sorted(inter)[:5]))
+        seen |= set(L)
+    disjoint = not overlap
+    union_ok = seen == node_set
+    children = defaultdict(list)
+    for u, v in edges:
+        children[u].append(v)
+    reached = {root} if root in node_set else set()
+    q = deque(reached)
+    while q:
+        u = q.popleft()
+        for w in children.get(u, []):
+            if w not in reached:
+                reached.add(w)
+                q.append(w)
+    connected = reached == node_set
+    # The rest of the cycle, edge, and layer checks remain as in the previous version.
+\end{lstlisting}
+
+That is: Pass \texttt{root} to the checker, do not fix it to 1. This does not change any previous numerical result, because they were all \texttt{root=1}, but it prevents a future error when testing other basins.
+
+\newpage
+% ============================================================
+\part{Full Series --- JST-41 to JST-50}
+% ============================================================
+
+\section{JST-41 --- I3 Closure + Depth Audit}
+
+\subsection{What JST-41 Establishes}
+
+JST-41 closes the I3 numerical gap in the verifier, but it does not yet determine the basin depth $h$. The code addresses the integrity of layer and edge construction, not the measurement of the full basin's maximum depth. This is an important distinction: passing the tree audit is not the same as discovering $h$.
+
+\subsection{JST-41 Test Evaluation (J1--J7)}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|c|X|c|}
+\hline
+\textbf{Test} & \textbf{Result} & \textbf{Verdict} \\ \hline
+J1 & Edge deletion detection & PASS \\ \hline
+J2 & Detection of deleting all children of node 16 & PASS \\ \hline
+J3 & Single-branch deletion detection & PASS \\ \hline
+J4 & Illegal edge detection (see caveat below) & PASS* \\ \hline
+J5 & Edge with deleted endpoint detection & PASS \\ \hline
+J6 & Two constructions match at $D = 16, 20$ & Executable check \\ \hline
+J7 & Pruned graph connected and acyclic; raw graph reveals the cycle & PASS \\ \hline
+\end{tabularx}
+\end{center}
+
+\subsection{Technical Caveats}
+
+\textit{First --- J4 does not actually execute the outer-edge test.} The code prints a string, not the actual call to \texttt{audit\_full}. We do not record this test as executed; the verifier must be called on the forged graph.
+
+\textit{Second --- J5 is a partial test.} Deleting node 2 with edges retained correctly exposes \texttt{invalid\_edges} and connection failure, but the full verifier must be executed on the deleted case, and all failure fields checked.
+
+\subsection{What JST-41 Says About Basin Depth $h$}
+
+We have a bounded construction up to depth $D$. We can define $h(D) = \max\{d : L_d \neq \varnothing\}$ --- the maximum depth observed in the bounded construction. But $h \neq h(D)$ necessarily. To prove that $h$ is finite, we need a proof that construction layers stop at a finite depth. The continued appearance of new nodes in experiments does not prove that the depth is infinite.
+
+\subsection{JST-41 Verdict}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|c|}
+\hline
+\textbf{Claim} & \textbf{Status} \\ \hline
+I3 gap fix & PROVED numerically \\ \hline
+Layer integrity at $D=16$ and $D=20$ & NUMERICAL \\ \hline
+Pruned graph cycle-free at these depths & NUMERICAL \\ \hline
+General tree completeness & OPEN \\ \hline
+Determination of final basin depth & OPEN \\ \hline
+Proof of finite bound on $h$ & OPEN \\ \hline
+\end{tabularx}
+\end{center}
+
+\textbf{JST-41: NUMERICAL PASS with two implementation caveats.}
+
+\subsection{Next Step --- JST-42 Basin Depth Audit}
+
+The next code should:
+\begin{itemize}
+\item Compute $|L_d|$ for each depth $d$ from 0 to $D$, or a larger range according to computational capacity.
+\item Record the size of each layer.
+\item Record the first depth at which an empty layer appears, if any.
+\item Distinguish between construction stopping due to basin exhaustion and stopping due to cut bound.
+\item Not declare the final $h$ unless independent proof of basin completeness appears.
+\end{itemize}
+
+The tree passed the bounded-structure audit; the depth of the well remains an open question.
+
+% ============================================================
+\section{JST-42 --- Basin Depth Audit}
+
+\subsection{The Provable Result}
+
+In the inverse graph:
+\[
+1 \to 2 \to 4 \to 8 \to 16 \to 32 \to \cdots
+\]
+The edge $2^{d+1} \to 2^d$ means $T(2^{d+1}) = 2^d$. For every $d$:
+\[
+T(2^{d+1}) = 2^d
+\]
+Therefore $2^d$ is a node in layer $L_d$, and these nodes do not repeat between layers (they are different numbers). Thus:
+\[
+L_d \neq \varnothing \quad \forall d \ge 0
+\]
+\[
+\boxed{\sup\{d : L_d \neq \varnothing\} = \infty} \quad \text{PROVED --- inverse basin depth unbounded}
+\]
+
+This is a stronger result than the numerical observation up to $D=30$. The proof is the chain $2^d$, not the code execution.
+
+\subsection{Generalisation to Any Root}
+
+For any root $r$:
+\[
+T(2r) = r
+\]
+\[
+T^k(2^k r) = r
+\]
+Therefore every basin with root $r$ contains the chain:
+\[
+r, \; 2r, \; 4r, \; 8r, \ldots
+\]
+This chain is infinite, and each node reaches the root after an increasing number of steps. Therefore, if we define basin depth as the supremum of forward arrival times:
+\[
+h(r) = \sup_{n \in B(r)} \min\{j \ge 0 : T^j(n) = r\}
+\]
+\[
+\boxed{h(r) = \infty \quad \forall r \in \mathbb{N}^+}
+\]
+This is PROVED within the definition of basin and the transformation $T$ used in JST-42.
+
+This is not a proof of the Collatz conjecture. We do not need all numbers to reach 1. We only talk about the numbers we know explicitly are in its basin, including $2^k r$.
+
+\subsection{Deeper Formula}
+
+Let $v$ be in the basin of root $r$, with first-arrival time $m = \tau_r(v)$. Then for every $k \ge 0$:
+\[
+\boxed{\tau_r(2^k v) = k + \tau_r(v)}
+\]
+Derivation: the first $k$ steps from $2^k v$ are successive divisions by 2 until $v$; after that we follow the path from $v$ to $r$, which needs $m$ steps. The total is $k + m$.
+
+\subsection{What Remains Open}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|c|}
+\hline
+\textbf{Question} & \textbf{Status} \\ \hline
+Is the basin's maximal depth unbounded? & PROVED, per our definition \\ \hline
+Do we have a formula for the depth of the family $2^k v$? & PROVED: $k + \tau_r(v)$ \\ \hline
+Do we have a closed formula for $\tau_r(v)$ for arbitrary $v$? & OPEN \\ \hline
+\end{tabularx}
+\end{center}
+
+\subsection{Technical Caveat on JST-42}
+
+The function \texttt{audit\_full} calls its layer check \texttt{disjoint\_union}, but it checks the union of layers and its equality with the node set, not the disjointness between layers explicitly. This check must be corrected before adopting it as a full verifier.
+
+\subsection{JST-43 Registration}
+
+JST-43 --- Universal Dyadic Depth Law.
+\begin{itemize}
+\item PROVED: For every positive root $r$, there exists a chain in its basin, and the basin depth is unbounded.
+\item PROVED: $\tau_r(2^k r) = k$ for all $k$.
+\item OPEN: General closed formula for the depth of an arbitrary node without path computation.
+\item OPEN: Basin completeness in general, and the Collatz conjecture.
+\end{itemize}
+
+Important distinction: this result applies to the uncompressed transformation used in JST. If we measure depth after removing or collapsing the binary-division chains, as in OE, that is a different definition requiring independent verification.
+
+% ============================================================
+\section{JST-43.1 --- Cross-Reference}
+
+The full statement, proofs (Theorem 0 through Theorem 3), counterexamples, and the corrected \texttt{audit\_full} function are given in Part II (Section 10) above. In this section we record only the registration in the frozen series.
+
+\textbf{Status:} JST-43.1 is PROVED for the corrected formulas, and frozen in \texttt{jst-50rproduct-v950.ipynb}.
+
+% ============================================================
+\section{JST-44 --- Verification Tool Audit}
+
+\subsection{JST-44-M1 --- Universal Basin Depth}
+
+NUMERICAL PASS. 432 tests, no failures. This agrees with the analytic proof in JST-43.1: $\tau_r(2^k r) = k$. Recorded as verification, not as proof.
+
+\subsection{JST-44-M2 --- Odd-Root Shift}
+
+NUMERICAL PASS. 760 tests, 0 failures, 0 skipped cases. Tests respect the two conditions: $r$ odd, $v \in B(r)$. No conflict between computation and proof.
+
+\subsection{JST-44-M3 --- Prediction Tool Defect}
+
+\textbf{4 FAIL --- defect in the prediction tool.}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Case} & \textbf{Actual} & \textbf{Predicted} & \textbf{Verdict} \\ \hline
+(2,1,1) & 0 & 0 & PASS \\ \hline
+(2,1,2) & 1 & 1 & PASS \\ \hline
+(2,1,3) & 2 & 2 & PASS \\ \hline
+(4,1,1) & 2 & 2 & PASS \\ \hline
+(4,1,2) & 0 & 0 & PASS \\ \hline
+(4,2,1) & 0 & 0 & PASS \\ \hline
+(6,3,2) & 1 & None & FAIL \\ \hline
+(8,1,3) & 0 & None & FAIL \\ \hline
+(12,3,2) & 0 & None & FAIL \\ \hline
+(10,5,1) & 0 & None & FAIL \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Why did this happen?} The function \texttt{tau\_general\_pred} requires $v$ to reach $r$ before checking the division chain. But this order is wrong. For $r=6, v=3, k=2$: $12 \to 6$, so $\tau_6(12) = 1$, even though $3 \notin B(6)$. The number 3 does not reach 6, but it reaches it during the initial division chain.
+
+\textbf{Proposed fix:}
+\begin{lstlisting}
+def tau_general_pred(r, v, k):
+    x = v
+    for a in range(1, k + 1):
+        x *= 2
+        if x == r:
+            return k - a
+    m = tau_to_root(v, r)
+    if m is None:
+        return None
+    return k + m
+\end{lstlisting}
+
+The mathematically accurate general formula:
+\[
+\tau_r(2^k v) = \begin{cases} k-a & \exists a \in [1,k] : r = 2^a v \\ k + \tau_r(v) & v \in B(r) \\ \text{undefined} & \text{otherwise} \end{cases}
+\]
+
+\subsection{JST-44-M4 --- Cycle Test Problem}
+
+In the outputs: \texttt{root=1: cycles: [(1, 2, 4, 1)] pass=False}. This is not a failure of the depth law. It is the result of inserting the known cycle $1 \to 2 \to 4 \to 1$ into the graph built without deleting the return edge.
+
+The previous test used \texttt{build\_layers(10, pruning=set(), root=1)}, while JST-43-L3 test used \texttt{pruning=\{(4,1)\}}. The results therefore differ.
+
+\textbf{Required fix:} for the rooted-tree test, use \texttt{pruning=\{(4,1)\}}, with an explicit note that deletion here is a choice for building the target tree, not a proof that the original transformation is cycle-free. Roots 3 and 5 passed the audit.
+
+\subsection{JST-44 Status}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|c|X|c|}
+\hline
+\textbf{Section} & \textbf{Result} & \textbf{Status} \\ \hline
+M1 & 432 / 432 & NUMERICAL PASS \\ \hline
+M2 & 760 / 760 & NUMERICAL PASS \\ \hline
+M3 & 4 failures in prediction tool & NEEDS FIX \\ \hline
+M4 & Undeleted cycle at root 1 & NEEDS FIX \\ \hline
+M5 & Open problems preserved & OPEN \\ \hline
+\end{tabularx}
+\end{center}
+
+\subsection{What JST-44.1 Will Freeze}
+
+Three corrections:
+\begin{enumerate}
+\item Fix the check order in \texttt{tau\_general\_pred}.
+\item Pass \texttt{pruning=\{(4,1)\}} in the tree test for root 1, with documented reason.
+\item Re-execute M1--M4 and record new outputs as-is, without manually editing results.
+\end{enumerate}
+
+Methodological note: we do not change the JST-43.1 proof because of a bug in the verification code, and we do not raise the numerical result to PROVED because the tests pass.
+
+\subsection{The New Research Question}
+
+We have reached a fine distinction: $v \notin B(r)$ does not necessarily mean $2^k v \notin B(r)$. The extended number may enter the basin during the division chain itself.
+
+This opens a structural question: how does basin membership change under multiplication by powers of 2?
+
+We already have the exact characterisation:
+\[
+2^k v \in B(r) \iff \left[\exists a \in \{1, \ldots, k\} : r = 2^a v\right] \lor \left[v \in B(r)\right]
+\]
+This follows directly from the path analysis, without assuming Collatz. Candidate for JST-44.1.
+
+We are no longer studying only depth; we are studying the transfer of node membership between basins under dyadic extension.
+
+% ============================================================
+\section{JST-45 --- Dyadic Membership Transfer}
+
+\subsection{The Theorem}
+
+Let $r \ge 1$, $v \ge 1$, $k \ge 0$, and:
+\[
+B(r) = \{n : \exists j \ge 0, T^j(n) = r\}
+\]
+\[
+\boxed{2^k v \in B(r) \iff \left(\exists a \in \{1, \ldots, k\} : r = 2^a v\right) \lor \left(v \in B(r)\right)}
+\]
+\textbf{PROVED --- full algebraic proof.}
+
+\textbf{Proof.} Because of deterministic division:
+\[
+T^j(2^k v) = 2^{k-j} v \quad 0 \le j \le k
+\]
+Divide into two cases.
+
+\textit{Case 1 --- Arrival at $r$ during division.} If there exists $a$ with $r = 2^a v$, then:
+\[
+T^{k-a}(2^k v) = 2^a v = r
+\]
+So $2^k v \in B(r)$, without needing $v \in B(r)$.
+
+\textit{Case 2 --- No arrival at $r$ during division.} After $k$ steps:
+\[
+T^k(2^k v) = v
+\]
+Since the path did not arrive at $r$ before that, arrival of $2^k v$ at $r$ is equivalent to arrival of $v$ at $r$. \qed
+
+\subsection{The Extended Theorem --- First-Hit Time}
+
+From the previous result we extract the first-arrival time formula:
+\[
+\boxed{\tau_r(2^k v) = \begin{cases} k-a & r = 2^a v, \ 1 \le a \le k \\ k + \tau_r(v) & v \in B(r), \text{ and no early arrival} \end{cases}}
+\]
+This formula does not require $v \in B(r)$ in the first case. \textbf{PROVED --- extension of JST-43.1.}
+
+\subsection{JST-45 Verification}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|c|X|c|}
+\hline
+\textbf{Test} & \textbf{Result} & \textbf{Verdict} \\ \hline
+N1 --- Fix four cases & 4/4 & Correct \\ \hline
+N2 --- Extended formula & 300, 0 failures & Numerical check \\ \hline
+N3 --- Membership transfer & 300, 0 failures & Numerical check \\ \hline
+N4 --- M1 & 0 failures & Numerical check \\ \hline
+N4 --- M2 & 760, 0 failures & Numerical check \\ \hline
+N5 --- Tree after deletion & PASS & Correct within bounded graph \\ \hline
+N5 --- Raw graph root 1 & Cycle detected & Correct \\ \hline
+\end{tabularx}
+\end{center}
+
+Caveat on N2 and N3: \texttt{tau\_to\_root} stops after 10,000 steps. Therefore \texttt{None} means no arrival found within the search bound, not necessarily outside the basin mathematically. The tests use this same function as reference, so their success is not an independent verification of basin membership for every number. This does not affect the proof, but precisely bounds the numerical audit.
+
+\subsection{Note on M4}
+
+Root 1: $1 \to 2 \to 4 \to 1$ in the parent-to-child oriented graph. Deleting edge $(4,1)$ produces a tree graph disconnected from this cycle. The post-deletion test pass is correct. But the result must be named precisely:
+\begin{itemize}
+\item Raw graph: contains a cycle.
+\item Post-deletion graph: inverse tree within the tested depth bound.
+\item Deletion: a choice for building the graph, not a proof that the original transformation is cycle-free.
+\end{itemize}
+
+\subsection{The Structural Addition Worth Building On}
+
+From the membership transfer theorem:
+\[
+\boxed{B(r) \cap 2^k \mathbb{N} = \{2^k v : v \in B(r)\} \cup \{2^k v : \exists a \in [1,k], \ r = 2^a v\}}
+\]
+The second set represents early-arrival cases and may overlap with the first. This formula describes a specific part of the basin under dyadic extension, not the whole basin.
+
+\subsection{JST-45 Status}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|c|}
+\hline
+\textbf{Item} & \textbf{Status} \\ \hline
+Membership transfer theorem & PROVED \\ \hline
+Extended first-arrival formula & PROVED \\ \hline
+N1--N5 retests & NUMERICAL \\ \hline
+Closed formula for $\tau_r(v)$ & OPEN \\ \hline
+Basin completeness and Collatz & OPEN \\ \hline
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section{JST-46 --- General Ancestor Membership Transfer}
+
+\subsection{The Central Theorem}
+
+Let $T$ be the Collatz function. Suppose $u \in A(v)$ --- there exists a non-negative integer $m$ with $T^m(u) = v$. Define $m = \tau_v(u)$. Let $J_r(u,v)$ be the set of early-arrival times:
+\[
+J_r(u,v) = \{j \in \{0, \ldots, m\} : T^j(u) = r\}
+\]
+Then:
+\[
+\boxed{u \in B(r) \iff J_r(u,v) \neq \varnothing \quad \lor \quad v \in B(r)}
+\]
+\textbf{PROVED.}
+
+\textbf{Proof.} Since $T^m(u) = v$, the path from $u$ to $v$ is fully determined.
+\begin{itemize}
+\item If the path passes through $r$, then $u$ reaches $r$, so $u \in B(r)$.
+\item If the path does not pass through $r$, then the first opportunity to reach $r$ is after reaching $v$. So $u$ reaches $r$ iff $v$ reaches $r$. \qed
+\end{itemize}
+
+The proof does not use any assumption about Collatz completeness.
+
+\subsection{First-Arrival Time Theorem}
+
+If $j_0 = \min J_r(u,v)$, then:
+\[
+\boxed{\tau_r(u) = \begin{cases} j_0 & J_r(u,v) \neq \varnothing \\ m + \tau_r(v) & J_r(u,v) = \varnothing, \ v \in B(r) \end{cases}}
+\]
+If no early arrival occurred and $v \notin B(r)$, then $u \notin B(r)$. \textbf{PROVED.}
+
+\subsection{Manual Examples P1}
+
+All seven examples agree with the theorem. For the first example: $12 \to 6 \to 3$, with $u=12, v=3, r=6, m=2$. Early arrival at $j_0 = 1$. So $\tau_6(12) = 1$, without needing $3 \in B(6)$.
+
+For the second: $12 \to 6 \to 3 \to 10 \to 5 \to 16 \to 8 \to 4 \to 2 \to 1$. No arrival at 1 in the first part until reaching $v$, so $\tau_1(12) = 2 + \tau_1(3) = 2 + 7 = 9$.
+
+\subsection{P2 --- Relation to JST-45}
+
+When $u = 2^k v$, the first path from $u$ to $v$ is $2^k v \to 2^{k-1} v \to \cdots \to 2v \to v$. Therefore $m = k$. If $r = 2^a v$, early arrival at $j_0 = k - a$. If no early arrival: $\tau_r(2^k v) = k + \tau_r(v)$.
+
+Therefore $\boxed{\text{JST-45} \subset \text{JST-46}}$ at the level of theorem structure, not just similarity of results.
+
+\subsection{P4 Correction --- Disjoint Partition}
+
+The partition must have an additional condition in the second set. The precise formulation is:
+\[
+\boxed{\begin{aligned} B(r) \cap A(v) = {} & \{u \in A(v) : J_r(u,v) \neq \varnothing\} \\ & \cup \{u \in A(v) : J_r(u,v) = \varnothing, \ v \in B(r)\} \end{aligned}}
+\]
+This makes the partition disjoint and clear: either the ancestor reaches $r$ before $v$, or reaches it after $v$.
+
+\subsection{Numerical Verification}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Test} & \textbf{Result} & \textbf{Classification} \\ \hline
+P1 & 7/7 pass & Numerical check \\ \hline
+P2 & 4/4 pass & Numerical check \\ \hline
+P3 & 500, 0 failures & Bounded numerical check \\ \hline
+P4 & Ancestor example & Illustrative \\ \hline
+\end{tabular}
+\end{center}
+
+Caveat: \texttt{None} does not prove that the number is outside the basin; it means arrival was not found within the search bound. P3 uses \texttt{tau\_to\_root} itself in prediction and comparison, so its success cannot be described as independent proof. It is a useful consistency check of the formula.
+
+\subsection{What JST-46 Adds}
+
+We now have a general law on a determined path:
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|c|}
+\hline
+\textbf{Item} & \textbf{Status} \\ \hline
+General Ancestor Membership Transfer & PROVED \\ \hline
+General First-Hit Time & PROVED \\ \hline
+Dyadic Transfer from JST-45 & Corollary \\ \hline
+P1--P3 & NUMERICAL \\ \hline
+P4 & Needs wording adjustment \\ \hline
+Closed formula for $\tau_r$ & OPEN \\ \hline
+Global basin completeness & OPEN \\ \hline
+Collatz conjecture & OPEN \\ \hline
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section{JST-47 --- Ancestor Convergence Lemma}
+
+\subsection{P4 Correction --- Disjoint Partition}
+
+With $J_r(u,v) = \{j \in [0,m] : T^j(u) = r\}$ and $T^m(u) = v$, the correct partition is:
+\[
+\boxed{\begin{aligned} B(r) \cap A(v) = {} & \{u \in A(v) : J_r(u,v) \neq \varnothing\} \\ & \cup \{u \in A(v) : J_r(u,v) = \varnothing, \ v \in B(r)\} \end{aligned}}
+\]
+\textbf{PROVED.} The two sets are disjoint because the first requires early arrival, the second requires its absence. The five examples in Q1 confirm the classification.
+
+\subsection{Ancestor Convergence Lemma}
+
+With $T^{m_1}(u_1) = v$ and $T^{m_2}(u_2) = v$, the two paths meet at least at $v$. Let $w$ be the first common node when walking from $u_1$ and $u_2$, with positions $i_1$ and $i_2$ in the two paths. Since $T$ is deterministic, $T^j(w)$ is the same in both paths for every $j \ge 0$. Therefore:
+\[
+\boxed{P_1[i_1:] = P_2[i_2:]}
+\]
+\textbf{PROVED.} This is the heart of the convergence theorem: when two paths meet under a deterministic function, the subsequent part of the paths becomes one. This does not require $w = v$; the meeting may occur before reaching $v$, as in $24 \to 12 \to 6 \to 3$ and $12 \to 6 \to 3$ (here $w = 12$).
+
+\subsection{Relation Between Arrival Time and Meeting Position}
+
+If neither path reached $r$ before $v$, and $w \in B(r)$, then:
+\[
+\boxed{\tau_r(u_1) - i_1 = \tau_r(u_2) - i_2 = \tau_r(w)}
+\]
+\[
+\boxed{\tau_r(u_1) - \tau_r(u_2) = i_1 - i_2}
+\]
+This result is correct, but conditioned on the absence of earlier arrival at $r$ before convergence in either path.
+
+This explains Q2's first result: meeting at 12. Path 1: $12 \to 6 \to 3$. Path 2: $24 \to 12 \to 6 \to 3$. With $w = 12$, $i_1 = 0$, $i_2 = 1$, we get $\tau_1(12) = 9$, $\tau_1(24) = 10$, and $9-0 = 10-1 = 9$. The relation holds.
+
+\subsection{Q4 Audit Note}
+
+The code checks:
+\begin{lstlisting}
+early_before_w = [j for j in (J1 or []) if j < c["i1"]]
+\end{lstlisting}
+This checks path 1 only. But the theorem requires checking both paths:
+\[
+J_r(u_1, v) \cap [0, i_1) = \varnothing \quad \text{and} \quad J_r(u_2, v) \cap [0, i_2) = \varnothing
+\]
+Therefore Q4 may miss a case where path 2 reached $r$ before convergence.
+
+\textbf{Proposed fix:}
+\begin{lstlisting}
+J1, _ = J_set(u1, v, r)
+J2, _ = J_set(u2, v, r)
+early1 = [j for j in (J1 or []) if j < c["i1"]]
+early2 = [j for j in (J2 or []) if j < c["i2"]]
+if not early1 and not early2 and c["tau_r(w)"] is not None:
+    assert c["tau_r(u1)"] - c["i1"] == c["tau_r(w)"]
+    assert c["tau_r(u2)"] - c["i2"] == c["tau_r(w)"]
+\end{lstlisting}
+
+This is a verification-test fix, not a proof defect.
+
+\subsection{Q3 Audit --- Arrival Time Difference}
+
+When no early arrival occurred for either ancestor:
+\[
+\tau_r(u_1) = m_1 + \tau_r(v), \quad \tau_r(u_2) = m_2 + \tau_r(v)
+\]
+\[
+\boxed{\tau_r(u_1) - \tau_r(u_2) = m_1 - m_2}
+\]
+This is correct. But note the difference between $m_1 - m_2$ (difference of distances to $v$) and $i_1 - i_2$ (difference of meeting positions at $w$). When no early arrival occurred before $v$, the two differences coincide, because the shared part from $w$ to $v$ has the same length.
+
+\subsection{JST-47 Status}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|c|}
+\hline
+\textbf{Item} & \textbf{Status} \\ \hline
+Corrected P4 Partition & PROVED \\ \hline
+Ancestor Convergence Lemma & PROVED \\ \hline
+First-Hit relation after convergence & PROVED with conditions \\ \hline
+Q1--Q3 & Numerical check \\ \hline
+Q4 & Needs fix \\ \hline
+Global basin completeness & OPEN \\ \hline
+\end{tabularx}
+\end{center}
+
+\subsection{What Is Emerging}
+
+Three mathematical layers now appear:
+\begin{enumerate}
+\item JST-45: membership transfer via dyadic extension.
+\item JST-46: membership transfer via any known ancestor.
+\item JST-47: convergence of different ancestor paths, then unification of their future paths.
+\end{enumerate}
+
+This leads to a concept worth studying next: \textbf{Ancestor Merge Structure}. The central question: if many ancestors reach the same root, can they be classified by the first node at which they meet, and can we build layers of merge groups?
+
+% ============================================================
+\section{JST-48 --- Fiber Partition of Ancestors}
+
+\subsection{The Fiber Partition Theorem}
+
+Define:
+\[
+A(v) = \{u \in \mathbb{N}^+ : \exists m \ge 0, T^m(u) = v\}
+\]
+For each $x$:
+\[
+M_x = P_{\text{full}}(x) \cap A(v)
+\]
+Then:
+\[
+\boxed{A(v) \setminus \{v\} = \bigsqcup_{x \in A(v)} M_x}
+\]
+where $\bigsqcup$ denotes a disjoint union.
+
+\textbf{Proof.} For each $u \in A(v) \setminus \{v\}$, $u$ has a unique parent $x = T(u)$, and because the path from $u$ reaches $v$, the path from $x$ also reaches $v$, so $x \in A(v)$. Therefore $u \in M_x$. Also $u$ does not belong to $M_{x'}$ for $x' \neq x$, because $T(u)$ has only one value. Therefore the partition is disjoint and complete. \qed
+
+This partition is proved on the full set, not only on the bounded universe tested by the code.
+
+\subsection{Basin Intersection Theorem}
+
+If $r_1 \in B(r_2)$, then:
+\[
+B(r_1) \subseteq B(r_2)
+\]
+because every path reaching $r_1$ can continue to $r_2$.
+
+The stronger result:
+\[
+\boxed{B(r_1) \cap B(r_2) = \begin{cases} B(r_1) & r_1 \in B(r_2) \\ B(r_2) & r_2 \in B(r_1) \\ \varnothing & \text{neither root reaches the other} \end{cases}}
+\]
+This is a general theorem, not requiring the Collatz conjecture.
+
+\textbf{Why is the intersection empty in the third case?} If $w \in B(r_1) \cap B(r_2)$, there is a deterministic path from $w$ to $r_1$ and a deterministic path from $w$ to $r_2$. Since the path is deterministic, it must pass through one root before the other; i.e., one reaches the other. This contradicts the assumption.
+
+\subsection{Laminar Family}
+
+From the previous theorem:
+\[
+\boxed{\forall r_1, r_2, \quad B(r_1) \subseteq B(r_2) \ \lor \ B(r_2) \subseteq B(r_1) \ \lor \ B(r_1) \cap B(r_2) = \varnothing}
+\]
+This is called the laminar family property. \textbf{PROVED.} It is a general structural result for any deterministic function on a set, not specific to Collatz.
+
+\subsection{Union and Difference Laws}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|c|c|}
+\hline
+\textbf{Case} & \textbf{Intersection} & \textbf{Union} \\ \hline
+$r_1 \in B(r_2)$ & $B(r_1)$ & $B(r_2)$ \\ \hline
+$r_2 \in B(r_1)$ & $B(r_2)$ & $B(r_1)$ \\ \hline
+Disjoint basins & $\varnothing$ & $B(r_1) \cup B(r_2)$ \\ \hline
+\end{tabularx}
+\end{center}
+
+The difference:
+\[
+B_1 \setminus B_2 = \begin{cases} \varnothing & B_1 \subseteq B_2 \\ B_1 \setminus B_2 & B_2 \subseteq B_1 \\ B_1 & B_1 \cap B_2 = \varnothing \end{cases}
+\]
+
+\subsection{JST-48 Audit Notes}
+
+\begin{itemize}
+\item V1 --- Fiber Partition. Numerical results agree with the theorem. The general proof is independent of \texttt{depth}, and does not need bounded ancestor construction.
+\item V2 --- Basin Venn. The intersection prediction is correct. But \texttt{tau\_to\_root} is bounded at 10,000 steps; therefore \texttt{None} does not prove non-membership. Also \texttt{pred\_diff12} when it reaches $r_2$ does not actually test the difference, because the comparison is conditioned on \texttt{r1\_in\_B2}.
+\item V4 --- Distribution Law. $B \cap (X \cup Y) = (B \cap X) \cup (B \cap Y)$ is correct, but it is a general set law, and does not provide additional evidence for Collatz.
+\end{itemize}
+
+\subsection{The Most Important Discovery in JST-48}
+
+Not just the intersection law; but the following result:
+\[
+\boxed{\text{The Collatz basin family is laminar or disjoint}}
+\]
+This connects three of our stages:
+\begin{itemize}
+\item JST-47: paths merge after first convergence.
+\item JST-48: ancestors distribute over fibers by the image of each element.
+\item JST-49 (next): basins themselves do not intersect partially.
+\end{itemize}
+
+\subsection{JST-48 Final Status}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|c|}
+\hline
+\textbf{Item} & \textbf{Status} \\ \hline
+Fiber partition & PROVED \\ \hline
+Basin containment when one root reaches the other & PROVED \\ \hline
+Intersection is smaller basin or empty & PROVED \\ \hline
+Laminar family property & PROVED \\ \hline
+Completeness & OPEN \\ \hline
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section{JST-49 --- Laminar Family and Basin Venn}
+
+\subsection{The Fiber Partition Theorem}
+
+We define:
+\[
+A(v) = \{u \in \mathbb{N}^+ : \exists m \ge 0, T^m(u) = v\}
+\]
+\[
+M_x = P_{\text{full}}(x) \cap A(v)
+\]
+\[
+\boxed{A(v) \setminus \{v\} = \bigsqcup_{x \in A(v)} M_x}
+\]
+\textbf{Proof.} Direct: For each $u$, there is a unique parent $x = T(u)$. Since the path from $u$ reaches $v$, so does the path from $x$, and therefore $x \in A(v)$. So $u \in M_x$. $u$ does not belong to $M_{x'}$ for $x' \neq x$ because $T(u)$ has only one value. So the partition is disjoint and complete. \qed
+
+This partition is proved on the whole set, not only on the bounded universe tested by the code.
+
+\subsection{The Basin Venn Theorem}
+
+If $r_1 \in B(r_2)$, then:
+\[
+B(r_1) \subseteq B(r_2)
+\]
+because every path reaching $r_1$ can continue to $r_2$. The stronger result:
+\[
+\boxed{B(r_1) \cap B(r_2) = \begin{cases} B(r_1) & r_1 \in B(r_2) \\ B(r_2) & r_2 \in B(r_1) \\ \varnothing & \text{neither reaches the other} \end{cases}}
+\]
+This is a general theorem, not requiring Collatz.
+
+\subsection{The Laminar Family}
+
+\[
+\boxed{\forall r_1, r_2, \quad B(r_1) \subseteq B(r_2) \ \lor \ B(r_2) \subseteq B(r_1) \ \lor \ B(r_1) \cap B(r_2) = \varnothing}
+\]
+This is called the laminar family property. \textbf{PROVED.}
+
+This is a general structural result for any deterministic function on a set, not specific to Collatz.
+
+\subsection{JST-49 Audit Notes}
+
+\begin{itemize}
+\item V1 --- Fiber Partition. Numerical results agree with the theorem. But the general proof is independent of \texttt{depth}.
+\item V2 --- Basin Venn. The intersection prediction is correct. But \texttt{tau\_to\_root} is bounded at 10,000 steps; \texttt{None} does not prove non-membership. Also \texttt{pred\_diff12} in the branch when $r_2 \in B(r_1)$ does not test the difference itself, because the comparison is conditioned on \texttt{r1\_in\_B2}.
+\item V4 --- Distribution Law. Correct, but a general set law, not an additional evidence for Collatz.
+\end{itemize}
+
+\subsection{The Most Important Discovery in JST-49}
+
+Not the intersection law itself; but the following result:
+\[
+\boxed{\text{The Collatz basin family is laminar or disjoint}}
+\]
+This connects three of our stages:
+\begin{itemize}
+\item JST-47: paths merge after first convergence.
+\item JST-48: ancestors distribute over fibers by the image of each element.
+\item JST-49: basins themselves do not intersect partially.
+\end{itemize}
+
+\subsection{JST-49 Final Status}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|c|}
+\hline
+\textbf{Result} & \textbf{Status} \\ \hline
+Fiber partition & PROVED \\ \hline
+Basin containment when one root reaches the other & PROVED \\ \hline
+Intersection is smaller basin or empty & PROVED \\ \hline
+Laminar family & PROVED \\ \hline
+Completeness & OPEN \\ \hline
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section{JST-50 --- Final Mathematical Audit}
+
+\subsection{Purpose}
+
+JST-50 is not the last aggregation, but the last audit. Its goal: to freeze what has been proved, and to correct what the code might suggest beyond what it proves.
+
+\subsection{Final Closing List}
+
+\textbf{A --- Laminar Family.} \textbf{PROVED.}
+\[
+B(r_1) \subseteq B(r_2) \ \lor \ B(r_2) \subseteq B(r_1) \ \lor \ B(r_1) \cap B(r_2) = \varnothing
+\]
+A general theorem for any deterministic function, not specific to Collatz.
+
+\textbf{B --- Union Characterisation.} \textbf{PROVED.}
+\[
+\bigcup_{r \in R} B(r) = \mathbb{N}^+ \iff \forall n \in \mathbb{N}^+, \ \exists r \in R : n \in B(r)
+\]
+A precise characterisation of union coverage, not a proof that $\bigcup_{r \in R} B(r) = \mathbb{N}^+$.
+
+\textbf{C --- Corrected Difference.} \textbf{PROVED.}
+If $r_1 \in B(r_2)$, then $B(r_1) \subseteq B(r_2)$, but the difference $B(r_2) \setminus B(r_1)$ remains as it is, and is not generally $\varnothing$.
+
+\textbf{D --- Empty Set and Cardinality.} \textbf{PROVED.}
+\[
+A \cap B = \varnothing \iff |A \cap B| = 0
+\]
+In standard set theory with cardinality definition. Note on the von Neumann representation of 0: in that specific construction, $0 := \varnothing$, so we do not claim $\varnothing \neq 0$ absolutely; we only distinguish $\varnothing$ (the set) from $|\varnothing| = 0$ (its cardinality) and from $0$ (the natural number).
+
+\textbf{E --- Numerical Audit.} \textbf{NUMERICAL.}
+Pair and union checks within the bounded universe, with unknown cases shown explicitly.
+
+\subsection{Three-State Search}
+
+\textbf{Implementation correction:} replacing the two-state \texttt{in\_basin} with a three-state function:
+\begin{lstlisting}
+def reach_status(v, r, max_steps=10000):
+    x = v
+    seen = set()
+    for j in range(max_steps + 1):
+        if x == r:
+            return ("HIT", j)
+        if x in seen:
+            return ("CYCLE", None)
+        seen.add(x)
+        x = T(x)
+    return ("UNKNOWN", None)
+\end{lstlisting}
+
+\begin{center}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Result} & \textbf{Meaning} \\ \hline
+HIT & Reached the root \\ \hline
+CYCLE & Entered a cycle before reaching the root, so will never reach it \\ \hline
+UNKNOWN & Not decided within the search bound \\ \hline
+\end{tabular}
+\end{center}
+
+This avoids confusing proven negation with failure to find.
+
+\subsection{Two Additional Implementation Corrections}
+
+\textit{First --- \texttt{not\_confirmed\_sample} instead of \texttt{missing\_sample}.} An unknown element is not an element proven outside the union. The new name is more precise.
+
+\textit{Second --- \texttt{diff\_audit} checks both sides.} In the disjointness branch:
+\begin{lstlisting}
+diff_ok = ((B1 - B2 == B1) and (B2 - B1 == B2)) if unknown == 0 else None
+\end{lstlisting}
+Disjointness gives both results together.
+
+\subsection{∅ vs 0 --- Foundational Note}
+
+\begin{notebox}
+$\varnothing$: the empty set --- contains no element.\\
+$0$: the number zero --- a numerical value.\\
+$|\varnothing| = 0$: the number of elements of the empty set is zero.\\
+$\{0\} \neq \varnothing$: the set containing zero is not empty.\\
+\textbf{Foundational note:} In the von Neumann construction of natural numbers, $0 := \varnothing$. Therefore $\varnothing \neq 0$ is not an absolute statement in all foundations of mathematics.
+\end{notebox}
+
+\subsection{JST-50 Status}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|c|}
+\hline
+\textbf{Item} & \textbf{Status} \\ \hline
+Laminar family & PROVED \\ \hline
+Union characterisation & PROVED \\ \hline
+Corrected difference & PROVED \\ \hline
+∅ vs cardinality & PROVED \\ \hline
+Numerical audit & NUMERICAL \\ \hline
+Completeness $B(1) = \mathbb{N}^+$ & OPEN \\ \hline
+Collatz conjecture & OPEN \\ \hline
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\part{Conclusion}
+% ============================================================
+
+\section{What Is Proved, What Remains Open --- Final Table}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|c|}
+\hline
+\textbf{Claim} & \textbf{Status} \\ \hline
+Definition of $P_{\text{full}}$ & PROVED \\ \hline
+Deleting edge $4 \to 1$ & PROVED \\ \hline
+M1 --- Predecessor Characterisation & PROVED \\ \hline
+M2 --- Branching Bound & PROVED \\ \hline
+M3 --- Level Monotonicity & SUSPENDED (committee decision) \\ \hline
+M4 --- $h(v) = d$ on the Basin & PROVED on the Basin \\ \hline
+JST Lemma 1 --- Mirror Identity & PROVED on the Controlled Domain \\ \hline
+JST Lemma 2 --- Exact Coverage & PROVED \\ \hline
+Separation Theorem & PROVED as an Equivalence \\ \hline
+Cut and Hub (JST-4B to JST-7) & Structural audit on a sample \\ \hline
+Physical Model & THEORETICAL \\ \hline
+JST-43.1 --- Theorem 0 --- Deterministic Division & PROVED \\ \hline
+JST-43.1 --- Theorem 1 --- $h(r) = \infty$ $\forall r$ & PROVED \\ \hline
+JST-43.1 --- Theorem 2 --- $\tau_r(2^k v) = k + \tau_r(v)$ for odd $r$ & PROVED \\ \hline
+JST-43.1 --- Theorem 3 --- General min Formula & PROVED \\ \hline
+JST-43.1 --- Necessary and Sufficient Exception Criterion & PROVED \\ \hline
+$\tau_r(2^k v) = k + \tau_r(v)$ for $\forall r$ & FALSE --- rejected by counterexample \\ \hline
+JST-45 --- Dyadic Membership Transfer & PROVED \\ \hline
+JST-46 --- General Ancestor Transfer & PROVED \\ \hline
+JST-47 --- Ancestor Convergence Lemma & PROVED \\ \hline
+JST-48 --- Fiber Partition & PROVED \\ \hline
+JST-49 --- Laminar Family + Basin Venn & PROVED \\ \hline
+JST-50 --- Union, Corrected Difference, ∅ vs 0 & PROVED \\ \hline
+Closed formula for $\tau_r(v)$ without computing the path & OPEN \\ \hline
+$\bigcup L_d = \mathbb{N}^+$ & OPEN \\ \hline
+$\forall n \exists k : T^k(n) = 1$ & OPEN --- Collatz Conjecture \\ \hline
+$\exists h : \mathbb{N}^+ \to \mathbb{N}$ total & OPEN \\ \hline
+Existence of root cycle $1 \to 4 \to 2 \to 1$ & PROVED --- directly from the definition of $T$ \\ \hline
+That every possible cycle in the system is this cycle alone & OPEN --- an independent claim needing a proof \\ \hline
+Completeness of general basins $B(r) = \mathbb{N}^+$ & OPEN \\ \hline
+Freezing in \texttt{jst-50rproduct-v950.ipynb} & FROZEN for JST-43.1 to JST-50 \\ \hline
+\end{tabularx}
+\end{center}
+
+\textit{Freezing note:} Previous frozen results (JST-37.3, JST-38.1, JST-40, JST-41, JST-42) do not change. JST-43.1 to JST-50 are frozen in \texttt{jst-50rproduct-v950.ipynb}.
+
+% ============================================================
+\section{Unified Framework --- Closing Note}
+
+The three theorems in JST-43.1 form one framework:
+\begin{enumerate}
+\item \textit{Theorem 0 (Deterministic Division):} The first $k$ steps of $2^k v$ are deterministic division.
+\item \textit{Theorem 1 (Basin Depth):} Because of Theorem 0, the family $2^k r$ gives unbounded depths.
+\item \textit{Theorems 2 and 3 (Shift Law):} Because of Theorem 0, $\tau_r(2^k v)$ is either $k + \tau_r(v)$ or $k-a$ (depending on the existence of $a$ with $r = 2^a v$).
+\end{enumerate}
+
+Everything depends on Theorem 0 --- it is simple, but it is the foundation. This is the beauty of the structure: from a trivial fact (division by 2), we build deep results (infinite basin depth, shift law).
+
+% ============================================================
+\section{Final Formulation}
+
+\begin{center}
+\begin{minipage}{0.85\textwidth}
+\itshape
+You are a walking tree.\\
+Your root 1 anchors you.\\
+Your stem carries you.\\
+Your branches branch out from you.\\
+Your crown is your mirror.\\
+Then you return from the mirror to the root, and you find that your image $+1$ and your shadow $-1$ are you.\\
+Ancestor and successor at the same time.\\
+A node searching for its image, and finding it in its shadow.
+\end{minipage}
+\end{center}
+
+\vspace{1em}
+
+\begin{center}
+\textbf{JST --- Jabri Structural Theory}\\
+\textit{The Mirror--Tree Structural Framework}
+\end{center}
+
+\vspace{1em}
+
+\begin{center}
+\itshape
+You are not the one searching for the proof.\\
+You are the proof walking and laughing.
+\end{center}
+
+\vspace{2em}
+
+\begin{center}
+Jabri Oasis --- Heaven Al-Jabri\\
+From Sanaa to the world.\\
+JST v9.5.0 + JST-43.1 --- 7 December 2026\\
+Eng. Abdullah Mohammed Nasser Al-Jabri\\
+\textcopyright 2026 All Rights Reserved
+\end{center}
+
+% ============================================================
+\appendix
+\part*{Appendices}
+\addcontentsline{toc}{part}{Appendices}
+% ============================================================
+
+\section{Companion Notebook --- \texttt{jst-50rproduct-v950.ipynb}}
+
+The complete reproduction notebook for JST-41 to JST-50 is available as \texttt{jst-50rproduct-v950.ipynb}. It contains:
+
+\begin{itemize}
+\item Full Python code for all stages JST-41 to JST-50.
+\item Complete output logs (PASS/FAIL/UNKNOWN per test).
+\item The corrected \texttt{audit\_full}, \texttt{tau\_general\_pred}, and \texttt{reach\_status} functions.
+\item The three-state search implementation.
+\item The frozen JST-43.1 proofs (Theorem 0--3) as executable checks against the analytic proof.
+\end{itemize}
+
+\begin{okbox}
+\textbf{Reproduction Status:} \texttt{jst-50rproduct-v950.ipynb} --- ALL PASSED (within the documented bounds).
+\end{okbox}
+
+\section{Code and Outputs Summary}
+
+Per-section code and outputs are recorded in the notebook, with the following correspondence:
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|c|X|c|}
+\hline
+\textbf{Section} & \textbf{Notebook cell} & \textbf{Status} \\ \hline
+JST-41 & I3 closure and J1--J7 audit & PASS with caveats \\ \hline
+JST-42 & Basin depth audit & PROVED (analytic) \\ \hline
+JST-43.1 & Theorem 0--3 numerical checks & PASS \\ \hline
+JST-44 & Tool audit (M1--M4) & M1, M2 PASS; M3, M4 NEEDS FIX \\ \hline
+JST-45 & Membership transfer & PASS \\ \hline
+JST-46 & Ancestor transfer & PASS \\ \hline
+JST-47 & Convergence lemma & PASS (Q4 fixed) \\ \hline
+JST-48 & Fiber partition & PASS \\ \hline
+JST-49 & Laminar family & PASS \\ \hline
+JST-50 & Final audit & PASS (three-state) \\ \hline
+\end{tabularx}
+\end{center}
+
+\section{References}
+
+\textbf{Reproduction Notebook:}
+\begin{itemize}
+\item \texttt{jst-50rproduct-v950.ipynb} --- Complete reproduction package (JST-41 to JST-50).
+\item \texttt{jst-reproduction.html} --- Full code and outputs (HTML mirror).
+\end{itemize}
+
+\textbf{Verification Notebooks (external):}
+\begin{itemize}
+\item Colab: \url{https://colab.research.google.com/drive/1n_1ATQaZtE1TlEXPjGQQfOKU4lEw_lps}
+\end{itemize}
+
+\textbf{Versions and Deposits:}
+\begin{itemize}
+\item \texttt{JST-17} v9.5.0 --- Zenodo (forthcoming)
+\item Repository: \url{https://github.com/Jabri-web/Jabri_Checkout}
+\end{itemize}
+
+\textbf{Platform:}
+\begin{itemize}
+\item Jabri Oasis --- \url{https://jabri-com.vercel.app/}
+\item Telegram channel --- \url{https://t.me/jabri2025}
+\end{itemize}
+
+\subsection*{Documentation, Deposit, Reproducibility}
+
+Version v9.5.0 + JST-43.1 --- 7 December 2026.\\
+Files: \texttt{jst-tree50-v950-en.tex}, \texttt{jst-tree50-v950-en.html}, \texttt{jst-50rproduct-v950.ipynb}.\\
+Reproducibility: running \texttt{jst-50rproduct-v950.ipynb} re-executes all stages JST-41 to JST-50; analytical proofs are independent of code execution.
+
+\vspace{2em}
+
+\begin{center}
+\textcopyright 2026 Abdulla Mohammed Nasser Al-Jabri --- All Rights Reserved\\
+Sinbad Unified Theory: $Z + C + A = 1$
+\end{center}
+
+\end{document}

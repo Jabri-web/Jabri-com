@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JST v9.5.0 — Jabri Structural Theory — jst-paper950</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:#f4f4f2;color:#111;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;background:#fff;padding:40px 44px}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px}
+h2{font-size:22px;border-bottom:2px solid #111;padding-bottom:6px;margin-top:36px}
+h3{font-size:18px;margin-top:22px}
+.meta{color:#555}
+.ar{direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;background:#faf9f6;border:1px solid #e5e0d8;padding:14px 16px;border-radius:8px;margin:10px 0}
+.en{font-family:Georgia,serif}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border:1px solid #ccc;padding:8px 10px;text-align:left}
+th{background:#111;color:#fff}
+code{background:#f1f1f1;padding:2px 6px;border-radius:4px}
+pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.5}
+.pass{color:#0a7a42;font-weight:bold}
+.fail{color:#b00020;font-weight:bold}
+.badge{display:inline-block;background:#0a7a42;color:#fff;padding:4px 10px;border-radius:20px;font-size:13px}
+.note{background:#fff7e6;border:1px solid #f0d48a;padding:12px 14px;border-radius:8px}
+.footer{margin-top:40px;border-top:1px solid #ddd;padding-top:14px;color:#555;font-size:14px}
+@media print{body{background:#fff}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Jabri Structural Theory (JST) v9.5.0</h1>
+<h1 style="font-size:24px">Structure of Collatz Basins, Dyadic Depth, and Laminar Families</h1>
+<p style="font-size:18px;margin:0"><b>Eng. Abdulla Al-Jabri</b></p>
+<p style="direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;margin:4px 0"><b>م/عبدالله الجبري</b></p>
+<p class="meta"><b>Author:</b> Eng. Abdulla Mohammed Nasser Al-Jabri<br>
+<b>File:</b> jst-paper950.html &nbsp;|&nbsp; <b>Version:</b> v9.5.0 + JST-43.1 &nbsp;|&nbsp; <b>Date:</b> 8 December 2026<br>
+<b>Reproduction:</b> <span class="badge">JST-41 to JST-50: reported PASS within stated test domains</span> &nbsp; <b>Code:</b> jst-50rproduct-v950.py</p>
+
+<div class="ar"><b>القاعدة الذهبية:</b> الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.</div>
+<p class="en"><b>Golden Rule:</b> Computation is one thing, interpretation is another thing, and proof is a third thing.</p>
+
+<h2>1. Title / العنوان</h2>
+<p class="en">JST v9.5.0: Structure of Collatz Basins, Dyadic Depth, and Laminar Families.</p>
+<div class="ar">نظرية الجبري البنيوية: بنية أحواض كولاتز، والعمق الثنائي، والعائلات الرقائقية.</div>
+
+<h2>2. Abstract / الملخص</h2>
+<p class="en">We define the non-compressed Collatz map T, the full and cut predecessor sets, first-arrival time tau_r, and basin B(r). We prove the exact correspondence between the cut inverse-tree layers and first-arrival times on B(1), level monotonicity by an injective dyadic map, the dyadic depth laws, and the laminarity of basins. We report computational checks from JST-41 to JST-50 only within their documented finite domains. We do not solve the Collatz conjecture.</p>
+<div class="ar">نعرّف تحويل كولاتز غير المضغوط T، ومجموعتي الأسلاف الكاملة والمقطوعة، وزمن الوصول الأول tau_r، والحوض B(r). ونثبت التطابق الدقيق بين طبقات الشجرة العكسية المقطوعة وأزمنة الوصول الأول على B(1)، ورتابة المستويات بتطبيق ثنائي حقني، وقوانين العمق الثنائي، ورقائقية الأحواض. ونعرض الاختبارات الحاسوبية ضمن مجالاتها المحدودة الموثقة فقط. ولا نزعم حل حدسية كولاتز.</div>
+
+<h2>3. Keywords / الكلمات المفتاحية</h2>
+<p>Collatz, non-compressed map, predecessor, basin, dyadic depth, laminar family, first-arrival time.</p>
+
+<h2>4. Introduction / المقدمة</h2>
+<p class="en">The Collatz question is whether every positive integer reaches 1. This paper studies structural questions about the forward map and its inverse predecessor graph: which numbers reach a specified root, how the first-arrival time behaves, and how basins intersect. The results below do not establish that every positive integer reaches 1.</p>
+<div class="ar">سؤال كولاتز هو ما إذا كان كل عدد صحيح موجب يصل إلى 1. تدرس هذه الورقة أسئلة بنيوية عن التحويل الأمامي ورسم السوابق العكسي: من يصل إلى جذر محدد، وكيف يتصرف زمن الوصول الأول، وكيف تتقاطع الأحواض. ولا تثبت النتائج أن كل عدد موجب يصل إلى 1.</div>
+
+<h2>5. Related Work / الأعمال السابقة</h2>
+<p class="en">We use the standard non-compressed Collatz map. All claims in this paper are derived from the definitions stated here or are explicitly labeled as finite computational checks.</p>
+<div class="ar">نستخدم تحويل كولاتز القياسي غير المضغوط. وكل ادعاء في هذه الورقة مشتق من التعريفات الواردة هنا أو موسوم صراحة بأنه فحص حاسوبي محدود.</div>
+
+<h2>6. Definitions / التعريفات</h2>
+<pre>T(n) = n/2       if n is even
+T(n) = 3n + 1    if n is odd
+
+P_full(n) = {2n} union {(n-1)/3}
+             where the second element is included iff
+             n ≡ 4 (mod 6)
+
+P_cut(4) = P_full(4) \\ {1}
+P_cut(n) = P_full(n) for n != 4
+
+L_0 = {1}
+L_(d+1) = ( union_{u in L_d} P_cut(u) )
+          \\ ( union_{j=0}^d L_j )
+
+B(r) = {v in N+ : T^j(v)=r for some j >= 0}
+tau_r(v) = min{j >= 0 : T^j(v)=r}, for v in B(r)
+h(r) = sup{tau_r(v) : v in B(r)}</pre>
+<p class="en">The deleted inverse edge is 4 to 1, corresponding to the forward cycle edge 1 to 4. The forward map T itself is unchanged. We write N+ for the positive integers.</p>
+<div class="ar">الحافة العكسية المحذوفة هي 4←1 (أي الحافة العكسية 4 إلى 1 في رسم السوابق)، الموافقة للحافة الأمامية 1→4. ولا يتغير التحويل الأمامي T. ونكتب N+ لمجموعة الأعداد الصحيحة الموجبة.</div>
+
+<h2>6b. M3 — Level Monotonicity — PROVED</h2>
+<p class="en"><b>Claim:</b> For every d ≥ 0, |L_(d+1)| ≥ |L_d|. By the exact layer-depth correspondence in M4, u in L_d implies tau_1(u)=d. Since T(2u)=u, the orbit of 2u reaches 1 for the first time one step after the orbit of u does; hence tau_1(2u)=d+1 and 2u is in L_(d+1), again by M4. The map φ(u)=2u is injective. Therefore φ embeds L_d into L_(d+1), and |L_(d+1)| ≥ |L_d|. This is an analytic proof, not a numerical inference.</p>
+<div class="ar"><b>الادعاء:</b> لكل d≥0، لدينا |L_(d+1)|≥|L_d|. من مطابقة العمق في M4، إذا كان u∈L_d فإن τ₁(u)=d. وبما أن T(2u)=u، فإن 2u يصل إلى 1 لأول مرة بعد مسار u بخطوة واحدة؛ أي τ₁(2u)=d+1، ومن ثم 2u∈L_(d+1) وفق M4. والتطبيق φ(u)=2u حقني، فينتج الاحتواء الحقني المطلوب. إذن M3 مثبتة تحليلياً وليست استنتاجاً عددياً.</div>
+
+<h2>7. JST-41 — I3 Closure</h2>
+<p class="en"><b>Reported finite result:</b> Layers built to D=16, with pruning {(4,1)}. Nodes 132, edges 131, layers 17; Disjoint=True, Union=True, Connected=True in the generated finite structure. <span class="pass">PASS within the stated construction</span></p>
+<div class="ar"><b>النتيجة المحدودة المبلّغ عنها:</b> بناء الطبقات حتى D=16 مع حذف {(4,1)}؛ 132 عقدة، 131 حافة، 17 طبقة، وكانت اختبارات الانفصال والتغطية والاتصال ناجحة في البنية المنشأة.</div>
+
+<h2>8. JST-42 — Basin Depth</h2>
+<p class="en"><b>Analytic result:</b> For every positive integer r, h(r)=∞, because tau_r(2^k r)=k for every k≥0. This is proved directly in Section 9.2 and does not depend on the Collatz conjecture. <span class="pass">PROVED</span></p>
+<div class="ar"><b>نتيجة تحليلية:</b> لكل r موجب، h(r)=∞ لأن τ_r(2^k r)=k لكل k≥0. وهذا مثبت مباشرة في القسم 9.2 ولا يعتمد على حدسية كولاتز.</div>
+
+<h2>9. JST-43.1 — Dyadic Depth Law, Theorems 0–3</h2>
+<p class="en"><b>Theorem 0:</b> T^j(2^k v)=2^(k-j)v for 0≤j≤k. <b>Theorem 1:</b> h(r)=∞ for every r. <b>Theorem 2:</b> If r is odd and v∈B(r), then tau_r(2^k v)=k+tau_r(v). <b>Theorem 3:</b> For arbitrary r and v∈B(r), tau_r(2^k v)=min({k+tau_r(v)} union {k-a : 1≤a≤k and r=2^a v}). All four statements are analytically proved under the stated definitions.</p>
+<p class="en"><b>Unified k=1 formula:</b> tau_r(2v)=0 if r=2v; otherwise tau_r(2v)=1+tau_r(v), provided v∈B(r) and v is odd. The oddness condition is part of this simplified form.</p>
+<p class="en"><b>Numerical records:</b> JST-43-D contains 210 triples (30×7) as a separate test. JST-43.1 contains 493 triples with 0 mismatches. These are distinct records and must not be merged. The reported test sample has 2 exception cases satisfying r=2^a v.</p>
+<div class="ar"><b>المبرهنات 0–3:</b> القسمة الحتمية، ولا نهائية عمق كل حوض، والإزاحة للجذر الفردي، والصيغة العامة المصححة لأي جذر. المبرهنات مثبتة تحليلياً. أما عددياً: JST-43-D يتضمن 210 ثلاثيات (30×7) كتجربة مستقلة، وJST-43.1 يتضمن 493 ثلاثية مع صفر عدم تطابق. السجلان منفصلان ولا يجوز دمجهما. وسُجلت حالتا استثناء في عينة الاختبار تحققان r=2^a v.</div>
+
+<h2>10. JST-44 — Tool Audit M1–M4</h2>
+<table><tr><th>Tool</th><th>Result</th></tr>
+<tr><td>M1 predecessor count</td><td>88 tests, reported PASS</td></tr>
+<tr><td>M2 branching bound</td><td>430 tests, reported PASS</td></tr>
+<tr><td>M3 prediction tool (not level monotonicity)</td><td>Old FAIL=9; fixed FAIL=0</td></tr>
+<tr><td>M4 cycle pruning</td><td>Pruning edge {(4,1)} for the cut inverse tree</td></tr></table>
+<div class="ar"><b>ملاحظة:</b> M3 في جدول JST-44 اسم أداة تنبؤ، وليست M3 رتابة المستويات في القسم 6b. ولا ينبغي الخلط بينهما.</div>
+
+<h2>11. JST-45 — Dyadic Membership Transfer</h2>
+<p class="en"><b>Claim tested:</b> 2^k v belongs to B(r) iff either r=2^a v for some 1≤a≤k, or v belongs to B(r). <b>Reported result:</b> 980 tests, PASS. The statement follows from the initial deterministic division segment and the first-arrival definition.</p>
+<div class="ar"><b>الادعاء المختبر:</b> ينتمي 2^k v إلى B(r) إذا وفقط إذا تحقق r=2^a v لبعض 1≤a≤k، أو كان v∈B(r). النتيجة المبلّغ عنها: 980 اختباراً ناجحاً.</div>
+
+<h2>12. JST-46 — Ancestor Transfer</h2>
+<p class="en"><b>Reported result:</b> 1,460 tests, PASS. The implementation correction is to compute J_set(u,v,r) separately for each root r, rather than reusing J_set(u,v,1).</p>
+<div class="ar"><b>النتيجة المبلّغ عنها:</b> 1460 اختباراً ناجحاً. والتصحيح التنفيذي هو حساب J_set(u,v,r) لكل جذر r على حدة، لا إعادة استخدام J_set(u,v,1).</div>
+<pre>for r in [1,2,3,5,7]:
+    js, _ = J_set(u, v, r)  # compute separately for each r</pre>
+
+<h2>13. JST-47 — Convergence Lemma</h2>
+<p class="en"><b>Analytic principle:</b> Once two forward orbits meet, their subsequent iterates are identical because T is a function. The reported test includes four applicable cases; the case (36,24,3,1) returns None because 36 does not reach 3 within the tested search, so it is not a counterexample to the conditional statement.</p>
+<div class="ar"><b>المبدأ التحليلي:</b> إذا التقى مساران أماميان، تطابقت جميع الصور اللاحقة لأن T دالة. الاختبارات المبلّغ عنها تضمنت أربع حالات منطبقة؛ أما الحالة (36,24,3,1) فأعادت None لأن 36 لم يصل إلى 3 في البحث، ولذلك لا تمثل مثالاً مضاداً للعبارة الشرطية.</div>
+
+<h2>14. JST-48 — Fiber Partition</h2>
+<p class="en">The reported finite checks concern the decomposition A(v)\\{v} as a disjoint union of the sets M_x=P_full(x)∩A(v), for tested roots v=1,2,3,5,7. These checks are finite computational evidence; any general partition theorem must be read with its precise definitions and proof.</p>
+<div class="ar">الفحوص المحدودة المبلّغ عنها تتعلق بتفكيك A(v)\\{v} إلى اتحاد منفصل للمجموعات M_x=P_full(x)∩A(v)، للجذور المختبرة 1 و2 و3 و5 و7. وهي شواهد عددية محدودة؛ وأي تعميم يحتاج إلى تعريفاته وبرهانه الدقيقين.</div>
+
+<h2>15. JST-49 — Laminar Family</h2>
+<p class="en"><b>Theorem:</b> For any positive roots r1,r2, the basins B(r1),B(r2) are either disjoint or one contains the other. <b>Proof:</b> If x belongs to their intersection, there are i,j≥0 with T^i(x)=r1 and T^j(x)=r2. If i≤j, then T^(j−i)(r1)=r2, so r1∈B(r2). For any y∈B(r1), the orbit of y reaches r1 and then r2, hence y∈B(r2), giving B(r1)⊆B(r2). The case j≤i is symmetric. Thus intersecting basins are nested. <b>Numerical cross-check:</b> 6 pairs were recorded: (1,2), (1,3), (2,3), (3,5), (5,7), (7,11). The six pairs are not the proof.</p>
+<div class="ar"><b>مبرهنة:</b> لكل جذرين موجبين r1 وr2، إما أن الحوضين منفصلان أو أن أحدهما يحتوي الآخر. إذا وجد x في التقاطع، فهناك i,j بحيث T^i(x)=r1 وT^j(x)=r2. إذا i≤j فإن r1 يصل إلى r2، وكل عنصر يصل إلى r1 يصل بعده إلى r2؛ ومن ثم B(r1)⊆B(r2). والحالة الأخرى متناظرة. أما الفحص العددي المسجل فهو 6 أزواج فقط، وهو تحقق مستقل لا يقوم مقام البرهان العام.</div>
+
+<h2>16. JST-50 — Final Numerical Audit</h2>
+<p class="en"><b>Reported finite audit:</b> three-state search HIT / CYCLE / UNKNOWN; R={1,2,3,5,7,11,13}; coverage 500/500 in the specified tested universe; 182 checks with 0 reported violations. These figures belong to JST-50, not JST-49. UNKNOWN means not resolved within the search procedure or bound; it must not be interpreted as proof of non-membership.</p>
+<div class="ar"><b>التدقيق العددي المبلّغ عنه:</b> بحث بثلاث حالات HIT/CYCLE/UNKNOWN؛ والمجموعة R={1,2,3,5,7,11,13}؛ وتغطية 500/500 ضمن الكون المختبر المحدد؛ و182 فحصاً مع صفر مخالفات مسجلة. هذه الأرقام تخص JST-50 لا JST-49. والحالة UNKNOWN تعني أن البحث لم يحسم النتيجة ضمن إجراء البحث أو حدوده، ولا تعني إثبات عدم العضوية.</div>
+
+<h2>17. What We Established / ما ثبت</h2>
+<table><tr><th>Item</th><th>Status</th></tr>
+<tr><td>Predecessor count M1 and branching bound M2</td><td><span class="pass">PROVED</span></td></tr>
+<tr><td>Exact layer-depth correspondence M4 on B(1)</td><td><span class="pass">PROVED</span></td></tr>
+<tr><td>Level monotonicity M3</td><td><span class="pass">PROVED by injection u ↦ 2u</span></td></tr>
+<tr><td>JST-43.1 Theorems 0–3</td><td><span class="pass">ANALYTICALLY PROVED</span></td></tr>
+<tr><td>Laminarity of basins</td><td><span class="pass">PROVED analytically</span></td></tr>
+<tr><td>JST-45 to JST-50 implementation checks</td><td>Finite reported checks only, within stated domains</td></tr>
+</table>
+
+<h2>18. What Remains Open / ما لم يثبت</h2>
+<table><tr><th>Item</th><th>Status</th></tr>
+<tr><td>B(1)=N+</td><td>OPEN — equivalent to the Collatz conjecture</td></tr>
+<tr><td>Every positive integer reaches 1</td><td>OPEN</td></tr>
+<tr><td>Only cycle is 1→4→2→1</td><td>Not proved here</td></tr>
+<tr><td>Closed formula for arbitrary tau_r(v)</td><td>Not established</td></tr>
+<tr><td>Global density or asymptotic growth of levels/basins</td><td>Not established</td></tr>
+<tr><td>Full LCA fiber analysis</td><td>Deferred to JST-51</td></tr></table>
+<div class="note"><b>Scope note:</b> Computational audits are reproducible only to the extent that the corresponding code, inputs, bounds, and raw outputs are supplied. The status of a mathematical statement is determined by its proof, not by a PASS label in a finite test.</div>
+
+<h2>19. Reproduction / إعادة الإنتاج</h2>
+<p class="en">The referenced file is <code>jst-50rproduct-v950.py</code>. Run the complete script in the documented environment. The original raw execution log and full source code should accompany any journal submission. The PASS summaries above are reported records; this document does not claim that the notebook was re-executed while preparing this revision.</p>
+<div class="ar">الملف المشار إليه هو jst-50rproduct-v950.py. ينبغي إرفاق الشيفرة الكاملة وبيئة التشغيل وسجل المخرجات الخام عند التقديم. ملخصات PASS أعلاه سجلات مبلّغ عنها، ولا تدعي هذه المراجعة أنها أعادت تشغيل الدفتر.</div>
+
+<h2>20. Conclusion / الخاتمة</h2>
+<p class="en">The paper establishes several structural facts about the non-compressed Collatz map: exact layer-depth correspondence on B(1), monotonicity of the cut-tree layer sizes, dyadic first-arrival laws, and laminarity of basins. These results do not establish that B(1) is all positive integers; the Collatz conjecture remains open.</p>
+<div class="ar">تثبت الورقة حقائق بنيوية عن تحويل كولاتز غير المضغوط: التطابق الدقيق بين الطبقات وأزمنة الوصول على B(1)، ورتابة أحجام طبقات الشجرة المقطوعة، وقوانين الإزاحة الثنائية لزمن الوصول الأول، ورقائقية الأحواض. ولا تثبت أن B(1) يساوي جميع الأعداد الموجبة؛ وتظل حدسية كولاتز مفتوحة.</div>
+
+<h2>Appendix A / الملحق أ — Code</h2>
+<p class="en">The full code is referenced as <code>jst-50rproduct-v950.py</code>. It is not embedded in this HTML file. The source code and raw logs must be distributed alongside the paper for independent reproduction.</p>
+<div class="ar">الشيفرة الكاملة مشار إليها باسم jst-50rproduct-v950.py، وليست مضمنة في ملف HTML هذا. يجب توزيع الشيفرة وسجلات التشغيل الخام مع الورقة لتمكين إعادة الإنتاج المستقل.</div>
+
+<div class="footer">
+<b>JST v9.5.0 + JST-43.1 — 8 December 2026</b><br>
+Eng. Abdulla Mohammed Nasser Al-Jabri — © 2026 All Rights Reserved<br>
+م/عبدالله محمد ناصر الجبري — © 2026 جميع الحقوق محفوظة<br>
+Golden Rule: Computation is one thing, interpretation is another thing, and proof is a third thing.
+</div>
+
+</div>
+</body>
+</html>

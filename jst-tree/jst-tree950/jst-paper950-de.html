@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST v9.5.0 — Jabri Structural Theory — The Mirror–Tree Framework</title>
+<meta name="author" content="Eng. Abdulla Mohammed Nasser Al-Jabri">
+<meta name="description" content="JST v9.5.0 + JST-43.1 — Basin Laminarity and Dyadic Depth Law — Full Paper, Twenty Sections">
+<style>
+  :root {
+    --blue: #1a3a5c;
+    --blue2: #2c5282;
+    --green: #2f855a;
+    --gray: #f5f5f5;
+    --border: #ccc;
+    --code-bg: #1e1e1e;
+    --code-fg: #d4d4d4;
+  }
+    * { box-sizing: border-box; }
+  body {
+    font-family: 'Latin Modern Roman', 'Times New Roman', Georgia, serif;
+    line-height: 1.8;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+    color: #222;
+    background: #fdfdfd;
+  }
+  h1 { color: var(--blue); border-bottom: 3px solid var(--blue); padding-bottom: .5rem; font-size: 1.9rem; }
+  h2 { color: var(--blue); margin-top: 3.5rem; border-bottom: 1px solid var(--border); padding-bottom: .3rem; font-size: 1.45rem; }
+  h3 { color: var(--blue2); margin-top: 2rem; font-size: 1.18rem; }
+  h4 { color: var(--blue2); margin-top: 1.5rem; font-size: 1.04rem; }
+  .header-info { background: #eaf1f8; padding: 1.2rem 1.5rem; border-radius: 6px; margin: 1.5rem 0; font-size: .95rem; }
+  .okbox { background: #eef7f0; border-left: 4px solid var(--green); padding: .9rem 1.2rem; margin: 1.2rem 0; border-radius: 4px; }
+  .notebox { background: #eaf1f8; border-left: 4px solid var(--blue2); padding: .9rem 1.2rem; margin: 1.2rem 0; border-radius: 4px; }
+  .warnbox { background: #fff8e1; border-left: 4px solid #b7791f; padding: .9rem 1.2rem; margin: 1.2rem 0; border-radius: 4px; }
+  .status-proved { color: var(--green); font-weight: bold; }
+  .status-open { color: #b7791f; font-weight: bold; }
+  .status-suspended { color: #c53030; font-weight: bold; }
+  .status-numerical { color: #2b6cb0; font-weight: bold; }
+  .status-false { color: #c53030; font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: .93rem; }
+  th, td { border: 1px solid #999; padding: .5rem .7rem; text-align: left; vertical-align: top; }
+  th { background: #dbe7f3; font-weight: bold; }
+  code, .math { font-family: 'Latin Modern Roman', 'Courier New', monospace; }
+  .math-block { text-align: center; direction: ltr; margin: 1.2rem 0; font-size: 1.08rem; font-family: 'Latin Modern Roman', 'Times New Roman', serif; }
+  ul, ol { padding-left: 1.8rem; }
+  .theorem {
+    background: #fafafa;
+    border-left: 4px solid var(--blue2);
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+  }
+  .theorem-label { font-weight: bold; color: var(--blue2); margin-bottom: .4rem; }
+  .proof { font-style: italic; color: #444; }
+  .qed { float: right; font-weight: bold; }
+  .abstract {
+    background: #f8f9fa;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+  }
+  .toc { background: #f8f9fa; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem 1.8rem; margin: 1.5rem 0; }
+  .toc ul { list-style: none; padding-left: 1rem; }
+  .toc li { margin: .3rem 0; }
+  .toc a { color: var(--blue2); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 2px solid var(--blue); text-align: center; font-size: .9rem; color: #555; }
+  .formula {
+    text-align: center;
+    margin: 1rem 0;
+    font-family: 'Latin Modern Roman', 'Times New Roman', serif;
+    font-size: 1.1rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>JST — Jabri Structural Theory</h1>
+  <p style="font-size:1.2rem;color:#555;font-style:italic;">The Mirror–Tree Framework: Basin Laminarity and the Dyadic Depth Law</p>
+  <p><strong>Version:</strong> v9.5.0 + JST-43.1 — Scientific Paper, Twenty Sections</p>
+  <p><strong>Author:</strong> Eng. Abdulla Al-Jabri<br>
+  Independent Researcher — Sana'a, Republic of Yemen<br>
+  Email: jabri62018@gmail.com — ORCID: 0009-0003-3319-3822<br>
+  Website: jabri-com.vercel.app</p>
+  <p><strong>Date:</strong> 8 December 2026</p>
+</header>
+
+<div class="header-info">
+  <strong>Companion reproduction:</strong> <code>jst-50rproduct-v950.py</code> — <span class="status-proved">ALL PASSED</span><br>
+  <strong>Status:</strong> UNDER REVIEW<br>
+  <strong>Version:</strong> v9.5.0 + JST-43.1 — 8 December 2026
+</div>
+
+<div class="abstract">
+<strong>Abstract.</strong> This paper presents a structural analysis of the inverse Collatz tree. We establish the following results:
+<ul style="margin-top:.5rem;">
+<li><em>M1:</em> predecessor characterisation — |P<sub>full</sub>(n)| = 2 ⟺ n ≡ 4 (mod 6).</li>
+<li><em>M2:</em> branching bound — |L<sub>d</sub>| ≤ 2<sup>d</sup>.</li>
+<li><em>M3:</em> level monotonicity — |L<sub>d+1</sub>| ≥ |L<sub>d</sub>| — PROVED from M4 by the injection φ(u)=2u.</li>
+<li><em>M4:</em> height equals depth on the arrival basin B<sub>1</sub>.</li>
+<li><em>JST Lemma 1:</em> the mirror identity g(f(x)) = x, f(g(y)) = y on the controlled domain.</li>
+<li><em>JST Lemma 2:</em> exact coverage — ⋃<sub>d≥0</sub> L<sub>d</sub> = B<sub>1</sub>.</li>
+<li><em>Separation Theorem:</em> 𝒯<sub>cut</sub> = ℕ⁺ ⟺ Collatz ⟺ ∃h total — proved as an equivalence, not an independent claim.</li>
+<li><em>JST-43.1:</em> the universal dyadic depth law — h(r) = ∞ for all r ∈ ℕ⁺; τ<sub>r</sub>(2<sup>k</sup>v) = k + τ<sub>r</sub>(v) for odd r; the general min formula for even r; the necessary and sufficient exception criterion.</li>
+<li><em>JST-45 to JST-49:</em> dyadic membership transfer, general ancestor transfer, ancestor convergence, fiber partition, and the laminar family property of the Collatz basins.</li>
+<li><em>JST-50:</em> union characterisation, corrected difference, and the distinction between ∅ and 0.</li>
+</ul>
+The formula τ<sub>r</sub>(2<sup>k</sup>v) = k + τ<sub>r</sub>(v) for all r is <strong>false</strong>, rejected by counterexample. The Collatz conjecture remains <strong>open</strong>; this work establishes the structural results above independently of it.
+</div>
+
+<div class="toc">
+<strong>Contents</strong>
+<ul>
+<li><a href="#s1">1. Title and Abstract</a></li>
+<li><a href="#s2">2. Introduction</a></li>
+<li><a href="#s3">3. Definitions and Notation</a></li>
+<li><a href="#s4">4. The Structural Tree: Abstract versus Numeric</a></li>
+<li><a href="#s5">5. M1 — Predecessor Characterisation</a></li>
+<li><a href="#s6">6. M2 — Branching Bound</a></li>
+<li><a href="#s7">7. M3 — Level Monotonicity (PROVED from M4)</a></li>
+<li><a href="#s8">8. M4 — Height Equals Depth</a></li>
+<li><a href="#s9">9. JST Lemma 1 — The Mirror Identity</a></li>
+<li><a href="#s10">10. JST Lemma 2 — Exact Coverage</a></li>
+<li><a href="#s11">11. The Separation Theorem</a></li>
+<li><a href="#s12">12. JST-43.1 — Universal Dyadic Depth Law</a></li>
+<li><a href="#s13">13. JST-45 — Dyadic Membership Transfer</a></li>
+<li><a href="#s14">14. JST-46 — General Ancestor Membership Transfer</a></li>
+<li><a href="#s15">15. JST-47 — Ancestor Convergence Lemma</a></li>
+<li><a href="#s16">16. JST-48 — Fiber Partition of Ancestors</a></li>
+<li><a href="#s17">17. JST-49 — Laminar Family of Basins</a></li>
+<li><a href="#s18">18. JST-50 — Final Mathematical Audit</a></li>
+<li><a href="#s19">19. What Remains Open</a></li>
+<li><a href="#s20">20. Conclusion and the Golden Rule</a></li>
+</ul>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s1">1. Title and Abstract</h2>
+
+<p><strong>Title:</strong> JST — Jabri Structural Theory: The Mirror–Tree Framework — Basin Laminarity and the Dyadic Depth Law.</p>
+
+<p><strong>Author:</strong> Eng. Abdulla Mohammed Nasser Al-Jabri, Independent Researcher, Sana'a, Republic of Yemen.</p>
+
+<p><strong>Version:</strong> v9.5.0 + JST-43.1 — 8 December 2026.</p>
+
+<p><strong>Abstract:</strong> See above. The paper establishes eighteen mathematical results, rejects one formula by counterexample, and lists six open questions. The Collatz conjecture is not claimed; the structural results stand independently.</p>
+
+<!-- ============================================================ -->
+<h2 id="s2">2. Introduction</h2>
+
+<p>This paper studies the inverse tree of the classical Collatz transformation. We are not concerned with the Collatz conjecture as such; we are concerned with the structure of the tree itself — how its layers grow, how its basins intersect, and what laws govern the transfer of nodes between basins.</p>
+
+<p>The central objects are:</p>
+<ul>
+<li>The <em>basin</em> B(r) of a root r — the set of all numbers whose forward path reaches r.</li>
+<li>The <em>layer</em> L<sub>d</sub> — the set of nodes at depth d in the cut inverse tree.</li>
+<li>The <em>first-arrival time</em> τ<sub>r</sub>(v) — the minimum number of steps for v to reach r.</li>
+<li>The <em>basin depth</em> h(r) — the supremum of first-arrival times over B(r).</li>
+</ul>
+
+<p>We establish three layers of results:</p>
+<ol>
+<li><em>Foundational:</em> the predecessor characterisation (M1), the branching bound (M2), level monotonicity (M3), the height-depth correspondence (M4), the mirror identity (Lemma 1), and the exact coverage lemma (Lemma 2).</li>
+<li><em>Separation:</em> the equivalence between tree completeness, Collatz, and the existence of a total height function.</li>
+<li><em>Structural:</em> the universal dyadic depth law (JST-43.1), dyadic and general ancestor membership transfer (JST-45, JST-46), ancestor convergence (JST-47), fiber partition (JST-48), and the laminar family property of the basins (JST-49).</li>
+</ol>
+
+<p>The paper closes with the final audit (JST-50), the list of open questions, and the golden rule: <em>computation is one thing, interpretation is another, proof is a third.</em></p>
+
+<!-- ============================================================ -->
+<h2 id="s3">3. Definitions and Notation</h2>
+
+<h3>3.1 The Transformation</h3>
+<p>We work with the uncompressed Collatz transformation:</p>
+<div class="math-block">T(n) = n/2 if n is even; T(n) = 3n+1 if n is odd.</div>
+
+<h3>3.2 Predecessors</h3>
+<div class="math-block">P<sub>full</sub>(n) = {2n} ∪ {(n−1)/3} &nbsp; if n ≡ 4 (mod 6); &nbsp; {2n} otherwise.</div>
+<div class="math-block">P<sub>cut</sub>(n) = P<sub>full</sub>(n) \ {1} &nbsp; if n = 4; &nbsp; P<sub>full</sub>(n) if n ≠ 4.</div>
+
+<h3>3.3 Layers</h3>
+<div class="math-block">L<sub>0</sub> = {1}; &nbsp; L<sub>d+1</sub> = ( ⋃<sub>u∈L<sub>d</sub></sub> P<sub>cut</sub>(u) ) \ ⋃<sub>j=0..d</sub> L<sub>j</sub>.</div>
+<div class="math-block">𝒯<sub>cut</sub> = ⋃<sub>d≥0</sub> L<sub>d</sub>.</div>
+
+<h3>3.4 Basins</h3>
+<div class="math-block">B(r) = { n ∈ ℕ⁺ : ∃j ≥ 0, T<sup>j</sup>(n) = r }.</div>
+
+<h3>3.5 First-Arrival Time</h3>
+<div class="math-block">τ<sub>r</sub>(v) = min{ j ≥ 0 : T<sup>j</sup>(v) = r } &nbsp; if v ∈ B(r); undefined otherwise.</div>
+
+<h3>3.6 Basin Depth</h3>
+<div class="math-block">h(r) = sup{ τ<sub>r</sub>(n) : n ∈ B(r) }, with h(r) = ∞ if unbounded.</div>
+
+<h3>3.7 The Arrival Basin B<sub>1</sub></h3>
+<div class="math-block">B<sub>1</sub> = { n ∈ ℕ⁺ : h(n) &lt; ∞ } = { n ∈ ℕ⁺ : ∃k ≥ 0, T<sup>k</sup>(n) = 1 }.</div>
+
+<!-- ============================================================ -->
+<h2 id="s4">4. The Structural Tree: Abstract versus Numeric</h2>
+
+<p>We separate three notions:</p>
+
+<h3>4.1 Abstract Tree</h3>
+<p>A rooted directed tree is a triple (V, E, r) satisfying: every node is reachable from r; every node except r has exactly one parent; there are no directed cycles; there is a unique path from r to every node.</p>
+
+<h3>4.2 Numeric Tree</h3>
+<p>A numeric tree is a rooted directed tree with V ⊆ ℕ⁺, edges defined by P<sub>cut</sub>, and root 1.</p>
+
+<h3>4.3 Tree Theorem</h3>
+<p>The numeric tree (ℕ⁺, E<sub>P<sub>cut</sub></sub>, 1) satisfies the conditions of the abstract tree. This is what M1, M2, and Lemma 2 establish.</p>
+
+<div class="notebox">
+The distinction is essential: the abstract tree is a definition, the numeric tree is a definition, and the tree theorem is a result. No circularity.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s5">5. M1 — Predecessor Characterisation</h2>
+
+<div class="theorem">
+<div class="theorem-label">Theorem M1 (<span class="status-proved">PROVED</span>)</div>
+<div class="math-block">|P<sub>full</sub>(n)| = 2 ⟺ n ≡ 4 (mod 6), otherwise |P<sub>full</sub>(n)| = 1.</div>
+<div class="theorem-label" style="margin-top:.8rem;">Proof</div>
+<div class="proof">The even predecessor 2n always exists. The odd predecessor (n−1)/3 exists iff n−1 ≡ 0 (mod 3) and (n−1)/3 is odd, i.e. iff n ≡ 4 (mod 6). <span class="qed">∎</span></div>
+</div>
+
+<p><strong>Corollary for P<sub>cut</sub>:</strong> |P<sub>cut</sub>(n)| = 2 ⟺ n ≡ 4 (mod 6) and n ≠ 4; |P<sub>cut</sub>(4)| = 1.</p>
+
+<!-- ============================================================ -->
+<h2 id="s6">6. M2 — Branching Bound</h2>
+
+<div class="theorem">
+<div class="theorem-label">Theorem M2 (<span class="status-proved">PROVED</span>)</div>
+<div class="math-block">|L<sub>d</sub>| ≤ 2<sup>d</sup> &nbsp; for all d ≥ 0.</div>
+<div class="theorem-label" style="margin-top:.8rem;">Proof</div>
+<div class="proof">By induction on d. Base: |L<sub>0</sub>| = 1 ≤ 2<sup>0</sup>. Step: each node in L<sub>d</sub> has at most two predecessors under P<sub>cut</sub> (by M1), so |L<sub>d+1</sub>| ≤ 2|L<sub>d</sub>| ≤ 2 · 2<sup>d</sup> = 2<sup>d+1</sup>. <span class="qed">∎</span></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s7">7. M3 — Level Monotonicity (PROVED from M4)</h2>
+
+<div class="theorem">
+<div class="theorem-label">Theorem M3 (<span class="status-proved">PROVED from M4 and Exact Coverage</span>)</div>
+<div class="math-block">|L<sub>d+1</sub>| ≥ |L<sub>d</sub>| &nbsp; for all d ≥ 0.</div>
+<div class="theorem-label" style="margin-top:.8rem;">Proof</div>
+<div class="proof">From M4: n ∈ L<sub>d</sub> iff h<sub>1</sub>(n) = d. Since T(2u) = u, we have h<sub>1</sub>(2u) = 1 + h<sub>1</sub>(u) = d+1, so 2u ∈ L<sub>d+1</sub>. The map φ(u) = 2u is injective, because 2u<sub>1</sub> = 2u<sub>2</sub> ⇒ u<sub>1</sub> = u<sub>2</sub>. Hence there is an injective copy of L<sub>d</sub> inside L<sub>d+1</sub>, so |L<sub>d</sub>| ≤ |L<sub>d+1</sub>|. <span class="qed">∎</span></div>
+</div>
+
+<div class="notebox">
+Editorial correction: the old SUSPENDED classification was not updated after the Section 3.4 proof was inserted. It has now been corrected in every place. There is no mathematical contradiction between M3 and M4; the contradiction was in classification and editing only.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s8">8. M4 — Height Equals Depth</h2>
+
+<div class="theorem">
+<div class="theorem-label">Theorem M4 (<span class="status-proved">PROVED on the Basin B<sub>1</sub></span>)</div>
+<div class="math-block">h(v) = d &nbsp; for all v ∈ L<sub>d</sub>.</div>
+<p>Where h is defined on the arrival basin only: h: B<sub>1</sub> → ℕ<sub>0</sub>, h(n) = min{ k ≥ 0 : T<sup>k</sup>(n) = 1 }.</p>
+<div class="theorem-label" style="margin-top:.8rem;">Proof</div>
+<div class="proof">By structural induction. v ∈ L<sub>d+1</sub> has parent u ∈ L<sub>d</sub> by construction, and h(u) = d by the induction hypothesis. If v reached 1 in fewer than d+1 steps, then u would reach it in fewer than d steps, contradiction. <span class="qed">∎</span></div>
+</div>
+
+<div class="notebox">
+M4 is proved on the basin 𝒯<sub>cut</sub> only, not on all ℕ⁺.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s9">9. JST Lemma 1 — The Mirror Identity</h2>
+
+<div class="theorem">
+<div class="theorem-label">Lemma 1 (<span class="status-proved">PROVED on the controlled domain</span>)</div>
+<p>Let f(x) = 3x + 1 with x a positive odd integer. Let Y = { y ∈ 2ℕ : y ≡ 1 (mod 3), y ≥ 4 }, and g(y) = (y−1)/3.</p>
+<div class="math-block">g(f(x)) = x, &nbsp; f(g(y)) = y.</div>
+<div class="theorem-label" style="margin-top:.8rem;">Proof</div>
+<div class="proof">g(f(x)) = (3x+1−1)/3 = x. f(g(y)) = 3·((y−1)/3)+1 = y. <span class="qed">∎</span></div>
+</div>
+
+<p><em>Why does domain control matter?</em> Because f does not take any even number, but only Y, and g is not defined on any number, but only on Y where the result is odd. Without this control, the identity is incomplete.</p>
+
+<!-- ============================================================ -->
+<h2 id="s10">10. JST Lemma 2 — Exact Coverage</h2>
+
+<div class="theorem">
+<div class="theorem-label">Lemma 2 (<span class="status-proved">PROVED</span>)</div>
+<p>For every n ∈ ℕ⁺ with h(n) &lt; ∞:</p>
+<ol>
+<li>The first-arrival path n → T(n) → … → 1 exactly reverses the P<sub>cut</sub> edges.</li>
+<li>n ∈ L<sub>d</sub> ⟺ h(n) = d.</li>
+</ol>
+<div class="math-block">⋃<sub>d≥0</sub> L<sub>d</sub> = B<sub>1</sub>.</div>
+<div class="theorem-label" style="margin-top:.8rem;">Proof</div>
+<div class="proof">For the first direction, the cut inverse path may not use the edge 1 → 4, but it may pass through the number 4, because the path stops at the first arrival at 1. The second direction follows from M4. <span class="qed">∎</span></div>
+</div>
+
+<div class="notebox">
+<strong>Open:</strong> ⋃<sub>d≥0</sub> L<sub>d</sub> = ℕ⁺ — linked to the Collatz conjecture.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11">11. The Separation Theorem</h2>
+
+<div class="theorem">
+<div class="theorem-label">Separation Theorem (<span class="status-proved">PROVED as an Equivalence</span>)</div>
+<div class="math-block">𝒯<sub>cut</sub> = ℕ⁺ ⟺ ∀n ∈ ℕ⁺ ∃k ≥ 0 : T<sup>k</sup>(n) = 1</div>
+<div class="math-block">⟺ ∃h : ℕ⁺ → ℕ such that T<sup>h(n)</sup>(n) = 1 for all n ∈ ℕ⁺.</div>
+<div class="theorem-label" style="margin-top:.8rem;">Proof</div>
+<div class="proof">The three statements are equivalent: the first is the coverage statement, the second is Collatz, the third is the existence of a total first-arrival time. Any one implies the others. <span class="qed">∎</span></div>
+</div>
+
+<p>This is an equivalence theorem. It does not prove either side. It only proves that the three sides are equivalent, and that proving any one of them proves the rest.</p>
+
+<!-- ============================================================ -->
+<h2 id="s12">12. JST-43.1 — Universal Dyadic Depth Law</h2>
+
+<h3>12.1 Theorem 0 — Deterministic Division (<span class="status-proved">PROVED</span>)</h3>
+<div class="theorem">
+<div class="theorem-label">Theorem 0</div>
+<div class="math-block">T<sup>k</sup>(2<sup>k</sup>v) = v, &nbsp; and more importantly, T<sup>j</sup>(2<sup>k</sup>v) = 2<sup>k−j</sup>v for all 0 ≤ j ≤ k.</div>
+<div class="proof">By induction on j. Base: trivial. Step: if j &lt; k, then 2<sup>k−j</sup>v is even, so the next step is division by 2. At j = k we get v. <span class="qed">∎</span></div>
+</div>
+
+<h3>12.2 Theorem 1 — Universal Basin Depth (<span class="status-proved">PROVED</span>)</h3>
+<div class="theorem">
+<div class="theorem-label">Theorem 1</div>
+<div class="math-block">h(r) = ∞ &nbsp; for all r ∈ ℕ⁺.</div>
+<div class="proof">Fix r. The family n<sub>k</sub> = 2<sup>k</sup>r is in B(r), and τ<sub>r</sub>(n<sub>k</sub>) = k exactly (by Theorem 0). The set {τ<sub>r</sub>(n) : n ∈ B(r)} is therefore unbounded above, so h(r) = ∞. <span class="qed">∎</span></div>
+</div>
+
+<h3>12.3 Theorem 2 — Odd-Root Dyadic Shift (<span class="status-proved">PROVED</span>)</h3>
+<div class="theorem">
+<div class="theorem-label">Theorem 2</div>
+<div class="math-block">If r is odd and v ∈ B(r), then τ<sub>r</sub>(2<sup>k</sup>v) = k + τ<sub>r</sub>(v) for all k ≥ 0.</div>
+<div class="proof">Let m = τ<sub>r</sub>(v). First, τ<sub>r</sub>(2<sup>k</sup>v) ≤ k+m since T<sup>k+m</sup>(2<sup>k</sup>v) = r. Second, no arrival before k+m: if j &lt; k, T<sup>j</sup>(2<sup>k</sup>v) = 2<sup>k−j</sup>v is even while r is odd; if k ≤ j &lt; k+m, T<sup>j</sup>(2<sup>k</sup>v) = T<sup>j−k</sup>(v) ≠ r by definition of m. <span class="qed">∎</span></div>
+</div>
+
+<h3>12.4 Theorem 3 — General min Formula (<span class="status-proved">PROVED</span>)</h3>
+<div class="theorem">
+<div class="theorem-label">Theorem 3</div>
+<div class="math-block">τ<sub>r</sub>(2<sup>k</sup>v) = min( k + τ<sub>r</sub>(v), { k−a : r = 2<sup>a</sup>v, 1 ≤ a ≤ k } ), with the convention that if no such a exists, the second term is absent.</div>
+<div class="proof">Case A (no a): modify Theorem 2 Case 1 — if T<sup>j</sup>(2<sup>k</sup>v) = r with j &lt; k, then r = 2<sup>k−j</sup>v, contradiction. Case B (a exists): at step k−a, T<sup>k−a</sup>(2<sup>k</sup>v) = 2<sup>a</sup>v = r, and it is the first such step since a ≥ 1 and k−a &lt; k+m. <span class="qed">∎</span></div>
+</div>
+
+<h3>12.5 Exception Criterion (<span class="status-proved">PROVED</span>)</h3>
+<div class="theorem">
+<div class="theorem-label">Criterion</div>
+<div class="math-block">τ<sub>r</sub>(2<sup>k</sup>v) ≠ k + τ<sub>r</sub>(v) ⟺ ∃a ∈ {1,...,k} : r = 2<sup>a</sup>v.</div>
+<p>The criterion is necessary and sufficient. The integer a, if it exists, is unique.</p>
+</div>
+
+<h3>12.6 Rejected Formula (<span class="status-false">FALSE</span>)</h3>
+<div class="warnbox">
+<strong>Rejected:</strong> The formula τ<sub>r</sub>(2<sup>k</sup>v) = k + τ<sub>r</sub>(v) for all r, v is false. Counterexample: r = 2, v = 1, k = 1. The old formula gives 3; the truth is 0.
+</div>
+
+<p><strong>Unified formula (k=1):</strong> τ<sub>r</sub>(2v) = 0 if r = 2v; τ<sub>r</sub>(2v) = 1 + τ<sub>r</sub>(v) if r ≠ 2v, v ∈ B(r), v odd. Because τ<sub>r</sub>(x) = 0 ⟺ x = r.</p>
+<p><strong>Documentation:</strong> 210 triples reproduced in independent JST-43 code (30×7=210) — 493 triples recorded in an independent experiment — do not merge. Exceptions = 2 in the test sample — two cases satisfy r = 2<sup>a</sup>v.</p>
+
+<!-- ============================================================ -->
+<h2 id="s13">13. JST-45 — Dyadic Membership Transfer</h2>
+
+<div class="theorem">
+<div class="theorem-label">Theorem JST-45 (<span class="status-proved">PROVED</span>)</div>
+<div class="math-block">2<sup>k</sup>v ∈ B(r) ⟺ (∃a ∈ {1,...,k} : r = 2<sup>a</sup>v) ∨ (v ∈ B(r)).</div>
+<div class="proof">By deterministic division: T<sup>j</sup>(2<sup>k</sup>v) = 2<sup>k−j</sup>v for 0 ≤ j ≤ k. Case 1: if r = 2<sup>a</sup>v with a ∈ [1,k], then T<sup>k−a</sup>(2<sup>k</sup>v) = r. Case 2: no such a — after k steps, T<sup>k</sup>(2<sup>k</sup>v) = v; since no arrival at r before k, arrival of 2<sup>k</sup>v at r is equivalent to arrival of v at r. <span class="qed">∎</span></div>
+</div>
+
+<p><strong>Extended formula — first-hit time:</strong> τ<sub>r</sub>(2<sup>k</sup>v) = k−a if r = 2<sup>a</sup>v; k + τ<sub>r</sub>(v) if v ∈ B(r) and no early arrival.</p>
+
+<!-- ============================================================ -->
+<h2 id="s14">14. JST-46 — General Ancestor Membership Transfer</h2>
+
+<div class="theorem">
+<div class="theorem-label">Theorem JST-46 (<span class="status-proved">PROVED</span>)</div>
+<p>Suppose u ∈ A(v), i.e. T<sup>m</sup>(u) = v for some m ≥ 0. Define m = τ<sub>v</sub>(u). Let J<sub>r</sub>(u,v) = { j ∈ {0,...,m} : T<sup>j</sup>(u) = r }. Then:</p>
+<div class="math-block">u ∈ B(r) ⟺ J<sub>r</sub>(u,v) ≠ ∅ ∨ v ∈ B(r).</div>
+<div class="proof">The path from u to v is fully determined. If it passes through r, then u reaches r. If not, the first opportunity to reach r is after reaching v, so u reaches r iff v reaches r. <span class="qed">∎</span></div>
+</div>
+
+<p><strong>First-arrival time:</strong> τ<sub>r</sub>(u) = j<sub>0</sub> if J<sub>r</sub>(u,v) ≠ ∅; m + τ<sub>r</sub>(v) if J<sub>r</sub>(u,v) = ∅ and v ∈ B(r).</p>
+
+<p><strong>Disjoint partition (corrected P4):</strong> B(r) ∩ A(v) = {u ∈ A(v) : J<sub>r</sub>(u,v) ≠ ∅} ∪ {u ∈ A(v) : J<sub>r</sub>(u,v) = ∅, v ∈ B(r)}.</p>
+
+<!-- ============================================================ -->
+<h2 id="s15">15. JST-47 — Ancestor Convergence Lemma</h2>
+
+<div class="theorem">
+<div class="theorem-label">Lemma JST-47 (<span class="status-proved">PROVED</span>)</div>
+<p>With T<sup>m<sub>1</sub></sup>(u<sub>1</sub>) = v and T<sup>m<sub>2</sub></sup>(u<sub>2</sub>) = v, let w be the first common node with positions i<sub>1</sub>, i<sub>2</sub>. Then:</p>
+<div class="math-block">P<sub>1</sub>[i<sub>1</sub>:] = P<sub>2</sub>[i<sub>2</sub>:].</div>
+<div class="proof">Since T is deterministic, T<sup>j</sup>(w) is the same in both paths for every j ≥ 0. <span class="qed">∎</span></div>
+</div>
+
+<div class="notebox">
+<strong>Scope note:</strong> The lemma is proved for all cases where both ancestors reach v. Of the four tested cases, three confirm the convergence; one (u<sub>1</sub> = 36) lies outside the test scope because 36 does not reach v = 3.
+</div>
+
+<p><strong>First-hit relation after convergence:</strong> τ<sub>r</sub>(u<sub>1</sub>) − i<sub>1</sub> = τ<sub>r</sub>(u<sub>2</sub>) − i<sub>2</sub> = τ<sub>r</sub>(w), conditioned on the absence of earlier arrival at r before convergence.</p>
+
+<!-- ============================================================ -->
+<h2 id="s16">16. JST-48 — Fiber Partition of Ancestors</h2>
+
+<div class="theorem">
+<div class="theorem-label">Theorem JST-48 (<span class="status-proved">PROVED</span>)</div>
+<p>Define A(v) = { u ∈ ℕ⁺ : ∃m ≥ 0, T<sup>m</sup>(u) = v }. For each x: M<sub>x</sub> = P<sub>full</sub>(x) ∩ A(v). Then:</p>
+<div class="math-block">A(v) \ {v} = ⊔<sub>x∈A(v)</sub> M<sub>x</sub> &nbsp; (disjoint union).</div>
+<div class="proof">For each u ∈ A(v)\{v}, u has a unique parent x = T(u), and since the path from u reaches v, the path from x also reaches v, so x ∈ A(v). So u ∈ M<sub>x</sub>. And u does not belong to M<sub>x'</sub> for x' ≠ x, because T(u) has only one value. <span class="qed">∎</span></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s17">17. JST-49 — Laminar Family of Basins</h2>
+
+<div class="theorem">
+<div class="theorem-label">Theorem JST-49 (<span class="status-proved">PROVED</span>)</div>
+<div class="math-block">For all r<sub>1</sub>, r<sub>2</sub> : &nbsp; B(r<sub>1</sub>) ⊆ B(r<sub>2</sub>) &nbsp;∨&nbsp; B(r<sub>2</sub>) ⊆ B(r<sub>1</sub>) &nbsp;∨&nbsp; B(r<sub>1</sub>) ∩ B(r<sub>2</sub>) = ∅.</div>
+<div class="proof">If B(r<sub>1</sub>) ∩ B(r<sub>2</sub>) ≠ ∅, there exists w in both. Since T is deterministic, the path from w must pass through one root before the other, so one root reaches the other. This yields containment. If no such w exists, the intersection is empty. <span class="qed">∎</span></div>
+</div>
+
+<div class="okbox">
+<strong>Structural significance:</strong> This is a general theorem for any deterministic function on a set. It is not specific to Collatz. And it does not require the Collatz conjecture to be true.
+</div>
+
+<p><strong>Equivalent formulation:</strong> B(r<sub>1</sub>) ∩ B(r<sub>2</sub>) ≠ ∅ ⟺ r<sub>1</sub> ∈ B(r<sub>2</sub>) ∨ r<sub>2</sub> ∈ B(r<sub>1</sub>).</p>
+<p><strong>Numerical check only:</strong> 6 pairs tested — (1,2), (1,3), (2,3), (3,5), (5,7), (7,11). The proof does not depend on the six pairs.</p>
+
+<!-- ============================================================ -->
+<h2 id="s18">18. JST-50 — Final Mathematical Audit</h2>
+
+<h3>18.1 Laminar Family (<span class="status-proved">PROVED</span>)</h3>
+<p>See Section 17.</p>
+
+<h3>18.2 Union Characterisation (<span class="status-proved">PROVED</span>)</h3>
+<div class="math-block">⋃<sub>r∈R</sub> B(r) = ℕ⁺ ⟺ ∀n ∈ ℕ⁺ ∃r ∈ R : n ∈ B(r).</div>
+
+<h3>18.3 Corrected Difference (<span class="status-proved">PROVED</span>)</h3>
+<p>If r<sub>1</sub> ∈ B(r<sub>2</sub>), then B(r<sub>1</sub>) ⊆ B(r<sub>2</sub>), but the difference B(r<sub>2</sub>) \ B(r<sub>1</sub>) remains, and is not generally ∅.</p>
+
+<h3>18.4 ∅ vs 0 (<span class="status-proved">PROVED</span>)</h3>
+<div class="notebox">
+∅ is the empty set — contains no element.<br>
+0 is the number zero — a numerical value.<br>
+|∅| = 0: the number of elements of the empty set is zero.<br>
+{0} ≠ ∅: the set containing zero is not empty.<br>
+<strong>Foundational note:</strong> In the von Neumann construction of natural numbers, 0 := ∅. Therefore ∅ ≠ 0 is not an absolute statement in all foundations of mathematics.
+</div>
+
+<h3>18.5 Numerical Audit (<span class="status-numerical">NUMERICAL</span>)</h3>
+<p>Full outputs from <code>jst-50rproduct-v950.py</code> (Python 3.13.18, Colab):</p>
+<table>
+<tr><th>Test</th><th>Result</th></tr>
+<tr><td>Three-state search (HIT / CYCLE / UNKNOWN)</td><td>All HIT: 1→0, 2→1, 4→2, 8→3, 27→111, 97→118, 77031→350</td></tr>
+<tr><td>Laminar family at scale (bound=500)</td><td>182 checks, 0 violations — JST-50, not JST-49</td></tr>
+<tr><td>Union characterisation (R = {1,2,3,5,7,11,13})</td><td>Covered 500/500, 0 unknown</td></tr>
+<tr><td>Fiber partition (v ∈ {1,2,3,5,7})</td><td>union_ok=True, disjoint=True for all</td></tr>
+<tr><td>Ancestor transfer (JST-46)</td><td>1460 tests, PASS</td></tr>
+<tr><td>Dyadic transfer (JST-45)</td><td>980 tests, PASS</td></tr>
+<tr><td>Ancestor convergence (JST-47)</td><td>3 confirmed, 1 outside scope</td></tr>
+<tr><td>Reproduction status</td><td><span class="status-proved">ALL PASSED</span></td></tr>
+</table>
+
+<p><strong>Reproduction files:</strong> <code>jst-50rproduct-v950.py</code>, <code>jst-50rproduct-v950.ipynb</code>, Colab: <a href="https://colab.research.google.com/drive/1iHE0xLun5pQZXsiU-RnbRxEqFlA85Yea" target="_blank">colab.research.google.com/drive/1iHE0xLun5pQZXsiU-RnbRxEqFlA85Yea</a></p>
+
+<!-- ============================================================ -->
+<h2 id="s19">19. What Remains Open</h2>
+
+<table>
+<tr><th>#</th><th>Open Question</th><th>Status</th></tr>
+<tr><td>1</td><td>Closed formula for τ<sub>r</sub>(v) for arbitrary v without computing its path</td><td><span class="status-open">OPEN</span></td></tr>
+<tr><td>2</td><td>⋃<sub>d≥0</sub> L<sub>d</sub> = ℕ⁺ (basin completeness)</td><td><span class="status-open">OPEN</span></td></tr>
+<tr><td>3</td><td>∀n ∃k : T<sup>k</sup>(n) = 1 (Collatz conjecture)</td><td><span class="status-open">OPEN</span></td></tr>
+<tr><td>4</td><td>∃h : ℕ⁺ → ℕ total</td><td><span class="status-open">OPEN</span></td></tr>
+<tr><td>5</td><td>Uniqueness of the cycle 1 → 4 → 2 → 1</td><td><span class="status-open">OPEN</span></td></tr>
+<tr><td>6</td><td>Completeness of general basins B(r) = ℕ⁺</td><td><span class="status-open">OPEN</span></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s20">20. Conclusion and the Golden Rule</h2>
+
+<p>This paper establishes eighteen mathematical results, rejects one formula by counterexample, and lists six open questions. The results are classified as follows:</p>
+
+<table>
+<tr><th>Category</th><th>Results</th></tr>
+<tr><td><span class="status-proved">PROVED (algebraic / by induction)</span></td><td>M1, M2, M3, M4, Lemma 1, Lemma 2, Separation Theorem, Theorem 0, Theorem 1, Theorem 2, Theorem 3, Exception Criterion, JST-45, JST-46, JST-48, JST-49, JST-50 (union, difference, ∅ vs 0)</td></tr>
+<tr><td><span class="status-numerical">NUMERICAL (within bounds)</span></td><td>JST-41, JST-42, JST-44, JST-47 (3/4 cases), JST-50 numerical audit (182 checks, 500/500)</td></tr>
+<tr><td><span class="status-false">REJECTED</span></td><td>∀r formula; old physical model</td></tr>
+<tr><td><span class="status-open">OPEN</span></td><td>Collatz; basin completeness; closed formula for τ<sub>r</sub>(v); cycle uniqueness; total h; general B(r) completeness</td></tr>
+</table>
+
+<div class="notebox"><strong>Scope note:</strong> The computational audit of JST-43.1–JST-50 is reproducible within the documented domains. Each mathematical claim retains its own proof status.</div>
+
+<div class="okbox" style="font-size:1.05rem;">
+<strong>The Golden Rule:</strong><br>
+Computation is one thing. Interpretation is another. Proof is a third.<br><br>
+This paper respects the three. No computation was raised to the rank of proof. No proof was reduced to a computation. No interpretation was presented as either.
+</div>
+
+<p>The Collatz conjecture remains open. This work did not need to solve it in order to establish the structural results above — and did not claim to.</p>
+
+<footer>
+  <p><strong>JST — Jabri Structural Theory</strong><br>
+  <em>The Mirror–Tree Structural Framework</em></p>
+  <p>Version v9.5.0 + JST-43.1 — 8 December 2026</p>
+  <p>Eng. Abdulla Mohammed Nasser Al-Jabri — © 2026 All Rights Reserved</p>
+  <p style="margin-top:1rem;color:#888;font-size:.85rem;">
+  Companion reproduction: <code>jst-50rproduct-v950.py</code><br>
+  <a href="https://colab.research.google.com/drive/1iHE0xLun5pQZXsiU-RnbRxEqFlA85Yea" target="_blank">Colab notebook</a>
+  </p>
+</footer>
+
+</body>
+</html>

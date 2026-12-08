@@ -1,0 +1,232 @@
+% JST v9.5.0 + JST-43.1 — المرشح الثاني — العربي
+% TeX Candidate — NOT final deposit
+% Compile with XeLaTeX
+\documentclass[12pt,a4paper]{article}
+\usepackage{polyglossia}
+\setdefaultlanguage{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+
+\newtheorem{theorem}{مبرهنة}
+\newtheorem{lemma}{لمّة}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\Tcut}{\mathcal{T}_{\mathrm{cut}}}
+
+\title{JST --- نظرية الجبري البنيوية\\إطار المرآة والشجرة: تداخل الأحواض وقانون العمق الثنائي}
+\author{م/عبدالله الجبري}
+\date{8 ديسمبر 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\textbf{النسخة:} v9.5.0 + JST-43.1\\
+\textbf{المؤلف الكامل:} م/ عبدالله محمد ناصر الجبري\\
+باحث مستقل --- صنعاء، الجمهورية اليمنية\\
+البريد: jabri62018@gmail.com --- ORCID: 0009-0003-3319-3822\\
+الموقع: jabri-com.vercel.app\\
+\textbf{ملف إعادة الإنتاج:} \texttt{jst-50rproduct-v950.py} --- ALL PASSED\\
+\textbf{الحالة:} TeX Candidate --- ليست نسخة نهائية للإيداع والنشر
+\end{center}
+
+\section{الملخص}
+تقدم هذه الورقة تحليلًا بنيويًا للشجرة العكسية لكولاتز. نؤسس:
+\begin{itemize}
+\item M1: $|P_{\mathrm{full}}(n)|=2 \iff n\equiv 4 \pmod 6$.
+\item M2: $|L_d| \le 2^d$.
+\item M3: $|L_{d+1}|\ge |L_d|$ --- PROVED من M4 و Lemma 2 بالحقن $\varphi(u)=2u$.
+\item M4: الارتفاع يساوي العمق على حوض الوصول $B_1$.
+\item Lemma 1: هوية المرآة على المجال المضبوط.
+\item Lemma 2: $\bigcup_{d\ge 0} L_d = B_1$ --- ببرهان الاتجاهين.
+\item مبرهنة الفصل: $\Tcut = \N^+ \iff$ كولاتز --- تكافؤ، لا ادعاء مستقل.
+\item JST-43.1: $H(r)=\infty$ لكل $r$؛ $\tau_r(2^k v)=k+\tau_r(v)$ للجذر الفردي؛ الصيغة العامة المصححة (C).
+\item JST-45 إلى JST-49: انتقال العضوية، انتقال السلف، تقارب الأسلاف، تقسيم الألياف، العائلة المتداخلة.
+\item JST-50: توصيف الاتحاد، الفرق المصحح، والتمييز بين $\emptyset$ و $0$.
+\end{itemize}
+نفصل من البداية بين $h_1(n):=\tau_1(n)$ و $H(r):=\sup \tau_r(n)$. الصيغة $\tau_r(2^k v)=k+\tau_r(v)$ لكل $r$ \textbf{خاطئة}، مرفوضة بعدّ مثال. حدسية كولاتز \textbf{مفتوحة}.
+
+\section{المقدمة}
+تدرس هذه الورقة الشجرة العكسية للتحويل الكلاسيكي لكولاتز. الكائنات المركزية: الحوض $B(r)$، الطبقة $L_d$، زمن الوصول الأول $\tau_r(v)$، زمن الوصول إلى 1 $h_1(n)$، وعمق الحوض $H(r)$.
+
+\section{التعريفات والترميز}
+\begin{align*}
+T(n) &= n/2 \text{ إذا } n \text{ زوجي}؛ \quad 3n+1 \text{ إذا } n \text{ فردي}.\\
+P_{\mathrm{full}}(n) &= \{2n\} \cup \{(n-1)/3\} \text{ إذا } n\equiv 4 \pmod 6؛ \quad \{2n\} \text{ خلاف ذلك}.\\
+P_{\mathrm{cut}}(n) &= P_{\mathrm{full}}(n)\setminus\{1\} \text{ إذا } n=4؛ \quad P_{\mathrm{full}}(n) \text{ إذا } n\ne 4.\\
+L_0 &= \{1\}؛ \quad L_{d+1} = \left(\bigcup_{u\in L_d} P_{\mathrm{cut}}(u)\right) \setminus \bigcup_{j=0}^{d} L_j.\\
+\Tcut &= \bigcup_{d\ge 0} L_d.\\
+B(r) &= \{n\in\N^+ : \exists j\ge 0,\ T^j(n)=r\}.\\
+\tau_r(v) &= \min\{j\ge 0 : T^j(v)=r\} \text{ إذا } v\in B(r)؛ \text{ غير معرّف خلاف ذلك}.\\
+H(r) &= \sup\{\tau_r(n) : n\in B(r)\}.\\
+h_1(n) &:= \tau_1(n) \text{، معرّف إذا وفقط إذا } n\in B(1).\\
+B_1 &= \{n\in\N^+ : h_1(n) \text{ معرّف}\}.\\
+A(v) &= \{u\in\N^+ : \exists m\ge 0,\ T^m(u)=v\}.
+\end{align*}
+\textbf{تنبيه:} $H(r)$ عمق الحوض كاملاً، وليس زمن وصول عدد واحد. لا نستعمل $H(n)$ للدلالة على زمن وصول $n$ إلى 1.
+
+\section{الشجرة البنيوية}
+\subsection{الشجرة المجردة}
+ثلاثية $(V,E,r)$: كل عقدة قابلة للوصول من $r$؛ كل عقدة غير $r$ لها أب واحد؛ لا دورات؛ مسار وحيد من $r$ إلى كل عقدة.
+\subsection{الشجرة العددية}
+$V\subseteq \N^+$، الحواف معرّفة بـ $P_{\mathrm{cut}}$، الجذر 1.
+\subsection{بنية الشجرة على حوض الوصول --- وليس على كل $\N^+$}
+الشجرة $(\Tcut, E_{P_{\mathrm{cut}}},1)$ هي شجرة جذرية على $B_1$. لا ندّعي أنها شجرة على كل $\N^+$، لأن هذا يتطلب $\Tcut=\N^+$، وهو مكافئ لكولاتز، ومفتوح.
+
+\section{M1 --- توصيف السوابق}
+\begin{theorem}[PROVED]
+$|P_{\mathrm{full}}(n)|=2 \iff n\equiv 4 \pmod 6$، خلاف ذلك $=1$.
+\end{theorem}
+\begin{proof}
+السلف الزوجي $2n$ موجود دائمًا. السلف الفردي موجود iff $n\equiv 4 \pmod 6$.
+\end{proof}
+نتيجة: $|P_{\mathrm{cut}}(n)|=2 \iff n\equiv 4 \pmod 6$ و $n\ne 4$؛ $|P_{\mathrm{cut}}(4)|=1$.
+
+\section{M2 --- حد التفرع}
+\begin{theorem}[PROVED]
+$|L_d| \le 2^d$ لكل $d\ge 0$.
+\end{theorem}
+\begin{proof}
+بالاستقراء على $d$، كل عقدة لها سلفان على الأكثر.
+\end{proof}
+
+\section{M3 --- رتابة المستويات (PROVED من M4 و Lemma 2)}
+\begin{theorem}[PROVED]
+$|L_{d+1}|\ge |L_d|$ لكل $d\ge 0$.
+\end{theorem}
+\begin{proof}
+من Lemma 2: $u\in L_d \iff h_1(u)=d$. وبما أن $T(2u)=u$، فإن $h_1(2u)=d+1$، ومن Lemma 2 مرة أخرى $2u\in L_{d+1}$. والتطبيق $\varphi(u)=2u$ حقني. إذن يوجد تضمين حقني من $L_d$ في $L_{d+1}$.
+\end{proof}
+\textbf{ترتيب الاعتماد:} Lemma 2 أولاً $\to$ M4 $\to$ M3. لا دوران بين تعريف المستوى ونتيجة التكافؤ.
+
+\section{M4 --- الارتفاع يساوي العمق}
+\begin{theorem}[PROVED على $B_1$]
+$h_1(v)=d$ لكل $v\in L_d$.
+\end{theorem}
+\begin{proof}
+بالاستقراء البنيوي. $v\in L_{d+1}$ أبوه $u\in L_d$، و $h_1(u)=d$.
+\end{proof}
+
+\section{JST Lemma 1 --- هوية المرآة}
+\begin{lemma}[PROVED على المجال المضبوط]
+لتكن $f(x)=3x+1$ مع $x$ فردي، $Y=\{y\in 2\N : y\equiv 1 \pmod 3,\ y\ge 4\}$، $g(y)=(y-1)/3$. إذن $g(f(x))=x$ و $f(g(y))=y$.
+\end{lemma}
+
+\section{JST Lemma 2 --- التغطية الدقيقة --- ببرهان الاتجاهين}
+\begin{lemma}[PROVED]
+$n\in L_d \iff h_1(n)=d$، و $\bigcup_{d\ge 0} L_d = B_1$.
+\end{lemma}
+\begin{proof}
+\textbf{الاتجاه الأول:} بالاستقراء على $d$، كل عقدة في $L_d$ تصل إلى 1 في $d$ خطوات ولا قبل.\\
+\textbf{الاتجاه الثاني:} ليكن $h_1(n)=d$. نعكس مسار الوصول الأول $n=v_0\to\cdots\to v_d=1$. لكل $i<d$، $v_i\in P_{\mathrm{full}}(v_{i+1})$. والخطوة المحذوفة الوحيدة $v_i=1$ و $v_{i+1}=4$ مستحيلة لأن 1 لا يظهر إلا في نهاية المسار الأول. إذن $v_i\in P_{\mathrm{cut}}(v_{i+1})$، و $n\in L_d$.
+\end{proof}
+
+\section{مبرهنة الفصل}
+\begin{theorem}[PROVED كتكافؤ]
+$\Tcut = \N^+ \iff \forall n\ \exists k: T^k(n)=1 \iff \exists h: \N^+\to\N$ كليًا.
+\end{theorem}
+هذا تكافؤ، لا يثبت أي طرف.
+
+\section{JST-43.1 --- قانون العمق الثنائي الكوني}
+\subsection{Theorem 0 --- القسمة الحتمية [PROVED]}
+$T^j(2^k v)=2^{k-j}v$ لكل $0\le j\le k$.
+\subsection{Theorem 1 --- عمق الحوض اللانهائي [PROVED]}
+$H(r)=\infty$ لكل $r\in\N^+$. البرهان: $n_k=2^k r$، و $\tau_r(n_k)=k$.
+\subsection{Theorem 2 --- الإزاحة للجذر الفردي [PROVED]}
+إذا $r$ فردي و $v\in B(r)$، فإن $\tau_r(2^k v)=k+\tau_r(v)$.
+\subsection{Theorem 3 --- الصيغة العامة المصححة (C) [PROVED]}
+عرّف $C=\{k-a : 1\le a\le k,\ r=2^a v\}$. ثم:
+\[
+\tau_r(2^k v) = \min\left( C \cup \begin{cases} \{k+\tau_r(v)\}, & v\in B(r),\\ \emptyset, & v\notin B(r). \end{cases} \right).
+\]
+\textbf{مثال ضروري:} $r=8,\ v=1,\ k=3$. لدينا $2^k v=8$ و $\tau_8(8)=0$، لكن $\tau_8(1)$ غير معرّف لأن مسار 1 يدخل الدورة ولا يصل إلى 8. الصيغة المصححة تعطي $C=\{0\}$، إذن $\tau_8(8)=0$.
+\subsection{معيار الاستثناء [PROVED بشرط $v\in B(r)$]}
+إذا $v\in B(r)$، فإن $\tau_r(2^k v)\ne k+\tau_r(v) \iff \exists a: r=2^a v$.
+\subsection{الصيغة المرفوضة [FALSE]}
+$\tau_r(2^k v)=k+\tau_r(v)$ لكل $r$ خاطئة. مثال: $r=2,\ v=1,\ k=1$ تعطي 3، والصواب 0.\\
+\textbf{توثيق:} 210 ثلاثيات معاد إنتاجها (30$\times$7=210) --- مستقلة. 493 ثلاثية --- reported, independent reproduction pending --- لا تُدمج مع 210. exceptions=2 في عينة الاختبار.
+
+\section{JST-45 --- انتقال العضوية الثنائي}
+\begin{theorem}[PROVED]
+$2^k v\in B(r) \iff (\exists a: r=2^a v) \lor (v\in B(r))$.
+\end{theorem}
+
+\section{JST-46 --- انتقال السلف العام}
+\begin{theorem}[PROVED]
+إذا $u\in A(v)$ و $m=\tau_v(u)$ و $J_r(u,v)=\{j: T^j(u)=r\}$، فإن $u\in B(r) \iff J_r(u,v)\ne\emptyset \lor v\in B(r)$.
+\end{theorem}
+
+\section{JST-47 --- لمّة تقارب الأسلاف}
+\begin{lemma}[PROVED]
+مع $T^{m_1}(u_1)=v$ و $T^{m_2}(u_2)=v$، لتكن $w$ أول عقدة مشتركة عند تتبع المسارين من بدايتهما. إذن $P_1[i_1:]=P_2[i_2:]$.
+\end{lemma}
+ملاحظة: 3 حالات مؤكدة، وحالة $u_1=36$ خارج النطاق لأن 36 لا يصل إلى $v=3$.
+
+\section{JST-48 --- تقسيم ألياف الأسلاف}
+\begin{theorem}[PROVED]
+$A(v)\setminus\{v\} = \bigsqcup_{x\in A(v)} M_x$، حيث $M_x=P_{\mathrm{full}}(x)\cap A(v)$.
+\end{theorem}
+
+\section{JST-49 --- العائلة المتداخلة للأحواض}
+\begin{theorem}[PROVED]
+لكل $r_1,r_2$: $B(r_1)\subseteq B(r_2)$ أو العكس أو $B(r_1)\cap B(r_2)=\emptyset$.
+\end{theorem}
+تحقق عددي فقط: 6 أزواج. البرهان لا يعتمد عليها.
+
+\section{JST-50 --- التدقيق الرياضي النهائي}
+\subsection{توصيف الاتحاد [PROVED]}
+$\bigcup_{r\in R} B(r)=\N^+ \iff \forall n\ \exists r: n\in B(r)$.
+\subsection{الفرق المصحح [PROVED]}
+إذا $r_1\in B(r_2)$، فإن $B(r_1)\subseteq B(r_2)$، لكن الفرق يبقى عمومًا.
+\subsection{$\emptyset$ مقابل $0$ [PROVED]}
+$|\emptyset|=0$، $\{0\}\ne\emptyset$، وفي بناء فون نيومان $0:=\emptyset$.
+\subsection{التدقيق العددي [NUMERICAL]}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+الاختبار & النتيجة\\
+\midrule
+البحث ثلاثي الحالات & كلها HIT\\
+العائلة المتداخلة & 182 فحصًا، 0 انتهاكات --- JST-50، وليس JST-49\\
+الاتحاد $R=\{1,2,3,5,7,11,13\}$ & مغطى 500/500\\
+تقسيم الألياف & union\_ok=True، disjoint=True\\
+JST-46 & 1460 اختبارًا\\
+JST-45 & 980 اختبارًا\\
+JST-47 & 3 مؤكدة، 1 خارج النطاق\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{العائلات الأربع --- DERIVATION INCOMPLETE}
+العائلات الأربع ذات البذور $a=40,13,37,61$ تبقى \textbf{DERIVATION INCOMPLETE} كما هي. لا يرفعها محرر TeX إلى PROVED، ولا يحذف التحفظ.
+
+\section{ما بقي مفتوحًا}
+\begin{itemize}
+\item صيغة مغلقة لـ $\tau_r(v)$ --- OPEN.
+\item $\bigcup L_d = \N^+$ --- OPEN.
+\item حدسية كولاتز --- OPEN.
+\item $h$ كليًا --- OPEN.
+\item وحدانية الدورة $1\to 4\to 2\to 1$ --- OPEN.
+\item اكتمال $B(r)=\N^+$ --- OPEN.
+\end{itemize}
+
+\section{الخاتمة والقاعدة الذهبية}
+تثبت الورقة ثماني عشرة نتيجة، وترفض صيغة واحدة، وتدرج ستة أسئلة مفتوحة. التدقيق الحاسوبي قابل لإعادة الإنتاج ضمن المجالات الموثقة.\\
+\textbf{القاعدة الذهبية:} الحساب شيء. والتفسير شيء آخر. والبرهان شيء ثالث.
+
+\section{المراجع والمواد}
+ملف إعادة الإنتاج: \texttt{jst-50rproduct-v950.py}. دفتر Colab: \url{https://colab.research.google.com/drive/1iHE0xLun5pQZXsiU-RnbRxEqFlA85Yea}.\\
+\textbf{سجل التحويل:} تم تحويل HTML إلى TeX دون اختصار أو حذف أقسام. الأشكال تُذكر بأسماء ملفاتها فقط، دون اختراع صور. الفصل بين JST و OE محفوظ.
+
+\begin{center}
+م/ عبدالله محمد ناصر الجبري --- © 2026 جميع الحقوق محفوظة
+\end{center}
+
+\end{document}

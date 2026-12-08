@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="م. عبدالله محمد ناصر الجبري">
+<meta name="date" content="2026-12-08">
+<title>JST v9.5.0 — الورقة العلمية: نظرية المرآة والشجرة</title>
+<style>
+:root{--ink:#20242b;--muted:#5e6875;--gold:#9b762c;--line:#d9dee5;--paper:#fff;--wash:#f5f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;line-height:1.9}
+main{max-width:1040px;margin:32px auto;padding:52px 64px;background:var(--paper);box-shadow:0 8px 34px #17203312}
+header{border-bottom:2px solid var(--gold);padding-bottom:24px;margin-bottom:30px}
+.kicker{color:var(--gold);font-size:.95rem;letter-spacing:.04em}
+h1{font-size:2.15rem;line-height:1.45;margin:.3em 0}
+h2{font-size:1.5rem;margin:2em 0 .55em;border-bottom:1px solid var(--line);padding-bottom:.25em}
+h3{font-size:1.16rem;margin:1.3em 0 .3em}
+p{margin:.55em 0} .meta{color:var(--muted);font-size:.95rem}
+.eq{direction:ltr;text-align:center;font-family:Georgia,serif;background:#f7f7f4;border-right:3px solid var(--gold);padding:12px;margin:14px 0;overflow-wrap:anywhere}
+code,pre{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace}
+pre{background:#f5f6f8;padding:14px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+th{background:#f1f2f4}
+.status{font-weight:bold;color:#765718}
+.note{border-right:3px solid var(--gold);padding:8px 14px;background:#fbfaf6}
+.ltr{direction:ltr;text-align:left;font-family:Georgia,serif}
+footer{border-top:1px solid var(--line);margin-top:42px;padding-top:18px;color:var(--muted);font-size:.9rem}
+@media(max-width:700px){main{margin:0;padding:25px 18px}h1{font-size:1.65rem}}
+@media print{body{background:white}main{box-shadow:none;margin:0;max-width:none;padding:20mm}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">JABRI STRUCTURAL THEORY · JST v9.5.0</div>
+<h1>نظرية المرآة والشجرة: البنية العكسية، مستويات الوصول، وقوانين الإزاحة الثنائية</h1>
+<div class="meta">ورقة بحثية — 8 ديسمبر 2026م — م. عبدالله محمد ناصر الجبري</div>
+<p class="meta">The Mirror-Tree Structural Framework · Non-compressed Collatz map</p>
+</header>
+
+<h2>الملخص</h2>
+<p>تعرض هذه الورقة إطار JST البنيوي للتحويل غير المضغوط
+<span class="ltr">T(n)=n/2</span> عندما يكون <span class="ltr">n</span> زوجياً،
+و<span class="ltr">T(n)=3n+1</span> عندما يكون فردياً. نبني مستويات عكسية انطلاقاً من الجذر
+<span class="ltr">1</span> مع حذف الحافة العكسية التي تمثل دورة
+<span class="ltr">1→4→2→1</span> في الرسم الموجّه. ونثبت التطابق بين مستويات الشجرة المقطوعة وأزمنة الوصول الأول على الحوض
+<span class="ltr">B(1)</span>، ومنه نثبت رتابة أحجام المستويات بتطبيق حقني. كما نثبت قوانين العمق الثنائي ورقائقية الأحواض. وتبقى حدسية كولاتز، أي اكتمال الحوض
+<span class="ltr">B(1)=ℕ⁺</span>، مفتوحة.</p>
+<p><strong>الكلمات المفتاحية:</strong> تحويل كولاتز غير المضغوط؛ الشجرة العكسية؛ حوض الوصول؛ زمن الوصول الأول؛ الإزاحة الثنائية؛ JST.</p>
+
+<h2>1. المقدمة ونطاق العمل</h2>
+<p>السؤال البنيوي هو: كيف ترتبط مستويات الرسم العكسي بزمن الوصول الأمامي إلى الجذر، وكيف يتغير زمن الوصول الأول عند ضرب نقطة البداية بقوة للعدد 2؟ يعتمد العمل على حتمية التحويل فقط. ولا تُنقل نتائج التحويل المضغوط OE إلى هذا الإطار.</p>
+<p>التمييز المنهجي المعتمد هو: الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث. لذلك تُعرض النتائج في فئات مستقلة: برهان تحليلي، نتيجة عددية ضمن مجال اختبار، أو ملاحظة استكشافية.</p>
+
+<h2>2. التعريفات الأساسية</h2>
+<h3>2.1 التحويل الأمامي</h3>
+<div class="eq">T(n) = { n/2, if n is even; 3n+1, if n is odd }, &nbsp; n∈ℕ⁺.</div>
+<p>نكتب <span class="ltr">T<sup>j</sup></span> لتكرار التحويل <span class="ltr">j</span> مرة، مع
+<span class="ltr">T<sup>0</sup>(n)=n</span>.</p>
+<h3>2.2 السوابق الكاملة والمقطوعة</h3>
+<div class="eq">P<sub>full</sub>(n) = {2n} ∪ {(n−1)/3} &nbsp; iff n≡4 (mod 6);<br> P<sub>full</sub>(n) = {2n} &nbsp; otherwise.</div>
+<div class="eq">P<sub>cut</sub>(4)=P<sub>full</sub>(4)\\{1}; &nbsp; P<sub>cut</sub>(n)=P<sub>full</sub>(n) for n≠4.</div>
+<p>الحذف هنا خاص بتمثيل الرسم العكسي لكسر الدورة، ولا يغيّر الدالة الأمامية؛ إذ يظل
+<span class="ltr">T(1)=4</span>.</p>
+<h3>2.3 المستويات</h3>
+<div class="eq">L<sub>0</sub>={1}, &nbsp;
+L<sub>d+1</sub> = (⋃<sub>u∈L<sub>d</sub></sub>P<sub>cut</sub>(u)) \\ (⋃<sub>j=0</sub><sup>d</sup>L<sub>j</sub>), &nbsp;
+𝒯<sub>cut</sub>=⋃<sub>d≥0</sub>L<sub>d</sub>.</div>
+<h3>2.4 الحوض وزمن الوصول الأول</h3>
+<div class="eq">B(r)={n∈ℕ⁺ : ∃j≥0, T<sup>j</sup>(n)=r}.</div>
+<p>لكل <span class="ltr">v∈B(r)</span> نعرّف</p>
+<div class="eq">τ<sub>r</sub>(v)=min{j≥0 : T<sup>j</sup>(v)=r}.</div>
+<p>إذا كان <span class="ltr">v∉B(r)</span> فإن <span class="ltr">τ<sub>r</sub>(v)</span> غير معرّف.</p>
+<h3>2.5 عمق الحوض</h3>
+<div class="eq">h(r)=sup{τ<sub>r</sub>(n):n∈B(r)},</div>
+<p>مع السماح بالقيمة <span class="ltr">∞</span> عندما تكون مجموعة الأزمنة غير محدودة من الأعلى. ونميز هذا عن
+<span class="ltr">h₁(n)=τ₁(n)</span>، وهو زمن وصول العدد n إلى 1.</p>
+
+<h2>3. السوابق وبنية المستويات</h2>
+<h3>3.1 توصيف عدد السوابق (M1)</h3>
+<p><span class="status">مبرهنة — مثبتة.</span> لكل عدد صحيح موجب <span class="ltr">n</span>:</p>
+<div class="eq">|P<sub>full</sub>(n)|=2 ⇔ n≡4 (mod 6); &nbsp; وإلا |P<sub>full</sub>(n)|=1.</div>
+<p>فالسابقة الزوجية <span class="ltr">2n</span> موجودة دائماً. أما السابقة الفردية فهي
+<span class="ltr">(n−1)/3</span>، وتكون صحيحة وموجبة وفردية بالضبط عندما
+<span class="ltr">n≡4 (mod 6)</span>.</p>
+<h3>3.2 حد التفرع (M2)</h3>
+<p><span class="status">مبرهنة — مثبتة.</span> بما أن لكل عقدة سلفين على الأكثر، ينتج بالاستقراء:</p>
+<div class="eq">|L<sub>d</sub>| ≤ 2<sup>d</sup>, &nbsp; d≥0.</div>
+<h3>3.3 رتابة المستويات (M3)</h3>
+<p><span class="status">الحالة: PROVED.</span> لكل <span class="ltr">d≥0</span>:</p>
+<div class="eq">|L<sub>d+1</sub>| ≥ |L<sub>d</sub>|.</div>
+<p><strong>البرهان.</strong> من نتيجة M4 في القسم 3.4، إذا كان
+<span class="ltr">u∈L<sub>d</sub></span> فإن <span class="ltr">h₁(u)=d</span>. وبما أن
+<span class="ltr">T(2u)=u</span>، فإن المسار من <span class="ltr">2u</span> يصل إلى 1 لأول مرة بعد مسار
+<span class="ltr">u</span> بخطوة واحدة، أي
+<span class="ltr">h₁(2u)=d+1</span>. ومن M4 ينتج
+<span class="ltr">2u∈L<sub>d+1</sub></span>. والتطبيق
+<span class="ltr">φ(u)=2u</span> حقني؛ فإذا <span class="ltr">2u₁=2u₂</span> لزم
+<span class="ltr">u₁=u₂</span>. إذن يوجد تضمين حقني من
+<span class="ltr">L<sub>d</sub></span> في <span class="ltr">L<sub>d+1</sub></span>، فتثبت المتباينة. هذا برهان تحليلي وليس استنتاجاً عددياً.</p>
+<h3>3.4 التطابق بين المستويات وزمن الوصول على حوض الجذر</h3>
+<p>نعرّف <span class="ltr">B(1)</span> وزمن الوصول الأول
+<span class="ltr">h₁(n)=τ₁(n)</span> عليه. وفق بناء المستويات العكسية المقطوعة، فإن كل عقدة في
+<span class="ltr">L<sub>d</sub></span> تصل إلى 1 في <span class="ltr">d</span> خطوات، ولا تصل إليه في عدد أقل؛ والعكس صحيح لكل عنصر من
+<span class="ltr">B(1)</span> بعكس مسار وصوله الأول. وعليه:</p>
+<div class="eq">n∈L<sub>d</sub> ⇔ h₁(n)=d, &nbsp; n∈B(1),</div>
+<div class="eq">𝒯<sub>cut</sub>=B(1).</div>
+<p>الاتجاه الأول يتبع من بناء الشجرة مع حذف تكرار العقدة في المستويات السابقة؛ والاتجاه العكسي يتبع من عكس المسار الأمامي حتى أول وصول إلى 1. لا يستخدم هذا المسار الحافة العكسية المحذوفة 4←1، لأن المسار الأمامي يتوقف عند أول وصول إلى 1. هذه مساواة على الحوض، ولا تستلزم أن يكون الحوض جميع الأعداد الموجبة.</p>
+
+<h2>4. هوية المرآة والتكافؤ البنيوي</h2>
+<h3>4.1 هوية المرآة</h3>
+<p>على المجالين <span class="ltr">x∈{1,3,5,…}</span> و
+<span class="ltr">Y={y∈2ℕ : y≡1 (mod 3), y≥4}</span>، نعرّف
+<span class="ltr">f(x)=3x+1</span> و<span class="ltr">g(y)=(y−1)/3</span>. عندئذ:</p>
+<div class="eq">g(f(x))=x, &nbsp; f(g(y))=y.</div>
+<p>فالتحويلان متعاكسان بين الأعداد الصحيحة الموجبة الفردية ومجموعة الصور الزوجية المحددة أعلاه. هذه هوية جبرية على مجال مضبوط، ولا تعطي بمفردها اكتمال الحوض أو اكتمال بنية الشجرة.</p>
+<h3>4.2 مبرهنة الفصل</h3>
+<p>من تعريف المستويات ونتيجة التغطية الدقيقة على الحوض:</p>
+<div class="eq">𝒯<sub>cut</sub>=ℕ⁺ ⇔ (∀n∈ℕ⁺)(∃k≥0) T<sup>k</sup>(n)=1.</div>
+<p>هذا تكافؤ بين صيغ، وليس إثباتاً لأي طرف منهما.</p>
+
+<h2>5. قانون العمق الثنائي العام — JST-43.1</h2>
+<h3>5.1 القسمة الحتمية</h3>
+<p><strong>مبرهنة 0.</strong> لكل <span class="ltr">v≥1</span> و<span class="ltr">k≥0</span> ولكل
+<span class="ltr">0≤j≤k</span>:</p>
+<div class="eq">T<sup>j</sup>(2<sup>k</sup>v)=2<sup>k−j</sup>v.</div>
+<p>البرهان بالاستقراء على <span class="ltr">j</span>: عند كل خطوة قبل
+<span class="ltr">k</span> يبقى العدد زوجياً، فتطبق قاعدة القسمة على 2.</p>
+<h3>5.2 لا نهائية عمق كل حوض</h3>
+<p><strong>مبرهنة 1.</strong> لكل <span class="ltr">r∈ℕ⁺</span>:</p>
+<div class="eq">h(r)=∞.</div>
+<p>خذ <span class="ltr">n<sub>k</sub>=2<sup>k</sup>r</span>. من المبرهنة 0 يصل
+<span class="ltr">n<sub>k</sub></span> إلى <span class="ltr">r</span> بعد
+<span class="ltr">k</span> خطوات. ولكل <span class="ltr">j&lt;k</span> تكون
+<span class="ltr">T<sup>j</sup>(n<sub>k</sub>)=2<sup>k−j</sup>r≠r</span>، لذا
+<span class="ltr">τ<sub>r</sub>(n<sub>k</sub>)=k</span>. وبما أن هذه الأزمنة غير محدودة، يكون
+<span class="ltr">h(r)=∞</span>. لا يتطلب البرهان أن يصل كل عدد إلى 1.</p>
+<h3>5.3 قانون الإزاحة للجذر الفردي</h3>
+<p><strong>مبرهنة 2.</strong> إذا كان <span class="ltr">r</span> فردياً و
+<span class="ltr">v∈B(r)</span>، فلكل <span class="ltr">k≥0</span>:</p>
+<div class="eq">τ<sub>r</sub>(2<sup>k</sup>v)=k+τ<sub>r</sub>(v).</div>
+<p>لأن أول <span class="ltr">k</span> صور متعاقبة زوجية، فلا يمكن أن تساوي الجذر الفردي؛ وبعد هذه الخطوات يبدأ المسار من
+<span class="ltr">v</span>، ولا يصل إلى <span class="ltr">r</span> قبل زمنه الأول
+<span class="ltr">τ<sub>r</sub>(v)</span>.</p>
+<h3>5.4 الصيغة العامة لأي جذر</h3>
+<p><strong>مبرهنة 3.</strong> إذا كان <span class="ltr">v∈B(r)</span> و
+<span class="ltr">k≥0</span>، فإن</p>
+<div class="eq">τ<sub>r</sub>(2<sup>k</sup>v)=min({k+τ<sub>r</sub>(v)} ∪ {k−a : 1≤a≤k, r=2<sup>a</sup>v}).</div>
+<p>إذا لم يوجد <span class="ltr">a</span> يحقق الشرط الثاني، تختزل الصيغة إلى
+<span class="ltr">k+τ<sub>r</sub>(v)</span>. وإذا وجد، فإن مسار القسمة الأولية يزور
+<span class="ltr">r</span> عند الخطوة <span class="ltr">k−a</span>، وهي أول زيارة على هذا المقطع. وتكون حالة الجذر الفردي نتيجة مباشرة لغياب الاستثناء.</p>
+<p>وعليه فإن الصيغة غير المشروطة
+<span class="ltr">τ<sub>r</sub>(2<sup>k</sup>v)=k+τ<sub>r</sub>(v)</span> لكل الجذور خاطئة؛ والاستثناء يحدث بالضبط عندما يكون
+<span class="ltr">r=2<sup>a</sup>v</span> لبعض <span class="ltr">1≤a≤k</span>.</p>
+<h3>5.5 الصيغة الموحدة عندما k=1</h3>
+<div class="eq">τ<sub>r</sub>(2v)=0 if r=2v;<br>
+τ<sub>r</sub>(2v)=1+τ<sub>r</sub>(v) if r≠2v, v∈B(r), and v is odd.</div>
+<p>شرط فردية <span class="ltr">v</span> لازم في الصيغة الثانية المختصرة؛ فلا تُعرض على أنها صيغة عامة لكل v زوجي أو فردي.</p>
+
+<h2>6. النتائج العددية والتدقيق التنفيذي</h2>
+<p>تسجل مواد الإصدار النتائج التالية. وهي نتائج تنفيذية ضمن المجالات التي استُخدمت في الدفتر، وليست بديلاً عن البراهين التحليلية:</p>
+<table>
+<thead><tr><th>المرحلة</th><th>النتيجة العددية المصححة</th><th>التفسير</th></tr></thead>
+<tbody>
+<tr><td>JST-43-D</td><td>210 ثلاثيات (30×7)</td><td>تجربة مستقلة، لا تدمج مع JST-43.1</td></tr>
+<tr><td>JST-43.1</td><td>493 ثلاثية، 0 عدم تطابق</td><td>تجربة مستقلة للتحقق من الصيغ</td></tr>
+<tr><td>JST-45</td><td>980 اختباراً</td><td>اختبارات نقل ثنائي</td></tr>
+<tr><td>JST-46</td><td>1,460 اختباراً</td><td>اختبارات النقل العام على الأسلاف</td></tr>
+<tr><td>JST-49</td><td>6 أزواج موثقة</td><td>تحقق عددي فقط؛ البرهان العام للرقائقية في القسم 7</td></tr>
+<tr><td>JST-50</td><td>182 فحصاً، 0 مخالفات؛ تغطية 500/500</td><td>ضمن الجذور والكون المحددين في سجل الاختبار فقط</td></tr>
+</tbody></table>
+<p class="note">لا تُنسب أرقام 182 إلى JST-49؛ فهي تخص JST-50. كما لا تُدمج 210 ثلاثيات JST-43-D مع 493 ثلاثية JST-43.1. لم تُرفق هنا الشيفرة الكاملة ولا سجل التشغيل الخام؛ لذا ينبغي إرفاقهما للتحقق المستقل عند التقديم للتحكيم.</p>
+
+<h2>7. رقائقية عائلات الأحواض — JST-49</h2>
+<p><strong>مبرهنة.</strong> لكل عددين موجبين <span class="ltr">r₁,r₂</span>، إما أن
+<span class="ltr">B(r₁)∩B(r₂)=∅</span>، أو أن أحد الحوضين يحتوي الآخر.</p>
+<p><strong>البرهان.</strong> افترض وجود
+<span class="ltr">x∈B(r₁)∩B(r₂)</span>. إذن توجد أعداد صحيحة غير سالبة
+<span class="ltr">i,j</span> بحيث
+<span class="ltr">T<sup>i</sup>(x)=r₁</span> و
+<span class="ltr">T<sup>j</sup>(x)=r₂</span>. إذا كان
+<span class="ltr">i≤j</span>، فإن
+<span class="ltr">T<sup>j−i</sup>(r₁)=r₂</span>، أي
+<span class="ltr">r₁∈B(r₂)</span>. ولكل
+<span class="ltr">y∈B(r₁)</span> يصل مساره إلى r₁ ثم، بحتمية T، يتابع إلى r₂؛ ومن ثم
+<span class="ltr">y∈B(r₂)</span>، وبالتالي
+<span class="ltr">B(r₁)⊆B(r₂)</span>. وإذا كان j≤i انعكس الاحتواء. إذن العائلة رقائقية. هذا برهان تحليلي عام لا يعتمد على عدد الأزواج المختبرة.</p>
+<p>الأزواج الستة المسجلة في JST-49 هي تحقق عددي مستقل فقط:
+<span class="ltr">(1,2), (1,3), (2,3), (3,5), (5,7), (7,11)</span>.</p>
+
+<h2>8. نتائج استكشافية منفصلة</h2>
+<p>تتضمن مواد JST مقارنات أفقية بين عقد في المستوى نفسه، وتقسيماً بنيوياً للحواف وفق تغير نوع العقدة (ورقة/مسار/تفرع)، ومتجه محور
+<span class="ltr">H(v)=(C<sub>in</sub>,C<sub>out</sub>,deg⁻,deg⁺)</span>. كما تتضمن تصنيفات للمحاور ونموذجاً ضوئياً مقترحاً. هذه المواد تصنف هنا على أنها تدقيقات بنيوية على عينات أو مقترحات نظرية، ولا تُستخدم في اشتقاق مبرهنات العمق الثنائي.</p>
+<p>في النموذج الضوئي المقترح، الصيغة المقدمة هي
+<span class="ltr">Q(d)=N₀η<sup>d</sup></span>. تفسيرها مشروط بتعريف
+<span class="ltr">N₀</span> كعدد ابتدائي ثابت وكفاءة نقل
+<span class="ltr">η</span>؛ ولا تمثل الصيغة برهاناً رياضياً على خاصية في التحويل.</p>
+
+<h2>9. حدود النتائج والمسائل المفتوحة</h2>
+<ul>
+<li>لم يثبت أن <span class="ltr">B(1)=ℕ⁺</span>، أي لم يثبت وصول كل عدد موجب إلى 1.</li>
+<li>لم يثبت أن <span class="ltr">𝒯<sub>cut</sub>=ℕ⁺</span>؛ وهو مكافئ لمسألة كولاتز.</li>
+<li>رتابة المستويات M3 مثبتة بالحقن <span class="ltr">u↦2u</span>، وليست SUSPENDED.</li>
+<li>لا توجد هنا صيغة مغلقة عامة لـ <span class="ltr">τ<sub>r</sub>(v)</span> دون تتبع المسار.</li>
+<li>لم تُحسب نهاية كثافة المستويات أو الأحواض.</li>
+<li>تقسيم الألياف بحسب نقطة الالتقاء الأولى (LCA) مؤجل إلى JST-51.</li>
+<li>إثبات حصرية الدورة <span class="ltr">1→4→2→1</span> بين جميع الدورات الممكنة مسألة مستقلة غير محسومة في هذا العمل.</li>
+</ul>
+
+<h2>10. حالة الادعاءات</h2>
+<table>
+<thead><tr><th>الادعاء</th><th>الحالة</th></tr></thead>
+<tbody>
+<tr><td>توصيف السوابق M1 وحد التفرع M2</td><td class="status">PROVED</td></tr>
+<tr><td>رتابة المستويات M3</td><td class="status">PROVED — برهان حقني</td></tr>
+<tr><td>تطابق العمق وزمن الوصول على B(1) — M4</td><td class="status">PROVED على الحوض</td></tr>
+<tr><td>هوية المرآة على المجال المحدد</td><td class="status">PROVED جبرياً</td></tr>
+<tr><td>التغطية الدقيقة 𝒯cut=B(1)</td><td class="status">PROVED</td></tr>
+<tr><td>مبرهنة الفصل</td><td class="status">PROVED كتكافؤ</td></tr>
+<tr><td>مبرهنات JST-43.1 (0–3)</td><td class="status">PROVED تحليلياً</td></tr>
+<tr><td>رقائقية الأحواض</td><td class="status">PROVED تحليلياً</td></tr>
+<tr><td>اكتمال الحوض B(1)=ℕ⁺</td><td class="status">OPEN</td></tr>
+<tr><td>تقسيم LCA للألياف</td><td class="status">OPEN — JST-51</td></tr>
+</tbody></table>
+
+<h2>11. الخاتمة</h2>
+<p>تقدم JST v9.5.0 توصيفاً عكسياً للمستويات المرتبطة بحوض الوصول إلى 1، وتثبت قوانين الإزاحة الثنائية لزمن الوصول الأول، بما فيها الصيغة العامة التي تفصل حالة الجذر الزوجي الاستثنائية عن الحالة الفردية. كما تثبت رتابة أحجام المستويات ورقائقية الأحواض. ولا تثبت هذه النتائج اكتمال حوض 1؛ وتظل حدسية كولاتز مفتوحة.</p>
+
+<h2>المراجع والمواد القابلة لإعادة الإنتاج</h2>
+<ol>
+<li>Jabri, A. M. N. (2026). <em>JST — Jabri Structural Theory, v9.5.0</em>. مواد الإصدار والصفحتان العربية والإنجليزية.</li>
+<li>دفتر التحقق: <a href="https://colab.research.google.com/drive/1n_1ATQaZtE1TlEXPjGQQfOKU4lEw_lps">JST v9.5.0 — Colab notebook</a>.</li>
+<li>المستودع: <a href="https://github.com/Jabri-web/Jabri_Checkout">Jabri-web/Jabri_Checkout</a>.</li>
+</ol>
+<p class="note">قبل إرسال نسخة نهائية إلى مجلة، أرفق الملفات المصدرية الفعلية للدفتر والأكواد وسجلات المخرجات، وثبّت أرقام الإصدار والروابط النهائية. لا تدعي هذه المراجعة إعادة تشغيل الدفتر؛ بل صححت الصياغة والتصنيف وفق السجلات المقدمة.</p>
+
+<footer>
+<strong>JST — Jabri Structural Theory</strong><br>
+م. عبدالله محمد ناصر الجبري · صنعاء، اليمن · 8 ديسمبر 2026م<br>
+«الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.»
+</footer>
+</main>
+</body>
+</html>
