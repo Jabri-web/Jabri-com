@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.08]{Noto Naskh Arabic}
+\newfontfamily\arabicfonttt[Script=Arabic]{Noto Sans Arabic}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\title{JST-70 — الجزء 4: النتائج الرياضية مجمّدة\\Paper 970 — V9.7.0}
+\author{م. عبدالله محمد ناصر الجبري\\Eng. Abdulla Mohammed Nasser Al-Jabri\\ORCID: 0009-0003-3319-3822}
+\date{9 ديسمبر 2026}
+\begin{document}
+\section*{JST-70 — Jabri Structural Theory}
+\textbf{الجزء 4 — النتائج الرياضية مجمّدة}\par
+\textbf{المؤلف:} م. عبدالله محمد ناصر الجبري — Eng. Abdulla Mohammed Nasser Al-Jabri\par
+\textbf{التاريخ:} 9 ديسمبر 2026\par
+\textbf{الإصدار:} V9.7.0 — Paper 970\par
+\textbf{ORCID:} 0009-0003-3319-3822\par
+\textbf{Email:} jabri62018@gmail.com\par
+\textbf{Website:} https://jabri-com.vercel.app/\par
+Structural Probability on the Rooted Collatz Tree.\par
+\textit{وصف Structural Probability on the Rooted Collatz Tree وصف عام للمشروع، وليس اسماً سابقاً مثبتاً للنظرية.}
+\medskip
+\section{1. المشكلة | Problem}
+هل الطبقات المبنية بـ BFS من الجذر 1 باستخدام P\_cut مطابقة للطبقات المستعملة في M3؟ وهل الحقنية المطلوبة في M3 هي حقنية T أم حقنية تطبيق آخر؟ وهل أحجام الطبقات لا تتقلص؟
+\par
+
+الصياغة المسترجعة من JST v9.5.0 لـ M3 هي رتابة الأحجام: |L\_\{d+1\}| ≥ |L\_d|.
+\par
+
+\section{2. التعريفات المثبتة | Definitions}
+التحويل الأمامي: ψ(u)=T(u)، حيث T(n)=n/2 إذا كان n زوجياً، وT(n)=3n+1 إذا كان فردياً. T ليست حقنية.
+\par
+
+تطبيق M3: φ\_M3(u)=2u — حقني على ℕ⁺. وهو مختلف تماماً عن ψ.
+\par
+
+الطبقات — تعريف BFS الرسمي:\\ L₀=\{1\}\\ L\_\{d+1\}=(⋃\_\{y∈L\_d\} P\_cut(y)) \textbackslash{} (⋃\_\{j=0..d\} L\_j)\\ h(u)=d ⇔ u∈L\_d، وهي معرّفة على اتحاد الطبقات المبنية. تعريف h على الشجرة كلها يتطلب إثبات الاكتمال، وهو OPEN.
+\par
+
+السوابق:\\ P\_full(n)=\{2n\}∪\{(n−1)/3\} إذا كان n≡4 (mod 6)، وP\_full(n)=\{2n\} في غير ذلك.\\ P\_cut(4)=P\_full(4)\textbackslash{}\{1\}، وP\_cut(n)=P\_full(n) إذا n≠4.\\ وعلى مجموعة A: P\_cut(A)=⋃\_\{n∈A\}P\_cut(n). وكل حافة محذوفة بسبب seen تُسجَّل ولا تُحذف بصمت.
+\par
+
+زمن الوصول:\\ τ(u)=min\{k≥0:T\textasciicircum{}k(u)=1\} إذا وُجد هذا العدد، وإلا فـτ(u) غير منتهية. هذا هو زمن الوصول من u إلى 1، لا مسافة من 1 إلى u. الصيغة القديمة tau(1,u) في خلايا الكود تُقرأ بهذا المعنى فقط، ولا تُجمّد كرمز.
+\par
+
+حدّ الكود: أي حدّ عددي في الكود (10000 أو 100000) هو أمان محاكاة فقط، وليس تعريفاً لـτ. إرجاع None يعني انقطاع البحث، لا برهاناً على عدم الوصول. البرهان الرياضي يستخدم τ الرياضية بلا حد.
+\par
+
+\section{3. الفرضيات | Hypotheses}
+H1 (حقنية φ): φ\_M3(u)=2u حقني على ℕ⁺.\\ H2 (بنية P\_cut): P\_cut يحذف 1 من P\_full(4) لكسر الحلقة 1→4→2→1.
+\par
+
+\section{4. النظريات | Theorems}
+\subsection*{4.1 لمّة زمن الوصول المنتهي على الطبقات المبنية}
+لكل d≥0 ولكل u∈L\_d، τ(u)=d منتهية.\\ البرهان بالاستقراء: عند d=0 لدينا L₀=\{1\} وτ(1)=0. وإذا كان u∈L\_\{d+1\}، فهناك y∈L\_d بحيث u∈P\_cut(y)، ومن ثم T(u)=y. وبفرض الاستقراء τ(y)=d، فينتج τ(u)=d+1. هذه نتيجة مشتقة من تعريف BFS وليست فرضية.
+\par
+
+\subsection*{4.2 JST-63 — لمّة الأب والانتقال والحقنية}
+كل u∈L\_\{d+1\} له أب T(u)∈L\_d؛ لأن u أُدرج في P\_cut(y) لبعض y∈L\_d، ولكل عنصر من P\_cut(y) تكون صورته الأمامية y.
+\par
+
+إذا u∈L\_d، فإن 2u∈L\_\{d+1\}: لدينا 2u∈P\_cut(u)، وT(2u)=u. ولا يمكن أن يكون 2u في طبقة سابقة، لأن ذلك يقتضي أن يكون أبوه u في طبقة أسبق، خلاف انفصال طبقات BFS. وحالة الطبقة صفر مستحيلة لأن 2u≠1.
+\par
+
+والتطبيق φ(u)=2u حقني، إذ 2a=2b يستلزم a=b. الفحص العددي: انتقال 47/47، وأزواج مخالفة 0. ضمن D\_MAX=12، ظهر 37 انتقالاً داخل الطبقات المبنية، و10 انتقالات إلى L₁₃ غير المبنية.
+\par
+
+\subsection*{4.3 JST-65 — لمّة العكس وهوية الطبقات}
+لكل u≠1: u∈P\_cut(T(u)).\\ إذا كان u زوجياً، فإن u=2T(u). وإذا كان u فردياً وغير 1، فإن T(u)≡4 (mod 6)، وu=(T(u)−1)/3، كما أن T(u)≠4 لأن T(u)=4 في الحالة الفردية يستلزم u=1؛ لذلك لا يحذفه P\_cut.
+\par
+
+الاستثناء ضروري: T(1)=4، لكن 1∉P\_cut(4)=\{8\}. و1 هو الجذر في L₀.
+\par
+
+هوية الطبقات: L\_d\textasciicircum{}BFS=\{u∈ℕ⁺:τ(u)=d\} لكل d، على العناصر ذات زمن الوصول المنتهي. هذه الهوية لا تثبت اكتمال الشجرة ولا أن كل عدد يصل إلى 1.
+\par
+
+\subsection*{4.4 JST-66/67 — رتابة M3 وفق التعريفات المعتمدة}
+كل طبقة L\_d منتهية، لأن لكل عقدة في الطبقة السابقة على الأكثر فرعان. ولدينا |L₀|=1 و|L\_\{d+1\}|≤2|L\_d|.
+\par
+
+من الانتقال، φ(L\_d)⊆L\_\{d+1\}. وبما أن φ حقني، فهي تقيم تقابلاً واحداً لواحد من L\_d إلى صورتها داخل L\_\{d+1\}. ولأن المجموعتين منتهيتان، ينتج |L\_\{d+1\}|≥|L\_d|.
+\par
+
+برهان JST-67 التحليلي يصوغ ذلك عبر D1a (اختلاف τ يمنع تداخل الطبقات)، وD1b (τ دالة وحيدة على الأعداد التي تصل إلى 1)، وD2 (2u∈P\_cut(u))، وD3 (τ(2u)=d+1 والانتقال إلى الطبقة التالية)، وD4 (حقنية φ)، فتنتج M3.
+\par
+
+الأحجام العددية حتى d=12: 1،1،1،1،1،2،2،4،4،6،6،8،10. هذه لا تثبت نمواً صارماً ولا نمواً غير محدوداً.
+\par
+
+التصنيف: رتابة M3 وفق التعريفات المعتمدة — PROVED. المطابقة الكاملة مع النص الأصلي لـ M3 — OPEN.
+\par
+
+\subsection*{4.5 JST-68 — BFS=TAU هوية بنيوية}
+الاتجاه BFS→τ: إذا u∈L\_\{d+1\}، فهناك y∈L\_d بحيث T(u)=y. وبالاستقراء τ(y)=d، فينتج τ(u)=d+1.
+\par
+
+الاتجاه τ→BFS: إذا τ(u)=d≥1، فإن τ(T(u))=d−1. وبالاستقراء T(u)∈L\_\{d−1\}. ولمّة العكس تعطي u∈P\_cut(T(u))، ومن ثم يدخل u في L\_d؛ ولا يكون في طبقة أسبق لأن τ(u)=d.
+\par
+
+الفحص التوضيحي: Forward bad=0، وReverse bad=0 حتى 20000. البرهان بنيوي، والفحص توضيحي فقط.
+\par
+
+إذا كانت صياغة M3 الأصلية مبنية على BFS، فإن JST-68 يربطها بالصياغة عبر τ؛ وإذا كانت مبنية على τ، فيُطبّق برهان JST-67 مباشرة. تظل المطابقة الدقيقة مع النص الأصلي الكامل OPEN.
+\par
+
+\section{5. الاشتقاق | Derivation}
+اشتقاق M3 عبر JST-66: من لمّة زمن الوصول، u∈L\_d ⇒ τ(u)=d. ومن JST-63، φ(L\_d)⊆L\_\{d+1\}. وφ حقني. إذن |L\_\{d+1\}|≥|L\_d|.
+\par
+
+اشتقاق M3 عبر JST-67: من D1a وD1b الطبقات منفصلة ومحددة. ومن D2، 2u∈P\_cut(u). ومن D3، τ(2u)=d+1. ومن D4، φ حقني. إذن M3.
+\par
+
+اشتقاق BFS=TAU: من JST-65 (لمّة العكس) وJST-63 (الانتقال) وJST-68 (الاتجاهان)، نحصل على الهوية البنيوية على العناصر ذات τ منتهٍ.
+\par
+
+\section{6. البرهان | Proof}
+النظرية (M3 وفق التعريفات المعتمدة): لكل d≥0، |L\_\{d+1\}|≥|L\_d| ضمن التعريفات المعتمدة.\\ البرهان: التطبيق φ(u)=2u يرسل L\_d إلى L\_\{d+1\}، وهو حقني. إذن توجد حقنية من L\_d إلى L\_\{d+1\}. والطبقتان منتهيتان، فينتج عدم تناقص الحجم. ∎
+\par
+
+النظرية (BFS=TAU): L\_d\textasciicircum{}BFS=\{u∈ℕ⁺:τ(u)=d\} على العناصر ذات τ منتهٍ.\\ البرهان: الاتجاهان BFS→τ وτ→BFS في JST-68. ∎
+\par
+
+النظرية (لمّة العكس): لكل u≠1، u∈P\_cut(T(u)).\\ البرهان: الحالة الزوجية والحالة الفردية كما في JST-65، مع استثناء الجذر. ∎
+\par
+
+حدود البرهان: اكتمال V=ℕ⁺ — OPEN. الاستقلال الكامل عبر P\_T — OPEN. المطابقة مع النص الأصلي الكامل لـ M3 — OPEN.
+\par
+
+\section{7. الأكواد | Code}
+\begin{verbatim}
+الكود الكامل المشار إليه للسلسلة JST-61 إلى JST-70 متاح في المستودع Jabri_Checkout. الاختبارات الأساسية الموثقة في هذه الورقة:
+
+# JST-69-v2: corrected root exception
+assert T(1) == 4
+assert 1 not in P_cut(T(1))
+assert P_cut(4) == {8}
+
+# JST-66: injectivity of phi(u)=2u
+for a in L_d:
+    for b in L_d:
+        if 2*a == 2*b:
+            assert a == b
+
+# JST-66: image lies in the next layer
+for u in L_d:
+    assert 2*u in L_d_plus_1
+
+# JST-68: BFS -> TAU
+for u in L_d:
+    assert tau(u) == d
+
+# JST-68: TAU -> BFS (separate test)
+for u in range(1, BOUND):
+    if tau(u) is not None:
+        assert u in layers[tau(u)]
+
+# Reverse Lemma test, excluding the root
+for u in range(2, BOUND):
+    assert u in P_cut(T(u))
+
+تنبيه: هذه مقتطفات اختبارات وليست بديلاً عن البرهان الرياضي. كما أن BOUND حدّ تنفيذي فقط.
+\end{verbatim}
+
+\section{8. النتائج | Results}
+M3 Monotonicity under the Adopted Definitions: PROVED (JST-66/67).\\ المطابقة مع النص الأصلي الكامل لـ M3: OPEN.\\ BFS=TAU: PROVED (JST-68)، على العناصر ذات τ منتهٍ.\\ Reverse Lemma: PROVED (JST-65)، لكل u≠1.\\ D≤12: 47 عقدة، تكرار 0، مخالفات 0 — NUMERICAL.\\ اكتمال الشجرة واستقلال P\_T: OPEN.
+\par
+
+\section{9. الجداول | Tables}
+جدول أحجام الطبقات حتى D=12:\\ d:       0  1  2  3  4  5  6  7  8  9  10 11 12\\ |L\_d|:   1  1  1  1  1  2  2  4  4  6   6  8 10
+\par
+
+مجموع العقد = 47. والمتتالية غير متناقصة: 1≤1≤1≤1≤1≤2≤2≤4≤4≤6≤6≤8≤10.
+\par
+
+\section{10. الرسم | Plots}
+مخططان مقترحان للتوليد من الكود، ولم يُدرجا كملفين في هذه الحزمة:\\ layers\_vs\_d.pdf — |L\_d| مقابل d حتى D=40.\\ phi\_image.pdf — صورة φ(L\_d) داخل L\_\{d+1\}.
+\par
+
+\section{11. الأسئلة المتوقعة | Expected Questions}
+هل M3 تحل حدسية كولاتز؟ لا. تثبت رتابة أحجام الطبقات فقط ضمن التعريفات المعتمدة، والاكتمال OPEN.
+\par
+
+لماذا φ وليس T؟ لأن T غير حقنية، بينما φ(u)=2u حقني ويحقق الاحتواء المطلوب في الطبقة التالية.
+\par
+
+هل BFS=TAU هوية مبرهنة؟ نعم، بنيوياً على العناصر ذات τ منتهٍ، وليس على كل ℕ⁺.
+\par
+
+لماذا استثناء 1 في لمّة العكس؟ لأن P\_cut(4)=\{8\} يحذف 1، وT(1)=4. وهذا يحافظ على الجذر دون إدخاله في طبقة لاحقة.
+\par
+
+هل تطابق M3 الأصلية؟ ما زال ذلك OPEN إلى حين مقابلة النص الأصلي الكامل لـ v9.5.0.
+\par
+
+\section{12. الخلاصة | Summary}
+M3 Monotonicity under the Adopted Definitions — PROVED (JST-66/67).\\ المطابقة مع النص الأصلي الكامل لـ M3 — OPEN.\\ BFS=TAU — PROVED (JST-68) على العناصر ذات τ منتهٍ.\\ Reverse Lemma — PROVED (JST-65) مع استثناء الجذر.\\ لمّة زمن الوصول المنتهي — PROVED بالاستقراء.\\ D≤12 — NUMERICAL: 47 عقدة، و0 مخالفة.\\ اكتمال الشجرة واستقلال P\_T — OPEN.
+\par
+
+\section{13. إعادة الإنتاجية | Reproducibility}
+الملف العربي: jst-70paper970ar.html.\\ الملف الإنجليزي: jst-70paper970en.html.\\ الكود: المستودع Jabri\_Checkout، ضمن سلسلة JST-61 إلى JST-70.\\ النطاق العددي المبلغ عنه: D=12، وزمن التنفيذ المبلغ عنه أقل من ثانية.\\ حالة التحقق: تسجل الورقة أن الاختبارات اجتازت؛ لكن ملفات الكود الخام وسجل التنفيذ الكامل غير مرفقين بهذه الحزمة، ولذلك فهذه إفادة موثقة في نص الورقة وليست إعادة تنفيذ مستقلة هنا.
+\par
+
+\section{14. التدقيق الوثائقي المستقل | Documentation Audit}
+نطاق التدقيق: مقابلة الأكواد والمخرجات المرسلة مع التعريفات المثبتة في القسم 2. هذا تدقيق وثائقي للسلسلة، ولا يعيد تنفيذ الأكواد ولا يغني عن مقابلة النص الأصلي الكامل لـ M3.
+\par
+
+الاتساق العددي عبر السلسلة: جداول الطبقات متطابقة؛ 47 عقدة حتى D=12، والأحجام 1،1،1،1،1،2،2،4،4،6،6،8،10. لا يظهر تناقض عددي في المجال المختبر.
+\par
+
+حكم التدقيق الوثائقي: لا تناقض رياضي ظاهر بين التعريفات واللمّات في JST-61 إلى JST-70 بعد التصحيحات المسجلة. هذا الحكم محصور في المواد والمخرجات المقدمة، ولا يساوي تدقيقاً مستقلاً لإعادة تشغيل الكود أو إثبات اكتمال الشجرة.
+\par
+
+\section{15. المراجع | References}
+JST-61 — BFS Layers Baseline — Paper 961.\\ JST-62 — Full Edge Audit — Paper 962.\\ JST-63 — Layer Height + Injective Mapping — Paper 963.\\ JST-64 — M3 Layer Identity Audit — Paper 964.\\ JST-65 — Reverse Lemma + Identity — Paper 965.\\ JST-66 — M3 Monotonicity via Injection — Paper 966.\\ JST-67 — M3 Analytic Proof — Paper 967.\\ JST-68 — BFS = TAU — Paper 968.\\ JST-69-v2 — Exception + Closure — Paper 969.\\ J. C. Lagarias (ed.), The Ultimate Challenge: The 3x+1 Problem, AMS, 2010.\\ G. J. Wirsching, The Dynamical System Generated by the 3n+1 Function, Springer, 2000.
+\par
+
+ملاحظة زمنية: JST-77 وJST-78 وJST-79 ليست مراجع لهذه الورقة؛ فهي أوراق لاحقة زمنياً (Papers 977–979).
+\par
+
+\section{16. الإصدارات السابقة | Previous Releases}
+v9.5.1 — GitHub: https://github.com/Jabri-web/Jabri\_Checkout/releases/tag/v9.5.1\\ Zenodo: https://zenodo.org/records/24980829 — DOI: 10.5281/zenodo.24980829\\ OpenAIRE: https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.24980829
+\par
+
+v9.5.0 — GitHub: https://github.com/Jabri-web/Jabri\_Checkout/releases/tag/v9.5.0\\ Zenodo: https://zenodo.org/records/24984869 — DOI: 10.5281/zenodo.24984869\\ OpenAIRE: https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.24984869
+\par
+
+v9.4.0 — GitHub: https://github.com/Jabri-web/Jabri\_Checkout/releases/tag/v9.4.0\\ Zenodo: https://zenodo.org/records/24900465 — DOI: 10.5281/zenodo.24900465\\ OpenAIRE: https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.24900465
+\par
+
+v9.3.0 — GitHub: https://github.com/Jabri-web/Jabri\_Checkout/releases/tag/v9.3.0\\ Zenodo: https://zenodo.org/records/24843146 — DOI: 10.5281/zenodo.24843146\\ OpenAIRE: https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.24843146
+\par
+
+\section{17. روابط هذه الورقة وDOI | Links \& DOI}
+الإصدار: V9.7.0 — Paper 970 — jst-70paper970ar.html.\\ DOI: يُخصّص عند النشر.\\ الموقع: https://jabri-com.vercel.app/\\ المستودع: https://github.com/Jabri-web/Jabri\_Checkout\\ ORCID: https://orcid.org/0009-0003-3319-3822 — 0009-0003-3319-3822.
+\par
+
+\section{18. ما تم وما لم يتم | What Was Done and What Was Not}
+تم: تثبيت تعريف الطبقات؛ فحص الحواف حتى العمق 12؛ فصل T عن φ؛ إثبات لمّة الأب ولمّة العكس مع استثناء الجذر؛ إثبات هوية الطبقات بنيوياً على العناصر ذات τ منتهٍ؛ إثبات انتقال وحقنية φ؛ وإثبات رتابة أحجام الطبقات ببرهانين ضمن التعريفات المعتمدة؛ وإجراء التدقيق الوثائقي المحدود للسلسلة في القسم 14.
+\par
+
+لم يتم: إثبات اكتمال الشجرة؛ إثبات الاستقلال الكامل عبر P\_T؛ مقابلة النص الأصلي الكامل لـ M3 للتحقق من عدم وجود شروط إضافية؛ وإرفاق ملفات الكود الخام وسجلات التنفيذ ومخططات PDF في هذه الحزمة.
+\par
+
+\section{19. الصور | Figures}
+صور مخططة للتضمين لاحقاً:\\ layers\_vs\_d.pdf — أحجام الطبقات مقابل d.\\ phi\_image.pdf — صورة φ(L\_d) في L\_\{d+1\}.\\ هذه الملفات غير مرفقة في الحزمة الحالية.
+\par
+
+\section*{Publication and Claim Boundary}
+This paper proves only the stated monotonicity result under the adopted definitions, the BFS--TAU identity on elements with finite arrival time, and the Reverse Lemma with the root exception. It does not prove that every positive integer reaches 1, does not establish completeness of the constructed tree, and does not establish full independence through $P_T$.
+\end{document}
