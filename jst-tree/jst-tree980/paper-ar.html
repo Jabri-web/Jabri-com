@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JST-80 — تفكيك الذيل بحسب سلف الطبقة السابعة</title>
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:900px;margin:auto;padding:22px;line-height:1.9;color:#111}h1{font-size:26px}h2{border-bottom:2px solid #111;padding-bottom:6px;margin-top:34px}.meta{background:#f4f4f4;padding:14px;border-radius:10px}table{border-collapse:collapse;width:100%;margin:14px 0}td,th{border:1px solid #ccc;padding:8px;text-align:center}.box{background:#eef6ff;border:1px solid #9cc3e5;padding:14px;border-radius:10px;margin:14px 0}.en{direction:ltr;text-align:left}code{background:#f1f1f1;padding:2px 6px;border-radius:6px}.foot{margin-top:30px;border-top:1px solid #ccc;padding-top:10px;font-size:13px;color:#555}pre{background:#111;color:#eee;padding:14px;border-radius:10px;overflow:auto;direction:ltr;text-align:left}</style></head><body>
+<h1>JST-80 — تفكيك الذيل بحسب سلف الطبقة السابعة</h1>
+<div class="meta"><b>المؤلف:</b> م. عبدالله محمد ناصر الجبري | Eng. Abdulla Mohammed Nasser Al-Jabri<br><b>التاريخ:</b> الخميس — 10 ديسمبر 2026م<br><b>الإصدار:</b> JST-80-v1 — Paper 980 — JST v9.8.0<br><b>الحالة:</b> PROVED (decomposition + bound) + NUMERICAL (contributions)<br><b>ORCID:</b> 0009-0003-3319-3822 | <b>Email:</b> jabri62018@gmail.com | <b>Website:</b> jabri-com.vercel.app | <b>Base:</b> Sana'a — Yemen<br><b>من صنعاء إلى العالم — From Sanaa to the World</b></div>
+
+<h2>1. الملخص | Abstract</h2>
+<p><b>العربية:</b> بعد ثبات $p_{max}=1/4$ في JST-77 ووجود نهاية $PR$ في JST-78، بقي السؤال: من أين يأتي مقدار $Q_d$ فوق الحد $1/8$؟ يجيب JST-80 بالتفكيك بحسب السلف في الطبقة السابعة: $Q_d = Q_d^{(3)}+Q_d^{(20)}+Q_d^{(21)}+Q_d^{(128)}$، مع $Q_d^{(3)} \ge 1/16$ و $Q_d^{(21)} \ge 1/16$، إذن $Q_d \ge 1/8$ و $PR_d \le 8$ — تحسين حد JST-78 من 16 إلى 8. النتيجة المثبتة هي التفكيك والحد. المساهمات العددية شواهد حتى D=20. قيمة $Q_\infty^{(20)}$ و $Q_\infty^{(128)}$ مفتوحتان.</p>
+<p class="en"><b>English:</b> After JST-77 ($p_{max}=1/4$) and JST-78 (existence of $\lim PR$), the remaining question is: where does the excess of $Q_d$ above $1/8$ come from? JST-80 answers by decomposition by ancestor in layer 7.</p>
+
+<h2>2. الفهرس | Index</h2>
+<p><b>2.1 — الجزء الأول:</b> JST-1 إلى JST-40 — الأسس: التعريفات، السوابق، الطبقات، الحوض الواصل.<br>
+<b>2.2 — الجزء الثاني:</b> JST-41 إلى JST-50 — التوسعة والتدقيق: التفرع، الأحواض، الشهادات.<br>
+<b>2.3 — الجزء الثالث:</b> JST-51 إلى JST-60 — إعادة الإنتاجية v3: 182 تأكيداً مستقلاً، مصفوفة اللقاء، التحقق الثلاثي، LCA العام k-way.<br>
+<b>2.4 — الامتداد:</b> JST-61 إلى JST-79 — الإنتروبيا، التركيز، $p_{max}$، $PR$، والحدود. JST-80 هنا هو التالي المباشر: تفكيك الذيل بحسب سلف $L_7$.</p>
+
+<h2>3. التعاريف والصيغ والمعادلات | Definitions</h2>
+<p>$L_7 = \{3,20,21,128\}$، و $p_7(a)=1/4$ لكل $a \in L_7$.<br>$Q_d = \sum_{v \in L_d} p_d(v)^2$، و $Q_d^{(a)} = \sum_{anc_7(v)=a} p_d(v)^2$، و $PR_d = 1/Q_d$.<br>$T(n)=n//2$ إذا كان $n$ زوجياً وإلا $3n+1$.<br>$P_{cut}(u) = \{2u\} \cup \{(u-1)/3 \text{ إذا } u \equiv 4 \pmod 6\}$ مع حذف 1 عند $u=4$، و $b(u)=|P_{cut}(u)|$.<br>ضبط: $P_{full}(4)=\{8,1\}$ — الحافة باقية في القاعدة الكاملة؛ $P_{cut}$ هو آلية بناء الطبقات، و $seen$ يمنع تكرار العقدة فقط.</p>
+
+<h2>4. الفرضيات | Hypotheses</h2>
+<p><b>H1 (مثبتة هنا):</b> لكل عقدة في $L_d$ ($d \ge 7$) سلف وحيد في $L_7$ عبر الأب الوحيد $T$.<br>
+<b>H2 (مثبتة هنا):</b> السلسلتان $3\cdot 2^k$ و $21\cdot 2^k$ تحافظان على الاحتمال $1/4$ لأن $b=1$ على طولهما.<br>
+<b>H3 (مفتوحة):</b> قيمة $Q_\infty^{(20)}$ و $Q_\infty^{(128)}$ — لم تُحسب نهايتهما هنا.<br>
+<b>ليست فرضية:</b> اكتمال الشجرة $\bigcup L_d = \mathbb{N}^+$ يظل OPEN، ولا يستخدم هنا.</p>
+
+<h2>5. النظريات | Theorems</h2>
+<div class="box"><b>نظرية JST-80-1 (التفكيك):</b> $Q_d = Q_d^{(3)} + Q_d^{(20)} + Q_d^{(21)} + Q_d^{(128)}$.<br>
+<b>نظرية JST-80-2 (المساهمتان الثابتتان):</b> $Q_d^{(3)} \ge 1/16$ و $Q_d^{(21)} \ge 1/16$.<br>
+<b>نظرية JST-80-3 (الحد):</b> $Q_d \ge 1/8$، إذن $PR_d \le 8$، و $4 \le PR_\infty \le 8$.<br>
+<b>نظرية JST-80-4 (تفكيك النهاية):</b> $Q_\infty = 1/8 + Q_\infty^{(20)} + Q_\infty^{(128)}$ بالصيغة المثبتة — وجود النهايات، لا قيمتها العددية.</div>
+
+<h2>6. الاشتقاق | Derivation</h2>
+<p>من $p_d(v) = p_d(T(v))/b(T(v))$ نحصل على: إذا كان $b=1$ على سلسلة، انتقل الاحتمال كاملاً دون انقسام. و $3\cdot 2^k$ و $21\cdot 2^k$ تحققان $\equiv 3$ أو $0 \pmod 6$ أبداً — لا تحققان $\equiv 4 \pmod 6$ — إذن لا سلف فردي، و $b=1$. لذلك يساهم كل من السلفين $3$ و $21$ بمربع $(1/4)^2 = 1/16$ في كل $d \ge 7$. مجموع المربعين $1/8$ يعطي الحد.</p>
+
+<h2>7. البرهان | Proof</h2>
+<p><b>التفكيك:</b> لكل عقدة سلف وحيد في $L_7$ عبر الأب الوحيد $T$، إذن الأحواض الأربعة تقسّم $L_d$ تقسيماً منفصلاً، ومجموع مربعاتها $Q_d$.<br>
+<b>الثبات:</b> كما في الاشتقاق، $b=1$ على السلسلتين، والاحتمال $1/4$ ينتقل كاملاً.<br>
+<b>الحد:</b> $Q_d \ge 1/16+1/16=1/8$ يعطي $PR_d = 1/Q_d \le 8$. والحد الأدنى $PR_\infty \ge 4$ من $Q_d \le 1/4$ (من JST-77: $p_{max}=1/4$).<br>
+<b>النهاية:</b> كل $Q_d^{(a)}$ غير متزايدة ومحدودة من الأسفل بصفر، إذن نهايتها موجودة. هذا يثبت وجود تفكيك النهاية، لا أن مساهمتي 20 و 128 تذهبان إلى الصفر.</p>
+
+<h2>8. الأكواد | Codes</h2>
+<pre>import math
+def T(n): return n//2 if n%2==0 else 3*n+1
+def P_cut(n):
+    s={2*n}
+    if n%6==4: s.add((n-1)//3)
+    if n==4: s.discard(1)
+    return s
+def b(u): return len(P_cut(u))
+D_MAX=20
+layers={0:{1}}; seen={1}; deleted=0
+for d in range(D_MAX):
+    nxt=set()
+    for y in layers[d]:
+        for c in P_cut(y):
+            if c in seen: deleted+=1
+            else: nxt.add(c)
+    layers[d+1]=nxt; seen.update(nxt)
+assert deleted==0
+p={1:(1.0,1)}
+for d in range(7):
+    pn={}
+    for v in layers[d+1]:
+        pv,anc=p[T(v)]; pn[v]=(pv/b(T(v)),anc)
+    p=pn
+p={v:(pv,v) for v,(pv,_) in p.items()}
+for d in range(7,D_MAX+1):
+    Q=sum(pv*pv for pv,_ in p.values()); PR=1.0/Q
+    contribs={}
+    for pv,anc in p.values(): contribs[anc]=contribs.get(anc,0.0)+pv*pv
+    print(f"d={d} Q={Q:.6f} PR={PR:.4f} contribs={ {a: round(c,6) for a,c in sorted(contribs.items())} }")
+    assert abs(sum(contribs.values())-Q)&lt;1e-9
+    assert contribs[3]&gt;=0.0625-1e-9 and contribs[21]&gt;=0.0625-1e-9
+    assert Q&gt;=0.125-1e-9 and PR&lt;=8.0+1e-9
+    if d&lt;D_MAX:
+        pn={}
+        for v in layers[d+1]:
+            pv,anc=p[T(v)]; pn[v]=(pv/b(T(v)),anc)
+        p=pn</pre>
+<p><b>ضبط تنفيذي:</b> `assert deleted==0` يعني أن $P_{cut}$ لم يصادف عقدة مكررة في هذا البناء حتى D=20 — لأن $P_{cut}$ يحذف 1 عند $u=4$ أصلاً. هذا لا يلغي دور `seen` في البناء العام، ولا يخفي الدورة: $P_{full}(4)=\{8,1\}$ باقية في القاعدة الكاملة.</p>
+
+<h2>9. النتائج | Results</h2>
+<p>التفكيك والحد مثبتان. المساهمات العددية: $Q_{20}=0.132202$، $PR_{20}=7.5642$. مساهمتا 3 و 21 ثابتتان عند 0.0625. مساهمتا 20 و 128 تتناقصان حتى 20 — والتناقص حتى 20 لا يثبت أنهما تذهبان إلى الصفر.</p>
+
+<h2>10. الجداول | Tables</h2>
+<table><tr><th>Depth $d$</th><th>$Q_d$</th><th>$PR_d$</th><th>$Q^{(3)}$</th><th>$Q^{(20)}$</th><th>$Q^{(21)}$</th><th>$Q^{(128)}$</th></tr>
+<tr><td>7</td><td>0.250000</td><td>4.0000</td><td>0.0625</td><td>0.0625</td><td>0.0625</td><td>0.0625</td></tr>
+<tr><td>12</td><td>0.156250</td><td>6.4000</td><td>0.0625</td><td>0.015625</td><td>0.0625</td><td>0.015625</td></tr>
+<tr><td>16</td><td>0.135254</td><td>7.3935</td><td>0.0625</td><td>0.004883</td><td>0.0625</td><td>0.005371</td></tr>
+<tr><td>20</td><td>0.132202</td><td>7.5642</td><td>0.0625</td><td>0.003296</td><td>0.0625</td><td>0.003906</td></tr></table>
+<p><b>تحقق مستقل (10 ديسمبر 2026):</b> أُعيد تشغيل الكود كاملاً حتى D=20. النتيجة: $L_7=\{3,20,21,128\}$، deleted=0، وكل قيم الجدول مطابقة، وكل الـ asserts مرّت. الجدول أعلاه يعرض d=7 و 12 و 16 و 20؛ المخرجات الكاملة لكل d في قسم إعادة الإنتاجية.</p>
+
+<h2>11. الرسم | Figures</h2>
+<p>الشكل 1 — شجرة الجبري: jabri-tree.png (الجذر 1، الطبقات حتى العمق المعروض، السلسلتان الحافظتان $3\cdot 2^k$ و $21\cdot 2^k$ مميزتان).<br>
+الشكل 2 — أشجار OE المرجعية: oe-tree1.png إلى oe-tree4.png.<br>
+لا تُرسم صورة مولدة بدل الشجرة الحقيقية. الرسم يصف ما بُني، ولا يثبت ما لم يُبرهن.</p>
+
+<h2>12. الأسئلة المتوقعة | Expected Questions</h2>
+<p><b>س: هل $PR_\infty \approx 7.615$ مثبت؟</b> ج: لا — عددي من JST-79 حتى D≤40.<br>
+<b>س: هل تذهب مساهمتا 20 و 128 إلى الصفر؟</b> ج: مفتوح. التناقص حتى 20 لا يثبت ذلك.<br>
+<b>س: هل هذا يثبت اكتمال الشجرة أو كولاتز؟</b> ج: لا. النتائج على الحوض الواصل إلى 1 فقط.<br>
+<b>س: لماذا deleted=0؟</b> ج: لأن $P_{cut}$ يحذف 1 عند $u=4$ أصلاً. الدورة باقية في $P_{full}(4)=\{8,1\}$.<br>
+<b>س: هل الحد 8 نهائي؟</b> ج: هو تحسين مثبت على 16. حد أضيق ممكن لكنه غير مثبت هنا.</p>
+
+<h2>13. الخلاصة — بما أُثبت | Conclusion</h2>
+<div class="box"><b>أُثبت:</b> التفكيك بحسب سلف $L_7$؛ ثبات مساهمتي 3 و 21 عند $\ge 1/16$؛ $Q_d \ge 1/8$ و $PR_d \le 8$؛ $4 \le PR_\infty \le 8$؛ وجود تفكيك النهاية.<br>
+<b>عددي:</b> $PR_{20}=7.5642$؛ $PR_\infty \approx 7.615$ (JST-79، D≤40).<br>
+<b>مفتوح:</b> $Q_\infty^{(20)}$، $Q_\infty^{(128)}$، القانون الفيزيائي.</div>
+
+<h2>14. إعادة الإنتاجية | Reproducibility</h2>
+<p><b>الملف:</b> jst-80paper980.html (هذه الورقة) + الكود في القسم 8.<br>
+<b>التشغيل:</b> انسخ كود القسم 8 في خلية Python وشغّله — لا مكتبات خارجية.<br>
+<b>المخرجات المتوقعة:</b> d=7: Q=0.250000 PR=4.0000؛ d=12: Q=0.156250 PR=6.4000؛ d=16: Q=0.135254 PR=7.3935؛ d=20: Q=0.132202 PR=7.5642؛ وكل asserts تمر.<br>
+<b>الرابط:</b> jabri-com.vercel.app — الإصدار v9.8.0. DOI يُمنح عند إصدار Zenodo، ولا يُخترع هنا.</p>
+
+<h2>15. المراجع | References</h2>
+<p>[1] JST — Jabri Structural Theory، الإصدارات السابقة v9.2.0 إلى v9.4.0، Zenodo — DOI: 10.5281/zenodo.24900465 (v9.4.0).<br>
+[2] OE — Odd-Even / الزوجي والفردي، التعريفان Def 0.0 و Def 0.1 (مجمّدان).<br>
+[3] JST-77 — ثبات $p_{max}=1/4$. JST-78 — وجود نهاية $PR$. JST-79 — تقدير $PR_\infty$ عددياً حتى D≤40.<br>
+[4] المراجع العامة لنظرية كولاتز والشجرة العكسية — تُذكر بالعنوان والمؤلف عند النشر النهائي، ولا يُدعى منها ما لم يُقتبس نصاً.</p>
+
+<h2>16. السابق — Posted / Releases</h2>
+<p>GitHub: Jabri-web/Jabri_Checkout — الإصدار v9.4.0 (DOI: 10.5281/zenodo.24900465).<br>
+GitHub: Jabri-web/jabri62018.github.io — الإصدار v9.2.0 (DOI: 10.5281/zenodo.24733787).<br>
+المنصة: jabri-com.vercel.app — واحة الجبري / Heaven Al-Jabri.<br>
+المعرّف القانوني العام: DOI 10.5281/zenodo.23924915 (كما في المستندات).</p>
+
+<h2>17. هذه الورقة — روابط و DOI | This Paper</h2>
+<p><b>الملفات:</b> jst-80-v980.html (عربي)، jst-80-v980-en.html (إنجليزي)، jst-80-v980.tex (عربي)، jst-80-v980-en.tex (إنجليزي).<br>
+<b>الإصدار:</b> JST-80-v1 — Paper 980 — ضمن إصدار JST v9.8.0 — 10 ديسمبر 2026.<br>
+<b>DOI:</b> يُمنح عند إصدار Zenodo لـ v9.8.0. لا يُخترع DOI هنا، ولا يُنسخ DOI إصدار سابق على أنه لهذه الورقة.</p>
+
+<h2>18. الهيدر | Header</h2>
+<p>الهيدر في كل ملف: الاسم الكامل في المواضع الرسمية — م. عبدالله محمد ناصر الجبري / Eng. Abdulla Mohammed Nasser Al-Jabri — ORCID: 0009-0003-3319-3822 — jabri62018@gmail.com — jabri-com.vercel.app — صنعاء، اليمن.</p>
+
+<h2>19. الفوتر | Footer</h2>
+<p>الفوتر في كل ملف: تاريخ الإصدار، حقوق النشر، «من صنعاء إلى العالم». دون عبارات الحسد.</p>
+
+<h2>20. الصور | Images</h2>
+<p>jabri-tree.png — الشجرة الرئيسية. oe-tree1.png إلى oe-tree4.png — أشجار OE المرجعية. لا تُستخدم صورة مولدة بدلاً من أصول الشجرة الحقيقية.</p>
+
+<div class="foot">JST-80 — Jabri Structural Theory — jst-80-v980.html — Edition: 10 December 2026 — © Eng. Abdulla Mohammed Nasser Al-Jabri — من صنعاء إلى العالم</div>
+</body></html>

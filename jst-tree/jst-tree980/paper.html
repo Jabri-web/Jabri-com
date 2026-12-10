@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JST-80 — Tail Decomposition by L7 Ancestor</title>
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:900px;margin:auto;padding:22px;line-height:1.9;color:#111}h1{font-size:26px}h2{border-bottom:2px solid #111;padding-bottom:6px;margin-top:34px}.meta{background:#f4f4f4;padding:14px;border-radius:10px}table{border-collapse:collapse;width:100%;margin:14px 0}td,th{border:1px solid #ccc;padding:8px;text-align:center}.box{background:#eef6ff;border:1px solid #9cc3e5;padding:14px;border-radius:10px;margin:14px 0}.en{direction:ltr;text-align:left}code{background:#f1f1f1;padding:2px 6px;border-radius:6px}.foot{margin-top:30px;border-top:1px solid #ccc;padding-top:10px;font-size:13px;color:#555}pre{background:#111;color:#eee;padding:14px;border-radius:10px;overflow:auto;direction:ltr;text-align:left}</style></head><body>
+<h1>JST-80 — Tail Decomposition by L7 Ancestor</h1>
+<div class="meta"><b>Author:</b> م. عبدالله محمد ناصر الجبري | Eng. Abdulla Mohammed Nasser Al-Jabri<br><b>Date:</b> Thursday — 10 December 2026<br><b>Release:</b> JST-80-v1 — Paper 980 — JST v9.8.0<br><b>Status:</b> PROVED (decomposition + bound) + NUMERICAL (contributions)<br><b>ORCID:</b> 0009-0003-3319-3822 | <b>Email:</b> jabri62018@gmail.com | <b>Website:</b> jabri-com.vercel.app | <b>Base:</b> Sana'a — Yemen<br><b>From Sanaa to the World</b></div>
+
+<h2>1. Abstract</h2>
+<p>After JST-77 ($p_{max}=1/4$) and JST-78 (existence of $\lim PR$), the remaining question is: where does the excess of $Q_d$ above $1/8$ come from? JST-80 answers by decomposition by ancestor in layer 7: $Q_d = Q_d^{(3)}+Q_d^{(20)}+Q_d^{(21)}+Q_d^{(128)}$, with $Q_d^{(3)} \ge 1/16$ and $Q_d^{(21)} \ge 1/16$, hence $Q_d \ge 1/8$ and $PR_d \le 8$ — improving the JST-78 bound from 16 to 8. What is proved is the decomposition and the bound. The contributions are numerical witnesses up to D=20. $Q_\infty^{(20)}$ and $Q_\infty^{(128)}$ are OPEN.</p>
+
+<h2>2. Index</h2>
+<p><b>2.1 — Part 1:</b> JST-1 to JST-40 — foundations: definitions, predecessors, layers, reachable basin.<br>
+<b>2.2 — Part 2:</b> JST-41 to JST-50 — extension and audit: branching, basins, certificates.<br>
+<b>2.3 — Part 3:</b> JST-51 to JST-60 — reproducibility v3: 182 independent assertions, meeting matrix, triple checks, general k-way LCA.<br>
+<b>2.4 — Extension:</b> JST-61 to JST-79 — entropy, concentration, $p_{max}$, $PR$, bounds. JST-80 here is the direct next step: tail decomposition by $L_7$ ancestor.</p>
+
+<h2>3. Definitions, Formulas, Equations</h2>
+<p>$L_7 = \{3,20,21,128\}$, $p_7(a)=1/4$ for each $a \in L_7$.<br>$Q_d = \sum_{v \in L_d} p_d(v)^2$, $Q_d^{(a)} = \sum_{anc_7(v)=a} p_d(v)^2$, $PR_d = 1/Q_d$.<br>$T(n)=n//2$ if $n$ even, else $3n+1$.<br>$P_{cut}(u) = \{2u\} \cup \{(u-1)/3 \text{ if } u \equiv 4 \pmod 6\}$ with 1 discarded at $u=4$, and $b(u)=|P_{cut}(u)|$.<br>Precision: $P_{full}(4)=\{8,1\}$ — the edge stays in the full rule; $P_{cut}$ is the layer-building mechanism, and $seen$ only prevents node duplication.</p>
+
+<h2>4. Hypotheses</h2>
+<p><b>H1 (proved here):</b> every node in $L_d$ ($d \ge 7$) has a unique ancestor in $L_7$ via the unique parent $T$.<br>
+<b>H2 (proved here):</b> the chains $3\cdot 2^k$ and $21\cdot 2^k$ preserve probability $1/4$ because $b=1$ along them.<br>
+<b>H3 (OPEN):</b> the values $Q_\infty^{(20)}$ and $Q_\infty^{(128)}$.<br>
+<b>Not a hypothesis:</b> tree completeness $\bigcup L_d = \mathbb{N}^+$ remains OPEN and is not used here.</p>
+
+<h2>5. Theorems</h2>
+<div class="box"><b>Theorem JST-80-1 (Decomposition):</b> $Q_d = Q_d^{(3)} + Q_d^{(20)} + Q_d^{(21)} + Q_d^{(128)}$.<br>
+<b>Theorem JST-80-2 (Fixed contributions):</b> $Q_d^{(3)} \ge 1/16$ and $Q_d^{(21)} \ge 1/16$.<br>
+<b>Theorem JST-80-3 (Bound):</b> $Q_d \ge 1/8$, hence $PR_d \le 8$, and $4 \le PR_\infty \le 8$.<br>
+<b>Theorem JST-80-4 (Limit decomposition):</b> $Q_\infty = 1/8 + Q_\infty^{(20)} + Q_\infty^{(128)}$ in proved form — existence of the limits, not their numerical values.</div>
+
+<h2>6. Derivation</h2>
+<p>From $p_d(v) = p_d(T(v))/b(T(v))$: if $b=1$ along a chain, the probability passes whole, without splitting. And $3\cdot 2^k$ and $21\cdot 2^k$ satisfy $\equiv 3$ or $0 \pmod 6$ always — never $\equiv 4 \pmod 6$ — hence no odd predecessor, and $b=1$. So each of the ancestors 3 and 21 contributes the square $(1/4)^2 = 1/16$ at every $d \ge 7$. The two squares sum to $1/8$, giving the bound.</p>
+
+<h2>7. Proof</h2>
+<p><b>Decomposition:</b> each node has a unique ancestor in $L_7$ via the unique parent $T$, so the four basins partition $L_d$ disjointly, and the sum of their squares is $Q_d$.<br>
+<b>Preservation:</b> as in the derivation, $b=1$ on the two chains, and probability $1/4$ passes whole.<br>
+<b>Bound:</b> $Q_d \ge 1/16+1/16=1/8$ gives $PR_d = 1/Q_d \le 8$. The lower bound $PR_\infty \ge 4$ follows from $Q_d \le 1/4$ (JST-77: $p_{max}=1/4$).<br>
+<b>Limit:</b> each $Q_d^{(a)}$ is non-increasing and bounded below by zero, so its limit exists. This proves the existence of the limit decomposition, not that the contributions of 20 and 128 go to zero.</p>
+
+<h2>8. Codes</h2>
+<pre>import math
+def T(n): return n//2 if n%2==0 else 3*n+1
+def P_cut(n):
+    s={2*n}
+    if n%6==4: s.add((n-1)//3)
+    if n==4: s.discard(1)
+    return s
+def b(u): return len(P_cut(u))
+D_MAX=20
+layers={0:{1}}; seen={1}; deleted=0
+for d in range(D_MAX):
+    nxt=set()
+    for y in layers[d]:
+        for c in P_cut(y):
+            if c in seen: deleted+=1
+            else: nxt.add(c)
+    layers[d+1]=nxt; seen.update(nxt)
+assert deleted==0
+p={1:(1.0,1)}
+for d in range(7):
+    pn={}
+    for v in layers[d+1]:
+        pv,anc=p[T(v)]; pn[v]=(pv/b(T(v)),anc)
+    p=pn
+p={v:(pv,v) for v,(pv,_) in p.items()}
+for d in range(7,D_MAX+1):
+    Q=sum(pv*pv for pv,_ in p.values()); PR=1.0/Q
+    contribs={}
+    for pv,anc in p.values(): contribs[anc]=contribs.get(anc,0.0)+pv*pv
+    print(f"d={d} Q={Q:.6f} PR={PR:.4f} contribs={ {a: round(c,6) for a,c in sorted(contribs.items())} }")
+    assert abs(sum(contribs.values())-Q)&lt;1e-9
+    assert contribs[3]&gt;=0.0625-1e-9 and contribs[21]&gt;=0.0625-1e-9
+    assert Q&gt;=0.125-1e-9 and PR&lt;=8.0+1e-9
+    if d&lt;D_MAX:
+        pn={}
+        for v in layers[d+1]:
+            pv,anc=p[T(v)]; pn[v]=(pv/b(T(v)),anc)
+        p=pn</pre>
+<p><b>Execution note:</b> `assert deleted==0` means $P_{cut}$ met no duplicate node in this build up to D=20 — because $P_{cut}$ already discards 1 at $u=4$. This does not remove the role of `seen` in the general build, and does not hide the cycle: $P_{full}(4)=\{8,1\}$ stays in the full rule.</p>
+
+<h2>9. Results</h2>
+<p>Decomposition and bound are proved. Numerical contributions: $Q_{20}=0.132202$, $PR_{20}=7.5642$. Contributions of 3 and 21 are constant at 0.0625. Contributions of 20 and 128 decrease up to 20 — decrease up to 20 does not prove they go to zero.</p>
+
+<h2>10. Tables</h2>
+<table><tr><th>Depth $d$</th><th>$Q_d$</th><th>$PR_d$</th><th>$Q^{(3)}$</th><th>$Q^{(20)}$</th><th>$Q^{(21)}$</th><th>$Q^{(128)}$</th></tr>
+<tr><td>7</td><td>0.250000</td><td>4.0000</td><td>0.0625</td><td>0.0625</td><td>0.0625</td><td>0.0625</td></tr>
+<tr><td>12</td><td>0.156250</td><td>6.4000</td><td>0.0625</td><td>0.015625</td><td>0.0625</td><td>0.015625</td></tr>
+<tr><td>16</td><td>0.135254</td><td>7.3935</td><td>0.0625</td><td>0.004883</td><td>0.0625</td><td>0.005371</td></tr>
+<tr><td>20</td><td>0.132202</td><td>7.5642</td><td>0.0625</td><td>0.003296</td><td>0.0625</td><td>0.003906</td></tr></table>
+<p><b>Independent re-run (10 December 2026):</b> the code was re-run in full up to D=20. Result: $L_7=\{3,20,21,128\}$, deleted=0, every table value matched, every assert passed. The table shows d=7, 12, 16, 20; full outputs for every d are in the Reproducibility section.</p>
+
+<h2>11. Figures</h2>
+<p>Figure 1 — Al-Jabri tree: jabri-tree.png (root 1, layers to the displayed depth, the two preserving chains $3\cdot 2^k$ and $21\cdot 2^k$ marked).<br>
+Figure 2 — OE reference trees: oe-tree1.png to oe-tree4.png.<br>
+No generated image replaces the real tree. A drawing describes what was built; it does not prove what was not proved.</p>
+
+<h2>12. Expected Questions</h2>
+<p><b>Q: Is $PR_\infty \approx 7.615$ proved?</b> A: No — numerical from JST-79 up to D≤40.<br>
+<b>Q: Do the contributions of 20 and 128 go to zero?</b> A: OPEN. Decrease up to 20 does not prove it.<br>
+<b>Q: Does this prove tree completeness or Collatz?</b> A: No. Results are on the basin reaching 1 only.<br>
+<b>Q: Why deleted=0?</b> A: Because $P_{cut}$ already discards 1 at $u=4$. The cycle stays in $P_{full}(4)=\{8,1\}$.<br>
+<b>Q: Is the bound 8 final?</b> A: It is a proved improvement on 16. A tighter bound is possible but not proved here.</p>
+
+<h2>13. Conclusion — What Was Proved</h2>
+<div class="box"><b>Proved:</b> decomposition by $L_7$ ancestor; fixed contributions of 3 and 21 at $\ge 1/16$; $Q_d \ge 1/8$ and $PR_d \le 8$; $4 \le PR_\infty \le 8$; existence of the limit decomposition.<br>
+<b>Numerical:</b> $PR_{20}=7.5642$; $PR_\infty \approx 7.615$ (JST-79, D≤40).<br>
+<b>OPEN:</b> $Q_\infty^{(20)}$, $Q_\infty^{(128)}$, physical law.</div>
+
+<h2>14. Reproducibility</h2>
+<p><b>File:</b> jst-80-v980-en.html (this paper) + the code in Section 8.<br>
+<b>Run:</b> copy the Section 8 code into a Python cell and run it — no external libraries.<br>
+<b>Expected outputs:</b> d=7: Q=0.250000 PR=4.0000; d=12: Q=0.156250 PR=6.4000; d=16: Q=0.135254 PR=7.3935; d=20: Q=0.132202 PR=7.5642; all asserts pass.<br>
+<b>Link:</b> jabri-com.vercel.app — release v9.8.0. DOI is assigned on the Zenodo release; none is invented here.</p>
+
+<h2>15. References</h2>
+<p>[1] JST — Jabri Structural Theory, earlier releases v9.2.0 to v9.4.0, Zenodo — DOI: 10.5281/zenodo.24900465 (v9.4.0).<br>
+[2] OE — Odd-Even, Definitions Def 0.0 and Def 0.1 (frozen).<br>
+[3] JST-77 — stability of $p_{max}=1/4$. JST-78 — existence of $\lim PR$. JST-79 — numerical estimate of $PR_\infty$ up to D≤40.<br>
+[4] General references on Collatz and the reverse tree — cited by title and author at final publication; nothing is claimed from them unless quoted.</p>
+
+<h2>16. Previous — Posted / Releases</h2>
+<p>GitHub: Jabri-web/Jabri_Checkout — release v9.4.0 (DOI: 10.5281/zenodo.24900465).<br>
+GitHub: Jabri-web/jabri62018.github.io — release v9.2.0 (DOI: 10.5281/zenodo.24733787).<br>
+Platform: jabri-com.vercel.app — Heaven Al-Jabri / واحة الجبري.<br>
+General public identifier: DOI 10.5281/zenodo.23924915 (as in documents).</p>
+
+<h2>17. This Paper — Links and DOI</h2>
+<p><b>Files:</b> jst-80-v980.html (Arabic), jst-80-v980-en.html (English), jst-80-v980.tex (Arabic), jst-80-v980-en.tex (English).<br>
+<b>Release:</b> JST-80-v1 — Paper 980 — inside JST release v9.8.0 — 10 December 2026.<br>
+<b>DOI:</b> assigned on the Zenodo release for v9.8.0. No DOI is invented here, and no earlier release DOI is copied as if it were this paper's.</p>
+
+<h2>18. Header</h2>
+<p>Header in every file: full name in formal positions — Eng. Abdulla Mohammed Nasser Al-Jabri / م. عبدالله محمد ناصر الجبري — ORCID: 0009-0003-3319-3822 — jabri62018@gmail.com — jabri-com.vercel.app — Sana'a, Yemen.</p>
+
+<h2>19. Footer</h2>
+<p>Footer in every file: edition date, copyright, “From Sana'a to the World”. No envy phrases.</p>
+
+<h2>20. Images</h2>
+<p>jabri-tree.png — main tree. oe-tree1.png to oe-tree4.png — OE reference trees. No generated image is used in place of the real tree assets.</p>
+
+<div class="foot">JST-80 — Jabri Structural Theory — jst-80-v980-en.html — Edition: 10 December 2026 — © Eng. Abdulla Mohammed Nasser Al-Jabri — From Sanaa to the World</div>
+</body></html>

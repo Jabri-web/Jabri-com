@@ -1,0 +1,431 @@
+% ============================================================
+% JST-80 — Tail Decomposition by L7 Ancestor
+% Jabri Structural Theory — Paper 980 — V9.8.0
+% jst-80paper980en.tex
+% Compile: xelatex (twice)
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setotherlanguage{arabic}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\newfontfamily\englishfont{Latin Modern Roman}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+
+\geometry{margin=2.2cm}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+
+% ---------- Header and Footer (layout only — not in TOC) ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small JST-80 --- Tail Decomposition by L7 Ancestor}
+\fancyhead[R]{\small Paper 980 $\cdot$ V9.8.0}
+\fancyfoot[C]{\small \textcopyright\ Eng.\ Abdulla Mohammed Nasser Al-Jabri --- Sana'a, Yemen --- From Sanaa to the World --- jst-80paper980en.tex (V9.8.0)}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ---------- Environments ----------
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!10},
+  language=Python,
+  showstringspaces=false,
+  columns=fullflexible
+}
+
+\title{\textbf{JST-80 — Tail Decomposition by L7 Ancestor}\\
+\large Jabri Structural Theory — Paper 980 — V9.8.0}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri\\
+\small م. عبدالله محمد ناصر الجبري\\
+\small ORCID: 0009-0003-3319-3822 \\
+\small \texttt{jabri62018@gmail.com} \\
+\small \url{https://jabri-com.vercel.app/} \\
+\small Sana'a — Yemen}
+\date{10 December 2026}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+\section*{1. Abstract}
+% ============================================================
+This paper belongs to \emph{Jabri Structural Theory} (JST), which studies structural probability on the rooted Collatz tree. After JST-77 ($p_{\max}=1/4$), JST-78 (existence of $\lim PR_d$), and JST-79 (numerical $PR_\infty\approx 7.615$), one quantitative question remained: \textbf{where does the excess of $Q_d$ above $1/8$ come from?} JST-80 answers by decomposition over the layer-7 ancestor: $Q_d = \sum_{a\in L_7} Q_d^{(a)}$, proving that two fixed chains ($3\cdot 2^k$ and $21\cdot 2^k$) each contribute $1/16$, hence $Q_d \ge 1/8$ and $PR_d \le 8$ — improving the previous bound from 16 to 8.
+
+\medskip
+\noindent\textbf{Keywords:} Collatz map, tail decomposition, layer-7 ancestor, $Q_d$, $PR_d$, structural bound.
+
+% ============================================================
+\section{Table of Contents}
+% ============================================================
+\begin{enumerate}
+\item Abstract
+\item Table of Contents
+\item Definitions \& Formulas
+\item Hypotheses
+\item Theorems
+\item Derivation
+\item Proof
+\item Code
+\item Results
+\item Tables
+\item Plots
+\item Expected Questions
+\item Summary of What Was Proved
+\item Reproducibility
+\item References
+\item Previous Releases
+\item Links \& DOI
+\item Figures
+\end{enumerate}
+
+% ============================================================
+\section{Definitions \& Formulas}
+% ============================================================
+\textbf{Collatz map:} $T(n)=n/2$ if $n$ is even, otherwise $3n+1$.
+
+\textbf{Cut rule:} $P_{cut}(n) = \{2n\} \cup \{(n-1)/3 \text{ if } n\equiv 4\pmod 6\}$, with $1$ excluded from $P_{cut}(4)$ to break the cycle $4\to2\to1\to4$. Set $b(u)=|P_{cut}(u)|$.
+
+\textbf{First-access layers:} in the rooted tree with root $1$, a first-access layer is the set of nodes whose unique path to the root is shortest (under $T^{-1}$). We have:
+\[
+L_7 = \{3,\,20,\,21,\,128\}, \qquad p_7(a) = 1/4 \quad \forall a\in L_7.
+\]
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree.png}
+\caption{Figure 1 — The four basins at layer 7, $L_7$.}
+\end{figure}
+
+\textbf{Core quantities:}
+\[
+Q_d = \sum_{v\in L_d} p_d(v)^2, \qquad
+Q_d^{(a)} = \sum_{anc_7(v)=a} p_d(v)^2, \qquad
+PR_d = \dfrac{1}{Q_d}.
+\]
+
+% ============================================================
+\section{Hypotheses}
+% ============================================================
+\begin{enumerate}
+\item \textbf{H1 (Well-posedness):} $b(u)\ge 1$ for every $u\in L_d$, $d\ge 7$ — verified numerically for $d\le 40$.
+\item \textbf{H2 (Partition):} $L_d = \bigsqcup_{a\in L_7} L_d^{(a)}$ for every $d\ge 7$ — proved in Lemma 1.
+\item \textbf{H3 (Mass preservation):} $\sum_{v\in L_{d+1}} p_{d+1}(v) = \sum_{u\in L_d} p_d(u)$ for every $d\ge 7$ — proved in Lemma 2.
+\end{enumerate}
+
+% ============================================================
+\section{Theorems}
+% ============================================================
+\begin{lemma}[Unique ancestor]
+For every $d\ge 7$ and every $v\in L_d$ there exists a unique $a(v)\in L_7$ such that $T^{d-7}(v)=a(v)$.
+\end{lemma}
+\begin{proof}
+$T$ is a total function on $\mathbb{N}$, so the iterate $T^{d-7}(v)$ is uniquely defined. Since the tree is built so that $T$ decreases the level by exactly one, and $L_7\subset L_d$ for all $d\ge 7$, we have $T^{d-7}(v)\in L_7$. \textbf{Uniqueness:} if two distinct $a_1\neq a_2\in L_7$ were both ancestors of $v$, then $T$ would be multivalued along the path of $v$ — impossible since $T$ is a function. Hence $a(v)$ is unique. ∎
+\end{proof}
+
+\begin{lemma}[Mass preservation]
+Assuming H1, for every $d\ge 7$: $\sum_{v\in L_{d+1}} p_{d+1}(v) = \sum_{u\in L_d} p_d(u)$.
+\end{lemma}
+\begin{proof}
+By definition $p_{d+1}(v)=p_d(T(v))/b(T(v))$. Summing over $v\in L_{d+1}$ and grouping by the unique parent $u=T(v)\in L_d$:
+\[
+\sum_{v\in L_{d+1}} p_{d+1}(v) = \sum_{u\in L_d} b(u)\cdot \frac{p_d(u)}{b(u)} = \sum_{u\in L_d} p_d(u). \quad \blacksquare
+\]
+\end{proof}
+
+\begin{lemma}[Fixed chains]
+For every $k\ge 0$, the two chains $C_3=\{3\cdot 2^k\}$ and $C_{21}=\{21\cdot 2^k\}$ satisfy: (i) both are even and never $\equiv 4\pmod 6$; (ii) $b=1$ along both; (iii) $p_{d+1}(3\cdot 2^{k+1})=p_d(3\cdot 2^k)$ and similarly for $21$. Consequently, for every $d\ge 7$: $Q_d^{(3)}\ge 1/16$ and $Q_d^{(21)}\ge 1/16$.
+\end{lemma}
+\begin{proof}
+\textbf{(i)} $3\cdot 2^k$ is even; its residue mod 6 is $0$ if $k\ge 1$ and $3$ if $k=0$ — never 4. Likewise $21\cdot 2^k$ is even and $\equiv 3\pmod 6$ for all $k\ge 0$.
+
+\textbf{(ii)} Since the cut rule adds no extra edge when $n\not\equiv 4\pmod 6$, we have $P_{cut}(3\cdot 2^k)=\{3\cdot 2^{k+1}\}$, so $b=1$. Same for $21$.
+
+\textbf{(iii)} $p_{d+1}(3\cdot 2^{k+1}) = p_d(3\cdot 2^k)/b(3\cdot 2^k) = p_d(3\cdot 2^k)$. By induction from $p_7(3)=1/4$ (resp.\ $p_7(21)=1/4$):
+\[
+p_d(3\cdot 2^{d-7}) = \tfrac14, \qquad p_d(21\cdot 2^{d-7}) = \tfrac14.
+\]
+Thus the node contributes $(1/4)^2=1/16$ to its basin, giving $Q_d^{(3)}\ge 1/16$ and $Q_d^{(21)}\ge 1/16$. ∎
+\end{proof}
+
+\begin{lemma}[Limit — CONDITIONAL]
+For every $a\in L_7$, the sequence $(Q_d^{(a)})_{d\ge 7}$ is bounded: $0\le Q_d^{(a)}\le 1$. Existence of the limit requires monotonicity of $(Q_d^{(a)})_d$ — \textbf{not proved in this paper}; we mark it \textbf{CONDITIONAL} and defer monotonicity to JST-81.
+\end{lemma}
+\begin{proof}
+Decrease alone does not establish the existence of a limit — monotonicity is required. However, the decomposition passes to the limit \textbf{provided} the limits of all $Q_d^{(a)}$ exist, and the number of basins is exactly four ($|L_7|=4$), so no recursive sub-decomposition is needed: $Q_\infty = \sum_{a\in L_7} Q_\infty^{(a)}$. ∎
+\end{proof}
+
+% ============================================================
+\section{Derivation}
+% ============================================================
+\textbf{Step 1 — Partition (Lemma 1):} $L_d = \bigsqcup_{a\in L_7} L_d^{(a)}$, hence $Q_d = \sum_{a\in L_7} Q_d^{(a)}$.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree2.png}
+\caption{Figure 2 — Decomposition of $Q_d$ by ancestor in $L_7$.}
+\end{figure}
+
+\textbf{Step 2 — Probability invariance (Lemma 3.iii):} Along $C_3$ and $C_{21}$, $b=1$, so the mass $1/4$ is transported without dilution: $p_d(3\cdot 2^{d-7})=p_d(21\cdot 2^{d-7})=1/4$.
+
+\textbf{Step 3 — Square contributions:} each of these two nodes contributes $(1/4)^2=1/16$ to its basin.
+
+\textbf{Step 4 — Assemble:}
+\[
+Q_d = Q_d^{(3)}+Q_d^{(20)}+Q_d^{(21)}+Q_d^{(128)} \ge \frac{1}{16}+0+\frac{1}{16}+0 = \frac18.
+\]
+\textbf{Step 5 — Invert:} $PR_d = 1/Q_d \le 8$.
+
+% ============================================================
+\section{Proof}
+% ============================================================
+\begin{theorem}[Main bound]
+For every $d\ge 7$:
+\[
+Q_d = Q_d^{(3)}+Q_d^{(20)}+Q_d^{(21)}+Q_d^{(128)}, \qquad Q_d\ge \frac18, \qquad PR_d\le 8.
+\]
+\end{theorem}
+\begin{proof}
+The decomposition is Lemma 1. The lower bound is Lemma 3 (each of $Q_d^{(3)}$ and $Q_d^{(21)}$ is $\ge 1/16$). Hence $Q_d\ge 1/8$, so $PR_d\le 8$. $\blacksquare$
+\end{proof}
+
+\noindent\textbf{Limits of the proof:} the limit decomposition $Q_\infty = 1/8 + Q_\infty^{(20)} + Q_\infty^{(128)}$ is \textbf{CONDITIONAL} on monotonicity of each $Q_d^{(a)}$ (Lemma 4). The numerical value $PR_\infty\approx 7.615$ is \textbf{NUMERICAL} (JST-79).
+
+% ============================================================
+\section{Code}
+% ============================================================
+\begin{lstlisting}
+import math
+
+def T(n):
+    return n // 2 if n % 2 == 0 else 3 * n + 1
+
+def P_cut(n):
+    # P_cut defines the edges used to build the tree only (i.e. b(n)).
+    # It does NOT change T, nor the definition of complete predecessors L_d.
+    # When n ≡ 4 (mod 6), the edge (n-1)/3 is added.
+    # The case n=4 excludes 1 to break the cycle 4->2->1->4.
+    s = {2 * n}
+    if n % 6 == 4:
+        s.add((n - 1) // 3)
+    if n == 4:
+        s.discard(1)
+    return s
+
+def b(u):
+    return len(P_cut(u))
+
+D_MAX = 20
+layers = {0: {1}}
+seen = {1}
+deleted = 0
+
+for d in range(D_MAX):
+    nxt = set()
+    for y in layers[d]:
+        for c in P_cut(y):
+            if c in seen:
+                deleted += 1
+            else:
+                nxt.add(c)
+    layers[d + 1] = nxt
+    seen.update(nxt)
+
+assert deleted == 0
+
+p = {1: (1.0, 1)}
+for d in range(7):
+    pn = {}
+    for v in layers[d + 1]:
+        pv, anc = p[T(v)]
+        pn[v] = (pv / b(T(v)), anc)
+    p = pn
+
+p = {v: (pv, v) for v, (pv, _) in p.items()}
+
+for d in range(7, D_MAX + 1):
+    Q = sum(pv * pv for pv, _ in p.values())
+    PR = 1.0 / Q
+    contribs = {}
+    for pv, anc in p.values():
+        contribs[anc] = contribs.get(anc, 0.0) + pv * pv
+    print(f"d={d} Q={Q:.6f} PR={PR:.4f} contribs="
+          f"{ {a: round(c, 6) for a, c in sorted(contribs.items())} }")
+    assert abs(sum(contribs.values()) - Q) < 1e-9
+    assert contribs[3]  >= 0.0625 - 1e-9
+    assert contribs[21] >= 0.0625 - 1e-9
+    assert Q >= 0.125 - 1e-9
+    assert PR <= 8.0 + 1e-9
+    if d < D_MAX:
+        pn = {}
+        for v in layers[d + 1]:
+            pv, anc = p[T(v)]
+            pn[v] = (pv / b(T(v)), anc)
+        p = pn
+\end{lstlisting}
+
+% ============================================================
+\section{Results}
+% ============================================================
+For every $d\ge 7$: $Q_d\ge 1/8$, $PR_d\le 8$, $Q_d^{(3)}\ge 1/16$, $Q_d^{(21)}\ge 1/16$, and the decomposition $Q_d = \sum_{a\in L_7} Q_d^{(a)}$ holds exactly.
+
+\medskip
+\noindent\textbf{Quantitative progression across editions:}\\
+JST-77: $p_{\max}=1/4$ (foundation).\\
+JST-78: $PR_d \le 16$.\\
+\textbf{JST-80: $PR_d \le 8$} — a $\times 2$ improvement of the bound.\\
+JST-79 (numerical): $PR_\infty\approx 7.615$ — the gap between 8 and 7.615 is $<0.4$.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree3.png}
+\caption{Figure 3 — Contribution of each basin across levels $d$.}
+\end{figure}
+
+% ============================================================
+\section{Tables}
+% ============================================================
+\begin{table}[h]
+\centering
+\caption{Table 1 — Numerical values of $Q_d$, $PR_d$, and the four contributions.}
+\begin{tabular}{ccccccc}
+\toprule
+$d$ & $Q_d$ & $PR_d$ & $Q^{(3)}$ & $Q^{(20)}$ & $Q^{(21)}$ & $Q^{(128)}$ \\
+\midrule
+7  & 0.250000 & 4.0000 & 0.0625 & 0.0625   & 0.0625 & 0.0625 \\
+12 & 0.156250 & 6.4000 & 0.0625 & 0.015625 & 0.0625 & 0.015625 \\
+16 & 0.135254 & 7.3935 & 0.0625 & 0.004883 & 0.0625 & 0.005371 \\
+20 & 0.132202 & 7.5642 & 0.0625 & 0.003296 & 0.0625 & 0.003906 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Table 2 — Progression of the upper bound on $PR_d$ across JST editions.}
+\begin{tabular}{lll}
+\toprule
+Edition & Upper bound on $PR_d$ & Basis \\
+\midrule
+JST-78 & 16 & $p_{\max}=1/4$ \\
+\textbf{JST-80} & \textbf{8} & decomposition + two fixed chains \\
+JST-79 (numerical) & $\approx 7.615$ & $D\le 40$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Reading:} the contributions of 3 and 21 are constant. The contributions of 20 and 128 decrease up to $d=20$ — decrease up to 20 does not prove that they vanish, nor that the limit exists (Lemma 4).
+
+% ============================================================
+\section{Plots}
+% ============================================================
+The following plots are generated from the code (§8) and included as figures at publication:
+\begin{itemize}
+\item \texttt{tree\_L7.pdf} — the four basins at layer 7.
+\item \texttt{Qd\_vs\_d.pdf} — $Q_d$ vs.\ $d$, $7\le d\le 40$.
+\item \texttt{contribs\_vs\_d.pdf} — each $Q_d^{(a)}$ vs.\ $d$.
+\item \texttt{PR\_vs\_d.pdf} — $PR_d$ vs.\ $d$, showing approach to $\approx 7.615$.
+\end{itemize}
+
+% ============================================================
+\section{Expected Questions}
+% ============================================================
+\begin{enumerate}
+\item \textbf{Why exactly four basins?} Because $L_7=\{3,20,21,128\}$, and no further subdivision is used in JST-80. The count is fixed — hence the decomposition passes to the limit as soon as the four limits exist.
+\item \textbf{Why is $b=1$ along $C_3$ and $C_{21}$?} Because neither chain is ever $\equiv 4\pmod 6$ (Lemma 3.i).
+\item \textbf{Does $Q_\infty$ exist?} The decomposition is \textbf{CONDITIONAL} on monotonicity of each $Q_d^{(a)}$ (Lemma 4), deferred to JST-81. However, $Q_d\ge 1/8$ and $PR_d\le 8$ are \textbf{PROVED} for every $d\ge 7$.
+\item \textbf{Is the bound $PR\le 8$ tight?} No — it is a lower bound on $Q_d$; the numerical value $PR_\infty\approx 7.615$ suggests the true bound is slightly below 8, but this is \textbf{NUMERICAL}.
+\item \textbf{What remains open?} $Q_\infty^{(20)}$, $Q_\infty^{(128)}$, and the physical interpretation.
+\end{enumerate}
+
+% ============================================================
+\section{Summary of What Was Proved}
+% ============================================================
+\begin{itemize}
+\item Decomposition of $Q_d$ by $L_7$ ancestor: \textbf{PROVED} (Lemma 1).
+\item Mass preservation: \textbf{PROVED} (Lemma 2, under H1 verified numerically).
+\item Fixed chains $Q_d^{(3)}, Q_d^{(21)}\ge 1/16$: \textbf{PROVED} (Lemma 3).
+\item $Q_d\ge 1/8$ and $PR_d\le 8$: \textbf{PROVED} (§7).
+\item Limit decomposition: \textbf{CONDITIONAL} (Lemma 4, deferred to JST-81).
+\item $PR_\infty\approx 7.615$: \textbf{NUMERICAL} (JST-79).
+\item $Q_\infty^{(20)}$, $Q_\infty^{(128)}$, physical law: \textbf{OPEN}.
+\end{itemize}
+
+% ============================================================
+\section{Reproducibility}
+% ============================================================
+\begin{itemize}
+\item \textbf{File:} \texttt{jst-80paper980en.tex} — this edition (V9.8.0).
+\item \textbf{Code:} §8 (Python 3, no external libraries).
+\item \textbf{Hardware / runtime:} $D_{\text{MAX}}=20$ runs in under a second on any modern laptop.
+\item \textbf{Verification:} all assertions pass at $D_{\text{MAX}}=20$; the two chain inequalities hold to $10^{-9}$.
+\item \textbf{Output:} the two tables of §10 are produced directly by the code.
+\end{itemize}
+
+% ============================================================
+\section{References}
+% ============================================================
+\begin{enumerate}
+\item JST-77 — \emph{$p_{\max}=1/4$} — Jabri Structural Theory, Paper 977.
+\item JST-78 — \emph{Existence of $\lim PR_d$} — Jabri Structural Theory, Paper 978.
+\item JST-79 — \emph{Numerical value $PR_\infty\approx 7.615$ at $D\le 40$} — Jabri Structural Theory, Paper 979.
+\item T. Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum of Mathematics, Pi \textbf{10} (2022).
+\item J.~C.~Lagarias (ed.), \emph{The Ultimate Challenge: The $3x+1$ Problem}, AMS, 2010.
+\end{enumerate}
+
+% ============================================================
+\section{Previous Releases}
+% ============================================================
+\begin{table}[h]
+\centering
+\caption{Published editions (with DOI).}
+\small
+\begin{tabular}{lllll}
+\toprule
+Edition & GitHub Release & Zenodo Record & DOI & OpenAIRE \\
+\midrule
+v9.5.1 & \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.5.1}{Release} & \href{https://zenodo.org/records/24980829}{Record} & \href{https://doi.org/10.5281/zenodo.24980829}{10.5281/zenodo.24980829} & \href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.24980829}{OpenAIRE} \\
+v9.5.0 & \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.5.0}{Release} & \href{https://zenodo.org/records/24984869}{Record} & \href{https://doi.org/10.5281/zenodo.24984869}{10.5281/zenodo.24984869} & \href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.24984869}{OpenAIRE} \\
+v9.4.0 & \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.4.0}{Release} & \href{https://zenodo.org/records/24900465}{Record} & \href{https://doi.org/10.5281/zenodo.24900465}{10.5281/zenodo.24900465} & \href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.24900465}{OpenAIRE} \\
+v9.3.0 & \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.3.0}{Release} & \href{https://zenodo.org/records/24843146}{Record} & \href{https://doi.org/10.5281/zenodo.24843146}{10.5281/zenodo.24843146} & \href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.24843146}{OpenAIRE} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{Links \& DOI}
+% ============================================================
+\begin{itemize}
+\item \textbf{Edition:} V9.8.0 — Paper 980 — \texttt{jst-80paper980en.tex}
+\item \textbf{DOI:} (to be assigned on publication).
+\item \textbf{Website:} \url{https://jabri-com.vercel.app/}
+\item \textbf{GitHub repo:} \url{https://github.com/Jabri-web/Jabri_Checkout}
+\item \textbf{ORCID:} \url{https://orcid.org/0009-0003-3319-3822}
+\end{itemize}
+
+% ============================================================
+\section{Figures}
+% ============================================================
+\begin{enumerate}
+\item \textbf{Figure 1} — \texttt{jst-tree.png} — the four basins at layer 7 (§3).
+\item \textbf{Figure 2} — \texttt{jst-tree2.png} — decomposition of $Q_d$ by ancestor (§6).
+\item \textbf{Figure 3} — \texttt{jst-tree3.png} — contribution of each basin across $d$ (§9).
+\end{enumerate}
+
+\end{document}

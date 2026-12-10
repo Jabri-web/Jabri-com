@@ -1,0 +1,432 @@
+% ============================================================
+% JST-80 — تفكيك الذيل بحسب سلف الطبقة السابعة
+% Jabri Structural Theory — Paper 980 — V9.8.0
+% jst-80paper980ar.tex
+% Compile: xelatex (مرتين)
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\newfontfamily\englishfont{Latin Modern Roman}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+
+\geometry{margin=2.2cm}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+
+% ---------- الهيدر والفوتر (عنصران تنسيقيان — لا يُفهرسان) ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small JST-80 --- Tail Decomposition by L7 Ancestor}
+\fancyhead[R]{\small Paper 980 $\cdot$ V9.8.0}
+\fancyfoot[C]{\small \textcopyright\ Eng.\ Abdulla Mohammed Nasser Al-Jabri --- Sana'a, Yemen --- From Sanaa to the World --- jst-80paper980ar.tex (V9.8.0)}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ---------- بيئات ----------
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!10},
+  language=Python,
+  showstringspaces=false,
+  columns=fullflexible
+}
+
+\title{\textbf{JST-80 — تفكيك الذيل بحسب سلف الطبقة السابعة}\\
+\large JST-80 — Tail Decomposition by L7 Ancestor\\
+\normalsize Jabri Structural Theory — Paper 980 — V9.8.0}
+\author{م. عبدالله محمد ناصر الجبري\\
+\small Eng. Abdulla Mohammed Nasser Al-Jabri\\
+\small ORCID: 0009-0003-3319-3822 \\
+\small \texttt{jabri62018@gmail.com} \\
+\small \url{https://jabri-com.vercel.app/} \\
+\small صنعاء — اليمن}
+\date{10 ديسمبر 2026}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+\section*{1. المقدمة | Abstract}
+% ============================================================
+\textbf{العربية:} تندرج هذه الورقة ضمن \emph{نظرية الجبري البنيوية} (JST) التي تدرس الاحتمال البنيوي على شجرة كولاتز الجذرية. بعد ثبات $p_{\max}=1/4$ في JST-77، ووجود نهاية $PR_d$ في JST-78، والقيمة العددية $PR_\infty\approx 7.615$ في JST-79، بقي سؤال كمّي مفتوح: \textbf{من أين يأتي مقدار $Q_d$ فوق الحد $1/8$؟} تجيب JST-80 بالتفكيك بحسب السلف في الطبقة السابعة: $Q_d = \sum_{a\in L_7} Q_d^{(a)}$، وتُثبت أن سلسلتين حافظتين ($3\cdot 2^k$ و$21\cdot 2^k$) تساهمان بـ $1/16$ لكل منهما، فينتج $Q_d \ge 1/8$ ومنه $PR_d \le 8$ — تحسين الحد السابق من 16 إلى 8.
+
+\medskip
+\noindent\textbf{English:} This paper belongs to \emph{Jabri Structural Theory} (JST), which studies structural probability on the rooted Collatz tree. After JST-77 ($p_{\max}=1/4$), JST-78 (existence of $\lim PR_d$), and JST-79 (numerical $PR_\infty\approx 7.615$), one quantitative question remained: where does the excess of $Q_d$ above $1/8$ come from? JST-80 answers by decomposition over the layer-7 ancestor, proving that two fixed chains each contribute $1/16$, hence $Q_d \ge 1/8$ and $PR_d \le 8$ — improving the previous bound from 16 to 8.
+
+% ============================================================
+\section{الفهرس | Table of Contents}
+% ============================================================
+\begin{enumerate}
+\item المقدمة | Abstract
+\item الفهرس | Table of Contents
+\item التعاريف والصيغ والمعادلات | Definitions \& Formulas
+\item الفرضيات | Hypotheses
+\item النظريات | Theorems
+\item الاشتقاق | Derivation
+\item البرهان | Proof
+\item الأكواد | Code
+\item النتائج | Results
+\item الجداول | Tables
+\item الرسم | Plots
+\item الأسئلة المتوقعة | Expected Questions
+\item الخلاصة بما أُثبت | Summary of What Was Proved
+\item إعادة الإنتاجية | Reproducibility
+\item المراجع | References
+\item السابق | Previous Releases
+\item روابط هذه الورقة وDOI | Links \& DOI
+\item الصور | Figures
+\end{enumerate}
+
+% ============================================================
+\section{التعاريف والصيغ والمعادلات | Definitions \& Formulas}
+% ============================================================
+\textbf{خريطة كولاتز:} $T(n)=n/2$ إذا كان $n$ زوجياً، وإلا $3n+1$.
+
+\textbf{قاعدة القطع:} $P_{cut}(n) = \{2n\} \cup \{(n-1)/3 \text{ إذا } n\equiv 4\pmod 6\}$، مع استبعاد $1$ من $P_{cut}(4)$ لكسر الحلقة $4\to2\to1\to4$. ونضع $b(u)=|P_{cut}(u)|$.
+
+\textbf{طبقات الوصول الأول:} في الشجرة الجذرية ذات الجذر 1، طبقة الوصول الأول هي مجموعة العقد التي يكون مسارها الوحيد إلى الجذر أقصر مسار (تحت $T^{-1}$). لدينا:
+\[
+L_7 = \{3,\,20,\,21,\,128\}, \qquad p_7(a) = 1/4 \quad \forall a\in L_7.
+\]
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree.png}
+\caption{شكل 1 — شجرة الأحواض الأربعة عند المستوى السابع $L_7$.}
+\end{figure}
+
+\textbf{الكميات الأساسية:}
+\[
+Q_d = \sum_{v\in L_d} p_d(v)^2, \qquad
+Q_d^{(a)} = \sum_{anc_7(v)=a} p_d(v)^2, \qquad
+PR_d = \dfrac{1}{Q_d}.
+\]
+
+% ============================================================
+\section{الفرضيات | Hypotheses}
+% ============================================================
+\begin{enumerate}
+\item \textbf{H1 (السلامة):} $b(u)\ge 1$ لكل $u\in L_d$، $d\ge 7$ — محقق في النطاق العددي $d\le 40$.
+\item \textbf{H2 (التجزيء):} $L_d = \bigsqcup_{a\in L_7} L_d^{(a)}$ لكل $d\ge 7$ — يُبرهن في Lemma 1.
+\item \textbf{H3 (حفظ الكتلة):} $\sum_{v\in L_{d+1}} p_{d+1}(v) = \sum_{u\in L_d} p_d(u)$ لكل $d\ge 7$ — يُبرهن في Lemma 2.
+\end{enumerate}
+
+% ============================================================
+\section{النظريات | Theorems}
+% ============================================================
+\begin{lemma}[السلف الوحيد]
+لكل $d\ge 7$ ولكل $v\in L_d$، يوجد سلف وحيد $a(v)\in L_7$ بحيث $T^{d-7}(v)=a(v)$.
+\end{lemma}
+\begin{proof}
+$T$ دالة كلية على $\mathbb{N}$، إذن التكرار $T^{d-7}(v)$ معرّف وحيد. بما أن الشجرة مبنية بحيث $T$ تُنقص المستوى بمقدار 1، و$L_7\subset L_d$ لكل $d\ge 7$، فإن $T^{d-7}(v)\in L_7$. \textbf{الوحدة:} لو وُجد سلفان $a_1\neq a_2\in L_7$ لـ $v$، لكان $T$ متعددة القيم على مسار $v$ — مستحيل لأن $T$ دالة. إذن $a(v)$ وحيد. ∎
+\end{proof}
+
+\begin{lemma}[حفظ الكتلة]
+بافتراض H1، لكل $d\ge 7$: $\sum_{v\in L_{d+1}} p_{d+1}(v) = \sum_{u\in L_d} p_d(u)$.
+\end{lemma}
+\begin{proof}
+بالتعريف $p_{d+1}(v)=p_d(T(v))/b(T(v))$. نجمع على $v\in L_{d+1}$ مجمّعين بحسب الأب الوحيد $u=T(v)\in L_d$:
+\[
+\sum_{v\in L_{d+1}} p_{d+1}(v) = \sum_{u\in L_d} b(u)\cdot \frac{p_d(u)}{b(u)} = \sum_{u\in L_d} p_d(u). \quad \blacksquare
+\]
+\end{proof}
+
+\begin{lemma}[السلسلتان الحافظتان]
+لكل $k\ge 0$، السلسلتان $C_3=\{3\cdot 2^k\}$ و$C_{21}=\{21\cdot 2^k\}$ تحققان: (i) زوجيتان ولا تحققان $\equiv 4\pmod 6$ أبداً؛ (ii) $b=1$ على طولهما؛ (iii) $p_{d+1}(3\cdot 2^{k+1})=p_d(3\cdot 2^k)$ وبالمثل لـ $21$. وبالتالي لكل $d\ge 7$: $Q_d^{(3)}\ge 1/16$ و$Q_d^{(21)}\ge 1/16$.
+\end{lemma}
+\begin{proof}
+\textbf{(i)} $3\cdot 2^k$ زوجية، وباقيها modulo 6 هو $0$ إذا $k\ge 1$ و$3$ إذا $k=0$ — لا تساوي 4 أبداً. وبالمثل $21\cdot 2^k$ زوجية و$\equiv 3\pmod 6$ دائماً.
+
+\textbf{(ii)} بما أن قاعدة القطع لا تضيف حافة إضافية عندما $n\not\equiv 4\pmod 6$، فإن $P_{cut}(3\cdot 2^k)=\{3\cdot 2^{k+1}\}$، إذن $b=1$. وبالمثل لـ $21$.
+
+\textbf{(iii)} $p_{d+1}(3\cdot 2^{k+1}) = p_d(3\cdot 2^k)/b(3\cdot 2^k) = p_d(3\cdot 2^k)$. بالاستقراء من $p_7(3)=1/4$ (وبالمثل $p_7(21)=1/4$):
+\[
+p_d(3\cdot 2^{d-7}) = \tfrac14, \qquad p_d(21\cdot 2^{d-7}) = \tfrac14.
+\]
+إذن مساهمة كل عقدة في $Q_d^{(a)}$ هي $(1/4)^2=1/16$، ومنه $Q_d^{(3)}\ge 1/16$ و$Q_d^{(21)}\ge 1/16$. ∎
+\end{proof}
+
+\begin{lemma}[النهاية — CONDITIONAL]
+لكل $a\in L_7$، $(Q_d^{(a)})_{d\ge 7}$ محصورة: $0\le Q_d^{(a)}\le 1$. وجود النهاية يتطلب رتابة $(Q_d^{(a)})_d$ — \textbf{غير مثبتة في هذه الورقة}؛ نصنّفها \textbf{CONDITIONAL} ونؤجل الرتابة إلى JST-81.
+\end{lemma}
+\begin{proof}
+التناقص وحده لا يكفي لوجود النهاية — بل يحتاج رتابة. لكن التفكيك ينتقل إلى النهاية \textbf{بشرط} وجود نهايات كل $Q_d^{(a)}$، وعدد الأحواض أربعة فقط ($|L_7|=4$)، فلا تفكيك متكرر: $Q_\infty = \sum_{a\in L_7} Q_\infty^{(a)}$. ∎
+\end{proof}
+
+% ============================================================
+\section{الاشتقاق | Derivation}
+% ============================================================
+\textbf{الخطوة 1 — التجزيء (Lemma 1):} $L_d = \bigsqcup_{a\in L_7} L_d^{(a)}$، إذن $Q_d = \sum_{a\in L_7} Q_d^{(a)}$.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree2.png}
+\caption{شكل 2 — تفكيك $Q_d$ بحسب السلف في $L_7$.}
+\end{figure}
+
+\textbf{الخطوة 2 — ثبات الاحتمال (Lemma 3.iii):} على طول $C_3$ و$C_{21}$، $b=1$، فالكتلة $1/4$ تنتقل دون تخفيف: $p_d(3\cdot 2^{d-7})=p_d(21\cdot 2^{d-7})=1/4$.
+
+\textbf{الخطوة 3 — مساهمتا المربع:} كل من هاتين العقدتين تساهم بـ $(1/4)^2=1/16$ في حوضها.
+
+\textbf{الخطوة 4 — التجميع:}
+\[
+Q_d = Q_d^{(3)}+Q_d^{(20)}+Q_d^{(21)}+Q_d^{(128)} \ge \frac{1}{16}+0+\frac{1}{16}+0 = \frac18.
+\]
+\textbf{الخطوة 5 — الانعكاس:} $PR_d = 1/Q_d \le 8$.
+
+% ============================================================
+\section{البرهان | Proof}
+% ============================================================
+\begin{theorem}[الحد الرئيسي]
+لكل $d\ge 7$:
+\[
+Q_d = Q_d^{(3)}+Q_d^{(20)}+Q_d^{(21)}+Q_d^{(128)}, \qquad Q_d\ge \frac18, \qquad PR_d\le 8.
+\]
+\end{theorem}
+\begin{proof}
+التفكيك من Lemma 1. الحد الأدنى من Lemma 3 (كل من $Q_d^{(3)}$ و$Q_d^{(21)}$ $\ge 1/16$). إذن $Q_d\ge 1/8$، ومنه $PR_d\le 8$. $\blacksquare$
+\end{proof}
+
+\noindent\textbf{حدود البرهان:} تفكيك النهاية $Q_\infty = 1/8 + Q_\infty^{(20)} + Q_\infty^{(128)}$ \textbf{CONDITIONAL} على رتابة كل $Q_d^{(a)}$ (Lemma 4). القيمة العددية $PR_\infty\approx 7.615$ \textbf{NUMERICAL} من JST-79.
+
+% ============================================================
+\section{الأكواد | Code}
+% ============================================================
+\begin{lstlisting}
+import math
+
+def T(n):
+    return n // 2 if n % 2 == 0 else 3 * n + 1
+
+def P_cut(n):
+    # P_cut تحدد الحواف المستخدمة لبناء الشجرة فقط (أي b(n)).
+    # لا تغيّر T، ولا تعريف السوابق الكاملة L_d.
+    # عند n ≡ 4 (mod 6) تُضاف الحافة (n-1)/3.
+    # حالة n=4 تستبعد 1 لكسر الحلقة 4->2->1->4.
+    s = {2 * n}
+    if n % 6 == 4:
+        s.add((n - 1) // 3)
+    if n == 4:
+        s.discard(1)
+    return s
+
+def b(u):
+    return len(P_cut(u))
+
+D_MAX = 20
+layers = {0: {1}}
+seen = {1}
+deleted = 0
+
+for d in range(D_MAX):
+    nxt = set()
+    for y in layers[d]:
+        for c in P_cut(y):
+            if c in seen:
+                deleted += 1
+            else:
+                nxt.add(c)
+    layers[d + 1] = nxt
+    seen.update(nxt)
+
+assert deleted == 0
+
+p = {1: (1.0, 1)}
+for d in range(7):
+    pn = {}
+    for v in layers[d + 1]:
+        pv, anc = p[T(v)]
+        pn[v] = (pv / b(T(v)), anc)
+    p = pn
+
+p = {v: (pv, v) for v, (pv, _) in p.items()}
+
+for d in range(7, D_MAX + 1):
+    Q = sum(pv * pv for pv, _ in p.values())
+    PR = 1.0 / Q
+    contribs = {}
+    for pv, anc in p.values():
+        contribs[anc] = contribs.get(anc, 0.0) + pv * pv
+    print(f"d={d} Q={Q:.6f} PR={PR:.4f} contribs="
+          f"{ {a: round(c, 6) for a, c in sorted(contribs.items())} }")
+    assert abs(sum(contribs.values()) - Q) < 1e-9
+    assert contribs[3]  >= 0.0625 - 1e-9
+    assert contribs[21] >= 0.0625 - 1e-9
+    assert Q >= 0.125 - 1e-9
+    assert PR <= 8.0 + 1e-9
+    if d < D_MAX:
+        pn = {}
+        for v in layers[d + 1]:
+            pv, anc = p[T(v)]
+            pn[v] = (pv / b(T(v)), anc)
+        p = pn
+\end{lstlisting}
+
+% ============================================================
+\section{النتائج | Results}
+% ============================================================
+لكل $d\ge 7$: $Q_d\ge 1/8$، $PR_d\le 8$، $Q_d^{(3)}\ge 1/16$، $Q_d^{(21)}\ge 1/16$، والتفكيك $Q_d = \sum_{a\in L_7} Q_d^{(a)}$ دقيق.
+
+\medskip
+\noindent\textbf{التقدّم الكمي عبر الإصدارات:}\\
+JST-77: $p_{\max}=1/4$ (أساس).\\
+JST-78: $PR_d \le 16$.\\
+\textbf{JST-80: $PR_d \le 8$} — تحسين $\times 2$ في الحد.\\
+JST-79 (عددي): $PR_\infty\approx 7.615$ — الفجوة المتبقية بين 8 و7.615 هي $<0.4$.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree3.png}
+\caption{شكل 3 — مساهمة كل حوض عبر المستويات $d$.}
+\end{figure}
+
+% ============================================================
+\section{الجداول | Tables}
+% ============================================================
+\begin{table}[h]
+\centering
+\caption{جدول 1 — القيم العددية لـ $Q_d$، $PR_d$، والمساهمات الأربع.}
+\begin{tabular}{ccccccc}
+\toprule
+$d$ & $Q_d$ & $PR_d$ & $Q^{(3)}$ & $Q^{(20)}$ & $Q^{(21)}$ & $Q^{(128)}$ \\
+\midrule
+7  & 0.250000 & 4.0000 & 0.0625 & 0.0625   & 0.0625 & 0.0625 \\
+12 & 0.156250 & 6.4000 & 0.0625 & 0.015625 & 0.0625 & 0.015625 \\
+16 & 0.135254 & 7.3935 & 0.0625 & 0.004883 & 0.0625 & 0.005371 \\
+20 & 0.132202 & 7.5642 & 0.0625 & 0.003296 & 0.0625 & 0.003906 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{جدول 2 — تطور الحد الأعلى لـ $PR_d$ عبر إصدارات JST.}
+\begin{tabular}{lll}
+\toprule
+الإصدار & الحد الأعلى لـ $PR_d$ & الأساس \\
+\midrule
+JST-78 & 16 & $p_{\max}=1/4$ \\
+\textbf{JST-80} & \textbf{8} & تفكيك + سلسلتان حافظتان \\
+JST-79 (عددي) & $\approx 7.615$ & $D\le 40$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{القراءة:} مساهمتا 3 و21 ثابتتان. مساهمتا 20 و128 تتناقصان حتى $d=20$ — والتناقص حتى 20 لا يثبت أنهما تذهبان إلى الصفر، ولا يثبت وجود نهاية (Lemma 4).
+
+% ============================================================
+\section{الرسم | Plots}
+% ============================================================
+المخططات التالية تُنشأ من الكود (§8) وتُضمَّن كصور عند النشر:
+\begin{itemize}
+\item \texttt{tree\_L7.pdf} — شجرة الأحواض الأربعة.
+\item \texttt{Qd\_vs\_d.pdf} — $Q_d$ مقابل $d$، $7\le d\le 40$.
+\item \texttt{contribs\_vs\_d.pdf} — كل $Q_d^{(a)}$ مقابل $d$.
+\item \texttt{PR\_vs\_d.pdf} — $PR_d$ مقابل $d$، تُظهر الاقتراب من $\approx 7.615$.
+\end{itemize}
+
+% ============================================================
+\section{الأسئلة المتوقعة | Expected Questions}
+% ============================================================
+\begin{enumerate}
+\item \textbf{لماذا أربعة أحواض بالضبط؟} لأن $L_7=\{3,20,21,128\}$، ولا تقسيم فرعي إضافي في JST-80. العدد ثابت — ولذلك التفكيك ينتقل إلى النهاية فوراً بمجرد وجود نهايات الأربعة.
+\item \textbf{لماذا $b=1$ على طول $C_3$ و$C_{21}$؟} لأن السلسلتين لا تحققان $\equiv 4\pmod 6$ أبداً (Lemma 3.i).
+\item \textbf{هل $Q_\infty$ موجود؟} التفكيك \textbf{CONDITIONAL} على رتابة كل $Q_d^{(a)}$ (Lemma 4)، مؤجلة إلى JST-81. لكن $Q_d\ge 1/8$ و$PR_d\le 8$ \textbf{PROVED} لكل $d\ge 7$.
+\item \textbf{هل الحد $PR\le 8$ ضيق؟} لا — هو حد أدنى لـ $Q_d$، والقيمة العددية $PR_\infty\approx 7.615$ تُشير إلى أن الحد الحقيقي أقل قليلاً من 8، لكن هذا \textbf{NUMERICAL}.
+\item \textbf{ماذا يبقى مفتوحاً؟} $Q_\infty^{(20)}$، $Q_\infty^{(128)}$، والتفسير الفيزيائي.
+\end{enumerate}
+
+% ============================================================
+\section{الخلاصة بما أُثبت | Summary of What Was Proved}
+% ============================================================
+\begin{itemize}
+\item تفكيك $Q_d$ بحسب سلف $L_7$: \textbf{PROVED} (Lemma 1).
+\item حفظ الكتلة: \textbf{PROVED} (Lemma 2، بافتراض H1 المحقق عددياً).
+\item السلسلتان الثابتتان $Q_d^{(3)}, Q_d^{(21)}\ge 1/16$: \textbf{PROVED} (Lemma 3).
+\item $Q_d\ge 1/8$ و$PR_d\le 8$: \textbf{PROVED} (§7).
+\item تفكيك النهاية: \textbf{CONDITIONAL} (Lemma 4، مؤجلة إلى JST-81).
+\item $PR_\infty\approx 7.615$: \textbf{NUMERICAL} (JST-79).
+\item $Q_\infty^{(20)}$، $Q_\infty^{(128)}$، القانون الفيزيائي: \textbf{OPEN}.
+\end{itemize}
+
+% ============================================================
+\section{إعادة الإنتاجية | Reproducibility}
+% ============================================================
+\begin{itemize}
+\item \textbf{الملف:} \texttt{jst-80paper980ar.tex} — هذا الإصدار (V9.8.0).
+\item \textbf{الكود:} §8 (Python 3، لا مكتبات خارجية).
+\item \textbf{العتاد/الوقت:} $D_{\text{MAX}}=20$ يعمل في أقل من ثانية على أي حاسوب حديث.
+\item \textbf{التحقق:} كل الـ asserts تمر عند $D_{\text{MAX}}=20$؛ متباينتا السلسلتين تتحققان حتى $10^{-9}$.
+\item \textbf{الناتج:} جدولا §10 مباشرة من الكود.
+\end{itemize}
+
+% ============================================================
+\section{المراجع | References}
+% ============================================================
+\begin{enumerate}
+\item JST-77 — \emph{$p_{\max}=1/4$} — Jabri Structural Theory, Paper 977.
+\item JST-78 — \emph{Existence of $\lim PR_d$} — Jabri Structural Theory, Paper 978.
+\item JST-79 — \emph{Numerical value $PR_\infty\approx 7.615$ at $D\le 40$} — Jabri Structural Theory, Paper 979.
+\item T. Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum of Mathematics, Pi \textbf{10} (2022).
+\item J.~C.~Lagarias (ed.), \emph{The Ultimate Challenge: The $3x+1$ Problem}, AMS, 2010.
+\end{enumerate}
+
+% ============================================================
+\section{السابق | Previous Releases}
+% ============================================================
+\begin{table}[h]
+\centering
+\caption{الإصدارات المنشورة (مع DOI).}
+\small
+\begin{tabular}{lllll}
+\toprule
+الإصدار & GitHub Release & Zenodo Record & DOI & OpenAIRE \\
+\midrule
+v9.5.1 & \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.5.1}{Release} & \href{https://zenodo.org/records/24980829}{Record} & \href{https://doi.org/10.5281/zenodo.24980829}{10.5281/zenodo.24980829} & \href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.24980829}{OpenAIRE} \\
+v9.5.0 & \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.5.0}{Release} & \href{https://zenodo.org/records/24984869}{Record} & \href{https://doi.org/10.5281/zenodo.24984869}{10.5281/zenodo.24984869} & \href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.24984869}{OpenAIRE} \\
+v9.4.0 & \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.4.0}{Release} & \href{https://zenodo.org/records/24900465}{Record} & \href{https://doi.org/10.5281/zenodo.24900465}{10.5281/zenodo.24900465} & \href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.24900465}{OpenAIRE} \\
+v9.3.0 & \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.3.0}{Release} & \href{https://zenodo.org/records/24843146}{Record} & \href{https://doi.org/10.5281/zenodo.24843146}{10.5281/zenodo.24843146} & \href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.24843146}{OpenAIRE} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{روابط هذه الورقة وDOI | Links \& DOI}
+% ============================================================
+\begin{itemize}
+\item \textbf{الإصدار:} V9.8.0 — Paper 980 — \texttt{jst-80paper980ar.tex}
+\item \textbf{DOI:} (يُخصَّص عند النشر).
+\item \textbf{Website:} \url{https://jabri-com.vercel.app/}
+\item \textbf{GitHub repo:} \url{https://github.com/Jabri-web/Jabri_Checkout}
+\item \textbf{ORCID:} \url{https://orcid.org/0009-0003-3319-3822}
+\end{itemize}
+
+% ============================================================
+\section{الصور | Figures}
+% ============================================================
+\begin{enumerate}
+\item \textbf{شكل 1} — \texttt{jst-tree.png} — شجرة الأحواض الأربعة عند $L_7$ (§3).
+\item \textbf{شكل 2} — \texttt{jst-tree2.png} — تفكيك $Q_d$ بحسب السلف (§6).
+\item \textbf{شكل 3} — \texttt{jst-tree3.png} — مساهمة كل حوض عبر $d$ (§9).
+\end{enumerate}
+
+\end{document}

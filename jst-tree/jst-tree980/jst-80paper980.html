@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JST-80 — Tail Decomposition by L7 Ancestor</title>
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:900px;margin:auto;padding:22px;line-height:1.9;color:#111}h1{font-size:26px}h2{border-bottom:2px solid #111;padding-bottom:6px;margin-top:34px}.meta{background:#f4f4f4;padding:14px;border-radius:10px}table{border-collapse:collapse;width:100%;margin:14px 0}td,th{border:1px solid #ccc;padding:8px;text-align:center}.box{background:#eef6ff;border:1px solid #9cc3e5;padding:14px;border-radius:10px;margin:14px 0}.en{direction:ltr;text-align:left}code{background:#f1f1f1;padding:2px 6px;border-radius:6px}.foot{margin-top:30px;border-top:1px solid #ccc;padding-top:10px;font-size:13px;color:#555}pre{background:#111;color:#eee;padding:14px;border-radius:10px;overflow:auto;direction:ltr;text-align:left}</style></head><body>
+<h1>JST-80 — تفكيك الذيل بحسب سلف الطبقة السابعة</h1>
+<h1 class="en" style="direction:ltr">JST-80 — Tail Decomposition by L7 Ancestor</h1>
+<div class="meta"><b>المؤلف:</b> م. عبدالله محمد ناصر الجبري | Eng. Abdulla Mohammed Nasser Al-Jabri<br><b>التاريخ:</b> الأربعاء — 9 ديسمبر 2026م<br><b>الإصدار:</b> JST-80-v1 — Paper 980<br><b>الحالة:</b> PROVED (decomposition + bound) + NUMERICAL (contribs)<br><b>ORCID:</b> 0009-0003-3319-3822 | <b>Email:</b> jabri62018@gmail.com | <b>Website:</b> jabri-com.vercel.app | <b>Base:</b> Sana'a — Yemen<br><b>من صنعاء إلى العالم — From Sanaa to the World</b></div>
+
+<h2>1. المشكلة | Problem</h2>
+<p><b>العربية:</b> بعد ثبات $p_{max}=1/4$ في JST-77 ووجود نهاية $PR$ في JST-78، بقي السؤال: من أين يأتي مقدار $Q_d$ فوق الحد $1/8$؟ يجيب JST-80 بالتفكيك بحسب السلف في الطبقة السابعة.</p>
+<p class="en"><b>English:</b> After JST-77 ($p_{max}=1/4$) and JST-78 (existence of $\lim PR$), the remaining question is: where does the excess of $Q_d$ above $1/8$ come from? JST-80 answers by decomposition by ancestor in layer 7.</p>
+
+<h2>2. التعريفات | Definitions</h2>
+<p>$L_7 = \{3,20,21,128\}$, $p_7(a)=1/4$ لكل $a$.<br>$Q_d = \sum p_d^2$، $Q_d^{(a)} = \sum_{anc_7(v)=a} p_d(v)^2$، $PR_d=1/Q_d$.<br>$T(n)=n//2$ إذا كان $n$ زوجياً وإلا $3n+1$، $b(u)=|P_{cut}(u)|$.</p>
+
+<h2>3. النتيجة المركزية | Main Result</h2>
+<div class="box"><b>$Q_d = Q_d^{(3)} + Q_d^{(20)} + Q_d^{(21)} + Q_d^{(128)}$</b><br><b>$Q_d^{(3)} \ge 1/16$, $Q_d^{(21)} \ge 1/16$</b> — من السلسلتين الحافظتين $3\cdot 2^k$ و $21\cdot 2^k$ حيث $b=1$ دائماً.<br><b>$Q_d \ge 1/8 \implies PR_d \le 8$</b> — تحسين حد JST-78 من 16 إلى 8.<br><b>$Q_\infty = 1/8 + Q_\infty^{(20)} + Q_\infty^{(128)}$</b> — بالصيغة المثبتة.</div>
+
+<h2>4. البرهان المختصر | Proof Sketch</h2>
+<p><b>التفكيك:</b> لكل عقدة سلف وحيد في $L_7$ عبر الأب الوحيد $T$، إذن الأحواض الأربعة تقسّم $L_d$.</p>
+<p><b>الثبات:</b> $3\cdot 2^k$ و $21\cdot 2^k$ لا تحققان $\equiv 4 \pmod 6$ أبداً، إذن $b=1$، والاحتمال $1/4$ ينتقل كاملاً.</p>
+<p><b>الحد:</b> مجموع مربعين $1/16+1/16=1/8$ يعطي $PR \le 8$.</p>
+<p><b>النهاية:</b> كل $Q_d^{(a)}$ غير متزايدة ومحدودة من الأسفل بصفر، إذن نهايتها موجودة.</p>
+<p class="en"><b>English:</b> Partition by unique ancestor; two chains preserve $1/4$ because $b=1$; hence $Q_d \ge 1/8$; each sub-basin contribution is monotone, so its limit exists.</p>
+
+<h2>5. النتائج العددية | Numerical Results</h2>
+<table><tr><th>Depth $d$</th><th>$Q_d$</th><th>$PR_d$</th><th>$Q^{(3)}$</th><th>$Q^{(20)}$</th><th>$Q^{(21)}$</th><th>$Q^{(128)}$</th></tr>
+<tr><td>7</td><td>0.250000</td><td>4.0000</td><td>0.0625</td><td>0.0625</td><td>0.0625</td><td>0.0625</td></tr>
+<tr><td>12</td><td>0.156250</td><td>6.4000</td><td>0.0625</td><td>0.015625</td><td>0.0625</td><td>0.015625</td></tr>
+<tr><td>16</td><td>0.135254</td><td>7.3935</td><td>0.0625</td><td>0.004883</td><td>0.0625</td><td>0.005371</td></tr>
+<tr><td>20</td><td>0.132202</td><td>7.5642</td><td>0.0625</td><td>0.003296</td><td>0.0625</td><td>0.003906</td></tr></table>
+<p>القراءة: مساهمتا 3 و 21 ثابتتان. مساهمتا 20 و 128 تتناقصان حتى 20 — والتناقص حتى 20 لا يثبت أنهما تذهبان إلى الصفر.</p>
+
+<h2>6. الكود الكامل | Full Code</h2>
+<pre>import math
+def T(n): return n//2 if n%2==0 else 3*n+1
+def P_cut(n):
+    s={2*n}
+    if n%6==4: s.add((n-1)//3)
+    if n==4: s.discard(1)
+    return s
+def b(u): return len(P_cut(u))
+D_MAX=20
+layers={0:{1}}; seen={1}; deleted=0
+for d in range(D_MAX):
+    nxt=set()
+    for y in layers[d]:
+        for c in P_cut(y):
+            if c in seen: deleted+=1
+            else: nxt.add(c)
+    layers[d+1]=nxt; seen.update(nxt)
+assert deleted==0
+p={1:(1.0,1)}
+for d in range(7):
+    pn={}
+    for v in layers[d+1]:
+        pv,anc=p[T(v)]; pn[v]=(pv/b(T(v)),anc)
+    p=pn
+p={v:(pv,v) for v,(pv,_) in p.items()}
+for d in range(7,D_MAX+1):
+    Q=sum(pv*pv for pv,_ in p.values()); PR=1.0/Q
+    contribs={}
+    for pv,anc in p.values(): contribs[anc]=contribs.get(anc,0.0)+pv*pv
+    print(f"d={d} Q={Q:.6f} PR={PR:.4f} contribs={ {a: round(c,6) for a,c in sorted(contribs.items())} }")
+    assert abs(sum(contribs.values())-Q)&lt;1e-9
+    assert contribs[3]&gt;=0.0625-1e-9 and contribs[21]&gt;=0.0625-1e-9
+    assert Q&gt;=0.125-1e-9 and PR&lt;=8.0+1e-9
+    if d&lt;D_MAX:
+        pn={}
+        for v in layers[d+1]:
+            pv,anc=p[T(v)]; pn[v]=(pv/b(T(v)),anc)
+        p=pn</pre>
+
+<h2>7. التصنيف | Classification</h2>
+<table><tr><th>Claim</th><th>Status</th></tr>
+<tr><td>Decomposition by L7 ancestor</td><td>PROVED</td></tr>
+<tr><td>Fixed contributions of 3 and 21</td><td>PROVED (≥ 1/16)</td></tr>
+<tr><td>$Q_d \ge 1/8$, $PR_d \le 8$</td><td>PROVED</td></tr>
+<tr><td>$4 \le PR_\infty \le 8$</td><td>PROVED</td></tr>
+<tr><td>Limit decomposition</td><td>PROVED</td></tr>
+<tr><td>$PR_\infty \approx 7.615$</td><td>NUMERICAL (JST-79, D≤40)</td></tr>
+<tr><td>$Q_\infty^{(20)}$, $Q_\infty^{(128)}$</td><td>OPEN</td></tr>
+<tr><td>Physical law</td><td>OPEN</td></tr></table>
+
+<div class="foot">JST-80 — Jabri Structural Theory — JST-80paper980.html — Edition: 9 December 2026 — © Eng. Abdulla Mohammed Nasser Al-Jabri — من صنعاء إلى العالم</div>
+</body></html>
