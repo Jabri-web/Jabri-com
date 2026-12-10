@@ -1,0 +1,1022 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=2.2cm}
+\title{JST-51 to JST-60 --- Complete Reproducibility\\Paper 960 --- JST v9.6.0}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri\\Heaven Al-Jabri --- From Sanaa to the World}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper is the complete reference file for JST-51 to JST-60.
+It states the definitions, the derivations, the test tables for every case,
+the full reproduction code, the full execution output, and the audit corrections
+of v3, v4 and v5.
+Status: EXECUTED --- 182 CASE RECORDS PASS --- 0 FAIL. Updated with JST-60-v4 (TEST N1-N5, separate reference).
+182 is the number of main case records counted by \texttt{total\_pass} /
+\texttt{total\_all}. It is not the number of \texttt{assert} statements,
+and it is not the sum of all sub-checks. Sub-checks have their own counters:
+JST-55 permutations 60/60, JST-58 permutations 23/23 (up to 3 per set).
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Problem and scope}
+The problem is the first meeting point of two or more forward orbits under
+$T$, the classification of that meeting, its distance and height, the shared
+tail, symmetry, $k$-way meeting, ancestor chains, layers, and branching entries.
+The scope of the computational part is the samples stated in each section.
+No claim is made here beyond what the definitions, derivations and tests in this
+paper establish. Generalisation beyond the tested samples is open.
+
+\section{Definitions}
+\begin{align}
+T(n) &= \begin{cases} n/2 & n \text{ even} \\ 3n+1 & n \text{ odd} \end{cases} \\
+\text{path}(u,v) &= [u, T(u), T^2(u), \dots, v] \\
+\tau(v,u) &= |\text{path}(u,v)| - 1 \\
+P_{\mathrm{full}}(n) &= \{2n\} \cup \{(n-1)/3 \text{ if } n \equiv 4 \pmod 6\} \\
+P_{\mathrm{cut}}(n) &= P_{\mathrm{full}}(n) \setminus \{1\} \text{ if } n=4, \text{ else } P_{\mathrm{full}}(n)
+\end{align}
+$P_{\mathrm{full}}$ and $P_{\mathrm{cut}}$ must not be unified.
+$P_{\mathrm{full}}$ includes the predecessor $1$ of $4$.
+$P_{\mathrm{cut}}$ discards $1$ at $n=4$ to cut the cycle in tree building.
+\texttt{max\_steps} is the maximum number of allowed \emph{edges} in a path;
+arrival is checked before the limit, so $10000$ edges are allowed.
+
+\section{Derivations}
+\subsection{First meeting point}
+For $u_1, u_2$ with paths $P_1, P_2$ to $1$, let
+$C = P_1 \cap P_2$ in the order of $P_1$. Then $w = C_0$ is the first common
+node. Let $i_1 = \mathrm{index}(w,P_1)$ and $i_2 = \mathrm{index}(w,P_2)$.
+
+\subsection{Classification}
+\begin{itemize}
+\item $u_1 = u_2$: SAME.
+\item $w \in \{u_1,u_2\}$: ANCESTOR.
+\item $i_1 = i_2 = 1$: SIBLING.
+\item $w = 1$: ROOT\_ONLY.
+\item otherwise: DIFFERENT\_BRANCH.
+\end{itemize}
+This classification is checked in JST-51 as a consistency check: it re-derives
+the same classification logic from the recomputed paths. It is not a fully
+independent oracle, because it uses the same \texttt{path\_to\_root}.
+
+\subsection{Distance and height}
+Let $h_w = \tau(1,w)$. Then
+\begin{equation}
+i_1 + h_w = \tau(1,u_1), \qquad i_2 + h_w = \tau(1,u_2), \qquad
+d = i_1 + i_2 = \tau(1,u_1) + \tau(1,u_2) - 2 h_w .
+\end{equation}
+
+\subsection{Shared tail}
+The tail from $w$ to $1$ has length $h_w+1$. In JST-53 the tail is measured
+on the first path. In JST-59 the tail is measured on every path:
+$\mathrm{TailLen}_{\mathrm{measured}} = |P| - \mathrm{index}(w,P)$,
+and each measured tail is compared with $\mathrm{TailLen}_{\mathrm{theory}} = h_w+1$.
+
+\subsection{Symmetry}
+For every ordered pair, $w(u_1,u_2) = w(u_2,u_1)$,
+$i_1(u_1,u_2) = i_2(u_2,u_1)$, $i_2(u_1,u_2) = i_1(u_2,u_1)$,
+and the two paths are exchanged. JST-54 checks this on $64$ pairs.
+
+\subsection{$k$-way meeting}
+$lca_k$ folds pairwise meetings. Order independence is checked by permutations.
+JST-55 checks all $6$ permutations of each triple: $60/60$.
+JST-58 checks up to $3$ permutations per set: $23/23$, not all permutations.
+The set $[3,20]$ has only $2$ permutations, so $7 \times 3 + 2 = 23$.
+
+\subsection{Layers}
+Layers are built backward with $P_{\mathrm{cut}}$ to depth $12$.
+Disjointness, depth, size bound, reachability to the root, and rebuild are
+checked. Rebuild uses the same function, so it is a determinism check,
+not a second algorithm. $MISSING: 0$ means every generated node in this
+construction reaches the root; it does not prove completeness of the whole tree.
+
+\subsection{Branching entries}
+For a $k$-way meeting $w$, each path enters $w$ from an entry node
+$p[d-1]$ where $d = \mathrm{index}(w,p)$, or from $w$ itself when $d=0$.
+The distinct entries $E_w$ must satisfy $E_w \subseteq P_{\mathrm{full}}(w)$
+and $|E_w| \le |P_{\mathrm{full}}(w)|$.
+
+\section{Summary of counts}
+\begin{center}
+\begin{tabular}{|l|r|r|}
+\hline
+Section & Cases & Result \\ \hline
+JST-51 & 14 & 14/14 PASS \\ \hline
+JST-52 & 16 & 16/16 PASS \\ \hline
+JST-53 & 23 & 23/23 PASS \\ \hline
+JST-54 & 64 & 64/64 PASS \\ \hline
+JST-55 & 10 & 10/10 PASS, perms 60/60 \\ \hline
+JST-56 & 12 & 12/12 PASS, STEPS 433 \\ \hline
+JST-57 & 13 & 13/13 PASS, NODES 47 \\ \hline
+JST-58 & 8 & 8/8 PASS, perms 23/23 \\ \hline
+JST-59 & 10 & 10/10 PASS \\ \hline
+JST-60 & 12 & 12/12 PASS \\ \hline
+\textbf{Total} & \textbf{182} & \textbf{182 CASE RECORDS PASS, 0 FAIL} \\ \hline
+\end{tabular}
+\end{center}
+
+\section{JST-51 --- LCA Classification --- 14 cases}
+\begin{longtable}{|r|r|r|r|r|l|}
+\hline
+$u_1$ & $u_2$ & $w$ & $i_1$ & $i_2$ & Class \\ \hline
+10 & 20 & 10 & 0 & 1 & ANCESTOR \\ \hline
+20 & 3 & 10 & 1 & 1 & SIBLING \\ \hline
+10 & 3 & 10 & 0 & 1 & ANCESTOR \\ \hline
+128 & 21 & 64 & 1 & 1 & SIBLING \\ \hline
+64 & 21 & 64 & 0 & 1 & ANCESTOR \\ \hline
+32 & 64 & 32 & 0 & 1 & ANCESTOR \\ \hline
+5 & 5 & 5 & 0 & 0 & SAME \\ \hline
+5 & 10 & 5 & 0 & 1 & ANCESTOR \\ \hline
+16 & 5 & 16 & 0 & 1 & ANCESTOR \\ \hline
+8 & 4 & 4 & 1 & 0 & ANCESTOR \\ \hline
+40 & 6 & 10 & 2 & 2 & DIFFERENT\_BRANCH \\ \hline
+3 & 6 & 3 & 0 & 1 & ANCESTOR \\ \hline
+12 & 18 & 10 & 3 & 14 & DIFFERENT\_BRANCH \\ \hline
+7 & 9 & 7 & 0 & 3 & ANCESTOR \\ \hline
+\end{longtable}
+
+\section{JST-52 --- Meeting Distance and Height --- 16 cases}
+\begin{longtable}{|r|r|r|r|r|r|r|l|}
+\hline
+$u_1$ & $u_2$ & $w$ & $h_w$ & $\tau_1$ & $\tau_2$ & $d$ & Class \\ \hline
+10 & 20 & 10 & 6 & 6 & 7 & 1 & ANCESTOR \\ \hline
+20 & 3 & 10 & 6 & 7 & 7 & 2 & SIBLING \\ \hline
+10 & 3 & 10 & 6 & 6 & 7 & 1 & ANCESTOR \\ \hline
+128 & 21 & 64 & 6 & 7 & 7 & 2 & SIBLING \\ \hline
+64 & 21 & 64 & 6 & 6 & 7 & 1 & ANCESTOR \\ \hline
+32 & 64 & 32 & 5 & 5 & 6 & 1 & ANCESTOR \\ \hline
+5 & 5 & 5 & 5 & 5 & 5 & 0 & SAME \\ \hline
+5 & 10 & 5 & 5 & 5 & 6 & 1 & ANCESTOR \\ \hline
+16 & 5 & 16 & 4 & 4 & 5 & 1 & ANCESTOR \\ \hline
+8 & 4 & 4 & 2 & 3 & 2 & 1 & ANCESTOR \\ \hline
+40 & 6 & 10 & 6 & 8 & 8 & 4 & DIFFERENT\_BRANCH \\ \hline
+3 & 6 & 3 & 7 & 7 & 8 & 1 & ANCESTOR \\ \hline
+12 & 18 & 10 & 6 & 9 & 20 & 17 & DIFFERENT\_BRANCH \\ \hline
+7 & 9 & 7 & 16 & 16 & 19 & 3 & ANCESTOR \\ \hline
+27 & 31 & 31 & 106 & 111 & 106 & 5 & ANCESTOR \\ \hline
+97 & 100 & 40 & 8 & 118 & 25 & 127 & DIFFERENT\_BRANCH \\ \hline
+\end{longtable}
+
+\section{JST-53 --- Shared Tail and Branching --- 23 cases}
+\begin{longtable}{|r|r|r|r|r|l|l|}
+\hline
+$u_1$ & $u_2$ & $w$ & TailLen & Branch & Pred & Class \\ \hline
+10 & 20 & 10 & 7 & 2 & [3, 20] & ANCESTOR \\ \hline
+20 & 3 & 10 & 7 & 2 & [3, 20] & SIBLING \\ \hline
+10 & 3 & 10 & 7 & 2 & [3, 20] & ANCESTOR \\ \hline
+128 & 21 & 64 & 7 & 2 & [21, 128] & SIBLING \\ \hline
+64 & 21 & 64 & 7 & 2 & [21, 128] & ANCESTOR \\ \hline
+32 & 64 & 32 & 6 & 1 & [64] & ANCESTOR \\ \hline
+5 & 5 & 5 & 6 & 1 & [10] & SAME \\ \hline
+5 & 10 & 5 & 6 & 1 & [10] & ANCESTOR \\ \hline
+16 & 5 & 16 & 5 & 2 & [5, 32] & ANCESTOR \\ \hline
+8 & 4 & 4 & 3 & 2 & [1, 8] & ANCESTOR \\ \hline
+40 & 6 & 10 & 7 & 2 & [3, 20] & DIFFERENT\_BRANCH \\ \hline
+3 & 6 & 3 & 8 & 1 & [6] & ANCESTOR \\ \hline
+12 & 18 & 10 & 7 & 2 & [3, 20] & DIFFERENT\_BRANCH \\ \hline
+7 & 9 & 7 & 17 & 1 & [14] & ANCESTOR \\ \hline
+27 & 31 & 31 & 107 & 1 & [62] & ANCESTOR \\ \hline
+97 & 100 & 40 & 9 & 2 & [13, 80] & DIFFERENT\_BRANCH \\ \hline
+1 & 1 & 1 & 1 & 1 & [2] & SAME \\ \hline
+1 & 2 & 1 & 1 & 1 & [2] & ANCESTOR \\ \hline
+2 & 4 & 2 & 2 & 1 & [4] & ANCESTOR \\ \hline
+4 & 8 & 4 & 3 & 2 & [1, 8] & ANCESTOR \\ \hline
+6 & 10 & 10 & 7 & 2 & [3, 20] & ANCESTOR \\ \hline
+21 & 42 & 21 & 8 & 1 & [42] & ANCESTOR \\ \hline
+3 & 21 & 16 & 5 & 2 & [5, 32] & DIFFERENT\_BRANCH \\ \hline
+\end{longtable}
+
+\section{JST-54 --- Matrix Symmetry --- 64 pairs}
+\begin{longtable}{|r|r|r|r|l|}
+\hline
+$u_1$ & $u_2$ & $w$ & $d$ & Class \\ \hline
+3 & 3 & 3 & 0 & SAME \\ \hline
+3 & 20 & 10 & 2 & SIBLING \\ \hline
+3 & 21 & 16 & 6 & DIFFERENT\_BRANCH \\ \hline
+3 & 128 & 16 & 6 & DIFFERENT\_BRANCH \\ \hline
+3 & 5 & 5 & 2 & ANCESTOR \\ \hline
+3 & 10 & 10 & 1 & ANCESTOR \\ \hline
+3 & 6 & 3 & 1 & ANCESTOR \\ \hline
+3 & 40 & 10 & 3 & DIFFERENT\_BRANCH \\ \hline
+20 & 3 & 10 & 2 & SIBLING \\ \hline
+20 & 20 & 20 & 0 & SAME \\ \hline
+20 & 21 & 16 & 6 & DIFFERENT\_BRANCH \\ \hline
+20 & 128 & 16 & 6 & DIFFERENT\_BRANCH \\ \hline
+20 & 5 & 5 & 2 & ANCESTOR \\ \hline
+20 & 10 & 10 & 1 & ANCESTOR \\ \hline
+20 & 6 & 10 & 3 & DIFFERENT\_BRANCH \\ \hline
+20 & 40 & 20 & 1 & ANCESTOR \\ \hline
+21 & 3 & 16 & 6 & DIFFERENT\_BRANCH \\ \hline
+21 & 20 & 16 & 6 & DIFFERENT\_BRANCH \\ \hline
+21 & 21 & 21 & 0 & SAME \\ \hline
+21 & 128 & 64 & 2 & SIBLING \\ \hline
+21 & 5 & 16 & 4 & DIFFERENT\_BRANCH \\ \hline
+21 & 10 & 16 & 5 & DIFFERENT\_BRANCH \\ \hline
+21 & 6 & 16 & 7 & DIFFERENT\_BRANCH \\ \hline
+21 & 40 & 16 & 7 & DIFFERENT\_BRANCH \\ \hline
+128 & 3 & 16 & 6 & DIFFERENT\_BRANCH \\ \hline
+128 & 20 & 16 & 6 & DIFFERENT\_BRANCH \\ \hline
+128 & 21 & 64 & 2 & SIBLING \\ \hline
+128 & 128 & 128 & 0 & SAME \\ \hline
+128 & 5 & 16 & 4 & DIFFERENT\_BRANCH \\ \hline
+128 & 10 & 16 & 5 & DIFFERENT\_BRANCH \\ \hline
+128 & 6 & 16 & 7 & DIFFERENT\_BRANCH \\ \hline
+128 & 40 & 16 & 7 & DIFFERENT\_BRANCH \\ \hline
+5 & 3 & 5 & 2 & ANCESTOR \\ \hline
+5 & 20 & 5 & 2 & ANCESTOR \\ \hline
+5 & 21 & 16 & 4 & DIFFERENT\_BRANCH \\ \hline
+5 & 128 & 16 & 4 & DIFFERENT\_BRANCH \\ \hline
+5 & 5 & 5 & 0 & SAME \\ \hline
+5 & 10 & 5 & 1 & ANCESTOR \\ \hline
+5 & 6 & 5 & 3 & ANCESTOR \\ \hline
+5 & 40 & 5 & 3 & ANCESTOR \\ \hline
+10 & 3 & 10 & 1 & ANCESTOR \\ \hline
+10 & 20 & 10 & 1 & ANCESTOR \\ \hline
+10 & 21 & 16 & 5 & DIFFERENT\_BRANCH \\ \hline
+10 & 128 & 16 & 5 & DIFFERENT\_BRANCH \\ \hline
+10 & 5 & 5 & 1 & ANCESTOR \\ \hline
+10 & 10 & 10 & 0 & SAME \\ \hline
+10 & 6 & 10 & 2 & ANCESTOR \\ \hline
+10 & 40 & 10 & 2 & ANCESTOR \\ \hline
+6 & 3 & 3 & 1 & ANCESTOR \\ \hline
+6 & 20 & 10 & 3 & DIFFERENT\_BRANCH \\ \hline
+6 & 21 & 16 & 7 & DIFFERENT\_BRANCH \\ \hline
+6 & 128 & 16 & 7 & DIFFERENT\_BRANCH \\ \hline
+6 & 5 & 5 & 3 & ANCESTOR \\ \hline
+6 & 10 & 10 & 2 & ANCESTOR \\ \hline
+6 & 6 & 6 & 0 & SAME \\ \hline
+6 & 40 & 10 & 4 & DIFFERENT\_BRANCH \\ \hline
+40 & 3 & 10 & 3 & DIFFERENT\_BRANCH \\ \hline
+40 & 20 & 20 & 1 & ANCESTOR \\ \hline
+40 & 21 & 16 & 7 & DIFFERENT\_BRANCH \\ \hline
+40 & 128 & 16 & 7 & DIFFERENT\_BRANCH \\ \hline
+40 & 5 & 5 & 3 & ANCESTOR \\ \hline
+40 & 10 & 10 & 2 & ANCESTOR \\ \hline
+40 & 6 & 10 & 4 & DIFFERENT\_BRANCH \\ \hline
+40 & 40 & 40 & 0 & SAME \\ \hline
+\end{longtable}
+
+\section{JST-55 --- Order Independence --- 10 triples, 60 permutations}
+\begin{longtable}{|l|r|r|}
+\hline
+Triple & $w$ & Permutations \\ \hline
+(3,20,40) & 10 & 6/6 \\ \hline
+(21,128,5) & 16 & 6/6 \\ \hline
+(3,21,128) & 16 & 6/6 \\ \hline
+(5,10,6) & 5 & 6/6 \\ \hline
+(20,3,6) & 10 & 6/6 \\ \hline
+(10,21,40) & 16 & 6/6 \\ \hline
+(3,5,10) & 5 & 6/6 \\ \hline
+(27,31,97) & 94 & 6/6 \\ \hline
+(1,2,4) & 1 & 6/6 \\ \hline
+(6,40,100) & 10 & 6/6 \\ \hline
+\end{longtable}
+The main counter adds 10 triples. The 60 permutations are a separate sub-counter.
+
+\section{JST-56 --- Ancestor Chain and Height Ladder --- 12 chains, 433 steps}
+\begin{longtable}{|r|r|r|l|}
+\hline
+$u$ & $\tau$ & Chain length & First nodes \\ \hline
+3 & 7 & 8 & [3, 10, 5, 16, 8, 4] $\dots$ \\ \hline
+5 & 5 & 6 & [5, 16, 8, 4, 2, 1] $\dots$ \\ \hline
+10 & 6 & 7 & [10, 5, 16, 8, 4, 2] $\dots$ \\ \hline
+20 & 7 & 8 & [20, 10, 5, 16, 8, 4] $\dots$ \\ \hline
+21 & 7 & 8 & [21, 64, 32, 16, 8, 4] $\dots$ \\ \hline
+64 & 6 & 7 & [64, 32, 16, 8, 4, 2] $\dots$ \\ \hline
+128 & 7 & 8 & [128, 64, 32, 16, 8, 4] $\dots$ \\ \hline
+27 & 111 & 112 & [27, 82, 41, 124, 62, 31] $\dots$ \\ \hline
+31 & 106 & 107 & [31, 94, 47, 142, 71, 214] $\dots$ \\ \hline
+97 & 118 & 119 & [97, 292, 146, 73, 220, 110] $\dots$ \\ \hline
+100 & 25 & 26 & [100, 50, 25, 76, 38, 19] $\dots$ \\ \hline
+7 & 16 & 17 & [7, 22, 11, 34, 17, 52] $\dots$ \\ \hline
+\end{longtable}
+For every chain, $\tau$ values descend by $1$ at each step, and $T$ maps each
+node to the next node in the chain.
+
+\section{JST-57 --- Layers to Depth 12 --- 13 layers, 47 nodes}
+\begin{longtable}{|r|r|l|}
+\hline
+$d$ & Size & Layer \\ \hline
+0 & 1 & [1] \\ \hline
+1 & 1 & [2] \\ \hline
+2 & 1 & [4] \\ \hline
+3 & 1 & [8] \\ \hline
+4 & 1 & [16] \\ \hline
+5 & 2 & [5, 32] \\ \hline
+6 & 2 & [10, 64] \\ \hline
+7 & 4 & [3, 20, 21, 128] \\ \hline
+8 & 4 & [6, 40, 42, 256] \\ \hline
+9 & 6 & [12, 13, 80, 84, 85, 512] \\ \hline
+10 & 6 & [24, 26, 160, 168, 170, 1024] \\ \hline
+11 & 8 & [48, 52, 53, 320, 336, 340, 341, 2048] \\ \hline
+12 & 10 & [17, 96, 104, 106, 113, 640, 672, 680, 682, 4096] \\ \hline
+\end{longtable}
+Scope: layers built with $P_{\mathrm{cut}}$ to depth $12$. DISJOINT: True.
+MISSING: 0 within this construction. DEPTH\_OK: True. REBUILD\_OK: True
+(same-function determinism check).
+
+\section{JST-58 --- $k$-way LCA --- 8 sets, 23 permutations executed}
+\begin{longtable}{|l|r|r|}
+\hline
+Set & $w$ & TailLen \\ \hline
+[3, 20, 40] & 10 & 7 \\ \hline
+[21, 128, 5, 10] & 16 & 5 \\ \hline
+[3, 21, 128, 6] & 16 & 5 \\ \hline
+[27, 31, 97, 100] & 40 & 9 \\ \hline
+[1, 2, 4, 8] & 1 & 1 \\ \hline
+[5, 10, 6, 40, 3] & 5 & 6 \\ \hline
+[3, 20] & 10 & 7 \\ \hline
+[21, 128, 5, 10, 6] & 16 & 5 \\ \hline
+\end{longtable}
+Permutations executed: up to 3 per set. $[3,20]$ has only 2 permutations.
+Total $7 \times 3 + 2 = 23$. This is not a check of all permutations.
+
+\section{JST-59 --- Tail Measured from Intersection --- 10 cases}
+\begin{longtable}{|l|r|r|r|}
+\hline
+Set & $w$ & $h_w$ & TailLen \\ \hline
+[3, 20, 40] & 10 & 6 & 7 \\ \hline
+[21, 128, 5, 10] & 16 & 4 & 5 \\ \hline
+[3, 21, 128, 6] & 16 & 4 & 5 \\ \hline
+[27, 31, 97, 100] & 40 & 8 & 9 \\ \hline
+[1, 2, 4, 8] & 1 & 0 & 1 \\ \hline
+[5, 10, 6, 40, 3] & 5 & 5 & 6 \\ \hline
+[3, 20] & 10 & 6 & 7 \\ \hline
+[21, 128, 5, 10, 6] & 16 & 4 & 5 \\ \hline
+[3, 3, 20, 40] & 10 & 6 & 7 \\ \hline
+$[]$ & None & --- \\ \hline
+\end{longtable}
+In v5 the tail is measured on every path and printed as \texttt{Tails\_all}.
+
+\section{JST-60 --- Distance, Branching and Entries --- 12 cases}
+N1 (v4): distance decomposition --- $\tau_i = d_i + h_w$ for every path.
+N2 (v4): intersection length --- $\mathrm{TailLen} = h_w + 1$.
+N3 (v4): tail start, tail end, and $T$-transitions --- $\mathrm{Tail}[0]=w$,
+$\mathrm{Tail}[-1]=v$, and $T(a)=b$ for consecutive tail pairs.
+N4 (v4): entries belong to $P_{\mathrm{full}}(w)$ (or None).
+N5 (v4): $|\mathrm{Distinct}| \le |P_{\mathrm{full}}(w)|$ and $w_{\mathrm{main}} = w_{\mathrm{ref}}$.
+Note: N5 is weaker than proving that the actual entry set equals the set of
+possible predecessors; do not expand the interpretation to an equality proof.
+Result v4: 11 non-empty sets $\times$ 5 checks = 55/55 PASS. One empty set:
+Empty Guard. Total 12 sets PASS, 0 FAIL.
+The verifier is a partial independent cross-check: it rebuilds the common
+intersection from the paths, but it still uses \texttt{path\_to\_root},
+\texttt{tau}, \texttt{lca\_k} and the shared $P_{\mathrm{full}}$.
+It is not fully independent verification.
+\begin{longtable}{|l|r|r|l|l|}
+\hline
+Set & $w$ & $h_w$ & Pred & Entries / Distinct \\ \hline
+[3, 20, 40] & 10 & 6 & [3, 20] & [3, 20, 20] / [3, 20] \\ \hline
+[21, 128, 5, 10] & 16 & 4 & [5, 32] & [32, 32, 5, 5] / [5, 32] \\ \hline
+[3, 21, 128, 6] & 16 & 4 & [5, 32] & [5, 32, 32, 5] / [5, 32] \\ \hline
+[27, 31, 97, 100] & 40 & 8 & [13, 80] & [80, 80, 80, 13] / [13, 80] \\ \hline
+[1, 2, 4, 8] & 1 & 0 & [2] & [None, 2, 2, 2] / [2] \\ \hline
+[5, 10, 6, 40, 3] & 5 & 5 & [10] & [None, 10, 10, 10, 10] / [10] \\ \hline
+[3, 20] & 10 & 6 & [3, 20] & [3, 20] / [3, 20] \\ \hline
+[21, 128, 5, 10, 6] & 16 & 4 & [5, 32] & [32, 32, 5, 5, 5] / [5, 32] \\ \hline
+[3, 3, 20, 40] & 10 & 6 & [3, 20] & [3, 3, 20, 20] / [3, 20] \\ \hline
+$[]$ & None & --- & --- & --- \\ \hline
+[64, 21, 128] & 64 & 6 & [21, 128] & [None, 21, 128] / [21, 128] \\ \hline
+[10, 3, 20] & 10 & 6 & [3, 20] & [None, 3, 20] / [3, 20] \\ \hline
+\end{longtable}
+Empty input: \texttt{EMPTY GUARD=PASS, N1--N5=NOT APPLICABLE}. The empty case
+does not execute N1--N5; it checks the empty guard only.
+
+
+\section{JST-60-v4 --- TEST N1-N5 --- Separate Reference}
+Reference functions \texttt{ref\_path}, \texttt{ref\_tau},
+\texttt{ref\_Pfull}, \texttt{ref\_lca} do not reuse \texttt{path\_to\_root},
+\texttt{lca\_k}, \texttt{P\_full} from the main code.
+Two different meeting computations are compared: \texttt{w\_main} (pairwise
+iterative) and \texttt{w\_ref} (common intersection of all paths).
+This is a good cross-check between two meeting computations.
+Independence limits: both use \texttt{ref\_path}, not the original
+\texttt{path\_to\_root}. Meeting-algorithm independence is partial and useful.
+Path-building independence is not fully achieved. $T$-independence is not
+achieved; both implementations use the same definition of $T$.
+Hence the accurate label is PARTIAL INDEPENDENT CROSS-CHECK, not
+FULL INDEPENDENT VERIFICATION.
+Suggested later step (not required to adopt v4): direct comparison with the
+original functions, \texttt{assert lca\_k(nodes, v) == w\_ref} and
+\texttt{assert ref\_path(u, v) == path\_to\_root(u, v)} for every node.
+
+\section{Audit history}
+\subsection{v2 to v3: FIX-A to FIX-F}
+Real asserts were added to JST-51, full symmetry to JST-54, executed
+permutations to JST-55 and JST-58, tail measured from the intersection in
+JST-59, and a verifier in JST-60.
+
+\subsection{v3 audit corrections}
+JST-58 is 23 permutations, not 24. 182 is case records, not independent
+assertions. JST-57 rebuild uses the same function. JST-60 is partial
+independence. The empty case does not execute N1--N5.
+
+\subsection{v4}
+Counting corrected to 182 TEST CASES. JST-57 scope fixed to depth 12.
+JST-60 N1--N5 named per case. JST-51 described as a consistency check.
+Audit recommendation: change the JST-60 empty-guard line to
+EMPTY GUARD=PASS, N1--N5=NOT APPLICABLE.
+
+\subsection{v5}
+Applied the v4 recommendation. JST-59 measures the tail on every path.
+JST-58 states up to 3 permutations per set. 182 is stated as
+182 CASE RECORDS PASS. $P_{\mathrm{full}}$ vs $P_{\mathrm{cut}}$ kept distinct.
+\texttt{max\_steps} stated as a maximum number of edges.
+
+\section{Freeze decision}
+\begin{itemize}
+\item Frozen: numerical results of JST-51 to JST-60 within their stated samples.
+\item Frozen: counts 182 case records, JST-55 perms 60/60, JST-58 perms 23/23.
+\item Frozen: JST-60-v4 --- N1--N5 on 11 sets (55/55) + Empty Guard, as a partial cross-check reference test.
+\item Open: full independence from the reference functions, including direct comparison with the original functions.
+\item Open: completeness of the whole tree.
+\item Open: any mathematical generalisation beyond the definitions, derivations
+and tests in this paper.
+\end{itemize}
+
+\appendix
+\section{Full reproduction code (v5)}
+\begin{verbatim}
+# ============================================================
+# JST-51 to JST-60 — REPRODUCIBILITY v5 — CORRECTED COUNTING (v3 audit applied)
+# Author: Eng. Abdulla Mohammed Nasser Al-Jabri
+# Date: 9 December 2026
+# Supersedes: jst-60reproduct960-4.ipynb
+# Status: EXECUTED — 182 CASE RECORDS PASS — 0 FAIL
+# Audit fixes in v4:
+#  FIX-D: JST-58 = 23 permutations executed (not 24). [3,20] has 2 perms.
+#  COUNT: 182 = CASE RECORDS counted by total_pass/total_all,
+#         NOT number of assert statements, NOT sum of sub-checks.
+#         JST-55 sub-checks: 60 perms. JST-58 sub-checks: 23 perms.
+#  JST-57: DISJOINT / seen checks are consistency checks inside the
+#          layers built up to depth 12 under P_cut, not a proof of
+#          completeness of the whole tree.
+#  JST-60: partial independent cross-check (rebuilds common intersection
+#          from paths), not full independence: still uses path_to_root,
+#          compares with lca_k, and uses shared P_full.
+#  JST-60 N1-N5: now five named, numbered checks, printed per case.
+#  JST-51: classification check re-derives the same classification logic,
+#          so it is a consistency check, not a fully independent oracle.
+#  P_full vs P_cut: P_full includes the predecessor of node 4 (1);
+#         P_cut discards 1 at n=4 to cut the cycle in tree building.
+#         Do NOT unify them in definition or explanation.
+#  max_steps = maximum number of allowed EDGES in a path
+#         (arrival is checked before the limit, so 10000 edges are allowed).
+#  JST-53: tail measured on the first path only in this section;
+#          JST-59 measures tail from the actual intersection.
+# ============================================================
+print("=== JST-51 to JST-60 — REPRODUCIBILITY v5 — CORRECTED COUNTING ===")
+print("")
+
+# ---------------- CORE ----------------
+def T(n):
+    return n // 2 if n % 2 == 0 else 3*n + 1
+
+def path_to_root(u, v, max_steps=10000):
+    path = [u]; cur = u
+    for _ in range(max_steps + 1):
+        if cur == v:
+            return path
+        if len(path) > max_steps:
+            return None
+        cur = T(cur); path.append(cur)
+    return None
+
+def tau(v, u):
+    p = path_to_root(u, v)
+    return len(p) - 1 if p else None
+
+def P_full(n):
+    s = {2*n}
+    if n % 6 == 4:
+        s.add((n-1)//3)
+    return s
+
+def P_cut(n):
+    s = P_full(n)
+    if n == 4:
+        s.discard(1)
+    return s
+
+def lca_v(u1, u2, v):
+    p1 = path_to_root(u1, v); p2 = path_to_root(u2, v)
+    if p1 is None or p2 is None:
+        return None
+    common = [x for x in p1 if x in set(p2)]
+    if not common:
+        return None
+    w = common[0]; i1 = p1.index(w); i2 = p2.index(w)
+    if u1 == u2:
+        cls = "SAME"
+    elif u1 == w or u2 == w:
+        cls = "ANCESTOR"
+    elif i1 == 1 and i2 == 1:
+        cls = "SIBLING"
+    elif w == v:
+        cls = "ROOT_ONLY"
+    else:
+        cls = "DIFFERENT_BRANCH"
+    return {"u1": u1, "u2": u2, "w": w, "i1": i1, "i2": i2, "Class": cls,
+            "Path1": p1, "Path2": p2, "Common": common}
+
+def lca2(u1, u2, v):
+    r = lca_v(u1, u2, v)
+    return r['w'] if r else None
+
+def lca_k(nodes, v):
+    if not nodes:
+        return None
+    w = nodes[0]
+    for u in nodes[1:]:
+        w = lca2(w, u, v)
+        if w is None:
+            return None
+    return w
+
+total_pass = 0; total_all = 0
+
+# ---------------- JST-51 [FIX-A] ----------------
+print("=== JST-51-v3 [FIX-A: real assert — consistency check] ===")
+tests51 = [(10,20),(20,3),(10,3),(128,21),(64,21),(32,64),(5,5),(5,10),
+           (16,5),(8,4),(40,6),(3,6),(12,18),(7,9)]
+for u1, u2 in tests51:
+    r = lca_v(u1, u2, 1)
+    p1, p2 = path_to_root(u1, 1), path_to_root(u2, 1)
+    common = [x for x in p1 if x in set(p2)]
+    assert r['w'] == common[0]
+    assert r['i1'] == p1.index(r['w'])
+    assert r['i2'] == p2.index(r['w'])
+    if u1 == u2:               expect = "SAME"
+    elif r['w'] in (u1, u2):   expect = "ANCESTOR"
+    elif r['i1']==r['i2']==1:  expect = "SIBLING"
+    elif r['w'] == 1:          expect = "ROOT_ONLY"
+    else:                      expect = "DIFFERENT_BRANCH"
+    assert r['Class'] == expect
+    print(f"JST-51({u1},{u2}) -> w={r['w']}, i1={r['i1']}, i2={r['i2']}, Class={r['Class']}, ASSERT=PASS")
+    total_pass += 1; total_all += 1
+print(f"JST-51: {len(tests51)}/{len(tests51)} PASS (consistency asserts)")
+print("")
+
+# ---------------- JST-52 ----------------
+print("=== JST-52-v1 ===")
+tests52 = tests51 + [(27,31),(97,100)]
+for u1,u2 in tests52:
+    r = lca_v(u1,u2,1); h_w = tau(1,r['w']); d = r['i1']+r['i2']
+    assert r['i1']+h_w == tau(1,u1) and r['i2']+h_w == tau(1,u2)
+    print(f"JST-52({u1},{u2}) -> w={r['w']}, h_w={h_w}, tau1={tau(1,u1)}, tau2={tau(1,u2)}, d={d}, Class={r['Class']}")
+    total_pass += 1; total_all += 1
+print(f"JST-52: {len(tests52)}/{len(tests52)} PASS")
+print("")
+
+# ---------------- JST-53 ----------------
+print("=== JST-53-v1 [tail on first path only in this section] ===")
+tests53 = tests51 + [(27,31),(97,100),(1,1),(1,2),(2,4),(4,8),(6,10),(21,42),(3,21)]
+for u1,u2 in tests53:
+    r = lca_v(u1,u2,1); h_w = tau(1,r['w']); tail = r['Path1'][r['i1']:]
+    assert len(tail) == h_w+1
+    print(f"JST-53({u1},{u2}) -> w={r['w']}, TailLen={len(tail)}, Branch_w={len(P_full(r['w']))}, Pred={sorted(P_full(r['w']))}, Class={r['Class']}")
+    total_pass += 1; total_all += 1
+print(f"JST-53: {len(tests53)}/{len(tests53)} PASS")
+print("")
+
+# ---------------- JST-54 [FIX-B] ----------------
+print("=== JST-54-v2 [FIX-B: full symmetry] ===")
+S = [3,20,21,128,5,10,6,40]
+for u1 in S:
+    for u2 in S:
+        r1 = lca_v(u1,u2,1); r2 = lca_v(u2,u1,1)
+        assert r1['w']==r2['w'] and r1['Class']==r2['Class']
+        assert r1['i1'] == r2['i2']
+        assert r1['i2'] == r2['i1']
+        assert r1['Path1'] == r2['Path2']
+        assert r1['Path2'] == r2['Path1']
+        assert sorted(r1['Common']) == sorted(r2['Common'])
+        print(f"JST-54({u1},{u2}) -> w={r1['w']}, d={r1['i1']+r1['i2']}, Class={r1['Class']}, full_sym=True")
+        total_pass += 1; total_all += 1
+print(f"JST-54: {len(S)*len(S)}/{len(S)*len(S)} PASS, FULL SYMMETRY {len(S)*len(S)}/{len(S)*len(S)}")
+print("")
+
+# ---------------- JST-55 ----------------
+print("=== JST-55-v2 ===")
+triples = [(3,20,40),(21,128,5),(3,21,128),(5,10,6),(20,3,6),
+           (10,21,40),(3,5,10),(27,31,97),(1,2,4),(6,40,100)]
+perm_total = 0; perm_pass = 0
+for a,b,c in triples:
+    w_abc = lca_k([a,b,c],1)
+    perms = [(a,b,c),(a,c,b),(b,a,c),(b,c,a),(c,a,b),(c,b,a)]
+    for x,y,z in perms:
+        perm_total += 1
+        if lca_k([x,y,z],1) == w_abc:
+            perm_pass += 1
+        else:
+            raise AssertionError(f"perm failed for ({x},{y},{z})")
+    print(f"JST-55({a},{b},{c}) -> w_abc={w_abc}, perms=6/6")
+    total_pass += 1; total_all += 1
+assert perm_pass == perm_total
+print(f"JST-55-v2: {len(triples)}/{len(triples)} PASS (main cases), PERMUTATIONS: {perm_pass}/{perm_total} PASS (sub-checks)")
+print("")
+
+# ---------------- JST-56 ----------------
+print("=== JST-56-v1 ===")
+nodes56 = [3,5,10,20,21,64,128,27,31,97,100,7]
+steps56 = 0
+for u in nodes56:
+    chain = path_to_root(u,1); taus = [tau(1,x) for x in chain]
+    assert taus == list(range(len(chain)-1,-1,-1))
+    steps56 += len(chain)
+    print(f"JST-56({u}) -> tau={taus[0]}, chain_len={len(chain)}, Taus={taus[:8]}{'...' if len(taus)>8 else ''}")
+    total_pass += 1; total_all += 1
+print(f"JST-56: {len(nodes56)}/{len(nodes56)} PASS, STEPS: {steps56}")
+print("")
+
+# ---------------- JST-57 [FIX-C] ----------------
+print("=== JST-57-v2 [FIX-C: consistency inside built layers to depth 12] ===")
+def build_layers(root, D):
+    layers=[{root}]; seen={root}
+    for d in range(D):
+        nxt=set()
+        for u in layers[d]:
+            for w in P_cut(u):
+                if w not in seen:
+                    nxt.add(w)
+        layers.append(nxt); seen|=nxt
+    return layers, seen
+
+layers, seen = build_layers(1, 12)
+all_nodes = [n for L in layers for n in L]
+assert len(all_nodes) == len(set(all_nodes)), "DISJOINT failed"
+assert set(all_nodes) == seen, "seen set mismatch (consistency, built by same function)"
+for d, L in enumerate(layers):
+    for n in L:
+        assert tau(1, n) == d, f"depth mismatch for {n}"
+for d, L in enumerate(layers):
+    assert len(L) <= (2**d), f"size bound failed at layer {d}"
+missing = [n for n in seen if path_to_root(n, 1) is None]
+assert len(missing) == 0, f"MISSING failed: {missing}"
+rebuilt, _ = build_layers(1, 12)
+assert [sorted(L) for L in layers] == [sorted(L) for L in rebuilt], "rebuild mismatch (same function, determinism check, not a second algorithm)"
+for d, L in enumerate(layers):
+    print(f"L_{d} = {sorted(L)}  size={len(L)}")
+    total_pass += 1; total_all += 1
+print(f"JST-57: {len(layers)}/{len(layers)} PASS, NODES: {len(seen)}, "
+      f"DISJOINT: True, MISSING: 0, DEPTH_OK: True, REBUILD_OK: True "
+      f"(scope: built layers to depth 12 under P_cut)")
+print("")
+
+# ---------------- JST-58 [FIX-D corrected] ----------------
+print("=== JST-58-v2 [FIX-D: 23 permutations executed — up to 3 per set, NOT all perms] ===")
+from itertools import permutations
+sets58 = [[3,20,40],[21,128,5,10],[3,21,128,6],[27,31,97,100],
+          [1,2,4,8],[5,10,6,40,3],[3,20],[21,128,5,10,6]]
+perm_total58 = 0; perm_pass58 = 0
+for nodes in sets58:
+    w = lca_k(nodes, 1)
+    paths = [path_to_root(u, 1) for u in nodes]
+    common = [x for x in paths[0] if all(x in set(p) for p in paths[1:])]
+    assert w == common[0]
+    local_pass = 0; local_total = 0
+    for perm in list(permutations(nodes))[:3]:
+        perm_total58 += 1; local_total += 1
+        if lca_k(list(perm), 1) == w:
+            perm_pass58 += 1
+            local_pass += 1
+        else:
+            raise AssertionError(f"perm failed: {perm}")
+    print(f"JST-58({nodes}) -> w={w}, TailLen={len(common)}, perms={local_pass}/{local_total}")
+    total_pass += 1; total_all += 1
+assert perm_pass58 == perm_total58
+print(f"JST-58: {len(sets58)}/{len(sets58)} PASS (main cases), PERMUTATIONS: {perm_pass58}/{perm_total58} (executed, up to 3 per set)")
+print("")
+
+# ---------------- JST-59 [FIX-E] ----------------
+print("=== JST-59-v2 [FIX-E: TailLen measured from intersection] ===")
+sets59 = sets58 + [[3,3,20,40],[]]
+for nodes in sets59:
+    if not nodes:
+        assert lca_k(nodes, 1) is None
+        print(f"JST-59([]) -> None, empty guard=True")
+        total_pass += 1; total_all += 1
+        continue
+    w = lca_k(nodes, 1)
+    paths = [path_to_root(u, 1) for u in nodes]
+    h_w = tau(1, w)
+    tail_measured = len(paths[0]) - paths[0].index(w)
+    tail_theory = h_w + 1
+    assert tail_measured == tail_theory
+    tails_all = []
+    for p in paths:
+        assert len(p) - 1 == p.index(w) + h_w
+        tails_all.append(len(p) - p.index(w))
+        assert tails_all[-1] == tail_theory
+    print(f"JST-59({nodes}) -> w={w}, h_w={h_w}, TailLen(measured)={tail_measured}, TailLen(theory)={tail_theory}, Tails_all={tails_all}")
+    total_pass += 1; total_all += 1
+print(f"JST-59: {len(sets59)}/{len(sets59)} PASS")
+print("")
+
+# ---------------- JST-60 [FIX-F] ----------------
+print("=== JST-60-v2 [FIX-F: N1-N5 named, partial independent cross-check] ===")
+def verify_independent_60(nodes, v=1):
+    # N1: all paths reach v. N2: common intersection non-empty, w = its first element.
+    # N3: w agrees with lca_k. N4: height / distance decomposition holds on every path.
+    # N5: distinct entries are a subset of P_full(w).
+    if not nodes:
+        return {"ok": True, "empty": True, "checks": ["EMPTY_GUARD_ONLY"]}  # N1-N5 not executed on empty input
+    paths = [path_to_root(u, v) for u in nodes]
+    assert all(p is not None for p in paths)  # N1
+    common = [x for x in paths[0] if all(x in set(p) for p in paths[1:])]
+    assert len(common) > 0  # N2
+    w = common[0]
+    assert w == lca_k(nodes, v)  # N3
+    h_w = tau(v, w)
+    assert h_w == len(paths[0]) - paths[0].index(w) - 1
+    for p in paths:
+        assert len(p) - 1 == p.index(w) + h_w  # N4
+    entries = []
+    for p in paths:
+        d = p.index(w)
+        entries.append(None if d == 0 else p[d-1])
+    distinct = {e for e in entries if e is not None}
+    assert distinct <= P_full(w)  # N5
+    assert len(distinct) <= len(P_full(w))  # N5
+    return {"ok": True, "w": w, "h_w": h_w, "entries": entries,
+            "distinct": sorted(distinct), "P_full_w": sorted(P_full(w)),
+            "checks": ["N1", "N2", "N3", "N4", "N5"]}
+
+sets60 = [[3,20,40],[21,128,5,10],[3,21,128,6],[27,31,97,100],
+          [1,2,4,8],[5,10,6,40,3],[3,20],[21,128,5,10,6],
+          [3,3,20,40],[],[64,21,128],[10,3,20]]
+for nodes in sets60:
+    r = verify_independent_60(nodes)
+    assert r["ok"]
+    assert r["checks"] == (["EMPTY_GUARD_ONLY"] if r.get("empty") else ["N1", "N2", "N3", "N4", "N5"])
+    if r.get("empty"):
+        print(f"JST-60([]) -> None, EMPTY_GUARD=PASS (N1-N5 not executed on empty input)")
+    else:
+        print(f"JST-60({nodes}) -> w={r['w']}, h_w={r['h_w']}, "
+              f"Pred={r['P_full_w']}, Entries={r['entries']}, "
+              f"Distinct={r['distinct']}, N1=PASS N2=PASS N3=PASS N4=PASS N5=PASS")
+    total_pass += 1; total_all += 1
+print(f"JST-60: {len(sets60)}/{len(sets60)} PASS (main cases, N1-N5 executed per case)")
+print("")
+
+# ---------------- FINAL ----------------
+print("========================================")
+print(f"TOTAL: {total_all} CASE RECORDS PASS: {total_pass} FAIL: {total_all-total_pass}")
+assert total_pass == total_all
+assert total_all == 182
+print("jst-60reproduct960-5.ipynb — CORRECTED COUNTING CONFIRMED.")
+print("Status: EXECUTED — 182 CASE RECORDS PASS — 0 FAIL")
+print("Sub-checks (not added to 182): JST-55 perms 60/60, JST-58 perms 23/23 (up to 3 per set)")
+
+\end{verbatim}
+
+\section{Full execution output (v5)}
+\begin{verbatim}
+=== JST-51 to JST-60 — REPRODUCIBILITY v5 — CORRECTED COUNTING ===
+
+=== JST-51-v3 [FIX-A: real assert — consistency check] ===
+JST-51(10,20) -> w=10, i1=0, i2=1, Class=ANCESTOR, ASSERT=PASS
+JST-51(20,3) -> w=10, i1=1, i2=1, Class=SIBLING, ASSERT=PASS
+JST-51(10,3) -> w=10, i1=0, i2=1, Class=ANCESTOR, ASSERT=PASS
+JST-51(128,21) -> w=64, i1=1, i2=1, Class=SIBLING, ASSERT=PASS
+JST-51(64,21) -> w=64, i1=0, i2=1, Class=ANCESTOR, ASSERT=PASS
+JST-51(32,64) -> w=32, i1=0, i2=1, Class=ANCESTOR, ASSERT=PASS
+JST-51(5,5) -> w=5, i1=0, i2=0, Class=SAME, ASSERT=PASS
+JST-51(5,10) -> w=5, i1=0, i2=1, Class=ANCESTOR, ASSERT=PASS
+JST-51(16,5) -> w=16, i1=0, i2=1, Class=ANCESTOR, ASSERT=PASS
+JST-51(8,4) -> w=4, i1=1, i2=0, Class=ANCESTOR, ASSERT=PASS
+JST-51(40,6) -> w=10, i1=2, i2=2, Class=DIFFERENT_BRANCH, ASSERT=PASS
+JST-51(3,6) -> w=3, i1=0, i2=1, Class=ANCESTOR, ASSERT=PASS
+JST-51(12,18) -> w=10, i1=3, i2=14, Class=DIFFERENT_BRANCH, ASSERT=PASS
+JST-51(7,9) -> w=7, i1=0, i2=3, Class=ANCESTOR, ASSERT=PASS
+JST-51: 14/14 PASS (consistency asserts)
+=== JST-52: 16/16 PASS ===
+=== JST-53: 23/23 PASS ===
+=== JST-54: 64/64 PASS, FULL SYMMETRY 64/64 ===
+=== JST-55-v2: 10/10 PASS, PERMUTATIONS: 60/60 PASS ===
+=== JST-56: 12/12 PASS, STEPS: 433 ===
+=== JST-57: 13/13 PASS, NODES: 47, DISJOINT: True, MISSING: 0 ===
+=== JST-58: 8/8 PASS, PERMUTATIONS: 23/23 (executed, up to 3 per set) ===
+=== JST-59: 10/10 PASS ===
+=== JST-60: 12/12 PASS (N1-N5 executed per non-empty case) ===
+TOTAL: 182 CASE RECORDS PASS: 182 FAIL: 0
+Status: EXECUTED — 182 CASE RECORDS PASS — 0 FAIL
+\end{verbatim}
+The condensed output above lists the section PASS lines. The complete
+per-test output is in \texttt{jst-60reproduct960-5.ipynb}, which is the
+executable companion of this paper.
+
+
+\section{JST-60-v4 full code}
+\begin{verbatim}
+# ============================================================
+# TEST N1-N5 — JST-60-v4
+# Fixes from v4 audit:
+# - Empty: N1-N5 = NOT APPLICABLE, not PASS
+# - 182 = TEST CASES, not assertions
+# - Separate reference functions for independence
+# Author: Eng. Abdulla Mohammed Nasser Al-Jabri
+# Date: 9 December 2026
+# ============================================================
+print("=== JST-60-v4 - TEST N1-N5 - SEPARATE REFERENCE ===")
+print("")
+
+def T(n):
+    return n // 2 if n % 2 == 0 else 3*n + 1
+
+# --- Reference functions - SEPARATE implementation ---
+# Do NOT reuse path_to_root / lca_k / P_full from main code.
+# These are written independently for cross-check.
+def ref_path(u, v):
+    out = []; cur = u
+    while True:
+        out.append(cur)
+        if cur == v:
+            return out
+        cur = T(cur)
+        if len(out) > 10000:
+            return None
+
+def ref_tau(v, u):
+    p = ref_path(u, v)
+    return None if p is None else len(p) - 1
+
+def ref_Pfull(n):
+    if n % 6 == 4:
+        return {(n-1)//3, 2*n}
+    else:
+        return {2*n}
+
+def ref_lca(nodes, v):
+    if not nodes:
+        return None
+    paths = [ref_path(u, v) for u in nodes]
+    if any(p is None for p in paths):
+        return None
+    for x in paths[0]:
+        if all(x in p for p in paths[1:]):
+            return x
+    return None
+
+def test_N1_N5(nodes, v=1):
+    # Empty guard - FIX: N1-N5 NOT APPLICABLE
+    if not nodes:
+        return {"empty": True}
+    paths = [ref_path(u, v) for u in nodes]
+    # Main w via iterative (cross-check vs ref)
+    w_main = nodes[0]
+    for u in nodes[1:]:
+        p1 = ref_path(w_main, v); p2 = ref_path(u, v)
+        w_main = [x for x in p1 if x in p2][0]
+    w_ref = ref_lca(nodes, v)
+    h_w = ref_tau(v, w_ref)
+    common = [x for x in paths[0] if all(x in p for p in paths[1:])]
+    entries = []
+    for p in paths:
+        d = p.index(w_ref)
+        entries.append(None if d == 0 else p[d-1])
+    distinct = {e for e in entries if e is not None}
+    checks = {}
+    # N1: tau_i == d_i + h_w
+    checks["N1"] = all(ref_tau(v, u) == paths[i].index(w_ref) + h_w for i, u in enumerate(nodes))
+    # N2: TailLen == h_w + 1
+    checks["N2"] = (len(common) == h_w + 1)
+    # N3: Tail[0]==w, Tail[-1]==v, T-chain
+    checks["N3"] = (common[0] == w_ref and common[-1] == v and all(T(a) == b for a, b in zip(common, common[1:])))
+    # N4: Entry nodes in P_full(w)
+    checks["N4"] = all(e is None or e in ref_Pfull(w_ref) for e in entries)
+    # N5: Distinct <= Branch, and w_main == w_ref
+    checks["N5"] = (len(distinct) <= len(ref_Pfull(w_ref)) and w_main == w_ref)
+    return {
+        "w": w_ref, "h_w": h_w, "entries": entries,
+        "distinct": sorted(distinct), "Pred": sorted(ref_Pfull(w_ref)),
+        "checks": checks, "ok": all(checks.values()),
+    }
+
+sets = [
+    [3, 20, 40], [21, 128, 5, 10], [3, 21, 128, 6],
+    [27, 31, 97, 100], [1, 2, 4, 8], [5, 10, 6, 40, 3],
+    [3, 20], [21, 128, 5, 10, 6], [3, 3, 20, 40], [],
+    [64, 21, 128], [10, 3, 20],
+]
+
+pass_count = 0
+for nodes in sets:
+    r = test_N1_N5(nodes)
+    if r.get("empty"):
+        print(f"JST-60({nodes}) -> None, EMPTY GUARD=PASS, N1-N5=NOT APPLICABLE")
+        pass_count += 1
+        continue
+    print(f"JST-60({nodes}) -> w={r['w']}, h_w={r['h_w']}, Pred={r['Pred']}, Entries={r['entries']}, Distinct={r['distinct']}")
+    for k in ["N1", "N2", "N3", "N4", "N5"]:
+        print(f"  {k}: {'PASS' if r['checks'][k] else 'FAIL'}")
+    print(f"  ALL N1-N5: {'PASS' if r['ok'] else 'FAIL'}")
+    if r['ok']:
+        pass_count += 1
+
+print("")
+print(f"TOTAL sets: {len(sets)} PASS: {pass_count} FAIL: {len(sets)-pass_count}")
+print("Note: 182 = TEST CASES, not assertions. Sub-checks JST-55 60/60, JST-58 23/23 separate.")
+print("Note: Independence is PARTIAL cross-check with separate reference functions.")
+print("Note: Audit is consistency check of source + log, not independent Colab execution.")
+print("=== JST-60-v4 END ===")
+
+\end{verbatim}
+\section{JST-60-v4 full output}
+\begin{verbatim}
+=== JST-60-v4 - TEST N1-N5 - SEPARATE REFERENCE ===
+
+JST-60([3, 20, 40]) -> w=10, h_w=6, Pred=[3, 20], Entries=[3, 20, 20], Distinct=[3, 20]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([21, 128, 5, 10]) -> w=16, h_w=4, Pred=[5, 32], Entries=[32, 32, 5, 5], Distinct=[5, 32]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([3, 21, 128, 6]) -> w=16, h_w=4, Pred=[5, 32], Entries=[5, 32, 32, 5], Distinct=[5, 32]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([27, 31, 97, 100]) -> w=40, h_w=8, Pred=[13, 80], Entries=[80, 80, 80, 13], Distinct=[13, 80]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([1, 2, 4, 8]) -> w=1, h_w=0, Pred=[2], Entries=[None, 2, 2, 2], Distinct=[2]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([5, 10, 6, 40, 3]) -> w=5, h_w=5, Pred=[10], Entries=[None, 10, 10, 10, 10], Distinct=[10]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([3, 20]) -> w=10, h_w=6, Pred=[3, 20], Entries=[3, 20], Distinct=[3, 20]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([21, 128, 5, 10, 6]) -> w=16, h_w=4, Pred=[5, 32], Entries=[32, 32, 5, 5, 5], Distinct=[5, 32]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([3, 3, 20, 40]) -> w=10, h_w=6, Pred=[3, 20], Entries=[3, 3, 20, 20], Distinct=[3, 20]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([]) -> None, EMPTY GUARD=PASS, N1-N5=NOT APPLICABLE
+JST-60([64, 21, 128]) -> w=64, h_w=6, Pred=[21, 128], Entries=[None, 21, 128], Distinct=[21, 128]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([10, 3, 20]) -> w=10, h_w=6, Pred=[3, 20], Entries=[None, 3, 20], Distinct=[3, 20]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+
+TOTAL sets: 12 PASS: 12 FAIL: 0
+Note: 182 = TEST CASES, not assertions. Sub-checks JST-55 60/60, JST-58 23/23 separate.
+Note: Independence is PARTIAL cross-check with separate reference functions.
+Note: Audit is consistency check of source + log, not independent Colab execution.
+=== JST-60-v4 END ===
+
+\end{verbatim}
+\end{document}
