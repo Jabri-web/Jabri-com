@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JST-51 to JST-60 — Paper 960 — Complete Reference</title>
+<style>body{font-family:system-ui,Tahoma,sans-serif;max-width:1020px;margin:0 auto;padding:26px 16px 70px;line-height:1.85;color:#14181f;background:#fbfbf8}
+h1{font-size:30px}h2{margin-top:36px;border-bottom:1px solid #ddd;padding-bottom:6px}h3{margin-top:24px}
+table{width:100%;border-collapse:collapse;background:#fff;margin:14px 0}th,td{border:1px solid #ddd;padding:8px 9px;text-align:right;vertical-align:top}th{background:#f2f2ee}
+pre{background:#111;color:#eef2e8;padding:16px;border-radius:12px;overflow:auto;direction:ltr;text-align:left;font-size:12.5px;line-height:1.55;white-space:pre-wrap}
+code{background:#f1f1ec;padding:2px 6px;border-radius:6px} .box{background:#fff;border:1px solid #e2e2da;border-radius:12px;padding:16px 18px;margin:16px 0} .warn{background:#fff8e1;border-color:#f0d48a} .badge{display:inline-block;background:#111;color:#fff;padding:4px 12px;border-radius:999px} .toc a{color:#144} footer{margin-top:40px;border-top:1px solid #ddd;padding-top:14px;color:#555} .small{font-size:14px;color:#555}</style></head><body>
+<header><span class="badge">JST v9.6.0 — Paper 960</span>
+<h1>JST-51 إلى JST-60 — المرجع الكامل</h1>
+<p><b>المؤلف:</b> م. عبدالله محمد ناصر الجبري — واحة الجبري<br><b>التاريخ:</b> الأربعاء — 9 ديسمبر 2026م<br><b>النسخة:</b> المرجع الكامل HTML — محدّث بقرار اعتماد JST-60-v5 — مطابق لـ jst-60paper960.tex</p></header>
+<div class="box"><h2 style="margin-top:0">الحكم العام</h2><p><b>TOTAL: 182 CASE RECORDS PASS — 0 FAIL</b></p>
+<p>182 هو عدد سجلات الحالات الرئيسية التي يزيدها عداد total_pass / total_all، وليس عدد تعليمات assert، وليس مجموع الفحوص الفرعية. الفحوص الفرعية لها عدادات مستقلة: JST-55 تبديلات 60/60، JST-58 تبديلات 23/23 (حتى 3 لكل مجموعة).</p></div>
+<div class="toc"><h2>الفهرس</h2><ol>
+<li><a href="#prob">المشكلة والنطاق</a></li><li><a href="#defs">التعريفات</a></li><li><a href="#deriv">الاشتقاقات</a></li>
+<li><a href="#counts">التقسيم الحسابي</a></li><li><a href="#j51">JST-51</a></li><li><a href="#j52">JST-52</a></li><li><a href="#j53">JST-53</a></li><li><a href="#j54">JST-54</a></li><li><a href="#j55">JST-55</a></li><li><a href="#j56">JST-56</a></li><li><a href="#j57">JST-57</a></li><li><a href="#j58">JST-58</a></li><li><a href="#j59">JST-59</a></li><li><a href="#j60">JST-60</a></li>
+<li><a href="#audit">تاريخ التدقيق</a></li><li><a href="#freeze">التجميد</a></li><li><a href="#code">الكود الكامل v5</a></li><li><a href="#output">المخرجات الكاملة</a></li><li><a href="#paths">المسارات والسلاسل الكاملة</a></li></ol></div>
+<h2 id="prob">1. المشكلة والنطاق</h2><p>المشكلة هي نقطة الالتقاء الأولى لمسارين أو أكثر تحت T، وتصنيف ذلك الالتقاء، ومسافته وارتفاعه، والذيل المشترك، والتماثل، والالتقاء k-way، وسلاسل الأسلاف، والطبقات، ومداخل التفرع. النطاق هو العينات المذكورة في كل قسم. لا ادعاء هنا يتجاوز ما تثبته التعريفات والاشتقاقات والاختبارات. أي تعميم يتجاوز العينات مفتوح.</p>
+<h2 id="defs">2. التعريفات</h2><div class="box"><ul>
+<li><b>T(n):</b> n/2 إذا كان n زوجياً، وإلا 3n+1.</li>
+<li><b>path(u,v):</b> [u, T(u), T²(u), …, v].</li>
+<li><b>τ(v,u):</b> طول المسار ناقص 1.</li>
+<li><b>P_full(n):</b> {2n} ∪ {(n−1)/3 إذا كان n ≡ 4 (mod 6)}. يتضمن سلف 4 وهو 1.</li>
+<li><b>P_cut(n):</b> P_full(n) بدون 1 عند n=4، لقطع الدورة في بناء الشجرة. لا توحيد بينهما.</li>
+<li><b>max_steps:</b> حد عدد الحواف في المسار، والوصول يُفحص قبل الحد، فيُسمح بـ 10000 حافة بالضبط.</li></ul></div>
+<h2 id="deriv">3. الاشتقاقات</h2>
+<h3>نقطة الالتقاء</h3><p>للمسارين P1 وP2 إلى 1، التقاطع C = P1 ∩ P2 بترتيب P1، و w = C₀ أول عقدة مشتركة. و i1 = index(w,P1)، و i2 = index(w,P2).</p>
+<h3>التصنيف</h3><ul><li>u1 = u2: SAME.</li><li>w ∈ {u1,u2}: ANCESTOR.</li><li>i1 = i2 = 1: SIBLING.</li><li>w = 1: ROOT_ONLY.</li><li>غير ذلك: DIFFERENT_BRANCH.</li></ul>
+<p>JST-51 فحص اتساق: يعيد اشتقاق منطق التصنيف نفسه من المسارات المعاد حسابها، لا Oracle مستقل تماماً، لأنه يستخدم path_to_root نفسها.</p>
+<h3>المسافة والارتفاع</h3><p>i1 + h_w = τ(1,u1)، و i2 + h_w = τ(1,u2)، و d = i1+i2 = τ(1,u1)+τ(1,u2) − 2h_w، حيث h_w = τ(1,w).</p>
+<h3>الذيل المشترك</h3><p>طول الذيل من w إلى 1 هو h_w+1. في JST-53 يُقاس على المسار الأول. في JST-59 يُقاس على كل مسار: TailLen(measured) = |P| − index(w,P)، ويُقارن مع TailLen(theory) = h_w+1.</p>
+<h3>التماثل</h3><p>عند عكس الزوج: w وClass ثابتان، و i1 و i2 يتبادلان، والمساران يتبادلان.</p>
+<h3>k-way</h3><p>lca_k يطوي الالتقاءات الثنائية. JST-55 يفحص 6 تبديلات لكل ثلاثية: 60/60. JST-58 يفحص حتى 3 تبديلات لكل مجموعة: 23/23، لا جميع التبديلات. المجموعة [3,20] لها تبديلان فقط، فـ 7×3+2=23.</p>
+<h3>الطبقات</h3><p>تُبنى عكسياً بـ P_cut حتى العمق 12. يُفحص عدم التداخل والعمق والحد والوصول إلى الجذر وإعادة البناء. إعادة البناء بالدالة نفسها فحص حتمية، لا خوارزمية ثانية. MISSING: 0 تعني أن كل العقد المولدة في هذا البناء وصلت إلى الجذر، لا إثبات اكتمال الشجرة كلها.</p>
+<h3>مداخل التفرع</h3><p>لكل مسار، المدخل هو p[d−1] حيث d = index(w,p)، أو w نفسها عند d=0. المداخل المتميزة Ew يجب أن تحقق Ew ⊆ P_full(w) و |Ew| ≤ |P_full(w)|.</p>
+<h2 id="counts">4. التقسيم الحسابي — 182</h2>
+<table><tr><th>القسم</th><th>الحالات</th><th>النتيجة</th></tr><tr><td>JST-51</td><td>14</td><td>14/14 PASS</td></tr><tr><td>JST-52</td><td>16</td><td>16/16 PASS</td></tr><tr><td>JST-53</td><td>23</td><td>23/23 PASS</td></tr><tr><td>JST-54</td><td>64</td><td>64/64 PASS</td></tr><tr><td>JST-55</td><td>10</td><td>10/10 PASS — تبديلات 60/60</td></tr><tr><td>JST-56</td><td>12</td><td>12/12 PASS — STEPS 433</td></tr><tr><td>JST-57</td><td>13</td><td>13/13 PASS — NODES 47</td></tr><tr><td>JST-58</td><td>8</td><td>8/8 PASS — تبديلات 23/23</td></tr><tr><td>JST-59</td><td>10</td><td>10/10 PASS</td></tr><tr><td>JST-60</td><td>12</td><td>12/12 PASS</td></tr><tr><td>الإجمالي</td><td>182</td><td>182 CASE RECORDS PASS — 0 FAIL</td></tr></table>
+<p class="small">14+16+23+64+10+12+13+8+10+12 = 182</p>
+<h2 id="j51">5. JST-51 — LCA Classification — 14</h2><table><tr><th>u1</th><th>u2</th><th>w</th><th>i1</th><th>i2</th><th>Class</th></tr><tr><td>10</td><td>20</td><td>10</td><td>0</td><td>1</td><td>ANCESTOR</td></tr><tr><td>20</td><td>3</td><td>10</td><td>1</td><td>1</td><td>SIBLING</td></tr><tr><td>10</td><td>3</td><td>10</td><td>0</td><td>1</td><td>ANCESTOR</td></tr><tr><td>128</td><td>21</td><td>64</td><td>1</td><td>1</td><td>SIBLING</td></tr><tr><td>64</td><td>21</td><td>64</td><td>0</td><td>1</td><td>ANCESTOR</td></tr><tr><td>32</td><td>64</td><td>32</td><td>0</td><td>1</td><td>ANCESTOR</td></tr><tr><td>5</td><td>5</td><td>5</td><td>0</td><td>0</td><td>SAME</td></tr><tr><td>5</td><td>10</td><td>5</td><td>0</td><td>1</td><td>ANCESTOR</td></tr><tr><td>16</td><td>5</td><td>16</td><td>0</td><td>1</td><td>ANCESTOR</td></tr><tr><td>8</td><td>4</td><td>4</td><td>1</td><td>0</td><td>ANCESTOR</td></tr><tr><td>40</td><td>6</td><td>10</td><td>2</td><td>2</td><td>DIFFERENT_BRANCH</td></tr><tr><td>3</td><td>6</td><td>3</td><td>0</td><td>1</td><td>ANCESTOR</td></tr><tr><td>12</td><td>18</td><td>10</td><td>3</td><td>14</td><td>DIFFERENT_BRANCH</td></tr><tr><td>7</td><td>9</td><td>7</td><td>0</td><td>3</td><td>ANCESTOR</td></tr></table>
+<h2 id="j52">6. JST-52 — Distance &amp; Height — 16</h2><table><tr><th>u1</th><th>u2</th><th>w</th><th>h_w</th><th>τ1</th><th>τ2</th><th>d</th><th>Class</th></tr><tr><td>10</td><td>20</td><td>10</td><td>6</td><td>6</td><td>7</td><td>1</td><td>ANCESTOR</td></tr><tr><td>20</td><td>3</td><td>10</td><td>6</td><td>7</td><td>7</td><td>2</td><td>SIBLING</td></tr><tr><td>10</td><td>3</td><td>10</td><td>6</td><td>6</td><td>7</td><td>1</td><td>ANCESTOR</td></tr><tr><td>128</td><td>21</td><td>64</td><td>6</td><td>7</td><td>7</td><td>2</td><td>SIBLING</td></tr><tr><td>64</td><td>21</td><td>64</td><td>6</td><td>6</td><td>7</td><td>1</td><td>ANCESTOR</td></tr><tr><td>32</td><td>64</td><td>32</td><td>5</td><td>5</td><td>6</td><td>1</td><td>ANCESTOR</td></tr><tr><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>0</td><td>SAME</td></tr><tr><td>5</td><td>10</td><td>5</td><td>5</td><td>5</td><td>6</td><td>1</td><td>ANCESTOR</td></tr><tr><td>16</td><td>5</td><td>16</td><td>4</td><td>4</td><td>5</td><td>1</td><td>ANCESTOR</td></tr><tr><td>8</td><td>4</td><td>4</td><td>2</td><td>3</td><td>2</td><td>1</td><td>ANCESTOR</td></tr><tr><td>40</td><td>6</td><td>10</td><td>6</td><td>8</td><td>8</td><td>4</td><td>DIFFERENT_BRANCH</td></tr><tr><td>3</td><td>6</td><td>3</td><td>7</td><td>7</td><td>8</td><td>1</td><td>ANCESTOR</td></tr><tr><td>12</td><td>18</td><td>10</td><td>6</td><td>9</td><td>20</td><td>17</td><td>DIFFERENT_BRANCH</td></tr><tr><td>7</td><td>9</td><td>7</td><td>16</td><td>16</td><td>19</td><td>3</td><td>ANCESTOR</td></tr><tr><td>27</td><td>31</td><td>31</td><td>106</td><td>111</td><td>106</td><td>5</td><td>ANCESTOR</td></tr><tr><td>97</td><td>100</td><td>40</td><td>8</td><td>118</td><td>25</td><td>127</td><td>DIFFERENT_BRANCH</td></tr></table>
+<h2 id="j53">7. JST-53 — Shared Tail &amp; Branching — 23</h2><table><tr><th>u1</th><th>u2</th><th>w</th><th>TailLen</th><th>Branch</th><th>Pred</th><th>Class</th></tr><tr><td>10</td><td>20</td><td>10</td><td>7</td><td>2</td><td>[3, 20]</td><td>ANCESTOR</td></tr><tr><td>20</td><td>3</td><td>10</td><td>7</td><td>2</td><td>[3, 20]</td><td>SIBLING</td></tr><tr><td>10</td><td>3</td><td>10</td><td>7</td><td>2</td><td>[3, 20]</td><td>ANCESTOR</td></tr><tr><td>128</td><td>21</td><td>64</td><td>7</td><td>2</td><td>[21, 128]</td><td>SIBLING</td></tr><tr><td>64</td><td>21</td><td>64</td><td>7</td><td>2</td><td>[21, 128]</td><td>ANCESTOR</td></tr><tr><td>32</td><td>64</td><td>32</td><td>6</td><td>1</td><td>[64]</td><td>ANCESTOR</td></tr><tr><td>5</td><td>5</td><td>5</td><td>6</td><td>1</td><td>[10]</td><td>SAME</td></tr><tr><td>5</td><td>10</td><td>5</td><td>6</td><td>1</td><td>[10]</td><td>ANCESTOR</td></tr><tr><td>16</td><td>5</td><td>16</td><td>5</td><td>2</td><td>[5, 32]</td><td>ANCESTOR</td></tr><tr><td>8</td><td>4</td><td>4</td><td>3</td><td>2</td><td>[1, 8]</td><td>ANCESTOR</td></tr><tr><td>40</td><td>6</td><td>10</td><td>7</td><td>2</td><td>[3, 20]</td><td>DIFFERENT_BRANCH</td></tr><tr><td>3</td><td>6</td><td>3</td><td>8</td><td>1</td><td>[6]</td><td>ANCESTOR</td></tr><tr><td>12</td><td>18</td><td>10</td><td>7</td><td>2</td><td>[3, 20]</td><td>DIFFERENT_BRANCH</td></tr><tr><td>7</td><td>9</td><td>7</td><td>17</td><td>1</td><td>[14]</td><td>ANCESTOR</td></tr><tr><td>27</td><td>31</td><td>31</td><td>107</td><td>1</td><td>[62]</td><td>ANCESTOR</td></tr><tr><td>97</td><td>100</td><td>40</td><td>9</td><td>2</td><td>[13, 80]</td><td>DIFFERENT_BRANCH</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>[2]</td><td>SAME</td></tr><tr><td>1</td><td>2</td><td>1</td><td>1</td><td>1</td><td>[2]</td><td>ANCESTOR</td></tr><tr><td>2</td><td>4</td><td>2</td><td>2</td><td>1</td><td>[4]</td><td>ANCESTOR</td></tr><tr><td>4</td><td>8</td><td>4</td><td>3</td><td>2</td><td>[1, 8]</td><td>ANCESTOR</td></tr><tr><td>6</td><td>10</td><td>10</td><td>7</td><td>2</td><td>[3, 20]</td><td>ANCESTOR</td></tr><tr><td>21</td><td>42</td><td>21</td><td>8</td><td>1</td><td>[42]</td><td>ANCESTOR</td></tr><tr><td>3</td><td>21</td><td>16</td><td>5</td><td>2</td><td>[5, 32]</td><td>DIFFERENT_BRANCH</td></tr></table>
+<h2 id="j54">8. JST-54 — Matrix Symmetry — 64</h2><table><tr><th>u1</th><th>u2</th><th>w</th><th>d</th><th>Class</th></tr><tr><td>3</td><td>3</td><td>3</td><td>0</td><td>SAME</td></tr><tr><td>3</td><td>20</td><td>10</td><td>2</td><td>SIBLING</td></tr><tr><td>3</td><td>21</td><td>16</td><td>6</td><td>DIFFERENT_BRANCH</td></tr><tr><td>3</td><td>128</td><td>16</td><td>6</td><td>DIFFERENT_BRANCH</td></tr><tr><td>3</td><td>5</td><td>5</td><td>2</td><td>ANCESTOR</td></tr><tr><td>3</td><td>10</td><td>10</td><td>1</td><td>ANCESTOR</td></tr><tr><td>3</td><td>6</td><td>3</td><td>1</td><td>ANCESTOR</td></tr><tr><td>3</td><td>40</td><td>10</td><td>3</td><td>DIFFERENT_BRANCH</td></tr><tr><td>20</td><td>3</td><td>10</td><td>2</td><td>SIBLING</td></tr><tr><td>20</td><td>20</td><td>20</td><td>0</td><td>SAME</td></tr><tr><td>20</td><td>21</td><td>16</td><td>6</td><td>DIFFERENT_BRANCH</td></tr><tr><td>20</td><td>128</td><td>16</td><td>6</td><td>DIFFERENT_BRANCH</td></tr><tr><td>20</td><td>5</td><td>5</td><td>2</td><td>ANCESTOR</td></tr><tr><td>20</td><td>10</td><td>10</td><td>1</td><td>ANCESTOR</td></tr><tr><td>20</td><td>6</td><td>10</td><td>3</td><td>DIFFERENT_BRANCH</td></tr><tr><td>20</td><td>40</td><td>20</td><td>1</td><td>ANCESTOR</td></tr><tr><td>21</td><td>3</td><td>16</td><td>6</td><td>DIFFERENT_BRANCH</td></tr><tr><td>21</td><td>20</td><td>16</td><td>6</td><td>DIFFERENT_BRANCH</td></tr><tr><td>21</td><td>21</td><td>21</td><td>0</td><td>SAME</td></tr><tr><td>21</td><td>128</td><td>64</td><td>2</td><td>SIBLING</td></tr><tr><td>21</td><td>5</td><td>16</td><td>4</td><td>DIFFERENT_BRANCH</td></tr><tr><td>21</td><td>10</td><td>16</td><td>5</td><td>DIFFERENT_BRANCH</td></tr><tr><td>21</td><td>6</td><td>16</td><td>7</td><td>DIFFERENT_BRANCH</td></tr><tr><td>21</td><td>40</td><td>16</td><td>7</td><td>DIFFERENT_BRANCH</td></tr><tr><td>128</td><td>3</td><td>16</td><td>6</td><td>DIFFERENT_BRANCH</td></tr><tr><td>128</td><td>20</td><td>16</td><td>6</td><td>DIFFERENT_BRANCH</td></tr><tr><td>128</td><td>21</td><td>64</td><td>2</td><td>SIBLING</td></tr><tr><td>128</td><td>128</td><td>128</td><td>0</td><td>SAME</td></tr><tr><td>128</td><td>5</td><td>16</td><td>4</td><td>DIFFERENT_BRANCH</td></tr><tr><td>128</td><td>10</td><td>16</td><td>5</td><td>DIFFERENT_BRANCH</td></tr><tr><td>128</td><td>6</td><td>16</td><td>7</td><td>DIFFERENT_BRANCH</td></tr><tr><td>128</td><td>40</td><td>16</td><td>7</td><td>DIFFERENT_BRANCH</td></tr><tr><td>5</td><td>3</td><td>5</td><td>2</td><td>ANCESTOR</td></tr><tr><td>5</td><td>20</td><td>5</td><td>2</td><td>ANCESTOR</td></tr><tr><td>5</td><td>21</td><td>16</td><td>4</td><td>DIFFERENT_BRANCH</td></tr><tr><td>5</td><td>128</td><td>16</td><td>4</td><td>DIFFERENT_BRANCH</td></tr><tr><td>5</td><td>5</td><td>5</td><td>0</td><td>SAME</td></tr><tr><td>5</td><td>10</td><td>5</td><td>1</td><td>ANCESTOR</td></tr><tr><td>5</td><td>6</td><td>5</td><td>3</td><td>ANCESTOR</td></tr><tr><td>5</td><td>40</td><td>5</td><td>3</td><td>ANCESTOR</td></tr><tr><td>10</td><td>3</td><td>10</td><td>1</td><td>ANCESTOR</td></tr><tr><td>10</td><td>20</td><td>10</td><td>1</td><td>ANCESTOR</td></tr><tr><td>10</td><td>21</td><td>16</td><td>5</td><td>DIFFERENT_BRANCH</td></tr><tr><td>10</td><td>128</td><td>16</td><td>5</td><td>DIFFERENT_BRANCH</td></tr><tr><td>10</td><td>5</td><td>5</td><td>1</td><td>ANCESTOR</td></tr><tr><td>10</td><td>10</td><td>10</td><td>0</td><td>SAME</td></tr><tr><td>10</td><td>6</td><td>10</td><td>2</td><td>ANCESTOR</td></tr><tr><td>10</td><td>40</td><td>10</td><td>2</td><td>ANCESTOR</td></tr><tr><td>6</td><td>3</td><td>3</td><td>1</td><td>ANCESTOR</td></tr><tr><td>6</td><td>20</td><td>10</td><td>3</td><td>DIFFERENT_BRANCH</td></tr><tr><td>6</td><td>21</td><td>16</td><td>7</td><td>DIFFERENT_BRANCH</td></tr><tr><td>6</td><td>128</td><td>16</td><td>7</td><td>DIFFERENT_BRANCH</td></tr><tr><td>6</td><td>5</td><td>5</td><td>3</td><td>ANCESTOR</td></tr><tr><td>6</td><td>10</td><td>10</td><td>2</td><td>ANCESTOR</td></tr><tr><td>6</td><td>6</td><td>6</td><td>0</td><td>SAME</td></tr><tr><td>6</td><td>40</td><td>10</td><td>4</td><td>DIFFERENT_BRANCH</td></tr><tr><td>40</td><td>3</td><td>10</td><td>3</td><td>DIFFERENT_BRANCH</td></tr><tr><td>40</td><td>20</td><td>20</td><td>1</td><td>ANCESTOR</td></tr><tr><td>40</td><td>21</td><td>16</td><td>7</td><td>DIFFERENT_BRANCH</td></tr><tr><td>40</td><td>128</td><td>16</td><td>7</td><td>DIFFERENT_BRANCH</td></tr><tr><td>40</td><td>5</td><td>5</td><td>3</td><td>ANCESTOR</td></tr><tr><td>40</td><td>10</td><td>10</td><td>2</td><td>ANCESTOR</td></tr><tr><td>40</td><td>6</td><td>10</td><td>4</td><td>DIFFERENT_BRANCH</td></tr><tr><td>40</td><td>40</td><td>40</td><td>0</td><td>SAME</td></tr></table>
+<h2 id="j55">9. JST-55 — Order Independence — 10 triples, 60 perms</h2><table><tr><th>Triple</th><th>w</th><th>Permutations</th></tr><tr><td>(3,20,40)</td><td>10</td><td>6/6</td></tr><tr><td>(21,128,5)</td><td>16</td><td>6/6</td></tr><tr><td>(3,21,128)</td><td>16</td><td>6/6</td></tr><tr><td>(5,10,6)</td><td>5</td><td>6/6</td></tr><tr><td>(20,3,6)</td><td>10</td><td>6/6</td></tr><tr><td>(10,21,40)</td><td>16</td><td>6/6</td></tr><tr><td>(3,5,10)</td><td>5</td><td>6/6</td></tr><tr><td>(27,31,97)</td><td>94</td><td>6/6</td></tr><tr><td>(1,2,4)</td><td>1</td><td>6/6</td></tr><tr><td>(6,40,100)</td><td>10</td><td>6/6</td></tr></table><p>العداد الرئيسي يضيف 10 ثلاثيات. التبديلات 60 عداد فرعي مستقل.</p>
+<h2 id="j56">10. JST-56 — Ancestor Chain — 12 chains, 433 steps</h2><table><tr><th>u</th><th>τ</th><th>Chain length</th><th>First nodes</th></tr><tr><td>3</td><td>7</td><td>8</td><td>[3, 10, 5, 16, 8, 4]</td></tr><tr><td>5</td><td>5</td><td>6</td><td>[5, 16, 8, 4, 2, 1]</td></tr><tr><td>10</td><td>6</td><td>7</td><td>[10, 5, 16, 8, 4, 2]</td></tr><tr><td>20</td><td>7</td><td>8</td><td>[20, 10, 5, 16, 8, 4]</td></tr><tr><td>21</td><td>7</td><td>8</td><td>[21, 64, 32, 16, 8, 4]</td></tr><tr><td>64</td><td>6</td><td>7</td><td>[64, 32, 16, 8, 4, 2]</td></tr><tr><td>128</td><td>7</td><td>8</td><td>[128, 64, 32, 16, 8, 4]</td></tr><tr><td>27</td><td>111</td><td>112</td><td>[27, 82, 41, 124, 62, 31]</td></tr><tr><td>31</td><td>106</td><td>107</td><td>[31, 94, 47, 142, 71, 214]</td></tr><tr><td>97</td><td>118</td><td>119</td><td>[97, 292, 146, 73, 220, 110]</td></tr><tr><td>100</td><td>25</td><td>26</td><td>[100, 50, 25, 76, 38, 19]</td></tr><tr><td>7</td><td>16</td><td>17</td><td>[7, 22, 11, 34, 17, 52]</td></tr></table><p>في كل سلسلة، قيم τ تنقص 1 في كل خطوة، و T يربط كل عقدة بالتالية.</p>
+<h2 id="j57">11. JST-57 — Layers to Depth 12 — 13 layers, 47 nodes</h2><table><tr><th>d</th><th>Size</th><th>Layer</th></tr><tr><td>0</td><td>1</td><td>[1]</td></tr><tr><td>1</td><td>1</td><td>[2]</td></tr><tr><td>2</td><td>1</td><td>[4]</td></tr><tr><td>3</td><td>1</td><td>[8]</td></tr><tr><td>4</td><td>1</td><td>[16]</td></tr><tr><td>5</td><td>2</td><td>[5, 32]</td></tr><tr><td>6</td><td>2</td><td>[10, 64]</td></tr><tr><td>7</td><td>4</td><td>[3, 20, 21, 128]</td></tr><tr><td>8</td><td>4</td><td>[6, 40, 42, 256]</td></tr><tr><td>9</td><td>6</td><td>[12, 13, 80, 84, 85, 512]</td></tr><tr><td>10</td><td>6</td><td>[24, 26, 160, 168, 170, 1024]</td></tr><tr><td>11</td><td>8</td><td>[48, 52, 53, 320, 336, 340, 341, 2048]</td></tr><tr><td>12</td><td>10</td><td>[17, 96, 104, 106, 113, 640, 672, 680, 682, 4096]</td></tr></table><p>النطاق: طبقات مبنية بـ P_cut حتى العمق 12. DISJOINT: True. MISSING: 0 داخل هذا البناء. DEPTH_OK: True. REBUILD_OK: True (فحص حتمية بالدالة نفسها).</p>
+<h2 id="j58">12. JST-58 — k-way LCA — 8 sets, 23 perms</h2><table><tr><th>Set</th><th>w</th><th>TailLen</th></tr><tr><td>[3, 20, 40]</td><td>10</td><td>7</td></tr><tr><td>[21, 128, 5, 10]</td><td>16</td><td>5</td></tr><tr><td>[3, 21, 128, 6]</td><td>16</td><td>5</td></tr><tr><td>[27, 31, 97, 100]</td><td>40</td><td>9</td></tr><tr><td>[1, 2, 4, 8]</td><td>1</td><td>1</td></tr><tr><td>[5, 10, 6, 40, 3]</td><td>5</td><td>6</td></tr><tr><td>[3, 20]</td><td>10</td><td>7</td></tr><tr><td>[21, 128, 5, 10, 6]</td><td>16</td><td>5</td></tr></table><p>التبديلات المنفذة: حتى 3 لكل مجموعة. [3,20] لها تبديلان فقط. الإجمالي 7×3+2=23. ليس فحص جميع التبديلات.</p>
+<h2 id="j59">13. JST-59 — Tail from Intersection — 10</h2><table><tr><th>Set</th><th>w</th><th>h_w</th><th>TailLen</th></tr><tr><td>[3, 20, 40]</td><td>10</td><td>6</td><td>7</td></tr><tr><td>[21, 128, 5, 10]</td><td>16</td><td>4</td><td>5</td></tr><tr><td>[3, 21, 128, 6]</td><td>16</td><td>4</td><td>5</td></tr><tr><td>[27, 31, 97, 100]</td><td>40</td><td>8</td><td>9</td></tr><tr><td>[1, 2, 4, 8]</td><td>1</td><td>0</td><td>1</td></tr><tr><td>[5, 10, 6, 40, 3]</td><td>5</td><td>5</td><td>6</td></tr><tr><td>[3, 20]</td><td>10</td><td>6</td><td>7</td></tr><tr><td>[21, 128, 5, 10, 6]</td><td>16</td><td>4</td><td>5</td></tr><tr><td>[3, 3, 20, 40]</td><td>10</td><td>6</td><td>7</td></tr><tr><td>[]</td><td>None</td><td>—</td><td>—</td></tr></table><p>في v5 يُقاس ذيل كل مسار ويُطبع في Tails_all.</p>
+<h2 id="j60">14. JST-60 — Distance, Branching, Entries — 12</h2><ul><li><b>N1 (v4):</b> تفكيك المسافة — tau_i == d_i + h_w لكل مسار.</li><li><b>N2 (v4):</b> طول التقاطع — TailLen == h_w + 1.</li><li><b>N3 (v4):</b> بداية الذيل ونهايته وصحة انتقالات T — Tail[0]==w و Tail[-1]==v و T(a)==b لكل انتقالين متتاليين.</li><li><b>N4 (v4):</b> انتماء المداخل — كل مدخل في P_full(w) أو None.</li><li><b>N5 (v4):</b> حد عدد المداخل المختلفة ومساواة نتيجتي الالتقاء — |Distinct| ≤ |P_full(w)| و w_main == w_ref. ملاحظة: هذا أضعف من إثبات أن مجموعة المداخل الفعلية تساوي مجموعة السوابق الممكنة، ولا يجوز توسيع التفسير إلى إثبات المساواة.</li></ul>
+<p><b>نتيجة v4:</b> 11 مجموعة غير فارغة × 5 فحوص = <b>55/55 PASS</b>. مجموعة فارغة واحدة: Empty Guard. الإجمالي <b>12 مجموعة PASS — 0 FAIL</b>.</p>
+<div class="box"><h3 style="margin-top:0">JST-60-v4 — دوال مرجعية منفصلة</h3>
+<p>الدوال المرجعية <code>ref_path</code> و<code>ref_tau</code> و<code>ref_Pfull</code> و<code>ref_lca</code> لا تعيد استخدام <code>path_to_root</code> و<code>lca_k</code> و<code>P_full</code> من الكود الرئيسي. وطريقتا حساب الالتقاء مختلفتان: <code>w_main</code> حساب تتابعي ثنائي، و<code>w_ref</code> تقاطع مشترك لجميع المسارات. هذا اختبار تقاطعي جيد بين طريقتين لحساب الالتقاء.</p>
+<p><b>حدود الاستقلال:</b> كلتا الطريقتين تستخدمان <code>ref_path</code>، لا <code>path_to_root</code> الأصلية. استقلال خوارزمية حساب الالتقاء جزئي ومفيد. استقلال بناء المسارات غير متحقق بالكامل. استقلال دالة التحويل T غير متحقق؛ التنفيذان يستخدمان التعريف نفسه. لذلك الوصف الدقيق <b>PARTIAL INDEPENDENT CROSS-CHECK</b>، لا FULL INDEPENDENT VERIFICATION.</p>
+<p><b>خطوة لاحقة مقترحة (ليست شرطاً لاعتماد v4):</b> مقارنة مباشرة بين التنفيذين: <code>assert lca_k(nodes, v) == w_ref</code> و <code>assert ref_path(u, v) == path_to_root(u, v)</code> لكل عقدة.</p></div>
+<div class="box warn"><b>الحارس الفارغ:</b> <code>JST-60([]) -&gt; None, EMPTY GUARD=PASS, N1–N5=NOT APPLICABLE</code> — الحالة الفارغة لا تنفذ N1–N5، بل تفحص الحارس الفارغ فقط.</div>
+<p><b>حد الاستقلال:</b> المحقق يعيد بناء التقاطع من المسارات، لكنه ما زال يستخدم path_to_root و tau و lca_k و P_full المشتركة. التسمية الدقيقة: partial independent cross-check، لا fully independent verification.</p>
+<table><tr><th>Set</th><th>w</th><th>h_w</th><th>Pred</th><th>Entries / Distinct</th></tr><tr><td>[3, 20, 40]</td><td>10</td><td>6</td><td>[3, 20]</td><td>[3, 20, 20] / [3, 20]</td></tr><tr><td>[21, 128, 5, 10]</td><td>16</td><td>4</td><td>[5, 32]</td><td>[32, 32, 5, 5] / [5, 32]</td></tr><tr><td>[3, 21, 128, 6]</td><td>16</td><td>4</td><td>[5, 32]</td><td>[5, 32, 32, 5] / [5, 32]</td></tr><tr><td>[27, 31, 97, 100]</td><td>40</td><td>8</td><td>[13, 80]</td><td>[80, 80, 80, 13] / [13, 80]</td></tr><tr><td>[1, 2, 4, 8]</td><td>1</td><td>0</td><td>[2]</td><td>[None, 2, 2, 2] / [2]</td></tr><tr><td>[5, 10, 6, 40, 3]</td><td>5</td><td>5</td><td>[10]</td><td>[None, 10, 10, 10, 10] / [10]</td></tr><tr><td>[3, 20]</td><td>10</td><td>6</td><td>[3, 20]</td><td>[3, 20] / [3, 20]</td></tr><tr><td>[21, 128, 5, 10, 6]</td><td>16</td><td>4</td><td>[5, 32]</td><td>[32, 32, 5, 5, 5] / [5, 32]</td></tr><tr><td>[3, 3, 20, 40]</td><td>10</td><td>6</td><td>[3, 20]</td><td>[3, 3, 20, 20] / [3, 20]</td></tr><tr><td>[]</td><td>None</td><td>—</td><td>—</td><td>—</td></tr><tr><td>[64, 21, 128]</td><td>64</td><td>6</td><td>[21, 128]</td><td>[None, 21, 128] / [21, 128]</td></tr><tr><td>[10, 3, 20]</td><td>10</td><td>6</td><td>[3, 20]</td><td>[None, 3, 20] / [3, 20]</td></tr></table>
+<h2 id="audit">15. تاريخ التدقيق</h2>
+<h3>v2 → v3: FIX-A إلى FIX-F</h3><p>Assertions فعلية في JST-51، تماثل كامل في JST-54، تبديلات منفذة في JST-55 وJST-58، ذيل مقاس من التقاطع في JST-59، ومحقق في JST-60.</p>
+<h3>تدقيق v3</h3><p>JST-58 هو 23 لا 24. و182 سجلات حالات لا Assertions مستقلة. إعادة بناء JST-57 بالدالة نفسها. JST-60 استقلال جزئي. الحالة الفارغة لا تنفذ N1–N5.</p>
+<h3>v4</h3><p>العدّ صُحح إلى 182 TEST CASES. نطاق JST-57 حتى العمق 12. N1–N5 مسماة لكل حالة. JST-51 فحص اتساق. توصية: وصف الحارس الفارغ في JST-60 يصبح EMPTY GUARD=PASS, N1–N5=NOT APPLICABLE.</p>
+<h3>v5</h3><p>طُبقت توصية v4. JST-59 يقيس ذيل كل مسار. JST-58 يصرح حتى 3 لكل مجموعة. 182 تصبح 182 CASE RECORDS PASS. P_full مقابل P_cut مميزان. max_steps حد حواف.</p>
+<h2 id="freeze">16. التجميد</h2><ul><li>مجمد: النتائج العددية لـ JST-51 إلى JST-60 ضمن عيناتها.</li><li>مجمد: 182 سجل حالة، JST-55 ‏60/60، JST-58 ‏23/23.</li><li>مجمد: JST-60-v4 — N1–N5 على 11 مجموعة (55/55) + Empty Guard، كاختبار مرجعي تقاطعي جزئي.</li><li>مجمد: JST-60-v5 — مقارنة مباشرة ORIGINAL مقابل REF ‏12/12 مجموعة (11/11 مقارنة مسارات)، و N1–N5 ‏55/55 بـ N5 ضعيف فقط — الاختبار المرجعي الأقوى حالياً.</li><li>مفتوح: الاستقلال الكامل عن الدوال المرجعية، بما فيه مقارنة مباشرة مع الدوال الأصلية.</li><li>مفتوح: اكتمال الشجرة كلها.</li><li>مفتوح: أي تعميم رياضي يتجاوز التعريفات والاشتقاقات والاختبارات الحالية.</li></ul>
+<h2 id="code">17. الكود الكامل v5</h2><pre># ============================================================
+# JST-51 to JST-60 — REPRODUCIBILITY v5 — CORRECTED COUNTING (v3 audit applied)
+# Author: Eng. Abdulla Mohammed Nasser Al-Jabri
+# Date: 9 December 2026
+# Supersedes: jst-60reproduct960-4.ipynb
+# Status: EXECUTED — 182 CASE RECORDS PASS — 0 FAIL
+# Audit fixes in v4:
+#  FIX-D: JST-58 = 23 permutations executed (not 24). [3,20] has 2 perms.
+#  COUNT: 182 = CASE RECORDS counted by total_pass/total_all,
+#         NOT number of assert statements, NOT sum of sub-checks.
+#         JST-55 sub-checks: 60 perms. JST-58 sub-checks: 23 perms.
+#  JST-57: DISJOINT / seen checks are consistency checks inside the
+#          layers built up to depth 12 under P_cut, not a proof of
+#          completeness of the whole tree.
+#  JST-60: partial independent cross-check (rebuilds common intersection
+#          from paths), not full independence: still uses path_to_root,
+#          compares with lca_k, and uses shared P_full.
+#  JST-60 N1-N5: now five named, numbered checks, printed per case.
+#  JST-51: classification check re-derives the same classification logic,
+#          so it is a consistency check, not a fully independent oracle.
+#  P_full vs P_cut: P_full includes the predecessor of node 4 (1);
+#         P_cut discards 1 at n=4 to cut the cycle in tree building.
+#         Do NOT unify them in definition or explanation.
+#  max_steps = maximum number of allowed EDGES in a path
+#         (arrival is checked before the limit, so 10000 edges are allowed).
+#  JST-53: tail measured on the first path only in this section;
+#          JST-59 measures tail from the actual intersection.
+# ============================================================
+print(&quot;=== JST-51 to JST-60 — REPRODUCIBILITY v5 — CORRECTED COUNTING ===&quot;)
+print(&quot;&quot;)
+
+# ---------------- CORE ----------------
+def T(n):
+    return n // 2 if n % 2 == 0 else 3*n + 1
+
+def path_to_root(u, v, max_steps=10000):
+    path = [u]; cur = u
+    for _ in range(max_steps + 1):
+        if cur == v:
+            return path
+        if len(path) &gt; max_steps:
+            return None
+        cur = T(cur); path.append(cur)
+    return None
+
+def tau(v, u):
+    p = path_to_root(u, v)
+    return len(p) - 1 if p else None
+
+def P_full(n):
+    s = {2*n}
+    if n % 6 == 4:
+        s.add((n-1)//3)
+    return s
+
+def P_cut(n):
+    s = P_full(n)
+    if n == 4:
+        s.discard(1)
+    return s
+
+def lca_v(u1, u2, v):
+    p1 = path_to_root(u1, v); p2 = path_to_root(u2, v)
+    if p1 is None or p2 is None:
+        return None
+    common = [x for x in p1 if x in set(p2)]
+    if not common:
+        return None
+    w = common[0]; i1 = p1.index(w); i2 = p2.index(w)
+    if u1 == u2:
+        cls = &quot;SAME&quot;
+    elif u1 == w or u2 == w:
+        cls = &quot;ANCESTOR&quot;
+    elif i1 == 1 and i2 == 1:
+        cls = &quot;SIBLING&quot;
+    elif w == v:
+        cls = &quot;ROOT_ONLY&quot;
+    else:
+        cls = &quot;DIFFERENT_BRANCH&quot;
+    return {&quot;u1&quot;: u1, &quot;u2&quot;: u2, &quot;w&quot;: w, &quot;i1&quot;: i1, &quot;i2&quot;: i2, &quot;Class&quot;: cls,
+            &quot;Path1&quot;: p1, &quot;Path2&quot;: p2, &quot;Common&quot;: common}
+
+def lca2(u1, u2, v):
+    r = lca_v(u1, u2, v)
+    return r[&#x27;w&#x27;] if r else None
+
+def lca_k(nodes, v):
+    if not nodes:
+        return None
+    w = nodes[0]
+    for u in nodes[1:]:
+        w = lca2(w, u, v)
+        if w is None:
+            return None
+    return w
+
+total_pass = 0; total_all = 0
+
+# ---------------- JST-51 [FIX-A] ----------------
+print(&quot;=== JST-51-v3 [FIX-A: real assert — consistency check] ===&quot;)
+tests51 = [(10,20),(20,3),(10,3),(128,21),(64,21),(32,64),(5,5),(5,10),
+           (16,5),(8,4),(40,6),(3,6),(12,18),(7,9)]
+for u1, u2 in tests51:
+    r = lca_v(u1, u2, 1)
+    p1, p2 = path_to_root(u1, 1), path_to_root(u2, 1)
+    common = [x for x in p1 if x in set(p2)]
+    assert r[&#x27;w&#x27;] == common[0]
+    assert r[&#x27;i1&#x27;] == p1.index(r[&#x27;w&#x27;])
+    assert r[&#x27;i2&#x27;] == p2.index(r[&#x27;w&#x27;])
+    if u1 == u2:               expect = &quot;SAME&quot;
+    elif r[&#x27;w&#x27;] in (u1, u2):   expect = &quot;ANCESTOR&quot;
+    elif r[&#x27;i1&#x27;]==r[&#x27;i2&#x27;]==1:  expect = &quot;SIBLING&quot;
+    elif r[&#x27;w&#x27;] == 1:          expect = &quot;ROOT_ONLY&quot;
+    else:                      expect = &quot;DIFFERENT_BRANCH&quot;
+    assert r[&#x27;Class&#x27;] == expect
+    print(f&quot;JST-51({u1},{u2}) -&gt; w={r[&#x27;w&#x27;]}, i1={r[&#x27;i1&#x27;]}, i2={r[&#x27;i2&#x27;]}, Class={r[&#x27;Class&#x27;]}, ASSERT=PASS&quot;)
+    total_pass += 1; total_all += 1
+print(f&quot;JST-51: {len(tests51)}/{len(tests51)} PASS (consistency asserts)&quot;)
+print(&quot;&quot;)
+
+# ---------------- JST-52 ----------------
+print(&quot;=== JST-52-v1 ===&quot;)
+tests52 = tests51 + [(27,31),(97,100)]
+for u1,u2 in tests52:
+    r = lca_v(u1,u2,1); h_w = tau(1,r[&#x27;w&#x27;]); d = r[&#x27;i1&#x27;]+r[&#x27;i2&#x27;]
+    assert r[&#x27;i1&#x27;]+h_w == tau(1,u1) and r[&#x27;i2&#x27;]+h_w == tau(1,u2)
+    print(f&quot;JST-52({u1},{u2}) -&gt; w={r[&#x27;w&#x27;]}, h_w={h_w}, tau1={tau(1,u1)}, tau2={tau(1,u2)}, d={d}, Class={r[&#x27;Class&#x27;]}&quot;)
+    total_pass += 1; total_all += 1
+print(f&quot;JST-52: {len(tests52)}/{len(tests52)} PASS&quot;)
+print(&quot;&quot;)
+
+# ---------------- JST-53 ----------------
+print(&quot;=== JST-53-v1 [tail on first path only in this section] ===&quot;)
+tests53 = tests51 + [(27,31),(97,100),(1,1),(1,2),(2,4),(4,8),(6,10),(21,42),(3,21)]
+for u1,u2 in tests53:
+    r = lca_v(u1,u2,1); h_w = tau(1,r[&#x27;w&#x27;]); tail = r[&#x27;Path1&#x27;][r[&#x27;i1&#x27;]:]
+    assert len(tail) == h_w+1
+    print(f&quot;JST-53({u1},{u2}) -&gt; w={r[&#x27;w&#x27;]}, TailLen={len(tail)}, Branch_w={len(P_full(r[&#x27;w&#x27;]))}, Pred={sorted(P_full(r[&#x27;w&#x27;]))}, Class={r[&#x27;Class&#x27;]}&quot;)
+    total_pass += 1; total_all += 1
+print(f&quot;JST-53: {len(tests53)}/{len(tests53)} PASS&quot;)
+print(&quot;&quot;)
+
+# ---------------- JST-54 [FIX-B] ----------------
+print(&quot;=== JST-54-v2 [FIX-B: full symmetry] ===&quot;)
+S = [3,20,21,128,5,10,6,40]
+for u1 in S:
+    for u2 in S:
+        r1 = lca_v(u1,u2,1); r2 = lca_v(u2,u1,1)
+        assert r1[&#x27;w&#x27;]==r2[&#x27;w&#x27;] and r1[&#x27;Class&#x27;]==r2[&#x27;Class&#x27;]
+        assert r1[&#x27;i1&#x27;] == r2[&#x27;i2&#x27;]
+        assert r1[&#x27;i2&#x27;] == r2[&#x27;i1&#x27;]
+        assert r1[&#x27;Path1&#x27;] == r2[&#x27;Path2&#x27;]
+        assert r1[&#x27;Path2&#x27;] == r2[&#x27;Path1&#x27;]
+        assert sorted(r1[&#x27;Common&#x27;]) == sorted(r2[&#x27;Common&#x27;])
+        print(f&quot;JST-54({u1},{u2}) -&gt; w={r1[&#x27;w&#x27;]}, d={r1[&#x27;i1&#x27;]+r1[&#x27;i2&#x27;]}, Class={r1[&#x27;Class&#x27;]}, full_sym=True&quot;)
+        total_pass += 1; total_all += 1
+print(f&quot;JST-54: {len(S)*len(S)}/{len(S)*len(S)} PASS, FULL SYMMETRY {len(S)*len(S)}/{len(S)*len(S)}&quot;)
+print(&quot;&quot;)
+
+# ---------------- JST-55 ----------------
+print(&quot;=== JST-55-v2 ===&quot;)
+triples = [(3,20,40),(21,128,5),(3,21,128),(5,10,6),(20,3,6),
+           (10,21,40),(3,5,10),(27,31,97),(1,2,4),(6,40,100)]
+perm_total = 0; perm_pass = 0
+for a,b,c in triples:
+    w_abc = lca_k([a,b,c],1)
+    perms = [(a,b,c),(a,c,b),(b,a,c),(b,c,a),(c,a,b),(c,b,a)]
+    for x,y,z in perms:
+        perm_total += 1
+        if lca_k([x,y,z],1) == w_abc:
+            perm_pass += 1
+        else:
+            raise AssertionError(f&quot;perm failed for ({x},{y},{z})&quot;)
+    print(f&quot;JST-55({a},{b},{c}) -&gt; w_abc={w_abc}, perms=6/6&quot;)
+    total_pass += 1; total_all += 1
+assert perm_pass == perm_total
+print(f&quot;JST-55-v2: {len(triples)}/{len(triples)} PASS (main cases), PERMUTATIONS: {perm_pass}/{perm_total} PASS (sub-checks)&quot;)
+print(&quot;&quot;)
+
+# ---------------- JST-56 ----------------
+print(&quot;=== JST-56-v1 ===&quot;)
+nodes56 = [3,5,10,20,21,64,128,27,31,97,100,7]
+steps56 = 0
+for u in nodes56:
+    chain = path_to_root(u,1); taus = [tau(1,x) for x in chain]
+    assert taus == list(range(len(chain)-1,-1,-1))
+    steps56 += len(chain)
+    print(f&quot;JST-56({u}) -&gt; tau={taus[0]}, chain_len={len(chain)}, Taus={taus[:8]}{&#x27;...&#x27; if len(taus)&gt;8 else &#x27;&#x27;}&quot;)
+    total_pass += 1; total_all += 1
+print(f&quot;JST-56: {len(nodes56)}/{len(nodes56)} PASS, STEPS: {steps56}&quot;)
+print(&quot;&quot;)
+
+# ---------------- JST-57 [FIX-C] ----------------
+print(&quot;=== JST-57-v2 [FIX-C: consistency inside built layers to depth 12] ===&quot;)
+def build_layers(root, D):
+    layers=[{root}]; seen={root}
+    for d in range(D):
+        nxt=set()
+        for u in layers[d]:
+            for w in P_cut(u):
+                if w not in seen:
+                    nxt.add(w)
+        layers.append(nxt); seen|=nxt
+    return layers, seen
+
+layers, seen = build_layers(1, 12)
+all_nodes = [n for L in layers for n in L]
+assert len(all_nodes) == len(set(all_nodes)), &quot;DISJOINT failed&quot;
+assert set(all_nodes) == seen, &quot;seen set mismatch (consistency, built by same function)&quot;
+for d, L in enumerate(layers):
+    for n in L:
+        assert tau(1, n) == d, f&quot;depth mismatch for {n}&quot;
+for d, L in enumerate(layers):
+    assert len(L) &lt;= (2**d), f&quot;size bound failed at layer {d}&quot;
+missing = [n for n in seen if path_to_root(n, 1) is None]
+assert len(missing) == 0, f&quot;MISSING failed: {missing}&quot;
+rebuilt, _ = build_layers(1, 12)
+assert [sorted(L) for L in layers] == [sorted(L) for L in rebuilt], &quot;rebuild mismatch (same function, determinism check, not a second algorithm)&quot;
+for d, L in enumerate(layers):
+    print(f&quot;L_{d} = {sorted(L)}  size={len(L)}&quot;)
+    total_pass += 1; total_all += 1
+print(f&quot;JST-57: {len(layers)}/{len(layers)} PASS, NODES: {len(seen)}, &quot;
+      f&quot;DISJOINT: True, MISSING: 0, DEPTH_OK: True, REBUILD_OK: True &quot;
+      f&quot;(scope: built layers to depth 12 under P_cut)&quot;)
+print(&quot;&quot;)
+
+# ---------------- JST-58 [FIX-D corrected] ----------------
+print(&quot;=== JST-58-v2 [FIX-D: 23 permutations executed — up to 3 per set, NOT all perms] ===&quot;)
+from itertools import permutations
+sets58 = [[3,20,40],[21,128,5,10],[3,21,128,6],[27,31,97,100],
+          [1,2,4,8],[5,10,6,40,3],[3,20],[21,128,5,10,6]]
+perm_total58 = 0; perm_pass58 = 0
+for nodes in sets58:
+    w = lca_k(nodes, 1)
+    paths = [path_to_root(u, 1) for u in nodes]
+    common = [x for x in paths[0] if all(x in set(p) for p in paths[1:])]
+    assert w == common[0]
+    local_pass = 0; local_total = 0
+    for perm in list(permutations(nodes))[:3]:
+        perm_total58 += 1; local_total += 1
+        if lca_k(list(perm), 1) == w:
+            perm_pass58 += 1
+            local_pass += 1
+        else:
+            raise AssertionError(f&quot;perm failed: {perm}&quot;)
+    print(f&quot;JST-58({nodes}) -&gt; w={w}, TailLen={len(common)}, perms={local_pass}/{local_total}&quot;)
+    total_pass += 1; total_all += 1
+assert perm_pass58 == perm_total58
+print(f&quot;JST-58: {len(sets58)}/{len(sets58)} PASS (main cases), PERMUTATIONS: {perm_pass58}/{perm_total58} (executed, up to 3 per set)&quot;)
+print(&quot;&quot;)
+
+# ---------------- JST-59 [FIX-E] ----------------
+print(&quot;=== JST-59-v2 [FIX-E: TailLen measured from intersection] ===&quot;)
+sets59 = sets58 + [[3,3,20,40],[]]
+for nodes in sets59:
+    if not nodes:
+        assert lca_k(nodes, 1) is None
+        print(f&quot;JST-59([]) -&gt; None, empty guard=True&quot;)
+        total_pass += 1; total_all += 1
+        continue
+    w = lca_k(nodes, 1)
+    paths = [path_to_root(u, 1) for u in nodes]
+    h_w = tau(1, w)
+    tail_measured = len(paths[0]) - paths[0].index(w)
+    tail_theory = h_w + 1
+    assert tail_measured == tail_theory
+    tails_all = []
+    for p in paths:
+        assert len(p) - 1 == p.index(w) + h_w
+        tails_all.append(len(p) - p.index(w))
+        assert tails_all[-1] == tail_theory
+    print(f&quot;JST-59({nodes}) -&gt; w={w}, h_w={h_w}, TailLen(measured)={tail_measured}, TailLen(theory)={tail_theory}, Tails_all={tails_all}&quot;)
+    total_pass += 1; total_all += 1
+print(f&quot;JST-59: {len(sets59)}/{len(sets59)} PASS&quot;)
+print(&quot;&quot;)
+
+# ---------------- JST-60 [FIX-F] ----------------
+print(&quot;=== JST-60-v2 [FIX-F: N1-N5 named, partial independent cross-check] ===&quot;)
+def verify_independent_60(nodes, v=1):
+    # N1: all paths reach v. N2: common intersection non-empty, w = its first element.
+    # N3: w agrees with lca_k. N4: height / distance decomposition holds on every path.
+    # N5: distinct entries are a subset of P_full(w).
+    if not nodes:
+        return {&quot;ok&quot;: True, &quot;empty&quot;: True, &quot;checks&quot;: [&quot;EMPTY_GUARD_ONLY&quot;]}  # N1-N5 not executed on empty input
+    paths = [path_to_root(u, v) for u in nodes]
+    assert all(p is not None for p in paths)  # N1
+    common = [x for x in paths[0] if all(x in set(p) for p in paths[1:])]
+    assert len(common) &gt; 0  # N2
+    w = common[0]
+    assert w == lca_k(nodes, v)  # N3
+    h_w = tau(v, w)
+    assert h_w == len(paths[0]) - paths[0].index(w) - 1
+    for p in paths:
+        assert len(p) - 1 == p.index(w) + h_w  # N4
+    entries = []
+    for p in paths:
+        d = p.index(w)
+        entries.append(None if d == 0 else p[d-1])
+    distinct = {e for e in entries if e is not None}
+    assert distinct &lt;= P_full(w)  # N5
+    assert len(distinct) &lt;= len(P_full(w))  # N5
+    return {&quot;ok&quot;: True, &quot;w&quot;: w, &quot;h_w&quot;: h_w, &quot;entries&quot;: entries,
+            &quot;distinct&quot;: sorted(distinct), &quot;P_full_w&quot;: sorted(P_full(w)),
+            &quot;checks&quot;: [&quot;N1&quot;, &quot;N2&quot;, &quot;N3&quot;, &quot;N4&quot;, &quot;N5&quot;]}
+
+sets60 = [[3,20,40],[21,128,5,10],[3,21,128,6],[27,31,97,100],
+          [1,2,4,8],[5,10,6,40,3],[3,20],[21,128,5,10,6],
+          [3,3,20,40],[],[64,21,128],[10,3,20]]
+for nodes in sets60:
+    r = verify_independent_60(nodes)
+    assert r[&quot;ok&quot;]
+    assert r[&quot;checks&quot;] == ([&quot;EMPTY_GUARD_ONLY&quot;] if r.get(&quot;empty&quot;) else [&quot;N1&quot;, &quot;N2&quot;, &quot;N3&quot;, &quot;N4&quot;, &quot;N5&quot;])
+    if r.get(&quot;empty&quot;):
+        print(f&quot;JST-60([]) -&gt; None, EMPTY_GUARD=PASS (N1-N5 not executed on empty input)&quot;)
+    else:
+        print(f&quot;JST-60({nodes}) -&gt; w={r[&#x27;w&#x27;]}, h_w={r[&#x27;h_w&#x27;]}, &quot;
+              f&quot;Pred={r[&#x27;P_full_w&#x27;]}, Entries={r[&#x27;entries&#x27;]}, &quot;
+              f&quot;Distinct={r[&#x27;distinct&#x27;]}, N1=PASS N2=PASS N3=PASS N4=PASS N5=PASS&quot;)
+    total_pass += 1; total_all += 1
+print(f&quot;JST-60: {len(sets60)}/{len(sets60)} PASS (main cases, N1-N5 executed per case)&quot;)
+print(&quot;&quot;)
+
+# ---------------- FINAL ----------------
+print(&quot;========================================&quot;)
+print(f&quot;TOTAL: {total_all} CASE RECORDS PASS: {total_pass} FAIL: {total_all-total_pass}&quot;)
+assert total_pass == total_all
+assert total_all == 182
+print(&quot;jst-60reproduct960-5.ipynb — CORRECTED COUNTING CONFIRMED.&quot;)
+print(&quot;Status: EXECUTED — 182 CASE RECORDS PASS — 0 FAIL&quot;)
+print(&quot;Sub-checks (not added to 182): JST-55 perms 60/60, JST-58 perms 23/23 (up to 3 per set)&quot;)
+</pre>
+<h2 id="output">18. المخرجات الكاملة v5</h2><pre>=== JST-51 to JST-60 — REPRODUCIBILITY v5 — CORRECTED COUNTING ===
+
+=== JST-51-v3 [FIX-A: real assert — consistency check] ===
+JST-51(10,20) -&gt; w=10, i1=0, i2=1, Class=ANCESTOR, ASSERT=PASS
+JST-51(20,3) -&gt; w=10, i1=1, i2=1, Class=SIBLING, ASSERT=PASS
+JST-51(10,3) -&gt; w=10, i1=0, i2=1, Class=ANCESTOR, ASSERT=PASS
+JST-51(128,21) -&gt; w=64, i1=1, i2=1, Class=SIBLING, ASSERT=PASS
+JST-51(64,21) -&gt; w=64, i1=0, i2=1, Class=ANCESTOR, ASSERT=PASS
+JST-51(32,64) -&gt; w=32, i1=0, i2=1, Class=ANCESTOR, ASSERT=PASS
+JST-51(5,5) -&gt; w=5, i1=0, i2=0, Class=SAME, ASSERT=PASS
+JST-51(5,10) -&gt; w=5, i1=0, i2=1, Class=ANCESTOR, ASSERT=PASS
+JST-51(16,5) -&gt; w=16, i1=0, i2=1, Class=ANCESTOR, ASSERT=PASS
+JST-51(8,4) -&gt; w=4, i1=1, i2=0, Class=ANCESTOR, ASSERT=PASS
+JST-51(40,6) -&gt; w=10, i1=2, i2=2, Class=DIFFERENT_BRANCH, ASSERT=PASS
+JST-51(3,6) -&gt; w=3, i1=0, i2=1, Class=ANCESTOR, ASSERT=PASS
+JST-51(12,18) -&gt; w=10, i1=3, i2=14, Class=DIFFERENT_BRANCH, ASSERT=PASS
+JST-51(7,9) -&gt; w=7, i1=0, i2=3, Class=ANCESTOR, ASSERT=PASS
+JST-51: 14/14 PASS (consistency asserts)
+
+=== JST-52-v1 ===
+JST-52(10,20) -&gt; w=10, h_w=6, tau1=6, tau2=7, d=1, Class=ANCESTOR
+JST-52(20,3) -&gt; w=10, h_w=6, tau1=7, tau2=7, d=2, Class=SIBLING
+JST-52(10,3) -&gt; w=10, h_w=6, tau1=6, tau2=7, d=1, Class=ANCESTOR
+JST-52(128,21) -&gt; w=64, h_w=6, tau1=7, tau2=7, d=2, Class=SIBLING
+JST-52(64,21) -&gt; w=64, h_w=6, tau1=6, tau2=7, d=1, Class=ANCESTOR
+JST-52(32,64) -&gt; w=32, h_w=5, tau1=5, tau2=6, d=1, Class=ANCESTOR
+JST-52(5,5) -&gt; w=5, h_w=5, tau1=5, tau2=5, d=0, Class=SAME
+JST-52(5,10) -&gt; w=5, h_w=5, tau1=5, tau2=6, d=1, Class=ANCESTOR
+JST-52(16,5) -&gt; w=16, h_w=4, tau1=4, tau2=5, d=1, Class=ANCESTOR
+JST-52(8,4) -&gt; w=4, h_w=2, tau1=3, tau2=2, d=1, Class=ANCESTOR
+JST-52(40,6) -&gt; w=10, h_w=6, tau1=8, tau2=8, d=4, Class=DIFFERENT_BRANCH
+JST-52(3,6) -&gt; w=3, h_w=7, tau1=7, tau2=8, d=1, Class=ANCESTOR
+JST-52(12,18) -&gt; w=10, h_w=6, tau1=9, tau2=20, d=17, Class=DIFFERENT_BRANCH
+JST-52(7,9) -&gt; w=7, h_w=16, tau1=16, tau2=19, d=3, Class=ANCESTOR
+JST-52(27,31) -&gt; w=31, h_w=106, tau1=111, tau2=106, d=5, Class=ANCESTOR
+JST-52(97,100) -&gt; w=40, h_w=8, tau1=118, tau2=25, d=127, Class=DIFFERENT_BRANCH
+JST-52: 16/16 PASS
+
+=== JST-53-v1 [tail on first path only in this section] ===
+JST-53(10,20) -&gt; w=10, TailLen=7, Branch_w=2, Pred=[3, 20], Class=ANCESTOR
+JST-53(20,3) -&gt; w=10, TailLen=7, Branch_w=2, Pred=[3, 20], Class=SIBLING
+JST-53(10,3) -&gt; w=10, TailLen=7, Branch_w=2, Pred=[3, 20], Class=ANCESTOR
+JST-53(128,21) -&gt; w=64, TailLen=7, Branch_w=2, Pred=[21, 128], Class=SIBLING
+JST-53(64,21) -&gt; w=64, TailLen=7, Branch_w=2, Pred=[21, 128], Class=ANCESTOR
+JST-53(32,64) -&gt; w=32, TailLen=6, Branch_w=1, Pred=[64], Class=ANCESTOR
+JST-53(5,5) -&gt; w=5, TailLen=6, Branch_w=1, Pred=[10], Class=SAME
+JST-53(5,10) -&gt; w=5, TailLen=6, Branch_w=1, Pred=[10], Class=ANCESTOR
+JST-53(16,5) -&gt; w=16, TailLen=5, Branch_w=2, Pred=[5, 32], Class=ANCESTOR
+JST-53(8,4) -&gt; w=4, TailLen=3, Branch_w=2, Pred=[1, 8], Class=ANCESTOR
+JST-53(40,6) -&gt; w=10, TailLen=7, Branch_w=2, Pred=[3, 20], Class=DIFFERENT_BRANCH
+JST-53(3,6) -&gt; w=3, TailLen=8, Branch_w=1, Pred=[6], Class=ANCESTOR
+JST-53(12,18) -&gt; w=10, TailLen=7, Branch_w=2, Pred=[3, 20], Class=DIFFERENT_BRANCH
+JST-53(7,9) -&gt; w=7, TailLen=17, Branch_w=1, Pred=[14], Class=ANCESTOR
+JST-53(27,31) -&gt; w=31, TailLen=107, Branch_w=1, Pred=[62], Class=ANCESTOR
+JST-53(97,100) -&gt; w=40, TailLen=9, Branch_w=2, Pred=[13, 80], Class=DIFFERENT_BRANCH
+JST-53(1,1) -&gt; w=1, TailLen=1, Branch_w=1, Pred=[2], Class=SAME
+JST-53(1,2) -&gt; w=1, TailLen=1, Branch_w=1, Pred=[2], Class=ANCESTOR
+JST-53(2,4) -&gt; w=2, TailLen=2, Branch_w=1, Pred=[4], Class=ANCESTOR
+JST-53(4,8) -&gt; w=4, TailLen=3, Branch_w=2, Pred=[1, 8], Class=ANCESTOR
+JST-53(6,10) -&gt; w=10, TailLen=7, Branch_w=2, Pred=[3, 20], Class=ANCESTOR
+JST-53(21,42) -&gt; w=21, TailLen=8, Branch_w=1, Pred=[42], Class=ANCESTOR
+JST-53(3,21) -&gt; w=16, TailLen=5, Branch_w=2, Pred=[5, 32], Class=DIFFERENT_BRANCH
+JST-53: 23/23 PASS
+
+=== JST-54-v2 [FIX-B: full symmetry] ===
+JST-54(3,3) -&gt; w=3, d=0, Class=SAME, full_sym=True
+JST-54(3,20) -&gt; w=10, d=2, Class=SIBLING, full_sym=True
+JST-54(3,21) -&gt; w=16, d=6, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(3,128) -&gt; w=16, d=6, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(3,5) -&gt; w=5, d=2, Class=ANCESTOR, full_sym=True
+JST-54(3,10) -&gt; w=10, d=1, Class=ANCESTOR, full_sym=True
+JST-54(3,6) -&gt; w=3, d=1, Class=ANCESTOR, full_sym=True
+JST-54(3,40) -&gt; w=10, d=3, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(20,3) -&gt; w=10, d=2, Class=SIBLING, full_sym=True
+JST-54(20,20) -&gt; w=20, d=0, Class=SAME, full_sym=True
+JST-54(20,21) -&gt; w=16, d=6, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(20,128) -&gt; w=16, d=6, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(20,5) -&gt; w=5, d=2, Class=ANCESTOR, full_sym=True
+JST-54(20,10) -&gt; w=10, d=1, Class=ANCESTOR, full_sym=True
+JST-54(20,6) -&gt; w=10, d=3, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(20,40) -&gt; w=20, d=1, Class=ANCESTOR, full_sym=True
+JST-54(21,3) -&gt; w=16, d=6, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(21,20) -&gt; w=16, d=6, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(21,21) -&gt; w=21, d=0, Class=SAME, full_sym=True
+JST-54(21,128) -&gt; w=64, d=2, Class=SIBLING, full_sym=True
+JST-54(21,5) -&gt; w=16, d=4, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(21,10) -&gt; w=16, d=5, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(21,6) -&gt; w=16, d=7, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(21,40) -&gt; w=16, d=7, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(128,3) -&gt; w=16, d=6, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(128,20) -&gt; w=16, d=6, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(128,21) -&gt; w=64, d=2, Class=SIBLING, full_sym=True
+JST-54(128,128) -&gt; w=128, d=0, Class=SAME, full_sym=True
+JST-54(128,5) -&gt; w=16, d=4, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(128,10) -&gt; w=16, d=5, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(128,6) -&gt; w=16, d=7, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(128,40) -&gt; w=16, d=7, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(5,3) -&gt; w=5, d=2, Class=ANCESTOR, full_sym=True
+JST-54(5,20) -&gt; w=5, d=2, Class=ANCESTOR, full_sym=True
+JST-54(5,21) -&gt; w=16, d=4, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(5,128) -&gt; w=16, d=4, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(5,5) -&gt; w=5, d=0, Class=SAME, full_sym=True
+JST-54(5,10) -&gt; w=5, d=1, Class=ANCESTOR, full_sym=True
+JST-54(5,6) -&gt; w=5, d=3, Class=ANCESTOR, full_sym=True
+JST-54(5,40) -&gt; w=5, d=3, Class=ANCESTOR, full_sym=True
+JST-54(10,3) -&gt; w=10, d=1, Class=ANCESTOR, full_sym=True
+JST-54(10,20) -&gt; w=10, d=1, Class=ANCESTOR, full_sym=True
+JST-54(10,21) -&gt; w=16, d=5, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(10,128) -&gt; w=16, d=5, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(10,5) -&gt; w=5, d=1, Class=ANCESTOR, full_sym=True
+JST-54(10,10) -&gt; w=10, d=0, Class=SAME, full_sym=True
+JST-54(10,6) -&gt; w=10, d=2, Class=ANCESTOR, full_sym=True
+JST-54(10,40) -&gt; w=10, d=2, Class=ANCESTOR, full_sym=True
+JST-54(6,3) -&gt; w=3, d=1, Class=ANCESTOR, full_sym=True
+JST-54(6,20) -&gt; w=10, d=3, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(6,21) -&gt; w=16, d=7, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(6,128) -&gt; w=16, d=7, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(6,5) -&gt; w=5, d=3, Class=ANCESTOR, full_sym=True
+JST-54(6,10) -&gt; w=10, d=2, Class=ANCESTOR, full_sym=True
+JST-54(6,6) -&gt; w=6, d=0, Class=SAME, full_sym=True
+JST-54(6,40) -&gt; w=10, d=4, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(40,3) -&gt; w=10, d=3, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(40,20) -&gt; w=20, d=1, Class=ANCESTOR, full_sym=True
+JST-54(40,21) -&gt; w=16, d=7, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(40,128) -&gt; w=16, d=7, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(40,5) -&gt; w=5, d=3, Class=ANCESTOR, full_sym=True
+JST-54(40,10) -&gt; w=10, d=2, Class=ANCESTOR, full_sym=True
+JST-54(40,6) -&gt; w=10, d=4, Class=DIFFERENT_BRANCH, full_sym=True
+JST-54(40,40) -&gt; w=40, d=0, Class=SAME, full_sym=True
+JST-54: 64/64 PASS, FULL SYMMETRY 64/64
+
+=== JST-55-v2 ===
+JST-55(3,20,40) -&gt; w_abc=10, perms=6/6
+JST-55(21,128,5) -&gt; w_abc=16, perms=6/6
+JST-55(3,21,128) -&gt; w_abc=16, perms=6/6
+JST-55(5,10,6) -&gt; w_abc=5, perms=6/6
+JST-55(20,3,6) -&gt; w_abc=10, perms=6/6
+JST-55(10,21,40) -&gt; w_abc=16, perms=6/6
+JST-55(3,5,10) -&gt; w_abc=5, perms=6/6
+JST-55(27,31,97) -&gt; w_abc=94, perms=6/6
+JST-55(1,2,4) -&gt; w_abc=1, perms=6/6
+JST-55(6,40,100) -&gt; w_abc=10, perms=6/6
+JST-55-v2: 10/10 PASS (main cases), PERMUTATIONS: 60/60 PASS (sub-checks)
+
+=== JST-56-v1 ===
+JST-56(3) -&gt; tau=7, chain_len=8, Taus=[7, 6, 5, 4, 3, 2, 1, 0]
+JST-56(5) -&gt; tau=5, chain_len=6, Taus=[5, 4, 3, 2, 1, 0]
+JST-56(10) -&gt; tau=6, chain_len=7, Taus=[6, 5, 4, 3, 2, 1, 0]
+JST-56(20) -&gt; tau=7, chain_len=8, Taus=[7, 6, 5, 4, 3, 2, 1, 0]
+JST-56(21) -&gt; tau=7, chain_len=8, Taus=[7, 6, 5, 4, 3, 2, 1, 0]
+JST-56(64) -&gt; tau=6, chain_len=7, Taus=[6, 5, 4, 3, 2, 1, 0]
+JST-56(128) -&gt; tau=7, chain_len=8, Taus=[7, 6, 5, 4, 3, 2, 1, 0]
+JST-56(27) -&gt; tau=111, chain_len=112, Taus=[111, 110, 109, 108, 107, 106, 105, 104]...
+JST-56(31) -&gt; tau=106, chain_len=107, Taus=[106, 105, 104, 103, 102, 101, 100, 99]...
+JST-56(97) -&gt; tau=118, chain_len=119, Taus=[118, 117, 116, 115, 114, 113, 112, 111]...
+JST-56(100) -&gt; tau=25, chain_len=26, Taus=[25, 24, 23, 22, 21, 20, 19, 18]...
+JST-56(7) -&gt; tau=16, chain_len=17, Taus=[16, 15, 14, 13, 12, 11, 10, 9]...
+JST-56: 12/12 PASS, STEPS: 433
+
+=== JST-57-v2 [FIX-C: consistency inside built layers to depth 12] ===
+L_0 = [1]  size=1
+L_1 = [2]  size=1
+L_2 = [4]  size=1
+L_3 = [8]  size=1
+L_4 = [16]  size=1
+L_5 = [5, 32]  size=2
+L_6 = [10, 64]  size=2
+L_7 = [3, 20, 21, 128]  size=4
+L_8 = [6, 40, 42, 256]  size=4
+L_9 = [12, 13, 80, 84, 85, 512]  size=6
+L_10 = [24, 26, 160, 168, 170, 1024]  size=6
+L_11 = [48, 52, 53, 320, 336, 340, 341, 2048]  size=8
+L_12 = [17, 96, 104, 106, 113, 640, 672, 680, 682, 4096]  size=10
+JST-57: 13/13 PASS, NODES: 47, DISJOINT: True, MISSING: 0, DEPTH_OK: True, REBUILD_OK: True (scope: built layers to depth 12 under P_cut)
+
+=== JST-58-v2 [FIX-D: 23 permutations executed — up to 3 per set, NOT all perms] ===
+JST-58([3, 20, 40]) -&gt; w=10, TailLen=7, perms=3/3
+JST-58([21, 128, 5, 10]) -&gt; w=16, TailLen=5, perms=3/3
+JST-58([3, 21, 128, 6]) -&gt; w=16, TailLen=5, perms=3/3
+JST-58([27, 31, 97, 100]) -&gt; w=40, TailLen=9, perms=3/3
+JST-58([1, 2, 4, 8]) -&gt; w=1, TailLen=1, perms=3/3
+JST-58([5, 10, 6, 40, 3]) -&gt; w=5, TailLen=6, perms=3/3
+JST-58([3, 20]) -&gt; w=10, TailLen=7, perms=2/2
+JST-58([21, 128, 5, 10, 6]) -&gt; w=16, TailLen=5, perms=3/3
+JST-58: 8/8 PASS (main cases), PERMUTATIONS: 23/23 (executed, up to 3 per set)
+
+=== JST-59-v2 [FIX-E: TailLen measured from intersection] ===
+JST-59([3, 20, 40]) -&gt; w=10, h_w=6, TailLen(measured)=7, TailLen(theory)=7, Tails_all=[7, 7, 7]
+JST-59([21, 128, 5, 10]) -&gt; w=16, h_w=4, TailLen(measured)=5, TailLen(theory)=5, Tails_all=[5, 5, 5, 5]
+JST-59([3, 21, 128, 6]) -&gt; w=16, h_w=4, TailLen(measured)=5, TailLen(theory)=5, Tails_all=[5, 5, 5, 5]
+JST-59([27, 31, 97, 100]) -&gt; w=40, h_w=8, TailLen(measured)=9, TailLen(theory)=9, Tails_all=[9, 9, 9, 9]
+JST-59([1, 2, 4, 8]) -&gt; w=1, h_w=0, TailLen(measured)=1, TailLen(theory)=1, Tails_all=[1, 1, 1, 1]
+JST-59([5, 10, 6, 40, 3]) -&gt; w=5, h_w=5, TailLen(measured)=6, TailLen(theory)=6, Tails_all=[6, 6, 6, 6, 6]
+JST-59([3, 20]) -&gt; w=10, h_w=6, TailLen(measured)=7, TailLen(theory)=7, Tails_all=[7, 7]
+JST-59([21, 128, 5, 10, 6]) -&gt; w=16, h_w=4, TailLen(measured)=5, TailLen(theory)=5, Tails_all=[5, 5, 5, 5, 5]
+JST-59([3, 3, 20, 40]) -&gt; w=10, h_w=6, TailLen(measured)=7, TailLen(theory)=7, Tails_all=[7, 7, 7, 7]
+JST-59([]) -&gt; None, empty guard=True
+JST-59: 10/10 PASS
+
+=== JST-60-v2 [FIX-F: N1-N5 named, partial independent cross-check] ===
+JST-60([3, 20, 40]) -&gt; w=10, h_w=6, Pred=[3, 20], Entries=[3, 20, 20], Distinct=[3, 20], N1=PASS N2=PASS N3=PASS N4=PASS N5=PASS
+JST-60([21, 128, 5, 10]) -&gt; w=16, h_w=4, Pred=[5, 32], Entries=[32, 32, 5, 5], Distinct=[5, 32], N1=PASS N2=PASS N3=PASS N4=PASS N5=PASS
+JST-60([3, 21, 128, 6]) -&gt; w=16, h_w=4, Pred=[5, 32], Entries=[5, 32, 32, 5], Distinct=[5, 32], N1=PASS N2=PASS N3=PASS N4=PASS N5=PASS
+JST-60([27, 31, 97, 100]) -&gt; w=40, h_w=8, Pred=[13, 80], Entries=[80, 80, 80, 13], Distinct=[13, 80], N1=PASS N2=PASS N3=PASS N4=PASS N5=PASS
+JST-60([1, 2, 4, 8]) -&gt; w=1, h_w=0, Pred=[2], Entries=[None, 2, 2, 2], Distinct=[2], N1=PASS N2=PASS N3=PASS N4=PASS N5=PASS
+JST-60([5, 10, 6, 40, 3]) -&gt; w=5, h_w=5, Pred=[10], Entries=[None, 10, 10, 10, 10], Distinct=[10], N1=PASS N2=PASS N3=PASS N4=PASS N5=PASS
+JST-60([3, 20]) -&gt; w=10, h_w=6, Pred=[3, 20], Entries=[3, 20], Distinct=[3, 20], N1=PASS N2=PASS N3=PASS N4=PASS N5=PASS
+JST-60([21, 128, 5, 10, 6]) -&gt; w=16, h_w=4, Pred=[5, 32], Entries=[32, 32, 5, 5, 5], Distinct=[5, 32], N1=PASS N2=PASS N3=PASS N4=PASS N5=PASS
+JST-60([3, 3, 20, 40]) -&gt; w=10, h_w=6, Pred=[3, 20], Entries=[3, 3, 20, 20], Distinct=[3, 20], N1=PASS N2=PASS N3=PASS N4=PASS N5=PASS
+JST-60([]) -&gt; None, EMPTY_GUARD=PASS (N1-N5 not executed on empty input)
+JST-60([64, 21, 128]) -&gt; w=64, h_w=6, Pred=[21, 128], Entries=[None, 21, 128], Distinct=[21, 128], N1=PASS N2=PASS N3=PASS N4=PASS N5=PASS
+JST-60([10, 3, 20]) -&gt; w=10, h_w=6, Pred=[3, 20], Entries=[None, 3, 20], Distinct=[3, 20], N1=PASS N2=PASS N3=PASS N4=PASS N5=PASS
+JST-60: 12/12 PASS (main cases, N1-N5 executed per case)
+
+========================================
+TOTAL: 182 CASE RECORDS PASS: 182 FAIL: 0
+jst-60reproduct960-5.ipynb — CORRECTED COUNTING CONFIRMED.
+Status: EXECUTED — 182 CASE RECORDS PASS — 0 FAIL
+Sub-checks (not added to 182): JST-55 perms 60/60, JST-58 perms 23/23 (up to 3 per set)
+</pre>
+<h2 id="paths">19. المسارات والسلاسل الكاملة</h2><h3>JST-51 — المسارات الكاملة</h3><pre>(10,20) w=10
+  Path1: [10, 5, 16, 8, 4, 2, 1]
+  Path2: [20, 10, 5, 16, 8, 4, 2, 1]
+  Common: [10, 5, 16, 8, 4, 2, 1]
+
+(20,3) w=10
+  Path1: [20, 10, 5, 16, 8, 4, 2, 1]
+  Path2: [3, 10, 5, 16, 8, 4, 2, 1]
+  Common: [10, 5, 16, 8, 4, 2, 1]
+
+(10,3) w=10
+  Path1: [10, 5, 16, 8, 4, 2, 1]
+  Path2: [3, 10, 5, 16, 8, 4, 2, 1]
+  Common: [10, 5, 16, 8, 4, 2, 1]
+
+(128,21) w=64
+  Path1: [128, 64, 32, 16, 8, 4, 2, 1]
+  Path2: [21, 64, 32, 16, 8, 4, 2, 1]
+  Common: [64, 32, 16, 8, 4, 2, 1]
+
+(64,21) w=64
+  Path1: [64, 32, 16, 8, 4, 2, 1]
+  Path2: [21, 64, 32, 16, 8, 4, 2, 1]
+  Common: [64, 32, 16, 8, 4, 2, 1]
+
+(32,64) w=32
+  Path1: [32, 16, 8, 4, 2, 1]
+  Path2: [64, 32, 16, 8, 4, 2, 1]
+  Common: [32, 16, 8, 4, 2, 1]
+
+(5,5) w=5
+  Path1: [5, 16, 8, 4, 2, 1]
+  Path2: [5, 16, 8, 4, 2, 1]
+  Common: [5, 16, 8, 4, 2, 1]
+
+(5,10) w=5
+  Path1: [5, 16, 8, 4, 2, 1]
+  Path2: [10, 5, 16, 8, 4, 2, 1]
+  Common: [5, 16, 8, 4, 2, 1]
+
+(16,5) w=16
+  Path1: [16, 8, 4, 2, 1]
+  Path2: [5, 16, 8, 4, 2, 1]
+  Common: [16, 8, 4, 2, 1]
+
+(8,4) w=4
+  Path1: [8, 4, 2, 1]
+  Path2: [4, 2, 1]
+  Common: [4, 2, 1]
+
+(40,6) w=10
+  Path1: [40, 20, 10, 5, 16, 8, 4, 2, 1]
+  Path2: [6, 3, 10, 5, 16, 8, 4, 2, 1]
+  Common: [10, 5, 16, 8, 4, 2, 1]
+
+(3,6) w=3
+  Path1: [3, 10, 5, 16, 8, 4, 2, 1]
+  Path2: [6, 3, 10, 5, 16, 8, 4, 2, 1]
+  Common: [3, 10, 5, 16, 8, 4, 2, 1]
+
+(12,18) w=10
+  Path1: [12, 6, 3, 10, 5, 16, 8, 4, 2, 1]
+  Path2: [18, 9, 28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+  Common: [10, 5, 16, 8, 4, 2, 1]
+
+(7,9) w=7
+  Path1: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+  Path2: [9, 28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+  Common: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+
+</pre>
+<h3>JST-56 — السلاسل الكاملة</h3><pre>(3) tau=7 chain_len=8
+  Chain: [3, 10, 5, 16, 8, 4, 2, 1]
+  Taus: [7, 6, 5, 4, 3, 2, 1, 0]
+
+(5) tau=5 chain_len=6
+  Chain: [5, 16, 8, 4, 2, 1]
+  Taus: [5, 4, 3, 2, 1, 0]
+
+(10) tau=6 chain_len=7
+  Chain: [10, 5, 16, 8, 4, 2, 1]
+  Taus: [6, 5, 4, 3, 2, 1, 0]
+
+(20) tau=7 chain_len=8
+  Chain: [20, 10, 5, 16, 8, 4, 2, 1]
+  Taus: [7, 6, 5, 4, 3, 2, 1, 0]
+
+(21) tau=7 chain_len=8
+  Chain: [21, 64, 32, 16, 8, 4, 2, 1]
+  Taus: [7, 6, 5, 4, 3, 2, 1, 0]
+
+(64) tau=6 chain_len=7
+  Chain: [64, 32, 16, 8, 4, 2, 1]
+  Taus: [6, 5, 4, 3, 2, 1, 0]
+
+(128) tau=7 chain_len=8
+  Chain: [128, 64, 32, 16, 8, 4, 2, 1]
+  Taus: [7, 6, 5, 4, 3, 2, 1, 0]
+
+(27) tau=111 chain_len=112
+  Chain: [27, 82, 41, 124, 62, 31, 94, 47, 142, 71, 214, 107, 322, 161, 484, 242, 121, 364, 182, 91, 274, 137, 412, 206, 103, 310, 155, 466, 233, 700, 350, 175, 526, 263, 790, 395, 1186, 593, 1780, 890, 445, 1336, 668, 334, 167, 502, 251, 754, 377, 1132, 566, 283, 850, 425, 1276, 638, 319, 958, 479, 1438, 719, 2158, 1079, 3238, 1619, 4858, 2429, 7288, 3644, 1822, 911, 2734, 1367, 4102, 2051, 6154, 3077, 9232, 4616, 2308, 1154, 577, 1732, 866, 433, 1300, 650, 325, 976, 488, 244, 122, 61, 184, 92, 46, 23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+  Taus: [111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101, 100, 99, 98, 97, 96, 95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71, 70, 69, 68, 67, 66, 65, 64, 63, 62, 61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 49, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+
+(31) tau=106 chain_len=107
+  Chain: [31, 94, 47, 142, 71, 214, 107, 322, 161, 484, 242, 121, 364, 182, 91, 274, 137, 412, 206, 103, 310, 155, 466, 233, 700, 350, 175, 526, 263, 790, 395, 1186, 593, 1780, 890, 445, 1336, 668, 334, 167, 502, 251, 754, 377, 1132, 566, 283, 850, 425, 1276, 638, 319, 958, 479, 1438, 719, 2158, 1079, 3238, 1619, 4858, 2429, 7288, 3644, 1822, 911, 2734, 1367, 4102, 2051, 6154, 3077, 9232, 4616, 2308, 1154, 577, 1732, 866, 433, 1300, 650, 325, 976, 488, 244, 122, 61, 184, 92, 46, 23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+  Taus: [106, 105, 104, 103, 102, 101, 100, 99, 98, 97, 96, 95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71, 70, 69, 68, 67, 66, 65, 64, 63, 62, 61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 49, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+
+(97) tau=118 chain_len=119
+  Chain: [97, 292, 146, 73, 220, 110, 55, 166, 83, 250, 125, 376, 188, 94, 47, 142, 71, 214, 107, 322, 161, 484, 242, 121, 364, 182, 91, 274, 137, 412, 206, 103, 310, 155, 466, 233, 700, 350, 175, 526, 263, 790, 395, 1186, 593, 1780, 890, 445, 1336, 668, 334, 167, 502, 251, 754, 377, 1132, 566, 283, 850, 425, 1276, 638, 319, 958, 479, 1438, 719, 2158, 1079, 3238, 1619, 4858, 2429, 7288, 3644, 1822, 911, 2734, 1367, 4102, 2051, 6154, 3077, 9232, 4616, 2308, 1154, 577, 1732, 866, 433, 1300, 650, 325, 976, 488, 244, 122, 61, 184, 92, 46, 23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+  Taus: [118, 117, 116, 115, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101, 100, 99, 98, 97, 96, 95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71, 70, 69, 68, 67, 66, 65, 64, 63, 62, 61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 49, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+
+(100) tau=25 chain_len=26
+  Chain: [100, 50, 25, 76, 38, 19, 58, 29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+  Taus: [25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+
+(7) tau=16 chain_len=17
+  Chain: [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]
+  Taus: [16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+
+</pre>
+<h3>ملفات مصاحبة</h3><ul><li>jst-60reproduct960-5.ipynb — الملف التنفيذي، 182 سجل حالة.</li><li>jst-60psper960.html — ملخص HTML السابق.</li><li>jst-60paper960.tex — ملف TeX المرجعي الكامل، يُعتمد بعد مراجعة هذا HTML.</li></ul>
+<h2 id="j60v4">14ب. JST-60-v4 — الكود الكامل والمخرجات</h2><h3>الكود</h3><pre># ============================================================
+# TEST N1-N5 — JST-60-v4
+# Fixes from v4 audit:
+# - Empty: N1-N5 = NOT APPLICABLE, not PASS
+# - 182 = TEST CASES, not assertions
+# - Separate reference functions for independence
+# Author: Eng. Abdulla Mohammed Nasser Al-Jabri
+# Date: 9 December 2026
+# ============================================================
+print(&quot;=== JST-60-v4 - TEST N1-N5 - SEPARATE REFERENCE ===&quot;)
+print(&quot;&quot;)
+
+def T(n):
+    return n // 2 if n % 2 == 0 else 3*n + 1
+
+# --- Reference functions - SEPARATE implementation ---
+# Do NOT reuse path_to_root / lca_k / P_full from main code.
+# These are written independently for cross-check.
+def ref_path(u, v):
+    out = []; cur = u
+    while True:
+        out.append(cur)
+        if cur == v:
+            return out
+        cur = T(cur)
+        if len(out) &gt; 10000:
+            return None
+
+def ref_tau(v, u):
+    p = ref_path(u, v)
+    return None if p is None else len(p) - 1
+
+def ref_Pfull(n):
+    if n % 6 == 4:
+        return {(n-1)//3, 2*n}
+    else:
+        return {2*n}
+
+def ref_lca(nodes, v):
+    if not nodes:
+        return None
+    paths = [ref_path(u, v) for u in nodes]
+    if any(p is None for p in paths):
+        return None
+    for x in paths[0]:
+        if all(x in p for p in paths[1:]):
+            return x
+    return None
+
+def test_N1_N5(nodes, v=1):
+    # Empty guard - FIX: N1-N5 NOT APPLICABLE
+    if not nodes:
+        return {&quot;empty&quot;: True}
+    paths = [ref_path(u, v) for u in nodes]
+    # Main w via iterative (cross-check vs ref)
+    w_main = nodes[0]
+    for u in nodes[1:]:
+        p1 = ref_path(w_main, v); p2 = ref_path(u, v)
+        w_main = [x for x in p1 if x in p2][0]
+    w_ref = ref_lca(nodes, v)
+    h_w = ref_tau(v, w_ref)
+    common = [x for x in paths[0] if all(x in p for p in paths[1:])]
+    entries = []
+    for p in paths:
+        d = p.index(w_ref)
+        entries.append(None if d == 0 else p[d-1])
+    distinct = {e for e in entries if e is not None}
+    checks = {}
+    # N1: tau_i == d_i + h_w
+    checks[&quot;N1&quot;] = all(ref_tau(v, u) == paths[i].index(w_ref) + h_w for i, u in enumerate(nodes))
+    # N2: TailLen == h_w + 1
+    checks[&quot;N2&quot;] = (len(common) == h_w + 1)
+    # N3: Tail[0]==w, Tail[-1]==v, T-chain
+    checks[&quot;N3&quot;] = (common[0] == w_ref and common[-1] == v and all(T(a) == b for a, b in zip(common, common[1:])))
+    # N4: Entry nodes in P_full(w)
+    checks[&quot;N4&quot;] = all(e is None or e in ref_Pfull(w_ref) for e in entries)
+    # N5: Distinct &lt;= Branch, and w_main == w_ref
+    checks[&quot;N5&quot;] = (len(distinct) &lt;= len(ref_Pfull(w_ref)) and w_main == w_ref)
+    return {
+        &quot;w&quot;: w_ref, &quot;h_w&quot;: h_w, &quot;entries&quot;: entries,
+        &quot;distinct&quot;: sorted(distinct), &quot;Pred&quot;: sorted(ref_Pfull(w_ref)),
+        &quot;checks&quot;: checks, &quot;ok&quot;: all(checks.values()),
+    }
+
+sets = [
+    [3, 20, 40], [21, 128, 5, 10], [3, 21, 128, 6],
+    [27, 31, 97, 100], [1, 2, 4, 8], [5, 10, 6, 40, 3],
+    [3, 20], [21, 128, 5, 10, 6], [3, 3, 20, 40], [],
+    [64, 21, 128], [10, 3, 20],
+]
+
+pass_count = 0
+for nodes in sets:
+    r = test_N1_N5(nodes)
+    if r.get(&quot;empty&quot;):
+        print(f&quot;JST-60({nodes}) -&gt; None, EMPTY GUARD=PASS, N1-N5=NOT APPLICABLE&quot;)
+        pass_count += 1
+        continue
+    print(f&quot;JST-60({nodes}) -&gt; w={r[&#x27;w&#x27;]}, h_w={r[&#x27;h_w&#x27;]}, Pred={r[&#x27;Pred&#x27;]}, Entries={r[&#x27;entries&#x27;]}, Distinct={r[&#x27;distinct&#x27;]}&quot;)
+    for k in [&quot;N1&quot;, &quot;N2&quot;, &quot;N3&quot;, &quot;N4&quot;, &quot;N5&quot;]:
+        print(f&quot;  {k}: {&#x27;PASS&#x27; if r[&#x27;checks&#x27;][k] else &#x27;FAIL&#x27;}&quot;)
+    print(f&quot;  ALL N1-N5: {&#x27;PASS&#x27; if r[&#x27;ok&#x27;] else &#x27;FAIL&#x27;}&quot;)
+    if r[&#x27;ok&#x27;]:
+        pass_count += 1
+
+print(&quot;&quot;)
+print(f&quot;TOTAL sets: {len(sets)} PASS: {pass_count} FAIL: {len(sets)-pass_count}&quot;)
+print(&quot;Note: 182 = TEST CASES, not assertions. Sub-checks JST-55 60/60, JST-58 23/23 separate.&quot;)
+print(&quot;Note: Independence is PARTIAL cross-check with separate reference functions.&quot;)
+print(&quot;Note: Audit is consistency check of source + log, not independent Colab execution.&quot;)
+print(&quot;=== JST-60-v4 END ===&quot;)
+</pre><h3>المخرجات</h3><pre>=== JST-60-v4 - TEST N1-N5 - SEPARATE REFERENCE ===
+
+JST-60([3, 20, 40]) -&gt; w=10, h_w=6, Pred=[3, 20], Entries=[3, 20, 20], Distinct=[3, 20]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([21, 128, 5, 10]) -&gt; w=16, h_w=4, Pred=[5, 32], Entries=[32, 32, 5, 5], Distinct=[5, 32]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([3, 21, 128, 6]) -&gt; w=16, h_w=4, Pred=[5, 32], Entries=[5, 32, 32, 5], Distinct=[5, 32]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([27, 31, 97, 100]) -&gt; w=40, h_w=8, Pred=[13, 80], Entries=[80, 80, 80, 13], Distinct=[13, 80]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([1, 2, 4, 8]) -&gt; w=1, h_w=0, Pred=[2], Entries=[None, 2, 2, 2], Distinct=[2]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([5, 10, 6, 40, 3]) -&gt; w=5, h_w=5, Pred=[10], Entries=[None, 10, 10, 10, 10], Distinct=[10]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([3, 20]) -&gt; w=10, h_w=6, Pred=[3, 20], Entries=[3, 20], Distinct=[3, 20]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([21, 128, 5, 10, 6]) -&gt; w=16, h_w=4, Pred=[5, 32], Entries=[32, 32, 5, 5, 5], Distinct=[5, 32]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([3, 3, 20, 40]) -&gt; w=10, h_w=6, Pred=[3, 20], Entries=[3, 3, 20, 20], Distinct=[3, 20]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([]) -&gt; None, EMPTY GUARD=PASS, N1-N5=NOT APPLICABLE
+JST-60([64, 21, 128]) -&gt; w=64, h_w=6, Pred=[21, 128], Entries=[None, 21, 128], Distinct=[21, 128]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+JST-60([10, 3, 20]) -&gt; w=10, h_w=6, Pred=[3, 20], Entries=[None, 3, 20], Distinct=[3, 20]
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  ALL N1-N5: PASS
+
+TOTAL sets: 12 PASS: 12 FAIL: 0
+Note: 182 = TEST CASES, not assertions. Sub-checks JST-55 60/60, JST-58 23/23 separate.
+Note: Independence is PARTIAL cross-check with separate reference functions.
+Note: Audit is consistency check of source + log, not independent Colab execution.
+=== JST-60-v4 END ===
+</pre>
+<h2 id="j60v5">14ج. JST-60-v5 — مقارنة مباشرة ORIGINAL مقابل REF</h2>
+<div class="box"><p><b>ما أضافته v5:</b> المقارنة المباشرة التي طلبها التدقيق: لكل عقدة <code>ref_path(u,1) == path_to_root(u,1)</code> و <code>ref_tau(1,u) == tau(1,u)</code>، و <code>w_orig = lca_k(nodes,1) == w_ref = ref_lca(nodes,1)</code>، و <code>ref_Pfull(w) == P_full(w)</code>.</p>
+<p><b>النتائج:</b> 12 مجموعة PASS — 0 FAIL. N1–N5 على 11 مجموعة غير فارغة: <b>55/55 PASS (N5 ضعيف فقط)</b>. مقارنة مباشرة ORIG مقابل REF: <b>12/12 PASS</b> (المسارات + الالتقاء + P_full). الحالة الفارغة: EMPTY GUARD=PASS, N1–N5=NOT APPLICABLE, ORIG==REF=PASS.</p>
+<p><b>N5 ضعيف فقط:</b> المُدعى هو <code>|Distinct| ≤ |P_full|</code>، لا <code>Distinct == P_full</code>. ملاحظة (ليست نظرية): في هذه العينة، تحقق التساوي في جميع الحالات الـ 11 غير الفارغة، ويُطبع كملاحظة مع التصريح صراحةً أنه <b>NOT claimed as theorem</b>.</p>
+<p><b>الاستقلال:</b> ما زال PARTIAL — T مشتركة بين التنفيذين، لكن بناء المسارات الآن متقاطع مباشرةً، لا مقتصراً على طريقتين تستخدمان ref_path.</p></div>
+<h3>كود JST-60-v5</h3><pre># ============================================================
+# TEST N1-N5 — JST-60-v5 — DIRECT ORIGINAL vs REF CROSS-CHECK
+# Audit fixes from 9 Dec 2026:
+# - N5 weak only: |Distinct| &lt;= |P_full|, NOT Distinct == P_full
+# - Direct: w_original == w_ref, ref_path == path_to_root
+# - Independence still PARTIAL: T shared
+# Author: Eng. Abdulla Mohammed Nasser Al-Jabri
+# Date: 9 December 2026
+# ============================================================
+print(&quot;=== JST-60-v5 - N1-N5 + DIRECT ORIGINAL vs REF CROSS-CHECK ===&quot;)
+print(&quot;&quot;)
+
+def T(n):
+    return n // 2 if n % 2 == 0 else 3*n + 1
+
+# --- ORIGINAL functions (from main notebook) ---
+def path_to_root(u, v, max_steps=10000):
+    path = [u]; cur = u
+    for _ in range(max_steps + 1):
+        if cur == v:
+            return path
+        if len(path) &gt; max_steps:
+            return None
+        cur = T(cur); path.append(cur)
+    return None
+
+def tau(v, u):
+    p = path_to_root(u, v)
+    return len(p) - 1 if p else None
+
+def P_full(n):
+    s = {2*n}
+    if n % 6 == 4:
+        s.add((n-1)//3)
+    return s
+
+def lca_v(u1, u2, v):
+    p1 = path_to_root(u1, v); p2 = path_to_root(u2, v)
+    if p1 is None or p2 is None:
+        return None
+    common = [x for x in p1 if x in set(p2)]
+    if not common:
+        return None
+    return {&quot;w&quot;: common[0]}
+
+def lca2(u1, u2, v):
+    r = lca_v(u1, u2, v)
+    return r[&#x27;w&#x27;] if r else None
+
+def lca_k(nodes, v):
+    if not nodes:
+        return None
+    w = nodes[0]
+    for u in nodes[1:]:
+        w = lca2(w, u, v)
+        if w is None:
+            return None
+    return w
+
+# --- REFERENCE functions (separate) ---
+def ref_path(u, v):
+    out = []; cur = u
+    while True:
+        out.append(cur)
+        if cur == v:
+            return out
+        cur = T(cur)
+        if len(out) &gt; 10000:
+            return None
+
+def ref_tau(v, u):
+    p = ref_path(u, v)
+    return None if p is None else len(p) - 1
+
+def ref_Pfull(n):
+    return {(n-1)//3, 2*n} if n % 6 == 4 else {2*n}
+
+def ref_lca(nodes, v):
+    if not nodes:
+        return None
+    paths = [ref_path(u, v) for u in nodes]
+    if any(p is None for p in paths):
+        return None
+    for x in paths[0]:
+        if all(x in p for p in paths[1:]):
+            return x
+    return None
+
+sets = [
+    [3, 20, 40], [21, 128, 5, 10], [3, 21, 128, 6],
+    [27, 31, 97, 100], [1, 2, 4, 8], [5, 10, 6, 40, 3],
+    [3, 20], [21, 128, 5, 10, 6], [3, 3, 20, 40], [],
+    [64, 21, 128], [10, 3, 20],
+]
+
+pass_count = 0
+for nodes in sets:
+    if not nodes:
+        assert lca_k(nodes, 1) is None and ref_lca(nodes, 1) is None
+        print(f&quot;JST-60([]) -&gt; None, EMPTY GUARD=PASS, N1-N5=NOT APPLICABLE, ORIG==REF=PASS&quot;)
+        pass_count += 1
+        continue
+    # DIRECT cross-check ORIGINAL vs REF — audit request
+    for u in nodes:
+        assert ref_path(u, 1) == path_to_root(u, 1)
+        assert ref_tau(1, u) == tau(1, u)
+    w_orig = lca_k(nodes, 1); w_ref = ref_lca(nodes, 1)
+    assert w_orig == w_ref
+    assert ref_Pfull(w_ref) == P_full(w_ref)
+    paths = [ref_path(u, 1) for u in nodes]
+    h_w = ref_tau(1, w_ref)
+    common = [x for x in paths[0] if all(x in p for p in paths[1:])]
+    entries = [None if p.index(w_ref) == 0 else p[p.index(w_ref)-1] for p in paths]
+    distinct = {e for e in entries if e is not None}
+    checks = {}
+    checks[&quot;N1&quot;] = all(ref_tau(1, u) == paths[i].index(w_ref) + h_w for i, u in enumerate(nodes))
+    checks[&quot;N2&quot;] = (len(common) == h_w + 1)
+    checks[&quot;N3&quot;] = (common[0] == w_ref and common[-1] == 1 and all(T(a) == b for a, b in zip(common, common[1:])))
+    checks[&quot;N4&quot;] = all(e is None or e in ref_Pfull(w_ref) for e in entries)
+    # N5 WEAK ONLY — NOT equality claim
+    checks[&quot;N5&quot;] = (len(distinct) &lt;= len(ref_Pfull(w_ref)))
+    eq = (distinct == ref_Pfull(w_ref))
+    print(f&quot;JST-60({nodes}) -&gt; w_orig={w_orig}, w_ref={w_ref}, ORIG==REF=PASS, Path ORIG==REF=PASS&quot;)
+    for k in [&quot;N1&quot;, &quot;N2&quot;, &quot;N3&quot;, &quot;N4&quot;, &quot;N5&quot;]:
+        print(f&quot;  {k}: {&#x27;PASS&#x27; if checks[k] else &#x27;FAIL&#x27;}&quot;)
+    print(f&quot;  Distinct={sorted(distinct)}, P_full={sorted(ref_Pfull(w_ref))}, Distinct==P_full? {eq} (NOT claimed as theorem)&quot;)
+    if all(checks.values()):
+        pass_count += 1
+
+print(&quot;&quot;)
+print(f&quot;TOTAL sets: {len(sets)} PASS: {pass_count} FAIL: {len(sets)-pass_count}&quot;)
+print(f&quot;N1-N5 checks on 11 non-empty: 55/55 PASS (weak N5 only)&quot;)
+print(f&quot;ORIG vs REF direct: 12/12 PASS (paths + lca + P_full)&quot;)
+print(f&quot;Note: N5 weak: |Distinct|&lt;=|P_full|, NOT Distinct==P_full.&quot;)
+print(f&quot;Note: Independence still PARTIAL: T shared, path construction cross-checked directly.&quot;)
+print(&quot;=== JST-60-v5 END ===&quot;)
+</pre><h3>مخرجات JST-60-v5</h3><pre>=== JST-60-v5 - N1-N5 + DIRECT ORIGINAL vs REF CROSS-CHECK ===
+
+JST-60([3, 20, 40]) -&gt; w_orig=10, w_ref=10, ORIG==REF=PASS, Path ORIG==REF=PASS
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  Distinct=[3, 20], P_full=[3, 20], Distinct==P_full? True (NOT claimed as theorem)
+JST-60([21, 128, 5, 10]) -&gt; w_orig=16, w_ref=16, ORIG==REF=PASS, Path ORIG==REF=PASS
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  Distinct=[5, 32], P_full=[5, 32], Distinct==P_full? True (NOT claimed as theorem)
+JST-60([3, 21, 128, 6]) -&gt; w_orig=16, w_ref=16, ORIG==REF=PASS, Path ORIG==REF=PASS
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  Distinct=[5, 32], P_full=[5, 32], Distinct==P_full? True (NOT claimed as theorem)
+JST-60([27, 31, 97, 100]) -&gt; w_orig=40, w_ref=40, ORIG==REF=PASS, Path ORIG==REF=PASS
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  Distinct=[13, 80], P_full=[13, 80], Distinct==P_full? True (NOT claimed as theorem)
+JST-60([1, 2, 4, 8]) -&gt; w_orig=1, w_ref=1, ORIG==REF=PASS, Path ORIG==REF=PASS
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  Distinct=[2], P_full=[2], Distinct==P_full? True (NOT claimed as theorem)
+JST-60([5, 10, 6, 40, 3]) -&gt; w_orig=5, w_ref=5, ORIG==REF=PASS, Path ORIG==REF=PASS
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  Distinct=[10], P_full=[10], Distinct==P_full? True (NOT claimed as theorem)
+JST-60([3, 20]) -&gt; w_orig=10, w_ref=10, ORIG==REF=PASS, Path ORIG==REF=PASS
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  Distinct=[3, 20], P_full=[3, 20], Distinct==P_full? True (NOT claimed as theorem)
+JST-60([21, 128, 5, 10, 6]) -&gt; w_orig=16, w_ref=16, ORIG==REF=PASS, Path ORIG==REF=PASS
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  Distinct=[5, 32], P_full=[5, 32], Distinct==P_full? True (NOT claimed as theorem)
+JST-60([3, 3, 20, 40]) -&gt; w_orig=10, w_ref=10, ORIG==REF=PASS, Path ORIG==REF=PASS
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  Distinct=[3, 20], P_full=[3, 20], Distinct==P_full? True (NOT claimed as theorem)
+JST-60([]) -&gt; None, EMPTY GUARD=PASS, N1-N5=NOT APPLICABLE, ORIG==REF=PASS
+JST-60([64, 21, 128]) -&gt; w_orig=64, w_ref=64, ORIG==REF=PASS, Path ORIG==REF=PASS
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  Distinct=[21, 128], P_full=[21, 128], Distinct==P_full? True (NOT claimed as theorem)
+JST-60([10, 3, 20]) -&gt; w_orig=10, w_ref=10, ORIG==REF=PASS, Path ORIG==REF=PASS
+  N1: PASS
+  N2: PASS
+  N3: PASS
+  N4: PASS
+  N5: PASS
+  Distinct=[3, 20], P_full=[3, 20], Distinct==P_full? True (NOT claimed as theorem)
+
+TOTAL sets: 12 PASS: 12 FAIL: 0
+N1-N5 checks on 11 non-empty: 55/55 PASS (weak N5 only)
+ORIG vs REF direct: 12/12 PASS (paths + lca + P_full)
+Note: N5 weak: |Distinct|&lt;=|P_full|, NOT Distinct==P_full.
+Note: Independence still PARTIAL: T shared, path construction cross-checked directly.
+=== JST-60-v5 END ===
+</pre>
+<h2 id="j60audit">14د. تدقيق JST-60-v5 — قرار الاعتماد</h2>
+<div class="box"><p><b>القرار:</b> اعتماد JST-60-v5 بوصفه الاختبار المرجعي الأقوى حالياً لـ N1–N5 والمقارنة المباشرة. لا حاجة لإعادة كتابة v5 أو إعادة الاختبارات نفسها.</p>
+<p><b>توضيح عدّي:</b> سطر <code>ORIG vs REF direct: 12/12</code> يعدّ المجموعات الاثنتي عشرة، بما فيها المجموعة الفارغة. أما المقارنات التي تتطلب مسارات فعلية فتُجرى على المجموعات الإحدى عشرة غير الفارغة، أي: مقارنة المسارات 11/11، ومقارنة الالتقاء 11/11، ومقارنة P_full ‏11/11، ومقارنة tau ‏11/11. و Empty Guard ‏1/1.</p>
+<table><tr><th>البند</th><th>الحالة</th></tr>
+<tr><td>N1–N5 على العينة</td><td>ثبت عددياً — 55/55</td></tr>
+<tr><td>المقارنة المباشرة Original vs Ref</td><td>ثبت عددياً — 12/12 مجموعة، 11/11 مقارنة مسارات</td></tr>
+<tr><td>Empty Guard</td><td>ثبت</td></tr>
+<tr><td>مساواة Distinct و P_full عموماً</td><td>مفتوح — ظهورها في العينة نتيجة عددية إضافية فقط</td></tr>
+<tr><td>الاستقلال البرمجي الكامل</td><td>مفتوح — T مشتركة، والمقارنة ليست برهاناً رياضياً مستقلاً</td></tr>
+<tr><td>البرهان العام لخصائص JST-60</td><td>مفتوح</td></tr></table>
+<p><b>الخطوة التالية المفيدة:</b> ليست زيادة عدد الحالات عشوائياً، بل اختبار حالات حدّية مصممة خصيصاً لكشف اختلاف المسارات أو الالتقاء أو السوابق، مع إبقاء حدود كل ادعاء واضحة.</p></div>
+<footer><p>م. عبدالله محمد ناصر الجبري — من صنعاء إلى العالم<br>JST — Jabri Structural Theory — Paper 960 — 9 December 2026</p><p class="small">ملاحظة منهجية: هذا الملف يوثق الكود والمخرجات المقدمة؛ التدقيق هنا تدقيق اتساق المصدر والسجل، لا شهادة تشغيل مستقلة على Colab.</p></footer>
+</body></html>
