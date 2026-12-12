@@ -1,0 +1,44 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx}
+\title{Al-Jabri Tree --- JST-81 to JST-102 \\ Test Me, Committee --- Showing the Derivation and What the Equations Support}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri \\ ORCID: 0009-0003-3319-3822 \\ jabri62018@gmail.com \\ jabri-com.vercel.app \\ Sana'a --- Yemen}
+\date{11 December 2026 --- Release 102.1 (corrected)}
+\begin{document}\maketitle
+\begin{abstract}This file shows the derivation and what the equations support, without announcing a freeze of the theory. Every claim has an input, expected output, tolerance, and run command. The committee judges from the output. Definitions used in this derivation: $P_{\mathrm{cut}}(n)=\{2n\}\cup\{(n-1)/3:n\equiv 4\pmod 6\}$ with $P_{\mathrm{cut}}(4)=\{8\}$, and $L_{d+1}=(\cup_{n\in L_d}P_{\mathrm{cut}}(n))\setminus\cup_{j=0}^{d}L_j$, and $F=(\eta_{\mathrm{path}},P_{\mathrm{leak}},V,A_{\mathrm{chip}},N_{\mathrm{MZ}})$.\end{abstract}
+
+\section{Loss and Leak Equations --- Review}
+\subsection{Unified loss equation}
+\begin{equation}
+\eta_{\mathrm{path}} = \eta_{\mathrm{coup,total}} \cdot 10^{-\alpha L/10} \cdot \eta_{\mathrm{bend}}^{N_b} \cdot \eta_{\mathrm{PS}}^{N_{\mathrm{PS}}} \cdot \eta_{\mathrm{MZ}}^{N_{\mathrm{MZ}}}
+\end{equation}
+If each coupler has $\eta_c$, then $\eta_{\mathrm{coup,total}}=\eta_c^2$. Do not count $\eta_{\mathrm{coup}}$ twice. Do not count $\eta_{\mathrm{PS}}$ if its segment already includes propagation. $R_V \neq \eta_{\mathrm{PS}}$; $\eta_{\mathrm{PS}}$ is measured by $V_{\mathrm{with}}/V_{\mathrm{without}}$.
+\subsection{General leak equation}
+\begin{equation}
+P_{\mathrm{target}} = \frac{1+V\cos\phi}{2}, \qquad P_{\mathrm{leak}} = \frac{1-V\cos\phi}{2}
+\end{equation}
+At $V=1$ only: $P_{\mathrm{target}}=\cos^2(\phi/2)$, $P_{\mathrm{leak}}=\sin^2(\phi/2)$. At $V=1$, $\varepsilon=5^\circ$: $P_{\mathrm{leak}}=0.19\%$. At $10^\circ$: $0.76\%$. Phase limit at $1\%$: $11.48^\circ$; at $0.1\%$: $3.62^\circ$.
+\subsection{Unified $\Delta_{\mathrm{dB}}$}
+All differences $=$ Binary $-$ Jabri.
+\begin{equation}
+\Delta_{\mathrm{dB}} = -10\,\Delta N_{\mathrm{MZ}}\log_{10}(\eta_{\mathrm{MZ}}) -10\,\Delta N_b\log_{10}(\eta_{\mathrm{bend}}) + \Delta L\cdot\alpha + \Delta C_{\mathrm{dB}}
+\end{equation}
+Ex1 MZ only: $1.336$ dB. Ex2 Jabri $+2.67$ cm: $0.00$ dB break-even. Ex3 Jabri $+1$ cm $+4$ bends: $0.66$ dB.
+\section{Historical Numbers Audit --- JST-81 to JST-100}
+\begin{center}\begin{tabular}{|l|l|l|}\hline Code & Verified number & Status \\ \hline JST-81 & $P(T)=P(R)=0.5$, $C_T=0.3825$, $C_R=0.36$, MC 100000: $T=38166$, $R=36076$, none $=25758$ & Correct, seed 81 \\ \hline JST-82 & $D=8$: 17 vs 511, saved 494 & Correct \\ \hline JST-88 & $99.99999999\%$ needs $0.0125$ ppb/stage at $D=8$, not $0.01$ & Corrected \\ \hline JST-90/92 & Diff 6: ratio $1.360$, break-even $2.67$ cm; diff 7: $1.432$, $3.12$ cm & Corrected \\ \hline JST-91 & Jabri path area $2.6$ mm$^2$, Binary $4.8$ mm$^2$, full Binary $178.6$ mm$^2$ & Corrected $2.1\to2.6$ \\ \hline JST-94 & $D=30$: best $1.90\%$, worst $1.08\%$, Binary $0.45\%$; $D=8$: all $MZ=2$, best $=$ worst $29.84\%$ & Corrected \\ \hline JST-98 & $\eta=0.3175\pm0.0206$, $\alpha$ share $72.3\%$, ratio $1.360\pm0.086$ & Correct \\ \hline \end{tabular}\end{center}
+\section{Correction of 105 Tests and C23}
+Claim of 105 independent tests is not correct as one independent count. Correct: JST-100-TESTS has 100 positions, 6 flawed positions corrected in JST-102 (81, 51, 52, 53, 54, 100). JST-102 has 17 independent checks. Total executed 117 checks with overlap, not 105 independent. C23 split into C23a ($D=12$: $V=47$, $E=46$, leaves 10), C23b ($D=20$: $V=342$, $E=341$, leaves 72), C23c ($D=8$: $V=17$, $E=16$, leaves 4). Each checks $|E|=|V|-1$, one parent, disjoint layers.
+\section{Test-Me Table C1--C27}
+C1 $P_{\mathrm{cut}}(16)=[32,5]$. C2 $P_{\mathrm{cut}}(10)=[20,3]$. C3 $P_{\mathrm{cut}}(4)=[8]$. C4 nodes $D8=17$. C5 edges $D8=16$. C6 leaves $D8=4$. C7 leaves $D12=10$. C8 leaves $D20=72$. C9 best path $D8$: $1\to2\to4\to8\to16\to5\to10\to3\to6$. C10 worst path $D8$: $1\to2\to4\to8\to16\to32\to64\to128\to256$. C11 MZ best $D8=2$. C12 MZ best $D30=2$. C13 MZ worst $D12=4$. C14 MZ worst $D20=8$. C15 $\eta$ Jabri $D8=0.2984$. C16 $\eta$ Binary $D8=0.2193$. C17 ratio diff 6 $=1.3604$. C18 break-even $2.67$ cm. C19 leak $10^\circ$ at $V=1=0.76\%$. C20 phase limit at $1\%=11.48^\circ$. C21 conservation powers $0.7+0.3=1$. C22 conservation amplitudes $\sqrt{0.7}^2+\sqrt{0.3}^2=1$. C23a/b/c consistency as above. C24 verdict $1.36\pm0.086=$ EVIDENCE\_FOR. C25 verdict $1.10\pm0.086=$ INCONCLUSIVE. C26 $\Delta_{\mathrm{dB}}$ Ex3 $=0.66$ dB. C27 Jabri path area $D8=2.6$ mm$^2$.
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{jst-tree1.png}\caption{Jabri Tree: root 1, rule $P_{\mathrm{cut}}$, layers $L_d$.}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{jst-tree2.png}\caption{Best path $MZ=2$, worst path $MZ$ approaching $D/2$.}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{jst-tree3.png}\caption{MZ cell: phase routes power between branches.}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{jst-tree4.png}\caption{Fair comparison: same function, same map, difference in $MZ$ count.}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{jst-tree5.png}\caption{Layers and leaves: $D=8$ gives 4, $D=12$ gives 10, $D=20$ gives 72.}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{jst-tree6.png}\caption{Independent audit: tree consistency, 117 checks executed, 0 failures in JST-102.}\end{figure}
+
+\section{Two Comparisons and Verdict Criterion}
+The controlled comparison isolates the topology effect. The practical comparison measures which design is better in application. Both are needed. Verdict: $\mathrm{lo}=\mathrm{ratio}-1.96\sigma$, $\mathrm{hi}=\mathrm{ratio}+1.96\sigma$; $\mathrm{lo}>1$ means EVIDENCE\_FOR, interval includes 1 means INCONCLUSIVE, $\mathrm{hi}\le 1$ means EVIDENCE\_AGAINST. Replication unit $=$ die: at least 3 dies per design, at least 3 measurements per die.
+\section{Al-Jabri Tree in One Line}
+Tree topology $\to$ network $\to$ paths $\to$ branching $\to$ leaves. Code success is evidence of passing the tests we wrote. Physical model needs measurement. Beautiful ending.
+\section*{Corrections 102.1}\n(1) $E_{\mathrm{raw}}$ is the raw edge list before deduplication; tree checks run on it, not on nodes alone. (2) Verdict rule: per-die ratio $r_i$, then $\mathrm{CI}=\bar r \pm t_{0.975,n-1}\cdot s/\sqrt n$; do not treat measurements inside one die as independent dies. (3) All efficiency ratios are model-conditional estimates; 1.3604 holds inside the model only.\n\n\end{document}
