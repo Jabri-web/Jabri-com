@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST-110 — Full Derivation + Falsifiable Predictions | jst-phy-insta</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0f0f12;color:#f2f2f2;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.9}
+  header{padding:28px 16px 10px;max-width:920px;margin:auto}
+  .kicker{color:#ffd400;font-weight:800}
+  h1{font-size:26px;line-height:1.4;margin:8px 0 4px}
+  .sub{color:#a8a8b5;font-size:14px}
+  main{max-width:920px;margin:auto;padding:10px 14px 60px}
+  section{background:#1a1a20;border:1px solid #2a2a33;border-radius:16px;padding:18px 14px;margin:14px 0;overflow:hidden}
+  h2{margin:0 0 10px;font-size:19px}
+  h3{margin:16px 0 6px;font-size:16px;color:#ffd400}
+  .eq{background:#0b0b0e;border:1px solid #2a2a33;border-radius:12px;padding:14px 8px;margin:12px 0;direction:ltr;text-align:center;overflow-x:hidden;overflow-wrap:break-word;word-break:break-word}
+  .eq .MathJax{max-width:100% !important}
+  .box{border:2px solid #2ee66b;border-radius:12px;padding:14px 10px;margin:12px 0;background:#0e1a12;text-align:center;overflow:hidden}
+  .box.blue{border-color:#4da6ff;background:#0e141f}
+  .box.orange{border-color:#ff9f2e;background:#1a140e}
+  .box.red{border-color:#ff4d4d;background:#1a0e0e}
+  .box p{margin:6px 0}
+  .en{font-size:15px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{border:1px solid #2a2a33;padding:8px;text-align:left;vertical-align:top}
+  th{background:#22222c}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#22222c;border:1px solid #2a2a33}
+  .tag.ok{background:#0e2a1a;color:#2ee66b;border-color:#1e5a36}
+  .tag.warn{background:#2a1e0e;color:#ff9f2e;border-color:#5a3d1e}
+  .pred{border:1px solid #2a2a33;border-radius:12px;padding:12px;margin:12px 0;background:#121218}
+  .pred b{color:#ffd400}
+  footer{max-width:920px;margin:auto;padding:0 16px 40px;color:#a8a8b5;font-size:12px;text-align:center}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},chtml:{scale:0.92,linebreaks:{automatic:true}}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+<header>
+  <div class="kicker">JST-110 • jst-phy-insta-en.html • v3 — Mobile Fixed</div>
+  <h1>Full Derivation + Falsifiable Predictions</h1>
+  <div class="sub">Friday – 11 December 2026 • Challengeable • Falsifiable</div>
+  <div style="margin-top:10px"><span class="tag ok">Definition</span> <span class="tag ok">Derived</span> <span class="tag warn">Falsifiable</span></div>
+</header>
+<main>
+
+<section>
+<h2>0. Definition</h2>
+<div class="eq">$$T_0 = \{1\}, \quad T_{n+1} = T_n \cup E(T_n) \cup O(T_n)$$</div>
+<div class="eq">$$E(q)=2q, \qquad O(q)=3q+1$$</div>
+<div class="eq">$$T = \bigcup_{n\ge 0} T_n$$</div>
+<p>This is the definition of the tree. No Hamiltonian. No symmetry. No prohibition.</p>
+</section>
+
+<section>
+<h2>1. Pruning at 4 — Derived</h2>
+<div class="eq">$$E(q)-q = q > 0, \qquad O(q)-q = 2q+1 > 0$$</div>
+<div class="eq">$$q_{n+1} > q_n \implies q_n \neq 1 \;\; \forall n\ge 1$$</div>
+<div class="eq">$$E(4)=8$$</div>
+<div class="box red"><p class="en">The edge 4 to 1 is not generated:</p><div class="eq">$$1 \notin \{E(4),O(4)\}$$</div><div class="eq">$$4 \to 1 \notin T$$</div></div>
+<p>$O(4)$ is not defined because $O$ is for odd only. $4 \to 2 \to 1$ is a decomposition, not an edge.</p>
+<div class="box"><p class="en">Pruning at 4 = we do not add reverse edges returning to the root</p></div>
+</section>
+
+<section>
+<h2>2. Derivation of a and b — From Angular Momentum Conservation</h2>
+<h3>First Process — $\chi^{(2)}$</h3>
+<div class="eq">$$l_{\text{out}} = l_1+l_2 = 2q$$</div>
+<div class="box"><div class="eq">$$F_E(q)=2q$$</div><p class="en">(a=2 , b=0)</p></div>
+<h3>Second Process — $\chi^{(3)}$</h3>
+<div class="eq">$$l_{\text{orb}} = 3q, \quad J = L+S, \quad S=+1$$</div>
+<div class="box"><div class="eq">$$F_O(q)=3q+1$$</div><p class="en">(a=3 , b=1)</p></div>
+<h3>The Single Law</h3>
+<div class="eq">$$F_{R,\delta}(q) = R q + \delta$$</div>
+<p>$R$ = number of channels. $\delta$ = spin shift. $0$ for even, $1$ for odd.</p>
+<p><b>Correction:</b> The set of all $R$ contains both odd and even: $R \in \{2,3,4,\dots\} = \text{odd} \cup \text{even}$. Selection acts on $q$, not on $R$.</p>
+</section>
+
+<section>
+<h2>3. Derivation of Selection — From Interference</h2>
+<div class="eq">$$\Delta\phi = \pi(q+1)$$</div>
+<div class="eq">$$A(q)=A_0(1+e^{i\Delta\phi})=A_0(1-(-1)^q)$$</div>
+<div class="box"><div class="eq">$$A(q)=0 \iff q \text{ even}$$</div><div class="eq">$$A(q)\neq 0 \iff q \text{ odd}$$</div></div>
+<p>Selection comes from interference. $\Pi_4$ distinguishes the $4 \pmod 6$ sector. It does not create it. Description, not cause.</p>
+</section>
+
+<section>
+<h2>4. Derivation of Dispersion Trace — Resonance Condition</h2>
+<div class="eq">$$\omega(q)=\omega_0 q + \beta q^2$$</div>
+<div class="eq">$$\Delta_E = 2\beta q^2$$</div>
+<div class="eq">$$\Delta_O = \beta[6q^2+6q]$$</div>
+<div class="box blue"><div class="eq">$$\beta=0 \iff \Delta_E=\Delta_O=0$$</div></div>
+<p>If $\beta \neq 0$, resonance breaks. Dispersion breaks $1 \to 4$, it does not create $4 \to 1$.</p>
+</section>
+
+<section>
+<h2>5. Falsifiable Predictions</h2>
+<div class="pred"><b>Prediction 1 — Fourth Channel</b><div class="eq">$$F(q)=4q+1$$</div><p>If 4 channels exist, $4q+1$ must appear. If it does not appear, the law $F=Rq+\delta$ falls.</p></div>
+<div class="pred"><b>Prediction 2 — Resonance Breaking as q²</b><div class="eq">$$\Delta_E = 2\beta q^2$$</div><p>If $\Delta$ grows linearly not quadratically, the dispersion derivation falls.</p></div>
+<div class="pred"><b>Prediction 3 — Vanishing Signal for Even</b><div class="eq">$$A(q)=0 \iff q \text{ even}$$</div><p>If a signal appears for even $q$ above noise, the selection derivation falls.</p></div>
+<div class="pred"><b>Prediction 4 — Absence of Reverse Edge</b><div class="eq">$$4 \to 1 \notin T$$</div><p>If a forward edge $4 \to 1$ is observed, the forward-closure definition falls.</p></div>
+<div class="pred"><b>Prediction 5 — Spin Determines b</b><div class="eq">$$b=0 \iff S=0, \quad b=1 \iff S=+1$$</div><p>If $b=1$ persists despite $S=0$, the derivation of $b$ falls.</p></div>
+<div class="box orange"><b>Next Step:</b> Choose one platform and convert P1-P5 into measurable numbers.</div>
+</section>
+
+<section>
+<h2>6. Summary</h2>
+<table>
+<tr><th>Item</th><th>Verdict</th></tr>
+<tr><td>Definition of T</td><td>Definition</td></tr>
+<tr><td>Pruning at 4</td><td>Derived from monotonicity</td></tr>
+<tr><td>(a,b) = (2,0) and (3,1)</td><td>Derived from J = L+S conservation</td></tr>
+<tr><td>Odd selection</td><td>Derived from interference</td></tr>
+<tr><td>Π4</td><td>Description, not cause</td></tr>
+<tr><td>Resonance condition</td><td>Derived: β = 0</td></tr>
+</table>
+<div class="box"><p class="en">The tree is the forward closure of</p><div class="eq">$$F_{R,\delta}(q)=Rq+\delta$$</div><p class="en">from 1</p></div>
+<div class="box"><div class="eq">$$E=F_{2,0}, \quad O=F_{3,1}$$</div></div>
+<div class="box"><p class="en">Because T is forward only:</p><div class="eq">$$4 \to 1 \notin T$$</div></div>
+<p><b>This is a full derivation. Challengeable. Falsifiable.</b></p>
+</section>
+
+</main>
+<footer>jst-phy-insta-en.html • JST-110 • v3 • 🇾🇪 • Save as jst-phy-insta-en.html and open in browser.</footer>
+</body>
+</html>

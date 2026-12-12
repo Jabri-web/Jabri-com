@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST-116 — اشتقاق كامل | Jabri Structural Theory</title>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#0b0f14;--card:#111823;--line:#233047;--text:#e8eef7;--muted:#9aa8bd;--accent:#7dd3a8;--gold:#e8c07a;--red:#ff8a8a}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Tahoma,Arial,sans-serif;line-height:1.9}
+header{position:sticky;top:0;background:rgba(11,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 18px}
+.wrap{max-width:920px;margin:0 auto;padding:18px}
+h1{font-size:26px;margin:6px 0} h2{font-size:20px;margin:28px 0 8px;border-right:4px solid var(--accent);padding-right:10px}
+h3{font-size:17px;margin:18px 0 6px;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.badge{display:inline-block;background:#132a1e;color:var(--accent);border:1px solid #245a3d;padding:3px 10px;border-radius:999px;font-size:13px}
+.muted{color:var(--muted);font-size:14px}
+.box{background:#0f1722;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:right}
+th{background:#16202e}
+.ok{color:var(--accent)} .warn{color:var(--gold)} .bad{color:var(--red)}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+code{font-family:ui-monospace,monospace}
+@media print{body{background:#fff;color:#000} header{position:static} .card{border:1px solid #ccc;background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding:0">
+<div class="badge">JST-116 — اشتقاق كامل — أتحدى به اللجنة</div>
+<h1>شجرة الجبري من الفيزياء — لا من الرسم</h1>
+<div class="muted">00:xx – السبت – 12 ديسمبر 2026 &nbsp;|&nbsp; Asia/Aden — GMT+3 &nbsp;|&nbsp; Jabri Structural Theory</div>
+<div class="muted">دستورنا: Computation is one thing, interpretation is another, proof is a third.</div>
+</div></header>
+<main class="wrap">
+<div class="card"><h2>المقدمة — ما الذي نثبته وما الذي لا نثبته؟</h2>
+<p><b>نثبت:</b> كيف تخرج قناتا \(2q\) و \(3q+1\) من رنين حلقي + حفظ الزخم الزاوي المداري + نمط مرجعي — وكيف ينتج انتقاء الفردي من تداخل دوران \(\pi\) — وكيف يُشتق التقليم عند \(4\) من تعريف البناء الأمامي — وكيف يضع التشتت حداً علوياً محسوباً للشجرة.</p>
+<p><b>لا نثبت:</b> لماذا تختار الطبيعة هذه الشجرة بالذات — هذا سؤال تفسيري — لا ندعيه.</p>
+</div>
+
+<div class="card"><h2>1. نقطة الانطلاق — شرط رنين الحلقة</h2>
+<p>شرط رنين التجويف الحلقي:</p>
+<div class="box">$$ \beta(\omega_q) R = q, \qquad \beta(\omega_0) R = q_0 $$</div>
+<p>التوسع حول النمط المرجعي:</p>
+<div class="box">$$ \beta(\omega_0 + \delta\omega) = \beta_0 + \beta_1 \delta\omega + \frac{\beta_2}{2} \delta\omega^2 + \cdots $$</div>
+<div class="box">$$ \frac{q - q_0}{R} = \beta_1 \delta\omega + \frac{\beta_2}{2} \delta\omega^2 + \cdots $$</div>
+<div class="box">$$ \delta\omega = \frac{q - q_0}{R\beta_1} - \frac{\beta_2}{2R^2 \beta_1^3} (q - q_0)^2 + \cdots $$</div>
+<p>نعرّف:</p>
+<div class="box">$$ \Omega = \frac{1}{R\beta_1}, \qquad \alpha = -\frac{\beta_2}{2R^2 \beta_1^3} $$</div>
+<p>فتكون صيغة الطيف التربيعي — مشتقة محلياً:</p>
+<div class="box">$$ \boxed{\omega_q = \omega_0 + \Omega(q - q_0) + \alpha(q - q_0)^2} $$</div>
+</div>
+
+<div class="card"><h2>2. الأنماط — الزخم الزاوي المداري</h2>
+<div class="box">$$ L_z |q\rangle = \hbar q |q\rangle, \qquad u_q(r,\varphi) \propto e^{iq\varphi} $$</div>
+<p class="muted">العدد \(q\) هنا ليس تسمية — هو شحنة \(L_z\) مقاسة من التفاف الطور.</p>
+</div>
+
+<div class="card"><h2>3. القناة الأولى — \(q+q \to 2q\)</h2>
+<p>التفاعل:</p>
+<div class="box">$$ H_2 = \hbar g_2 \, a_{2q}^\dagger a_q^2 + \text{h.c.} $$</div>
+<div class="box">$$ g_2 \propto \int dx \, \chi^{(2)}(x) \, u_{2q}^*(x) u_q(x) u_q(x) $$</div>
+<div class="box">$$ \int_0^{2\pi} e^{i(2q - q - q)\varphi} d\varphi = 2\pi $$</div>
+<p>حفظ الزخم الزاوي يعطي: \(\boxed{m = 2q}\)</p>
+<h3>عدم تطابق الطاقة — نفتح كل قوس</h3>
+<div class="box">$$ \Delta_2(q) = \omega_{2q} - 2\omega_q $$</div>
+<div class="box">$$ \Delta_2 = \left[\omega_0 + \Omega(2q - q_0) + \alpha(2q - q_0)^2\right] - 2\left[\omega_0 + \Omega(q - q_0) + \alpha(q - q_0)^2\right] $$</div>
+<p>الثوابت: \(\omega_0 - 2\omega_0 = -\omega_0\) — الخطية: \(\Omega q_0\) — التربيعية: \((2q - q_0)^2 - 2(q - q_0)^2 = 2q^2 - q_0^2\)</p>
+<div class="box">$$ \boxed{\Delta_2(q) = -\omega_0 + \Omega q_0 + \alpha(2q^2 - q_0^2)} $$</div>
+</div>
+
+<div class="card"><h2>4. القناة الثانية — \(q+q+q+1 \to 3q+1\)</h2>
+<p>التفاعل — خمسة مؤثرات — أربعة مدخلات وخرج واحد:</p>
+<div class="box">$$ H_4 = \hbar g_4 \, a_{3q+1}^\dagger a_q^3 a_1 + \text{h.c.} $$</div>
+<div class="box">$$ g_4 \propto \int dx \, \chi^{(4)}(x) \, u_{3q+1}^*(x) u_q(x) u_q(x) u_q(x) u_1(x) $$</div>
+<div class="box">$$ \int_0^{2\pi} e^{i[(3q+1) - 3q - 1]\varphi} d\varphi = 2\pi $$</div>
+<p>حفظ الزخم الزاوي — مع مرجع \(s=1\): \(\boxed{m = 3q + 1}\)</p>
+<p class="muted">العدد \(1\) هنا ليس إزاحة حسابية — هو شحنة النمط المرجعي — مقاسة من التفاف طوره.</p>
+<h3>عدم التطابق — نفتح كل قوس</h3>
+<div class="box">$$ \Delta_4(q) = \omega_{3q+1} - 3\omega_q - \omega_1 $$</div>
+<div class="box">$$ \begin{aligned} \Delta_4 = {} & \omega_0 + \Omega(3q+1 - q_0) + \alpha(3q+1 - q_0)^2 \\ & - 3\left[\omega_0 + \Omega(q - q_0) + \alpha(q - q_0)^2\right] \\ & - \left[\omega_0 + \Omega(1 - q_0) + \alpha(1 - q_0)^2\right] \end{aligned} $$</div>
+<p>الثوابت: \(-3\omega_0\) — الخطية: \(3\Omega q_0\) — التربيعية: \((3q+1 - q_0)^2 - 3(q - q_0)^2 - (1 - q_0)^2 = 6q^2 + 6q - 3q_0^2\)</p>
+<p><b>تصحيح:</b> \((1-q_0)^2\) في الحد الأول تُلغى تماماً بالحد المطروح في \(\omega_1\) — ويبقى \(-3q_0^2\) لا \(-2q_0^2\).</p>
+<div class="box">$$ \boxed{\Delta_4(q) = -3\omega_0 + 3\Omega q_0 + \alpha(6q^2 + 6q - 3q_0^2)} $$</div>
+</div>
+
+<div class="card"><h2>5. مبرهنة التوافق</h2>
+<p>نطلب انعدام عدم التطابق على مجال من \(q\):</p>
+<div class="box">$$ 2\alpha = 0 \implies \boxed{\alpha = 0} $$</div>
+<div class="box">$$ -\omega_0 + \Omega q_0 = 0 \implies \boxed{\omega_0 = \Omega q_0} $$</div>
+<div class="box">$$ \boxed{\alpha = 0, \qquad \omega_0 = \Omega q_0} $$</div>
+<p>بالتعويض:</p>
+<div class="box">$$ \boxed{\omega_q = \Omega q} \qquad \boxed{\omega_{2q} = 2\omega_q} \qquad \boxed{\omega_{3q+1} = 3\omega_q + \omega_1} $$</div>
+</div>
+
+<div class="card"><h2>6. أثر الانحراف التربيعي — الشجرة المنتهية فيزيائياً</h2>
+<div class="box">$$ \omega_q = \Omega q + \alpha q^2 $$</div>
+<div class="box">$$ \boxed{\Delta_2 = 2\alpha q^2} \qquad \boxed{\Delta_4 = 6\alpha q(q+1)} \qquad \boxed{\frac{\Delta_4}{\Delta_2} = 3\frac{q+1}{q}} $$</div>
+<div class="box">$$ q_{\rm max}^{(1)} \sim \sqrt{\frac{\Gamma}{|\alpha|}}, \qquad q_{\rm max}^{(2)} \sim \sqrt{\frac{\Gamma}{3|\alpha|}} $$</div>
+<p>الشجرة اللانهائية رياضياً تصير شجرة منتهية فيزيائياً — والفروع الفردية تنقطع قبل الزوجية بمعامل \(\sim 3\) في \(\Delta\omega\) — وهذا توقّع قابل للفحص.</p>
+</div>
+
+<div class="card"><h2>7. انتقاء الفردي — طبقة مستقلة</h2>
+<div class="box">$$ R(\pi) = e^{i\pi L_z / \hbar}, \qquad R(\pi)|q\rangle = (-1)^q |q\rangle $$</div>
+<div class="box">$$ A_D(q) = \frac{1 - (-1)^q}{2}, \qquad P_D(q) = \begin{cases} 0 & q \text{ زوجي} \\ 1 & q \text{ فردي} \end{cases} $$</div>
+<p class="muted">نحتاج دوّاراً يحافظ على إشارة الشحنة — أو ترتيباً يعوّض انعكاس موشور Dove — لأن الموشور المفرد قد يعكس إشارة \(L_z\).</p>
+<div class="box">$$ \boxed{E(q) = 2q \ \forall q, \qquad O(q) = 3q+1 \ \text{فقط } q \text{ فردي}} $$</div>
+</div>
+
+<div class="card"><h2>8. التقليم عند 4 — من التعريف</h2>
+<p>الشجرة تُبنى إلى الأمام من \(1\): \(E(q)=2q\) و \(O(q)=3q+1\) — كلتاهما متزايدتان تماماً: \(2q &gt; q\) و \(3q+1 &gt; q\).</p>
+<p>إذن أي مدار أمامي يبتعد عن \(1\) ولا يعود إليه أبداً. الحافة العكسية \(4 \to 1\) هي عملية تفكيك — ليست من \(E\) ولا من \(O\) — وليست حافة أمامية. و«\((n-1)/3\)» هي خريطة عكسية صورية — لا عملية فيزيائية.</p>
+<div class="box">$$ \boxed{\text{التقليم مشتق — من التزايد الصارم + تعريف البناء الأمامي}} $$</div>
+</div>
+
+<div class="card"><h2>9. الصيغة الموحدة</h2>
+<div class="box">$$ \boxed{\begin{aligned} \text{طيف} &: \quad \omega_q = \Omega q \\ \text{قناة } E &: \quad a_{2q}^\dagger a_q^2 \\ \text{قناة } O &: \quad a_{3q+1}^\dagger a_q^3 a_1 \\ \text{توافق} &: \quad \alpha = 0, \ \omega_0 = \Omega q_0 \\ \text{انتقاء} &: \quad A_D(q) = \frac{1 - (-1)^q}{2} \\ \text{تقليم} &: \quad \text{إغلاق أمامي فقط} \\ \text{قطع} &: \quad \Delta_2 = 2\alpha q^2, \ \Delta_4 = 6\alpha q(q+1) \end{aligned}} $$</div>
+</div>
+
+<div class="card"><h2>10. الحكم النهائي — قبل التوقعات</h2>
+<table><thead><tr><th>المسألة</th><th>الحكم</th></tr></thead><tbody>
+<tr><td>الطيف التربيعي</td><td class="ok">مشتق من رنين الحلقة</td></tr>
+<tr><td>\(E(q)=2q\)</td><td class="ok">مشتق — رنين + حفظ \(L_z\)</td></tr>
+<tr><td>\(O(q)=3q+1\)</td><td class="ok">مشتق — رنين + حفظ \(L_z\) + مرجع \(s=1\)</td></tr>
+<tr><td>توافق القناتين</td><td class="ok">مشتق جبرياً</td></tr>
+<tr><td>انتقاء الفردي</td><td class="ok">مشتق — MZ + دوران \(\pi\)</td></tr>
+<tr><td>التقليم عند 4</td><td class="ok">مشتق — من التزايد + البناء الأمامي</td></tr>
+<tr><td>أثر التشتت</td><td class="ok">مشتق — \(\Delta_2, \Delta_4\) وقطع عند \(q_{\rm max}\)</td></tr>
+<tr><td>لماذا هذه الشجرة بالذات؟</td><td class="warn">لم يُشتق — سؤال تفسيري</td></tr>
+</tbody></table>
+<p>العمليتان ليستا انتقالاً لفوتون واحد — إنهما عمليتا تحويل لاخطي متعدد الفوتونات — تنتجان نمط خرج يحمل المؤشر المطلوب — وهذا فرق فيزيائي جوهري لا نخفيه.</p>
+<p><b>التحدي للجنة:</b> هذه هي القنوات — هذه هي شروط الرنين — هذه هي معاملات الاقتران — هذه هي نسبة \(\Delta_4/\Delta_2 = 3(q+1)/q\) — هذه هي نقطة القطع — فإن كان في فتح قوس واحد خطأ — فليُظهروه.</p>
+</div>
+
+<div class="card"><h2>11. توقعات قابلة للفحص — Falsifiable Predictions</h2>
+<p><b>نعم — أعطينا توقعات قابلة للفحص — لكنها رمزية — لا رقمية.</b> والفرق هو ما يجعلها غير كافية للجنة بعد: اللجنة لا تحاكم صيغة رمزية — تحاكم رقماً يُقاس.</p>
+<table><thead><tr><th>#</th><th>التوقع</th><th>الصيغة</th><th>كيف يُفحص؟</th><th>متى يسقط النموذج؟</th></tr></thead><tbody>
+<tr><td>1</td><td>نسبة عدم التطابق</td><td>$$ \frac{\Delta_4}{\Delta_2} = 3\frac{q+1}{q} $$</td><td>قِس \(\Delta_2\) و \(\Delta_4\) لنفس \(q\)</td><td>إذا لم تخرج النسبة \(3(q+1)/q\)</td></tr>
+<tr><td>2</td><td>القطع التربيعي</td><td>$$ \Delta_2 = 2\alpha q^2, \quad \Delta_4 = 6\alpha q(q+1) $$</td><td>تتبع \(\Delta\) مع \(q\)</td><td>إذا نما خطياً أو مكعباً لا تربيعياً</td></tr>
+<tr><td>3</td><td>الفروع الفردية تنقطع أولاً</td><td>$$ q_{\rm max}^{(2)} \sim \sqrt{\frac{\Gamma}{3|\alpha|}} < q_{\rm max}^{(1)} \sim \sqrt{\frac{\Gamma}{|\alpha|}} $$</td><td>في نفس التجويف — راقب اختفاء \(O(q)\) قبل \(E(q)\)</td><td>إذا بقيت \(O(q)\) بعد \(E(q)\)</td></tr>
+<tr><td>4</td><td>شرط المرجع</td><td>بدون ضخ \(s=1\) — قناة \(O(q)\) تختفي — و \(E(q)\) تبقى</td><td>أطفئ المرجع \(a_1\)</td><td>إذا بقيت \(3q+1\) بدون مرجع</td></tr>
+<tr><td>5</td><td>انتقاء الفردي في المخرج المظلم</td><td>$$ P_D(q) = 0 \text{ زوجي}, \quad 1 \text{ فردي} $$</td><td>MZ + دوران \(\pi\) — المخرج المظلم</td><td>إذا مرّ \(q\) زوجي في المظلم</td></tr>
+</tbody></table>
+<h3>لماذا لا تكفي للجنة بعد؟</h3>
+<p>لأننا لم نثبّت الأرقام: لم نحدد \(\Omega\) — \(\alpha\) — \(\Gamma\) — لم نحدد \(\chi^{(2)}\) — \(\chi^{(4)}\) — \(g_2\) — \(g_4\) — لم نحدد المادة — نصف القطر \(R\) — نصف قطر النمط. فبقيت التوقعات على صورة «النسبة كذا» — لا «عند \(q=5\) — \(\Delta_4 = 12.3\) GHz».</p>
+<h3>ما الذي ينقص لتصبح حاسمة؟</h3>
+<p>منصة واحدة محددة — مثلاً حلقة SiN — \(R = 100\ \mu m\) — ونحسب منها: \(\Omega\) من \(R\beta_1\) — \(\alpha\) من \(\beta_2\) — \(\Gamma\) من عامل الجودة \(Q\) — ثم نخرج جدولاً: \(q\) — \(\Delta_2\) — \(\Delta_4\) — \(q_{\rm max}\). حينها يصير التوقع: «إذا قست \(\Delta_4\) عند \(q=3\) ولم تجده \(= 72\alpha\) — فالنموذج ساقط» — لا «النسبة صحيحة رمزياً».</p>
+<div class="box">$$ \text{الخطوة التالية } JST-117: \text{ تثبيت منصة SiN واحدة — وتحويل التوقعات الخمسة من رموز إلى أرقام قابلة للقياس} $$</div>
+</div>
+
+<div class="card"><h2>12. الحكم النهائي</h2>
+<table><thead><tr><th>المسألة</th><th>الحكم</th></tr></thead><tbody>
+<tr><td>الطيف</td><td class="ok">مشتق</td></tr>
+<tr><td>القناتان + التوافق</td><td class="ok">مشتق جبرياً — \(\alpha=0, \omega_0=\Omega q_0\)</td></tr>
+<tr><td>الانتقاء + التقليم + التشتت</td><td class="ok">مشتق</td></tr>
+<tr><td>التوقعات الخمسة</td><td class="ok">قابلة للفحص — رمزية — تحتاج تثبيت منصة لأرقام</td></tr>
+<tr><td>لماذا هذه الشجرة بالذات؟</td><td class="warn">لم يُشتق — سؤال تفسيري</td></tr>
+</tbody></table>
+</div>
+</main>
+<footer>JST-116 — Jabri Structural Theory — Computation / Interpretation / Proof — منفصلة<br>00:xx – السبت – 12 ديسمبر 2026</footer>
+</body>
+</html>

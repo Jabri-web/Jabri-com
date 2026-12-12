@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST-110 — اشتقاق كامل + توقعات قابلة للفحص | jst-phy-insta</title>
+<style>
+  :root{--bg:#0f0f12;--card:#1a1a20;--line:#2a2a33;--txt:#f2f2f2;--mut:#a8a8b5;--acc:#ffd400;--green:#2ee66b;--red:#ff4d4d;--blue:#4da6ff;--orange:#ff9f2e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.9}
+  header{padding:28px 18px 10px;max-width:920px;margin:auto}
+  .kicker{color:var(--acc);font-weight:800;letter-spacing:.5px}
+  h1{font-size:30px;line-height:1.3;margin:8px 0 4px}
+  .sub{color:var(--mut)}
+  main{max-width:920px;margin:auto;padding:10px 18px 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+  h2{margin:0 0 10px;font-size:20px}
+  h3{margin:18px 0 6px;font-size:17px;color:var(--acc)}
+  .eq{background:#0b0b0e;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;direction:ltr;text-align:center;font-size:18px;overflow-x:auto}
+  .box{border:2px solid var(--green);border-radius:12px;padding:14px 16px;margin:12px 0;background:#0e1a12}
+  .box.red{border-color:var(--red);background:#1a0e0e}
+  .box.blue{border-color:var(--blue);background:#0e141f}
+  .box.orange{border-color:var(--orange);background:#1a140e}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:10px;text-align:right;vertical-align:top}
+  th{background:#22222c}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#22222c;border:1px solid var(--line)}
+  .tag.ok{background:#0e2a1a;color:var(--green);border-color:#1e5a36}
+  .tag.no{background:#2a1212;color:var(--red);border-color:#5a1e1e}
+  .tag.warn{background:#2a1e0e;color:var(--orange);border-color:#5a3d1e}
+  .pred{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#121218}
+  .pred b{color:var(--acc)}
+  footer{max-width:920px;margin:auto;padding:0 18px 40px;color:var(--mut);font-size:13px}
+  @media print{body{background:#fff;color:#000} section{background:#fff;border:1px solid #ccc} .eq{background:#f7f7f7} .box{background:#f0fff4} }
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+<header>
+  <div class="kicker">JST-110 • jst-phy-insta.html • v2 — محدّث</div>
+  <h1>اشتقاق كامل + توقعات قابلة للفحص</h1>
+  <div class="sub">22:56 – الجمعة – 11 ديسمبر 2026 • قابل للتحدي أمام اللجنة • قابل للتكذيب في المختبر</div>
+  <div style="margin-top:12px"><span class="tag ok">تعريف</span> <span class="tag ok">مشتق</span> <span class="tag warn">توقع قابل للفحص</span> <span class="tag">وصف ≠ سبب</span></div>
+</header>
+
+<main>
+
+<section>
+<h2>0. التعريف — لا فرضية</h2>
+<div class="eq">$$T_0 = \{1\}, \quad T_{n+1} = T_n \cup E(T_n) \cup O(T_n)$$</div>
+<div class="eq">$$E(q)=2q \quad \forall q, \qquad O(q)=3q+1 \quad q \equiv 1 \pmod 2$$</div>
+<div class="eq">$$T = \bigcup_{n\ge 0} T_n$$</div>
+<p>هذا هو تعريف الشجرة. لا هاملتونيان. لا تناظر. لا منع.</p>
+</section>
+
+<section>
+<h2>1. التقليم عند 4 — مشتق، لا مفروض</h2>
+<h3>1.1 التزايد</h3>
+<div class="eq">$$E(q)-q = q > 0, \qquad O(q)-q = 2q+1 > 0$$</div>
+<div class="eq">$$\implies E(q) > q,\; O(q) > q$$</div>
+<h3>1.2 المدار الأمامي</h3>
+<div class="eq">$$q_0=1,\quad q_{n+1}\in\{E(q_n),O(q_n)\} \implies q_{n+1}>q_n$$</div>
+<div class="eq">$$\implies q_n \text{ متزايدة تماماً} \implies q_n \neq 1 \;\; \forall n\ge 1$$</div>
+<h3>1.3 الحافة $4 \to 1$</h3>
+<div class="eq">$$E(4)=8,\qquad O(4) \text{ غير معرّفة}$$</div>
+<div class="box red">$$\boxed{1 \notin \{E(4),O(4)\}} \quad \boxed{4\to 1 \notin T}$$<br>ليست ممنوعة. غير مولّدة.</div>
+<h3>1.4 التفكيك ليس حافة</h3>
+<p>$4 \to 2 \to 1$ هي عملية تفكيك. ليست $E$ ولا $O$. الشجرة لا تحتوي كل العمليات المسموحة، بل الإغلاق الأمامي فقط.</p>
+<h3>1.5 العكس الجبري</h3>
+<div class="eq">$$E^{-1}(n)=n/2,\qquad O^{-1}(n)=(n-1)/3,\qquad O^{-1}(4)=1$$</div>
+<p>هذا عكس جبري. ليس عملية فيزيائية. ليس حافة أمامية.</p>
+<div class="box">$$\boxed{\text{القطع عند 4} = \text{لا نضيف الحواف العكسية العائدة إلى الجذر}}$$</div>
+</section>
+
+<section>
+<h2>2. اشتقاق $a$ و $b$ — من حفظ الزخم الزاوي</h2>
+<p><b>المعطى:</b> فوتون يحمل زخماً مدارياً $l = q$.</p>
+<h3>2.1 العملية الأولى — $\chi^{(2)}$</h3>
+<div class="eq">$$l_1=q,\; l_2=q \implies l_{\text{out}} = l_1+l_2 = 2q$$</div>
+<div class="eq">$$S=0 \implies F_E(q)=2q+0$$</div>
+<div class="box">$$\boxed{(a_E,b_E)=(2,0)}$$</div>
+<h3>2.2 العملية الثانية — $\chi^{(3)}$</h3>
+<div class="eq">$$l_1=l_2=l_3=q \implies l_{\text{orb}} = 3q$$</div>
+<div class="eq">$$J = L+S,\quad S=+1 \text{ في القطاع الفردي} \implies l_{\text{out}} = 3q+1$$</div>
+<div class="box">$$\boxed{(a_O,b_O)=(3,1)}$$</div>
+<h3>2.3 القانون الواحد</h3>
+<div class="eq">$$F_{r,\delta}(q) = r q + \delta$$</div>
+<p>$r$ = عدد القنوات = عدد الفوتونات الداخلة. $\delta$ = إزاحة السبين القطاعية. $0$ للزوجي، $1$ للفردي.</p>
+<p>$E$ هي $(r=2,\delta=0)$. $O$ هي $(r=3,\delta=1)$. قانون واحد، ليس عمليتين منفصلتين.</p>
+</section>
+
+<section>
+<h2>3. اشتقاق الانتقاء — من التداخل، لا من الإسقاط</h2>
+<p>لا نبدأ بـ $\Pi_4$. نبدأ بمقياس تداخل مستقل.</p>
+<h3>3.1 مقياس ماخ-زيندر</h3>
+<div class="eq">$$\Delta\phi = \pi(q+1)$$</div>
+<div class="eq">$$A(q)=A_0\left(1+e^{i\Delta\phi}\right)=A_0\left(1-(-1)^q\right)$$</div>
+<h3>3.2 النتيجة</h3>
+<div class="eq">$$q \text{ زوجي} \implies A=0 \quad \text{تدميري، مغلقة}$$</div>
+<div class="eq">$$q \text{ فردي} \implies A=2A_0 \quad \text{بنّاء، مفتوحة}$$</div>
+<div class="box">$$\boxed{A(q)=0 \iff q \text{ زوجي}} \qquad \boxed{A(q)\neq 0 \iff q \text{ فردي}}$$</div>
+<p>الانتقاء من التداخل. القناة نفسها تختار.</p>
+<div class="eq">$$\Pi_4 = \frac{I+Z^3}{2}\cdot\frac{I+\omega^{-2}Z^2+\omega^{-4}Z^4}{3}$$</div>
+<p>$\Pi_4$ يميّز القطاع $4 \pmod 6$. لا يخلقه. وصف، لا سبب.</p>
+</section>
+
+<section>
+<h2>4. اشتقاق أثر التشتت — شرط الرنين</h2>
+<div class="eq">$$\omega(q)=\omega_0 q + \beta q^2$$</div>
+<h3>4.1 رنين $E$</h3>
+<div class="eq">$$\Delta_E = \omega(2q)-2\omega(q)=2\beta q^2$$</div>
+<h3>4.2 رنين $O$</h3>
+<div class="eq">$$\Delta_O = \omega(3q+1)-3\omega(q)-\omega(1)=\beta[6q^2+6q]$$</div>
+<h3>4.3 الشرط</h3>
+<div class="box blue">$$\boxed{\beta=0 \iff \Delta_E=\Delta_O=0 \;\; \forall q}$$</div>
+<p>إذا $\beta \neq 0$، الرنين ينكسر. التشتت لا يخلق $4\to 1$. التشتت يكسر $1\to 4$.</p>
+</section>
+
+<section>
+<h2>5. التوقعات القابلة للفحص — هذا ما يُكذّب الاشتقاق</h2>
+<p>هذه ليست توقعات مادية برقم موجة. هي توقعات بنيوية: إذا وُجدت المنصة، يجب أن يحدث كذا. إذا لم يحدث، سقط الاشتقاق.</p>
+
+<div class="pred">
+<b>التوقع 1 — القناة الرابعة: $F = 4q+1$</b>
+<div class="eq">$$\text{إذا } r=4,\; \delta=1 \implies F(q)=4q+1 \quad (q \text{ فردي})$$</div>
+<p><b>الفحص:</b> ابنِ نظاماً فيه 4 قنوات متكافئة. قِس الخرج. <br><b>التكذيب:</b> إذا لم يظهر $4q+1$ رغم وجود 4 قنوات، سقط قانون $F_{r,\delta}=rq+\delta$.</p>
+<span class="tag warn">P1 — قابل للفحص</span>
+</div>
+
+<div class="pred">
+<b>التوقع 2 — انكسار الرنين مع $q^2$</b>
+<div class="eq">$$\Delta_E = 2\beta q^2, \qquad \Delta_O = \beta[6q^2+6q]$$</div>
+<p><b>الفحص:</b> قِس عدم تطابق الرنين $\Delta$ كدالة في $q$. يجب أن ينمو كـ $q^2$. <br><b>التكذيب:</b> إذا بقي الرنين كاملاً رغم $\beta \neq 0$، أو نما $\Delta$ خطياً لا تربيعياً، سقط اشتقاق التشتت.</p>
+<span class="tag warn">P2 — قابل للفحص</span>
+</div>
+
+<div class="pred">
+<b>التوقع 3 — انعدام الإشارة للزوجي في التداخل</b>
+<div class="eq">$$A(q)=A_0(1-(-1)^q) \implies A=0 \iff q \text{ زوجي}$$</div>
+<p><b>الفحص:</b> في مقياس ماخ-زيندر بفرق طور $\pi(q+1)$، قِس شدة الخرج. <br><b>التكذيب:</b> إذا ظهرت إشارة غير صفرية لـ $q$ زوجي فوق مستوى الضجيج، سقط اشتقاق الانتقاء.</p>
+<span class="tag warn">P3 — قابل للفحص</span>
+</div>
+
+<div class="pred">
+<b>التوقع 4 — غياب الحافة العكسية $4 \to 1$</b>
+<div class="eq">$$4 \to 1 \notin T, \quad \text{رغم أن } O^{-1}(4)=1 \text{ جبرياً}$$</div>
+<p><b>الفحص:</b> في أي تحقيق أمامي للشجرة، يجب ألا تُرصد انتقالات تعود إلى الجذر. <br><b>التكذيب:</b> إذا رُصدت حافة أمامية $4 \to 1$ كعملية توليد، سقط تعريف الإغلاق الأمامي.</p>
+<span class="tag warn">P4 — قابل للفحص</span>
+</div>
+
+<div class="pred">
+<b>التوقع 5 — السبين يحدد $b$</b>
+<div class="eq">$$b = 0 \iff S=0, \qquad b=1 \iff S=+1$$</div>
+<p><b>الفحص:</b> غيّر استقطاب السبين الداخل. إذا انقلب $S$، يجب أن تنقلب $b$. <br><b>التكذيب:</b> إذا بقيت $b=1$ رغم $S=0$، سقط اشتقاق $b$ من حفظ $J=L+S$.</p>
+<span class="tag warn">P5 — قابل للفحص</span>
+</div>
+
+<h3>لماذا لا توجد أرقام مختبرية هنا؟</h3>
+<p>لأن الاشتقاق بنيوي، لا مادي. لم نثبّت منصة: لا بلورة، لا ليف، لا تجويف. بدون منصة، أي رقم موجة مثل "1550 نانومتر" سيكون اختراعاً. التوقع الكامل يحتاج منصة واحدة نثبّتها، ثم نحوّل P1-P5 إلى أرقام.</p>
+<div class="box orange"><b>الخطوة التالية المطلوبة:</b> اختيار منصة واحدة — مثلاً تجويف بصري غير خطي — وتحويل P1-P5 إلى أرقام قابلة للقياس في تلك المنصة.</div>
+</section>
+
+<section>
+<h2>6. الخلاصة — ما هو مشتق، وما هو تعريف</h2>
+<table>
+<tr><th>البند</th><th>الحكم</th><th>التوقع المرتبط</th></tr>
+<tr><td>تعريف $T$</td><td><span class="tag">تعريف</span></td><td>P4</td></tr>
+<tr><td>التقليم عند 4</td><td><span class="tag ok">مشتق من التزايد</span></td><td>P4</td></tr>
+<tr><td>$(a_E,b_E)=(2,0)$</td><td><span class="tag ok">مشتق من حفظ $L$ في $\chi^{(2)}$</span></td><td>P1 + P5</td></tr>
+<tr><td>$(a_O,b_O)=(3,1)$</td><td><span class="tag ok">مشتق من حفظ $J=L+S$ في $\chi^{(3)}$</span></td><td>P1 + P5</td></tr>
+<tr><td>الانتقاء الفردي</td><td><span class="tag ok">مشتق من التداخل</span></td><td>P3</td></tr>
+<tr><td>$\Pi_4$</td><td><span class="tag">وصف، لا سبب</span></td><td>—</td></tr>
+<tr><td>شرط الرنين</td><td><span class="tag ok">مشتق من التشتت: $\beta=0$</span></td><td>P2</td></tr>
+</table>
+<div class="box">$$\boxed{T = \text{إغلاق أمامي لـ } F_{r,\delta}(q)=rq+\delta \text{ من } 1}$$</div>
+<div class="box">$$\boxed{E=F_{2,0},\quad O=F_{3,1}}$$</div>
+<div class="box">$$\boxed{4\to 1 \notin T \text{ لأن } T \text{ أمامي فقط}}$$</div>
+<p><b>هذا اشتقاق كامل. قابل للتحدي. قابل للتكذيب.</b></p>
+</section>
+
+</main>
+<footer>
+  jst-phy-insta.html • JST-110 • v2 • 🇾🇪 • احفظ هذا النص باسم <b>jst-phy-insta.html</b> وافتحه في المتصفح.
+</footer>
+</body>
+</html>
