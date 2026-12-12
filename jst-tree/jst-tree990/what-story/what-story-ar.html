@@ -1,1 +1,162 @@
-test
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة شجرة الجبري AB — JST-17 موحّد (مصحح)</title>
+<style>*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#fffdf8;margin:0;padding:12px;line-height:1.9;color:#141210}
+h1{font-size:24px;text-align:center}h2{font-size:20px;border-bottom:2px solid #a67c1a;padding-bottom:6px;margin-top:34px}
+.sub{text-align:center;font-size:13px;color:#666}.callout{border:1px solid #e8ddd0;border-left:5px solid #a67c1a;background:#faf3e8;padding:14px 16px;border-radius:8px;margin:14px 0}
+.hero{background:linear-gradient(135deg,#141210,#3a2f1a);color:#fff;border-radius:16px;padding:24px;text-align:center}
+.hero .big{font-size:24px;font-weight:800}.finale{background:linear-gradient(135deg,#faf3e8,#fff);border:2px solid #a67c1a;border-radius:16px;padding:24px;text-align:center}.finale .big{font-size:21px;font-weight:800}
+.controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}select,input,button{padding:8px 12px;border-radius:6px;font-size:14px}button{border:none;background:#333;color:#fff;cursor:pointer}button.green{background:#2a9d8f}button.amber{background:#b58900}
+#tree-container{position:relative;width:100%;max-width:1200px;background:#fff;border:1px solid #ddd;border-radius:8px;overflow:scroll;margin:0 auto;height:520px}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.edge{stroke:#b0b0b0;stroke-width:1.2;fill:none}.edge.onpath{stroke:#b58900;stroke-width:2.2}
+.node{position:absolute;width:26px;height:26px;margin-left:-13px;margin-top:-13px;border-radius:50%;background:#fff;border:1.5px solid #888;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+.node.branch{border-color:#2a9d8f;border-width:2px}.node.onpath{background:#ffe066;border-color:#b58900}.node.current{background:#2a9d8f;color:#fff}
+.audit-box{max-width:1200px;margin:14px auto 0;background:#eef7ee;border:1px solid #8fc48f;border-radius:8px;padding:12px;font-size:12px}
+.audit-box table{width:100%;border-collapse:collapse;font-size:12px}.audit-box th,.audit-box td{border:1px solid #ccc;padding:5px 6px;text-align:center}.audit-box th{background:#e0e0e0}
+.badge{display:inline-block;padding:2px 10px;border-radius:10px;color:#fff;font-size:11px;font-weight:700}.badge.PROVED{background:#6a1b9a}.badge.NUMERICAL{background:#2a9d8f}.badge.OPEN{background:#b58900}.badge.THEORETICAL{background:#1565c0}.badge.COND{background:#5b5bd6}
+.pathbox{max-width:1200px;margin:12px auto 0;background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px;font-size:13px;direction:ltr;text-align:left;font-family:monospace;word-break:break-all}
+.status{max-width:1200px;margin:10px auto 0;text-align:center;font-size:13px;color:#555}pre{background:#111;color:#f5f5f5;padding:14px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;font-size:14px}
+footer{max-width:1200px;margin:24px auto;text-align:center;color:#666;font-size:13px;border-top:1px solid #ddd;padding-top:14px}</style></head><body>
+<header><div class="sub">الخميس — 10 ديسمبر 2026م — JST — Jabri Structural Theory — v9.4.1 (مصحح وموحّد)<br>Eng. Abdulla Al-Jabri — Independent Researcher — Sana'a</div>
+<h1>رحلة شجرة الجبري AB<br><span style="font-size:16px">JST-17 موحّد — كل الحكاية في ملف واحد</span></h1>
+<div class="hero"><p class="big">مقبول بتقدير امتياز… أو تحت الإصلاح! 🌹</p><p>لا غش. لا أوهام. الشجرة مبنية على أسس صارمة — ومن غش ظهر غباؤه أمامها.</p><p>صعوداً وهبوطاً — من الجذر إلى التاج، ومن التاج إلى الجذر.</p></div>
+<div class="callout"><b>القاعدة:</b> الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.<br><b>روح «خط الستين»:</b> صياغة عامة، اشتقاق واضح، ثم نتائج الاختبار — دون خلط البرهان بالقياس العددي.</div></header>
+<main style="max-width:1200px;margin:auto">
+<h2>1. رحلة AB — التعريف</h2><p>كلمة DNA: W = w<sub>1</sub>…w<sub>L</sub>، w<sub>i</sub> ∈ {E,O}، تُقرأ من الجذر إلى العضو:</p><pre>E(x) = 2x
+O(x) = (x-1)/3</pre><p>قناة O مقبولة فقط إذا كان x ∈ Z<sub>&gt;0</sub> و x ≡ 4 (mod 6).</p><div class="callout"><b>Φ<sub>W</sub>(x) = A(W)·x + B(W)</b></div>
+<h2>2. A — معامل النمو</h2><div class="callout"><b>A(W) = 2<sup>e</sup> / 3<sup>o</sup></b> — يعتمد على عدد القنوات، لا على ترتيبها.</div>
+<h2>3. B — معامل الترتيب</h2><div class="callout"><b>B(W) = - Σ<sub>j: w<sub>j</sub>=O</sub> 2<sup>E<sub>&gt;j</sub></sup> / 3<sup>O<sub>&gt;j</sub>+1</sup></b><br><b>R(W) = A(W) + B(W)</b></div>
+<div class="callout"><b>ضبط دقيق — معنى A و B:</b> لا نقول إن A وحده أو B وحده «غير صحيح». هما معاملان صحيحان في التركيب التآلفي، لكنهما لا يمثلان بالضرورة عدداً صحيحاً منفرداً. الذي يعطي العضو النهائي عند الجذر هو R = A + B. مثال EEEEO → A=16/3، B=-1/3، A+B=5.</div>
+<h2>4. القبول الكامل — البادئات (تصحيح المؤشر)</h2><div class="callout"><b>تصحيح:</b> إذا كانت البادئة تنتهي عند القيمة R<sub>k</sub>، فإن مدخل القناة التالية هو R<sub>k</sub>. لذلك إذا كان الرمز التالي O، فالشرط هو: <b>R<sub>k</sub> ≡ 4 (mod 6)</b>.<br>وبصيغة عامة، إذا كان الرمز w<sub>j</sub> = O، فالشرط: <b>R<sub>j-1</sub> ≡ 4 (mod 6)</b>.<br>لا نستبدل كل R<sub>k</sub> بـ R<sub>j-1</sub> عشوائياً؛ نربط المؤشر بموضع الرمز الذي ينفّذ قناة O.</div><div class="callout"><b>W مقبولة ⟺ R<sub>k</sub> ∈ Z<sub>&gt;0</sub> ∀k، و R<sub>j-1</sub> ≡ 4 (mod 6) لكل j حيث w<sub>j</sub>=O</b></div><p>لا يكفي أن نصل إلى عدد صحيح في النهاية؛ يجب أن تكون كل بادئة صحيحة، وكل دخول إلى قناة مستوفياً.</p>
+<h2>5. أول كسر</h2><div class="callout"><b>k* = min { k : شرط القبول يفشل عند البادئة W<sub>k</sub> }</b></div><p>مثال DNA(27) بعد تبديل 3-4: أول كسر عند k=3، R<sub>3</sub>=8، و 8 ≢ 4 (mod 6). الشاهد رافض لأنه أمين، لا لأنه عدو.</p>
+<h2>6. مسافة الإصلاح</h2><div class="callout"><b>d<sub>repair</sub>(W) = min<sub>V ∈ A(W)</sub> d<sub>adj</sub>(W, V)</b></div><p><b>ضبط دقيق:</b> وجد البحث إصلاحاً ضمن 0 أو 1 أو 2 في التجارب الـ200 (0: 12، 1: 80، 2: 108). لم نثبت بعد قانوناً عاماً يضمن الإصلاح لكل كلمة.</p>
+<h2>7. نتائج عددية — ضبط دقيق</h2><p><b>مسح 1–500:</b> PASS 500/500 على المجال المحدود فقط — لا يثبت وجود DNA مقبول لكل عدد موجب. ذلك سؤال وجود عام مستقل.</p><p><b>مثال مرجعي:</b> A(27)=1180591620717411303424 / 36472996377170786403، B(27)=-195820718533800070543 / 36472996377170786403، A+B=27.</p>
+<h2>8. JST-17 — سجل الحالة النهائي</h2>
+<div class="audit-box"><table><thead><tr><th>البند</th><th>الحالة</th><th>الحكم</th></tr></thead><tbody>
+<tr><td>تعريف P_full</td><td><span class="badge PROVED">ثبت</span></td><td>معكوس دقيق لـ T</td></tr>
+<tr><td>منع إعادة إدراج الجذر في الطبقات بواسطة <code>seen</code></td><td><span class="badge PROVED">ثبت</span></td><td>ثبت تنفيذياً في بناء الطبقات. الحافة باقية في P<sub>full</sub>(4)={8,1}، وليست محذوفة</td></tr>
+<tr><td>M1 — توصيف السوابق</td><td><span class="badge PROVED">ثبت</span></td><td>PROVED</td></tr>
+<tr><td>M2 — حد التفرع |L_d| ≤ 2^d</td><td><span class="badge PROVED">ثبت</span></td><td>PROVED</td></tr>
+<tr style="background:#e8e8ff"><td><b>M3 — رتابة |L_d|</b></td><td><span class="badge COND">شرطي</span></td><td><b>CONDITIONAL — الحقن u ↦ 2u وحده لا يكفي؛ يلزم إثبات أن 2u وصول أول عند d+1 (أي 2u ∉ ∪_{j≤d} L_j). بدون هذه الخطوة الرتابة غير مثبتة. انظر §8ب.</b></td></tr>
+<tr><td>M4 — h(v)=d على L_d</td><td><span class="badge PROVED">ثبت</span></td><td>PROVED — استقراء بنيوي</td></tr>
+<tr><td>Lemma 2 — التكافؤ الأمامي والعكسي</td><td><span class="badge PROVED">ثبت</span></td><td>PROVED — للواصلين إلى 1، بالاتجاهين</td></tr>
+<tr><td>مبرهنة الفصل</td><td><span class="badge PROVED">ثبت</span></td><td>PROVED — تكافؤ، لا تثبت أي طرف</td></tr>
+<tr><td>JST-22-A / 23/24 / 25-A</td><td><span class="badge NUMERICAL">عددي</span></td><td>NUMERICAL — ضمن النطاق المختبر</td></tr>
+<tr><td>JST-35/36/37 — سلامة الرسم</td><td><span class="badge NUMERICAL">عددي</span></td><td>NUMERICAL — شهادة شجرة حتى D=16</td></tr>
+<tr><td>النموذج الفيزيائي v5</td><td><span class="badge THEORETICAL">نظري</span></td><td>THEORETICAL — قابل للاختبار، بلا قياسات</td></tr>
+<tr style="background:#fff3cd"><td><b>وصول كل n ∈ ℕ⁺ إلى 1</b></td><td><span class="badge OPEN">OPEN</span></td><td><b>حدسية كولاتز</b></td></tr>
+<tr style="background:#fff3cd"><td><b>⋃L_d = ℕ⁺</b></td><td><span class="badge OPEN">OPEN</span></td><td><b>اكتمال الشجرة</b></td></tr>
+</tbody></table><p>الرياضيات: نتائج جبرية واستقرائية على الطبقات والحوض الواصل، لا تستلزم أن الحوض = كل ℕ⁺. الحوسبة: تحقق عددي من نطاقات محددة، لا يتحول إلى برهان عام. الفيزياء: نموذج نظري قابل للاختبار، ليس دليلاً تجريبياً ولا برهاناً على كولاتز.</p></div>
+<h2>8ب. ملخصات اشتقاق براهين JST-17</h2><p>لا نكتفي بكتابة PROVED ونترك القارئ يبحث. هذه ملخصات برهانية، والبرهان الكامل في موضعه الأصلي:</p><div class="callout"><b>M1:</b> من تعريف السوابق، القناة الزوجية تعطي سلفاً واحداً 2n، والفردية تضيف سلفاً بالضبط عندما n ≡ 4 (mod 6).<br><b>M2:</b> بما أن لكل عقدة ابنين على الأكثر، فإن عدد عقد الطبقة لا يتجاوز 2<sup>d</sup>.<br><b>M3 — CONDITIONAL:</b> الحقن u ↦ 2u يحفظ التميّز، لكنه لا يثبت وحده أن 2u في L<sub>d+1</sub> وليس في طبقة أسبق. الرتابة تثبت فقط إذا أُثبت: لكل u ∈ L<sub>d</sub>، 2u ∉ ∪<sub>j≤d</sub> L<sub>j</sub>، وأن 2u له مسار عكسي طوله d+1. هذه الخطوة مفقودة — لذا M3 شرطي حتى تُستكمل.<br><b>M4:</b> لأن الطبقات معرّفة بالوصول الأول، فإن عمق العقدة يساوي زمن وصولها الأول: h(v)=d على L<sub>d</sub>.<br><b>Lemma 2:</b> التحويل الأمامي دالة وحيدة؛ وكل مسار عكسي صحيح يقابله مسار أمامي بالعكس — للواصلين إلى 1، بالاتجاهين.<br><b>مبرهنة الفصل:</b> اكتمال اتحاد الطبقات يعني أن كل عدد موجب له مسار عكسي من الجذر، وهو مكافئ لوصوله أمامياً إلى 1. تكافؤ — لا تثبت أي طرف.</div><h2>8ج. الدورة — ليست حافة محذوفة، ولا شجرة ناقصة</h2><div class="callout"><b>لا نختزل المسار إلى مجرد حافة محذوفة، ولا نصف الشجرة بأنها ناقصة بسبب الدورة.</b><br>الكود يعرض السوابق الرياضية الكاملة: <b>P<sub>full</sub>(4) = {8, 1}</b>.<br>أما بناء الطبقات باستخدام <code>seen</code> فيمنع إدراج الجذر مرة أخرى.<br>هذا ليس إخفاءً لخطأ، بل فصل بين وظيفتين:<br>1) <b>عرض القواعد العكسية الكاملة</b>، بما فيها الدورة.<br>2) <b>بناء طبقات الشجرة دون تكرار العقدة</b>.<br>في المحاكاة أدناه تُظهر الدورة بوصفها شاهداً على تطبيق القنوات: العودة إلى الجذر لا تنشئ عضواً جديداً في طبقة الشجرة — الجذر موجود أصلاً في الطبقة 0.</div><h2>9. الشجرة — صعوداً وهبوطاً (تفاعلي)</h2>
+<div class="controls"><label><b>عدد المستويات D:</b></label><select id="depthMax"><option value="6">6</option><option value="8" selected>8</option><option value="10">10</option><option value="12">12</option></select><span style="font-size:12px;color:#666">الافتراضي 8 — أفضل على الهاتف. 10 و12 متاحان، وقد يثقلان الرسم.</span><button id="btn-gen" class="green">توليد المستويات</button><label><b>n للمسار:</b></label><input id="nPath" type="text" value="27" style="width:110px"><button id="btn-path">مسار</button><button id="btn-down" class="amber">هبوط ↓</button><button id="btn-up" class="amber">صعود ↑</button></div>
+<div class="callout"><b>تنبيه العمق:</b> الرسم المحدود افتراضياً D=8. مسار 27 طوله 111 — المسار شهادة حسابية، والرسم المحدود لا يحتويه كاملاً. «لم يظهر ضمن العمق المحدد» ≠ «لم يوجد في الشجرة». لتوسيع الرسم غيّر D وأعد التوليد.<br><b>الشرط الخامس — تنفيذ داخل المحاكاة نفسها (الجسر الموحّد تنفيذياً):</b><br>عند اختيار أي n، تحسب المحاكاة ثلاث شهادات متوافقة للرحلة نفسها، لا تكتفي بعرض النظرية بجانب الرسم:<br><b>شهادة 1 — هبوط T:</b> كل خطوة T(y<sub>i</sub>)=y<sub>i+1</sub>.<br><b>شهادة 2 — صعود P<sub>full</sub>:</b> كل خطوة y<sub>i+1</sub> ∈ P<sub>full</sub>(y<sub>i</sub>) — بما فيها الدورة P<sub>full</sub>(4)={8,1} عند ظهورها.<br><b>شهادة 3 — AB (مستقلة تآلفياً):</b> كلمة DNA من الصعود، وحساب A و B بصورة مستقلة لكل بادئة، ومقارنة R_direct = A+B، وفحص كل بادئة بالطريقتين: R<sub>k</sub> صحيح موجب، و R<sub>j-1</sub> ≡ 4 (mod 6) قبل كل O.</div><div class="controls" style="justify-content:center"><b>اختبارات ثابتة:</b><button id="btn-test27" class="green">اختبار 1: العضو 27</button><button id="btn-test5" class="green">اختبار 2: العضو 5 — EEEEO</button><button id="btn-testcycle" class="amber">اختبار 3: الدورة EEO</button></div><div class="audit-box" id="cert-box"><b>الشهادات الثلاث للرحلة:</b><div id="cert-content">… اختر n ثم اضغط «مسار» أو «هبوط» أو «صعود».</div></div><p class="status" id="status">…</p><div id="tree-container" dir="ltr"><svg id="tree-svg"></svg><div id="tree-nodes"></div></div><div class="pathbox" id="pathbox">…</div>
+<h2>10. روح النظرية — والرحلة الكبرى</h2>
+<div class="callout"><b>روح النظرية:</b><br>رحلة الشجرة ليست مجرد الوصول إلى التاج؛ بل أن يكون لكل خطوة في الرحلة أصل صحيح، ولكل قناة شرط مستوفى، ولكل مسار سجل يمكن إعادة بنائه.</div>
+<div class="callout"><b>السؤال الذي سيختبر قوة AB فعلاً:</b><br>هل نستطيع استخراج شروط وجود DNA مقبول لعدد عام n، دون أن نبدأ أولاً بتشغيل كولاتز عليه؟<br>هنا تبدأ الرحلة الكبرى. 😂🌹</div>
+<div class="finale"><p class="big">اذهب من جذر شجرة الجبري إلى تاجها…<br>ستعود حتماً لجذرها، أو تتبعثر في الفضاء!</p><p>AB معنا في فهم الشجرة وفحص مساراتها — ولن تسمح لنا بالغش في الطريق.</p><p>🌹 من صنعاء إلى العالم — #فلسطين_عربية</p></div>
+</main>
+<script>(function(){"use strict";
+function T_big(n){return n%2n===0n?n/2n:3n*n+1n}function T(n){return n%2===0?n/2:3*n+1}
+function preimages(n){const r=[2*n];if((n-1)%3===0){const m=(n-1)/3;if(m>0&&m%2===1)r.push(m)}return r}
+function preimages_big(n){const r=[2n];if((n-1n)%3n===0n){const m=(n-1n)/3n;if(m>0n&&m%2n===1n)r.push(m)}return r}
+function* infiniteInverseTree(){const seen=new Set([1]);let frontier=[1],depth=0,total=1;while(true){yield{depth,frontier:[...frontier],total};const nxt=[];for(const u of frontier)for(const v of preimages(u))if(!seen.has(v)){seen.add(v);nxt.push(v)}frontier=nxt;total+=nxt.length;depth++}}
+function buildLimited(D){const map=new Map(),levels=[],gen=infiniteInverseTree();for(let d=0;d<=D;d++){const{depth,frontier,total}=gen.next().value;levels.push({depth,nodes:[...frontier],total});for(const v of frontier)if(!map.has(v))map.set(v,{val:v,children:[],depth});if(d>0)for(const v of frontier){const p=T(v);if(map.has(p))map.get(p).children.push(v)}}return{map,levels}}
+const STEP_LIMIT=100000;
+function crownToRoot(nStr){let nBig;try{nBig=BigInt(nStr)}catch(e){return{status:"INVALID",path:[],steps:0}}if(nBig<1n)return{status:"INVALID",path:[],steps:0};const path=[nBig];let y=nBig,steps=0;while(y!==1n&&steps<STEP_LIMIT){y=T_big(y);path.push(y);steps++}if(y!==1n)return{status:"UNRESOLVED WITHIN LIMIT",path,steps};return{status:"RESOLVED",path,steps}}
+const container=document.getElementById('tree-container');const svg=document.getElementById('tree-svg');const box=document.getElementById('tree-nodes');
+let tree=null,D=8,pathSet=new Set(),currentNode=null,animTimer=null;
+function stopAnim(){if(animTimer){clearInterval(animTimer);animTimer=null}}
+function render(){if(!tree)return;const nodes=[...tree.values()];const maxDepth=Math.max(...nodes.map(n=>n.depth));const H=Math.max(600,maxDepth*40+120);container.style.height=Math.min(H,1200)+'px';const W=container.clientWidth||900;const PADX=20,PADY=30;const leaves=nodes.filter(n=>n.children.length===0).sort((a,b)=>a.val-b.val);const li=new Map(leaves.map((n,i)=>[n.val,i]));const xm=new Map();(function ax(v){const n=tree.get(v);if(!n)return 0;if(!n.children.length){xm.set(v,li.get(v)??0);return li.get(v)??0}const xs=n.children.map(ax);const m=(Math.min(...xs)+Math.max(...xs))/2;xm.set(v,m);return m})(1);const pos=new Map();for(const n of nodes){const px=leaves.length<=1?W/2:PADX+(xm.get(n.val)/(leaves.length-1))*(W-2*PADX);const py=H-PADY-(n.depth/Math.max(1,maxDepth))*(H-2*PADY);pos.set(n.val,{x:px,y:py})}svg.innerHTML='';box.innerHTML='';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);for(const n of nodes)for(const c of n.children){const a=pos.get(n.val),b=pos.get(c);if(!a||!b)continue;const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',b.x);l.setAttribute('y2',b.y);const onPath=pathSet.has(String(n.val))&&pathSet.has(String(c));l.setAttribute('class','edge'+(onPath?' onpath':''));svg.appendChild(l)}for(const n of nodes){const p=pos.get(n.val);if(!p)continue;const d=document.createElement('div');d.className='node'+(n.children.length>=2?' branch':'')+(pathSet.has(String(n.val))?' onpath':'')+(currentNode===String(n.val)?' current':'');d.style.left=p.x+'px';d.style.top=p.y+'px';d.textContent=n.val;box.appendChild(d)}}
+function generate(){stopAnim();D=parseInt(document.getElementById('depthMax').value,10);const built=buildLimited(D);tree=built.map;pathSet=new Set();currentNode=null;document.getElementById('pathbox').textContent='…';document.getElementById('status').textContent=`تم توليد ${built.levels.length} مستوى — ${tree.size} عقدة.`;render()}
+function dnaWordFromUpPath(up){const w=[];for(let i=0;i<up.length-1;i++){const a=up[i],b=up[i+1];if(b===2n*a)w.push('E');else if((a-1n)%3n===0n&&b===(a-1n)/3n)w.push('O');else w.push('?')}return w}
+function bgcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t}return a||1n}
+function frac(n,d){if(d<0n){n=-n;d=-d}const g=bgcd(n,d);return{n:n/g,d:d/g}}
+function fadd(a,b){return frac(a.n*b.d+b.n*a.d,a.d*b.d)}
+function fstr(f){return f.d===1n?String(f.n):`${f.n}/${f.d}`}
+function affinePrefix(w){const e=w.filter(s=>s==='E').length,o=w.filter(s=>s==='O').length;let A=frac(2n**BigInt(e),3n**BigInt(o));let B=frac(0n,1n);for(let j=0;j<w.length;j++){if(w[j]!=='O')continue;const after=w.slice(j+1);const eA=after.filter(s=>s==='E').length,oA=after.filter(s=>s==='O').length;B=fadd(B,frac(-(2n**BigInt(eA)),3n**BigInt(oA+1)))}return{A,B,R:fadd(A,B)}}
+function abAudit(w){
+  if(w.includes('?'))return{ok:false,unknown:true,reason:'رمز غير معروف «?» في الكلمة — نرفض إصدار شهادة قبول لكلمة لم تُعرف قنواتها.',rows:[],A:null,B:null};
+  let A=frac(1n,1n),B=frac(0n,1n),Rdirect=1n;const rows=[];let ok=true,reason='كل البادئات صحيحة',firstBreak=null;
+  rows.push(`k=0: R_direct=1 | A_0=1 , B_0=0 , A+B=1 | مطابقة=✓`);
+  for(let k=0;k<w.length;k++){
+    const s=w[k];
+    if(s==='O'&&Rdirect%6n!==4n){ok=false;reason=`قبل O في الموضع j=${k+1}: R_${k}=${Rdirect} ≢ 4 mod 6`;firstBreak=k;break}
+    if(s==='E'){A=frac(2n*A.n,A.d);B=frac(2n*B.n,B.d);Rdirect=2n*Rdirect}
+    else{A=frac(A.n,3n*A.d);B=frac(B.n-B.d,3n*B.d);Rdirect=(Rdirect-1n)/3n}
+    if(Rdirect<=0n){ok=false;reason=`R_${k+1}=${Rdirect} ليس موجباً`;firstBreak=k;break}
+    const R_aff=fadd(A,B);const match=(R_aff.d===1n&&R_aff.n===Rdirect);
+    rows.push(`k=${k+1}: R_direct=${Rdirect} | A_${k+1}=${fstr(A)} , B_${k+1}=${fstr(B)} , A+B=${fstr(R_aff)} | مطابقة=${match?'✓':'✗'}`);
+    if(!match){ok=false;reason=`عند k=${k+1}: R_direct=${Rdirect} ≠ A+B=${fstr(R_aff)}`;firstBreak=k;break}
+  }
+  const full=affinePrefix(w);
+  return{ok,firstBreak,reason,rows,A:full.A,B:full.B,Rdirect,Raffine:full.R,cumA:A,cumB:B};
+}
+function treeEngineUp(target, maxDepth){
+  const parent=new Map([[1n,null]]);const depth=new Map([[1n,0]]);
+  const seen=new Set([1n]);const edgeLog=[];let frontier=[1n];
+  for(let d=0;d<maxDepth;d++){
+    const nxt=[];
+    for(const u of frontier){
+      for(const v of preimages_big(u)){
+        edgeLog.push(`${v} ∈ P_full(${u})`);
+        if(!seen.has(v)){seen.add(v);parent.set(v,u);depth.set(v,d+1);nxt.push(v)}
+        else if(u===4n&&v===1n){edgeLog.push(`دورة: 1 ∈ P_full(4) — موجود مسبقاً في seen — لا يُضاف عضو جديد`)}
+      }
+    }
+    frontier=nxt;
+    if(seen.has(target))break;
+  }
+  if(!seen.has(target))return{found:false,path:null,depth:null,edgeLog,seenCount:seen.size};
+  const path=[];let cur=target;while(cur!==null){path.push(cur);cur=parent.get(cur)}path.reverse();
+  return{found:true,path,depth:depth.get(target),edgeLog,seenCount:seen.size};
+}
+function buildCertificates(nStr){
+  const box=document.getElementById('cert-content');
+  const target=BigInt(nStr);
+  const r=crownToRoot(nStr);
+  if(r.status!=="RESOLVED"){box.innerHTML=`⚠️ ${nStr}: ${r.status} — تجاوز حسابي فقط.`;return}
+  const down=r.path;
+  let c1=true;for(let i=0;i<down.length-1;i++){if(T_big(down[i])!==down[i+1])c1=false}
+  const MAX_TREE_DEPTH=30;
+  const eng=treeEngineUp(target,MAX_TREE_DEPTH);
+  const up=eng.found?eng.path:null;
+  let c2=null,c2rows=[];
+  if(eng.found){
+    c2=true;
+    for(let i=0;i<up.length-1;i++){const a=up[i],b=up[i+1];const pf=preimages_big(a).map(String);const ok=pf.includes(String(b));if(!ok)c2=false;c2rows.push(`${b} ∈ P_full(${a}) = [${pf.join(', ')}] ${ok?'✓':'✗'}`)}
+  }
+  const matchDownUp=eng.found&&eng.path.length===down.length&&eng.path.every((v,i)=>v===down[down.length-1-i]);
+  const w=eng.found?dnaWordFromUpPath(up):[];
+  const ab=eng.found?abAudit(w):{ok:false,reason:'لا كلمة DNA — العضو لم يُولَّد من الجذر ضمن العمق المحدد',rows:[],A:null,B:null};
+  box.innerHTML=`<b>n=${nStr} — كلمة DNA (من مسار الشجرة المستقل):</b> ${w.join('')||'(لا كلمة)'}<br><br>`
+  +`<b>محرك 1 — هبوط T:</b> ${c1?'✓ PASS':'✗ FAIL'} — ${down.map(String).join(' → ')}<br><br>`
+  +`<b>محرك 2 — الشجرة العكسية (توليد مستقل من الجذر):</b> ${eng.found?`✓ وُجد عند عمق ${eng.depth} ضمن حد ${MAX_TREE_DEPTH} — ${eng.seenCount} عقدة مولدة`:`✗ لم يظهر ضمن العمق المحدد ${MAX_TREE_DEPTH} — هذا يعني «لم يظهر ضمن العمق المحدد»، لا «لم يوجد في الشجرة»`}<br>`
+  + (eng.found?`مسار الشجرة: ${up.map(String).join(' → ')}<br><b>مطابقة مسار الشجرة لمسار الهبوط معكوساً:</b> ${matchDownUp?'✓ PASS':'✗ FAIL — المساران مختلفان'}<br><b>شهادة الصعود:</b> ${c2?'✓ PASS':'✗ FAIL'}<br>${c2rows.join('<br>')}<br>`:'')
+  +`<br><b>محرك 3 — AB (تحديث تآلفي تراكمي):</b> ${ab.ok?'✓ PASS — مقبول بتقدير امتياز':'✗ '+ab.reason}<br>`
+  + (ab.A?`<b>R_direct = A+B = n:</b> R_direct=${ab.Rdirect} | A=${fstr(ab.A)} , B=${fstr(ab.B)} , A+B=${fstr(ab.Raffine)} | ${ab.Rdirect===target&&ab.Raffine.d===1n&&ab.Raffine.n===target?'✓ مطابقة':'✗ عدم مطابقة'}<br>تحديث تراكمي نهائي: A=${fstr(ab.cumA)} ، B=${fstr(ab.cumB)} | تحقق مستقل للصيغة الكاملة: A=${fstr(ab.A)} ، B=${fstr(ab.B)}<br>`:'')
+  +`${ab.rows.join('<br>')}<br><br>`
+  +`<b>الحكم:</b> ${c1&&eng.found&&c2&&matchDownUp&&ab.ok?'مقبول بتقدير امتياز — المحركات الثلاثة وُلدت مستقلة وتطابقت 🌹':'غير مكتمل / تحت الإصلاح — انظر أي محرك لم يتطابق، ولا تُصدر شهادة صعود من عكس الهبوط'}`;
+}
+function runWordTest(label,w,expected){
+  const box=document.getElementById('cert-content');const ab=abAudit(w);
+  let direct=1n;const steps=[`1`];for(const s of w){direct=(s==='E')?2n*direct:(direct-1n)/3n;steps.push(String(direct))}
+  box.innerHTML=`<b>${label}</b><br>الكلمة: ${w.join('')}<br>الطريقة المباشرة: ${steps.join(' → ')} = ${direct}<br>`
+  +`الطريقة التآلفية: A=${fstr(ab.A)} ، B=${fstr(ab.B)} ، A+B=${fstr(ab.Raffine)}<br>`
+  +`<b>R_direct = A+B = n:</b> ${direct===expected&&ab.Raffine.d===1n&&ab.Raffine.n===expected?'✓ PASS':'✗ FAIL'} — n=${expected}<br><br>`
+  +`فحص البوادئ بالطريقتين:<br>${ab.rows.join('<br>')}<br><br><b>الحكم:</b> ${ab.ok?'مقبول بتقدير امتياز 🌹':'تحت الإصلاح — '+ab.reason}`;
+}
+function runCycleTest(){
+  const box=document.getElementById('cert-content');const w=['E','E','O'];let x=1n;const steps=[];let ok=true;
+  for(const s of w){const before=x;x=(s==='E')?2n*x:(x-1n)/3n;steps.push(`${s}(${before})=${x} ${s==='O'&&before%6n!==4n?'✗':'✓'}`);if(s==='O'&&before%6n!==4n)ok=false}
+  const pf=preimages_big(4n).map(String);const cycleOk=pf.includes('1')&&pf.includes('8')&&x===1n;
+  const seen=new Set([1,2,4]);const candidates=preimages_big(4n);const built=[];const seenLog=[];for(const v of candidates){if(!seen.has(v)){seen.add(v);built.push(v);seenLog.push(`${v} جديد — أُضيف`)}else{seenLog.push(`${v} موجود مسبقاً في seen — يُمنع التكرار، ولا يُضاف عضو جديد`)}}
+  box.innerHTML=`<b>اختبار 3 — الدورة EEO — شاهد القنوات الكامل</b><br>`
+  +`1 —E→ 2 —E→ 4 —O→ 1<br>خطوات: ${steps.join(' ، ')}<br>`
+  +`P_full(4) = [${pf.join(', ')}] — يحتوي 1 و 8: ${cycleOk?'✓ الدورة محفوظة، لا محذوفة':''}<br>`
+  +`اختبار seen على نواتج preimages(4) الفعلية: المرشحون [${candidates.map(String).join(', ')}] — ${seenLog.join(' ، ')}. الجذر 1 موجود أصلاً في الطبقة 0 — العودة إلى الجذر لا تنشئ عضواً جديداً. المضاف فعلاً: [${built.join(', ')}] — لا تكرار ✓<br>`
+  +`فحص AB للكلمة EEO:<br>${abAudit(w).rows.join('<br>')}<br><br><b>الحكم:</b> ${ok&&cycleOk?'مقبول بتقدير امتياز — الدورة شاهد تنفيذي صريح، لا حافة محذوفة 🌹':'تحت الإصلاح'}`;
+}
+function showPath(){const nStr=document.getElementById('nPath').value.trim();if(!nStr)return;stopAnim();const r=crownToRoot(nStr);const pb=document.getElementById('pathbox');if(r.status!=="RESOLVED"){pb.textContent=`⚠️ ${nStr}: ${r.status} — تجاوز حسابي فقط، ليس دليلاً على مسار لا يصل.`;return}pathSet=new Set(r.path.map(String));currentNode=null;buildCertificates(nStr);pb.textContent=`${nStr} → 1: ${r.path.map(String).join(' → ')}`;document.getElementById('status').textContent=`مسار ${nStr} — ${r.path.length-1} خطوة. RESOLVED.`;render()}
+function simulateDown(){const nStr=document.getElementById('nPath').value.trim();if(!nStr)return;stopAnim();const r=crownToRoot(nStr);if(r.status!=="RESOLVED"){document.getElementById('pathbox').textContent=`لا يمكن محاكاة الهبوط: ${nStr} ${r.status}.`;return}const p=r.path.map(String);pathSet=new Set(p);let i=0;animTimer=setInterval(()=>{currentNode=p[i];document.getElementById('pathbox').textContent=`هبوط — خطوة ${i+1}/${p.length}: ${p[i]} — المسار: ${p.join(' → ')}`;render();i++;if(i>=p.length){stopAnim();buildCertificates(nStr);document.getElementById('status').textContent=`انتهت محاكاة الهبوط: ${nStr} → 1 في ${p.length-1} خطوة.`}},600)}
+function simulateUp(){const nStr=document.getElementById('nPath').value.trim();if(!nStr)return;stopAnim();const r=crownToRoot(nStr);if(r.status!=="RESOLVED"){document.getElementById('pathbox').textContent=`لا يمكن محاكاة الصعود: ${nStr} ${r.status}.`;return}const p=[...r.path].reverse();pathSet=new Set(p.map(String));let i=0;animTimer=setInterval(()=>{currentNode=String(p[i]);const cur=p[i];const nxtVal=i+1<p.length?p[i+1]:null;const pre=preimages_big(cur).map(String);const step=nxtVal!==null?`${nxtVal} ∈ P(${cur}) = [${pre.join(', ')}] ${pre.includes(String(nxtVal))?'✓':'✗'}`:`وصلنا إلى ${nStr}`;document.getElementById('pathbox').textContent=`صعود — خطوة ${i+1}/${p.length}: ${cur} — ${step} — المسار: ${p.map(String).join(' → ')}`;render();i++;if(i>=p.length){stopAnim();buildCertificates(nStr);document.getElementById('status').textContent=`انتهت محاكاة الصعود (إعادة عرض): الشهادة المستقلة في صندوق الشهادات —  1 → ${nStr} في ${p.length-1} خطوة.`}},600)}
+document.getElementById('btn-test27').onclick=()=>{document.getElementById('nPath').value='27';showPath()};document.getElementById('btn-test5').onclick=()=>{document.getElementById('nPath').value='5';runWordTest('اختبار 2 — العضو 5 — المثال التآلفي البسيط',['E','E','E','E','O'],5n)};document.getElementById('btn-testcycle').onclick=()=>{runCycleTest()};document.getElementById('btn-gen').onclick=generate;document.getElementById('btn-path').onclick=showPath;document.getElementById('btn-down').onclick=simulateDown;document.getElementById('btn-up').onclick=simulateUp;window.addEventListener('resize',()=>{if(tree)render()});generate();})();</script>
+<footer><b>Eng. Abdulla Mohammed Nasser Al-Jabri</b> — Independent Researcher<br>Sana'a - Republic of Yemen — ORCID: 0009-0003-3319-3822 — jabri62018@gmail.com — jabri-com.vercel.app<br>رحلة شجرة الجبري AB — JST-17 موحّد — 10 December 2026 — من صنعاء إلى العالم</footer></body></html>
