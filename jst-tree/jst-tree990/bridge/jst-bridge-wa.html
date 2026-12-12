@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JST-117 → JST-125 — الجسر الكامل | jst-bridge-wa.html</title>
+<style>
+  :root{
+    --bg:#0b0e14; --card:#12161f; --card2:#171c28; --line:#232a3a; --line2:#2e3850;
+    --txt:#eef1f7; --mut:#9aa7bd; --acc:#7cc4ff; --gold:#ffd479; --green:#7ce2a8; --red:#ff8a8a; --violet:#c4a7ff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #1a2340 0%, #0b0e14 55%) fixed, var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:2}
+  a{color:var(--acc);text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+  /* HERO */
+  .hero{border:1px solid var(--line2);background:linear-gradient(180deg,#1a2233,#11151f);border-radius:22px;padding:34px 28px 26px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(500px 200px at 85% 0%, rgba(124,196,255,.22), transparent 60%), radial-gradient(400px 180px at 10% 100%, rgba(255,212,121,.14), transparent 60%);pointer-events:none}
+  .hero>*{position:relative}
+  .eyebrow{color:var(--acc);font-weight:800;letter-spacing:.4px;font-size:13px}
+  .hero h1{margin:10px 0 8px;font-size:32px;line-height:1.35}
+  .hero h1 span{color:var(--gold)}
+  .hero p.lead{color:#d6dce8;font-size:16px;max-width:820px;margin:0}
+  .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .pill{border:1px solid var(--line2);background:#0f1420;padding:6px 12px;border-radius:999px;font-size:13px;color:#d6dce8}
+  .pill b{color:#fff}
+  .pill.gold{border-color:#4a3f1e;background:#1a160a;color:var(--gold)}
+  .pill.green{border-color:#244d38;background:#0f1f18;color:var(--green)}
+  .quote{margin:18px 0 0;border-right:4px solid var(--gold);background:rgba(255,212,121,.07);padding:14px 16px;border-radius:10px;font-size:15px;line-height:1.9}
+  /* TOC */
+  .toc{margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+  .toc b{font-size:17px}
+  .toc ol{margin:10px 0 0;padding-inline-start:22px;columns:2;column-gap:28px}
+  .toc li{margin:5px 0;font-size:14.5px}
+  .toc li a{color:#d6dce8}
+  .toc li a:hover{color:var(--acc)}
+  /* SECTION */
+  section{margin:22px 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;overflow:hidden}
+  section h2{margin:0 0 6px;font-size:22px;line-height:1.5}
+  section h2 .num{color:var(--acc);font-family:monospace}
+  section h3{margin:22px 0 8px;font-size:17px;color:var(--acc)}
+  section p{margin:10px 0}
+  .kicker{color:var(--mut);font-size:13px;font-weight:700;letter-spacing:.3px}
+  /* EQ */
+  .eq{background:#0a0d14;border:1px solid #222a3a;border-radius:12px;padding:14px 16px;margin:12px 0;direction:ltr;text-align:center;font-family:"Cambria Math",Georgia,serif;font-size:16.5px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+  .eq b{color:var(--green)}
+  .eq.small{font-size:14px}
+  /* BOXES */
+  .box{background:#0f1420;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+  .box b{color:#fff}
+  .ok{background:#0f1f18;border:1px solid #2b5a41;border-radius:12px;padding:14px 16px;margin:14px 0}
+  .ok b{color:var(--green)}
+  .warn{background:#1f1a0e;border:1px solid #5a4a1e;border-radius:12px;padding:14px 16px;margin:14px 0}
+  .warn b{color:var(--gold)}
+  .crit{background:#231214;border:1px solid #5a232c;border-radius:12px;padding:14px 16px;margin:14px 0}
+  .crit b{color:var(--red)}
+  .violet{background:#1a1528;border:1px solid #3a2a5e;border-radius:12px;padding:14px 16px;margin:14px 0}
+  .violet b{color:var(--violet)}
+  /* TABLE */
+  table{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0;background:#0f1420;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+  th,td{padding:10px 12px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:#1a2233;font-weight:700}
+  tr:last-child td{border-bottom:none}
+  td code, th code{color:var(--gold)}
+  code{background:#1a2233;padding:2px 6px;border-radius:6px;font-size:.92em;font-family:Consolas,monospace}
+  .small{color:var(--mut);font-size:13.5px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .cell{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#0f1420}
+  .cell b{display:block;margin-bottom:4px}
+  .cell span{color:var(--mut);font-size:13.5px}
+  .badge{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:800}
+  .badge.green{background:#0f2a1e;color:var(--green);border:1px solid #2b5a41}
+  .badge.gold{background:#2a230e;color:var(--gold);border:1px solid #5a4a1e}
+  .badge.blue{background:#0f2238;color:var(--acc);border:1px solid #2b4d6d}
+  .hr{height:1px;background:var(--line);margin:20px 0}
+  footer{margin-top:28px;border-top:1px solid var(--line2);padding-top:18px;color:var(--mut);font-size:14px}
+  footer b{color:#fff}
+  @media(max-width:640px){.hero h1{font-size:24px}.toc ol{columns:1}section{padding:18px 16px}.grid{grid-template-columns:1fr}}
+  @media print{body{background:#fff;color:#111}section,.toc,.hero{background:#fff!important;border-color:#ccc!important;color:#111}.eq{background:#f8f8f8!important;color:#111}.pill{color:#111!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="eyebrow">JST-117 → JST-125 &nbsp;•&nbsp; الجسر الكامل</div>
+  <h1>من البنية المجردة إلى <span>STIRAP</span> — اشتقاق كامل للجسر</h1>
+  <p class="lead">ملف واحد — بأسطر ظاهرة — لا سطر مفقود. تسعة اشتقاقات متسلسلة، وثلاثة عشر اختبارا قابلا للفحص، وتصحيحات صريحة، واعتراف صريح بما لم يُشتق.</p>
+  <div class="meta">
+    <span class="pill"><b>المؤلف:</b> م/ عبدالله محمد ناصر الجبري</span>
+    <span class="pill"><b>التاريخ:</b> 12 ديسمبر 2026</span>
+    <span class="pill gold">الملف: jst-bridge-wa.html</span>
+    <span class="pill green">الإصدار: 125</span>
+  </div>
+  <div class="meta">
+    <span class="pill">ORCID: 0009-0003-3319-3822</span>
+    <span class="pill">jabri62018@gmail.com</span>
+    <span class="pill">jabri-com.vercel.app</span>
+    <span class="pill">صنعاء — اليمن</span>
+  </div>
+  <div class="quote"><b>الرسالة إلى اللجنة:</b> هذا الملف يجمع تسعة اشتقاقات متسلسلة — من الجسر البنيوي (JST-117) إلى التوفيق (JST-125). كل اشتقاق يُبنى على سابقه. كل تصحيح مسجّل. كل ما لم يُشتق مصرّح به.</div>
+</header>
+
+<!-- TOC -->
+<nav class="toc">
+  <b>محتويات الملف</b>
+  <ol>
+    <li><a href="#j117">JST-117 — الجسر البنيوي</a></li>
+    <li><a href="#j118">JST-118 — السعتان من الهاملتوني</a></li>
+    <li><a href="#j119">JST-119 — الرنين المشترك</a></li>
+    <li><a href="#j120">JST-120 — g₂ و g₄ من تكامل الأنماط</a></li>
+    <li><a href="#j121">JST-121 — S₂ و S₄ من التداخل المباشر</a></li>
+    <li><a href="#j122">JST-122 — V بثلاثة أرقام</a></li>
+    <li><a href="#j123">JST-123 — القواطع + تصحيح g₄</a></li>
+    <li><a href="#j124">JST-124 — g_eff من STIRAP</a></li>
+    <li><a href="#j125">JST-125 — التوفيق — لا تناقض</a></li>
+    <li><a href="#summary">الجسر الكامل — ملخص</a></li>
+    <li><a href="#notdone">ما لم يُشتق</a></li>
+    <li><a href="#tests">جدول C42–C54</a></li>
+    <li><a href="#challenge">التحدي للجنة</a></li>
+  </ol>
+</nav>
+
+<!-- JST-117 -->
+<section id="j117">
+  <div class="kicker">JST-117</div>
+  <h2><span class="num">01.</span> الجسر البنيوي: من الشجرة إلى الجهاز</h2>
+  <h3>جدول التماثل البنيوي</h3>
+  <table>
+    <tr><th>عنصر الشجرة</th><th>العنصر الفيزيائي</th><th>كيف يتحقق</th></tr>
+    <tr><td>العقدة <code>q</code></td><td>النمط الضوئي <code>|q⟩</code> ، <code>L<sub>z</sub> = ħq</code></td><td>رنين التجويف الحلقي</td></tr>
+    <tr><td>الحافة <code>q → 2q</code></td><td><code>H₂ = ħg₂ a<sub>2q</sub>† a<sub>q</sub>²</code></td><td><code>χ⁽²⁾</code> + رنين</td></tr>
+    <tr><td>الحافة <code>q → 3q+1</code></td><td><code>H₄ = ħg₄ a<sub>3q+1</sub>† a<sub>q</sub>³ a₁</code></td><td><code>χ⁽⁴⁾</code> أو تسلسلي</td></tr>
+    <tr><td>شرط الفردية</td><td><code>A<sub>D</sub>(q) = (1 − (−1)<sup>q</sup>)/2</code></td><td>MZ + دوران π</td></tr>
+    <tr><td>التقليم عند 4</td><td>غياب الحافة العكسية</td><td>البناء الأمامي</td></tr>
+  </table>
+  <h3>الفصل الذي يحمي النموذج</h3>
+  <div class="eq">البنية (JST) → تحقق → الفيزياء → قياس → المختبر</div>
+  <div class="ok"><b>البنية لا تموت بموت التحقيق. والتحقيق لا يموت بموت القياس.</b></div>
+  <h3>استنتاج modulo 6</h3>
+  <div class="eq">q = 2k+1  ⇒  3q+1 = 3(2k+1)+1 = 6k+4  ⇒  3q+1 ≡ 4 (mod 6)</div>
+  <div class="eq">تفاعل لاخطي → حفظ Lz → تداخل → فردية → modulo 6</div>
+  <div class="box"><b>التمييز الذي لا يجوز خلطه:</b><br>• قانون الشجرة: يحدد الانتقالات المسموحة.<br>• النموذج الفيزيائي: يحقق هذه الانتقالات بآليات مستقلة.<br>• القياس: يثبت هل نفّذ الجهاز القانون أم لا.</div>
+</section>
+
+<!-- JST-118 -->
+<section id="j118">
+  <div class="kicker">JST-118</div>
+  <h2><span class="num">02.</span> السعتان من الهاملتوني</h2>
+  <h3>حالة الدخل بعدد الإشغالات</h3>
+  <div class="eq">| Nq , N1 ; 0_{2q} , 0_{3q+1} &gt;</div>
+  <p><code>N<sub>q</sub></code>: عدد فوتونات النمط <code>q</code> — <code>N₁</code>: عدد فوتونات النمط المرجعي <code>1</code> — نمطا الخرج فارغان في البداية.</p>
+  <h3>القناة E — عامل الإشغال</h3>
+  <div class="eq">H2 = ħ g2 a_{2q}† a_q² + h.c. &nbsp;&nbsp; , &nbsp;&nbsp; a_q² |Nq&gt; = √(Nq (Nq−1)) |Nq−2&gt;</div>
+  <div class="eq"><b>F_E = √( Nq (Nq − 1) ) &nbsp;&nbsp; , &nbsp;&nbsp; شرط العتبة: Nq ≥ 2</b></div>
+  <h3>القناة O — عامل الإشغال</h3>
+  <div class="eq">H4 = ħ g4 a_{3q+1}† a_q³ a1 + h.c.</div>
+  <div class="eq">a_q³ |Nq&gt; = √(Nq (Nq−1)(Nq−2)) |Nq−3&gt; &nbsp;&nbsp; , &nbsp;&nbsp; a1 |N1&gt; = √(N1) |N1−1&gt;</div>
+  <div class="eq"><b>F_O = √( Nq (Nq−1)(Nq−2) N1 ) &nbsp;&nbsp; , &nbsp;&nbsp; شرط العتبة: Nq ≥ 3 ، N1 ≥ 1</b></div>
+  <p>إذا كان <code>N₁ = 0</code> ، فإن <code>F<sub>O</sub> = 0</code> ، ولن تعمل هذه القناة وفق هذا الهاملتوني.</p>
+  <h3>السعتان — في تقريب الرتبة الأولى</h3>
+  <div class="eq">Δ2 = ω_{2q} − 2 ω_q &nbsp;&nbsp; , &nbsp;&nbsp; Δ4 = ω_{3q+1} − 3 ω_q − ω1</div>
+  <div class="eq"><b>c2(t) = −i g2 F_E t exp(i Δ2 t/2) sinc(Δ2 t/2)</b></div>
+  <div class="eq"><b>c4(t) = −i g4 F_O t exp(i Δ4 t/2) sinc(Δ4 t/2) &nbsp;&nbsp; , &nbsp;&nbsp; sinc(x) = sin(x)/x</b></div>
+  <h3>تصحيح التطبيع — أساسي</h3>
+  <div class="eq">|Ψ_full&gt; = c0 |no transition&gt; + c2 |2q&gt;_E + A_D(q) c4 |3q+1&gt;_O</div>
+  <div class="eq">|c0|² + |c2|² + |A_D c4|² = 1</div>
+  <div class="warn"><b>P<sub>E</sub> + P<sub>O</sub> ≤ 1 — لا = 1.</b> الفرق هو احتمال عدم الانتقال.</div>
+  <h3>تصحيح الانتقاء — أساسي</h3>
+  <p>لا يجوز ضرب مجموع القناتين كله في <code>A<sub>D</sub>(q)</code> ، لأن ذلك سيحجب القناة <code>E</code> أيضا عندما يكون <code>q</code> زوجيا. مرشح الفردية خاص بالقناة <code>O</code> وحدها:</p>
+  <div class="eq"><b>|Ψ_out&gt; = c2(q) |2q&gt;_E + A_D(q) c4(q) |3q+1&gt;_O</b></div>
+</section>
+
+<!-- JST-119 -->
+<section id="j119">
+  <div class="kicker">JST-119</div>
+  <h2><span class="num">03.</span> الرنين المشترك في السعتين</h2>
+  <h3>شروط الرنين</h3>
+  <div class="eq">Δ2 = ω_{2q} − 2 ω_q &nbsp;&nbsp; , &nbsp;&nbsp; Δ4 = ω_{3q+1} − 3 ω_q − ω1</div>
+  <h3>عند الطيف التربيعي</h3>
+  <div class="eq">Δ2(q) = −ω0 + Ω q0 + α (2 q² − q0²)</div>
+  <div class="eq">Δ4(q) = −3 ω0 + 3 Ω q0 + α (6 q² + 6 q − 3 q0²)</div>
+  <h3>شرط التوافق</h3>
+  <div class="eq"><b>α = 0 &nbsp;&nbsp; , &nbsp;&nbsp; ω0 = Ω q0</b></div>
+  <h3>عند الرنين التام</h3>
+  <div class="eq">Δ2 = 0 &nbsp;&nbsp; , &nbsp;&nbsp; Δ4 = 0</div>
+  <div class="eq">c2(t) = −i g2 F_E t &nbsp;&nbsp; , &nbsp;&nbsp; c4(t) = −i g4 F_O t</div>
+  <div class="eq"><b>P_O / P_E = |g4|² / |g2|² · (Nq − 2) N1</b></div>
+  <h3>خارج الرنين — أثر α</h3>
+  <div class="eq">Δ2 = 2 α q² &nbsp;&nbsp; , &nbsp;&nbsp; Δ4 = 6 α q (q+1) &nbsp;&nbsp; , &nbsp;&nbsp; Δ4 / Δ2 = 3 (q+1)/q ≈ 3 عند q كبير</div>
+  <p>فالقناة <code>O</code> تنقطع أولا. وهذا يظهر في السعة نفسها.</p>
+  <h3>شرط أن تعمل القناتان معا</h3>
+  <div class="eq">|Δ2| t &lt; π &nbsp;&nbsp; , &nbsp;&nbsp; |Δ4| t &lt; π</div>
+  <div class="eq"><b>|6 α q (q+1)| t &lt; π</b> &nbsp; — الشرط الأضيق هو الثاني</div>
+</section>
+
+<!-- JST-120 -->
+<section id="j120">
+  <div class="kicker">JST-120</div>
+  <h2><span class="num">04.</span> g₂ و g₄ من تكامل الأنماط</h2>
+  <h3>نمط Laguerre-Gaussian</h3>
+  <div class="eq small">u_m(r,φ) = √(2 / (π w² m!)) (√2 r / w)^m exp(−r² / w²) exp(i m φ)</div>
+  <h3>التكامل الزاوي — حفظ الزخم المداري</h3>
+  <div class="eq">∫₀^{2π} exp(i (m3 − m1 − m2) φ) dφ = 2π δ_{m3, m1+m2}</div>
+  <p>فالعامل الزاوي = <code>2π</code> للقناتين. لا إلغاء زاوي.</p>
+  <h3>التكاملات القطرية الثلاثة</h3>
+  <div class="eq">I_E(q) = ∫ u_{2q}* u_q u_q &nbsp; ∝ &nbsp; (4/9)^q · √((2q)!) / q!</div>
+  <div class="eq">I_a(q) = ∫ u_{q+1}* u_q u1 &nbsp; ∝ &nbsp; (2/3)^q · √(q+1)</div>
+  <div class="eq">I_b(q) = ∫ u_{3q+1}* u_{2q} u_{q+1} &nbsp; ∝ &nbsp; (8/27)^q · √((3q+1)! / ((2q)! (q+1)!))</div>
+  <h3>سلوك النسبة I_b / I_a</h3>
+  <div class="eq"><b>I_b / I_a ~ (2√3 / 3)^q · q^{−1/4}</b></div>
+  <div class="warn"><b>تُقرأ مع JST-125:</b> <code>I<sub>b</sub> / I<sub>a</sub></code> <b>ينمو</b> أسيا. هذا تداخل <b>تسلسلي</b> عبر STIRAP. الرنين هو ما يخفت <code>O</code> ، لا التداخل القطري التسلسلي وحده.</div>
+  <h3>شرط المادة</h3>
+  <div class="box">• <code>χ⁽²⁾</code> يتطلب كسر تناظر الانعكاس. في مادة مركزية التناظر: <code>χ⁽²⁾ = 0</code> ، وتموت <code>E</code>.<br>• <code>χ⁽⁴⁾</code> مسموح حتى في المادة مركزية التناظر.<br><br><b>شرط أن يعملا معا:</b> مادة غير مركزية التناظر &nbsp;أو&nbsp; <code>χ⁽⁴⁾_eff</code> عبر تتالي <code>χ⁽²⁾:χ⁽²⁾</code>.<br>والتتالي هو: <code>q + 1 → q+1</code> ثم <code>2q + (q+1) → 3q+1</code>.</div>
+</section>
+
+<!-- JST-121 -->
+<section id="j121">
+  <div class="kicker">JST-121</div>
+  <h2><span class="num">05.</span> S₂ و S₄ من التداخل القطري المباشر</h2>
+  <div class="warn"><b>تنبيه منهجي — يقرأ مع JST-125:</b> ما نحسبه هنا هو قانون مقياس <code>scaling law</code> من أنموذج غاوسي صريح ، يثبت الشكل الذي يخفت به التداخل مع <code>q</code> ، لا رقم تجويف بعينه.<br>من يقرأ ما يلي كأرقام جهاز حقيقي فقد أساء الفهم. ومن يقرأه كقانون شكل فقد فهم JST-121.</div>
+  <h3>الأنموذج القطري الصريح</h3>
+  <p><code>w</code>: عرض النمط القطري — <code>δ</code>: تباعد ذرى الأنماط لكل وحدة <code>q</code> — <code>ρ = w / δ</code>: النسبة الوحيدة التي تدخل في النتيجة.</p>
+  <h3>عاملا التداخل</h3>
+  <div class="eq"><b>S2 = exp(− q² / (3 ρ²))</b></div>
+  <div class="eq"><b>S4 = exp(− (3 q² + 3 q + 1) / (5 ρ²))</b></div>
+  <h3>النسبة</h3>
+  <div class="eq">(S4 / S2)² = exp(−2 (3 q² + 3 q + 1) / (5 ρ²) + 2 q² / (3 ρ²))</div>
+  <h3>قاطع التداخل المباشر</h3>
+  <div class="eq">q_{2,int} = √3 ρ</div>
+  <div class="eq">q_{4,int} = (−3 + √(60 ρ² − 3)) / 6</div>
+  <div class="eq"><b>q_{4,int} / q_{2,int} → √5 / 3 ≈ 0.745 &nbsp; (عند ρ كبير)</b></div>
+  <div class="warn"><b>تُقرأ مع JST-125:</b> <code>S₄</code> يموت قبل <code>S₂</code>. هذا تداخل <b>مباشر</b> عبر <code>χ⁽⁴⁾</code> في خطوة واحدة. القفزة كبيرة ، فيموت التداخل.</div>
+</section>
+
+<!-- JST-122 -->
+<section id="j122">
+  <div class="kicker">JST-122</div>
+  <h2><span class="num">06.</span> V بثلاثة أرقام + جدول اختبروني</h2>
+  <h3>تعريف V</h3>
+  <div class="eq">دخل: |q&gt; × |1&gt;_ref &nbsp; | &nbsp; انتقاء: A_D(q) = (1 − (−1)^q)/2 &nbsp; | &nbsp; جهاز واحد: H = H2 + H4</div>
+  <div class="eq"><b>|Ψ_out&gt; = c2(t) |E&gt; + A_D(q) c4(t) |O&gt;</b></div>
+  <div class="eq small">c2(t) = −i g2 F_E t exp(i Δ2 t/2) sinc(Δ2 t/2) S2 &nbsp;&nbsp; , &nbsp;&nbsp; c4(t) = −i g4 F_O t exp(i Δ4 t/2) sinc(Δ4 t/2) S4</div>
+  <h3>الثلاثة أرقام المدخلة فقط</h3>
+  <div class="grid">
+    <div class="cell"><b>r = |g4| / |g2|</b><span>نسبة قوة التفاعلين</span></div>
+    <div class="cell"><b>α — معامل التشتت</b><span>في وحدة Ω</span></div>
+    <div class="cell"><b>ρ = w / δ</b><span>نسبة عرض النمط إلى تباعد ذراه</span></div>
+    <div class="cell"><b>إذا أعطيتنا هذه الثلاثة، نعطيك V كاملا.</b><span>لا رقم رابع مخفي.</span></div>
+  </div>
+  <h3>النسبة R(q) = P_O / P_E</h3>
+  <div class="eq"><b>R(q) = (|g4|² / |g2|²) (Nq − 2) N1 [sinc(Δ4 t/2) / sinc(Δ2 t/2)]² (S4 / S2)²</b></div>
+  <h3>المعاملات الافتراضية</h3>
+  <div class="eq">r = 0.1 &nbsp; , &nbsp; α = 0.001 &nbsp; , &nbsp; ρ = 10 &nbsp; , &nbsp; Nq = 10 &nbsp; , &nbsp; N1 = 10 &nbsp; , &nbsp; t = 1</div>
+  <h3>المثال العددي — للتداخل المباشر</h3>
+  <table>
+    <tr><th>q</th><th>x₂</th><th>x₄</th><th>sinc² نسبة</th><th>(S₄/S₂)²</th><th>R(q)</th></tr>
+    <tr><td>1</td><td>0.001</td><td>0.006</td><td>0.99999</td><td>0.9789</td><td><b>0.783</b></td></tr>
+    <tr><td>5</td><td>0.025</td><td>0.090</td><td>0.9975</td><td>0.8209</td><td><b>0.655</b></td></tr>
+    <tr><td>10</td><td>0.100</td><td>0.330</td><td>0.9725</td><td>0.5001</td><td><b>0.389</b></td></tr>
+    <tr><td>15</td><td>0.225</td><td>0.720</td><td>0.8626</td><td>0.2118</td><td><b>0.146</b></td></tr>
+    <tr><td>20</td><td>0.400</td><td>1.260</td><td>0.6024</td><td>0.0928</td><td><b>0.0447</b></td></tr>
+  </table>
+  <h3>التطبيع الشرطي</h3>
+  <div class="eq">P_E + P_O = 1 &nbsp; — شرطي على حدوث انتقال &nbsp;&nbsp; | &nbsp;&nbsp; P_E + P_O + P_no = 1 &nbsp; — كلي</div>
+</section>
+
+<!-- JST-123 -->
+<section id="j123">
+  <div class="kicker">JST-123</div>
+  <h2><span class="num">07.</span> القواطع المستقلة + تصحيح g₄</h2>
+  <h3>قاطع الرنين</h3>
+  <div class="eq">q_{2,res} = √(π / (2 |α| t))</div>
+  <div class="eq">q_{4,res} = (−1 + √(1 + 2π / (3 |α| t))) / 2</div>
+  <div class="eq"><b>q_{4,res} / q_{2,res} → 1 / √3 ≈ 0.577</b></div>
+  <h3>قاطع التداخل المباشر</h3>
+  <div class="eq">q_{2,int} = √3 ρ &nbsp;&nbsp; , &nbsp;&nbsp; q_{4,int} = (−3 + √(60 ρ² − 3)) / 6 &nbsp;&nbsp; , &nbsp;&nbsp; نسبة ≈ 0.745</div>
+  <h3>القاطع الفعلي — الأضيق يحكم</h3>
+  <div class="eq"><b>q_{2,max} = min(q_{2,res} , q_{2,int}) &nbsp;&nbsp; , &nbsp;&nbsp; q_{4,max} = min(q_{4,res} , q_{4,int})</b></div>
+  <p>من يعطي اللجنة <code>q<sub>max</sub></code> من الرنين وحده ، يعطيها رقما متفائلا. لأن التداخل قد يكون هو القاتل الحقيقي.</p>
+  <h3>تصحيح g₄ — ثلاث صور</h3>
+  <table>
+    <tr><th>الصورة</th><th>الشكل</th><th>الكفاءة</th></tr>
+    <tr><td><code>χ⁽⁴⁾</code> مباشر</td><td><code>g₄ = g<sub>χ4</sub></code></td><td>~10⁻²⁰</td></tr>
+    <tr><td><code>χ⁽²⁾</code> اضطرابي</td><td><code>g<sub>eff</sub> = g<sub>a</sub> g<sub>b</sub> / Δ<sub>mid</sub></code></td><td>~10⁻⁸</td></tr>
+    <tr><td><code>χ⁽²⁾</code> STIRAP</td><td><code>g<sub>eff</sub> = (2/π) √(g<sub>a</sub>² + g<sub>b</sub>²)</code></td><td>~1</td></tr>
+  </table>
+</section>
+
+<!-- JST-124 -->
+<section id="j124">
+  <div class="kicker">JST-124</div>
+  <h2><span class="num">08.</span> g_eff من STIRAP — اشتقاق كامل</h2>
+  <h3>الإعداد — ثلاثة مستويات</h3>
+  <p>• <code>|q⟩</code>: الابتدائي &nbsp;•&nbsp; <code>|q+1⟩</code>: الوسيط &nbsp;•&nbsp; <code>|3q+1⟩</code>: النهائي</p>
+  <div class="eq">H_a = ħ g_a(t) (|q+1&gt;&lt;q| + |q&gt;&lt;q+1|)</div>
+  <div class="eq">H_b = ħ g_b(t) (|3q+1&gt;&lt;q+1| + |q+1&gt;&lt;3q+1|)</div>
+  <p>شرط الرنين عند <code>α = 0</code>: <code>ω<sub>q+1</sub> = ω<sub>q</sub> + ω₁</code> و <code>ω<sub>3q+1</sub> = ω<sub>q+1</sub> + ω<sub>2q</sub></code>.</p>
+  <h3>الهاملتوني</h3>
+  <div class="eq">H / ħ = &nbsp; [ 0 , g_a , 0 ] &nbsp; [ g_a , 0 , g_b ] &nbsp; [ 0 , g_b , 0 ]</div>
+  <h3>القيم الذاتية</h3>
+  <div class="eq"><b>λ₀ = 0 &nbsp;&nbsp; , &nbsp;&nbsp; λ± = ± √(g_a² + g_b²)</b></div>
+  <h3>الحالة المظلمة</h3>
+  <div class="eq"><b>|D&gt; = (g_b / √(g_a²+g_b²)) |q&gt; − (g_a / √(g_a²+g_b²)) |3q+1&gt;</b></div>
+  <div class="eq">H |D&gt; = 0</div>
+  <div class="ok"><b>النتيجة:</b> الحالة المظلمة لا تحتوي <code>|q+1⟩</code> أبدا. لا إشغال للوسيط ، ولا فقدان منه.</div>
+  <h3>زاوية الخلط</h3>
+  <div class="eq">tan(θ) = g_a(t) / g_b(t)</div>
+  <div class="eq">|D(θ)&gt; = cos(θ) |q&gt; − sin(θ) |3q+1&gt;</div>
+  <p>• إذا <code>θ = 0</code>: <code>|D⟩ = |q⟩</code> — • إذا <code>θ = π/2</code>: <code>|D⟩ = −|3q+1⟩</code>.</p>
+  <p><b>الترتيب المعاكس:</b> نشغّل <code>g<sub>b</sub></code> أولا ، ثم <code>g<sub>a</sub></code>. ونطفئ <code>g<sub>a</sub></code> أولا ، ثم <code>g<sub>b</sub></code>.</p>
+  <h3>شرط التباطؤ الأدياباتي</h3>
+  <div class="eq"><b>|dθ/dt| ≪ Ω_eff = √(g_a² + g_b²)</b></div>
+  <div class="eq">K = G · T &nbsp; (G: ذروة الاقتران ، T: عرض النبضة) &nbsp;&nbsp; , &nbsp;&nbsp; K ≫ 1 &nbsp; ⇒ &nbsp; P_transfer → 1</div>
+  <p class="small">الأس بلا أبعاد: <code>G·T</code>. لا نضع <code>ħ</code> في الأس.</p>
+  <h3>الاضطرابي مقابل STIRAP — تصحيح أساسي</h3>
+  <div class="warn"><b>الحالة A — الاضطرابي — الوسيط بعيد عن الرنين:</b><br>إذا كان <code>Δ<sub>mid</sub> = ω<sub>q+1</sub> − ω<sub>q</sub> − ω₁</code> و <code>g<sub>a</sub> ≪ Δ<sub>mid</sub></code> و <code>g<sub>b</sub> ≪ Δ<sub>mid</sub></code> ، عندها نحذف الوسيط أدياباتيا ، ويخرج هاملتوني فعال:<br><code>H<sub>eff</sub> = ħ g<sub>eff</sub> (|3q+1⟩⟨q| + |q⟩⟨3q+1|)</code> حيث <code>g<sub>eff,pert</sub> = g<sub>a</sub> g<sub>b</sub> / Δ<sub>mid</sub></code>.</div>
+  <div class="violet"><b>الحالة B — STIRAP — الوسيط على الرنين:</b><br>إذا كان <code>Δ<sub>mid</sub> = 0</code> ، فلا يجوز الحذف الاضطرابي. لأن القسمة على <code>Δ<sub>mid</sub></code> تنفجر.<br>والنقل لا يتم عبر <code>H<sub>eff</sub></code>. يتم عبر تتبع الحالة المظلمة <code>|D⟩</code>.<br>فلا يوجد <code>g<sub>eff</sub></code> بالمعنى الاضطرابي. يوجد زمن نقل: <code>τ<sub>transfer</sub> ≈ π / (2 Ω<sub>eff</sub>)</code>.<br>وإذا أردنا تعريف <code>g<sub>eff</sub></code> فعال للمقارنة فقط — لا للاشتقاق — نعرّفه: <code>g<sub>eff,STIRAP</sub> = (2/π) √(g<sub>a</sub>² + g<sub>b</sub>²)</code>.<br>وهذا ليس <code>g<sub>a</sub> g<sub>b</sub> / √(g<sub>a</sub>²+g<sub>b</sub>²)</code>. تلك الصيغة لا تظهر في تحليل الحالة المظلمة. نسجّل هذا التصحيح ولا نتجاوزه.</div>
+  <table>
+    <tr><th>الحالة</th><th>الشرط</th><th>g_eff</th><th>الكفاءة</th></tr>
+    <tr><td>اضطرابي</td><td><code>Δ<sub>mid</sub> ≫ g<sub>a</sub>, g<sub>b</sub></code></td><td><code>g<sub>a</sub> g<sub>b</sub> / Δ<sub>mid</sub></code></td><td>~10⁻⁸</td></tr>
+    <tr><td>STIRAP</td><td><code>Δ<sub>mid</sub> = 0</code></td><td><code>(2/π) √(g<sub>a</sub>² + g<sub>b</sub>²)</code></td><td>~1</td></tr>
+  </table>
+  <h3>هل يمكن تحقيق STIRAP في تجويفنا؟</h3>
+  <p><code>g<sub>a</sub></code> يتناسب مع شدة المضخة الأولى. <code>g<sub>b</sub></code> يتناسب مع شدة المضخة الثانية. إذن التحكم الزمني في <code>g<sub>a</sub></code> و <code>g<sub>b</sub></code> هو التحكم الزمني في شدتي المضختين. هذا ممكن فيزيائيا ، لكنه ليس تلقائيا. نحتاج: مضختين مستقلتين — تحكم زمني في شدتيهما — ترتيب معاكس — تباطؤ <code>G·T ≫ 1</code>. فإذا لم يتوفر التحكم الزمني ، لا يوجد STIRAP. يبقى الاضطرابي أو <code>χ⁽⁴⁾</code> المباشر. وهذا سؤال هندسة ، لا سؤال بنية.</p>
+  <h3>أثر STIRAP على الشجرة</h3>
+  <div class="eq">r_χ4 ≈ 10⁻¹⁰ &nbsp;&nbsp; , &nbsp;&nbsp; r_pert ≈ 10⁻⁴ &nbsp;&nbsp; , &nbsp;&nbsp; r_STIRAP ~ 1</div>
+  <div class="ok"><b>STIRAP لا يغيّر قانون 3q+1. يغيّر قوة الفرع O: من فرع ميت إلى فرع منافس.</b></div>
+  <p>وفي صيغة <code>P<sub>O</sub> / P<sub>E</sub></code> من JST-122: إذا كان <code>r</code> من رتبة <code>1</code> ، صارت النسبة من رتبة <code>(N<sub>q</sub>−2)·N₁</code>. أي الفرعان متقاربان. وإذا كان <code>r</code> صغيرا جدا ، ماتت <code>O</code> حتى لو كان الرنين تاما والتداخل تاما.</p>
+</section>
+
+<!-- JST-125 -->
+<section id="j125">
+  <div class="kicker">JST-125 — التوفيق</div>
+  <h2><span class="num">09.</span> التوفيق بين JST-120 و JST-121 — لا تناقض</h2>
+  <p>هذا هو القسم الذي يمنع اللجنة من ضرب الملف بنفسه.</p>
+  <h3>التناقض الظاهري</h3>
+  <div class="box">• JST-120 يقول: <code>I<sub>b</sub> / I<sub>a</sub></code> <b>ينمو</b> أسيا.<br>• JST-121 يقول: <code>S₄ / S₂</code> <b>يموت</b>.<br><br>واللجنة ستقول: «أيهما الصحيح؟ هل التداخل يقتل <code>O</code> أم يقويها؟»</div>
+  <h3>الجواب — عمليتان مختلفتان</h3>
+  <div class="eq">1. I_b / I_a ينمو — هذا تداخل تسلسلي عبر STIRAP: q → q+1 → 3q+1.</div>
+  <div class="eq">2. S4 / S2 يموت — هذا تداخل مباشر عبر χ⁽⁴⁾ في خطوة واحدة: q+q+q+1 → 3q+1.</div>
+  <div class="eq">3. لذلك STIRAP ليس تحسينا شكليا. هو الذي ينقذ O من موت التداخل المباشر.</div>
+  <div class="eq">4. قاطع O الحقيقي في حالة STIRAP هو min(q_res , q_STIRAP) ، لا min(q_res , q_direct).</div>
+  <div class="eq">5. ولهذا r في JST-122 يجب أن يقرأ كـ r_STIRAP ، لا r_χ4 ، إذا أردنا فرعا منافسا.</div>
+  <h3>الصيغة الموحدة النهائية</h3>
+  <div class="eq">دخل: |q&gt; × |1&gt;_ref &nbsp; | &nbsp; انتقاء: A_D(q) = (1 − (−1)^q)/2 &nbsp; على O وحدها</div>
+  <div class="eq">جهاز واحد: H = H2 + H4 &nbsp; | &nbsp; خرج: |Ψ_out&gt; = c2(t) |E&gt; + A_D(q) c4(t) |O&gt;</div>
+  <div class="eq small">c2(t) = −i g2 F_E t exp(i Δ2 t/2) sinc(Δ2 t/2) S2 &nbsp;&nbsp; , &nbsp;&nbsp; c4(t) = −i g4_eff F_O t exp(i Δ4 t/2) sinc(Δ4 t/2) S_STIRAP</div>
+  <div class="eq"><b>نتيجة: q فردي ⇒ 3q+1 ≡ 4 (mod 6)</b></div>
+  <p>حيث: <code>S₂</code>: تداخل <code>E</code> المباشر — <code>S<sub>STIRAP</sub></code>: تداخل <code>O</code> التسلسلي — لا يموت كـ <code>S₄</code> المباشر — <code>g<sub>4,eff</sub></code>: من JST-124 — <code>(2/π) √(g<sub>a</sub>² + g<sub>b</sub>²)</code> في حالة STIRAP.</p>
+  <div class="ok"><b>ما الذي تغيّر في JST-125؟</b><br>• لم نغيّر قانون الشجرة.<br>• لم نغيّر الحالة المظلمة.<br>• غيّرنا فقط تفسير <code>S₄</code>: هو قاطع للعملية المباشرة ، لا قاطع للعملية التسلسلية.<br>• وبهذا يصبح الجسر متماسكا ، لا متناقضا.</div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <div class="kicker">ملخص</div>
+  <h2><span class="num">10.</span> الجسر الكامل — ملخص ما اشتُق</h2>
+  <table>
+    <tr><th>#</th><th>الاشتقاق</th><th>النتيجة</th></tr>
+    <tr><td>JST-117</td><td>تماثل بنيوي</td><td><span class="badge green">✅ جدول 5 صفوف</span></td></tr>
+    <tr><td>JST-118</td><td>السعتان من الهاملتوني</td><td><span class="badge green">✅ F_E , F_O + عتبة + تصحيح</span></td></tr>
+    <tr><td>JST-119</td><td>الرنين المشترك</td><td><span class="badge green">✅ α=0 , ω₀=Ωq₀</span></td></tr>
+    <tr><td>JST-120</td><td>g₂ , g₄ من تكامل الأنماط</td><td><span class="badge green">✅ I_E , I_a , I_b — تسلسلي</span></td></tr>
+    <tr><td>JST-121</td><td>S₂ , S₄ من التداخل</td><td><span class="badge green">✅ قواطع مباشر 0.745</span></td></tr>
+    <tr><td>JST-122</td><td>V بثلاثة أرقام</td><td><span class="badge green">✅ R(q) + جدول عددي</span></td></tr>
+    <tr><td>JST-123</td><td>القواطع المستقلة</td><td><span class="badge green">✅ 0.745 مباشر ، 0.577 رنين</span></td></tr>
+    <tr><td>JST-124</td><td>g_eff من STIRAP</td><td><span class="badge green">✅ حالة مظلمة + Ω_eff</span></td></tr>
+    <tr><td>JST-125</td><td>التوفيق</td><td><span class="badge gold">✅ لا تناقض — مباشر يموت ، تسلسلي يعيش</span></td></tr>
+  </table>
+</section>
+
+<!-- NOT DONE -->
+<section id="notdone">
+  <div class="kicker">بصراحة</div>
+  <h2><span class="num">11.</span> ما لم يُشتق — بصراحة</h2>
+  <div class="warn"><ul>
+    <li>أن التحكم الزمني في المضختين متوفر في تجويفنا بعينه — سؤال هندسة</li>
+    <li>أن الفقدان والانبعاث التلقائي من <code>|q+1⟩</code> مهمل — في STIRAP المثالي مهمل ، في الواقعي يحتاج حسابا</li>
+    <li>أن تقريب الرتبة الأولى كافٍ — ما زال معلقا من JST-120</li>
+    <li>أن الغاوسي هو الشكل الحقيقي — ليس كذلك ، هو أنموذج مقياس ، والحقيقي بيسل / آيري يغيّر المعاملات لا الشكل الأسي</li>
+    <li>أن <code>r</code> و <code>α</code> و <code>ρ</code> لتجويف بعينه معروفة — غير معروفة حتى تقاس</li>
+    <li>لماذا هذه الشجرة بالذات — سؤال تفسيري</li>
+  </ul></div>
+</section>
+
+<!-- TESTS -->
+<section id="tests">
+  <div class="kicker">تثبيت نهائي</div>
+  <h2><span class="num">12.</span> جدول الاختبارات C42–C54 — التثبيت النهائي</h2>
+  <p class="small"><b>تثبيت:</b> لا يُعاد تعريف هذا الجدول مرة أخرى. <code>C42–C49</code> من JST-122 ، و <code>C50–C54</code> من JST-124.</p>
+  <table>
+    <tr><th>#</th><th>الادعاء</th><th>كيف يُختبر</th></tr>
+    <tr><td><b>C42</b></td><td>وجود E</td><td>ادخل <code>q = 2</code> ، <code>Nq ≥ 2</code> — المتوقع: يظهر النمط 4</td></tr>
+    <tr><td><b>C43</b></td><td>وجود O</td><td>ادخل <code>q = 1</code> ، <code>Nq ≥ 3</code> ، <code>N1 ≥ 1</code> — المتوقع: يظهر النمط 4 عبر O ، مع هوية فرع O</td></tr>
+    <tr><td><b>C44</b></td><td>الانتقاء</td><td>ادخل <code>q = 2</code> ثم <code>q = 3</code> بنفس <code>Nq</code> و <code>N1</code> — المتوقع: O تظهر عند 3 ، ولا تظهر عند 2</td></tr>
+    <tr><td><b>C45</b></td><td>غياب المرجع</td><td>اجعل <code>N1 = 0</code> — المتوقع: O تختفي تماما ، و E تبقى</td></tr>
+    <tr><td><b>C46</b></td><td>عتبة الإشغال</td><td>اجعل <code>Nq = 2</code> — المتوقع: E تعمل ، و O لا تعمل</td></tr>
+    <tr><td><b>C47</b></td><td>نسبة القطع</td><td>زد <code>q</code> حتى تموت O ثم E — المتوقع: O تموت قبل E</td></tr>
+    <tr><td><b>C48</b></td><td>قانون mod 6</td><td>ادخل <code>q</code> فردي = 1 , 3 , 5 — المتوقع: خرج O = 4 , 10 , 16 ، وكلها = 4 mod 6</td></tr>
+    <tr><td><b>C49</b></td><td>هوية الفرع</td><td>ادخل <code>q = 1</code> ، وقس الفرعين — المتوقع: النمط 4 يأتي من مسارين مميزين: E من 2 ، و O من 1</td></tr>
+    <tr><td><b>C50</b></td><td>وجود الحالة المظلمة</td><td>اضبط <code>Δ<sub>mid</sub> = 0</code> — المتوقع: لا إشغال لـ <code>|q+1⟩</code></td></tr>
+    <tr><td><b>C51</b></td><td>الترتيب المعاكس</td><td>شغّل <code>g<sub>b</sub></code> أولا ثم <code>g<sub>a</sub></code> ، ثم اعكس الترتيب — المتوقع: النقل كامل في المعاكس ، وضعيف في العادي</td></tr>
+    <tr><td><b>C52</b></td><td>شرط التباطؤ</td><td>زد <code>G·T</code> من 1 إلى 10 — المتوقع: <code>P<sub>transfer</sub></code> ترتفع نحو 1</td></tr>
+    <tr><td><b>C53</b></td><td>فرق الاضطرابي عن STIRAP</td><td>اجعل <code>Δ<sub>mid</sub></code> كبيرا ثم صفرا — المتوقع: عند كبير: <code>P ≈ (g<sub>a</sub>g<sub>b</sub>/Δ<sub>mid</sub>)² t²</code> ، وعند صفر مع STIRAP: <code>P</code> تقترب من 1</td></tr>
+    <tr><td><b>C54</b></td><td>دخول <code>r</code> في الشجرة</td><td>قس <code>P<sub>O</sub> / P<sub>E</sub></code> عند <code>q</code> فردي — المتوقع: النسبة تتناسب مع <code>r²</code></td></tr>
+  </table>
+</section>
+
+<!-- CHALLENGE -->
+<section id="challenge">
+  <div class="kicker">التحدي</div>
+  <h2><span class="num">13.</span> التحدي للجنة</h2>
+  <div class="crit">
+    <b>أقدم لكم:</b>
+    <ol>
+      <li><b>تسعة اشتقاقات متسلسلة</b> (JST-117 → JST-125) ، من الجسر البنيوي إلى التوفيق.</li>
+      <li><b>13 اختبارا قابلا للفحص</b> (C42–C54).</li>
+      <li><b>تصحيحات صريحة</b> لكل خطأ اكتشفناه (g₄ ، التطبيع ، النسب ، الصيغ ، التداخل المباشر مقابل التسلسلي).</li>
+      <li><b>اعترافا صريحا</b> بما لم يُشتق (التحكم الزمني ، الفقدان ، الرتبة الأولى).</li>
+    </ol>
+    <b>وأتحداكم:</b>
+    <ol>
+      <li><b>أثبتوا خطأ رياضيا</b> — سأصححه.</li>
+      <li><b>أفشلوا C42–C54 تجريبيا</b> — سأرفض التحقيق ، لا البنية.</li>
+      <li><b>أثبتوا أن الجسر ليس جسرا</b> — سأقبل.</li>
+    </ol>
+    <b>ما لا أقبله:</b> رفض الاشتقاق دون إثبات الخطأ. الجسر مكتمل: من JST-117 إلى JST-125 ، كل خطوة مشتقة ، وكل تصحيح مسجّل.
+  </div>
+</section>
+
+<footer>
+  <p><b>م/ عبدالله محمد ناصر الجبري</b> — JST — نظرية الجبري البنيوية</p>
+  <p>12 ديسمبر 2026 — من صنعاء إلى العالم</p>
+  <p class="small">الحساب شيء ، والتفسير شيء آخر ، والبرهان شيء ثالث.<br>هذا الملف: 9 اشتقاقات متسلسلة + 13 اختبارا + اعتراف صريح بما لم يُشتق.</p>
+  <p class="small">المرجع: <code>jst-bridge-wa.md</code> هو الأصل — و <code>jst-bridge-wa.html</code> هو ترجمته المرئية.</p>
+</footer>
+
+</div>
+</body>
+</html>

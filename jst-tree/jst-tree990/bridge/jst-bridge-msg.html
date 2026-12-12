@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>JST — اشتقاق الجسر كامل — jst-bridge-msg.html</title>
+<style>body{margin:0;background:#0b0f14;color:#e8eef7;font-family:system-ui,Tahoma,Arial,sans-serif;line-height:2}header{position:sticky;top:0;background:#0b0f14;border-bottom:1px solid #233047;padding:14px 18px}.wrap{max-width:960px;margin:0 auto;padding:18px}.card{background:#111823;border:1px solid #233047;border-radius:14px;padding:16px 18px;margin:14px 0}.badge{display:inline-block;background:#132a1e;color:#7dd3a8;border:1px solid #245a3d;padding:3px 10px;border-radius:999px;font-size:13px}.muted{color:#9aa8bd;font-size:14px}pre{background:#0f1722;border:1px solid #233047;border-radius:10px;padding:12px 14px;overflow-x:auto;direction:ltr;text-align:left;font-size:14px;line-height:1.8;white-space:pre-wrap}table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}th,td{border:1px solid #233047;padding:8px 10px;text-align:right}th{background:#16202e}h2{border-right:4px solid #7dd3a8;padding-right:10px}h3{color:#e8c07a}.ok{color:#7dd3a8}.warn{color:#e8c07a}</style></head>
+<body><header><div class="wrap" style="padding:0"><div class="badge">JST-117 الى JST-124 v2 — الجسر الكامل — كل سطر بحروف ظاهرة</div><h1>الجسر: من البنية المجردة الى التحقيق الفيزيائي</h1><div class="muted">16:xx – السبت – 12 ديسمبر 2026 | Asia/Aden — GMT+3 | Jabri Structural Theory</div><div class="muted">دستورنا: Computation is one thing, interpretation is another, proof is a third.</div><div class="muted">القاعدة: الخطأ الذي لا يغير النتيجة نسجله ونواصل. الخطأ الذي يغير قانون الانتقال لا نتجاوزه.</div></div></header><main class="wrap">
+<div class="card"><h2>JST-117 — القناتان في جهاز واحد</h2><pre>q فردي  ==&gt;  3q+1 = 4 mod 6
+q = 2k+1  ==&gt;  3q+1 = 6k+4 = 4 mod 6
+H = H2 + H_eff
+H2 = hbar * g2 * a_{2q}^dagger * a_q^2 + h.c.
+H_eff = hbar * g_eff * (|3q+1&gt;&lt;q| + |q&gt;&lt;3q+1|)
+|psi_out&gt; = c2(q) * |2q&gt;_E + A_D(q) * c4(q) * |3q+1&gt;_O
+A_D(q) = (1 - (-1)^q) / 2</pre><p>اذا q زوجي: يبقى E فقط. اذا q فردي: الفرعان متاحان.</p></div>
+<div class="card"><h2>JST-118 — السعتان من الهاملتوني</h2><pre>|Nq , N1 ; 0_{2q} , 0_{3q+1}&gt;
+F_E = sqrt(Nq*(Nq-1)) , شرط Nq &gt;= 2
+F_O = sqrt(Nq*(Nq-1)*(Nq-2)*N1) , شرط Nq &gt;= 3 , N1 &gt;= 1
+c2(t) = -i * g2 * F_E * t * exp(i*Delta2*t/2) * sinc(Delta2*t/2)
+c4(t) = -i * g_eff * F_O * t * exp(i*Delta4*t/2) * sinc(Delta4*t/2)
+sinc(x) = sin(x)/x
+P_O / P_E = (|g_eff|^2/|g2|^2)*(Nq-2)*N1*[sinc(Delta4*t/2)/sinc(Delta2*t/2)]^2</pre></div>
+<div class="card"><h2>JST-119 — الرنين المشترك</h2><pre>Delta2 = omega_{2q} - 2*omega_q
+Delta4 = omega_{3q+1} - 3*omega_q - omega_1
+Delta2(q) = -omega0 + Omega*q0 + alpha*(2*q^2 - q0^2)
+Delta4(q) = -3*omega0 + 3*Omega*q0 + alpha*(6*q^2 + 6*q - 3*q0^2)
+alpha = 0 , omega0 = Omega*q0  ==&gt;  Delta2 = 0 , Delta4 = 0
+خارج الرنين: Delta2 = 2*alpha*q^2 , Delta4 = 6*alpha*q*(q+1)</pre></div>
+<div class="card"><h2>JST-120 — g2 و g_eff من تكامل الانماط</h2><pre>تصحيح رتبة: a^dagger_{3q+1} * a_q^3 * a_1 يحتوي 5 مؤثرات. ليس chi^(2) ولا chi^(3) ولا chi^(4) القياسي.
+المرحلة الاولى: q + 1 -&gt; q+1 , g_a ∝ chi^(2) * I_a , I_a = integral u_{q+1}* * u_q * u_1
+المرحلة الثانية: 2q + (q+1) -&gt; 3q+1 , g_b ∝ chi^(2) * I_b , I_b = integral u_{3q+1}* * u_{2q} * u_{q+1}</pre></div>
+<div class="card"><h2>JST-121 — S2 و S4 من التداخل</h2><pre>S2 = exp(-q^2/(3*rho^2))
+S4 = exp(-(3*q^2+3*q+1)/(5*rho^2))
+q_{2,int} = sqrt(3)*rho , q_{4,int} = (-3+sqrt(60*rho^2-3))/6 , النسبة -&gt; sqrt(5)/3 = 0.745
+q_{2,res} = sqrt(pi/(2*|alpha|*t)) , q_{4,res} = (-1+sqrt(1+2*pi/(3*|alpha|*t)))/2 , النسبة -&gt; 1/sqrt(3) = 0.577
+q_{2,max} = min(q_{2,res},q_{2,int}) , q_{4,max} = min(q_{4,res},q_{4,int})</pre></div>
+<div class="card"><h2>JST-122 — V بثلاثة ارقام + جدول اختبروني</h2><pre>|Psi_full&gt; = c0*|no transition&gt; + c2*|2q&gt;_E + A_D(q)*c4*|3q+1&gt;_O
+|c0|^2 + |c2|^2 + |A_D*c4|^2 = 1 , P_E + P_O &lt;= 1</pre><table><thead><tr><th>q</th><th>R(q)</th></tr></thead><tbody><tr><td>1</td><td>0.783</td></tr><tr><td>5</td><td>0.655</td></tr><tr><td>10</td><td>0.389</td></tr><tr><td>15</td><td>0.146</td></tr><tr><td>20</td><td>0.0447</td></tr></tbody></table><p>المعاملات: r=0.1 , alpha=0.001 , rho=10 , Nq=10 , N1=10 , t=1 — القواطع: q2_max=17.32 , q4_max=12.41 , النسبة=0.716</p></div>
+<div class="card"><h2>JST-124 v1 — جزئي — ما ثبت وما حذف</h2><pre>ما ثبت: قطرية مصفوفة 3x3 + الحالة المظلمة + شرط الادياباتي بالصيغة الكاملة
+ما حذف: g_eff = (2/pi)*sqrt(g_a^2+g_b^2) — دائرية
+g_eff = g_a*g_b/sqrt(g_a^2+g_b^2) — بلا اشتقاق
+صيغة النبضة الكاوسية — خطأ ابعاد
+ارقام 10^-20 / 10^-8 / 1 — بلا اشتقاق ولا قياس</pre></div>
+<div class="card"><h2>JST-124 v2 — الجسر مشتق</h2><h3>(1) الخريطة: التجويف -&gt; Lambda</h3><pre>H_full = hbar * g_a^0 * a_{q+1}^dagger * a_q * a_1 + hbar * g_b^0 * a_{3q+1}^dagger * a_{2q} * a_{q+1} + h.c.
+تقريب المضخات الكلاسيكية بشرط: N1&gt;&gt;1 , N_{2q}&gt;&gt;1 , Delta N / N &lt;&lt; 1
+a_1 -&gt; alpha_1(t) = sqrt(N1(t)) * exp(i*phi1)
+a_{2q} -&gt; alpha_{2q}(t) = sqrt(N_{2q}(t)) * exp(i*phi_{2q})
+g_a(t) = g_a^0 * alpha_1(t) * I_a(q)
+g_b(t) = g_b^0 * alpha_{2q}(t) * I_b(q)</pre><h3>(2) الحالة المظلمة مع التفاوتات</h3><pre>H/hbar = [ [0, g_a, 0], [g_a, Delta_mid, g_b], [0, g_b, delta] ]
+Delta_mid = omega_{q+1} - omega_q - omega_1
+delta = (omega_{3q+1} - omega_q) - (omega_{2q} + omega_1)
+عند alpha != 0: Delta_mid = 2*alpha*q != 0 , delta != 0
+|D(delta)&gt; = cos(theta)*|q&gt; - sin(theta)*|3q+1&gt; + epsilon(delta)*|q+1&gt;
+epsilon(delta) ≈ delta * sin(theta)*cos(theta) / sqrt(g_a^2 + g_b^2)
+tan(theta) = g_a(t)/g_b(t)
+theta=0 ==&gt; |D&gt;=|q&gt; , theta=pi/2 ==&gt; |D&gt;=-|3q+1&gt;
+الترتيب المعاكس: g_b اولا ثم g_a , واطفاء g_a اولا ثم g_b
+شرط التباطؤ الكامل: |dot(theta)| &lt;&lt; sqrt(g_a^2+g_b^2) + |dot(g_a)*g_b - g_a*dot(g_b)|/(g_a^2+g_b^2)</pre><h3>(3) تكامل شرودنغر العددي — ثم فقط نتكلم عن كفاءة</h3><pre>i*hbar*d/dt [c_q, c_{q+1}, c_{3q+1}]^T = H(t) * [c_q, c_{q+1}, c_{3q+1}]^T
+c_q(0)=1 , c_{q+1}(0)=0 , c_{3q+1}(0)=0
+P_transfer = |c_{3q+1}(T)|^2 , P_leak = |c_{q+1}(T)|^2
+لا صيغة مغلقة — لا رقم كفاءة مفترض — النتيجة من التكامل العددي لكل g_a(t), g_b(t), alpha
+الصياغة المسموحة: STIRAP الادياباتي المثالي ينقل احتمالا يقترب من 1 في النموذج الذري Lambda — ولم يحسب بعد للتجويف.</pre></div>
+<div class="card"><h2>جدول اختبروني — C42-C54</h2><table><thead><tr><th>الرمز</th><th>الاختبار</th><th>المتوقع</th></tr></thead><tbody><tr><td>C42</td><td>P_E+P_O &lt;= 1</td><td>تطبيع كامل</td></tr><tr><td>C43</td><td>هوية النمط != هوية المسار</td><td>سجل E او O</td></tr><tr><td>C44</td><td>q_max = min(q_res,q_int)</td><td>صحيح</td></tr><tr><td>C45</td><td>نسبة التداخل</td><td>0.745 ± 0.02</td></tr><tr><td>C46</td><td>نسبة الرنين</td><td>0.577 ± 0.02</td></tr><tr><td>C47</td><td>q_max كدالة في alpha و rho</td><td>منحنى من 0.745 الى 0.577</td></tr><tr><td>C48</td><td>P_O/P_E عند q صغير</td><td>&gt; 0.5 عند q ≲ 2</td></tr><tr><td>C49</td><td>P_O/P_E عند q كبير</td><td>&lt; 0.1 عند q ≳ 15</td></tr><tr><td>C50</td><td>Delta_mid=0 , g_a,g_b ثابتين</td><td>حالة لا تحتوي |q+1&gt;</td></tr><tr><td>C51</td><td>g_b اولا ثم g_a</td><td>نقل كامل في المعاكس</td></tr><tr><td>C52</td><td>زد G*T من 1 الى 10</td><td>P_transfer ترتفع نحو 1</td></tr><tr><td>C53</td><td>Delta_mid كبير ثم صفر</td><td>اضطرابي vs STIRAP</td></tr><tr><td>C54</td><td>قس P_O/P_E عند q فردي</td><td>تتناسب مع r^2</td></tr></tbody></table></div>
+<div class="card"><h2>الحكم النهائي</h2><table><thead><tr><th>المسألة</th><th>الحكم</th></tr></thead><tbody><tr><td>القناتان في جهاز واحد</td><td class="ok">مشتق — JST-117</td></tr><tr><td>السعتان + الرنين</td><td class="ok">مشتق — JST-118/119</td></tr><tr><td>التداخل + القواطع</td><td class="ok">مشتق — 0.745 / 0.577</td></tr><tr><td>g_eff من STIRAP</td><td class="ok">مشتق كخريطة + تفاوتات + تكامل عددي — JST-124 v2</td></tr><tr><td>التطبيع</td><td class="ok">مصحح — P_E+P_O &lt;= 1</td></tr><tr><td>لماذا هذه الشجرة بالذات؟</td><td class="warn">لم يشتق — سؤال تفسيري</td></tr></tbody></table><p><b>التحدي للجنة:</b> هذه هي القنوات — هذه هي القواطع — هذه هي الحالة المظلمة — هذه هي اختبارات C50-C54 — فإن كان في سطر واحد خطأ — فليظهروه.</p></div>
+</main><footer style="text-align:center;color:#9aa8bd;font-size:13px;padding:20px">jst-bridge-msg.html — JST-117 الى JST-124 v2 — Computation / Interpretation / Proof — منفصلة<br>16:xx – السبت – 12 ديسمبر 2026</footer></body></html>

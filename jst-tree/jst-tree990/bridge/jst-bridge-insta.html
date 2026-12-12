@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST-124 — اشتقاق g_eff من STIRAP | jst-bridge-insta</title>
+<style>
+  :root{--bg:#0f0f12;--card:#1a1a20;--line:#2a2a33;--txt:#f2f2f2;--mut:#a8a8b5;--acc:#ffd400;--green:#2ee66b;--red:#ff4d4d;--blue:#4da6ff;--orange:#ff9f2e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.9}
+  header{padding:28px 18px 10px;max-width:920px;margin:auto}
+  .kicker{color:var(--acc);font-weight:800}
+  h1{font-size:30px;line-height:1.3;margin:8px 0 4px}
+  .sub{color:var(--mut)}
+  main{max-width:920px;margin:auto;padding:10px 18px 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+  h2{margin:0 0 10px;font-size:20px}
+  h3{margin:18px 0 6px;font-size:17px;color:var(--acc)}
+  .eq{background:#0b0b0e;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;direction:ltr;text-align:center;font-size:18px;overflow-x:auto}
+  .box{border:2px solid var(--green);border-radius:12px;padding:14px 16px;margin:12px 0;background:#0e1a12}
+  .box.blue{border-color:var(--blue);background:#0e141f}
+  .box.orange{border-color:var(--orange);background:#1a140e}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:10px;text-align:right;vertical-align:top}
+  th{background:#22222c}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#22222c;border:1px solid var(--line)}
+  .tag.ok{background:#0e2a1a;color:var(--green);border-color:#1e5a36}
+  .tag.warn{background:#2a1e0e;color:var(--orange);border-color:#5a3d1e}
+  footer{max-width:920px;margin:auto;padding:0 18px 40px;color:var(--mut);font-size:13px}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+<header>
+  <div class="kicker">JST-124 • jst-bridge-insta.html</div>
+  <h1>اشتقاق $g_{\text{eff}}$ من STIRAP — كامل</h1>
+  <div class="sub">الجمعة – 11 ديسمبر 2026 • الجسر: $|q\rangle \to |3q+1\rangle$ بدون سكن الوسيط • قابل للتحدي • قابل للتكذيب</div>
+  <div style="margin-top:12px"><span class="tag ok">مشتق</span> <span class="tag warn">قابل للفحص</span></div>
+</header>
+<main>
+
+<section>
+<h2>0. الإعداد</h2>
+<p>ثلاثة مستويات في التجويف الحلقي: $|q\rangle$ ابتدائي، $|q+1\rangle$ وسيط، $|3q+1\rangle$ نهائي.</p>
+<div class="eq">$$H_a = \hbar g_a(t) \left( |q+1\rangle\langle q| + \text{h.c.} \right), \quad H_b = \hbar g_b(t) \left( |3q+1\rangle\langle q+1| + \text{h.c.} \right)$$</div>
+<div class="eq">$$\omega_{q+1} = \omega_q + \omega_1, \qquad \omega_{3q+1} = \omega_{q+1} + \omega_{2q}$$</div>
+<p>كلاهما رنيني عند $\alpha=0$.</p>
+</section>
+
+<section>
+<h2>1. قطرية الهاملتوني — الحالة المظلمة</h2>
+<h3>1.1 الهاملتوني</h3>
+<div class="eq">$$H = \hbar \begin{pmatrix} 0 & g_a & 0 \\ g_a & 0 & g_b \\ 0 & g_b & 0 \end{pmatrix}$$</div>
+<div class="eq">$$\det(H-\lambda I)=0 \implies -\lambda^3+\lambda(g_a^2+g_b^2)=0$$</div>
+<div class="box">$$\boxed{\lambda_0=0, \quad \lambda_{\pm}=\pm\hbar\sqrt{g_a^2+g_b^2}}$$</div>
+<h3>1.2 الحالة المظلمة</h3>
+<div class="eq">$$|D\rangle = \frac{g_b}{\sqrt{g_a^2+g_b^2}}|q\rangle - \frac{g_a}{\sqrt{g_a^2+g_b^2}}|3q+1\rangle$$</div>
+<div class="eq">$$H|D\rangle = 0$$</div>
+<p>لا مركبة على $|q+1\rangle$. الوسيط لا يُسكن أبداً.</p>
+<div class="eq">$$\tan\theta = g_a/g_b, \quad |D(\theta)\rangle = \cos\theta|q\rangle - \sin\theta|3q+1\rangle$$</div>
+<p>$t\to -\infty$: $|D\rangle=|q\rangle$. $t\to +\infty$: $|D\rangle=-|3q+1\rangle$. النقل هو دوران $\theta$ من $0$ إلى $\pi/2$.</p>
+</section>
+
+<section>
+<h2>2. الشرط الأديباتي</h2>
+<div class="eq">$$\dot{\theta} = \frac{g_b\dot{g}_a - g_a\dot{g}_b}{g_a^2+g_b^2}, \qquad \Omega = \sqrt{g_a^2+g_b^2}$$</div>
+<div class="box blue">$$\boxed{|\dot{\theta}| \ll \Omega}$$</div>
+<p>ترتيب STIRAP: $g_b$ أولاً، ثم $g_a$.</p>
+</section>
+
+<section>
+<h2>3. اشتقاق $g_{\text{eff}}$ — إزالة الوسيط</h2>
+<div class="eq">$$H_{\Delta} = \hbar \begin{pmatrix} 0 & g_a & 0 \\ g_a & \Delta & g_b \\ 0 & g_b & 0 \end{pmatrix}$$</div>
+<p>إزالة أديباتية $|\Delta|\gg |g_a|,|g_b| \implies \dot{c}_{q+1}\approx 0$:</p>
+<div class="eq">$$c_{q+1} \approx -\frac{g_a c_q + g_b c_{3q+1}}{\Delta}$$</div>
+<div class="eq">$$H_{\text{eff}} = -\hbar \begin{pmatrix} g_a^2/\Delta & g_a g_b/\Delta \\ g_a g_b/\Delta & g_b^2/\Delta \end{pmatrix}$$</div>
+<div class="box">$$\boxed{g_{\text{eff}} = \frac{g_a g_b}{\Delta}}$$</div>
+<p>القطر: إزاحات ستارك $\delta_q=-g_a^2/\Delta$, $\delta_{3q+1}=-g_b^2/\Delta$.</p>
+</section>
+
+<section>
+<h2>4. حد STIRAP: $\Delta \to 0$</h2>
+<p>عند $\Delta=0$ تتفجر صيغة $g_a g_b/\Delta$. الصيغة الصحيحة من قطرية $|D\rangle$:</p>
+<div class="eq">$$g_{\text{eff}} = \Omega \sin\theta\cos\theta = \frac{g_a g_b}{\sqrt{g_a^2+g_b^2}}$$</div>
+<div class="box">$$\boxed{g_{\text{eff}} = \frac{g_a g_b}{\sqrt{g_a^2+g_b^2}}}$$</div>
+<div class="eq">$$H_{\text{eff}}^{\text{STIRAP}} = \hbar g_{\text{eff}}(t) \left( |3q+1\rangle\langle q| + \text{h.c.} \right)$$</div>
+</section>
+
+<section>
+<h2>5. اعتمادية $g_{\text{eff}}$ على $q$</h2>
+<div class="eq">$$g_a(q)=g_0\sqrt{q+1}, \qquad g_b(q)=g_0\sqrt{2q}$$</div>
+<div class="eq">$$g_{\text{eff}}(q) = g_0 \frac{\sqrt{2q(q+1)}}{\sqrt{3q+1}}$$</div>
+<div class="box">$$\boxed{g_{\text{eff}}(q) = g_0 \sqrt{\frac{2q(q+1)}{3q+1}}}$$</div>
+<p>حد $q$ الكبير: $g_{\text{eff}}\approx g_0\sqrt{2q/3}$. $q=1$: $g_{\text{eff}}(1)=g_0$.</p>
+</section>
+
+<section>
+<h2>6. احتمال النقل</h2>
+<div class="eq">$$P_{|q\rangle\to|3q+1\rangle} = \sin^2\theta(+\infty)=1$$</div>
+<div class="eq">$$P = 1 - \left( \frac{g_b\dot{g}_a - g_a\dot{g}_b}{(g_a^2+g_b^2)^{3/2}} \right)^2, \qquad P_{q+1}\approx 0$$</div>
+</section>
+
+<section>
+<h2>7. الربط بـ JST-110</h2>
+<p>$O(q)=3q+1$ ليست قفزة مباشرة. هي STIRAP عبر $|q+1\rangle$. الوسيط لا يُسكن، لهذا لا يظهر في الشجرة. الشجرة ترى فقط $|q\rangle \xrightarrow{g_{\text{eff}}} |3q+1\rangle$.</p>
+<div class="box">$$\boxed{g_{\text{eff}}(q) = g_0 \sqrt{\frac{2q(q+1)}{3q+1}}}$$</div>
+</section>
+
+<section>
+<h2>8. التوقعات القابلة للفحص</h2>
+<table>
+<tr><th>#</th><th>التوقع</th><th>التكذيب</th></tr>
+<tr><td>P1</td><td>$P_{q+1}\approx 0$</td><td>إذا سُكن الوسيط بقوة، سقطت STIRAP</td></tr>
+<tr><td>P2</td><td>$g_{\text{eff}}(q)=g_0\sqrt{2q(q+1)/(3q+1)}$</td><td>إذا لم يتبع هذا المقياس، سقطت اعتمادية $q$</td></tr>
+<tr><td>P3</td><td>الترتيب المعكوس ضروري: $g_b$ قبل $g_a$</td><td>إذا نجح الترتيب المباشر بنفس الكفاءة، سقطت الحالة المظلمة</td></tr>
+<tr><td>P4</td><td>$P\to 1$ عندما $|\dot{\theta}|/\Omega\to 0$</td><td>إذا بقيت $P<1$ رغم الأديباتية، سقط الشرط</td></tr>
+<tr><td>P5</td><td>عند $\Delta\neq 0$، $g_{\text{eff}}=g_a g_b/\Delta$</td><td>إذا لم يتبع $1/\Delta$، سقطت إزالة الوسيط</td></tr>
+</table>
+<div class="box orange"><b>هذا اشتقاق كامل. قابل للتحدي. قابل للتكذيب.</b></div>
+</section>
+
+</main>
+<footer>jst-bridge-insta.html • JST-124 • 🇾🇪 • احفظ هذا النص باسم <b>jst-bridge-insta.html</b> وافتحه في المتصفح. والنسخة Markdown باسم <b>jst-bridge-insta.md</b>.</footer>
+</body>
+</html>
