@@ -1,0 +1,231 @@
+% what-theory-ar.tex — v3.0.0 — XeLaTeX فقط
+% ترجم بـ: xelatex what-theory-ar.tex
+\documentclass[12pt,a4paper]{article}
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\setsansfont{Amiri}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+\newcommand{\Eop}{\mathrm{E}}
+\newcommand{\Oop}{\mathrm{O}}
+
+\title{رحلة شجرة الجبري AB \\ \textenglish{JST-DNA — General Affine Theory of DNA — v3.0.0}}
+\author{م. عبدالله الجبري — صنعاء، اليمن \\ \textenglish{Eng. Abdulla Al-Jabri — Independent Researcher — Sana'a, Republic of Yemen} \\ \textenglish{ORCID: 0009-0003-3319-3822 — jabri62018@gmail.com — jabri-com.vercel.app}}
+\date{12 ديسمبر 2026م}
+
+\begin{document}
+\maketitle
+
+\begin{tcolorbox}[colback=yellow!10,colframe=orange!80!black,title=روح «خط الستين»]
+صياغة عامة، اشتقاق واضح، ثم نتائج الاختبار، دون أن نخلط البرهان بالقياس العددي.\\
+القاعدة: الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=yellow!15,colframe=orange!90!black,title=0 — التحدي — JST-110 — يُقرأ أولا]
+هذا اشتقاق كامل. قابل للتحدي. قابل للتكذيب.\\
+\textbf{التحدي 1 — القانون:} $F_{r,\delta}(q) = r q + \delta$ — من يجد خطأ في أن $\Eop = F_{2,0}$ و $\Oop = F_{3,1}$ هما حالتان من نفس القانون — فليظهره.\\
+\textbf{التحدي 2 — التقليم:} $4 \to 1 \notin T$ — من يجد أن $4 \to 1$ مولّدة في البناء الأمامي من 1 بـ $\Eop$ و $\Oop$ — فليظهرها.\\
+\textbf{التحدي 3 — القياس:} C42-C54 — من يفشّلها تجريبيا — في $E_{\mathrm{raw}}$، بـ $r_i$ لكل قالب، وبـ CI — فليفشلها. عندها يسقط التحقيق، لا البنية.\\
+\textbf{التحدي 4 — mod 6:} $q$ فردي $\Rightarrow 3q+1 \equiv 4 \pmod 6$ — من يجد $q$ فرديا يعطي غير ذلك — فليظهره.
+\end{tcolorbox}
+
+\section{من أين جاءت القناتان؟ — الجسر JST-PHY-WA}
+هذا القسم ملخص. الاشتقاق الكامل في JST-PHY-WA.\\
+\textbf{الفرع E — من $\chi^{(2)}$:} $H_2 = \hbar g_2 a_{2q}^{\dagger} a_q^2 + \mathrm{h.c.} \to 2q$\\
+المعامل 2 خرج من $\delta_{m,i+j}$ في حفظ الزخم الزاوي المداري.\\
+\textbf{الفرع O — من $\chi^{(4)}$:} $H_4 = \hbar g_4 a_{3q+1}^{\dagger} a_q^3 a_1 + \mathrm{h.c.} \to 3q+1$\\
+الإزاحة $+1$ خرجت من شحنة النمط المرجعي $a_1$ في $\delta_{m,i+j+k+s}$. لم توضع كإزاحة حسابية.\\
+\textbf{الانتقاء الفردي:} $A_D(q) = (1-(-1)^q)/2 \to$ الفردي فقط يدخل O.\\
+\textbf{القطع الفيزيائي:} $\Delta_2(q) = -2\kappa q^2$ ، $\Delta_4(q) = -6\kappa q(q+1)$ ، $q_{\max,4} / q_{\max,2} \approx 1/\sqrt{3}$
+
+\section{التعريف الأساسي — تصحيح الاتجاه في v3}
+في v2.0.0 كتبنا $O(x) = (x-1)/3$. هذا هو \textbf{العكس}، لا البناء. في v3 نثبّت الاتجاهين:
+\begin{tcolorbox}[colback=gray!5,colframe=black]
+\textbf{البناء الأمامي:} $\Eop(q) = 2q$ \quad | \quad $\Oop(q) = 3q+1$ \quad (فقط إذا كان $q$ فرديا)\\
+\textbf{دالة الأب:} $p(n) = n/2$ إذا $n$ زوجي \quad | \quad $p(n) = (n-1)/3$ إذا $n \equiv 4 \pmod 6$
+\end{tcolorbox}
+لتكن كلمة DNA: $W = w_1 w_2 \dots w_L$, $w_i \in \{\Eop, \Oop\}$ وتُقرأ من الجذر إلى العضو. نعرّف $e$ عدد رموز $\Eop$، و $o$ عدد رموز $\Oop$. ويكون تركيب الكلمة تحويلا تآلفيا:
+\begin{equation}
+\Phi_W(x) = A(W) \cdot x + B(W)
+\end{equation}
+
+\section{النظرية الأولى: معامل النمو}
+\begin{equation}
+A(W) = \frac{2^{e(W)}}{3^{o(W)}}
+\end{equation}
+كل تطبيق للقناة $\Eop$ يضرب المعامل في 2، وكل تطبيق للقناة $\Oop$ يضربه في $1/3$. إذن $A$ يعتمد على عدد القنوات، ولا يعتمد على ترتيبها.
+
+\section{النظرية الثانية: معامل الترتيب}
+إذا كان $\Eop_{>j}$ عدد رموز $\Eop$ بعد الموضع $j$، و $\Oop_{>j}$ عدد رموز $\Oop$ بعده، فإن:
+\begin{equation}
+B(W) = -\sum_{j: w_j=\Oop} \frac{2^{\Eop_{>j}}}{3^{\Oop_{>j}+1}}
+\end{equation}
+\begin{equation}
+\Phi_W(x) = \frac{2^{e}}{3^{o}} \cdot x - \sum_{j: w_j=\Oop} \frac{2^{\Eop_{>j}}}{3^{\Oop_{>j}+1}}
+\end{equation}
+وعند البدء من الجذر 1:
+\begin{equation}
+R(W) = A(W) + B(W)
+\end{equation}
+\textbf{ضبط دقيق:} $A$ و $B$ معاملان صحيحان في التركيب التآلفي، لكنهما لا يمثلان بالضرورة عددا صحيحا منفردا. مثال: $W=\Eop\Eop\Eop\Eop\Oop \to A=16/3$, $B=-1/3$, و $A+B=5$.
+
+\section{نظرية البادئات والقبول الكامل}
+لتكن $W_k = w_1 \dots w_k$ بادئة الكلمة. نحسب لكل بادئة $R_k = A(W_k) + B(W_k)$.\\
+$W$ مقبولة $\iff R_k \in \mathbb{Z}_{>0}$ $\forall k$، و $R_k \equiv 4 \pmod 6$ قبل كل $\Oop$ في اتجاه الأب، و $q_k$ فردي قبل كل $\Oop$ في البناء الأمامي.
+
+\section{مبرهنة أول كسر}
+\begin{equation}
+k^* = \min \{ k : \text{شرط القبول يفشل عند البادئة } W_k \}
+\end{equation}
+يسمى موضع الكسر الأول. يفصل بين المخالفة الأصلية والمخالفات اللاحقة.
+
+\section{نظرية مسافة الإصلاح}
+لتكن $A(W) = \{ V : V \text{ مقبولة و } V \text{ لها نفس رموز } W \}$. تكون مسافة الإصلاح:
+\begin{equation}
+d_{\mathrm{repair}}(W) = \min_{V \in A(W)} d_{\mathrm{adj}}(W,V)
+\end{equation}
+حيث $d_{\mathrm{adj}}$ أقل عدد من تبديلات الرمزين المتجاورين. إذا كانت $W$ مقبولة: $d_{\mathrm{repair}}(W)=0$. هذه صياغة عامة، وليست بعدُ مبرهنة تقول إن لكل كلمة مرفوضة إصلاحا محدودا.
+
+\section{التقليم عند 4 — جديد في v3}
+الشجرة هي الإغلاق الأمامي: $S_0 = \{1\}$, $S_{n+1} = \Eop(S_n) \cup \Oop(S_n \cap \{\text{فردي}\})$.\\
+التزايد الصارم: $\Eop(q)-q = q > 0$, $\Oop(q)-q = 2q+1 > 0$. إذن أي مدار أمامي: $1 = q_0 < q_1 < \dots$ — لا عودة إلى 1.\\
+حالة 4: $p(4) = 4/2 = 2$ — الحافة المولّدة هي $2 \to 4$ عبر $\Eop$. العكس الجبري $(4-1)/3 = 1$ هو عكس صوري، لا حافة أمامية. فالحافة $1 \to 4$ عبر $\Oop$ \textbf{غير مولّدة — لا ممنوعة}.
+
+\section{النتائج العددية}
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+الاختبار & النتيجة \\
+\midrule
+مسح الأعضاء 1–500 & 500 مقبولة — PASS 500/500 على المجال المحدود فقط \\
+معاملات DNA(27) & تطابق تام \\
+تبديل الموضعين 3 و4 & أول كسر عند $k=3$ — $R_3=8$ \\
+إصلاح DNA(27) & تبديل واحد \\
+الطفرات المزدوجة العشوائية & 200 تجربة \\
+\bottomrule
+\end{tabular}
+\end{table}
+نتائج الطفرات: مسافة 0: 12، مسافة 1: 80، مسافة 2: 108، أكبر من 2 ضمن البحث: 0.\\
+\textbf{ضبط دقيق:} 500/500 تثبت نجاح الاختبار على المجال المحدود 1–500، ولا تثبت وجود DNA مقبول لكل عدد موجب. نتائج الطفرات مشجعة، لكن لم نثبت بعد قانونا عاما يضمن الإصلاح لكل كلمة.
+
+\section{المثال المرجعي: DNA(27)}
+\begin{equation}
+A(27) = \frac{1180591620717411303424}{36472996377170786403}
+\end{equation}
+\begin{equation}
+B(27) = \frac{-195820718533800070543}{36472996377170786403}
+\end{equation}
+\begin{equation}
+A(27) + B(27) = 27
+\end{equation}
+أما بعد تبديل الموضعين 3 و4: $R_3=8$، لكن $8 \not\equiv 4 \pmod 6$، فتُرفض الكلمة عند أول دخول غير صالح لقناة $\Oop$.
+
+\section{الخلاصة}
+\begin{equation}
+A = \frac{2^{e}}{3^{o}} \quad | \quad B = -\sum_{\Oop} \frac{2^{\Eop_{>\Oop}}}{3^{\Oop_{>\Oop}+1}} \quad | \quad R_k = A_k + B_k \quad | \quad \text{القبول} \iff \text{سلامة جميع البادئات}
+\end{equation}
+لا تُقيَّم كلمة DNA بناتجها النهائي وحده؛ بل ببنيتها التآلفية، وترتيب قنواتها، وسلامة جميع بادئاتها.
+
+\section{ما الذي أثبتناه، وما الذي بقي للقياس؟}
+\textbf{أثبتناه — اشتقاق:} (1) $\Eop=2q$ و $\Oop=3q+1$ هما حالتان من $F_{r,\delta}(q)=rq+\delta$. (2) $\Eop$ من $\chi^{(2)}$ و $\Oop$ من $\chi^{(4)}$ مع نمط مرجعي $a_1$. (3) $4 \to 1 \notin T$ في البناء الأمامي، وأن $p(4)=2$. (4) القطع الفيزيائي $q_{\max,4}/q_{\max,2}=1/\sqrt{3}$.\\
+\textbf{لم نثبته — بقي للقياس C42-C54:} (1) أن جهازا حقيقيا بمعاملات $r$ و $\alpha$ و $\rho$ ينتج هذه الشجرة. (2) أن RH أو كولاتز محلولتان. هذا الملف لا يدعي حل RH ولا حل كولاتز.\\
+\textbf{الصياغة الصحيحة مثل ريمان:} «\textbf{إذا} كان الجهاز بمعاملات كذا، \textbf{فإن} تفاعلاته تنتج شجرة الجبري — وهذا تحديي C42-C54.» فإذا فُشّل القياس، سقط التحقيق، لا البنية.
+
+\vspace{1cm}
+\begin{center}
+\textbf{اذهب من جذر شجرة الجبري إلى تاجها… ستعود حتماً لجذرها، أو تتبعثر في الفضاء!}\\
+🌹 من صنعاء إلى العالم — \#فلسطين\_عربية
+\end{center}
+
+
+
+
+% ===== الصور — كل الملفات في قائمتك =====
+\usepackage{graphicx}
+\usepackage{float}
+
+\section{Gallery — معرض الشجرة}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jabri-photo.png}
+\caption{Eng. Abdulla Al-Jabri — Sana'a}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{atlas.png}
+\caption{Atlas — JST Map}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jabri-tree1.png}
+\caption{Tree 1 — Root}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jabri-tree2.png}
+\caption{Tree 2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree1.png}
+\caption{JST Tree 1 — Root}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree2.png}
+\caption{JST Tree 2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree3.png}
+\caption{JST Tree 3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree4.png}
+\caption{JST Tree 4}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree5.png}
+\caption{JST Tree 5}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree6.png}
+\caption{JST Tree 6}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree7.png}
+\caption{JST Tree 7}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree8.png}
+\caption{JST Tree 8 — Full Tree}
+\end{figure}
+\end{document}

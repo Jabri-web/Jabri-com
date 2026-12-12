@@ -1,1 +1,223 @@
-test
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>رحلة شجرة الجبري AB — JST-DNA v3.0.0</title><style>:root{--ink:#141210;--mut:#6a5f56;--line:#e8ddd0;--bg:#fffdf8;--soft:#faf3e8;--gold:#a67c1a;--green:#0a7a3a}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}header{padding:28px 20px 10px;max-width:900px;margin:auto}.meta{color:var(--mut);font-size:14px}h1{font-size:28px;line-height:1.4;margin:8px 0}h2{font-size:22px;margin:38px 0 12px;border-bottom:2px solid var(--gold);padding-bottom:6px}h3{font-size:17px;margin:22px 0 6px}main{max-width:900px;margin:auto;padding:0 20px 40px}pre{background:#111;color:#f5f5f5;padding:14px 16px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;font-size:15px;line-height:1.7}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:center}th{background:var(--soft)}.callout{border:1px solid var(--line);border-left:5px solid var(--gold);padding:14px 16px;border-radius:8px;background:var(--soft);margin:14px 0}.challenge{border:2px solid var(--gold);padding:16px 18px;border-radius:12px;background:#fff8e6;margin:16px 0}.bridge{border:1px solid #2b4d6d;background:#eef6ff;border-radius:12px;padding:16px 18px;margin:14px 0}.nav{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.nav a{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);background:#fff;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}footer{max-width:900px;margin:auto;padding:18px 20px 34px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}.hero{background:linear-gradient(135deg,#141210,#3a2f1a);color:#fff;border-radius:16px;padding:26px 24px;margin:18px 0;text-align:center}.hero p{margin:6px 0}.finale{background:linear-gradient(135deg,#faf3e8,#fff);border:2px solid var(--gold);border-radius:16px;padding:26px 24px;margin:26px 0;text-align:center}.finale .big{font-size:22px;font-weight:800;line-height:1.8}.finale .small{color:var(--mut);font-size:14px}.gallery{margin:30px 0 10px}.grid-gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}@media(max-width:640px){.grid-gallery{grid-template-columns:1fr}}.grid-gallery figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.grid-gallery img{width:100%;height:auto;display:block;cursor:zoom-in}.grid-gallery figcaption{padding:10px 12px;font-size:14px;color:var(--mut);text-align:center;border-top:1px solid var(--line)}.grid-gallery figcaption b{color:var(--ink)}
+
+/* ===== الوضع الليلي — Night Mode ===== */
+body.dark{--ink:#f5ede0;--mut:#c8b8a5;--line:#3a2f22;--bg:#12100d;--soft:#1e1a14}
+body.dark .hero{background:linear-gradient(135deg,#000,#2a1f0d)}
+body.dark .finale{background:linear-gradient(135deg,#1e1a14,#12100d)}
+body.dark .challenge{background:#241a08}
+body.dark .bridge{background:#101a24}
+body.dark .nav a{background:#1e1a14;color:#f5ede0}
+body.dark .grid-gallery figure{background:#1e1a14}
+body.dark pre{background:#000}
+body.dark table th{background:#1e1a14}
+/* زر عايم */
+.night-btn{position:fixed;bottom:18px;left:18px;z-index:9999;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:#141210;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+body.dark .night-btn{background:#faf3e8;color:#141210}
+
+</style></head>
+
+
+<body>
+<header>
+  
+  <!-- زر الوضع الليلي العايم -->
+<button class="night-btn" id="nightBtn" title="وضع ليلي / نهاري">🌙</button>
+  
+  
+  <div class="meta">v3.0.0 — 12 ديسمبر 2026م — what-theory-ar.html v3.0.0<br>Eng. Abdulla Al-Jabri — Independent Researcher — Sana'a - Republic of Yemen<br>يُقرأ مع: JST-PHY-WA (الاشتقاق الفيزيائي) + JST-110 (التحدي) + jst-bridge-wa.md v1.0</div>
+<h1>رحلة شجرة الجبري AB<br><span>JST-DNA — General Affine Theory of DNA — v3.0.0</span></h1>
+<p><b>العنوان:</b> رحلة شجرة الجبري AB — Al-Jabri's Affine DNA Theory — The A/B Structure, Prefix Admissibility, and Repair Distance<br><b>المؤلف:</b> م. عبدالله الجبري — صنعاء، اليمن 🇾🇪</p>
+<div class="nav"><a href="https://jabri-com.vercel.app/">🌴 واحة الجبري — الرئيسية</a><a href="what-theory-en.html">English — النسخة الإنجليزية</a><a href="jst-phy-wa.html">JST-PHY-WA — الاشتقاق الفيزيائي</a><a href="jst-phy-wa-en.html">JST-PHY-WA — English</a><a href="jst-bridge-wa.md">JST Bridge — WA</a></div>
+<div class="callout"><b>روح «خط الستين»:</b> صياغة عامة، اشتقاق واضح، ثم نتائج الاختبار، دون أن نخلط البرهان بالقياس العددي.<br><b>القاعدة:</b> الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.</div>
+<div class="challenge"><b>0 — التحدي — JST-110 — يُقرأ أولا</b><br>هذا اشتقاق كامل. قابل للتحدي. قابل للتكذيب.<br><br><b>التحدي 1 — القانون:</b> F<sub>r,δ</sub>(q) = r q + δ — من يجد خطأ في أن E = F<sub>2,0</sub> و O = F<sub>3,1</sub> هما حالتان من نفس القانون — فليظهره.<br><b>التحدي 2 — التقليم:</b> 4 → 1 ∉ T — من يجد أن 4 → 1 مولّدة في البناء الأمامي من 1 بـ E و O — فليظهرها.<br><b>التحدي 3 — القياس:</b> C42-C54 — من يفشّلها تجريبيا — في E<sub>raw</sub>، بـ r<sub>i</sub> لكل قالب، وبـ CI — فليفشلها. عندها يسقط التحقيق، لا البنية.<br><b>التحدي 4 — mod 6:</b> q فردي ⇒ 3q+1 ≡ 4 (mod 6) — من يجد q فرديا يعطي غير ذلك — فليظهره.</div>
+
+
+
+</header><main><div class="hero"><p style="font-size:26px;font-weight:800">مقبول بتقدير امتياز… أو تحت الإصلاح! 🌹</p><p>من الجذر إلى التاج — ومن التاج إلى الجذر</p></div>
+<h2>0.5 — من أين جاءت القناتان؟ — الجسر JST-PHY-WA</h2>
+<div class="bridge"><b>هذا القسم ملخص. الاشتقاق الكامل في JST-PHY-WA.</b><br><br><b>الفرع E — من χ<sup>(2)</sup>:</b><br>H<sub>2</sub> = ħ g<sub>2</sub> a<sub>2q</sub><sup>†</sup> a<sub>q</sub><sup>2</sup> + h.c. &nbsp; → &nbsp; <b>2q</b><br>المعامل 2 خرج من δ<sub>m,i+j</sub> في حفظ الزخم الزاوي المداري.<br><br><b>الفرع O — من χ<sup>(4)</sup>:</b><br>H<sub>4</sub> = ħ g<sub>4</sub> a<sub>3q+1</sub><sup>†</sup> a<sub>q</sub><sup>3</sup> a<sub>1</sub> + h.c. &nbsp; → &nbsp; <b>3q+1</b><br>الإزاحة +1 خرجت من شحنة النمط المرجعي a<sub>1</sub> في δ<sub>m,i+j+k+s</sub>. لم توضع كإزاحة حسابية.<br><br><b>الانتقاء الفردي — من الدوران:</b><br>A<sub>D</sub>(q) = (1-(-1)<sup>q</sup>)/2 &nbsp; → &nbsp; الفردي فقط يدخل O.<br><br><b>القطع الفيزيائي — من التشتت:</b><br>Δ<sub>2</sub>(q) = -2κq<sup>2</sup> &nbsp; , &nbsp; Δ<sub>4</sub>(q) = -6κq(q+1) &nbsp; , &nbsp; q<sub>max,4</sub> / q<sub>max,2</sub> ≈ 1/√3<br>الشجرة اللانهائية رياضيا تصير شجرة منتهية فيزيائيا.</div>
+<p><b>الخلاصة:</b> القناتان ليستا قاعدتين عددتين مفترضتين. هما ناتج حفظ الزخم الزاوي + حفظ الطاقة + نمط مرجعي مضخوخ.</p>
+<h2>1. التعريف الأساسي — تصحيح الاتجاه في v3</h2>
+<p><b>تنبيه v3 — اقرأ هذا أولا:</b> في v2.0.0 كتبنا O(x) = (x-1)/3. هذا هو <b>العكس</b>، لا البناء. في v3 نثبّت الاتجاهين:</p>
+<div class="callout"><b>البناء الأمامي — من الجذر إلى العضو:</b><br>E(q) = 2q &nbsp;&nbsp; | &nbsp;&nbsp; O(q) = 3q+1 &nbsp; (فقط إذا كان q فرديا)<br><br><b>دالة الأب — من العضو إلى الجذر:</b><br>p(n) = n/2 &nbsp; إذا n زوجي &nbsp;&nbsp; | &nbsp;&nbsp; p(n) = (n-1)/3 &nbsp; إذا n ≡ 4 (mod 6)</div>
+<p>لتكن كلمة DNA:</p><pre>W = w_1 w_2 ... w_L,  w_i in {E, O}</pre><p>وتُقرأ من الجذر إلى العضو، وفق قناتي البناء الأمامي:</p><pre>E(q) = 2q
+O(q) = 3q+1   [ q odd only ]</pre><p>حيث لا تكون قناة O مقبولة في البناء الأمامي إلا إذا كان q فرديا. وفي اتجاه الأب، لا تكون قناة O مقبولة إلا إذا كان: n ∈ Z<sub>&gt;0</sub>، و n ≡ 4 (mod 6).</p><p>نعرّف: e = عدد رموز E، o = عدد رموز O. ويكون تركيب الكلمة تحويلاً تآلفياً:</p><div class="callout"><b>Φ<sub>W</sub>(x) = A(W)·x + B(W)</b></div>
+<h2>2. النظرية الأولى: معامل النمو</h2><p>لكل كلمة DNA، مهما كان ترتيب رموزها:</p><div class="callout"><b>A(W) = 2<sup>e(W)</sup> / 3<sup>o(W)</sup></b></div><p><b>الاشتقاق:</b> كل تطبيق للقناة E يضرب المعامل في 2، وكل تطبيق للقناة O يضربه في 1/3. وبعد جميع التطبيقات: A = 2<sup>e</sup> / 3<sup>o</sup>. إذن A يعتمد على عدد القنوات، ولا يعتمد على ترتيبها.</p>
+<h2>3. النظرية الثانية: معامل الترتيب</h2><p>يعتمد الحد الثابت B على ترتيب الرموز. إذا كان E<sub>&gt;j</sub> عدد رموز E بعد الموضع j، و O<sub>&gt;j</sub> عدد رموز O بعده، فإن:</p><div class="callout"><b>B(W) = - Σ<sub>j: w<sub>j</sub>=O</sub> 2<sup>E<sub>&gt;j</sub></sup> / 3<sup>O<sub>&gt;j</sub>+1</sup></b><br><b>Φ<sub>W</sub>(x) = (2<sup>e</sup>/3<sup>o</sup>)·x - Σ<sub>j: w<sub>j</sub>=O</sub> 2<sup>E<sub>&gt;j</sub></sup> / 3<sup>O<sub>&gt;j</sub>+1</sup></b></div><p>هذه الصيغة تفصل بين أثرين: A مقدار التأثير التراكمي للقنوات. B أثر ترتيب القنوات في الناتج. وعند البدء من الجذر 1:</p><div class="callout"><b>R(W) = A(W) + B(W)</b></div><div class="callout"><b>ضبط دقيق — معنى A و B:</b><br>الأدق ألا نقول إن A وحده أو B وحده «غير صحيح». فهما معاملان صحيحان في التركيب التآلفي، لكنهما لا يمثلان بالضرورة عدداً صحيحاً منفرداً. الذي يعطي العضو النهائي عند الجذر هو: R = A + B.<br>مثال: W=EEEEO → A=16/3، B=-1/3 — معاملان تآلفيان صحيحان — و A+B=5.</div><p>وهذه هي صيغة العضو النهائي الذي تنتجه الكلمة.</p>
+<h2>4. نظرية البادئات والقبول الكامل</h2><p>لتكن W<sub>k</sub> = w<sub>1</sub>…w<sub>k</sub> بادئة الكلمة بطول k. نحسب لكل بادئة:</p><div class="callout"><b>R<sub>k</sub> = A(W<sub>k</sub>) + B(W<sub>k</sub>)</b></div><p>تعريف القبول الكامل: تكون كلمة DNA مقبولة إذا وفقط إذا تحققت الشروط:</p><div class="callout"><b>W مقبولة ⟺ R<sub>k</sub> ∈ Z<sub>&gt;0</sub> ∀k، و R<sub>k</sub> ≡ 4 (mod 6) قبل كل O في اتجاه الأب، و q<sub>k</sub> فردي قبل كل O في البناء الأمامي</b></div><p>هذا هو معيار القبول الكامل، وليس مجرد صحة الناتج النهائي.</p>
+<h2>5. مبرهنة أول كسر</h2><p>إذا لم تكن الكلمة مقبولة، فإن فحص البادئات يكشف أول موضع لا تتحقق عنده شروط القبول:</p><div class="callout"><b>k* = min { k : شرط القبول يفشل عند البادئة W<sub>k</sub> }</b></div><p>ويسمى موضع الكسر الأول. هذا الموضع يحدد أول مخالفة في التسلسل، ويفصل بين المخالفة الأصلية والمخالفات اللاحقة التي قد تنتج عن استمرار الحساب بعد البادئة غير المقبولة. وبذلك لا نحتاج إلى عدّ جميع الإخفاقات اللاحقة كأنها أسباب مستقلة.</p>
+<h2>6. نظرية مسافة الإصلاح</h2><p>لتكن W كلمة غير مقبولة. نعرّف مجموعة الكلمات المقبولة التي يمكن الوصول إليها بتبديلات مجاورة:</p><pre>A(W) = { V : V مقبولة و V لها نفس رموز W }</pre><p>وتكون مسافة الإصلاح:</p><div class="callout"><b>d<sub>repair</sub>(W) = min<sub>V ∈ A(W)</sub> d<sub>adj</sub>(W, V)</b></div><p>حيث d<sub>adj</sub> أقل عدد من تبديلات الرمزين المتجاورين اللازمة لتحويل W إلى V. إذا كانت W مقبولة: d<sub>repair</sub>(W)=0. وإذا لم نجد إصلاحاً ضمن حد بحث معين، نسجل النتيجة d<sub>repair</sub>(W) &gt; r فقط إذا اكتمل البحث في جميع المسارات حتى المسافة r. أما مجرد عدم عثور خوارزمية محدودة على إصلاح فلا يثبت استحالة الإصلاح. هذه صياغة عامة لتعريف المسافة، وليست بعدُ مبرهنة تقول إن لكل كلمة مرفوضة إصلاحاً محدوداً.</p>
+<h2>6.5 — التقليم عند 4 — جديد في v3</h2><div class="callout"><b>الشجرة هي الإغلاق الأمامي:</b><br>S<sub>0</sub> = {1} , S<sub>n+1</sub> = E(S<sub>n</sub>) ∪ O(S<sub>n</sub> ∩ {فردي})<br><br><b>التزايد الصارم:</b> E(q)-q = q &gt; 0 , O(q)-q = 2q+1 &gt; 0<br>إذن أي مدار أمامي: 1 = q<sub>0</sub> &lt; q<sub>1</sub> &lt; ... — لا عودة إلى 1.<br><br><b>حالة 4:</b> p(4) = 4/2 = 2 — الحافة المولّدة هي 2 → 4 عبر E.<br>العكس الجبري (4-1)/3 = 1 هو عكس صوري، لا حافة أمامية. فالحافة 1 → 4 عبر O <b>غير مولّدة — لا ممنوعة</b>.</div><p>التقليم مشتق من التزايد + تعريف الأب الوحيد. وهو التحدي 2 في JST-110.</p>
+<h2>7. النتائج العددية — الاختبارات المنفذة</h2>
+<table><tr><th>الاختبار</th><th>النتيجة</th></tr><tr><td>مسح الأعضاء 1–500</td><td>500 مقبولة — PASS 500/500 على المجال المحدود فقط</td></tr><tr><td>معاملات DNA(27)</td><td>تطابق تام</td></tr><tr><td>تبديل الموضعين 3 و4</td><td>أول كسر عند k=3 — R<sub>3</sub>=8</td></tr><tr><td>إصلاح DNA(27)</td><td>تبديل واحد</td></tr><tr><td>الطفرات المزدوجة العشوائية</td><td>200 تجربة</td></tr></table>
+<p>نتائج الطفرات المزدوجة:</p>
+<table><tr><th>مسافة الإصلاح المكتشفة</th><th>العدد</th></tr><tr><td>0</td><td>12</td></tr><tr><td>1</td><td>80</td></tr><tr><td>2</td><td>108</td></tr><tr><td>أكبر من 2 ضمن البحث</td><td>0</td></tr></table>
+<p><b>ضبط دقيق — نتائج المسح:</b> 500/500 تثبت نجاح الاختبار على المجال المحدود 1–500، ولا تثبت وجود DNA مقبول لكل عدد موجب. ذلك سؤال وجود عام مستقل، لم تفتحه النظرية بعد.</p><p><b>ضبط دقيق — مسافة الإصلاح:</b> نتائج الطفرات المزدوجة مشجعة جداً، لكن الصياغة الدقيقة هي: وجد البحث إصلاحاً ضمن صفر أو تبديل أو تبديلين في التجارب الـ200. لم نثبت بعد قانوناً عاماً يضمن الإصلاح لكل كلمة.</p><p>هذه نتائج العينة العشوائية المعروضة، وليست قانوناً عاماً لكل كلمات DNA.</p>
+<h2>8. المثال المرجعي: DNA(27)</h2><p>المعامل الأول:</p><pre>A(27) = 1180591620717411303424 / 36472996377170786403</pre><p>المعامل الثاني:</p><pre>B(27) = -195820718533800070543 / 36472996377170786403</pre><div class="callout"><b>A(27) + B(27) = 27</b></div><p>أما بعد تبديل الموضعين 3 و4: R<sub>3</sub>=8، لكن 8 ≢ 4 (mod 6)، فتُرفض الكلمة عند أول دخول غير صالح لقناة O. إعادة التبديل تعيد الكلمة الأصلية، وبالتالي تعيد R=27.</p>
+<h2>9. الخلاصة النظرية</h2><div class="callout"><b>A = 2<sup>e</sup>/3<sup>o</sup></b> &nbsp;|&nbsp; <b>B = - Σ<sub>O</sub> 2<sup>E<sub>&gt;O</sub></sup> / 3<sup>O<sub>&gt;O</sub>+1</sup></b> &nbsp;|&nbsp; <b>R<sub>k</sub> = A<sub>k</sub>+B<sub>k</sub></b> &nbsp;|&nbsp; <b>القبول الكامل ⟺ سلامة جميع البادئات وشروط قنواتها</b></div><p>والتمييز المركزي هو: A يحدد معامل التحجيم. B يحمل أثر الترتيب. R<sub>k</sub> يعطي الناتج عند الجذر. البادئات تحدد صلاحية المسار كله. مسافة الإصلاح تقيس مقدار التعديل اللازم لاستعادة القبول.</p><div class="callout"><b>الحكم النهائي للنظرية:</b><br>لا تُقيَّم كلمة DNA بناتجها النهائي وحده؛ بل ببنيتها التآلفية، وترتيب قنواتها، وسلامة جميع بادئاتها. وإذا وقع الكسر، نحدد موضعه الأول ونقيس أقل إصلاح يعيد الكلمة إلى القبول.<br><b>مقبول بتقدير امتياز… أو تحت الإصلاح! 🌹</b></div>
+<h2>10. الخاتمة — سطرين يفهمهما الناس</h2>
+<div class="finale"><p class="big">اذهب من جذر شجرة الجبري إلى تاجها…<br>ستعود حتماً لجذرها، أو تتبعثر في الفضاء!</p><p class="small">هذا هو القبول كله في سطرين: إما R<sub>k</sub> سليم في كل بادئة — فتعود للجذر بامتياز…<br>أو أول كسر — فتتبعثر، وتعود للمختبر تحت الإصلاح.</p><p style="margin-top:14px">🌹 من صنعاء إلى العالم — #فلسطين_عربية</p></div>
+<h2>11. هل النظرية معنا أو ضدنا؟ ولماذا الشاهد رافض؟</h2>
+<div class="callout"><b>النظرية ليست معنا ولا ضدنا. النظرية مرآة.</b><br>المرآة لا تمدح الوجه ولا تذمه؛ تريك أين الكسر بالضبط. وهذا هو دورها.</div>
+<p><b>متى تكون معنا؟</b> عندما تكون كل بادئة سليمة: كل R<sub>k</sub> عدد صحيح موجب، وكل دخول لقناة O بـ 4 mod 6 في اتجاه الأب، وبـ q فردي في البناء الأمامي. عندها تقول النظرية: «مقبول بتقدير امتياز» — وتعيدك للجذر. مثال DNA(27) الأصلي: R=27.</p>
+<p><b>متى تبدو ضدنا؟</b> عندما نبدّل الترتيب وننتظر أن تسامحنا النظرية. لا تسامح، لأن B يحمل أثر الترتيب. تبديل واحد غيّر B كله، وبقي A نفسه. فالنظرية لم تتغير علينا؛ نحن من غيّرنا الكلمة.</p>
+<p><b>ولماذا الشاهد رافض؟</b> الشاهد لا يرفض لأن النهاية خاطئة. الشاهد يرفض لأن أول كسر وقع قبل النهاية: عند k=3، دخلنا قناة O بقيمة R<sub>3</sub>=8، والقناة لا تقبل إلا 4 mod 6، و 8 ≢ 4 (mod 6). فالرفض ليس حكماً على الشخص، ولا على الشجرة كلها؛ هو إشارة دقيقة: «هنا — في هذا الموضع — انكسرت القاعدة». وما بعدها آثار، لا أسباب مستقلة.</p>
+<div class="callout"><b>الخلاصة:</b><br>الشاهد رافض لأنه أمين، لا لأنه عدو. لو قبل كلمة مكسورة لكان ضدنا حقاً — لأنه كان سيتركنا نتبعثر في الفضاء ونظن أننا عدنا للجذر.<br>الرفض الدقيق هو الذي يحمينا، والإصلاح الأدنى هو الذي يعيدنا.<br><b>اذهب من الجذر إلى التاج… ستعود للجذر — أو تتبعثر. والشاهد هو الذي يريك أين تتبعثر، لتصلح وتعود.</b></div>
+<h2>12. روح النظرية — والرحلة الكبرى</h2>
+<div class="callout"><b>روح النظرية:</b><br>رحلة الشجرة ليست مجرد الوصول إلى التاج؛ بل أن يكون لكل خطوة في الرحلة أصل صحيح، ولكل قناة شرط مستوفى، ولكل مسار سجل يمكن إعادة بنائه.</div>
+<p><b>حكمنا على النظرية:</b> AB معنا في فهم الشجرة وفحص مساراتها: تعطينا خريطة الرحلة Φ<sub>W</sub>(x)=A(W)x+B(W)، وتكشف سلامة الطريق بسلامة كل بادئة وكل دخول R<sub>k</sub> ≡ 4 (mod 6)، وتحدد موضع الخلل بدل إدانة الكلمة كلها. أما ضمان أن كل عدد في ℕ له رحلة مقبولة، فهذا الباب لم تفتحه النظرية بعد.</p>
+<div class="callout"><b>السؤال الذي سيختبر قوة AB فعلاً — الرحلة الكبرى:</b><br>هل نستطيع استخراج شروط وجود DNA مقبول لعدد عام n، دون أن نبدأ أولاً بتشغيل كولاتز عليه؟<br>هنا تبدأ الرحلة الكبرى. 😂🌹</div>
+<h2>13. ما الذي أثبتناه، وما الذي بقي للقياس؟ — جديد في v3</h2>
+<div class="callout"><b>أثبتناه — اشتقاق:</b><br>1. أن E = 2q و O = 3q+1 هما حالتان من F<sub>r,δ</sub>(q) = r q + δ.<br>2. أن E من χ<sup>(2)</sup> و O من χ<sup>(4)</sup> مع نمط مرجعي a<sub>1</sub>.<br>3. أن 4 → 1 ∉ T في البناء الأمامي، وأن p(4)=2.<br>4. أن القطع الفيزيائي q<sub>max,4</sub> / q<sub>max,2</sub> = 1/√3.<br><br><b>لم نثبته — بقي للقياس C42-C54:</b><br>1. أن جهازا حقيقيا بمعاملات r و alpha و rho ينتج هذه الشجرة.<br>2. أن RH أو كولاتز محلولتان. هذا الملف لا يدعي حل RH ولا حل كولاتز.<br><br><b>الصياغة الصحيحة مثل ريمان:</b><br>«<b>إذا</b> كان الجهاز بمعاملات كذا، <b>فإن</b> تفاعلاته تنتج شجرة الجبري — وهذا تحديي C42-C54.»<br>فإذا فُشّل القياس، سقط التحقيق، لا البنية.</div>
+<p><b>الملف المرافق:</b> A-B-theory.ipynb — نفس الصيغة والاشتقاق والاختبار، قابلاً للتنفيذ. + JST-PHY-WA.html — الاشتقاق الفيزيائي الكامل.</p>
+<p><b>سجل التغيير v3.0.0:</b> إضافة التحدي JST-110 في الأعلى — إضافة الجسر 0.5 — تصحيح اتجاه O: بناء أمامي 3q+1 / أب (n-1)/3 — إضافة التقليم 6.5 — إضافة قسم 13: أثبتناه / بقي للقياس.</p>
+
+<!-- ===== معرض شجرة الجبري — JST Gallery — 1 إلى 8 — بنفس المجلد ===== -->
+<section class="gallery">
+  <h2>معرض شجرة الجبري — من الجذر إلى التاج</h2>
+  <p class="small">اضغط على أي صورة لتكبيرها. الصور 1 إلى 8 — من البناء الأمامي إلى التقليم والقطع. كل الصور في نفس مجلد هذا الملف.</p>
+  <div class="grid-gallery">
+    <figure><img src="jst-tree1.png" alt="شجرة الجبري 1 — الجذر" loading="lazy"><figcaption><b>1 — الجذر</b><br>نقطة البداية: 1</figcaption></figure>
+    <figure><img src="jst-tree2.png" alt="شجرة الجبري 2 — الفرع E" loading="lazy"><figcaption><b>2 — الفرع E</b><br>E(q) = 2q</figcaption></figure>
+    <figure><img src="jst-tree3.png" alt="شجرة الجبري 3 — الفرع O" loading="lazy"><figcaption><b>3 — الفرع O</b><br>O(q) = 3q+1 — فردي فقط</figcaption></figure>
+    <figure><img src="jst-tree4.png" alt="شجرة الجبري 4 — البناء الأمامي" loading="lazy"><figcaption><b>4 — البناء الأمامي</b><br>S<sub>n+1</sub> = E ∪ O</figcaption></figure>
+    <figure><img src="jst-tree5.png" alt="شجرة الجبري 5 — التقليم عند 4" loading="lazy"><figcaption><b>5 — التقليم عند 4</b><br>p(4)=2 — الحافة 1→4 غير مولّدة</figcaption></figure>
+    <figure><img src="jst-tree6.png" alt="شجرة الجبري 6 — دالة الأب" loading="lazy"><figcaption><b>6 — دالة الأب الوحيد</b><br>p(n) — عودة حتمية إلى 1</figcaption></figure>
+    <figure><img src="jst-tree7.png" alt="شجرة الجبري 7 — القطع الفيزيائي" loading="lazy"><figcaption><b>7 — القطع الفيزيائي</b><br>q<sub>max,4</sub> / q<sub>max,2</sub> = 1/√3</figcaption></figure>
+    <figure><img src="jst-tree8.png" alt="شجرة الجبري 8 — الشجرة الكاملة" loading="lazy"><figcaption><b>8 — الشجرة الكاملة</b><br>من الجذر إلى التاج</figcaption></figure>
+    <figure><img src="atlas.png" alt="شجرة الجبري 8 — الشجرة الكاملة" loading="lazy"><figcaption><b>8 — الشجرة الكاملة</b><br>من الجذر إلى التاج</figcaption></figure>
+    <figure><img src="jabri-photo.png" alt="شجرة الجبري 8 — الشجرة الكاملة" loading="lazy"><figcaption><b>8 — الشجرة الكاملة</b><br>من الجذر إلى التاج</figcaption></figure>
+
+  </div>
+  <p style="text-align:center;margin-top:16px"><a href="https://jabri-com.vercel.app/">🌴 العودة إلى واحة الجبري</a> &nbsp;|&nbsp; <a href="/jst-tree/jst-tree990/what-theory/what-theory-en.html">English — النسخة الإنجليزية</a></p>
+</section>
+<!-- ===== نهاية المعرض ===== -->
+
+<div class="nav"><a href="https://jabri-com.vercel.app/">🌴 واحة الجبري — الرئيسية</a><a href="what-theory-en.html">English — النسخة الإنجليزية</a></div>
+</main><footer><b>Eng. Abdulla Mohammed Nasser Al-Jabri</b> — Independent Researcher<br>Sana'a - Republic of Yemen<br>ORCID: 0009-0003-3319-3822 — Email: jabri62018@gmail.com — Website: <a href="https://jabri-com.vercel.app/">jabri-com.vercel.app</a><br>what-theory-ar.html v3.0.0 — نظرية الجبري للمعاملين + الجسر + التحدي — 12 December 2026 — من صنعاء إلى العالم</footer>
+<script>document.querySelectorAll('.grid-gallery img').forEach(im=>im.onclick=()=>window.open(im.src,'_blank'))</script>
+
+<script>
+// ===== الوضع الليلي — يحفظ اختيارك =====
+const btn = document.getElementById('nightBtn');
+const saved = localStorage.getItem('jst-night');
+if(saved === '1'){ document.body.classList.add('dark'); btn.textContent = '☀️'; }
+btn.onclick = () => {
+  const isDark = document.body.classList.toggle('dark');
+  btn.textContent = isDark ? '☀️' : '🌙';
+  localStorage.setItem('jst-night', isDark ? '1' : '0');
+};
+// تكبير الصور
+document.querySelectorAll('.grid-gallery img').forEach(im=>im.onclick=()=>window.open(im.src,'_blank'));
+</script>
+
+
+<!-- ===== زر JST — v3.1.1 مصحح ===== -->
+<style>
+  .jst-toggle-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold,#a67c1a);background:#141210;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin:18px 0 10px}
+  .jst-toggle-btn:hover{background:#3a2f1a}
+  .jst-folders-footer{border:1px solid var(--line,#e8ddd0);border-radius:14px;background:var(--soft,#faf3e8);padding:14px;margin:10px 0 16px}
+  .jst-folders-footer .wrap{max-width:900px;margin:auto}
+  .jst-folders-footer .group-title{text-align:center;font-weight:800;margin:14px 0 8px;font-size:14px}
+  .jst-folders-footer .top-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .jst-folders-footer .nav-item{display:inline-block;padding:7px 13px;border-radius:999px;border:1px solid var(--gold,#a67c1a);background:#fff;color:var(--ink,#141210);text-decoration:none;font-weight:700;font-size:13px}
+  .jst-folders-footer .nav-item:hover{background:#141210;color:#fff}
+  .jst-back-btn{display:block;margin:12px auto 0;padding:7px 16px;border-radius:999px;border:1px solid var(--line,#e8ddd0);background:#fff;cursor:pointer;font-weight:700}
+  body.dark .jst-folders-footer{background:#1e1a14}
+  body.dark .jst-folders-footer .nav-item{background:#1e1a14;color:#f5ede0}
+  body.dark .jst-back-btn{background:#1e1a14;color:#f5ede0}
+</style>
+
+<div>
+  <button type="button" class="jst-toggle-btn" id="jstToggleBtn" aria-expanded="false" aria-controls="jst-folders-footer">
+    <span class="txt" data-ar="🌴 JST — ملفات شجرة الجبري" data-en="🌴 JST — Al-Jabri Tree Files">🌴 JST — ملفات شجرة الجبري</span>
+    <span id="jstArrow">▾</span>
+  </button>
+</div>
+
+<div id="jst-folders-footer" class="jst-folders-footer" aria-hidden="true" hidden>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/" class="nav-item">🏠 <span class="txt" data-ar="واحة الجبري" data-en="Oasis">واحة الجبري</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="📄 النسخة الحالية — V9.9.0" data-en="📄 Current Version — V9.9.0">📄 النسخة الحالية — V9.9.0</span></div>
+    <nav class="top-nav">
+      <a href="/jst-tree/jst-tree990/what-theory/what-theory-ar.html" class="nav-item">📄 <span class="txt" data-ar="النظرية — عربي" data-en="Theory — Arabic">النظرية — عربي</span></a>
+      <a href="/jst-tree/jst-tree990/what-theory/what-theory-en.html" class="nav-item">📄 <span class="txt" data-ar="النظرية — إنجليزي" data-en="Theory — English">النظرية — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree990/what-story/what-story-ar.html" class="nav-item">📖 <span class="txt" data-ar="القصة — عربي" data-en="Story — Arabic">القصة — عربي</span></a>
+      <a href="/jst-tree/jst-tree990/what-story/what-story-en.html" class="nav-item">📖 <span class="txt" data-ar="القصة — إنجليزي" data-en="Story — English">القصة — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree990/jst-paper102-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 102 — عربي" data-en="Paper 102 — Arabic">ورقة 102 — عربي</span></a>
+      <a href="/jst-tree/jst-tree990/jst-paper102-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 102 — إنجليزي" data-en="Paper 102 — English">ورقة 102 — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree990/physics/jst-phy-wa.html" class="nav-item">⚛️ <span class="txt" data-ar="الاشتقاق الفيزيائي" data-en="Physical Derivation">الاشتقاق الفيزيائي</span></a>
+      <a href="/jst-tree/jst-tree990/bridge/jst-bridge-wa.md" class="nav-item">🌉 <span class="txt" data-ar="الجسر" data-en="Bridge">الجسر</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="🗂️ أوراق قديمة" data-en="🗂️ Old Papers">🗂️ أوراق قديمة</span></div>
+    <nav class="top-nav">
+      <a href="/jst-tree/jst-tree980/jst-paper980-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 980 — عربي" data-en="Paper 980 — Arabic">ورقة 980 — عربي</span></a>
+      <a href="/jst-tree/jst-tree980/jst-paper980-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 980 — إنجليزي" data-en="Paper 980 — English">ورقة 980 — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree970/jst-paper970-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 970 — عربي" data-en="Paper 970 — Arabic">ورقة 970 — عربي</span></a>
+      <a href="/jst-tree/jst-tree970/jst-paper970-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 970 — إنجليزي" data-en="Paper 970 — English">ورقة 970 — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree960/jst-paper960-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 960 — عربي" data-en="Paper 960 — Arabic">ورقة 960 — عربي</span></a>
+      <a href="/jst-tree/jst-tree960/jst-paper960-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 960 — إنجليزي" data-en="Paper 960 — English">ورقة 960 — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree950/jst-paper950-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 950 — عربي" data-en="Paper 950 — Arabic">ورقة 950 — عربي</span></a>
+      <a href="/jst-tree/jst-tree950/jst-paper950-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 950 — إنجليزي" data-en="Paper 950 — English">ورقة 950 — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree940/jst-paper940-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 940 — عربي" data-en="Paper 940 — Arabic">ورقة 940 — عربي</span></a>
+      <a href="/jst-tree/jst-tree940/jst-paper940-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 940 — إنجليزي" data-en="Paper 940 — English">ورقة 940 — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree930/jst-paper930-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 930 — عربي" data-en="Paper 930 — Arabic">ورقة 930 — عربي</span></a>
+      <a href="/jst-tree/jst-tree930/jst-paper930-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 930 — إنجليزي" data-en="Paper 930 — English">ورقة 930 — إنجليزي</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="🖼️ صور الشجرة" data-en="🖼️ Tree Images">🖼️ صور الشجرة</span></div>
+    <nav class="top-nav">
+      <a href="/jst-tree/image/jst-tree1.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 1 — الجذر" data-en="Image 1 — Root">صورة 1 — الجذر</span></a>
+      <a href="/jst-tree/image/jst-tree2.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 2" data-en="Image 2">صورة 2</span></a>
+      <a href="/jst-tree/image/jst-tree3.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 3" data-en="Image 3">صورة 3</span></a>
+      <a href="/jst-tree/image/jst-tree4.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 4" data-en="Image 4">صورة 4</span></a>
+      <a href="/jst-tree/image/jst-tree5.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 5" data-en="Image 5">صورة 5</span></a>
+      <a href="/jst-tree/image/jst-tree6.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 6" data-en="Image 6">صورة 6</span></a>
+      <a href="/jst-tree/image/jst-tree7.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 7" data-en="Image 7">صورة 7</span></a>
+      <a href="/jst-tree/image/jst-tree8.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 8 — الشجرة" data-en="Image 8 — Tree">صورة 8 — الشجرة</span></a>
+      <a href="/jst-tree/image/atlas.png" class="nav-item">🗺️ <span class="txt" data-ar="الأطلس" data-en="Atlas">الأطلس</span></a>
+    </nav>
+  </div>
+  <button type="button" class="jst-back-btn" id="jstBackBtn"><span class="txt" data-ar="↑ العودة للفوتر العام" data-en="↑ Back to General Footer">↑ العودة للفوتر العام</span></button>
+</div>
+
+<script>
+(function () {
+  function initJSTFooter() {
+    var btn = document.getElementById('jstToggleBtn');
+    var back = document.getElementById('jstBackBtn');
+    var box = document.getElementById('jst-folders-footer');
+    var arrow = document.getElementById('jstArrow');
+    if (!btn || !box || btn.dataset.initialized === 'true') return;
+    btn.dataset.initialized = 'true';
+    var lang = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') !== -1 ? 'en' : 'ar';
+    document.querySelectorAll('#jstToggleBtn .txt, #jst-folders-footer .txt, #jstBackBtn .txt').forEach(function(el){
+      var t = el.getAttribute('data-' + lang);
+      if(t) el.textContent = t;
+    });
+    function openJST(scroll) {
+      box.hidden = false; box.classList.add('open'); box.setAttribute('aria-hidden','false');
+      btn.setAttribute('aria-expanded','true'); if(arrow) arrow.textContent='▴';
+      if(scroll) box.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    function closeJST(scroll) {
+      box.classList.remove('open'); box.setAttribute('aria-hidden','true'); box.hidden = true;
+      btn.setAttribute('aria-expanded','false'); if(arrow) arrow.textContent='▾';
+      if(scroll) btn.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    btn.addEventListener('click', function(){ if(box.hidden) openJST(true); else closeJST(true); });
+    if(back) back.addEventListener('click', function(){ closeJST(true); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !box.hidden) closeJST(false); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initJSTFooter);
+  else initJSTFooter();
+  window.initJSTFooter = initJSTFooter;
+})();
+</script>
+<!-- ===== نهاية زر JST v3.1.1 ===== -->
+
+</body></html>

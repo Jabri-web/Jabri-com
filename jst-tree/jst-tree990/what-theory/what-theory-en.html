@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Al-Jabri Tree Journey AB — JST-DNA v3.0.0</title><style>:root{--ink:#141210;--mut:#6a5f56;--line:#e8ddd0;--bg:#fffdf8;--soft:#faf3e8;--gold:#a67c1a;--green:#0a7a3a}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}header{padding:28px 20px 10px;max-width:900px;margin:auto}.meta{color:var(--mut);font-size:14px}h1{font-size:28px;line-height:1.4;margin:8px 0}h2{font-size:22px;margin:38px 0 12px;border-bottom:2px solid var(--gold);padding-bottom:6px}h3{font-size:17px;margin:22px 0 6px}main{max-width:900px;margin:auto;padding:0 20px 40px}pre{background:#111;color:#f5f5f5;padding:14px 16px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;font-size:15px;line-height:1.7}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:center}th{background:var(--soft)}.callout{border:1px solid var(--line);border-left:5px solid var(--gold);padding:14px 16px;border-radius:8px;background:var(--soft);margin:14px 0}.challenge{border:2px solid var(--gold);padding:16px 18px;border-radius:12px;background:#fff8e6;margin:16px 0}.bridge{border:1px solid #2b4d6d;background:#eef6ff;border-radius:12px;padding:16px 18px;margin:14px 0}.nav{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.nav a{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);background:#fff;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}footer{max-width:900px;margin:auto;padding:18px 20px 34px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}.hero{background:linear-gradient(135deg,#141210,#3a2f1a);color:#fff;border-radius:16px;padding:26px 24px;margin:18px 0;text-align:center}.hero p{margin:6px 0}.finale{background:linear-gradient(135deg,#faf3e8,#fff);border:2px solid var(--gold);border-radius:16px;padding:26px 24px;margin:26px 0;text-align:center}.finale .big{font-size:22px;font-weight:800;line-height:1.8}.finale .small{color:var(--mut);font-size:14px}.gallery{margin:30px 0 10px}.grid-gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}@media(max-width:640px){.grid-gallery{grid-template-columns:1fr}}.grid-gallery figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.grid-gallery img{width:100%;height:auto;display:block;cursor:zoom-in}.grid-gallery figcaption{padding:10px 12px;font-size:14px;color:var(--mut);text-align:center;border-top:1px solid var(--line)}.grid-gallery figcaption b{color:var(--ink)}
+
+/* ===== الوضع الليلي — Night Mode ===== */
+body.dark{--ink:#f5ede0;--mut:#c8b8a5;--line:#3a2f22;--bg:#12100d;--soft:#1e1a14}
+body.dark .hero{background:linear-gradient(135deg,#000,#2a1f0d)}
+body.dark .finale{background:linear-gradient(135deg,#1e1a14,#12100d)}
+body.dark .challenge{background:#241a08}
+body.dark .bridge{background:#101a24}
+body.dark .nav a{background:#1e1a14;color:#f5ede0}
+body.dark .grid-gallery figure{background:#1e1a14}
+body.dark pre{background:#000}
+body.dark table th{background:#1e1a14}
+/* زر عايم */
+.night-btn{position:fixed;bottom:18px;left:18px;z-index:9999;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:#141210;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+body.dark .night-btn{background:#faf3e8;color:#141210}
+
+</style></head><body>
+<header>
+  <!-- Floating Night Mode Button -->
+<button class="night-btn" id="nightBtn" title="Night / Day Mode">🌙</button>
+  
+  <div class="meta">v3.0.0 — 12 December 2026 — what-theory-en.html v3.0.0<br>Eng. Abdulla Al-Jabri — Independent Researcher — Sana'a - Republic of Yemen<br>Read with: JST-PHY-WA (Physical Derivation) + JST-110 (Challenge) + jst-bridge-wa.md v1.0</div>
+<h1>Al-Jabri Tree Journey AB<br><span>JST-DNA — General Affine Theory of DNA — v3.0.0</span></h1>
+<p><b>Title:</b> Al-Jabri Tree Journey AB — Al-Jabri's Affine DNA Theory — The A/B Structure, Prefix Admissibility, and Repair Distance<br><b>Author:</b> Eng. Abdulla Al-Jabri — Sana'a, Yemen 🇾🇪</p>
+<div class="nav"><a href="https://jabri-com.vercel.app/">🌴 Al-Jabri Oasis — Home</a><a href="what-theory-ar.html">العربية — Arabic Version</a><a href="jst-phy-wa.html">JST-PHY-WA — Physical Derivation</a><a href="jst-phy-wa-en.html">JST-PHY-WA — English</a><a href="jst-bridge-wa.md">JST Bridge — WA</a></div>
+<div class="callout"><b>Spirit of “Line 60”:</b> General formulation, clear derivation, then test results — without mixing proof with numerical measurement.<br><b>Rule:</b> Calculation is one thing, interpretation is another, proof is a third.</div>
+<div class="challenge"><b>0 — The Challenge — JST-110 — Read First</b><br>This is a complete derivation. Challengeable. Falsifiable.<br><br><b>Challenge 1 — The Law:</b> F<sub>r,δ</sub>(q) = r q + δ — whoever finds an error in E = F<sub>2,0</sub> and O = F<sub>3,1</sub> being two cases of the same law — show it.<br><b>Challenge 2 — Pruning:</b> 4 → 1 ∉ T — whoever finds that 4 → 1 is generated in the forward construction from 1 by E and O — show it.<br><b>Challenge 3 — Measurement:</b> C42-C54 — whoever falsifies them experimentally — in E<sub>raw</sub>, with r<sub>i</sub> per template, with CI — falsify them. Then the investigation falls, not the structure.<br><b>Challenge 4 — mod 6:</b> q odd ⇒ 3q+1 ≡ 4 (mod 6) — whoever finds an odd q giving otherwise — show it.</div>
+</header><main><div class="hero"><p style="font-size:26px;font-weight:800">Accepted with Excellence… or Under Repair! 🌹</p><p>From the Root to the Crown — and from the Crown to the Root</p></div>
+<h2>0.5 — Where Did the Two Channels Come From? — The Bridge JST-PHY-WA</h2>
+<div class="bridge"><b>This section is a summary. The full derivation is in JST-PHY-WA.</b><br><br><b>Branch E — from χ<sup>(2)</sup>:</b><br>H<sub>2</sub> = ħ g<sub>2</sub> a<sub>2q</sub><sup>†</sup> a<sub>q</sub><sup>2</sup> + h.c. &nbsp; → &nbsp; <b>2q</b><br>The factor 2 came from δ<sub>m,i+j</sub> in orbital angular momentum conservation.<br><br><b>Branch O — from χ<sup>(4)</sup>:</b><br>H<sub>4</sub> = ħ g<sub>4</sub> a<sub>3q+1</sub><sup>†</sup> a<sub>q</sub><sup>3</sup> a<sub>1</sub> + h.c. &nbsp; → &nbsp; <b>3q+1</b><br>The +1 shift came from the charge of the reference mode a<sub>1</sub> in δ<sub>m,i+j+k+s</sub>. It was not inserted as a numerical shift.<br><br><b>Odd Selection — from Rotation:</b><br>A<sub>D</sub>(q) = (1-(-1)<sup>q</sup>)/2 &nbsp; → &nbsp; odd only enters O.<br><br><b>Physical Cutoff — from Dispersion:</b><br>Δ<sub>2</sub>(q) = -2κq<sup>2</sup> &nbsp; , &nbsp; Δ<sub>4</sub>(q) = -6κq(q+1) &nbsp; , &nbsp; q<sub>max,4</sub> / q<sub>max,2</sub> ≈ 1/√3<br>The mathematically infinite tree becomes a physically finite tree.</div>
+<p><b>Conclusion:</b> The two channels are not assumed numerical rules. They are the result of orbital angular momentum conservation + energy conservation + a pumped reference mode.</p>
+<h2>1. Basic Definition — Direction Fix in v3</h2>
+<p><b>v3 Note — read this first:</b> In v2.0.0 we wrote O(x) = (x-1)/3. That is the <b>inverse</b>, not the construction. In v3 we fix both directions:</p>
+<div class="callout"><b>Forward Construction — from Root to Member:</b><br>E(q) = 2q &nbsp;&nbsp; | &nbsp;&nbsp; O(q) = 3q+1 &nbsp; (only if q is odd)<br><br><b>Parent Function — from Member to Root:</b><br>p(n) = n/2 &nbsp; if n even &nbsp;&nbsp; | &nbsp;&nbsp; p(n) = (n-1)/3 &nbsp; if n ≡ 4 (mod 6)</div>
+<p>Let a DNA word be:</p><pre>W = w_1 w_2 ... w_L,  w_i in {E, O}</pre><p>Read from the root to the member, according to the forward construction channels:</p><pre>E(q) = 2q
+O(q) = 3q+1   [ q odd only ]</pre><p>Channel O is admissible in forward construction only if q is odd. In the parent direction, O is admissible only if: n ∈ Z<sub>&gt;0</sub>, and n ≡ 4 (mod 6).</p><p>Define: e = number of E symbols, o = number of O symbols. The composition of a word is an affine map:</p><div class="callout"><b>Φ<sub>W</sub>(x) = A(W)·x + B(W)</b></div>
+<h2>2. Theorem 1: Growth Coefficient</h2><p>For every DNA word, whatever the order of its symbols:</p><div class="callout"><b>A(W) = 2<sup>e(W)</sup> / 3<sup>o(W)</sup></b></div><p><b>Derivation:</b> Each application of channel E multiplies the coefficient by 2, each application of channel O multiplies it by 1/3. After all applications: A = 2<sup>e</sup> / 3<sup>o</sup>. Hence A depends on the number of channels, not on their order.</p>
+<h2>3. Theorem 2: Order Coefficient</h2><p>The constant term B depends on the order of symbols. If E<sub>&gt;j</sub> is the number of E symbols after position j, and O<sub>&gt;j</sub> the number of O symbols after it, then:</p><div class="callout"><b>B(W) = - Σ<sub>j: w<sub>j</sub>=O</sub> 2<sup>E<sub>&gt;j</sub></sup> / 3<sup>O<sub>&gt;j</sub>+1</sup></b><br><b>Φ<sub>W</sub>(x) = (2<sup>e</sup>/3<sup>o</sup>)·x - Σ<sub>j: w<sub>j</sub>=O</sub> 2<sup>E<sub>&gt;j</sub></sup> / 3<sup>O<sub>&gt;j</sub>+1</sup></b></div><p>This formula separates two effects: A is the cumulative scaling effect of the channels. B is the effect of channel order on the result. Starting from root 1:</p><div class="callout"><b>R(W) = A(W) + B(W)</b></div><div class="callout"><b>Precision — Meaning of A and B:</b><br>It is more accurate not to say that A alone or B alone is “incorrect”. They are correct coefficients in the affine composition, but they do not necessarily represent an integer alone. What gives the final member at the root is: R = A + B.<br>Example: W=EEEEO → A=16/3, B=-1/3 — correct affine coefficients — and A+B=5.</div><p>This is the formula for the final member produced by the word.</p>
+<h2>4. Prefix and Full Admissibility Theorem</h2><p>Let W<sub>k</sub> = w<sub>1</sub>…w<sub>k</sub> be the prefix of length k. For each prefix we compute:</p><div class="callout"><b>R<sub>k</sub> = A(W<sub>k</sub>) + B(W<sub>k</sub>)</b></div><p>Full admissibility definition: A DNA word is admissible iff:</p><div class="callout"><b>W admissible ⟺ R<sub>k</sub> ∈ Z<sub>&gt;0</sub> ∀k, and R<sub>k</sub> ≡ 4 (mod 6) before every O in the parent direction, and q<sub>k</sub> odd before every O in forward construction</b></div><p>This is the full admissibility criterion, not just correctness of the final result.</p>
+<h2>5. First-Break Theorem</h2><p>If the word is not admissible, prefix checking reveals the first position where admissibility fails:</p><div class="callout"><b>k* = min { k : admissibility fails at prefix W<sub>k</sub> }</b></div><p>This is called the first-break position. It identifies the first violation in the sequence, and separates the original violation from later violations that may result from continuing computation after a non-admissible prefix. Thus we need not count all later failures as independent causes.</p>
+<h2>6. Repair Distance Theorem</h2><p>Let W be a non-admissible word. Define the set of admissible words reachable by adjacent swaps:</p><pre>A(W) = { V : V admissible and V has the same symbols as W }</pre><p>Repair distance is:</p><div class="callout"><b>d<sub>repair</sub>(W) = min<sub>V ∈ A(W)</sub> d<sub>adj</sub>(W, V)</b></div><p>Where d<sub>adj</sub> is the minimum number of adjacent symbol swaps needed to transform W into V. If W is admissible: d<sub>repair</sub>(W)=0. If no repair is found within a search bound, we record d<sub>repair</sub>(W) &gt; r only if the search over all paths up to distance r is complete. Mere failure of a bounded algorithm to find a repair does not prove repair impossibility. This is a general definition of distance, not yet a theorem saying every rejected word has a bounded repair.</p>
+<h2>6.5 — Pruning at 4 — New in v3</h2><div class="callout"><b>The tree is the forward closure:</b><br>S<sub>0</sub> = {1} , S<sub>n+1</sub> = E(S<sub>n</sub>) ∪ O(S<sub>n</sub> ∩ {odd})<br><br><b>Strict monotonicity:</b> E(q)-q = q &gt; 0 , O(q)-q = 2q+1 &gt; 0<br>Hence any forward orbit: 1 = q<sub>0</sub> &lt; q<sub>1</sub> &lt; ... — no return to 1.<br><br><b>Case 4:</b> p(4) = 4/2 = 2 — the generated edge is 2 → 4 via E.<br>The algebraic inverse (4-1)/3 = 1 is a formal inverse, not a forward edge. So edge 1 → 4 via O is <b>not generated — not forbidden</b>.</div><p>Pruning is derived from monotonicity + the unique-parent definition. It is Challenge 2 in JST-110.</p>
+<h2>7. Numerical Results — Executed Tests</h2>
+<table><tr><th>Test</th><th>Result</th></tr><tr><td>Member scan 1–500</td><td>500 admissible — PASS 500/500 on the bounded domain only</td></tr><tr><td>DNA(27) coefficients</td><td>Exact match</td></tr><tr><td>Swap positions 3 and 4</td><td>First break at k=3 — R<sub>3</sub>=8</td></tr><tr><td>Repair DNA(27)</td><td>One swap</td></tr><tr><td>Random double mutations</td><td>200 trials</td></tr></table>
+<p>Double-mutation results:</p>
+<table><tr><th>Discovered Repair Distance</th><th>Count</th></tr><tr><td>0</td><td>12</td></tr><tr><td>1</td><td>80</td></tr><tr><td>2</td><td>108</td></tr><tr><td>&gt; 2 within search</td><td>0</td></tr></table>
+<p><b>Precision — Scan results:</b> 500/500 proves success on the bounded domain 1–500, and does not prove existence of an admissible DNA for every positive integer. That is an independent general existence question, not yet opened by the theory.</p><p><b>Precision — Repair distance:</b> Double-mutation results are very encouraging, but the precise formulation is: the search found a repair within zero, one, or two swaps in the 200 trials. We have not yet proved a general law guaranteeing repair for every word.</p><p>These are the displayed random-sample results, not a general law for all DNA words.</p>
+<h2>8. Reference Example: DNA(27)</h2><p>First coefficient:</p><pre>A(27) = 1180591620717411303424 / 36472996377170786403</pre><p>Second coefficient:</p><pre>B(27) = -195820718533800070543 / 36472996377170786403</pre><div class="callout"><b>A(27) + B(27) = 27</b></div><p>After swapping positions 3 and 4: R<sub>3</sub>=8, but 8 ≢ 4 (mod 6), so the word is rejected at the first invalid entry into channel O. Re-swapping restores the original word, and thus restores R=27.</p>
+<h2>9. Theoretical Summary</h2><div class="callout"><b>A = 2<sup>e</sup>/3<sup>o</sup></b> &nbsp;|&nbsp; <b>B = - Σ<sub>O</sub> 2<sup>E<sub>&gt;O</sub></sup> / 3<sup>O<sub>&gt;O</sub>+1</sup></b> &nbsp;|&nbsp; <b>R<sub>k</sub> = A<sub>k</sub>+B<sub>k</sub></b> &nbsp;|&nbsp; <b>Full Admissibility ⟺ Safety of All Prefixes and Their Channel Conditions</b></div><p>The central distinction is: A determines the scaling coefficient. B carries the order effect. R<sub>k</sub> gives the result at the root. Prefixes determine the validity of the whole path. Repair distance measures the minimum modification needed to restore admissibility.</p><div class="callout"><b>Final Verdict of the Theory:</b><br>A DNA word is not judged by its final result alone; but by its affine structure, its channel order, and the safety of all its prefixes. If a break occurs, we locate its first position and measure the smallest repair that restores the word to admissibility.<br><b>Accepted with Excellence… or Under Repair! 🌹</b></div>
+<h2>10. Finale — Two Lines Everyone Understands</h2>
+<div class="finale"><p class="big">Go from the root of Al-Jabri's Tree to its crown…<br>You will surely return to its root, or scatter in space!</p><p class="small">This is all of admissibility in two lines: either R<sub>k</sub> is sound in every prefix — then you return to the root with excellence…<br>Or first break — then you scatter, and return to the lab under repair.</p><p style="margin-top:14px">🌹 From Sana'a to the World — #Palestine_Arabic</p></div>
+<h2>11. Is the Theory With Us or Against Us? And Why Is the Witness Rejecting?</h2>
+<div class="callout"><b>The theory is neither with us nor against us. The theory is a mirror.</b><br>A mirror does not praise or blame the face; it shows exactly where the break is. That is its role.</div>
+<p><b>When is it with us?</b> When every prefix is sound: every R<sub>k</sub> a positive integer, and every entry into channel O is 4 mod 6 in the parent direction, and q odd in forward construction. Then the theory says: “Accepted with Excellence” — and returns you to the root. Example: original DNA(27): R=27.</p>
+<p><b>When does it seem against us?</b> When we change the order and expect the theory to forgive us. It does not forgive, because B carries the order effect. One swap changed all of B, while A stayed the same. The theory did not change against us; we changed the word.</p>
+<p><b>And why is the witness rejecting?</b> The witness does not reject because the end is wrong. It rejects because the first break happened before the end: at k=3, we entered channel O with R<sub>3</sub>=8, and the channel accepts only 4 mod 6, and 8 ≢ 4 (mod 6). So rejection is not a judgment on the person, nor on the whole tree; it is a precise signal: “Here — at this position — the rule broke.” What comes after is effect, not independent cause.</p>
+<div class="callout"><b>Conclusion:</b><br>The witness rejects because it is honest, not because it is an enemy. If it accepted a broken word it would truly be against us — because it would let us scatter in space while thinking we returned to the root.<br>Precise rejection is what protects us, and minimal repair is what returns us.<br><b>Go from the root to the crown… you will return to the root — or scatter. And the witness shows you where you scatter, so you can repair and return.</b></div>
+<h2>12. Spirit of the Theory — The Great Journey</h2>
+<div class="callout"><b>Spirit of the Theory:</b><br>The tree journey is not just reaching the crown; but that every step in the journey has a correct origin, every channel has its condition met, and every path has a record that can be rebuilt.</div>
+<p><b>Our verdict on the theory:</b> AB is with us in understanding the tree and checking its paths: it gives us the journey map Φ<sub>W</sub>(x)=A(W)x+B(W), reveals path safety by safety of every prefix and every entry R<sub>k</sub> ≡ 4 (mod 6), and locates the fault instead of condemning the whole word. As for guaranteeing that every number in ℕ has an admissible journey, that door has not yet been opened by the theory.</p>
+<div class="callout"><b>The question that will truly test AB — The Great Journey:</b><br>Can we extract existence conditions for an admissible DNA for a general n, without first running Collatz on it?<br>Here the Great Journey begins. 😂🌹</div>
+<h2>13. What We Proved, and What Remains for Measurement? — New in v3</h2>
+<div class="callout"><b>Proved — Derivation:</b><br>1. That E = 2q and O = 3q+1 are two cases of F<sub>r,δ</sub>(q) = r q + δ.<br>2. That E comes from χ<sup>(2)</sup> and O from χ<sup>(4)</sup> with reference mode a<sub>1</sub>.<br>3. That 4 → 1 ∉ T in forward construction, and p(4)=2.<br>4. That the physical cutoff is q<sub>max,4</sub> / q<sub>max,2</sub> = 1/√3.<br><br><b>Not proved — Remains for Measurement C42-C54:</b><br>1. That a real device with parameters r and alpha and rho produces this tree.<br>2. That RH or Collatz are solved. This file does not claim to solve RH nor Collatz.<br><br><b>Correct Formulation, Like Riemann:</b><br>“<b>If</b> the device has such parameters, <b>then</b> its interactions produce Al-Jabri's Tree — and this is my challenge C42-C54.”<br>If measurement is falsified, the investigation falls, not the structure.</div>
+<p><b>Companion File:</b> A-B-theory.ipynb — same formulation, derivation, and test, executable. + JST-PHY-WA.html — complete physical derivation.</p>
+<p><b>Changelog v3.0.0:</b> Added JST-110 Challenge at top — Added Bridge 0.5 — Fixed O direction: forward 3q+1 / parent (n-1)/3 — Added Pruning 6.5 — Added Section 13: Proved / Remains for Measurement.</p>
+
+<!-- ===== Al-Jabri Tree Gallery — JST Gallery — 1 to 8 — Same Folder ===== -->
+<section class="gallery">
+  <h2>Al-Jabri Tree Gallery — From Root to Crown</h2>
+  <p class="small">Click any image to zoom. Images 1 to 8 — from forward construction to pruning and cutoff. All images are in the same folder as this file.</p>
+  <div class="grid-gallery">
+    <figure><img src="jst-tree1.png" alt="Al-Jabri Tree 1 — Root" loading="lazy"><figcaption><b>1 — The Root</b><br>Starting point: 1</figcaption></figure>
+    <figure><img src="jst-tree2.png" alt="Al-Jabri Tree 2 — Branch E" loading="lazy"><figcaption><b>2 — Branch E</b><br>E(q) = 2q</figcaption></figure>
+    <figure><img src="jst-tree3.png" alt="Al-Jabri Tree 3 — Branch O" loading="lazy"><figcaption><b>3 — Branch O</b><br>O(q) = 3q+1 — odd only</figcaption></figure>
+    <figure><img src="jst-tree4.png" alt="Al-Jabri Tree 4 — Forward Construction" loading="lazy"><figcaption><b>4 — Forward Construction</b><br>S<sub>n+1</sub> = E ∪ O</figcaption></figure>
+    <figure><img src="jst-tree5.png" alt="Al-Jabri Tree 5 — Pruning at 4" loading="lazy"><figcaption><b>5 — Pruning at 4</b><br>p(4)=2 — Edge 1→4 not generated</figcaption></figure>
+    <figure><img src="jst-tree6.png" alt="Al-Jabri Tree 6 — Parent Function" loading="lazy"><figcaption><b>6 — Unique Parent</b><br>p(n) — inevitable return to 1</figcaption></figure>
+    <figure><img src="jst-tree7.png" alt="Al-Jabri Tree 7 — Physical Cutoff" loading="lazy"><figcaption><b>7 — Physical Cutoff</b><br>q<sub>max,4</sub> / q<sub>max,2</sub> = 1/√3</figcaption></figure>
+    <figure><img src="jst-tree8.png" alt="Al-Jabri Tree 8 — Full Tree" loading="lazy"><figcaption><b>8 — Full Tree</b><br>From root to crown</figcaption></figure>
+  </div>
+  <p style="text-align:center;margin-top:16px"><a href="https://jabri-com.vercel.app/">🌴 Back to Al-Jabri Heaven</a> &nbsp;|&nbsp; <a href="what-theory-ar.html">العربية — Arabic Version</a></p>
+</section>
+<!-- ===== End Gallery ===== -->
+
+<div class="nav"><a href="https://jabri-com.vercel.app/">🌴 Back to Al-Jabri Heaven</a><a href="what-theory-ar.html">العربية — Arabic Version</a></div>
+</main><footer><b>Eng. Abdulla Mohammed Nasser Al-Jabri</b> — Independent Researcher<br>Sana'a - Republic of Yemen<br>ORCID: 0009-0003-3319-3822 — Email: jabri62018@gmail.com — Website: <a href="https://jabri-com.vercel.app/">jabri-com.vercel.app</a><br>what-theory-en.html v3.0.0 — Al-Jabri A/B Theory + Bridge + Challenge — 12 December 2026 — From Sana'a to the World</footer>
+<script>document.querySelectorAll('.grid-gallery img').forEach(im=>im.onclick=()=>window.open(im.src,'_blank'))</script>
+
+
+<script>
+// ===== الوضع الليلي — يحفظ اختيارك =====
+const btn = document.getElementById('nightBtn');
+const saved = localStorage.getItem('jst-night');
+if(saved === '1'){ document.body.classList.add('dark'); btn.textContent = '☀️'; }
+btn.onclick = () => {
+  const isDark = document.body.classList.toggle('dark');
+  btn.textContent = isDark ? '☀️' : '🌙';
+  localStorage.setItem('jst-night', isDark ? '1' : '0');
+};
+// تكبير الصور
+document.querySelectorAll('.grid-gallery img').forEach(im=>im.onclick=()=>window.open(im.src,'_blank'));
+</script>
+
+
+
+<!-- ===== زر JST — v3.1.1 مصحح ===== -->
+<style>
+  .jst-toggle-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold,#a67c1a);background:#141210;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin:18px 0 10px}
+  .jst-toggle-btn:hover{background:#3a2f1a}
+  .jst-folders-footer{border:1px solid var(--line,#e8ddd0);border-radius:14px;background:var(--soft,#faf3e8);padding:14px;margin:10px 0 16px}
+  .jst-folders-footer .wrap{max-width:900px;margin:auto}
+  .jst-folders-footer .group-title{text-align:center;font-weight:800;margin:14px 0 8px;font-size:14px}
+  .jst-folders-footer .top-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .jst-folders-footer .nav-item{display:inline-block;padding:7px 13px;border-radius:999px;border:1px solid var(--gold,#a67c1a);background:#fff;color:var(--ink,#141210);text-decoration:none;font-weight:700;font-size:13px}
+  .jst-folders-footer .nav-item:hover{background:#141210;color:#fff}
+  .jst-back-btn{display:block;margin:12px auto 0;padding:7px 16px;border-radius:999px;border:1px solid var(--line,#e8ddd0);background:#fff;cursor:pointer;font-weight:700}
+  body.dark .jst-folders-footer{background:#1e1a14}
+  body.dark .jst-folders-footer .nav-item{background:#1e1a14;color:#f5ede0}
+  body.dark .jst-back-btn{background:#1e1a14;color:#f5ede0}
+</style>
+
+<div>
+  <button type="button" class="jst-toggle-btn" id="jstToggleBtn" aria-expanded="false" aria-controls="jst-folders-footer">
+    <span class="txt" data-ar="🌴 JST — ملفات شجرة الجبري" data-en="🌴 JST — Al-Jabri Tree Files">🌴 JST — ملفات شجرة الجبري</span>
+    <span id="jstArrow">▾</span>
+  </button>
+</div>
+
+<div id="jst-folders-footer" class="jst-folders-footer" aria-hidden="true" hidden>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/" class="nav-item">🏠 <span class="txt" data-ar="واحة الجبري" data-en="Oasis">واحة الجبري</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="📄 النسخة الحالية — V9.9.0" data-en="📄 Current Version — V9.9.0">📄 النسخة الحالية — V9.9.0</span></div>
+    <nav class="top-nav">
+      <a href="/jst-tree/jst-tree990/what-theory/what-theory-ar.html" class="nav-item">📄 <span class="txt" data-ar="النظرية — عربي" data-en="Theory — Arabic">النظرية — عربي</span></a>
+      <a href="/jst-tree/jst-tree990/what-theory/what-theory-en.html" class="nav-item">📄 <span class="txt" data-ar="النظرية — إنجليزي" data-en="Theory — English">النظرية — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree990/what-story/what-story-ar.html" class="nav-item">📖 <span class="txt" data-ar="القصة — عربي" data-en="Story — Arabic">القصة — عربي</span></a>
+      <a href="/jst-tree/jst-tree990/what-story/what-story-en.html" class="nav-item">📖 <span class="txt" data-ar="القصة — إنجليزي" data-en="Story — English">القصة — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree990/jst-paper102-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 102 — عربي" data-en="Paper 102 — Arabic">ورقة 102 — عربي</span></a>
+      <a href="/jst-tree/jst-tree990/jst-paper102-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 102 — إنجليزي" data-en="Paper 102 — English">ورقة 102 — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree990/physics/jst-phy-wa.html" class="nav-item">⚛️ <span class="txt" data-ar="الاشتقاق الفيزيائي" data-en="Physical Derivation">الاشتقاق الفيزيائي</span></a>
+      <a href="/jst-tree/jst-tree990/bridge/jst-bridge-wa.md" class="nav-item">🌉 <span class="txt" data-ar="الجسر" data-en="Bridge">الجسر</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="🗂️ أوراق قديمة" data-en="🗂️ Old Papers">🗂️ أوراق قديمة</span></div>
+    <nav class="top-nav">
+      <a href="/jst-tree/jst-tree980/jst-paper980-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 980 — عربي" data-en="Paper 980 — Arabic">ورقة 980 — عربي</span></a>
+      <a href="/jst-tree/jst-tree980/jst-paper980-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 980 — إنجليزي" data-en="Paper 980 — English">ورقة 980 — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree970/jst-paper970-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 970 — عربي" data-en="Paper 970 — Arabic">ورقة 970 — عربي</span></a>
+      <a href="/jst-tree/jst-tree970/jst-paper970-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 970 — إنجليزي" data-en="Paper 970 — English">ورقة 970 — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree960/jst-paper960-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 960 — عربي" data-en="Paper 960 — Arabic">ورقة 960 — عربي</span></a>
+      <a href="/jst-tree/jst-tree960/jst-paper960-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 960 — إنجليزي" data-en="Paper 960 — English">ورقة 960 — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree950/jst-paper950-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 950 — عربي" data-en="Paper 950 — Arabic">ورقة 950 — عربي</span></a>
+      <a href="/jst-tree/jst-tree950/jst-paper950-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 950 — إنجليزي" data-en="Paper 950 — English">ورقة 950 — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree940/jst-paper940-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 940 — عربي" data-en="Paper 940 — Arabic">ورقة 940 — عربي</span></a>
+      <a href="/jst-tree/jst-tree940/jst-paper940-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 940 — إنجليزي" data-en="Paper 940 — English">ورقة 940 — إنجليزي</span></a>
+      <a href="/jst-tree/jst-tree930/jst-paper930-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 930 — عربي" data-en="Paper 930 — Arabic">ورقة 930 — عربي</span></a>
+      <a href="/jst-tree/jst-tree930/jst-paper930-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 930 — إنجليزي" data-en="Paper 930 — English">ورقة 930 — إنجليزي</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="🖼️ صور الشجرة" data-en="🖼️ Tree Images">🖼️ صور الشجرة</span></div>
+    <nav class="top-nav">
+      <a href="/jst-tree/image/jst-tree1.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 1 — الجذر" data-en="Image 1 — Root">صورة 1 — الجذر</span></a>
+      <a href="/jst-tree/image/jst-tree2.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 2" data-en="Image 2">صورة 2</span></a>
+      <a href="/jst-tree/image/jst-tree3.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 3" data-en="Image 3">صورة 3</span></a>
+      <a href="/jst-tree/image/jst-tree4.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 4" data-en="Image 4">صورة 4</span></a>
+      <a href="/jst-tree/image/jst-tree5.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 5" data-en="Image 5">صورة 5</span></a>
+      <a href="/jst-tree/image/jst-tree6.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 6" data-en="Image 6">صورة 6</span></a>
+      <a href="/jst-tree/image/jst-tree7.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 7" data-en="Image 7">صورة 7</span></a>
+      <a href="/jst-tree/image/jst-tree8.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 8 — الشجرة" data-en="Image 8 — Tree">صورة 8 — الشجرة</span></a>
+      <a href="/jst-tree/image/atlas.png" class="nav-item">🗺️ <span class="txt" data-ar="الأطلس" data-en="Atlas">الأطلس</span></a>
+    </nav>
+  </div>
+  <button type="button" class="jst-back-btn" id="jstBackBtn"><span class="txt" data-ar="↑ العودة للفوتر العام" data-en="↑ Back to General Footer">↑ العودة للفوتر العام</span></button>
+</div>
+
+<script>
+(function () {
+  function initJSTFooter() {
+    var btn = document.getElementById('jstToggleBtn');
+    var back = document.getElementById('jstBackBtn');
+    var box = document.getElementById('jst-folders-footer');
+    var arrow = document.getElementById('jstArrow');
+    if (!btn || !box || btn.dataset.initialized === 'true') return;
+    btn.dataset.initialized = 'true';
+    var lang = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') !== -1 ? 'en' : 'ar';
+    document.querySelectorAll('#jstToggleBtn .txt, #jst-folders-footer .txt, #jstBackBtn .txt').forEach(function(el){
+      var t = el.getAttribute('data-' + lang);
+      if(t) el.textContent = t;
+    });
+    function openJST(scroll) {
+      box.hidden = false; box.classList.add('open'); box.setAttribute('aria-hidden','false');
+      btn.setAttribute('aria-expanded','true'); if(arrow) arrow.textContent='▴';
+      if(scroll) box.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    function closeJST(scroll) {
+      box.classList.remove('open'); box.setAttribute('aria-hidden','true'); box.hidden = true;
+      btn.setAttribute('aria-expanded','false'); if(arrow) arrow.textContent='▾';
+      if(scroll) btn.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    btn.addEventListener('click', function(){ if(box.hidden) openJST(true); else closeJST(true); });
+    if(back) back.addEventListener('click', function(){ closeJST(true); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !box.hidden) closeJST(false); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initJSTFooter);
+  else initJSTFooter();
+  window.initJSTFooter = initJSTFooter;
+})();
+</script>
+<!-- ===== نهاية زر JST v3.1.1 ===== -->
+
+
+</body></html>
