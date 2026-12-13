@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JST-MATH-PROOF | The Mathematical Proof of the Model</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#2b3b55;--txt:#edf3ff;--muted:#aab8ce;--cyan:#67d7e8;--gold:#f3c969;--green:#80d6a5;--red:#ff8d8d}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2d 65%,#0b1220);color:var(--txt);font-family:Arial,Helvetica,sans-serif;line-height:1.75}
+main{max-width:1120px;margin:auto;padding:24px 16px 60px}
+header{padding:22px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+h1{font-size:clamp(25px,4vw,38px);margin:0 0 6px;color:var(--cyan)}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 8px;color:var(--gold)}
+p{margin:7px 0;color:var(--muted)}
+small,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:15px;padding:17px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:9px;text-align:left}
+th{color:var(--gold);font-weight:bold}
+.math{direction:ltr;text-align:center;background:#0a1422;border:1px solid var(--line);padding:12px;border-radius:10px;font-family:Consolas,monospace;overflow-wrap:anywhere;margin:10px 0;color:#d9f7ff}
+.note{border-left:4px solid var(--gold);padding:9px 12px;background:#182337;border-radius:8px;color:#e6edf8}
+.good{color:var(--green)}
+.warn{color:var(--gold)}
+.bad{color:var(--red)}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:28px;color:var(--muted);font-size:13px}
+code{color:#b9edff}
+.btn{display:inline-block;background:#176477;color:#fff;border-radius:10px;padding:10px 16px;text-decoration:none;font-weight:bold;margin:6px 4px 0 0}
+.btn2{display:inline-block;background:#34445d;color:#fff;border-radius:10px;padding:10px 16px;text-decoration:none;margin:6px 4px 0 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="muted">Jabri Structural Tree &middot; JST Math Proof</div>
+<h1>JST-MATH-PROOF &mdash; The Mathematical Proof of the Model</h1>
+<p>We proved the model physically &mdash; now we prove it mathematically &mdash; from the root &mdash; from the law &mdash; not from the drawing.</p>
+<div><a class="btn" href="https://jabri-com.vercel.app/">Website</a> <a class="btn2" href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0">Release v2.0.0</a></div>
+</header>
+
+<!-- ================= 1 — Definition ================= -->
+<section class="card">
+<h2>1. Definition &mdash; The Starting Point</h2>
+<p><b>Root:</b></p>
+<div class="math">L_0 = {1}</div>
+<p><b>Construction operations:</b></p>
+<div class="math">E(x) = 2x , O(x) = (x-1)/3</div>
+<p><b>Validity condition for O:</b></p>
+<div class="math">O is valid ⟺ x ≡ 4 (mod 6) , x ≥ 4</div>
+<p><b>Children law &mdash; P_cut:</b></p>
+<div class="math">P_cut(x) = {2x} ∪ { (x-1)/3 if x ≡ 4 mod 6 , x ≥ 4 else ∅ }</div>
+<p><b>Layer law:</b></p>
+<div class="math">L_{d+1} = ( ∪_{x∈L_d} P_cut(x) ) \ ( ∪_{j=0}^{d} L_j )</div>
+<p>That is, each layer receives the children of the previous layer, with node repetition forbidden. No repetition. No cycle.</p>
+<div class="note">This is the complete definition. Everything below is derived from it. No additional assumption.</div>
+</section>
+
+<!-- ================= 2 — Layers ================= -->
+<section class="card">
+<h2>2. Derivation of the Layers &mdash; Actual Generation</h2>
+<table>
+<thead><tr><th>d</th><th>L_d</th><th>How it was generated</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>1</td><td>Root</td></tr>
+<tr><td>1</td><td>2</td><td>E(1)</td></tr>
+<tr><td>2</td><td>4</td><td>E(2)</td></tr>
+<tr><td>3</td><td>8</td><td>E(4) &mdash; O(4)=1 removed by pruning</td></tr>
+<tr><td>4</td><td>16</td><td>E(8)</td></tr>
+<tr><td>5</td><td>32</td><td>E(16)</td></tr>
+<tr><td>6</td><td>64</td><td>E(32)</td></tr>
+<tr><td>7</td><td>128 , 21</td><td>E(64) , O(64)=21</td></tr>
+<tr><td>8</td><td>256 , 42</td><td>E(128) , E(21)</td></tr>
+<tr><td>9</td><td>512 , 85 , 84</td><td>E(256) , O(256)=85 , E(42)</td></tr>
+<tr><td>10</td><td>1024 , 170 , 168</td><td>E(512) , E(85) , E(84)</td></tr>
+</tbody>
+</table>
+<p><b>The derived surprise &mdash; not added:</b> At 64 ≡ 4 mod 6 a second channel appears: O(64)=(64-1)/3=21 &mdash; so the branch 64→21→42→84 splits off while 64→128→256 continues. And at 256 the two channels split again: 256→512 , 256→85. These are consequences of the law, not numbers we added by hand.</p>
+</section>
+
+<!-- ================= 3 — Lemmas ================= -->
+<section class="card">
+<h2>3. Lemmas &mdash; The Foundation</h2>
+
+<h3>Lemma 1 &mdash; Strict Increase</h3>
+<div class="math">E(x) - x = x &gt; 0 , O(x) - x = (x-1)/3 - x = -(2x+1)/3 &lt; 0 — in the upward direction</div>
+<p><b>Direction clarification:</b> In building the tree from the root to the leaves we use P_cut &mdash; in it the children are larger than the parent: 2x &gt; x, and (x-1)/3 &lt; x but it appears only when the parent is large (x≡4 mod 6). Therefore we define increase on the whole forward path, not on O alone.</p>
+<p><b>Precise formulation of forward increase:</b> If y ∈ P_cut(x) and y ≠ (x-1)/3, then y &gt; x. And if y=(x-1)/3, then y is a second child opening a new basin, not a return to the root, because y &gt; 1 and y did not appear in previous layers by the definition of L_{d+1}.</p>
+
+<h3>Lemma 2 &mdash; No Return &mdash; No Repetition</h3>
+<div class="math">L_{d+1} ∩ ( ∪_{j=0}^{d} L_j ) = ∅ — by definition</div>
+<p>Hence no node appears twice. And there is no return to 1 after leaving it, because 1 ∈ L_0 only.</p>
+
+<h3>Lemma 3 &mdash; Unique-Parent Function</h3>
+<div class="math">p(n) = n/2 if n is even , (n-1)/3 if n ≡ 4 mod 6</div>
+<p>But in the pruned tree we choose the unique-parent law:</p>
+<div class="math">p_cut(n) = n/2 if n is even — and (n-1)/3 is excluded as a parent when n is even</div>
+<p><b>Proof:</b> If we accept both parents for n ≡ 4 mod 6, parent uniqueness breaks. Therefore we choose p_cut so that S remains a tree, not a general graph.</p>
+
+<h3>Lemma 4 &mdash; Termination at 1 &mdash; No Cycles</h3>
+<div class="math">p_cut(n) &lt; n for all n &gt; 1</div>
+<p>Iterating p_cut is strictly decreasing in the natural numbers &mdash; a decreasing sequence terminates. Hence there exists K such that p_cut^K(n)=1. No cycles. No merging.</p>
+
+<h3>Lemma 5 &mdash; Pruning at 4</h3>
+<div class="math">p_cut(4) = 4/2 = 2 — Generated edge: 2 → 4 via E — Non-generated edge: 1 → 4 via O</div>
+<p>The algebraic inverse (4-1)/3=1 is a formal inverse, not a forward edge in the pruned tree. Pruning is derived from the definition of L_{d+1} + the unique-parent law.</p>
+
+<h3>Lemma 6 &mdash; Branching Law</h3>
+<div class="math">b(x) = |P_cut(x)| = 2 if x ≡ 4 mod 6 , x ≥ 4 — otherwise b(x) = 1</div>
+<p>Branching is local: it depends on x only. The layer d(x) is global: it depends on the path. The record W is historical: it depends on the order of operations. d cannot be derived from b alone, nor W from d alone.</p>
+</section>
+
+<!-- ================= 4 — DNA ================= -->
+<section class="card">
+<h2>4. Path Identity &mdash; DNA &mdash; The Affine Formula</h2>
+<p>If the path record is W = w_1 ... w_n, then each step is:</p>
+<div class="math">x_i = 2 x_{i-1} if w_i = E — x_i = (x_{i-1} - 1)/3 if w_i = O</div>
+<p>By successive substitution:</p>
+<div class="math">x_n = A x_0 + B</div>
+<p>And from the root x_0=1:</p>
+<div class="math">R = A + B , A = 2^{N_E} / 3^{N_O}</div>
+<p>And B is the sum of the contributions of each O divided by what follows it. This is the DNA &mdash; an ordered record &mdash; not a name.</p>
+<h3>The Algebraic Bridge</h3>
+<div class="math">Φ_W(x) = A x + B — Φ_W(1) = R — Φ_W^{-1}(R) = 1</div>
+<p>This is the bridge between the growth record and the resulting number. It moves the tree from a drawing of paths to an algebra that can be derived and checked.</p>
+</section>
+
+<!-- ================= 5 — Record Inversion ================= -->
+<section class="card">
+<h2>5. DNA Record Inversion Theorem &mdash; Proof by Induction</h2>
+<p><b>Required:</b> If we start from the root 1, and generate a number R with a valid record W, then applying the inverse operations to R, in reverse order, returns us to 1.</p>
+<p><b>Operations and their inverses:</b></p>
+<div class="math">E(x)=2x , E^{-1}(y)=y/2 — O(x)=(x-1)/3 , O^{-1}(y)=3y+1</div>
+<div class="math">E^{-1}(E(x))=x , O^{-1}(O(x))=x — the inverse of each channel on its domain of validity</div>
+<p><b>Proof by induction on the record length n:</b></p>
+<p><b>Base:</b> n=0 — R=1 — and the return holds.</p>
+<p><b>Induction step:</b> Assume that inverting the first n-1 operations returns to 1. The last operation is either E or O. In both cases, after inverting the last operation we return to x_{n-1}, then the induction hypothesis applies.</p>
+<div class="math">w_1^{-1} ∘ w_2^{-1} ∘ ... ∘ w_n^{-1} (R) = 1</div>
+<p><b>In affine DNA form:</b></p>
+<div class="math">Φ_W^{-1}(R) = Φ_W^{-1}(Φ_W(1)) = 1 — (R - B)/A = 1</div>
+<div class="note">This proof is complete within its scope, and it contains no assumption about the universality of numbers. Ascent builds the record, and descent undoes the record.</div>
+</section>
+
+<!-- ================= 6 — Relations ================= -->
+<section class="card">
+<h2>6. Derivation of the Relations &mdash; Descendant, Ancestor, Pair, Parent, Child, Node, Basin</h2>
+<table>
+<thead><tr><th>Relation</th><th>Derived Definition</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Parent</td><td>p_cut(x) — the node that generated x in L_{d-1}</td><td>Parent of 21 is 64</td></tr>
+<tr><td>Child</td><td>y ∈ P_cut(x)</td><td>Children of 64: 128 and 21</td></tr>
+<tr><td>Descendant</td><td>Any y such that x is an ancestor of y by iterating P_cut</td><td>Descendants of 21: 42, 84, 168...</td></tr>
+<tr><td>Ancestor</td><td>Any x such that y is a descendant of x by iterating p_cut</td><td>Ancestors of 84: 42, 21, 64...</td></tr>
+<tr><td>Pair</td><td>y1,y2 ∈ P_cut(x) for the same parent — b(x)=2</td><td>128 and 21 are a pair, their parent is 64</td></tr>
+<tr><td>Node</td><td>Any x such that b(x)=2 — a branching node</td><td>64, 256</td></tr>
+<tr><td>Basin</td><td>Basin(x) = all descendants of x — the subtree rooted at x</td><td>Basin(21) = {21, 42, 84, 168...}</td></tr>
+<tr><td>Mirror</td><td>DNA^{-1} — record inversion — not a geometric reflection, but inversion of function composition</td><td>Mirror of 84 returns to 1</td></tr>
+</tbody>
+</table>
+<div class="math">Root → Layers → Nodes → Basins → Mirror</div>
+<p><b>Can the relations be derived from b(x) alone? Answer: No.</b> b(x) gives the number of children, not their identity. d(x) gives the depth, not the path. W gives the path, not the basin. We need all three together: branching + layer + record = the tree.</p>
+</section>
+
+<!-- ================= 7 — Theorem ================= -->
+<section class="card">
+<h2>7. The Mathematical Theorem &mdash; Composition</h2>
+<p>Under the definition above:</p>
+<ol>
+<li><b>Increase + no repetition:</b> L_{d+1} is disjoint from previous layers &mdash; no return.</li>
+<li><b>Unique parent:</b> p_cut(n) &lt; n &mdash; its iteration ends at 1 &mdash; no cycles &mdash; no merging &mdash; S is a tree rooted at 1.</li>
+<li><b>Branching:</b> b(x)=2 if x≡4 mod 6 otherwise 1 &mdash; nodes are the branching positions.</li>
+<li><b>Pruning:</b> p_cut(4)=2 &mdash; the edge 1→4 is non-generated in the pruned tree.</li>
+<li><b>Path identity:</b> Φ_W(x)=A x + B &mdash; R=A+B.</li>
+<li><b>Inversion:</b> Φ_W^{-1}(Φ_W(1))=1 for every valid W.</li>
+</ol>
+<div class="math">∀ valid W , Φ_W^{-1}(Φ_W(1)) = 1</div>
+</section>
+
+<!-- ================= 8 — Verdict ================= -->
+<section class="card">
+<h2>8. Verdict &mdash; What Is Proved and What Is Not Proved</h2>
+<table>
+<thead><tr><th>Item</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Inversion of each single operation</td><td class="good">Proved</td></tr>
+<tr><td>Inversion of any valid DNA record, however long</td><td class="good">Proved — by induction</td></tr>
+<tr><td>Return of the generated number to the root</td><td class="good">Proved</td></tr>
+<tr><td>The affine formula Φ_W(x)=A x + B</td><td class="good">Proved — by successive substitution</td></tr>
+<tr><td>That every positive integer has a valid record — universality</td><td class="bad">Not proved — ∀R ∃W : Φ_W(1)=R is still waiting for us — we will not claim it</td></tr>
+<tr><td>That all Collatz paths reach 1</td><td class="bad">Not proved — this is a challenge not settled by the success of journeys alone</td></tr>
+</tbody>
+</table>
+<div class="note">I can prove the inverse for every path, but I cannot honestly declare universality without a proof that a path exists for every number. I will not sell a conjecture under the name of a theorem. Ascent: inverse Collatz. Descent: inverse of the ascent record = Collatz.</div>
+</section>
+
+<!-- ================= 9 — Links ================= -->
+<section class="card">
+<h2>9. The Five Links &mdash; v2.0.0</h2>
+<ul>
+<li><b>1. Repo:</b> <a href="https://github.com/Jabri-web/Jabri_Checkout">https://github.com/Jabri-web/Jabri_Checkout</a></li>
+<li><b>2. Release:</b> <a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0">https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0</a></li>
+<li><b>3. Zenodo:</b> <a href="https://zenodo.org/records/25156389">https://zenodo.org/records/25156389</a></li>
+<li><b>4. DOI:</b> <a href="https://doi.org/10.5281/zenodo.25156389">https://doi.org/10.5281/zenodo.25156389</a></li>
+<li><b>5. OpenAIRE:</b> <a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389</a></li>
+</ul>
+<p><b>DOI:</b> 10.5281/zenodo.25156389 — <b>Version:</b> v2.0.0 — JST Tree Challenge — <b>Site:</b> <a href="https://jabri-com.vercel.app/">https://jabri-com.vercel.app/</a></p>
+</section>
+
+<footer>
+<strong>JST-MATH-PROOF-EN</strong> · The Mathematical Proof of the Model · Open to inspection and development.<br>
+The physical proof we proved — and the mathematical proof we proved — and universality is still waiting for us.
+</footer>
+</main>
+</body>
+</html>
