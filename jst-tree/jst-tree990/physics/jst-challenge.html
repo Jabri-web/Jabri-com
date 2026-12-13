@@ -255,7 +255,7 @@ body.dark .jst-folders-footer{background:#1e1a14}
 body.dark .jst-folders-footer .nav-item{background:#1e1a14;color:#f5ede0}
 body.dark .jst-back-btn{background:#1e1a14;color:#f5ede0}
 </style>
-<div><button type="button" class="jst-toggle-btn" id="jstToggleBtn" aria-expanded="false" aria-controls="jst-folders-footer"><span>🌴 JST — ملفات شجرة الجبري</span><span id="jstArrow">▾</span></button></div>
+<div><button type="button" class="jst-toggle-btn" id="jstToggleBtn" aria-expanded="false" aria-controls="jst-folders-footer"><span>🌴 JST — روابط ملفات شجرة الجبري</span><span id="jstArrow">▾</span></button></div>
 <div id="jst-folders-footer" class="jst-folders-footer" aria-hidden="true" hidden><div class="wrap">
 <nav class="top-nav"><a href="https://jabri-com.vercel.app/" class="nav-item">🏠 واحة الجبري</a></nav>
 <div class="group-title">📄 النسخة الحالية — V9.9.0</div>
@@ -278,6 +278,44 @@ body.dark .jst-back-btn{background:#1e1a14;color:#f5ede0}
 <style>#nightFloat{position:fixed;bottom:18px;left:18px;z-index:9999;width:52px;height:52px;border-radius:50%;border:2px solid #a67c1a;background:#141210;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}#nightFloat:hover{background:#3a2f1a}body.dark{background:#141210!important;color:#f5ede0!important}body.dark header,body.dark .box,body.dark table,body.dark .src,body.dark .ref{background:#1e1a14!important;color:#f5ede0!important;border-color:#3a2f1a!important}body.dark th{background:#000!important;color:#fff!important}body.dark td{border-color:#3a2f1a!important}body.dark .formula{background:#000!important;color:#fff!important}</style>
 <button type="button" id="nightFloat" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي">🌙</button>
 <script>(function(){var btn=document.getElementById('nightFloat');if(!btn||btn.dataset.done==='1')return;btn.dataset.done='1';if(localStorage.getItem('jst-night')==='1'){document.body.classList.add('dark');btn.textContent='☀️';}btn.addEventListener('click',function(){var dark=document.body.classList.toggle('dark');btn.textContent=dark?'☀️':'🌙';localStorage.setItem('jst-night',dark?'1':'0');});})();</script>
+
+
+<!-- ===== زر روابط التوثيق v2.0.0 — بداية ===== -->
+<style>
+.jst-docs-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:2px solid #a67c1a;background:#141210;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin:18px 0 10px}
+.jst-docs-btn:hover{background:#3a2f1a}
+.jst-docs-box{border:1px solid #e8ddd0;border-radius:14px;background:#faf3e8;padding:14px;margin:10px 0 16px}
+.jst-docs-box .wrap{max-width:900px;margin:auto;text-align:center}
+.jst-docs-box .doc-link{display:block;padding:10px 12px;margin:8px 0;border-radius:12px;border:1px solid #a67c1a;background:#fff;color:#141210;text-decoration:none;font-weight:700;font-size:14px}
+.jst-docs-box .doc-link:hover{background:#141210;color:#fff}
+.jst-docs-box .doc-link small{display:block;font-weight:400;color:#666;font-size:12px;margin-top:3px}
+.jst-docs-box .doc-link:hover small{color:#ddd}
+body.dark .jst-docs-box{background:#1e1a14}
+body.dark .jst-docs-box .doc-link{background:#1e1a14;color:#f5ede0}
+</style>
+
+<div><button type="button" class="jst-docs-btn" id="jstDocsBtn" aria-expanded="false" aria-controls="jst-docs-box"><span>🔗 روابط التوثيق — v2.0.0</span><span id="jstDocsArrow">▾</span></button></div>
+
+<div id="jst-docs-box" class="jst-docs-box" aria-hidden="true" hidden><div class="wrap">
+<p style="font-size:18px;font-weight:800;margin:6px 0">شجرة الجبري — التحدي — v2.0.0</p>
+<p style="margin:0 0 12px">DOI الدائم: <b>10.5281/zenodo.25156389</b></p>
+
+<a class="doc-link" href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">1 — مستودع الإصدار على GitHub<small>الورقة والكود موجودان ومؤرخان بـ v2.0.0</small></a>
+
+<a class="doc-link" href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0" target="_blank" rel="noopener">2 — صفحة الإصدار v2.0.0 - JST Tree Challenge<small>صفحة الإصدار الرسمية</small></a>
+
+<a class="doc-link" href="https://zenodo.org/records/25156389" target="_blank" rel="noopener">3 — سجل Zenodo v2.0.0<small>نسخة محفوظة في مستودع علمي لا تتغير</small></a>
+
+<a class="doc-link" href="https://doi.org/10.5281/zenodo.25156389" target="_blank" rel="noopener">4 — DOI: 10.5281/zenodo.25156389<small>معرف دائم يُستشهد به في أي ورقة</small></a>
+
+<a class="doc-link" href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389" target="_blank" rel="noopener">5 — سجل OpenAIRE الأوروبي<small>العمل دخل الفهرس الأوروبي للبحوث</small></a>
+
+</div></div>
+
+<script>(function(){var btn=document.getElementById('jstDocsBtn'),box=document.getElementById('jst-docs-box'),arrow=document.getElementById('jstDocsArrow');if(!btn||!box||btn.dataset.done==='1')return;btn.dataset.done='1';function openBox(s){box.hidden=false;box.setAttribute('aria-hidden','false');btn.setAttribute('aria-expanded','true');if(arrow)arrow.textContent='▴';if(s)box.scrollIntoView({behavior:'smooth',block:'nearest'});}function closeBox(s){box.setAttribute('aria-hidden','true');box.hidden=true;btn.setAttribute('aria-expanded','false');if(arrow)arrow.textContent='▾';if(s)btn.scrollIntoView({behavior:'smooth',block:'nearest'});}btn.addEventListener('click',function(){if(box.hidden)openBox(true);else closeBox(true);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)closeBox(false);});})();</script>
+<!-- ===== زر روابط التوثيق v2.0.0 — نهاية ===== -->ملفات
+
+
 <div id="header-placeholder"></div>
 <script src="/js/init-page-root.js" defer></script>
 </body>
