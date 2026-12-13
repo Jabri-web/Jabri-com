@@ -4,11 +4,14 @@
 \setotherlanguage{english}
 \newfontfamily\arabicfont[Script=Arabic]{Amiri}
 \usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
 \title{شجرة تقول: أوجد رقما خارج بنيتي \\ شجرة الجبري}
 \author{Eng. Abdulla Mohammed Nasser Al-Jabri \\ باحث مستقل --- Independent Researcher \\ صنعاء --- الجمهورية اليمنية \\ ORCID: 0009-0003-3319-3822 --- jabri62018@gmail.com --- jabri-com.vercel.app}
-\date{8 ديسمبر 2026 / 13 ديسمبر 2026 — \textenglish{jst-challenge.tex} v5.3}
+\date{8 ديسمبر 2026 / 13 ديسمبر 2026 — \textenglish{jst-challenge.tex} v6.0}
 \begin{document}
 \maketitle
 \noindent\textbf{الاسم في الترويسات:} \textenglish{Eng. Abdulla Al-Jabri} \\
@@ -20,22 +23,57 @@
 \href{https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-challenge-en.html}{النسخة الإنجليزية HTML} \quad
 \textenglish{jst-challenge-en.tex}
 \end{center}
-\noindent\textbf{القاعدة:} الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.\\
+
+% ---------- الملخص ----------
+\section*{الملخص}
+نشتق شجرة الجبري من مسلمات فيزيائية، ونثبت هندستها الداخلية رياضيا من تعريفات مجمّدة، ونضع اكتمالها كحدسية قابلة للتكذيب برقم واحد. الورقة تفصل بين ثلاثة أشياء: الاشتقاق، والبرهان، والحدسية. فما ثبت قيل إنه ثبت، وما لم يثبت قيل إنه لم يثبت.\\
+\textbf{القاعدة:} الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.\\
 \textbf{الجملة:} عمل الليلة مكتمل كاشتقاق وبروتوكول. والحلقة المفقودة هي القياس. ولا ندعي أننا قسناها.
 
-\section*{0. التمييز — قبل البنود}
+% ---------- الكلمات المفتاحية ----------
+\section*{الكلمات المفتاحية}
+شجرة الجبري --- JST --- اشتقاق فيزيائي --- برهان رياضي --- حوض --- مرآة --- DNA --- حدسية --- قابلية التكذيب.
+
+% ---------- فهرس المحتويات ----------
+\section*{فهرس المحتويات}
+\textbf{هذا الفهرس دليل للقارئ إلى محتويات الورقة، وليس شهادة إنجاز مغلقة.} وجود عنوان في الفهرس لا يعني أن محتواه مثبت. ما ثبت يُعرف من نص القسم نفسه، لا من وجوده في الفهرس.
+\begin{enumerate}
+\item الملخص.
+\item الكلمات المفتاحية.
+\item فهرس المحتويات.
+\item المقدمة والمشكلة البحثية.
+\item التعريفات والأساس الرياضي.
+\item الليمات والبراهين.
+\item الطبقات وقانون النمو.
+\item DNA والحوض والمرآة.
+\item النموذج الفيزيائي واشتقاقاته.
+\item التنبؤات القابلة للفحص.
+\item الحدسية والتحدي المفتوح.
+\item النتائج والمناقشة.
+\item الحدود وما لم يُثبت.
+\item قابلية إعادة الإنتاج.
+\item المراجع.
+\item الملاحق والأشكال.
+\end{enumerate}
+
+% ---------- المقدمة ----------
+\section*{المقدمة والمشكلة البحثية}
+\textbf{المشكلة:} هل $B(1) = \mathbb{N}^+$؟ هل بنيتي تحوي كل عدد ينتمي إليها؟\\
 الشجرة نفسها رياضية. تطبيقها على الفوتون فيزيائي. الخلط بينهما هو مصدر كل الالتباس.\\
 الرياضيات تعطي البنية. الفيزياء تعطي التحقق.\\
-\textbf{الجملة للجنة:} الشجرة كائن رياضي. تحققها الفيزيائي ادعاء قابل للفحص.
+\textbf{الجملة للجنة:} الشجرة كائن رياضي. تحققها الفيزيائي ادعاء قابل للفحص.\\
+نحن لا نقدم ادعاء بأن حدسية كولاتز قد أُغلقت. نحن نقدم ثلاثة أشياء مفصولة بوضوح: اشتقاق فيزيائي، وإثبات رياضي لما ثبت فقط، وحدسية + تحدي مفتوح.
 
-\section*{البند الأول: الإثبات الرياضي}
-\subsection*{1.1 التعريف}
+% ---------- التعريفات ----------
+\section*{التعريفات والأساس الرياضي}
 \begin{align*}
 E(q) &= 2q, \qquad O(q) = 3q+1 \\
 S_0 &= \{1\}, \quad S_{n+1} = E(S_n) \cup O(S_n \cap \{\text{فردي}\}), \quad S = \bigcup_{n\ge 0} S_n
 \end{align*}
 القانون بعد التقليم: $P_{\mathrm{cut}}(x)=\{2x\}$ زائد $\{(x-1)/3\}$ إذا كان $x \equiv 4 \pmod 6$ و $x\ge 4$، مع حذف $1$ إذا ظهرت.
-\subsection*{1.2 الليمات}
+
+% ---------- الليمات ----------
+\section*{الليمات والبراهين}
 \textbf{ليمة 1 — التزايد:} $E(q)-q=q>0$، $O(q)-q=2q+1>0$.\\
 \textbf{ليمة 2 — لا عودة:} أي مدار أمامي متزايد صارما.\\
 \textbf{ليمة 3 — الأب الوحيد:}
@@ -47,14 +85,17 @@ p(n)=\begin{cases} n/2 & n \text{ زوجي} \\ (n-1)/3 & n \equiv 4 \pmod 6 \end
 \textbf{ليمة 5 — التقليم عند 4:} الحافة المولّدة $2\to 4$ عبر $E$. الحافة غير المولّدة $1\to 4$ عبر $O$.\\
 \textbf{ليمة 6 — الإغلاق:} $S$ هو الإغلاق الأمامي الأصغر من $1$ تحت $E$ و $O$.\\
 \textbf{ليمة R7 — الانتقاء الفردي:} $A_D(q)=(1-(-1)^q)/2$.
-\subsection*{1.3 الطبقات}
+
+% ---------- الطبقات ----------
+\section*{الطبقات وقانون النمو}
 $L_0=\{1\}$, $L_1=\{2\}$, $L_2=\{4\}$, $L_3=\{8\}$, $L_4=\{16\}$, $L_5=\{32,5\}$, $L_6=\{64,10\}$, $L_7=\{128,21,20,3\}$, $L_8=\{256,42,40,6\}$, $L_9=\{512,85,84,80,13,12\}$, $L_{10}=\{1024,170,168,160,26,24\}$, $L_{11}=\{2048,341,340,336,320,53,52,48\}$, $L_{12}=\{4096,682,680,113,672,640,106,104,17,96\}$.\\
 عد العقد: $1,1,1,1,1,2,2,4,4,6,6,8,10$. المجموع حتى $L_{10}=29$. المجموع حتى $L_{12}=47$.
-\subsection*{1.4 قانون العدد}
 \[
 |L(d+1)|=|L_d|+C(d), \qquad C(d+1)=N_d(2)+N_d(5)
 \]
-\subsection*{1.5 DNA والحوض والمرآة}
+
+% ---------- DNA ----------
+\section*{DNA والحوض والمرآة}
 \[
 \Phi_W(x)=Ax+B, \quad A=2^{N_E}/3^{N_O}, \quad R=\Phi_W(1)=A+B
 \]
@@ -69,7 +110,8 @@ C_{k+1}(u)=N_k(u,2)+N_k(u,5), \quad W_{k+1}(u)=E\,W_k(2u)\sqcup O\,W_k((u-1)/3)
 \]
 الحرف يضاف في البداية. $\mathrm{Mirror}(\mathrm{Mirror}(W))=W$.
 
-\section*{البند الثاني: الإثبات الفيزيائي}
+% ---------- الفيزيائي ----------
+\section*{النموذج الفيزيائي واشتقاقاته}
 الفرضيات: (A1) حلقة $R$، $\beta(\omega_q)\cdot 2\pi R=2\pi q$. (A2) $L_z|q\rangle=\hbar q|q\rangle$. (A3) النمط $1$ مضخوخ. (A4) MZ مع دوران $\pi$. (A5) مقسّم 50:50 وحدوي. (A6) التكامل الشعاعي $\neq 0$.
 \begin{align*}
 \text{الطيف: } \omega_q &= q\Omega, \quad \Omega=c/(n_0R) \\
@@ -81,7 +123,8 @@ A_D(q) &= (1-(-1)^q)/2 \\
 q_{\max,4}/q_{\max,2} &= 1/\sqrt{3}
 \end{align*}
 
-\section*{البند الثالث: التنبؤات}
+% ---------- التنبؤات ----------
+\section*{التنبؤات القابلة للفحص}
 \begin{enumerate}
 \item تنبؤ البنية: الشجرة تحوي بنيتها كاملة وفق قانون الصعود.
 \item تنبؤ النمو: نمو أي حوض يتبع قانون $C$ الموضعي.
@@ -93,19 +136,37 @@ q_{\max,4}/q_{\max,2} &= 1/\sqrt{3}
 \item (P3) بدون ضخ $1$ تختفي $O$ وتبقى $E$.
 \item (P4) إذا زاد $\kappa$ ينخفض $q_{\max}$ كـ $1/\sqrt{|\kappa|}$.
 \end{enumerate}
+كل تنبؤ قابل للفحص. والتحدي مكتوب: فإن كان في قوس واحد خطأ --- فليُظهروه.
 
-\section*{البند الرابع: الحدسية}
+% ---------- الحدسية ----------
+\section*{الحدسية والتحدي المفتوح}
 \textbf{بنيتي تحوي كل عدد ينتمي إليها.} \textbf{بصيغة التحدي:} اتحداك تطلع رقم ليس في بنيتي؟
 \[
 B(1) \stackrel{?}{=} \mathbb{N}^+
 \]
-\textbf{ما أثبتناه:} كيف تخرج $2q$ و $3q+1$، وكيف يُنتقى الفردي، وكيف يُقلَّم $4$.\\
-\textbf{ما لم نثبته:} لماذا تختار الطبيعة هذه الشجرة بالذات — هذا تفسير، لا اشتقاق.
+من يجد عددا واحدا موجبا ليس في الشجرة فقد هدم الحدسية. ومن يبرهن أنه لا يوجد مثل هذا العدد فقد أثبت حدسية كولاتز.\\
+عدم إيجاد رقم خارج الشجرة حتى اليوم \textbf{ليس برهانا}. هو تحقق قوي.
 
-\section*{الحكم}
+% ---------- النتائج ----------
+\section*{النتائج والمناقشة}
 أثبتنا الشجرة رياضيا: من تعريف + تزايد + حسن تأسيس. أثبتنا الشجرة فيزيائيا: من رنين + $L_z$ + $\chi^{(2)}$ + $\chi^{(4)}$.\\
 \textbf{الأساسيات مكتملة كاشتقاق وبروتوكول. والحلقة المفقودة هي القياس. ولا ندعي أننا قسناها.}
 
+% ---------- الحدود ----------
+\section*{الحدود وما لم يُثبت}
+\textbf{ما أثبتناه:} كيف تخرج $2q$ و $3q+1$، وكيف يُنتقى الفردي، وكيف يُقلَّم $4$.\\
+\textbf{ما لم نثبته:} لماذا تختار الطبيعة هذه الشجرة بالذات --- هذا تفسير، لا اشتقاق.\\
+\textbf{ما لم نثبته:} انتماء كل عدد موجب إلى حوض الجذر --- حدسية.\\
+\textbf{ما لم نثبته:} صيغة مغلقة لحجم الحوض.\\
+إثبات أن أحواض العقد تقسّم كل طبقة موجودة لا يثبت أن اتحاد الطبقات يساوي جميع الأعداد الموجبة.
+
+% ---------- إعادة الإنتاج ----------
+\section*{قابلية إعادة الإنتاج}
+\textbf{ما أُعيد حسابه:} الطبقات $L_0$ حتى $L_{12}$ من $P_{\mathrm{cut}}$، وقانون النمو، وقانون البواقي، وحوض $5$ حتى $B_6$.\\
+\textbf{ما لم يُجرَ:} القياس الفيزيائي. الاشتقاق الفيزيائي معروض للفحص، ولم يُدَّعَ أنه قيس.\\
+من أراد إعادة الإنتاج يبدأ من التعريفات المجمّدة، لا من النتائج.
+
+% ---------- المراجع ----------
 \section*{المراجع}
 \begin{enumerate}
 \item \textenglish{jabri-v930-ar.tex} --- OE v9.3.0 --- مسودة مجمّدة، 4 ديسمبر 2026 --- الملف المرجعي المعتمد.
@@ -117,110 +178,70 @@ B(1) \stackrel{?}{=} \mathbb{N}^+
 \item JST-114-T --- التنبؤات P1--P6.
 \end{enumerate}
 
-\section*{قائمة العشرين بندا --- ورقة علمية}
-نقول فقط ما تم وما لم يتم.
-\begin{enumerate}
-\item العنوان --- تم.
-\item بيانات المؤلف المعتمدة --- تم.
-\item الجملة / الخلاصة --- تم.
-\item المشكلة --- تم: هل $B(1)=\mathbb{N}^+$؟
-\item الأهداف --- تم.
-\item تعريفات مجمّدة --- تم.
-\item الصيغ --- تم.
-\item الاشتقاق الرياضي --- تم: 6 ليمات + R1--R7.
-\item الاشتقاق الفيزيائي --- تم: 7 ليمات + F1--F4 + A1--A6.
-\item البراهين --- تم لما ثبت فقط. الشمولية لم تثبت.
-\item جداول الطبقات --- تم: المجموع حتى $L_{10}=29$، حتى $L_{12}=47$.
-\item الحوض والمرآة و DNA --- تم.
-\item تنبؤات قابلة للتكذيب --- تم: P1--P4 + $L_{13}=14$ عقدة.
-\item التمييز رياضي / فيزيائي / هجين --- تم.
-\item الحدود وما لم يثبت --- تم.
-\item المراجع + DOI --- تم.
-\item قابلية إعادة الإنتاج --- تم جزئيا: الطبقات و $L_{13}$ أعيد حسابها من $P_{\mathrm{cut}}$؛ القياس الفيزيائي لم يجر.
-\item الإصدارات والروابط --- تم: عربي + إنجليزي + TeX عربي + TeX إنجليزي.
-\item اتساق الهيدر والفوتر --- تم.
-\item جملة الإغلاق --- تم.
-\end{enumerate}
+% ---------- الملاحق ----------
+\section*{الملاحق والأشكال}
+\textbf{ملحق أ --- الطبقة 13:} $C_{12}=4$، إذن $|L_{13}|=14$.\\
+\textbf{ملحق ب --- الأشكال:} أشكال الشجرة تتبع الملفات المرجعية. الرسم يصف ما بُني، ولا يثبت ما لم يُبرهن. ضع ملفات الصور بجانب ملف \textenglish{tex} بنفس الأسماء: \textenglish{jst-tree1.png} حتى \textenglish{jst-tree8.png}.
 
-\vspace{1em}
-\noindent طبعة 13 ديسمبر 2026 --- \textcopyright\ 2026 \textenglish{Eng. Abdulla Mohammed Nasser Al-Jabri} --- من صنعاء إلى العالم.\\
-\textenglish{ORCID: 0009-0003-3319-3822 --- jabri62018@gmail.com --- jabri-com.vercel.app} \\
-\textenglish{v9.2.0 DOI: 10.5281/zenodo.24833659 --- v9.3.0 DOI: 10.5281/zenodo.24843146 --- Reference: jabri-v930-ar.tex}
-
-
-
-
-% ================= JST-TREE 1 to 8 =================
-% ضع ملفات الصور بجانب ملف tex بنفس الأسماء:
-% jst-tree1.png , jst-tree2.png , ... , jst-tree8.png
-
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{caption}
-
-% ---------- 1 ----------
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{jst-tree1.png}
-\caption{jst-tree1.png — From 1 to 8 — الجذر}
+\caption{jst-tree1.png --- From 1 to 8 --- الجذر}
 \label{fig:jst-tree1}
 \end{figure}
 
-% ---------- 2 ----------
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{jst-tree2.png}
-\caption{jst-tree2.png — From 1 to 8}
+\caption{jst-tree2.png --- From 1 to 8}
 \label{fig:jst-tree2}
 \end{figure}
 
-% ---------- 3 ----------
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{jst-tree3.png}
-\caption{jst-tree3.png — From 1 to 8}
+\caption{jst-tree3.png --- From 1 to 8}
 \label{fig:jst-tree3}
 \end{figure}
 
-% ---------- 4 ----------
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{jst-tree4.png}
-\caption{jst-tree4.png — From 1 to 8}
+\caption{jst-tree4.png --- From 1 to 8}
 \label{fig:jst-tree4}
 \end{figure}
 
-% ---------- 5 ----------
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{jst-tree5.png}
-\caption{jst-tree5.png — From 1 to 8}
+\caption{jst-tree5.png --- From 1 to 8}
 \label{fig:jst-tree5}
 \end{figure}
 
-% ---------- 6 ----------
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{jst-tree6.png}
-\caption{jst-tree6.png — From 1 to 8}
+\caption{jst-tree6.png --- From 1 to 8}
 \label{fig:jst-tree6}
 \end{figure}
 
-% ---------- 7 ----------
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{jst-tree7.png}
-\caption{jst-tree7.png — From 1 to 8}
+\caption{jst-tree7.png --- From 1 to 8}
 \label{fig:jst-tree7}
 \end{figure}
 
-% ---------- 8 ----------
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{jst-tree8.png}
-\caption{jst-tree8.png — From 1 to 8}
+\caption{jst-tree8.png --- From 1 to 8}
 \label{fig:jst-tree8}
 \end{figure}
-% ================= END JST-TREE 1 to 8 =================
 
+\vspace{1em}
+\noindent طبعة 13 ديسمبر 2026 --- \textcopyright\ 2026 \textenglish{Eng. Abdulla Mohammed Nasser Al-Jabri} --- من صنعاء إلى العالم.\\
+\textenglish{Eng. Abdulla Mohammed Nasser Al-Jabri --- Independent Researcher --- Sana'a - Republic of Yemen} \\
+\textenglish{ORCID: 0009-0003-3319-3822 --- jabri62018@gmail.com --- jabri-com.vercel.app} \\
+\textenglish{v9.2.0 DOI: 10.5281/zenodo.24833659 --- v9.3.0 DOI: 10.5281/zenodo.24843146 --- Reference: jabri-v930-ar.tex}
 \end{document}
