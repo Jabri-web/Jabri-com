@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JST-106 v1.3 | Jabri Tree — Derivation & Sample</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#2b3b55;--txt:#edf3ff;--muted:#aab8ce;--cyan:#67d7e8;--gold:#f3c969;--green:#80d6a5;--red:#ff8d8d}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2d 65%,#0b1220);color:var(--txt);font-family:Tahoma,Arial,sans-serif;line-height:1.75}
+main{max-width:1120px;margin:auto;padding:24px 16px 60px}
+header{padding:22px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+h1{font-size:clamp(25px,4vw,38px);margin:0 0 6px;color:var(--cyan)}
+h2{font-size:21px;margin:25px 0 12px;border-left:4px solid var(--gold);padding-left:10px;color:var(--gold)}
+h3{font-size:18px;margin:20px 0 8px;color:var(--cyan)}
+p{margin:7px 0;color:var(--muted)}
+small,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:15px;padding:20px;margin:14px 0}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;background:#0b1423;color:var(--txt);border:1px solid #3a4c68;border-radius:9px;padding:10px;font:inherit}
+button{background:#176477;color:white;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:bold;cursor:pointer;margin:8px 5px 0 0}
+button.secondary{background:#34445d}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-top:12px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px}
+.kpi b{display:block;font-size:22px;color:var(--cyan);direction:ltr;text-align:left}
+.kpi span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left}
+th{color:var(--gold);font-weight:bold;background:#0f1a2b}
+.math{direction:ltr;text-align:center;background:#0a1422;border:1px solid var(--line);padding:12px;border-radius:10px;font-family:Consolas,monospace;overflow-wrap:anywhere;margin:10px 0;color:#d9f7ff;font-size:15px;line-height:1.9}
+.note{border-left:4px solid var(--gold);padding:10px 14px;background:#182337;border-radius:8px;color:#e6edf8;margin:12px 0}
+.note.cyan{border-left-color:var(--cyan);background:#11232c}
+.note.green{border-left-color:var(--green);background:#12291c}
+.good{color:var(--green)} .warn{color:var(--gold)} .bad{color:var(--red)}
+svg{width:100%;height:auto;background:#0a1422;border-radius:12px;border:1px solid var(--line);margin-top:10px}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:28px;color:var(--muted);font-size:13px}
+code{color:#b9edff;background:#0a1422;padding:2px 6px;border-radius:4px}
+ul,ol{padding-left:20px} li{margin-bottom:6px}
+.night-btn{position:fixed;bottom:18px;right:18px;z-index:9999;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:#141210;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.jst-toggle-btn,.jst-docs-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold);background:#141210;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin:18px 0 10px}
+.jst-folders-footer,.jst-docs-box{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:14px;margin:10px 0 16px}
+.jst-folders-footer .wrap,.jst-docs-box .wrap{max-width:900px;margin:auto}
+.jst-folders-footer .group-title{text-align:center;font-weight:800;margin:14px 0 8px;font-size:14px;color:var(--gold)}
+.jst-folders-footer .top-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.jst-folders-footer .nav-item{display:inline-block;padding:7px 13px;border-radius:999px;border:1px solid var(--gold);background:#0b1423;color:var(--txt);text-decoration:none;font-weight:700;font-size:13px}
+.jst-folders-footer .nav-item:hover{background:#f3c969;color:#141210}
+.jst-docs-box .doc-link{display:block;padding:10px 12px;margin:8px 0;border-radius:12px;border:1px solid var(--gold);background:#0b1423;color:var(--txt);text-decoration:none;font-weight:700;font-size:14px}
+.jst-docs-box .doc-link small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:3px}
+.jst-back-btn{display:block;margin:12px auto 0;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:#0b1423;color:var(--txt);cursor:pointer;font-weight:700}
+body.light{background:#fffdf8;color:#141210}
+body.light .card{background:#faf3e8;border-color:#e8ddd0}
+body.light .math,body.light code,body.light svg,body.light input,body.light select{background:#fff;border-color:#e8ddd0;color:#141210}
+body.light p,body.light .muted{color:#6a5f56}
+body.light h1{color:#0a7a3a} body.light h2{color:#a67c1a} body.light h3{color:#141210}
+body.light .note{background:#faf3e8;color:#141210}
+body.light .kpi{background:#faf3e8;border-color:#e8ddd0}
+body.light th{background:#faf3e8;color:#a67c1a}
+body.light .jst-folders-footer,.jst-docs-box{background:#faf3e8}
+body.light .jst-folders-footer .nav-item,body.light .jst-docs-box .doc-link{background:#fff;color:#141210}
+</style>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<button class="night-btn" id="nightBtn" title="Night / Day mode">☀️</button>
+<main>
+<header>
+  <div class="muted">Jabri Structural Tree · JST-106 v1.3 · JST-SAMPLE</div>
+  <h1>JST-106 v1.3 + JST-SAMPLE — Jabri Tree</h1>
+  <p>The derivation and the sample — from the root to the crown, and from the crown back to the root. 🌴</p>
+  <p class="muted">Eng. Abdulla Mohammed Nasser Al-Jabri — Sana'a, Yemen 🇾🇪 — 13 December 2026 — DOI: 10.5281/zenodo.25156389</p>
+  <div class="note green"><b>Jabri Tree Law:</b> One tree, one root, one parent for every node, one road back. Calculation is one thing, interpretation is another, proof is a third — and the Tree states its own law.</div>
+</header>
+
+<section class="card">
+  <h2>Part One: The Derivation — JST-106 v1.3</h2>
+  <h3>The Law of the Tree</h3>
+  <p>The Jabri Tree has three functions — each in its own place, do not mix them:</p>
+  <table><tr><th>Function</th><th>What it does</th><th>Example</th></tr>
+  <tr><td><b>F(q)</b> — Forward map</td><td>Takes a node and gives its forward image</td><td>F(3) = {6, 10}</td></tr>
+  <tr><td><b>P(n)</b> — Children in the inverse tree</td><td>Takes a node and gives what branched from it inversely</td><td>P(4) = {8, 1}</td></tr>
+  <tr><td><b>p(n)</b> — Parent</td><td>Takes a node and gives its unique parent</td><td>p(8) = 4 , p(10) = 3</td></tr></table>
+
+  <h3>Forward Map F — What the Device Builds</h3>
+  <div class="math">\[ F_E(q) = 2q \quad , \quad F_O(q) = 3q+1 \]</div>
+  <p>F is a map — for even, and for odd. This is what the interactions produce: H₂ gives 2q, and H₄ gives 3q+1.</p>
+
+  <h3>Children of the Inverse Tree P(n)</h3>
+  <div class="math">\[ P(n) = \{2n\} \cup \left\{\frac{n-1}{3} : n \equiv 4 \pmod 6\right\} \]</div>
+  <p>This is the rule for the children in the inverse tree — the Law of the Jabri Tree. The sample applies it as it is.</p>
+
+  <h3>Parent Function p(n)</h3>
+  <div class="math">\[ p(n) = \begin{cases} n/2 & n \text{ even} \\ (n-1)/3 & n \equiv 4 \pmod 6 \end{cases} \]</div>
+  <p>p(n) is the inverse of F — not P(n). P(n) gives children in the inverse tree, and p(n) gives a single parent.</p>
+
+  <h3>Device Assumptions (A1-A6)</h3>
+  <ul>
+    <li>(A1) Ring cavity, resonance condition</li>
+    <li>(A2) OAM modes: \(L_z |q\rangle = \hbar q |q\rangle\)</li>
+    <li>(A3) Mode 1 is pumped</li>
+    <li>(A4) Rotor preserves charge sign</li>
+    <li>(A4*) Odd-selection Law of the Jabri Tree: \(A_D(q) = (1-(-1)^q)/2\) — Odd enters O, even does not enter</li>
+    <li>(A5) 50:50 unitary beamsplitter</li>
+    <li>(A6) First-visit tree — every node is visited once, parent is unique</li>
+  </ul>
+
+  <h3>Lemma 1 — Spectrum</h3>
+  <div class="math">\[ \omega_q^{(0)} = q\Omega, \quad \Omega = \frac{c}{n_0 R} \]</div>
+  <div class="math">\[ \omega_q = \omega_q^{(0)} - \kappa q^2 = q\Omega - \kappa q^2 \]</div>
+  <p>The linear is the base. The quadratic is its extension — dispersion correction above the base.</p>
+
+  <h3>Lemma 2 — Angular Selection</h3>
+  <div class="math">\[ \int_0^{2\pi} e^{i(-m + \sum i_j)\phi} d\phi = 2\pi \delta_{m, \sum i_j} \implies m = \sum i_j \]</div>
+  <h3>Lemma 3 — Branch E</h3>
+  <div class="math">\[ H_2 = \hbar g_2 a_{2q}^\dagger a_q^2 + \text{h.c.} \implies m = 2q \]</div>
+  <h3>Lemma 4 — Branch O</h3>
+  <div class="math">\[ H_4 = \hbar g_4 a_{3q+1}^\dagger a_q^3 a_1 + \text{h.c.} \implies m = 3q+1 \]</div>
+
+  <h3>Lemma 5 — Odd Selection — Law of the Tree</h3>
+  <div class="math">\[ A_D(q) = \frac{1 - (-1)^q}{2} \]</div>
+  <p>This is the Jabri Tree's selection law: Odd enters O, even does not enter. Its law, and it states it.</p>
+
+  <h3>Lemma 6 — Pruning at 4</h3>
+  <div class="math">\[ P(4) = \{8, 1\} \]</div>
+  <p>Because: \(2 \times 4 = 8\) , and \((4-1)/3 = 1\) with \(4 \equiv 4 \pmod 6\).</p>
+  <div class="math">\[ P_{\text{cut}}(4) = \{8\} \]</div>
+  <p><b>First visit:</b> The Tree visits every node once. Node 1 visited first as root. So we do not revisit it as a child of 4. We delete the edge \(4 \to 1\), and keep \(4 \to 8\).</p>
+
+  <h3>Lemma 7 — Dispersion</h3>
+  <div class="math">\[ \Delta_2(q) = -2\kappa q^2, \quad \Delta_4(q) = -6\kappa q(q+1) \]</div>
+  <div class="math">\[ \boxed{\frac{q_{\max,4}}{q_{\max,2}} \approx \frac{1}{\sqrt{3}}} \]</div>
+
+  <h3>Building O from Sequential Sum-Frequency Interactions</h3>
+  <ul>
+    <li><strong>Stage 1:</strong> \(q + q \to 2q\)</li>
+    <li><strong>Stage 2:</strong> \(q + 1 \to q+1\)</li>
+    <li><strong>Stage 3:</strong> \(2q + (q+1) \to 3q+1\)</li>
+  </ul>
+  <div class="math">\[ \Delta_E + \Delta_a + \Delta_b = \omega_{3q+1} - 3\omega_q - \omega_1 \]</div>
+  <p class="note cyan">Each stage has its own resonance: \(\Delta_E=0\) and \(\Delta_a=0\) and \(\Delta_b=0\) each separately. Zero sum is not enough.</p>
+
+  <h3>Jabri Tree Predictions</h3>
+  <table><thead><tr><th>Experiment</th><th>Tree Prediction</th><th>What Refutes It</th></tr></thead><tbody>
+      <tr><td>Interference filter</td><td>Separation of even from odd</td><td>Absence of alternation</td></tr>
+      <tr><td>Second channel</td><td>4,10,16,22,...</td><td>Non-matching outputs above leakage</td></tr>
+      <tr><td>First channel — for odd</td><td>2,6,10,14,...</td><td>Absence of pattern despite coupling and resonance</td></tr>
+      <tr><td>First channel — for all q</td><td>2,4,6,8,...</td><td>Absence of pattern despite coupling and resonance</td></tr>
+      <tr><td>Dispersion</td><td>Deviations according to \(\Delta_E(q)\)</td><td>Systematic deviation from equations</td></tr>
+      <tr><td>Deviation ratio</td><td>\(\Delta_4/\Delta_E = 3(q+1)/q\)</td><td>Measured ratio disagreeing with model</td></tr>
+  </tbody></table>
+  <div class="note green"><strong>Blind Prediction Test:</strong> Calibrate the device with a set of q values, predict in advance the outputs of unused values, measure them without changing selection settings.</div>
+</section>
+
+<section class="card">
+  <h2>Part Two: Inspection Sample (JST-SAMPLE)</h2>
+  <div class="note">The sample represents a photon distribution between paths named after the Tree's children — beamsplitter + detectors. Nonlinear interactions are in Part One, counting is in Part Two — two stages in one world.</div>
+  <div class="card"><h3>1. Model Question</h3>
+    <p>Can the transition of a Tree node to its children be represented in an optical network, then measure the distribution of detection events and compare it with what the Tree structure predicts?</p></div>
+  <div class="grid">
+    <div class="card"><h3>2. Sample Setup</h3>
+      <label for="root">Input node n</label><input id="root" type="number" min="1" step="1" value="16">
+      <label for="photons">Number of photons / trials N₀</label><input id="photons" type="number" min="1" step="1" value="100000">
+      <label for="p">Probability to route to first channel p</label><input id="p" type="number" min="0" max="1" step="0.01" value="0.5">
+      <label for="eta">Path efficiency per stage η</label><input id="eta" type="number" min="0" max="1" step="0.01" value="0.92">
+      <label for="depth">Number of stages D</label><input id="depth" type="number" min="1" max="8" step="1" value="1">
+      <button onclick="runModel()">Run Sample</button><button class="secondary" onclick="resetModel()">Reset</button>
+      <p class="muted">Interpretation of p: power / detection share routed to the first child channel before loss.</p></div>
+    <div class="card"><h3>3. Children Rule</h3>
+      <div class="math">P(n) = {2n} ∪ {(n−1)/3 if n ≡ 4 (mod 6)}</div>
+      <p>With pruning: <code>P(4)={8,1}</code> before cut, and <code>P_cut(4)={8}</code> after.</p>
+      <div class="math">P(16) = {32, 5}</div>
+      <p>Node 16 has two children in the inverse tree: 32 and 5. And <code>F(16) = {32, 49}</code> — a different forward map.</p></div>
+  </div>
+  <div class="card"><h3>4. Channel Diagram</h3><svg id="treeSvg" viewBox="0 0 760 230" role="img" aria-label="Branching channel diagram"></svg><p id="topologyText" class="muted">Displayed topology updates with the input node.</p></div>
+  <div class="card"><h3>5. Optical Equation</h3>
+    <div class="math">U = [ √p      i√(1−p) ; i√(1−p)      √p ]</div>
+    <div class="math">|ψ_out⟩ = √p |a⟩ + i√(1−p) |b⟩</div>
+    <div class="math">P(a)=p ,   P(b)=1−p ,   P(a)+P(b)=1</div>
+    <div class="note">The photon does not duplicate. It spreads in a superposition of two paths. Accumulated counts come from repeating the experiment.</div></div>
+  <div class="card"><h3>6. Sample Results</h3>
+    <div class="kpis"><div class="kpi"><span>Input Node</span><b id="outRoot">16</b></div><div class="kpi"><span>Number of Channels</span><b id="outBranches">2</b></div><div class="kpi"><span>Expected Total Before Loss</span><b id="outBefore">100,000</b></div><div class="kpi"><span>Expected Total After Loss</span><b id="outAfter">92,000</b></div></div>
+    <table><thead><tr><th>Channel</th><th>Child Node</th><th>Probability</th><th>Expected Count Before Loss</th><th>Expected Count After Loss</th></tr></thead><tbody id="resultRows"></tbody></table>
+    <p id="balance" class="good">Probability balance is preserved before loss; total loss is computed separately.</p></div>
+  <div class="card"><h3>7. Expansion to Multiple Stages</h3>
+    <div class="kpis"><div class="kpi"><span>Nodes in Last Frontier</span><b id="frontierCount">2</b></div><div class="kpi"><span>Total Distinct Nodes</span><b id="allCount">3</b></div><div class="kpi"><span>Actual-Depth Efficiency η^{d_real}</span><b id="effD">0.9200</b></div><div class="kpi"><span>Expected Events at Actual Depth</span><b id="countsD">92,000</b></div></div>
+    <p class="muted" id="depthNote">Actual depth = depth the frontier actually reached.</p>
+    <table><thead><tr><th>Depth d</th><th>Nodes in Frontier |Lᵈ|</th><th>Cumulative Distinct Nodes</th><th>Expected Total Events N₀ηᵈ</th></tr></thead><tbody id="layerRows"></tbody></table></div>
+  <div class="card"><h3>8. What Can Be Checked with the Sample?</h3><ol>
+      <li>Matching the number of actual outputs to the number of children given by the Tree rule.</li><li>Measuring probability / power of each channel and calibrating p.</li><li>Measuring efficiency of each path separately.</li><li>Testing repeatability by changing N₀, p, η and network depth.</li><li>Testing interference only when channels are recombined to a common output with phase control.</li></ol></div>
+  <div class="card"><h3>9. Tree Law Register</h3>
+    <table><thead><tr><th>Item</th><th>Law in Jabri Tree</th></tr></thead><tbody>
+        <tr><td>Children rule P(n)</td><td class="good">Tree Law — P(4)={8,1} → P_cut(4)={8}</td></tr>
+        <tr><td>Forward map F(q)</td><td class="good">Tree Law — separate from P(n)</td></tr>
+        <tr><td>Amplitude distribution √p and √(1−p)</td><td>Ideal beamsplitter representation; p is a measurable parameter</td></tr>
+        <tr><td>Probability sum conservation</td><td class="good">Mathematical result from state normalization before loss</td></tr>
+        <tr><td>Loss law ηᴰ</td><td class="warn">Conditional on homogeneous efficiency — and on actual d</td></tr>
+        <tr><td>Odd selection</td><td>Jabri Tree Law — A_D = (1-(-1)^q)/2</td></tr>
+        <tr><td>Pruning at 4</td><td>First-visit definition — P(4)={8,1} → P_cut(4)={8}</td></tr>
+    </tbody></table></div>
+  <div class="card"><h3>10. Inspection Protocol</h3>
+    <p>Single-photon source or photon-pair source, calibratable beamsplitter / wave comparator, guided paths representing child channels, and single-photon detectors. Record pulse counts, detection rates, coincidences, back-loss, and efficiency of each detector and path.</p></div>
+</section>
+
+<div><button type="button" class="jst-docs-btn" id="jstDocsBtn" aria-expanded="false" aria-controls="jst-docs-box"><span>🔗 Documentation Links — v2.0.0</span><span id="jstDocsArrow">▾</span></button></div>
+<div id="jst-docs-box" class="jst-docs-box" aria-hidden="true" hidden><div class="wrap" style="text-align:center">
+<p style="font-size:18px;font-weight:800;margin:6px 0">JSTree — The Challenge — v2.0.0</p><p style="margin:0 0 12px">Permanent DOI: <b>10.5281/zenodo.25156389</b></p>
+<a class="doc-link" href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">1 — GitHub Release Repository<small>Paper and code, dated v2.0.0</small></a>
+<a class="doc-link" href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0" target="_blank" rel="noopener">2 — Release Page v2.0.0<small>Official release page</small></a>
+<a class="doc-link" href="https://zenodo.org/records/25156389" target="_blank" rel="noopener">3 — Zenodo Record v2.0.0<small>Preserved copy in a scientific repository</small></a>
+<a class="doc-link" href="https://doi.org/10.5281/zenodo.25156389" target="_blank" rel="noopener">4 — DOI: 10.5281/zenodo.25156389<small>Permanent identifier for citation</small></a>
+<a class="doc-link" href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389" target="_blank" rel="noopener">5 — OpenAIRE European Record<small>Work indexed in the European research index</small></a>
+</div></div>
+<div><button type="button" class="jst-toggle-btn" id="jstToggleBtn" aria-expanded="false" aria-controls="jst-folders-footer"><span>🌴 JST — Jabri Tree Files</span><span id="jstArrow">▾</span></button></div>
+<div id="jst-folders-footer" class="jst-folders-footer" aria-hidden="true" hidden><div class="wrap">
+<nav class="top-nav"><a href="https://jabri-com.vercel.app/" class="nav-item">🏠 Jabri Oasis</a></nav>
+<div class="group-title">📄 Current Version — JST-106 v1.3</div>
+<nav class="top-nav">
+<a href="jst-106-sample-ar.html" class="nav-item">⚛️ Derivation + Sample — Arabic</a>
+<a href="jst-106-sample-en.html" class="nav-item">⚛️ Derivation + Sample — English</a>
+<a href="jst-sample-ar.html" class="nav-item">🌴 Model — Arabic</a>
+<a href="jst-challenge.html" class="nav-item">📄 Challenge — Arabic</a>
+</nav>
+<div class="group-title">📄 Theory & Story</div>
+<nav class="top-nav">
+<a href="/jst-tree/jst-tree990/what-theory/what-theory-ar.html" class="nav-item">📄 Theory — Arabic</a>
+<a href="/jst-tree/jst-tree990/what-theory/what-theory-en.html" class="nav-item">📄 Theory — English</a>
+<a href="/jst-tree/jst-tree990/what-story/what-story-ar.html" class="nav-item">📖 Story — Arabic</a>
+<a href="jst-phy-wa.html" class="nav-item">⚛️ JST-PHY-WA — Derivation</a>
+</nav>
+</div><button type="button" class="jst-back-btn" id="jstBackBtn">↑ Back to General Footer</button></div>
+
+<footer>
+  <strong>JST-106 v1.3 + JST-SAMPLE</strong> · Interactive scientific document · Calculations run locally in the browser.<br>
+  <b>Eng. Abdulla Mohammed Nasser Al-Jabri</b> — Independent Researcher — Sana'a, Republic of Yemen<br>
+  ORCID: 0009-0003-3319-3822 — Website: <a href="https://jabri-com.vercel.app/" style="color:var(--cyan)">jabri-com.vercel.app</a> — DOI: 10.5281/zenodo.25156389<br>
+  From Sana'a to the World — #Palestine_Arabic 🌹
+</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = x => Number(x).toLocaleString('en-US',{maximumFractionDigits:2});
+function children(n){
+  n = Number(n);
+  if(!Number.isInteger(n)||n<1) return [];
+  if(n===4) return [8,1];
+  const out=[2*n];
+  if(n%6===4) out.push((n-1)/3);
+  return out;
+}
+function childrenCut(n){
+  return children(n).filter(x=>x!==1);
+}
+function renderTopology(n, kids){
+  const svg=$('treeSvg');
+  const has2=kids.length===2;
+  let lines=`<line x1="380" y1="55" x2="${has2?220:380}" y2="155" stroke="#67d7e8" stroke-width="3"/>`;
+  if(has2) lines+=`<line x1="380" y1="55" x2="540" y2="155" stroke="#f3c969" stroke-width="3"/>`;
+  lines+=`<circle cx="380" cy="42" r="27" fill="#176477" stroke="#67d7e8" stroke-width="2"/><circle cx="${has2?220:380}" cy="158" r="25" fill="#203b55" stroke="#67d7e8" stroke-width="2"/>`;
+  if(has2) lines+=`<circle cx="540" cy="158" r="25" fill="#493c22" stroke="#f3c969" stroke-width="2"/>`;
+  lines+=`<g fill="#edf3ff" font-size="17" text-anchor="middle"><text x="380" y="48">${n}</text><text x="${has2?220:380}" y="164">${kids[0]}</text>`;
+  if(has2) lines+=`<text x="540" y="164">${kids[1]}</text>`;
+  lines+=`</g><g fill="#aab8ce" font-size="13" text-anchor="middle"><text x="${has2?280:380}" y="100">Channel 1</text>`;
+  if(has2) lines+=`<text x="480" y="100">Channel 2</text>`;
+  lines+='</g>';
+  svg.innerHTML=lines;
+}
+function runModel(){
+  const n=Number($('root').value), N=Number($('photons').value), p=Number($('p').value), eta=Number($('eta').value), D=Number($('depth').value);
+  if(!Number.isInteger(n)||n<1||!Number.isFinite(N)||N<1||!Number.isInteger(N)||p<0||p>1||eta<0||eta>1||!Number.isInteger(D)||D<1||D>8){alert('Check inputs: n and N must be positive integers, p and η between 0 and 1, depth 1 to 8.');return;}
+  const kids=childrenCut(n), probs=kids.length===1?[1]:[p,1-p];
+  renderTopology(n,kids);
+  $('topologyText').textContent=`Node ${n} has ${kids.length} channel(s) under P_cut: ${kids.join(', ')}. ${n===4?'— P(4)={8,1} before cut, and P_cut(4)={8} after.':''}`;
+  $('outRoot').textContent=n; $('outBranches').textContent=kids.length;
+  $('outBefore').textContent=fmt(N); $('outAfter').textContent=fmt(N*eta);
+  $('resultRows').innerHTML=kids.map((k,i)=>`<tr><td>${i+1}</td><td>${k}</td><td>${probs[i].toFixed(4)}</td><td>${fmt(N*probs[i])}</td><td>${fmt(N*probs[i]*eta)}</td></tr>`).join('');
+  $('balance').textContent=kids.length===1?'Single channel: its probability is 1. Probability sum is preserved before loss.':`Sum of the two channel probabilities = ${(probs[0]+probs[1]).toFixed(4)}. Expected total after loss = ${fmt(N*eta)}.`;
+  let frontier=[n], seen=new Set([n]), rows=[{d:0,front:1,total:1,counts:N}], allCount=1;
+  let dReal = 0;
+  for(let d=1; d<=D; d++){
+    const next=[];
+    for(const x of frontier) for(const y of childrenCut(x)) if(!seen.has(y)){seen.add(y);next.push(y);}
+    frontier=next; allCount=seen.size;
+    if(frontier.length===0) break;
+    dReal = d;
+    rows.push({d,front:frontier.length,total:allCount,counts:N*Math.pow(eta,d)});
+  }
+  const eff=Math.pow(eta,dReal);
+  $('frontierCount').textContent=frontier.length;
+  $('allCount').textContent=allCount;
+  $('effD').textContent=eff.toFixed(4);
+  $('countsD').textContent=fmt(N*eff);
+  $('depthNote').textContent = `Requested depth D = ${D} — Actual depth reached by the frontier d_real = ${dReal} — countsD is computed with d_real. ${dReal < D ? 'Frontier stopped before requested depth.' : ''}`;
+  $('layerRows').innerHTML=rows.map(r=>`<tr><td>${r.d}</td><td>${r.front}</td><td>${r.total}</td><td>${fmt(r.counts)}</td></tr>`).join('');
+}
+function resetModel(){ $('root').value=16;$('photons').value=100000;$('p').value=.5;$('eta').value=.92;$('depth').value=1;runModel(); }
+runModel();
+</script>
+
+<script>
+(function(){
+  var nightBtn=document.getElementById('nightBtn');
+  var saved=localStorage.getItem('jst-night');
+  if(saved==='1'){document.body.classList.add('light');nightBtn.textContent='🌙';} else {nightBtn.textContent='☀️';}
+  nightBtn.onclick=function(){var isLight=document.body.classList.toggle('light');nightBtn.textContent=isLight?'🌙':'☀️';localStorage.setItem('jst-night',isLight?'1':'0');};
+  var docsBtn=document.getElementById('jstDocsBtn'),docsBox=document.getElementById('jst-docs-box'),docsArrow=document.getElementById('jstDocsArrow');
+  docsBtn.addEventListener('click',function(){var open=docsBox.hidden;docsBox.hidden=!open;docsBox.setAttribute('aria-hidden',open?'false':'true');docsBtn.setAttribute('aria-expanded',open?'true':'false');docsArrow.textContent=open?'▴':'▾';if(open)docsBox.scrollIntoView({behavior:'smooth',block:'nearest'});});
+  var jstBtn=document.getElementById('jstToggleBtn'),jstBack=document.getElementById('jstBackBtn'),jstBox=document.getElementById('jst-folders-footer'),jstArrow=document.getElementById('jstArrow');
+  function openJST(s){jstBox.hidden=false;jstBox.setAttribute('aria-hidden','false');jstBtn.setAttribute('aria-expanded','true');jstArrow.textContent='▴';if(s)jstBox.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  function closeJST(s){jstBox.setAttribute('aria-hidden','true');jstBox.hidden=true;jstBtn.setAttribute('aria-expanded','false');jstArrow.textContent='▾';if(s)jstBtn.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  jstBtn.addEventListener('click',function(){if(jstBox.hidden)openJST(true);else closeJST(true);});
+  if(jstBack) jstBack.addEventListener('click',function(){closeJST(true);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!docsBox.hidden){docsBox.hidden=true;docsArrow.textContent='▾';} if(!jstBox.hidden)closeJST(false);}});
+})();
+</script>
+
+<!-- ===== Links of This Version button — v3.0.0 — Guaranteed version, no JS ===== -->
+<style>
+  .jst-v3-wrap{margin:18px 0}
+  .jst-v3-wrap summary{
+    list-style:none;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 18px;border-radius:14px;
+    background:#0b3d2e;color:#fff;font-weight:800;font-size:17px;
+    border:2px solid #0b3d2e;
+  }
+  .jst-v3-wrap summary::-webkit-details-marker{display:none}
+  .jst-v3-wrap[open ] summary{background:#fff;color:#0b3d2e}
+  .jst-v3-links{border:2px solid #0b3d2e;border-top:none;border-radius:0 0 14px 14px;padding:16px;background:#f8fffb;text-align:center}
+  .jst-v3-links a{
+    display:block;text-decoration:none;color:#0b3d2e;
+    border:1px solid #d6e8de;border-radius:10px;
+    padding:12px;margin:8px 0;background:#fff;font-weight:700;
+  }
+  .jst-v3-links a small{display:block;color:#555;font-weight:400;margin-top:4px}
+  .jst-v3-links a:active{background:#eafff3}
+</style>
+
+<details class="jst-v3-wrap">
+  <summary><span>🔗 Links of This Version — v3.0.0</span><span>▾ Click to show</span></summary>
+  <div class="jst-v3-links">
+    <p style="font-size:18px;font-weight:800;margin:6px 0">JSTree — Sample Tree Test — v3.0.0</p>
+    <p style="margin:0 0 12px">Permanent DOI: <b>10.5281/zenodo.25164907</b></p>
+
+    <a href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">1 — Release Repository on GitHub<small>Repo — Jabri_Checkout</small></a>
+
+    <a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0" target="_blank" rel="noopener">2 — Release Page v3.0.0<small>Release Page — JST Sample Tree Test</small></a>
+
+    <a href="https://zenodo.org/records/25164907" target="_blank" rel="noopener">3 — Zenodo Record v3.0.0<small>Preserved copy in a scientific repository that does not change</small></a>
+
+    <a href="https://doi.org/10.5281/zenodo.25164907" target="_blank" rel="noopener">4 — DOI: 10.5281/zenodo.25164907<small>Permanent identifier — cite it in any paper</small></a>
+
+    <a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907" target="_blank" rel="noopener">5 — OpenAIRE European Record<small>The work entered the European research index</small></a>
+  </div>
+</details>
+<!-- ===== End Links of This Version button ===== -->
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JST-106 | الاشتقاق الكامل والتوقعات الكمية للجنة</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#2b3b55;--txt:#edf3ff;--muted:#aab8ce;--cyan:#67d7e8;--gold:#f3c969;--green:#80d6a5;--red:#ff8d8d}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2d 65%,#0b1220);color:var(--txt);font-family:Tahoma,Arial,sans-serif;line-height:1.75}
+main{max-width:1120px;margin:auto;padding:24px 16px 60px}
+header{padding:22px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+h1{font-size:clamp(25px,4vw,38px);margin:0 0 6px;color:var(--cyan)}
+h2{font-size:21px;margin:25px 0 12px;border-right:4px solid var(--gold);padding-right:10px;color:var(--gold)}
+h3{font-size:18px;margin:20px 0 8px;color:var(--cyan)}
+h4{font-size:16px;margin:15px 0 6px;color:var(--txt)}
+p{margin:7px 0;color:var(--muted)}
+small,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:15px;padding:20px;margin:14px 0}
+.math{direction:ltr;text-align:center;background:#0a1422;border:1px solid var(--line);padding:14px;border-radius:10px;font-family:Consolas,monospace;overflow-wrap:anywhere;margin:12px 0;color:#d9f7ff;font-size:15px;line-height:1.9}
+.note{border-right:4px solid var(--gold);padding:10px 14px;background:#182337;border-radius:8px;color:#e6edf8;margin:12px 0}
+.note.cyan{border-right-color:var(--cyan);background:#11232c;}
+.note.green{border-right-color:var(--green);background:#12291c;}
+.note.red{border-right-color:var(--red);background:#2a1212;}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px;text-align:right}
+th{color:var(--gold);font-weight:bold;background:#0f1a2b}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:28px;color:var(--muted);font-size:13px}
+code{color:#b9edff;background:#0a1422;padding:2px 6px;border-radius:4px}
+ul,ol{padding-right:20px;}
+li{margin-bottom:6px;}
+.badge{display:inline-block;padding:3px 9px;border-radius:9px;font-size:12px;font-weight:bold}
+.badge.gold{background:#3a2f13;color:var(--gold);border:1px solid #6b551f}
+.badge.cyan{background:#12313a;color:var(--cyan);border:1px solid #1f5563}
+.badge.green{background:#1a3a2a;color:var(--green);border:1px solid #2a5a3a}
+</style>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="muted">Jabri Structural Tree · JST-106 Full Derivation & Testable Predictions</div>
+  <h1>JST-106 — الاشتقاق الكامل والتوقعات الكمية</h1>
+  <p>من حلقة ضوئية إلى قناتي شجرة الجبري: اشتقاق فيزيائي صريح، مع بروتوكول اختبار كمي للجنة.</p>
+</header>
+
+<!-- ============================================================== -->
+<!-- القسم التمهيدي: ما نثبته وما لا نثبته -->
+<!-- ============================================================== -->
+<section class="card">
+  <h2>ما نثبته وما لا نثبته</h2>
+  <div class="note green">
+    <strong>نثبت:</strong> أن قناتي الشجرة <code>E: 2q</code> و <code>O: 3q+1</code>، وانتقاء الفردي، والتقليم عند 4، والطيف التوافقي، ومصفوفة الشبكة — كلها تخرج من أربعة أسس معلنة، بلا ضبط لكل قناة على حدة.
+  </div>
+  <div class="note red">
+    <strong>لا نثبت:</strong> أن الطبيعة اختارت هذه الشجرة، ولا أن شريحة صُنعت وقيسَت. كل الأرقام معاملات نموذج، لا قياسات. واللجنة تستطيع إسقاط النموذج باختبار واحد من جدول «اختبروني».
+  </div>
+  <p><strong>الفرضيات المعلنة (A1-A5):</strong></p>
+  <ul>
+    <li>(A1) تجويف حلقي نصف قطره R، شرط رنين: \(\beta(\omega_q) \cdot 2\pi R = 2\pi q\)</li>
+    <li>(A2) أنماط OAM: \(L_z |q\rangle = \hbar q |q\rangle\)</li>
+    <li>(A3) النمط 1 مضخوخ — مشغول، لا مجرد موجود في الطيف</li>
+    <li>(A4) دوّار يحافظ على إشارة الشحنة، لا يقلب \(q \to -q\)</li>
+    <li>(A5) مقسّم 50:50 وحدوي</li>
+  </ul>
+</section>
+
+<!-- ============================================================== -->
+<!-- الاشتقاق الكامل JST-106 -->
+<!-- ============================================================== -->
+<section class="card">
+  <h2>1. الاشتقاق الكامل — من التجويف الحلقي إلى الشبكة</h2>
+  
+  <h3>ليمّة 1 — الطيف</h3>
+  <p>شرط الرنين: \(\beta(\omega_q) = q/R\). في وسط غير مشتت \(n_0 \omega_q/c = q/R\):</p>
+  <div class="math">\[ \omega_q = q\Omega, \quad \Omega = \frac{c}{n_0 R} \]</div>
+  <p>\(\Omega\) محدد بـ \(R\) و \(n_0\). لا اختيار.</p>
+
+  <h3>ليمّة 2 — قاعدة الانتقاء الزاوي</h3>
+  <p>التكامل الزاوي لأي حد تفاعلي يعطي:</p>
+  <div class="math">\[ \int_0^{2\pi} e^{i(-m + \sum i_j)\phi} d\phi = 2\pi \delta_{m, \sum i_j} \]</div>
+  <p>إذن: \(m = \sum i_j\) (حفظ الزخم الزاوي المداري).</p>
+
+  <h3>ليمّة 3 — الفرع E (من \(\chi^{(2)}\))</h3>
+  <div class="math">\[ H_2 = \hbar g_2 a_{2q}^\dagger a_q^2 + \text{h.c.} \implies m = 2q \]</div>
+  <p>حفظ الطاقة: \(\omega_q + \omega_q = 2q\Omega = \omega_{2q}\) ✅</p>
+
+  <h3>ليمّة 4 — الفرع O (من \(\chi^{(4)}\))</h3>
+  <div class="math">\[ H_4 = \hbar g_4 a_{3q+1}^\dagger a_q^3 a_1 + \text{h.c.} \implies m = 3q+1 \]</div>
+  <p>حفظ الطاقة: \(3q\Omega + \Omega = (3q+1)\Omega = \omega_{3q+1}\) ✅</p>
+  <div class="note cyan">الإزاحة \(+1\) خرجت من شحنة النمط المرجعي، لم توضع كإزاحة حسابية.</div>
+
+  <h3>ليمّة 5 — الانتقاء الفردي (من الدوران)</h3>
+  <p>مؤثر الدوران: \(R(\pi)|q\rangle = (-1)^q |q\rangle\). مقياس ماخ-زيندر:</p>
+  <div class="math">\[ A_D(q) = \frac{1 - (-1)^q}{2} \implies P_D(q) = 0 \text{ لـ } q \text{ زوجي},\ 1 \text{ لـ } q \text{ فردي} \]</div>
+
+  <h3>ليمّة 6 — التقليم عند 4 (من البناء الأمامي)</h3>
+  <p>التزايد الصارم: \(E(q)-q = q > 0\) و \(O(q)-q = 2q+1 > 0\). لا عودة إلى 1. الحافة \(4 \to 1\) غير مولّدة.</p>
+  <div class="math">\[ p(4) = 2 \implies P_{\text{cut}}(4) = \{8\} \text{ بدلاً من } \{8,1\} \]</div>
+
+  <h3>ليمّة 7 — أثر التشتت (القطع الفيزيائي)</h3>
+  <p>مع التشتت \(\kappa = n_1\Omega^2/n_0\):</p>
+  <div class="math">\[ \omega_q = q\Omega - \kappa q^2 \]</div>
+  <div class="math">\[ \Delta_2(q) = -2\kappa q^2, \quad \Delta_4(q) = -6\kappa q(q+1) \]</div>
+  <div class="math">\[ q_{\max,2} \approx \sqrt{\frac{\Gamma}{2|\kappa|}}, \quad q_{\max,4} \approx \sqrt{\frac{\Gamma}{6|\kappa|}} \]</div>
+  <div class="math">\[ \boxed{\frac{q_{\max,4}}{q_{\max,2}} \approx \frac{1}{\sqrt{3}}} \]</div>
+
+  <h3>المبرهنة — التركيب</h3>
+  <ol>
+    <li>الطيف: \(\omega_q = q\Omega\)</li>
+    <li>الفرع E: \(H_2 \to 2q\)</li>
+    <li>الفرع O: \(H_4 \to 3q+1\)</li>
+    <li>الانتقاء: \(A_D(q) = (1-(-1)^q)/2 \to\) الفردي فقط</li>
+    <li>التقليم: \(p(4) = 2 \to\) الحافة \(1 \to 4\) غير مولّدة</li>
+    <li>القطع: \(q_{\max} \propto 1/\sqrt{|\kappa|}\)، والفردي ينقطع قبل الزوجي بمعامل \(1/\sqrt{3}\)</li>
+  </ol>
+</section>
+
+<!-- ============================================================== -->
+<!-- التصحيح: بناء القناة الثانية من تفاعلات متتالية -->
+<!-- ============================================================== -->
+<section class="card">
+  <h2>2. التصحيح الجوهري: بناء O من تفاعلات جمع تردد متتالية</h2>
+  <div class="note red">
+    <strong>تصحيح نقطة في البناء السابق:</strong> الانتقال المباشر \(3q+1 \leftarrow q+q+q+1\) إذا نُفّذ بتفاعل واحد، فهو تفاعل لاخطي من الرتبة الرابعة، وليس خلطاً رباعياً عادياً من الرتبة الثالثة. لذلك نبني القناة الثانية هنا من تفاعلات جمع تردد من الرتبة الثانية على مراحل؛ وهذا يجعل كل خطوة محددة فيزيائياً وجبرياً.
+  </div>
+
+  <h3>المرحلة 1: إنشاء 2q</h3>
+  <div class="math">\[ q + q \to 2q \quad \text{(H}_E\text{)} \]</div>
+
+  <h3>المرحلة 2: إنشاء q+1</h3>
+  <div class="math">\[ H_a = \hbar g_a a_{q+1}^\dagger a_q a_1 + \text{h.c.} \]</div>
+  <p>شرط الزخم: \(q+1 = q+1\) ✅. شرط الطاقة: \(\omega_{q+1} = \omega_q + \omega_1\).</p>
+
+  <h3>المرحلة 3: إنشاء 3q+1</h3>
+  <div class="math">\[ 2q + (q+1) \to 3q+1 \quad \text{(H}_b\text{)} \]</div>
+  <div class="math">\[ H_b = \hbar g_b a_{3q+1}^\dagger a_{2q} a_{q+1} + \text{h.c.} \]</div>
+  <p>شرط الزخم: \(3q+1 = 2q + (q+1)\) ✅. شرط الطاقة: \(\omega_{3q+1} = \omega_{2q} + \omega_{q+1}\).</p>
+
+  <p><strong>النتيجة الجبرية:</strong></p>
+  <div class="math">\[ \Delta_E + \Delta_a + \Delta_b = \omega_{3q+1} - 3\omega_q - \omega_1 \]</div>
+  <p class="note cyan">انعدام مجموع عدم التطابقات لا يكفي وحده لإثبات رنين كل مرحلة. يجب فحص \(\Delta_E=0\) و \(\Delta_a=0\) و \(\Delta_b=0\) كلٌّ على حدة، حتى لا نخفي عدم تطابق مرحلة بتعويضه في مرحلة أخرى.</p>
+
+  <h3>استنتاج شرط الشجرة</h3>
+  <p>من التداخل: \(q \equiv 1 \pmod 2\). من تفاعلات جمع التردد: \(u = 3q+1\). إذن:</p>
+  <div class="math">\[ u = 6k+4 \implies u \equiv 4 \pmod 6 \]</div>
+  <p>والعكس صحيح. هذه هي النتيجة المركزية: شرط الفردية لم يُدخل داخل تعريف التفاعل اللاخطي؛ بل ظهر من جهاز التداخل، ثم حُوّل جبرياً إلى شرط الباقي على النمط الناتج.</p>
+</section>
+
+<!-- ============================================================== -->
+<!-- التوقعات الكمية -->
+<!-- ============================================================== -->
+<section class="card">
+  <h2>3. التوقعات الكمية المحددة (ما كان ينقص الورقة)</h2>
+  <p class="note red">الاعتراف: الورقة السابقة أعطت برنامج تحقق عامّاً، لا توقعات كمية. هذا هو النقص. فيما يلي التوقعات التي كان يجب أن تكون موجودة منذ البداية.</p>
+
+  <h3>1. توقع اختيار الفردية</h3>
+  <div class="math">\[ P_{\text{dark}}(q) = 0 \text{ لـ } q=2k, \quad 1 \text{ لـ } q=2k+1 \]</div>
+  <p><strong>الاختبار:</strong> تمرير الأنماط \(q=0,1,2,3\)، وقياس احتمال الخروج من المنفذ المظلم. <strong>التوقع:</strong> تناوب منتظم بين انعدام وظهور الإشارة.</p>
+
+  <h3>2. توقع مواضع القناة الثانية</h3>
+  <div class="math">\[ u = 4, 10, 16, 22, 28, 34, \ldots \quad \text{(فرق 6)} \]</div>
+  <p><strong>الاختبار:</strong> قياس طيف الأنماط الناتجة، والتحقق من غياب الأنماط غير المنتمية إلى هذه المتتالية.</p>
+
+  <h3>3. توقع القناة الأولى</h3>
+  <div class="math">\[ 2, 4, 6, 8, 10, 12, \ldots \]</div>
+  <p><strong>الاختبار:</strong> قياس شدة النمط الناتج ومقارنتها بالأنماط الأخرى غير المطابقة.</p>
+
+  <h3>4. توقع عدم التطابق الناتج عن التشتت</h3>
+  <div class="math">\[ \Delta_E(q) = -\omega_0 + \Omega q_0 + \alpha(2q^2 - q_0^2) \]</div>
+  <p><strong>الاختبار:</strong> قياس الترددات الفعلية للأنماط، ثم مقارنة عدم التطابق المقاس بهذه العلاقات. إذا لم تتوافق، يُرفض التقريب التربيعي أو يُوسّع، ولا نعدّل النتائج لإخفاء الاختلاف.</p>
+
+  <h3>5. توقع مستقل وحاسم: نسبة حساسية القناتين للتشتت</h3>
+  <div class="math">\[ \frac{\Delta_{\text{second}}}{\Delta_E} = \frac{3(q+1)}{q} \]</div>
+  <p>عندما \(q \to \infty\)، النسبة تقترب من 3. هذا توقع قابل للقياس مباشرة، ولا يحتاج إلى افتراض أن التشتت يساوي صفراً.</p>
+</section>
+
+<!-- ============================================================== -->
+<!-- جدول التحدي والتنبؤ الأعمى -->
+<!-- ============================================================== -->
+<section class="card">
+  <h2>4. جدول «اختبروني» — الاختبارات الحاسمة</h2>
+  <table>
+    <thead><tr><th>التجربة</th><th>التوقع النظري</th><th>ما يفنّد التوقع</th></tr></thead>
+    <tbody>
+      <tr><td>مرشح التداخل</td><td>فصل الزوجي عن الفردي</td><td>عدم وجود التناوب</td></tr>
+      <tr><td>القناة الثانية</td><td>النواتج 4,10,16,22,...</td><td>ظهور نواتج غير مطابقة فوق حد التسرب</td></tr>
+      <tr><td>القناة الأولى</td><td>2,4,6,8,...</td><td>غياب النمط رغم تحقق الاقتران والرنين</td></tr>
+      <tr><td>التشتت</td><td>انحرافات وفق \(\Delta_E(q)\)</td><td>اختلاف منهجي عن المعادلات</td></tr>
+      <tr><td>نسبة الانحراف</td><td>\(\Delta_4/\Delta_E = 3(q+1)/q\)</td><td>نسبة مقاسة لا تتفق مع النموذج</td></tr>
+    </tbody>
+  </table>
+
+  <h3>اختبار التنبؤ الأعمى (الأهم)</h3>
+  <div class="note green">
+    <ul>
+      <li>نضبط الجهاز باستخدام مجموعة من قيم \(q\).</li>
+      <li>لا نستخدم القيم الأخرى في ضبط الجهاز.</li>
+      <li>نتنبأ مسبقاً بمخرجات القيم غير المستخدمة.</li>
+      <li>نقيسها دون تغيير إعدادات الانتقاء.</li>
+      <li>نقارن التوقع بالقياس.</li>
+    </ul>
+    <p>إذا تنبأ النموذج بالقيم غير المستخدمة، فهذه قرينة أقوى من إعادة إنتاج الحالات التي ضُبط الجهاز عليها.</p>
+  </div>
+</section>
+
+<!-- ============================================================== -->
+<!-- الحدود الصريحة -->
+<!-- ============================================================== -->
+<section class="card">
+  <h2>5. ما لم يُثبت تجريبياً بعد (مكتوبة لا مخفية)</h2>
+  <ul>
+    <li>أن المادة المختارة تملك معاملات \(\chi^{(2)}\) و \(\chi^{(4)}\) والتداخلات المكانية اللازمة.</li>
+    <li>أن معاملات الاقتران غير صفرية وكافية عملياً.</li>
+    <li>أن الأنماط الوسيطة \(q+1\) و \(2q\) قابلة للإثارة والرنين معاً.</li>
+    <li>أن تشتت الحلقة الحقيقي يحقق شروط الرنين عبر مجال الأنماط المطلوب.</li>
+    <li>أن دقة التداخل تبقى كافية مع الفقد والضوضاء.</li>
+    <li>أن القصّ عند الجذر يمثل آلية فيزيائية مستقلة، لا مجرد قاعدة بناء شجرية.</li>
+    <li>أن الطبيعة اختارت هذا البناء الأمامي بالذات — سؤال تفسير، لا سؤال اشتقاق.</li>
+  </ul>
+</section>
+
+<footer>
+  وثيقة JST-106 — الاشتقاق الكامل والتوقعات الكمية. نسخة 12 ديسمبر 2026.<br>
+  للرجوع إلى المصدر: <a href="https://zenodo.org/records/25156389" target="_blank">https://zenodo.org/records/25156389</a>
+</footer>
+
+
+<!-- ===== Links of This Version button — v3.0.0 — Guaranteed version, no JS ===== -->
+<style>
+  .jst-v3-wrap{margin:18px 0}
+  .jst-v3-wrap summary{
+    list-style:none;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 18px;border-radius:14px;
+    background:#0b3d2e;color:#fff;font-weight:800;font-size:17px;
+    border:2px solid #0b3d2e;
+  }
+  .jst-v3-wrap summary::-webkit-details-marker{display:none}
+  .jst-v3-wrap[open ] summary{background:#fff;color:#0b3d2e}
+  .jst-v3-links{border:2px solid #0b3d2e;border-top:none;border-radius:0 0 14px 14px;padding:16px;background:#f8fffb;text-align:center}
+  .jst-v3-links a{
+    display:block;text-decoration:none;color:#0b3d2e;
+    border:1px solid #d6e8de;border-radius:10px;
+    padding:12px;margin:8px 0;background:#fff;font-weight:700;
+  }
+  .jst-v3-links a small{display:block;color:#555;font-weight:400;margin-top:4px}
+  .jst-v3-links a:active{background:#eafff3}
+</style>
+
+<details class="jst-v3-wrap">
+  <summary><span>🔗 Links of This Version — v3.0.0</span><span>▾ Click to show</span></summary>
+  <div class="jst-v3-links">
+    <p style="font-size:18px;font-weight:800;margin:6px 0">JSTree — Sample Tree Test — v3.0.0</p>
+    <p style="margin:0 0 12px">Permanent DOI: <b>10.5281/zenodo.25164907</b></p>
+
+    <a href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">1 — Release Repository on GitHub<small>Repo — Jabri_Checkout</small></a>
+
+    <a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0" target="_blank" rel="noopener">2 — Release Page v3.0.0<small>Release Page — JST Sample Tree Test</small></a>
+
+    <a href="https://zenodo.org/records/25164907" target="_blank" rel="noopener">3 — Zenodo Record v3.0.0<small>Preserved copy in a scientific repository that does not change</small></a>
+
+    <a href="https://doi.org/10.5281/zenodo.25164907" target="_blank" rel="noopener">4 — DOI: 10.5281/zenodo.25164907<small>Permanent identifier — cite it in any paper</small></a>
+
+    <a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907" target="_blank" rel="noopener">5 — OpenAIRE European Record<small>The work entered the European research index</small></a>
+  </div>
+</details>
+<!-- ===== End Links of This Version button ===== -->
+
+</main>
+</body>
+</html>
