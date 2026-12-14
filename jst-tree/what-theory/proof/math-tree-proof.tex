@@ -1,0 +1,363 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{JST-17 AB -- Tree v9.9.0}
+\fancyhead[R]{Eng. Abdulla Al-Jabri}
+\fancyfoot[C]{14 December 2026 -- From Sana'a to the World -- \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large\bfseries JST -- Math Tree Proof\par}
+\vspace{4mm}
+{\large Eng. Abdulla Al-Jabri\par}
+{\normalsize Independent Researcher -- Sana'a -- Republic of Yemen\par}
+\vspace{3mm}
+{\small ORCID: 0009-0003-3319-3822 -- Email: jabri62018@gmail.com -- Website: jabri-com.vercel.app\par}
+\vspace{4mm}
+{\small JST-17 AB -- Tree v9.9.0 -- 14 December 2026\par}
+\vspace{4mm}
+{\small Full author name outside titles: Eng. Abdulla Mohammed Nasser Al-Jabri\par}
+\vspace{4mm}
+\begin{center}
+{\it From Sana'a to the World. Jabri and His Tree Are a World Alone. A + B = U}\par
+\end{center}
+\end{titlepage}
+\tableofcontents
+\clearpage
+\section{Jabri Structural Tree — Mathematical Proof}
+
+**Author:** Abdulla Al-Jabri — Independent Researcher — Sana'a, Republic of Yemen\\
+**Version:** JST-17 AB — Tree v9.9.0\\
+**Date:** 14 December 2026\\
+**Site:** https://jabri-com.vercel.app/\\
+**DOI v3.0.0:** 10.5281/zenodo.25164907\\
+**DOI v2.0.0:** 10.5281/zenodo.25156389\\
+
+\begin{quote}From Sana'a to the World.\end{quote}
+\begin{quote}Jabri and His Tree Are a World Alone.\end{quote}
+\begin{quote}A + B = U\end{quote}
+
+\medskip\hrule\medskip
+
+\section{0. Challenge and Vision}
+
+**Challenge:** We proved the model physically as a derivation. We proved it mathematically within the valid record range. The missing link is measurement. We do not claim we measured it.\\
+
+**Vision:** The Tree is not a drawing. It is a system A+B — A = Tree and Mathematics — B = Story and Theory — A+B = Unified Journey — U = Site.\\
+
+**Falsification criterion:** If one arc is wrong — show it. If 1→4 via O appears in forward construction — pruning falls. If cut ratio is not 1/√3 — cutting falls.\\
+
+\medskip\hrule\medskip
+
+\section{1. Definitions, Symbols, Directions}
+
+\subsection{Two Directions — Do Not Mix Them}
+
+\texttt{| Direction | Name | Operations |}\\
+\texttt{| --- | --- | --- |}\\
+\texttt{| Up — Root to Leaves | Construction — Forward | E , O |}\\
+\texttt{| Down — Member to Root | Verification — Descent T | p\_cut , inverse DNA |}\\
+
+\subsection{Symbols}
+
+E(x) = 2x\\
+O(x) = (x-1)/3\\
+P\_cut(x) = \{2x\} ∪ \{ (x-1)/3 if x ≡ 4 mod 6 , x ≥ 4 else ∅ \}\\
+L\_0 = \{1\}\\
+L\_\{d+1\} = ( ∪\_\{x∈L\_d\} P\_cut(x) ) \textbackslash\{\} ( ∪\_\{j=0\}\^\{\}\{d\} L\_j )\\
+p\_cut(n) = n/2 if n even\\
+
+\subsection{Relations}
+
+\texttt{| Relation | Definition |}\\
+\texttt{| --- | --- |}\\
+\texttt{| Father | p\_cut(x) |}\\
+\texttt{| Son | y ∈ P\_cut(x) |}\\
+\texttt{| Pair | y1,y2 ∈ P\_cut(x) for same father |}\\
+\texttt{| Node | b(x)=2 |}\\
+\texttt{| Basin | Basin(x) = all descendants from x |}\\
+\texttt{| Mirror | DNA\^\{\}\{-1\} — reverse composition of functions |}\\
+\texttt{| Crown | Leaves of last layer in bounded construction |}\\
+
+\medskip\hrule\medskip
+
+\section{2. Forward Transformation}
+
+Forward transformation builds the Tree from the Root:\\
+
+x\_0 = 1\\
+x\_i = E(x\_\{i-1\}) or O(x\_\{i-1\})\\
+
+**Validity condition for forward O:**\\
+
+O valid ⟺ x ≡ 4 (mod 6) , x ≥ 4\\
+
+**Examples:** E(1)=2 , E(2)=4 , E(4)=8 , E(64)=128 , O(64)=21 , O(256)=85\\
+
+Every forward step increases the number in construction direction. No return to 1 in forward construction, because 1 ∈ L\_0 only.\\
+
+\medskip\hrule\medskip
+
+\section{3. Predecessor Relation: P\_full and P\_cut}
+
+**Central difference — heart of the encyclopedia:**\\
+
+P\_full(4) = \{8, 1\} — full relation\\
+P\_cut(4) = \{8\} — cut layer generation\\
+
+**P\_full:** Full record of mathematical relations — preserves cyclic edge 4→1 via O — EEO.\\
+
+**P\_cut:** Layer generation — prevents node repetition — 1 is in L\_0 so it is not added again.\\
+
+\begin{quote}Do not use `seen` to delete edges from relation record. `seen` prevents node repetition in layers only. Full Graph = Tree + Back Edges + Cycles.\end{quote}
+
+**Unique Father:** In cut Tree we choose p\_cut(n)=n/2 if n even — so S stays a Tree, not a general graph.\\
+
+\medskip\hrule\medskip
+
+\section{4. Tree Construction, Layers, Root, Branches, Crown}
+
+\texttt{| d | L\_d | How born |}\\
+\texttt{| --- | --- | --- |}\\
+\texttt{| 0 | 1 | Root |}\\
+\texttt{| 1 | 2 | E(1) |}\\
+\texttt{| 2 | 4 | E(2) |}\\
+\texttt{| 3 | 8 | E(4) |}\\
+\texttt{| 4 | 16 | E(8) |}\\
+\texttt{| 5 | 32 | E(16) |}\\
+\texttt{| 6 | 64 | E(32) |}\\
+\texttt{| 7 | 128 , 21 | E(64) , O(64)=21 |}\\
+\texttt{| 8 | 256 , 42 | E(128) , E(21) |}\\
+\texttt{| 9 | 512 , 85 , 84 | E(256) , O(256)=85 , E(42) |}\\
+\texttt{| 10 | 1024 , 170 , 168 | E(512) , E(85) , E(84) |}\\
+
+**Root:** 1 — **Branches:** open at x≡4 mod 6 — **Crown:** leaves of bounded construction — every layer disjoint from previous by definition.\\
+
+**Branching law:**\\
+
+b(x) = 2 if x ≡ 4 mod 6 , x ≥ 4 — else b(x) = 1\\
+
+Branching is local — Layer is global — Record is historical — one cannot be derived from another alone.\\
+
+\medskip\hrule\medskip
+
+\section{5. DNA: Word and Two Channels}
+
+Every path is a word W = w\_1...w\_n on alphabet \{E,O\}.\\
+
+x\_i = 2 x\_\{i-1\} if w\_i = E\\
+x\_i = (x\_\{i-1\}-1)/3 if w\_i = O\\
+
+**Two Channels:**\\
+
+- **E:** doubling — 2x — from χ⁽²⁾ in physics\\
+- **O:** (x-1)/3 — from χ⁽⁴⁾ + reference charge 1 in physics\\
+
+**Examples:** DNA(5)=EEEEO — DNA(21)=EEEEEEO — DNA(27) length 111 — see §14.\\
+
+DNA is an ordered record — not a name. Reverse of record is Mirror.\\
+
+\medskip\hrule\medskip
+
+\section{6. Affine Theory: Derivation of A and B}
+
+By successive substitution for each step:\\
+
+Φ\_W(x) = A(W)x + B(W)\\
+A(W) = 2\^\{\}e / 3\^\{\}o\\
+B(W) = - Σ\_\{j:w\_j=O\} 2\^\{\}\{E\_\{>j\}\} / 3\^\{\}\{O\_\{>j\}+1\}\\
+
+From Root x\_0=1:\\
+
+R = A + B\\
+Φ\_W(1) = R\\
+Φ\_W\^\{\}\{-1\}(R) = 1\\
+
+**Derivation:** Every E multiplies coefficient by 2. Every O divides coefficient by 3 and adds a negative term. Summing terms gives B. This is the bridge between growth record and resulting number.\\
+
+**Example EEEEO for 5:** e=4 , o=1 — A=16/3 — B=-1/3 — R=15/3=5 ✅\\
+
+\medskip\hrule\medskip
+
+\section{7. Prefixes and Acceptance Conditions}
+
+For every prefix W\_k = w\_1...w\_k define R\_k = Φ\_\{W\_k\}(1).\\
+
+R\_k ∈ Z\_\{>0\} for every prefix\\
+w\_j = O ⇒ R\_\{j-1\} ≡ 4 (mod 6)\\
+
+**Prefix Log in Simulation:** R\_k value — A\_k value — B\_k value — matching of two calculations — O-channel entry test — first failure position.\\
+
+We show first failure position, not only PASS / FAIL.\\
+
+\medskip\hrule\medskip
+
+\section{8. First Fracture and Repair Distance}
+
+**First Fracture:** First prefix k where condition fails — either R\_k not positive integer, or O entry on R\_\{j-1\} not ≡4 mod 6.\\
+
+**Repair Distance:** Number of steps from first fracture to first valid prefix after word modification — or distance to nearest valid word differing in one position.\\
+
+d\_repair = min \{ |W Δ W'| : W' valid , W' starts with correct W\_k \}\\
+
+**Use:** In Audit — if word fails, we do not say FAIL only — we say where — why — and how far from validity.\\
+
+\medskip\hrule\medskip
+
+\section{9. Theorems, Lemmas, Proofs}
+
+\subsection{Lemma 1 — Increase}
+E(x)-x = x > 0\\
+
+\subsection{Lemma 2 — No Repetition}
+L\_\{d+1\} ∩ ( ∪\_\{j=0\}\^\{\}\{d\} L\_j ) = ∅\\
+
+\subsection{Lemma 3 — Unique Father}
+p\_cut(n) < n for every n > 1\\
+
+\subsection{Lemma 4 — No Cycles in Cut Tree}
+Iteration of p\_cut is strictly decreasing in natural numbers — ends at 1.\\
+
+\subsection{Lemma 5 — Pruning at 4}
+p\_cut(4) = 2 — 2→4 generated — 1→4 not generated in cut Tree\\
+
+\subsection{Lemma 6 — Branching}
+b(x) = 2 if x≡4 mod 6 else 1\\
+
+\subsection{Theorem — Inverse DNA}
+∀ W valid , Φ\_W\^\{\}\{-1\}(Φ\_W(1)) = 1\\
+
+**Proof by induction on record length:** Base n=0 — R=1. Induction step: inverse of last operation returns to x\_\{n-1\}, then induction hypothesis applies.\\
+
+\medskip\hrule\medskip
+
+\section{10. Bridge — Mathematical Side}
+
+ω\_q = qΩ , Ω = c / (n\_0 R)\\
+H\_2 = ħ g\_2 a\_\{2q\}† a\_q² + h.c. → 2q = E\\
+H\_4 = ħ g\_4 a\_\{3q+1\}† a\_q³ a\_1 + h.c. → 3q+1 = O\^\{\}\{-1\} in descent — O in ascent\\
+
+**+1 from reference charge — not a calculation.** Without pumping 1, O disappears and E remains. This is the Bridge.\\
+
+**Angular selection:** m = Σ i\_j from ∫ e\^\{\}\{i(-m+Σ i\_j)φ\} dφ = 2π δ\\
+
+See `Phy-tree-proof.md` for full physical derivation. See `jst-bridge-ar.html` for B-X / B-Select / B-Root judgment.\\
+
+\medskip\hrule\medskip
+
+\section{11. Physical Model — Mathematical Summary}
+
+Model is representation of Tree rule in ring optical network. Node = OAM mode with charge q. Son = mode generated by nonlinear interaction. Branching = optical channels. Detector = event counter.\\
+
+R(π)|q⟩ = (-1)\^\{\}q |q⟩ , A\_D(q) = (1-(-1)\^\{\}q)/2 — odd only\\
+U = [ √p   i√(1-p) ; i√(1-p)   √p ] , |ψ\_out⟩ = √p |a⟩ + i√(1-p) |b⟩\\
+P(a)=p , P(b)=1-p , P(a)+P(b)=1\\
+
+**Photon does not duplicate — it spreads in superposition of two paths.**\\
+
+ω\_q = qΩ - κ q² , Δ\_2 = -2κ q² , Δ\_4 = -6κ q(q+1) , q\_max,4 / q\_max,2 = 1/√3\\
+
+**Parameters:** n = incoming node — N₀ = photon number — p = routing probability — measurable, not assumed p=1/2 as law — η = path efficiency — D = number of stages.\\
+
+**Rule:** P\_cut(n) = \{2n\} ∪ \{(n-1)/3 if n≡4 mod 6\} — P\_cut(4)=\{8\} — structural exception — 16 → \{32,5\}\\
+
+\medskip\hrule\medskip
+
+\section{12. Measurable and Falsifiable Predictions}
+
+\texttt{| \# | Prediction | Test |}\\
+\texttt{| --- | --- | --- |}\\
+\texttt{| P1 | No channel 1→4 via O in forward construction | Pump 1 only |}\\
+\texttt{| P2 | Cut ratio q\_max,4 / q\_max,2 = 1/√3 | Increase q until cut |}\\
+\texttt{| P3 | Without pumping 1, O disappears and E remains | Turn off pump 1 |}\\
+\texttt{| P4 | If κ increases, q\_max decreases as 1/√|κ| | Change n1 |}\\
+
+**Failure criterion:** If 1→4 via O appears — pruning falls. If ratio is not 1/√3 — cutting falls. If O does not disappear without 1 — branch falls. If q\_max does not decrease with κ — model falls.\\
+
+\medskip\hrule\medskip
+
+\section{13. Experiments, Tests, Results}
+
+**Sample:** Ring cavity — χ⁽²⁾ material for E — χ⁽⁴⁾ material for O — Pump mode 1 — Rotator R(π) — 50:50 splitter — Dark output D=(A-B)/√2\\
+
+**Experiment:**\\
+1. Pump q + pump 1 — watch 2q and 3q+1\\
+2. Turn off 1 — watch disappearance of 3q+1 — survival of 2q\\
+3. Increase q — find q\_max,2 and q\_max,4 — compare ratio to 1/√3\\
+4. Change κ — measure change of q\_max\\
+5. Examine 4 — did it come from 2 or from 1?\\
+
+**Nine Mathematical Tests in Simulation:** 27 (111) — 5 (EEEEO) — EEO — 84 — 160 — 21 — invalid word — first fracture — A+B matching — each test separate result.\\
+
+**Lab Protocol:** Single photon source or pairs, calibratable splitter, guided paths, single-photon detectors. Record pulse counts, detection rates, coincidences, loss, efficiency of each detector and path.\\
+
+\medskip\hrule\medskip
+
+\section{14. Applied Examples, Including DNA(27)}
+
+\texttt{| Member | DNA | Note |}\\
+\texttt{| --- | --- | --- |}\\
+\texttt{| 1 | (empty) | Root |}\\
+\texttt{| 5 | EEEEO | A=16/3 , B=-1/3 , R=5 |}\\
+\texttt{| 21 | EEEEEEO | From 64 via O |}\\
+\texttt{| 84 | From 21 via EEEE | Basin 21 |}\\
+\texttt{| 160 | From 5 via EEEEE | Basin 5 |}\\
+\texttt{| 27 | Length 111 — computed in JST-17 AB simulation | Critical test — failed in limited reverse search depth 30 — now succeeds by reverse verification |}\\
+
+**DNA(27):** Descent T computes it directly. AB builds A and B and all prefixes. Audit compares two calculations and shows first failure position if any. We do not raise reverse search limit to 111 — we separate generation from verification.\\
+
+Try 27 in What-Story file — you will see full prefix log — first 20 and last 20 prefixes — and DNA certificate.\\
+
+\medskip\hrule\medskip
+
+\section{15. What Is Proven, What Is Conditional, What Remains Open}
+
+\texttt{| Item | Status |}\\
+\texttt{| --- | --- |}\\
+\texttt{| Inverse of every valid DNA record | ✅ Proven — by induction |}\\
+\texttt{| Return of generated number to Root | ✅ Proven within valid record range |}\\
+\texttt{| Affine formula Φ\_W(x)=Ax+B | ✅ Proven — by successive substitution |}\\
+\texttt{| Spectrum — Two branches — Selection — Pruning — Cutting | ✅ Proven as derivation |}\\
+\texttt{| Sample is examinable — p and η calibratable — P1–P4 falsifiable | ✅ Proven as model |}\\
+\texttt{| State M3 | ⚠️ Conditional — keep as is — do not turn into theorem before completing missing proof step |}\\
+\texttt{| Measurement in lab | ❌ We do not claim we measured it — Missing link is measurement |}\\
+\texttt{| Completeness ∀R ∃W : Φ\_W(1)=R | ❌ Not proven — we will not claim it |}\\
+\texttt{| Collatz Conjecture | ❌ Open — not proven |}\\
+
+**Scientific language correction:** Do not say «will return inevitably to its root». Say: «If path reaches Root, its journey can be reconstructed and its channels verified». Do not say «accepted with excellence». Say: «Passed specified tests — PASS».\\
+
+\medskip\hrule\medskip
+
+\section{16. Conclusion, Grand Journey, References}
+
+**Conclusion:** Tree is law — DNA is record — Bridge is physics — Model is examinable — Challenge is written — Measurement is missing link.\\
+
+**Grand Journey:**\\
+- **A:** V940 (code 1-40) → V950 (41-50) → V960 (51-60) → V970 (61-70) → V980 (71-80) → V9.9.0 (81-102/113)\\
+- **B:** What-Story / What-Theory\\
+- **A+B:** /jst-tree/ jst-tree-ar.html\\
+- **U:** https://jabri-com.vercel.app/\\
+
+**References:**\\
+- **1. v3.0.0 - JST Sample test Repo:** https://github.com/Jabri-web/Jabri\_Checkout\\
+- **2. v3.0.0 - JST Tree Sample Test release:** https://github.com/Jabri-web/Jabri\_Checkout/releases/tag/v3.0.0\\
+- **3. v3.0.0 - Zenodo:** https://zenodo.org/records/25164907\\
+- **4. v3.0.0 - DOI:** https://doi.org/10.5281/zenodo.25164907\\
+- **5. v3.0.0 - OpenAIRE:** https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25164907\\
+- **v2.0.0 - DOI:** https://doi.org/10.5281/zenodo.25156389 — JST Tree Challenge\\
+
+**DOI v3.0.0:** 10.5281/zenodo.25164907\\
+
+\medskip\hrule\medskip
+
+*JST-17 AB — Tree v9.9.0 — 14 December 2026 — From Sana'a to the World.*\\
+*Jabri and His Tree Are a World Alone. — A + B = U*\\
+\end{document}
