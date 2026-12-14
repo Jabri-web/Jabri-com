@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JST-MATH-PROOF | الإثبات الرياضي للنموذج</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#2b3b55;--txt:#edf3ff;--muted:#aab8ce;--cyan:#67d7e8;--gold:#f3c969;--green:#80d6a5;--red:#ff8d8d}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2d 65%,#0b1220);color:var(--txt);font-family:Tahoma,Arial,sans-serif;line-height:1.75}
+main{max-width:1120px;margin:auto;padding:24px 16px 60px}
+header{padding:22px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+h1{font-size:clamp(25px,4vw,38px);margin:0 0 6px;color:var(--cyan)}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 8px;color:var(--gold)}
+p{margin:7px 0;color:var(--muted)}
+small,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:15px;padding:17px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:9px;text-align:right}
+th{color:var(--gold);font-weight:bold}
+.math{direction:ltr;text-align:center;background:#0a1422;border:1px solid var(--line);padding:12px;border-radius:10px;font-family:Consolas,monospace;overflow-wrap:anywhere;margin:10px 0;color:#d9f7ff}
+.note{border-right:4px solid var(--gold);padding:9px 12px;background:#182337;border-radius:8px;color:#e6edf8}
+.good{color:var(--green)}
+.warn{color:var(--gold)}
+.bad{color:var(--red)}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:28px;color:var(--muted);font-size:13px}
+code{color:#b9edff}
+.btn{display:inline-block;background:#176477;color:#fff;border-radius:10px;padding:10px 16px;text-decoration:none;font-weight:bold;margin:6px 4px 0 0}
+.btn2{display:inline-block;background:#34445d;color:#fff;border-radius:10px;padding:10px 16px;text-decoration:none;margin:6px 4px 0 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="muted">Jabri Structural Tree · JST Math Proof</div>
+<h1>JST-MATH-PROOF — الإثبات الرياضي للنموذج</h1>
+<p>أثبتنا النموذج فيزيائياً — الآن نثبته رياضياً — من الجذر — من القانون — لا من الرسم.</p>
+<div><a class="btn" href="https://jabri-com.vercel.app/">الموقع U</a> <a class="btn2" href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0">Release v2.0.0</a></div>
+</header>
+
+<!-- ================= 1 — التعريف ================= -->
+<section class="card">
+<h2>1. التعريف — نقطة البداية</h2>
+<p><b>الجذر:</b></p>
+<div class="math">L_0 = {1}</div>
+<p><b>عمليتا البناء:</b></p>
+<div class="math">E(x) = 2x , O(x) = (x-1)/3</div>
+<p><b>شرط صلاحية O:</b></p>
+<div class="math">O صالحة ⟺ x ≡ 4 (mod 6) , x ≥ 4</div>
+<p><b>قانون الأبناء — P_cut:</b></p>
+<div class="math">P_cut(x) = {2x} ∪ { (x-1)/3 if x ≡ 4 mod 6 , x ≥ 4 else ∅ }</div>
+<p><b>قانون الطبقات:</b></p>
+<div class="math">L_{d+1} = ( ∪_{x∈L_d} P_cut(x) ) \ ( ∪_{j=0}^{d} L_j )</div>
+<p>أي أن كل طبقة تستقبل أبناء الطبقة السابقة، مع منع تكرار العقد. لا تكرار. لا دورة.</p>
+<div class="note">هذا هو التعريف الكامل. كل ما يلي مشتق منه. لا فرضية إضافية.</div>
+</section>
+
+<!-- ================= 2 — الطبقات ================= -->
+<section class="card">
+<h2>2. اشتقاق الطبقات — توليد فعلي</h2>
+<table>
+<thead><tr><th>d</th><th>L_d</th><th>كيف وُلدت</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>1</td><td>الجذر</td></tr>
+<tr><td>1</td><td>2</td><td>E(1)</td></tr>
+<tr><td>2</td><td>4</td><td>E(2)</td></tr>
+<tr><td>3</td><td>8</td><td>E(4) — O(4)=1 محذوفة بالتقليم</td></tr>
+<tr><td>4</td><td>16</td><td>E(8)</td></tr>
+<tr><td>5</td><td>32</td><td>E(16)</td></tr>
+<tr><td>6</td><td>64</td><td>E(32)</td></tr>
+<tr><td>7</td><td>128 , 21</td><td>E(64) , O(64)=21</td></tr>
+<tr><td>8</td><td>256 , 42</td><td>E(128) , E(21)</td></tr>
+<tr><td>9</td><td>512 , 85 , 84</td><td>E(256) , O(256)=85 , E(42)</td></tr>
+<tr><td>10</td><td>1024 , 170 , 168</td><td>E(512) , E(85) , E(84)</td></tr>
+</tbody>
+</table>
+<p><b>المفاجأة المشتقة — ليست مضافة:</b> عند 64 ≡ 4 mod 6 تظهر قناة ثانية: O(64)=(64-1)/3=21 — فيتفرع الغصن 64→21→42→84 بينما يستمر 64→128→256. وعند 256 تتفرع القناتان مجدداً: 256→512 ، 256→85. هذه نتائج القانون، لا أرقام أضفناها يدوياً.</p>
+</section>
+
+<!-- ================= 3 — ليمات ================= -->
+<section class="card">
+<h2>3. الليمات — الأساس</h2>
+
+<h3>ليمة 1 — التزايد الصارم</h3>
+<div class="math">E(x) - x = x &gt; 0 , O(x) - x = (x-1)/3 - x = -(2x+1)/3 &lt; 0 — في اتجاه الصعود</div>
+<p><b>توضيح الاتجاه:</b> في بناء الشجرة من الجذر إلى الأوراق نستخدم P_cut — وفيها الأبناء أكبر من الأب: 2x &gt; x، و (x-1)/3 &lt; x لكنها لا تظهر إلا عندما يكون الأب كبيراً (x≡4 mod 6). لذلك نعرّف التزايد على المسار الأمامي كاملاً، لا على O منفردة.</p>
+<p><b>الصياغة الدقيقة للتزايد الأمامي:</b> إذا كان y ∈ P_cut(x) و y ≠ (x-1)/3، فإن y &gt; x. وإذا كان y=(x-1)/3، فإن y هو ابن ثانٍ يفتح حوضاً جديداً، لا عودة إلى الجذر لأن y &gt; 1 و y لم يظهر في الطبقات السابقة بحكم تعريف L_{d+1}.</p>
+
+<h3>ليمة 2 — لا عودة — لا تكرار</h3>
+<div class="math">L_{d+1} ∩ ( ∪_{j=0}^{d} L_j ) = ∅ — بحكم التعريف</div>
+<p>إذن لا عقدة تظهر مرتين. ولا عودة إلى 1 بعد مغادرته، لأن 1 ∈ L_0 فقط.</p>
+
+<h3>ليمة 3 — دالة الأب الوحيد</h3>
+<div class="math">p(n) = n/2 إذا n زوجي , (n-1)/3 إذا n ≡ 4 mod 6</div>
+<p>لكن في الشجرة المقطوعة نختار قانون الأب الوحيد:</p>
+<div class="math">p_cut(n) = n/2 إذا n زوجي — ويُستبعد (n-1)/3 كأب عندما يكون n زوجياً</div>
+<p><b>البرهان:</b> إذا قبلنا الأبين معاً لـ n ≡ 4 mod 6، انكسرت وحيدية الأب. لذلك نختار p_cut ليبقى S شجرة، لا رسماً بيانياً عاماً.</p>
+
+<h3>ليمة 4 — الانتهاء عند 1 — لا دورات</h3>
+<div class="math">p_cut(n) &lt; n لكل n &gt; 1</div>
+<p>تكرار p_cut متناقص صارماً في الأعداد الطبيعية — المتتالية المتناقصة تنتهي. إذن يوجد K بحيث p_cut^K(n)=1. لا دورات. لا اندماج.</p>
+
+<h3>ليمة 5 — التقليم عند 4</h3>
+<div class="math">p_cut(4) = 4/2 = 2 — الحافة المولّدة: 2 → 4 عبر E — الحافة غير المولّدة: 1 → 4 عبر O</div>
+<p>العكس الجبري (4-1)/3=1 هو عكس صوري، لا حافة أمامية في الشجرة المقطوعة. التقليم مشتق من تعريف L_{d+1} + قانون الأب الوحيد.</p>
+
+<h3>ليمة 6 — قانون التفرع</h3>
+<div class="math">b(x) = |P_cut(x)| = 2 إذا x ≡ 4 mod 6 , x ≥ 4 — وإلا b(x) = 1</div>
+<p>التفرع محلي: يعتمد على x فقط. الطبقة d(x) عمومية: تعتمد على المسار. السجل W تاريخي: يعتمد على ترتيب العمليات. لا يمكن اشتقاق d من b وحده، ولا W من d وحده.</p>
+</section>
+
+<!-- ================= 4 — DNA ================= -->
+<section class="card">
+<h2>4. هوية المسار — DNA — الصيغة الأفينية</h2>
+<p>إذا كان سجل المسار W = w_1 ... w_n، فإن كل خطوة:</p>
+<div class="math">x_i = 2 x_{i-1} إذا w_i = E — x_i = (x_{i-1} - 1)/3 إذا w_i = O</div>
+<p>بالتعويض المتتابع:</p>
+<div class="math">x_n = A x_0 + B</div>
+<p>ومن الجذر x_0=1:</p>
+<div class="math">R = A + B , A = 2^{N_E} / 3^{N_O}</div>
+<p>و B مجموع مساهمات كل O مقسوماً على ما بعدها. هذا هو DNA — سجل مرتب — لا اسم.</p>
+<h3>الجسر الجبري</h3>
+<div class="math">Φ_W(x) = A x + B — Φ_W(1) = R — Φ_W^{-1}(R) = 1</div>
+<p>هذا هو الجسر بين سجل النمو والعدد الناتج. ينقل الشجرة من رسم مسارات إلى جبر قابل للاشتقاق والفحص.</p>
+</section>
+
+<!-- ================= 5 — عكس السجل ================= -->
+<section class="card">
+<h2>5. مبرهنة عكس سجل DNA — البرهان بالاستقراء</h2>
+<p><b>المطلوب:</b> إذا انطلقنا من الجذر 1، وولّدنا عدداً R بسجل صالح W، فإن تطبيق العمليات العكسية على R، بالترتيب العكسي، يعيدنا إلى 1.</p>
+<p><b>العمليات وعكسها:</b></p>
+<div class="math">E(x)=2x , E^{-1}(y)=y/2 — O(x)=(x-1)/3 , O^{-1}(y)=3y+1</div>
+<div class="math">E^{-1}(E(x))=x , O^{-1}(O(x))=x — عكس كل قناة على مجال صلاحيتها</div>
+<p><b>البرهان بالاستقراء على طول السجل n:</b></p>
+<p><b>الأساس:</b> n=0 — R=1 — والعودة صحيحة.</p>
+<p><b>خطوة الاستقراء:</b> افترض أن عكس أول n-1 عملية يعيد إلى 1. العملية الأخيرة إما E أو O. في الحالتين، بعد عكس العملية الأخيرة نعود إلى x_{n-1}، ثم يطبق فرض الاستقراء.</p>
+<div class="math">w_1^{-1} ∘ w_2^{-1} ∘ ... ∘ w_n^{-1} (R) = 1</div>
+<p><b>بصيغة DNA الأفينية:</b></p>
+<div class="math">Φ_W^{-1}(R) = Φ_W^{-1}(Φ_W(1)) = 1 — (R - B)/A = 1</div>
+<div class="note">هذا البرهان كامل ضمن نطاقه، ولا توجد فيه فرضية عن شمولية الأعداد. الصعود يبني السجل، والهبوط يفك السجل.</div>
+</section>
+
+<!-- ================= 6 — العلاقات ================= -->
+<section class="card">
+<h2>6. اشتقاق العلاقات — خلف، سلف، زوج، أب، ابن، عقدة، حوض</h2>
+<table>
+<thead><tr><th>العلاقة</th><th>التعريف المشتق</th><th>مثال</th></tr></thead>
+<tbody>
+<tr><td>الأب</td><td>p_cut(x) — العقدة التي ولّدت x في L_{d-1}</td><td>أب 21 هو 64</td></tr>
+<tr><td>الابن</td><td>y ∈ P_cut(x)</td><td>أبناء 64: 128 و 21</td></tr>
+<tr><td>الخلف</td><td>أي y بحيث x سلف لـ y بتكرار P_cut</td><td>خلف 21: 42، 84، 168...</td></tr>
+<tr><td>السلف</td><td>أي x بحيث y خلف لـ x بتكرار p_cut</td><td>سلف 84: 42، 21، 64...</td></tr>
+<tr><td>الزوج</td><td>y1,y2 ∈ P_cut(x) لنفس الأب — b(x)=2</td><td>128 و 21 زوجان، أبوهما 64</td></tr>
+<tr><td>العقدة</td><td>أي x بحيث b(x)=2 — عقدة تفرع</td><td>64، 256</td></tr>
+<tr><td>الحوض</td><td>Basin(x) = كل الخلف من x — الشجرة الفرعية جذرها x</td><td>Basin(21) = {21،42،84،168...}</td></tr>
+<tr><td>المرآة</td><td>DNA^{-1} — عكس السجل — ليست انعكاساً هندسياً، بل عكس تركيب الدوال</td><td>مرآة 84 تعيد إلى 1</td></tr>
+</tbody>
+</table>
+<div class="math">الجذر → الطبقات → العقد → الأحواض → المرآة</div>
+<p><b>هل يمكن اشتقاق العلاقات من b(x) وحدها؟ الجواب: لا.</b> b(x) يعطي عدد الأبناء، لا هويتهم. d(x) يعطي العمق، لا المسار. W يعطي المسار، لا الحوض. نحتاج الثلاثة معاً: تفرع + طبقة + سجل = الشجرة.</p>
+</section>
+
+<!-- ================= 7 — المبرهنة ================= -->
+<section class="card">
+<h2>7. المبرهنة الرياضية — التركيب</h2>
+<p>تحت التعريف أعلاه:</p>
+<ol>
+<li><b>التزايد + لا تكرار:</b> L_{d+1} منفصلة عن الطبقات السابقة — لا عودة.</li>
+<li><b>الأب الوحيد:</b> p_cut(n) &lt; n — تكراره ينتهي عند 1 — لا دورات — لا اندماج — S شجرة جذرها 1.</li>
+<li><b>التفرع:</b> b(x)=2 إذا x≡4 mod 6 وإلا 1 — العقد هي مواضع التفرع.</li>
+<li><b>التقليم:</b> p_cut(4)=2 — الحافة 1→4 غير مولّدة في الشجرة المقطوعة.</li>
+<li><b>هوية المسار:</b> Φ_W(x)=A x + B — R=A+B.</li>
+<li><b>العكس:</b> Φ_W^{-1}(Φ_W(1))=1 لكل W صالح.</li>
+</ol>
+<div class="math">∀ W صالح , Φ_W^{-1}(Φ_W(1)) = 1</div>
+</section>
+
+<!-- ================= 8 — الحكم ================= -->
+<section class="card">
+<h2>8. الحكم — ما ثبت وما لم يثبت</h2>
+<table>
+<thead><tr><th>البند</th><th>الحالة</th></tr></thead>
+<tbody>
+<tr><td>عكس كل عملية منفردة</td><td class="good">ثبت</td></tr>
+<tr><td>عكس أي سجل DNA صالح مهما بلغ طوله</td><td class="good">ثبت — بالاستقراء</td></tr>
+<tr><td>عودة العدد المولّد إلى الجذر</td><td class="good">ثبت</td></tr>
+<tr><td>الصيغة الأفينية Φ_W(x)=A x + B</td><td class="good">ثبت — بالتعويض المتتابع</td></tr>
+<tr><td>أن كل عدد موجب له سجل صالح — الشمولية</td><td class="bad">لم يثبت — ∀R ∃W : Φ_W(1)=R ما زالت تنتظرنا — لن ندعيها</td></tr>
+<tr><td>أن كل مسارات كولاتز تصل إلى 1</td><td class="bad">لم يثبت — هذا تحدٍ لم يُحسم بمجرد نجاح الرحلات</td></tr>
+</tbody>
+</table>
+<div class="note">أستطيع إثبات العكس لكل مسار، لكن لا أستطيع بأمانة أن أعلن الشمولية من دون إثبات وجود المسار لكل عدد. لن أبيع تخميناً باسم مبرهنة. الصعود: معكوس كولاتز. الهبوط: معكوس سجل الصعود = كولاتز.</div>
+</section>
+
+<!-- ================= 9 — الروابط ================= -->
+<section class="card">
+<h2>9. الروابط الخمسة — v2.0.0</h2>
+<ul>
+<li><b>1. Repo:</b> <a href="https://github.com/Jabri-web/Jabri_Checkout">https://github.com/Jabri-web/Jabri_Checkout</a></li>
+<li><b>2. Release:</b> <a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0">https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0</a></li>
+<li><b>3. Zenodo:</b> <a href="https://zenodo.org/records/25156389">https://zenodo.org/records/25156389</a></li>
+<li><b>4. DOI:</b> <a href="https://doi.org/10.5281/zenodo.25156389">https://doi.org/10.5281/zenodo.25156389</a></li>
+<li><b>5. OpenAIRE:</b> <a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389</a></li>
+</ul>
+<p><b>DOI:</b> 10.5281/zenodo.25156389 — <b>Version:</b> v2.0.0 — JST Tree Challenge — <b>Site:</b> <a href="https://jabri-com.vercel.app/">https://jabri-com.vercel.app/</a></p>
+</section>
+
+<footer>
+<strong>JST-MATH-PROOF-AR</strong> · الإثبات الرياضي للنموذج · قابل للفحص والتطوير.<br>
+الفيزيائي أثبتنا — والرياضي أثبتنا — والشمولية ما زالت تنتظرنا.
+</footer>
+
+<!-- ===== Links of This Version button — v3.0.0 — Guaranteed version, no JS ===== -->
+<style>
+  .jst-v3-wrap{margin:18px 0}
+  .jst-v3-wrap summary{
+    list-style:none;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 18px;border-radius:14px;
+    background:#0b3d2e;color:#fff;font-weight:800;font-size:17px;
+    border:2px solid #0b3d2e;
+  }
+  .jst-v3-wrap summary::-webkit-details-marker{display:none}
+  .jst-v3-wrap[open ] summary{background:#fff;color:#0b3d2e}
+  .jst-v3-links{border:2px solid #0b3d2e;border-top:none;border-radius:0 0 14px 14px;padding:16px;background:#f8fffb;text-align:center}
+  .jst-v3-links a{
+    display:block;text-decoration:none;color:#0b3d2e;
+    border:1px solid #d6e8de;border-radius:10px;
+    padding:12px;margin:8px 0;background:#fff;font-weight:700;
+  }
+  .jst-v3-links a small{display:block;color:#555;font-weight:400;margin-top:4px}
+  .jst-v3-links a:active{background:#eafff3}
+</style>
+
+<details class="jst-v3-wrap">
+  <summary><span>🔗 Links of This Version — v3.0.0</span><span>▾ Click to show</span></summary>
+  <div class="jst-v3-links">
+    <p style="font-size:18px;font-weight:800;margin:6px 0">JSTree — Sample Tree Test — v3.0.0</p>
+    <p style="margin:0 0 12px">Permanent DOI: <b>10.5281/zenodo.25164907</b></p>
+
+    <a href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">1 — Release Repository on GitHub<small>Repo — Jabri_Checkout</small></a>
+
+    <a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0" target="_blank" rel="noopener">2 — Release Page v3.0.0<small>Release Page — JST Sample Tree Test</small></a>
+
+    <a href="https://zenodo.org/records/25164907" target="_blank" rel="noopener">3 — Zenodo Record v3.0.0<small>Preserved copy in a scientific repository that does not change</small></a>
+
+    <a href="https://doi.org/10.5281/zenodo.25164907" target="_blank" rel="noopener">4 — DOI: 10.5281/zenodo.25164907<small>Permanent identifier — cite it in any paper</small></a>
+
+    <a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907" target="_blank" rel="noopener">5 — OpenAIRE European Record<small>The work entered the European research index</small></a>
+  </div>
+</details>
+<!-- ===== End Links of This Version button ===== -->
+</main>
+</body>
+</html>
