@@ -1,0 +1,303 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\definecolor{jstgold}{HTML}{B8860B}
+\definecolor{jstblue}{HTML}{0B3D66}
+\definecolor{jstlight}{HTML}{F7F2E3}
+\newtcolorbox{notebox}{breakable,enhanced,colback=jstlight,colframe=jstgold,boxrule=0.8pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm}
+\newtcolorbox{claimbox}{breakable,enhanced,colback=white,colframe=jstblue,boxrule=0.8pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small \textenglish{JST-BRIDGE}}
+\fancyhead[L]{\small \textenglish{Eng. Abdulla Al-Jabri}}
+\fancyfoot[R]{\small 14 \textenglish{December} 2026}
+\fancyfoot[C]{\small \textenglish{From Sanaa to the World}}
+\fancyfoot[L]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\title{\textbf{\textenglish{JST-BRIDGE}}\\\large من قانون الشجرة إلى قانون التفاعل الفيزيائي}
+\author{\textenglish{Eng. Abdulla Al-Jabri}}
+\date{14 \textenglish{December} 2026}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\Large\bfseries \textenglish{JST-BRIDGE}\par}
+\vspace{0.4cm}
+{\Huge\bfseries من قانون الشجرة إلى قانون التفاعل الفيزيائي\par}
+\vspace{0.6cm}
+{\Large \textenglish{Eng. Abdulla Al-Jabri}\par}
+\vspace{0.4cm}
+{\large نظرية الجبري البنيوية\par}
+\vspace{0.8cm}
+\begin{claimbox}
+\centering
+\textbf{بيانات المؤلف الكاملة}\\
+الاسم الكامل: \textenglish{Eng. Abdulla Mohammed Nasser Al-Jabri}\\
+الاسم بالعربية: عبدالله محمد ناصر الجبري\\
+الدور: باحث مستقل\\
+المكان: صنعاء --- الجمهورية اليمنية\\
+\textenglish{ORCID}: 0009-0003-3319-3822\\
+البريد: \textenglish{jabri62018@gmail.com}\\
+الموقع: \href{https://jabri-com.vercel.app/}{\textenglish{jabri-com.vercel.app}}\\
+واحة الجبري: \href{https://jabri-com.vercel.app/}{\textenglish{Heaven Al-Jabri / Al-Jabri Oasis}}\\
+\textenglish{Telegram}: \href{https://t.me/jabri2025}{\textenglish{t.me/jabri2025}}\\
+\textenglish{GitHub}: \href{https://github.com/Jabri-web/Jabri_Checkout}{\textenglish{Jabri-web/Jabri\_Checkout}}\\
+\textenglish{DOI}: 10.5281/zenodo.25156389\\
+النسخة: \textenglish{v2.0.0} --- تحدي شجرة الجبري\\
+تاريخ الإصدار: 14 \textenglish{December} 2026
+\end{claimbox}
+\vfill
+{\small الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.\par}
+{\small من صنعاء إلى العالم.\par}
+\end{titlepage}
+\tableofcontents
+\clearpage
+\section*{ملاحظة منهجية}
+\addcontentsline{toc}{section}{ملاحظة منهجية}
+هذا الملف ليس إعادة كتابة للعينة. العينة الحالية تبقى مرجعاً. هذا قسم تأسيسي جديد: تحويل الجسر من تشابه إلى علاقة تحويل فيزيائي محددة قابلة للاختبار. الحالة الصادقة: لم نعبر الجسر بعد كإثبات مطابقة فيزيائية. ما عبرناه: حددنا بالضبط أين يجب أن تتصل الوصلة، وأين كانت غير مكتملة.
+
+\section{مبدأ الجسر --- وصلة تحمل حمولة}
+الجسر المرسوم لا يحمل شيئاً. الجسر الحقيقي هو قاعدة نقل واحدة: كل حافة مولّدة في الشجرة يجب أن تقابل عملية فيزيائية مسمّاة بمعاملها واتجاهها، وكل عملية فيزيائية في الجهاز يجب أن تعود إلى حافة أو تُستبعد بسبب صريح مسمّى. ما لا يحقق ذلك لا يعبر.
+\begin{notebox}
+نميّز من الآن ثلاثة أشياء لا يجوز خلطها: \textbf{التوليد الفيزيائي} (عملية تفاعل لها حد مرافق)، و\textbf{قناة الشجرة العكسية} (قراءة رياضية من الابن إلى الأب)، و\textbf{القياس} (مقسّم + كاشف). التوليد الفيزيائي له عكس فيزيائي. قناة الشجرة العكسية ليست بالضرورة عملية فيزيائية.
+\end{notebox}
+
+\section{قانون المطابقة بين الشجرة والتفاعل}
+\textbf{قاعدة الشجرة:}
+\begin{equation}
+P_{\mathrm{cut}}(n) = \{2n\} \cup \{(n-1)/3 : n \equiv 4 \pmod 6\}, \quad P_{\mathrm{cut}}(4) = \{8\}
+\end{equation}
+\textbf{قانونا التفاعل الفيزيائي:}
+\begin{equation}
+E(q): q + q \to 2q, \qquad O(q): q + q + q + 1 \to 3q + 1
+\end{equation}
+هنا النقطة التي كانت غائبة في الوصلة السابقة: كل تفاعل له حد مرافق:
+\begin{equation}
+H_2 = \hbar g_2 a_{2q}^{\dagger} a_q^2 + \mathrm{h.c.}, \qquad H_4 = \hbar g_4 a_{3q+1}^{\dagger} a_q^3 a_1 + \mathrm{h.c.}
+\end{equation}
+الحد المرافق يعني أن العملية الفيزيائية قابلة للانعكاس فيزيائياً: $2q \to q + q$ و $3q+1 \to q + q + q + 1$ عمليتان فيزيائيتان، لا مجرد قراءة عكسية للشجرة.
+\begin{notebox}
+\textbf{التمييز الحاسم:} العكس الفيزيائي لا يساوي الحافة العكسية للشجرة. الشجرة في بنائها الأمامي لا تستخدم الحافة العكسية. الجهاز الفيزيائي قد يسمح بالعكس. لذلك المطابقة ليست مطابقة اتجاه واحد؛ يجب أن نحدد أي اتجاه ننقله عبر الجسر، وأي اتجاه نمنعه بشرط جهازي صريح.
+\end{notebox}
+\subsection{اتجاه الجسر المعتمد في هذا الملف}
+\textbf{الاتجاه المنقول:} أمامي فقط، من الأب إلى الابن: $q \to 2q$ و $q \to 3q+1$. \textbf{الاتجاه غير المنقول تلقائياً:} العكس الفيزيائي لا يُنقل إلى الشجرة إلا إذا أثبتنا أن الجهاز يعمل في نظام لا يسمح به، أو أننا نقيس في نظام يفصل الاتجاهين. لا ندّعي ذلك هنا قبل اشتقاق آليته.
+
+\section{شرط القناة الثانية من المطابقة --- وما لا يثبته الدوران وحده}
+نضع ابن $O$ مساوياً لعقدة الشجرة: $n = 3q+1$، وشرط الشجرة $n \equiv 4 \pmod 6$. بالتعويض:
+\begin{equation}
+3q + 1 \equiv 4 \pmod 6 \Rightarrow 3q \equiv 3 \pmod 6 \Rightarrow q \equiv 1 \pmod 2
+\end{equation}
+\begin{equation}
+\Box \quad q \text{ فردي}
+\end{equation}
+هذا اشتقاق مطابقة صحيح: شرط الفردية يظهر من مطابقة القاعدتين، لا من إدخاله يدوياً في المحاكاة.
+\begin{notebox}
+\textbf{الحد الصادق:} هذا لا يثبت أن الدوران وحده فرض الشرط فيزيائياً. الدوران يعطي طور $(-1)^q$، لكن تحويل الطور إلى منع انتقالي يحتاج \textbf{آلية انتقاء فيزيائية مستقلة}: عنصر بصري، أو هندسة تجويف، أو شرط تداخل، أو قاعدة انتقال مشتقة من الهاملتوني الكامل، تمنع $q$ الزوجي من فتح قناة $O$ ولا تمنع $q$ الفردي. ما لم نشتق هذه الآلية ونسمّيها، يبقى شرط الفردية مستنتجاً من المطابقة، لا منفّذاً فيزيائياً.
+\end{notebox}
+\textbf{المطلوب لإغلاق هذه النقطة:} اشتقاق عنصر الانتقاء من $H_{\mathrm{int}}$ الكامل + هندسة الجهاز، مع إثبات أن سعة الانتقال $O(q)$ تساوي صفراً لكل $q$ زوجي، ولا تساوي صفراً لكل $q$ فردي داخل نطاق القطع.
+
+\section{عقدة الجذر 1 والتقليم عند 4 --- المسألة البنيوية الأهم}
+التفاعل عند الجذر:
+\begin{equation}
+1 + 1 + 1 + 1 \to 4
+\end{equation}
+هذا تفاعل فيزيائي مسموح به من حيث حفظ الشحنة والطاقة في الصيغة الحالية. لكنه لا يجوز أن يظهر في بناء الشجرة المقطوعة، لأننا حذفنا الحافة $1 \to 4$.
+\begin{equation}
+\text{المطلوب في البناء:} \quad O(1) = \emptyset, \quad \text{مع بقاء } O(q) \text{ متاحة لكل } q \text{ فردي و } q > 1
+\end{equation}
+\textbf{التصحيح الحاسم:} التزايد الصارم لا يمنع هذه الحافة. فهي تزيد العدد فعلاً: $4 > 1$. لذلك أي ادعاء سابق بأن التزايد يشتق التقليم عند الجذر هو ادعاء غير صحيح، ونسحبه هنا صراحة.
+\begin{notebox}
+\textbf{ما نحتاجه فعلاً:} آلية فيزيائية محددة تمنع هذا الانتقال عند الجذر فقط، أو شرط حدّي مستقل يحقق $O(1)=\emptyset$ دون أن يلغي قناة $O$ كلها. حتى يُشتق واحد منها، تبقى هذه النقطة مفتوحة، ولا نسمّيها نتيجة مشتقة.
+\end{notebox}
+\textbf{قاعدة التسجيل:} في كل مكان في هذا الملف، $O(1)=\emptyset$ مسجّلة كـ \textbf{شرط حدّي مطلوب}، لا كنتيجة.
+
+\section{إعادة بناء نموذج العينة --- فصل التوليد عن القياس}
+المشكلة التي لا نتجاوزها: المقسّم 50:50 يوزع سعة فوتون على مسارين، لكنه لا يفسّر تلقائياً تفاعلات تحويل الأنماط غير اللاخطية. افتراض أن المقسّم يمثل التفاعلات هو خلط مستويين.
+\subsection{مؤثر الجهاز الكامل --- الصيغة المطلوبة}
+\begin{equation}
+U_{\mathrm{device}} = U_{\mathrm{measure}} \cdot U_{\mathrm{interact}}(g_2, g_4, \mathrm{pump}, \kappa, \Gamma) \cdot U_{\mathrm{select}}
+\end{equation}
+حيث $U_{\mathrm{interact}}$ من $H_2 + H_4$، و $U_{\mathrm{select}}$ هي آلية الانتقاء المطلوبة في القسم 2، و $U_{\mathrm{measure}}$ هي المقسّم والكواشف. حتى يُشتق هذا المؤثر، تبقى العينة الحالية نموذج عدّ على مستوى القياس فقط.
+\subsection{احتمالات الانتقال --- لا تثبيت \textenglish{p}}
+لا يُثبّت $p = 1/2$ باعتباره قانوناً للشجرة. الاحتمالات تُحسب من معاملات التفاعل والضخ:
+\begin{equation}
+P(E \mid q) \propto |g_2|^2 \cdot F_2(\mathrm{pump}, \kappa, \Gamma), \quad P(O \mid q) \propto |g_4|^2 \cdot F_4(\mathrm{pump}, \kappa, \Gamma) \cdot S(q)
+\end{equation}
+\begin{equation}
+S_{\mathrm{par}}(q) = 1 \text{ لـ } q \text{ فردي}، \; 0 \text{ لـ } q \text{ زوجي} \quad | \quad S_{\mathrm{root}}(q) = 0 \text{ لـ } q=1، \; 1 \text{ لـ } q>1
+\end{equation}
+و $p$ في المقسّم يبقى معامل قياس يُعاير، لا معامل توليد.
+
+\section{إعادة تعريف المبرهنة الفيزيائية}
+\begin{notebox}
+\textbf{المبرهنة --- صيغة الجسر:} إذا تحقق طيف الأنماط، وحفظ الزخم الزاوي، وحفظ الطاقة، وآليات الانتقاء والحدود المطلوبة، فإن قنوات الجهاز تحقق علاقة محددة مع قنوات شجرة الجبري، ويمكن اختبارها بقياسات مستقلة.
+\end{notebox}
+\textbf{الفرضيات الصريحة:} (A1) تجويف حلقي ورنين --- (A2) أنماط \textenglish{OAM} --- (A3) ضخ النمط 1 --- (A4) دوّار يحافظ على الإشارة --- (A5) مقسّم وحدوي --- \textbf{إضافة:} (\textenglish{B-Select}) آلية انتقاء مشتقة تمنع $O$ الزوجي --- (\textenglish{B-Root}) شرط حدّي مشتق يمنع $O(1)$ --- (\textenglish{B-Operator}) مؤثر جهاز كامل مشتق. بدون \textenglish{B-Select} و \textenglish{B-Root} و \textenglish{B-Operator}، المبرهنة غير مغلقة.
+\subsection{تصنيف النتائج --- خمس طبقات لا تُخلط}
+\begin{itemize}
+\item \textbf{مشتقة رياضياً:} المطابقة $q$ فردي من $3q+1 \equiv 4 \pmod 6$ --- الطيف $\omega_q = q\Omega$.
+\item \textbf{مستنتجة من فرضيات الجهاز:} قناتا $E$ و $O$ من $\chi^2$ و $\chi^4$ تحت (A1)-(A5).
+\item \textbf{مشروطة بالمعايرة:} $p$ و $\eta$ و $g_2 , g_4$ --- تُقاس ولا تُفترض.
+\item \textbf{قابلة للاختبار:} (P1)-(P4) + اختبارات الجسر --- تنبؤات عددية تختلف باختلاف معاملات الجهاز.
+\item \textbf{غير مثبتة تجريبياً:} مطابقة الطبيعة للشجرة --- آلية الانتقاء --- منع $O(1)$ --- المؤثر الكامل.
+\end{itemize}
+
+\section{اختبار عبور جسر اليمن --- ما الذي يعني أننا عبرنا؟}
+لا نعلن العبور لأننا كتبنا معادلات على جانبيه. العبور يُعلن عند تحقق الخمسة معاً: (1) مطابقة القنوات، (2) استقلال الانتقاء، (3) بناء المؤثر الفيزيائي، (4) تنبؤ مستقل، (5) الاختبار المختبري.
+\subsection{التوقعات القابلة للفحص --- (P1)-(P4) بصيغتها المصححة}
+\textbf{(P1)} لا توجد قناة $1 \to 4$ عبر $O$ في البناء الأمامي --- مشروطة بـ \textenglish{B-Root}. \textbf{(P2)} نسبة القطع $q_{\max,4} / q_{\max,2} \to 1/\sqrt{3}$ --- حد تقاربي، مشتق بدقة في M-3.4 / M-4. \textbf{(P3)} إذا قُمع ضخ النمط 1، تختفي $O$ وتبقى $E$. \textbf{(P4)} إذا زاد $\kappa$، ينخفض $q_{\max}$ كـ $1/\sqrt{|\kappa|}$.
+\begin{notebox}
+هذا أول عبور حقيقي في الاشتقاق، حتى لو لم نصل بعد إلى إثبات المطابقة الفيزيائية: عرفنا بالضبط أين يجب أن يتصل الجانبان، وأين كانت الوصلة السابقة غير مكتملة. لا نريد جسراً مرسوماً بين الرياضيات والفيزياء؛ نريد وصلة تحمل حمولة المعادلات فعلاً.
+\end{notebox}
+
+\section{ملحق \textenglish{M-1} --- \textenglish{B-X} / \textenglish{B-Select} / \textenglish{B-Root}: الأحكام المعتمدة}
+\textbf{\textenglish{B-X}:} أساس فوك $|\{n_m\}\rangle$، و $\Delta_m = N_m - N_m^{\mathrm{ref}}$. في $O$: $\Delta_q=+3$ ، $\Delta_1=+1$ ، $\Delta_n=-1$. و $X(\Delta)$ = النمط الوحيد $m \neq 1$ الذي يحقق $\Delta_m>0$، فيكون $X(\Delta_O)=q$ ، $X(\Delta_E)=2q$. الحكم: تعريف تشغيلي من قياس $\Delta$، لا ضرورة فيزيائية. وعند $q=1$: $|\Psi_O(4)\rangle = |n_1=N_{\mathrm{ref}}+4,\dots\rangle$ ، $\Delta_1=+4$ --- متميزة في الإشغال، ولا تثبت منعاً.
+
+\textbf{\textenglish{B-Select} (\textenglish{M-1}):} $A_D(q) \propto 1-(-1)^q$ ، $S_{\mathrm{par}}(q)=(1-(-1)^q)/2$. الحكم: تداخل صحيح رياضياً، ربطه بالتفاعل في M-2 ثم صحح تطبيعه في M-3.
+
+\textbf{\textenglish{B-Root} (\textenglish{M-1}):} الاستدلال بالفصل القياسي مسحوب. المنع لم يُشتق. مفتوحة.
+
+\section{ملحق \textenglish{M-2} --- \textenglish{B-Root} إلغاء، ربط \textenglish{B-Select}، \textenglish{B-Operator} (بالصيغ المصححة في \textenglish{M-3})}
+\textbf{\textenglish{B-Root}:} $H_4(q=1)=\hbar g_4 a_4^{\dagger} a_1^4+\mathrm{h.c.}$ ، $H_{\mathrm{cancel}}=-\hbar g_4' a_4^{\dagger} a_1^4+\mathrm{h.c.}$ ، فيكون $H_{\mathrm{total}}=\hbar(g_4-g_4')a_4^{\dagger} a_1^4+\mathrm{h.c.}$ ، وينعدم عند $g_4'=g_4$. إلغاء مضبوط، نطاقه يُحدد في M-3.1.
+
+\textbf{ربط \textenglish{B-Select} (صيغة \textenglish{M-2} تُسحب):} كانت $a_{q,\mathrm{eff}}=(1-(-1)^q)a_q/\sqrt{2}$ مع ثابت $C$. الصحيح في M-3.2: $g_{4,\mathrm{eff}}(q)=g_4\cdot((1-(-1)^q)/2)^3$.
+
+\textbf{\textenglish{B-Operator} (\textenglish{M-2}):} $U_{\mathrm{int}}(t)=\exp(-i H_{\mathrm{int,eff}} t/\hbar)$ لنظام مغلق. يُستكمل بليندبلاد في M-3.3.
+
+\textbf{\textenglish{P2/P4} (\textenglish{M-2}):} $\Delta_O=6\kappa q(q+1)$ ، $\Delta_E=2\kappa q^2$ ، $q_{\max,4}\simeq\sqrt{\Gamma/6|\kappa|}$ ، $q_{\max,2}\simeq\sqrt{\Gamma/2|\kappa|}$. الحد الدقيق في M-3.4.
+
+\section{ملحق \textenglish{M-3} --- تدقيق: نطاق \textenglish{B-Root}، تطبيع \textenglish{B-Select}، ليندبلاد، حد القطع الدقيق}
+\textbf{\textenglish{B-Root}:} $H_4=\sum_q \hbar g_4 a_{3q+1}^{\dagger}a_q^3a_1+\mathrm{h.c.}$ ، $H_{\mathrm{cancel}}$ مؤثر على فضاء فوك الكلي. $[H_{\mathrm{cancel}},N_q]=0$ لـ $q>1$. الإلغاء يلغي سعة $O$ من الرتبة الأولى عند $q=1$ فقط، لا يمنع إنتاج 4 عبر $E$: $1\to2\to4$ مسموح.
+
+\textbf{\textenglish{B-Select}:} $U_{BS}=(1/\sqrt{2})[[1,1],[1,-1]]$، والمخرجان $a_{\mathrm{out},1}=(1-(-1)^q)/2\cdot a_q$ ، $a_{\mathrm{out},2}=(1+(-1)^q)/2\cdot a_q$ (بصيغة المدخل فقط، والتكملة الوحدوية مع الفراغ في M-4). $g_{4,\mathrm{eff}}=g_4\cdot((1-(-1)^q)/2)^3$.
+
+\textbf{\textenglish{B-Operator}:} $d\rho/dt=-(i/\hbar)[H,\rho]+\sum_j \mathcal{D}[L_j]\rho$ ، $\mathcal{D}[L]\rho=L\rho L^{\dagger}-(1/2)\{L^{\dagger}L,\rho\}$ ، $L_{\mathrm{loss},m}=\sqrt{\gamma_m}a_m$ ، $L_{\phi,m}=\sqrt{\gamma_{\phi,m}}N_m$. تقدير البقايا في M-3 كان ناقصاً ويُصحح في M-4.
+
+\textbf{\textenglish{P2/P4}:} معيار $6|\kappa|q(q+1)\leq\Gamma$ ، $q^*_O=(\sqrt{1+2\Gamma/(3|\kappa|)}-1)/2$ ، $q_{\max,O}=\lfloor q^*_O \rfloor$ ، $q_{\max,E}=\lfloor \sqrt{\Gamma/(2|\kappa|)} \rfloor$ ، والنسبة $\to 1/\sqrt{3}$ حد تقاربي.
+
+\section{ملحق \textenglish{M-3.5} --- النسبة الدقيقة قبل الحد: استكمال \textenglish{P2}}
+\textbf{وضع هذا الملحق:} اشتقاق فقط. لا يغيّر أي حكم من أحكام \textenglish{M-1} إلى \textenglish{M-5}، ولا يثبت أن الطبيعة تحقق فرضيتي الطيف والقطع. كل ما فيه مشروط بهما، وبأن عرض القبول واحد للقناتين ما لم يُصرح بغير ذلك.
+\textbf{تعريف:} $X = \Gamma / |\kappa|$، $X > 0$.
+\subsection{\textenglish{M-3.5.1} --- معيار القطع وصيغتا التشتت}
+\begin{equation*}
+\Delta_E(q) = 2\kappa q^2, \qquad \Delta_O(q) = 6\kappa q(q+1).
+\end{equation*}
+معيار القطع: $6|\kappa|q(q+1) \leq \Gamma$ لقناة $O$، و $2|\kappa|q^2 \leq \Gamma$ لقناة $E$.
+\subsection{\textenglish{M-3.5.2} --- الحل الدقيق قبل الأرضية}
+\begin{equation*}
+q^*_E = \sqrt{\frac{\Gamma}{2|\kappa|}} = \sqrt{\frac{X}{2}}, \qquad
+q^*_O = \frac{-1 + \sqrt{1 + 2X/3}}{2}.
+\end{equation*}
+\textbf{التحقق:} من $q^2 + q - \Gamma/(6|\kappa|) = 0$، المميز $= 1 + 2X/3$. الجذر الموجب هو $q^*_O$ أعلاه.
+\subsection{\textenglish{M-3.5.3} --- النسبة الدقيقة دون أخذ الحد}
+\begin{equation*}
+R(X) = \frac{q^*_O}{q^*_E} = \frac{\sqrt{1 + 2X/3} - 1}{\sqrt{2X}}
+= \sqrt{\frac{1}{3} + \frac{1}{2X}} - \frac{1}{\sqrt{2X}}.
+\end{equation*}
+\textbf{إشارة:} لكل $X$ منتهٍ، $R(X) < 1/\sqrt{3}$، وتقترب منه من الأسفل.
+\subsection{\textenglish{M-3.5.4} --- التصحيح الأول: إشارة ومعامل ورتبة}
+\begin{equation*}
+R(X) = \frac{1}{\sqrt{3}} - \frac{1}{\sqrt{2X}} + \frac{\sqrt{3}}{4X} + O(X^{-2}).
+\end{equation*}
+\textbf{الاشتقاق:} $\sqrt{1/3 + 1/(2X)} = (1/\sqrt{3})\sqrt{1 + 3/(2X)}$، وبنشر $\sqrt{1+u} = 1 + u/2 - u^2/8 + O(u^3)$ عند $u = 3/(2X)$ نحصل على $(1/\sqrt{3}) + \sqrt{3}/(4X) + O(X^{-2})$. ثم نطرح $1/\sqrt{2X}$ --- حد دقيق لا تقريب فيه --- فيبقى الباقي الكلي من رتبة $O(X^{-2})$ حادة. \textbf{النتيجة:} التصحيح القائد سالب، معامله $-1/\sqrt{2}$، ورتبته $X^{-1/2}$، لا $X^{-1}$. مثال: $X = 200$ يعطي $R \approx 0.57735 - 0.05000 + 0.00217 = 0.52952$.
+\subsection{\textenglish{M-3.5.5} --- خطأ الأرضية ومقارنته بالتصحيح}
+\begin{equation*}
+R_{\mathrm{floor}} = \frac{\lfloor q^*_O \rfloor}{\lfloor q^*_E \rfloor}, \qquad
+|R_{\mathrm{floor}} - R(X)| \leq \frac{2}{\lfloor q^*_E \rfloor}, \quad q^*_E \geq 2.
+\end{equation*}
+\textbf{البرهان المحسّن المثبت (لا ندّعي الحدة):} ضع $a = q^*_O$ و $b = q^*_E$ و $B = \lfloor b \rfloor$. من M-3.5.3 لدينا $0 < a < b$ (لأن $R(X) < 1/\sqrt{3} < 1$). ومن تعريف الأرضية: $0 \leq a - \lfloor a \rfloor < 1$ ، $0 \leq b - B < 1$. إذن:
+\begin{equation*}
+\left| \frac{\lfloor a \rfloor}{B} - \frac{a}{b} \right|
+\leq \frac{a - \lfloor a \rfloor}{B} + \frac{a(b-B)}{bB}
+< \frac{1}{B} + \frac{1}{B} = \frac{2}{B}.
+\end{equation*}
+\textbf{تسمية دقيقة:} هذا «حدّ محسّن مثبت»، لا «حدّ حاد». لم نثبت أن المساواة أو الاقتراب منها ممكنان ضمن قيود المسألة، فلا ندّعي الحدة. وما ثبت هو أن الحدّ $2/B$ صحيح ومحسّن بالنسبة إلى $3/B$. \textbf{المقارنة:} بما أن $1/\sqrt{2X} = 1/(2q^*_E)$، فإن خطأ الأرضية من رتبة $O(X^{-1/2})$ --- أي من نفس رتبة التصحيح القائد، وليس أصغر منه بالضرورة. لذلك لا يجوز إهمال الأرضية في المقارنة العددية، والمقارنة مع التجربة تجري على $R_{\mathrm{floor}}$، لا على $1/\sqrt{3}$.
+\subsection{\textenglish{M-3.5.6} --- الصيغة العامة: شرط ظهور $1/\sqrt{3}$}
+إذا $\Gamma_O \neq \Gamma_E$: $q^*_O = (-1 + \sqrt{1 + 2\Gamma_O/(3|\kappa|)})/2$ ، $q^*_E = \sqrt{\Gamma_E/(2|\kappa|)}$. إذا كان $\Gamma_O = \Gamma_O(t)$ و $\Gamma_E = \Gamma_E(t)$، وكلاهما موجب، مع $\kappa$ مشتركة: ضع $X_E(t) = \Gamma_E(t)/|\kappa(t)|$ و $X_O(t) = \Gamma_O(t)/|\kappa(t)|$ --- و $X$ هنا معامل قطع، لا متغير الحدّ. متغير الحدّ هو $t$. إذا وُجد $L = \lim_{t\to\infty} \Gamma_O(t)/\Gamma_E(t)$، وكان $0 < L < \infty$، وتحقق شرط التباعد $X_E(t) \to \infty$، فإن:
+\begin{equation*}
+\lim_{t\to\infty} R(t) = \sqrt{\frac{L}{3}}.
+\end{equation*}
+\textbf{لماذا شرط التباعد ضروري، ولا يكفي وجود $L$ وحده؟} لأن النسبة التقاربية استُخرجت من إهمال الحد الثابت $(-1)$ في جذر قناة $O$، وهذا الإهمال لا يصح إلا إذا كان معامل القطع نفسه يتباعد. مثال مضاد: إذا ظل $\Gamma_O$ و $\Gamma_E$ ثوابت موجبة، فإن نسبة العرضين ثابتة (ولها نهاية)، لكن $R$ تبقى ثابتة بالقيمة الدقيقة من M-3.5.3، ولا يلزم أن تساوي $\sqrt{L/3}$. وإذا تحقق $X_E(t) \to \infty$ وكانت $0 < L < \infty$، فإن $X_O(t) = (\Gamma_O(t)/\Gamma_E(t)) \cdot X_E(t) \to \infty$ أيضاً، فيصح إهمال الحد الثابت في القناتين معاً. \textbf{الشرط اللازم والكافي لظهور $1/\sqrt{3}$ --- في حالة $\kappa$ المشتركة:} تحت شرطي وجود نهاية موجبة منتهية $L$ للنسبة، وتباعد $X_E(t) \to \infty$، يكون: $\lim_{t\to\infty} R(t) = 1/\sqrt{3}$ إذا وفقط إذا $L = 1$. وإذا تذبذبت النسبة $\Gamma_O(t)/\Gamma_E(t)$ ولا تتقارب، فلا حدّ نهائي بهذه الصيغة، ولا نعلنه. وإذا اختلف $\kappa$ أيضاً: $X_O(t) = \Gamma_O(t)/|\kappa_O(t)|$ و $X_E(t) = \Gamma_E(t)/|\kappa_E(t)|$. والنسبة المركبة الواحدة:
+\begin{equation*}
+L_* = \lim_{t\to\infty} \left[ \frac{\Gamma_O(t)}{\Gamma_E(t)} \cdot \frac{|\kappa_E(t)|}{|\kappa_O(t)|} \right].
+\end{equation*}
+إذا وُجدت $L_*$، وكانت $0 < L_* < \infty$، وتحقق $X_O(t) \to \infty$ و $X_E(t) \to \infty$، فإن $\lim R = \sqrt{L_*/3}$. \textbf{تصحيح مهم:} تقارب النسبتين $\Gamma_O/\Gamma_E$ و $|\kappa_E|/|\kappa_O|$ منفردتين شرط كافٍ، لا شرط لازم. فقد لا تتقارب كل نسبة على حدة، بينما يتقارب حاصل ضربهما بسبب تعويض التذبذب بينهما، فيوجد الحدّ عبر $L_*$ وحدها. لذلك لا نجعل تقارب النسبتين منفردتين شرطاً لازماً --- بل نقول: لا نعلن حداً نهائياً بهذه الصيغة إلا عند وجود النهاية الموجبة المنتهية $L_*$، وتحقق $X_O(t) \to \infty$ و $X_E(t) \to \infty$. \textbf{ما يكذّبه:} قياس $q_{\max,4}/q_{\max,2}$ عند $X$ معلوم، ومقارنته بـ $R_{\mathrm{floor}}(X)$، لا بـ $1/\sqrt{3}$. فإذا خالفها خارج حد الأرضية، سقطت صيغة القطع هذه، لا الجسر كله. \textbf{الحكم:} M-3.5 اشتقاق مشروط بفرضيتي الطيف والقطع. لا يرقّي P2 إلى نتيجة مثبتة تجريبياً، ولا يغيّر حكم M-4 أو M-5.
+
+\section{ملحق \textenglish{M-4} --- حل هندسة \textenglish{B-Select}: ثلاثة مسارات وظيفية منفصلة، والتحويل الوحدوي الكامل}
+\textbf{وضع هذا الملحق:} حل المسألة البنيوية التي أوقفَت اعتماد \textenglish{B-Select}. لا نعيد كتابة \textenglish{M}، ولا نعيد فتح أحكام حُسمت.
+\subsection{\textenglish{M-4.1} --- التشخيص الدقيق للمشكلة}
+عند $q$ فردي:
+\begin{equation}
+q \equiv 1 \pmod 2 \Rightarrow 3q+1 \equiv 0 \pmod 2
+\end{equation}
+فالناتج زوجي دائماً. إذن أي مرشح «كل الأنماط» يعمل على المدخل والناتج معاً يقتل القناة التي يريد انتقاءها. والخطأ في M-3 لم يكن في التطبيع، بل في عدم تحديد \textbf{أين} يعمل المرشح: على أي مسار، وعلى أي نمط، وفي أي اتجاه.
+\subsection{\textenglish{M-4.2} --- الهندسة: ثلاثة مسارات وظيفية منفصلة}
+نفصل الجهاز إلى ثلاثة مسارات لا يمر أحدها بمرشح الآخر: (1) \textbf{مسار 1 --- انتقاء المدخل $q$}: النمط $q$ الداخل فقط --- يمر بمرشح الفردية، هنا فقط --- يُخرج الفردي إلى الوسط، والزوجي إلى مصرف. (2) \textbf{مسار 2 --- ضخ النمط 1}: النمط 1 فقط --- لا يمر بمرشح الفردية --- يدخل الوسط من مقرن مستقل، لا يمر بالمتداخل. (3) \textbf{مسار 3 --- استقبال الناتج $n=3q+1$}: النمط $n$ الناتج فقط --- لا يمر بمرشح الفردية --- يخرج من الوسط بمفكك أنماط، لا يعود إلى المتداخل. المتداخل موجود على \textbf{الرجل الداخلة} للوسط فقط، لا على الرجل الخارجة منه، ولا على رجل الضخ.
+\subsection{\textenglish{M-4.3} --- التحويل الوحدوي الكامل مع مؤثرات الفراغ}
+\textbf{المداخل:} $a_q$ (النمط الداخل)، و $a_v$ (فراغ المدخل الثاني للمقسم الأول). \textbf{التعريف:} $U_{BS} = (1/\sqrt{2}) [[1, 1], [1, -1]]$. \textbf{الخطوة 1 --- المقسم الأول:} $a_A = (a_q + a_v)/\sqrt{2}$ ، $a_B = (a_q - a_v)/\sqrt{2}$. \textbf{الخطوة 2 --- الدوران والإزاحة:} يدور المسار $A$ بـ $\pi$ فيكتسب $(-1)^q$، ويكتسب المسار $B$ إزاحة $\pi$، أي عامل $-1$: $a_A' = (-1)^q a_A$ ، $a_B' = - a_B$. \textbf{الخطوة 3 --- المقسم الثاني (إعادة الجمع):} $a_{\mathrm{out},1} = (a_A' + a_B')/\sqrt{2}$ ، $a_{\mathrm{out},2} = (a_A' - a_B')/\sqrt{2}$. \textbf{النتيجة الكاملة، مع الفراغ:}
+\begin{equation}
+a_{\mathrm{out},1} = -\frac{1 - (-1)^q}{2} \cdot a_q + \frac{1 + (-1)^q}{2} \cdot a_v, \qquad
+a_{\mathrm{out},2} = \frac{1 + (-1)^q}{2} \cdot a_q - \frac{1 - (-1)^q}{2} \cdot a_v
+\end{equation}
+\textbf{التحقق الوحدوي:} ليكن $s=-(1-(-1)^q)/2$ و $t=(1+(-1)^q)/2$. فإن $[a_{\mathrm{out},i} , a_{\mathrm{out},j}^{\dagger}] = \delta_{ij}$ ، $[a_{\mathrm{out},i} , a_{\mathrm{out},j}] = 0$ ، و $|s|^2 + |t|^2 = 1$ لكل $q$ --- لكل مخرج على حدة، لا لمجموع المخرجين فقط. \textbf{القراءة عند $q$ فردي وزوجي:} $q$ فردي: $a_{\mathrm{out},1} = - a_q$ ، $a_{\mathrm{out},2} = - a_v$ --- الفردي كله إلى الوسط، والفراغ إلى المصرف. $q$ زوجي: $a_{\mathrm{out},1} = a_v$ ، $a_{\mathrm{out},2} = a_q$ --- الزوجي كله إلى المصرف، والفراغ إلى الوسط. فلا يبقى أي جزء من الزوجي يدخل الوسط من هذا المسار، ولا يضيع أي جزء من الفردي.
+\subsection{\textenglish{M-4.4} --- حد التفاعل يبقى، والناتج الزوجي لا يُطرد}
+\textbf{الخطوة 1:} الوسط يستقبل من مسار 1: $a_{\mathrm{out},1}$، ومن مسار 2 (مقرن مستقل): $a_1$، من دون أن يمر $a_1$ بالمتداخل. \textbf{الخطوة 2 --- التعويض في $H_4$:} نعوّض $a_{\mathrm{out},1}$ محل $a_q$، مع بقاء $a_1$ و $a_n$ كما هما: $H_{4,\mathrm{eff}} = \hbar g_4 a_n^{\dagger} (a_{\mathrm{out},1})^3 a_1 + \mathrm{h.c.}$ ، $n = 3q+1$. \textbf{الخطوة 3 --- فعل الفراغ:} حالة المدخل هي $|\psi_q\rangle \otimes |0\rangle_v$. و $a_v|0\rangle_v=0$، لذلك كل حد يحتوي على $a_v$ واحداً على الأقل ينعدم على هذه الحالة، ويبقى الحد $(s\cdot a_q)^3$ وحده: $(a_{\mathrm{out},1})^3 |\psi_q\rangle\otimes|0\rangle_v = s^3 a_q^3 |\psi_q\rangle\otimes|0\rangle_v$ ، $g_{4,\mathrm{eff}}(q) = g_4 \cdot s^3 = - g_4$ لـ $q$ فردي ، $0$ لـ $q$ زوجي. الإشارة السالبة لا تغيّر المعدل $|g_{4,\mathrm{eff}}|^2$. الانتقاء في التفاعل نفسه، لا بعده. \textbf{الخطوة 4 --- الناتج لا يمر بالمرشح:} المؤثر $a_n^{\dagger}$ ينشئ الفوتون داخل الوسط. والناتج يخرج من مسار 3 (مفكك أنماط) مباشرة إلى الكاشف، ولا يعود إلى المتداخل الذي هو على الرجل الداخلة فقط. لذلك كون $n$ زوجياً لا يطرده. \textbf{شروط الإغلاق الصريحة:} (1) المتداخل على الرجل الداخلة فقط. (2) المخرج الثاني مصرف معزول عن الوسط. (3) الضخ من مقرن مستقل لا يمر بالمتداخل. (4) الناتج يخرج بمفكك مستقل لا يعود إلى المتداخل. \textbf{الحكم \textenglish{B-Select} في \textenglish{M-4}:} آلية تفاعل مكتملة الصياغة الهندسية --- انتقاء المدخل دون طرد الناتج.
+\subsection{\textenglish{M-4.5} --- تصحيح \textenglish{B-Root}: موافقة الطور \textenglish{sinc}، لا منعاً تلقائياً لكل $q$}
+\textbf{التصحيح على \textenglish{M-3}:} عبارة «موافقة الطور تمنع كل $q$» أقوى مما أثبته النص. الصحيح: $A_q \propto L \cdot \mathrm{sinc}(\Delta k_q L / 2)$ ، $\Delta k_q = \beta_{3q+1} - 3\beta_q - \beta_1$. ضبط $\Delta k_1=0$ لا يجعل كل $A_q$ صفراً. هو يضعف القنوات غير الموافقة، وقد يضع أصفاراً عند قيم معينة، لكن منع جميع القنوات غير المرغوبة يحتاج إثباتاً من طيف الانتشار $\beta_m$ الفعلي. \textbf{الصياغة المصححة:} انتقائية المقطع الثاني لكل $q$ هي \textbf{فرضية تصميم}، لا نتيجة. المطلوب لإغلاقها: قياس $\beta_m$، وحساب $\Delta k_q$ لكل $q$، وإثبات أن $|\mathrm{sinc}(\Delta k_q L/2)| \leq \varepsilon$ لكل $q>1$ غير مرغوب، بقيمة $\varepsilon$ معلنة. والإلغاء عند $q=1$ يبقى مشروطاً بضبط $g_4'=g_4$ وطور $\pi$، كما في M-3. \textbf{الحكم \textenglish{B-Root} في \textenglish{M-4}:} إلغاء جبري مشروط صحيح عند $q=1$؛ انتقائية موافقة الطور لكل $q$ فرضية تصميم تحتاج إثباتاً من $\beta_m$.
+\subsection{\textenglish{M-4.6} --- تصحيح \textenglish{B-Operator}: $L_{\mathrm{pump}}$ محدد، البقايا من عدم التطابق، \textenglish{POVM} واقعي}
+\textbf{أولاً --- $L_{\mathrm{pump}}$ مؤثراً محدداً، لا اسماً:} ضجيج الضخ نموذج انتشار طور: $L_{\mathrm{pump}} = \sqrt{\gamma_p} N_1$ --- انتشار طور الضخ، بمعامل $\gamma_p$ يُقاس من عرض خط الضخ. $\langle \delta\varphi(t) \delta\varphi(0) \rangle = \gamma_p \cdot \delta(t)$ --- ارتباطات بيضاء للطور، أو الطيف المقاس إن لم يكن أبيض. إذا كان طيف الضخ غير أبيض، تُستبدل $\gamma_p$ بالطيف المقاس، ولا تُفترض. \textbf{ثانياً --- تصحيح تقدير البقايا:} تقدير M-3 «بقايا $\simeq 4|\delta a_1/\alpha|$» غير مشتق. الصحيح: حد الإلغاء يعمل على المؤثر نفسه $a_1^4$، وبالمعامل المعاكس نفسه تماماً، لذلك الإلغاء الجبري يشمل المؤثر كله، بما فيه تقلبات الضخ. لا تظهر بقايا من $\delta a_1$ وحدها. البقايا تحتاج اختلافاً حقيقياً: $H_{\mathrm{res}} = \hbar [ \delta g + i g_4 \delta\varphi ] a_4^{\dagger} a_1^4 + \mathrm{h.c.}$ ، $\delta g = g_4 - g_4'$ ، $\delta\varphi = $ خطأ الطور النسبي. $|\text{سعة البقايا}| \propto \sqrt{ |\delta g|^2 + (g_4 \delta\varphi)^2 }$ --- لا $\propto |\delta a_1/\alpha|$ وحدها. فالبقايا تُقاس بفكّ الضبط ($\delta g$ ، $\delta\varphi$)، لا بتقلب الضخ وحده. \textbf{ثالثاً --- \textenglish{POVM} واقعي للكواشف:} صيغة $\Pi_{\Delta}$ الإسقاطية وصف مثالي. والكواشف الواقعية بكفاءة $\eta$ وضجيج: $E_n = \sum_{k\geq n} \binom{k}{n} \eta^n (1-\eta)^{k-n} |k\rangle\langle k|$ --- كاشف عدّ بكفاءة $\eta$. $P(n) = \mathrm{Tr}( E_n \rho )$ ، $\sum_n E_n = I$ --- عناصر \textenglish{POVM} فعلية، لا اسماً. وضجيج الظلام يُضاف كحد $E_{\mathrm{dark}}$ مستقل بمعامل يُقاس. \textbf{الحكم \textenglish{B-Operator} في \textenglish{M-4}:} إطار ليندبلاد صحيح الاتجاه، صار الآن بمؤثرات ضخ وقياس محددة --- لكن القيم $\gamma_m$ و $\gamma_{\varphi,m}$ و $\gamma_p$ و $\eta$ ما زالت معايرات لم تُقاس. لذلك هو «مكتمل الصياغة»، لا «مكتملاً عددياً».
+\subsection{\textenglish{M-4.7} --- الحكم الكلي: التعريف، الاشتقاق، الدليل}
+\textbf{\textenglish{B-Root}:} إلغاء جبري مشروط صحيح عند $q=1$؛ انتقائية موافقة الطور لكل $q$ فرضية تصميم تحتاج $\beta_m$. \textbf{\textenglish{B-Select}:} هندسة ثلاثة مسارات + تحويل وحدوي كامل مع الفراغ + حد تفاعل $a_n^{\dagger}a_q^3a_1$ دون طرد الناتج --- أُزيل أخطر اعتراض بنيوي. \textbf{\textenglish{B-Operator}:} ليندبلاد + $L_{\mathrm{pump}}$ محدد + بقايا من $\delta g$ و $\delta\varphi$ + \textenglish{POVM} واقعي --- الصياغة مكتملة، القيم معايرات. \textbf{\textenglish{P2/P4}:} اشتقاق جبري صحيح ضمن فرضيتي الطيف والقطع؛ النسبة حد تقاربي. \textbf{المطابقة المختبرية:} لم تحدث بعد.
+
+\section{ملحق \textenglish{M-5} --- النطاق الدقيق: انتقاء القناة الأمامية أم منع القطاع الزوجي في التطور الكامل؟}
+\textbf{وضع هذا الملحق:} سؤال واحد، وإجابة واحدة. لا إعادة كتابة \textenglish{JST-BRIDGE}، ولا إعادة تدقيق \textenglish{M-1} إلى \textenglish{M-4}. نثبت هنا النطاق الأقوى، مع تحديد معناه بدقة حتى لا ندّعي ما لم نثبته.
+\subsection{\textenglish{M-5.1} --- الاختيار: نثبت الأقوى، بمعناه المحدد}
+نختار إثبات \textbf{منع القطاع الزوجي في التطور الكامل}، لا الاكتفاء بانتقاء القناة الأمامية. لكن «القطاع الزوجي» هنا له معنى محدد يجب تثبيته قبل أي برهان، وإلا صار الادعاء خاطئاً: \textbf{ما لا ندّعيه:} لا ندّعي أن عدد إشغال النمط الزوجي $N_q$ يبقى صفراً في الجهاز كله. فهذا خاطئ: قناة $E$ تنتج أنماطاً زوجية ($q \to 2q$)، وهي مسموحة في الشجرة. القطاع الزوجي الكلي ليس صفراً. \textbf{ما نثبته:} قناة $O$ وحدها لا تنقل أي سعة إلى القطاع الزوجي ولا منه، في التطور الكامل، بما فيه الحد المرافق. أي أن المساهمة $O$ في تغير $N_q$ تساوي صفراً لكل $q$ زوجي، في كل زمن، وعلى كل حالة ابتدائية تحقق فرضيات المساعدات أدناه. وتبقى مساهمة $E$ كما هي، وهي مساهمة مسماة مستقلة.
+\begin{equation}
+\frac{d}{dt} \langle N_q \rangle_O = 0 \quad \text{لكل } q \text{ زوجي --- هذا هو الادعاء الدقيق}
+\end{equation}
+\subsection{\textenglish{M-5.2} --- الفرضيات: مساعد لكل نمط، وحالة ابتدائية، ومصرف نهائي}
+\textbf{الفرضية 1 --- مساعد مستقل لكل نمط:} لكل $q$ مساعد مستقل $v_q$ بمشغل $a_{v,q}$، لا يختلط بمساعد نمط آخر. وحدود $O$ لقيم $q$ مختلفة تستخدم مساعدات مختلفة، فتتفكك القطاعات: $H_O = \sum_q H_O(q)$ ، $H_O(q)$ يستخدم $v_q$ وحده. \textbf{الفرضية 2 --- الحالة الابتدائية:} كل المساعدات في الفراغ: $|\Psi(0)\rangle = |\psi\rangle_{\mathrm{modes}} \otimes \otimes_q |0\rangle_{v,q}$. \textbf{الفرضية 3 --- المصرف نهائي، بلا تغذية راجعة:} المساعد $v_q$ بعد الوسط يذهب إلى مصرف ممتص، لا يعود إلى المتداخل ولا إلى الوسط. لا توجد حلقة مغلقة $v \to q$. وهذا شرط هندسي، لا نتيجة: إذا وُجدت حلقة، سقط البرهان. $L_{v,q} = \sqrt{\gamma_{v,q}} a_{v,q}$ --- فقد المصرف، و $[L_{v,q}, N_q] = 0$. \textbf{الفرضية 4 --- المتداخل على فرع $O$ فقط:} فرع $E$ يتجاوز المتداخل. لذلك لا يمنع المتداخل قناة $E$، ولا يُستخدم البرهان أدناه لنفي مساهمة $E$.
+\subsection{\textenglish{M-5.3} --- البرهان: الحد المرافق لا يخلق $q$ زوجياً}
+\textbf{الخطوة 1 --- صياغة $H_O(q)$ بالمشغلات الأصلية:} من M-4، عند $q$ زوجي: $s_q=0$ و $t_q=1$، فيكون $a_{\mathrm{out},1} = a_{v,q}$. لذلك: $H_O(q \text{ زوجي}) = \hbar g_4 a_n^{\dagger} (a_{v,q})^3 a_1 + \mathrm{h.c.}$ ، $n = 3q+1$. وهنا النقطة الحاسمة: هذا الحد \textbf{ليس} صفراً كمؤثر. الحد المرافق: $(H_O)^{\dagger} \ni \hbar g_4^* (a_{v,q}^{\dagger})^3 a_n a_1^{\dagger}$ يستطيع فعلاً إنشاء ثلاثة فوتونات في نمط المساعد $v_q$ إذا وُجد فوتون في الناتج $n$. هذا حقيقي، ولا نخفيه. لكنه ينشئ فوتونات في \textbf{$v_q$}، لا في \textbf{$q$}. والفرق بينهما هو كل البرهان. \textbf{الخطوة 2 --- المبدّل:} لا يحتوي $H_O(q \text{ زوجي})$ على $a_q$ ولا على $a_q^{\dagger}$ إطلاقاً. لذلك: $[H_O(q \text{ زوجي}), N_q] = 0$ ، $[H_O(q'\neq q), N_q] = 0$ ، $[H_O , N_q] = 0$ لكل $q$ زوجي. والمبدّل صفر للمؤثر كله، لا للحد الأمامي وحده، ولا على حالة محددة وحدها. الحد المرافق مشمول، لأنه أيضاً لا يحتوي على $a_q$. \textbf{الخطوة 3 --- التطور الكامل (وحدوي + مصرف):} معادلة ليندبلاد مع $H = H_E + H_O + H_{\mathrm{cancel}} + H_{\mathrm{pump}}$ ومصارف $v_q$: $d/dt \langle N_q \rangle = (i/\hbar)\langle[H, N_q]\rangle + \sum_j \langle \mathcal{D}^*[L_j](N_q) \rangle$. المساهمة $O$ في الحد الأول صفر بالمبدّل أعلاه. والمساهمة $O$ في الحد الثاني صفر، لأن $L_{v,q}$ لا يحتوي على $a_q$، و $[L_{v,q}, N_q]=0$، ومصارف الأنماط الأخرى لا تمس $N_q$. فيبقى:
+\begin{equation}
+\frac{d}{dt} \langle N_q \rangle_O = 0 \quad \text{لكل } q \text{ زوجي، لكل زمن } t، \text{ وعلى كل حالة تحقق فرضيات المساعدات}
+\end{equation}
+\textbf{الخطوة 4 --- لماذا لا تعود فوتونات $v_q$ إلى $q$؟} لأن التحويل الخطي للمتداخل يعمل مرة واحدة على الرجل الداخلة، قبل الوسط. وفوتونات $v_q$ الناتجة داخل الوسط تذهب إلى المصرف، ولا تمر بالمتداخل مرة ثانية. لا يوجد حد في $H$ يحوّل $a_{v,q}$ إلى $a_q$. فلا توجد حلقة مغلقة. وإذا أُضيفت حلقة في تصميم آخر، وجب إعادة البرهان لذلك التصميم.
+\subsection{\textenglish{M-5.4} --- ماذا أثبتنا، وماذا لم نثبت؟}
+\textbf{السعة الأمامية $O$ لقيم $q$ الزوجية $= 0$:} صحيحة --- من M-4. \textbf{مساهمة $O$ في $d/dt \langle N_q \rangle = 0$ لكل $q$ زوجي، في التطور الكامل بما فيه المرافق والمصرف:} مثبتة في M-5 --- بالمبدّل $[H_O, N_q]=0$. \textbf{الحد المرافق ينشئ فوتونات $v_q$ من الناتج $n$:} صحيح --- لكنها فوتونات مساعد تُفقد في المصرف، لا فوتونات $q$. \textbf{إشغال النمط الزوجي الكلي $= 0$:} غير مدعاة --- قناة $E$ تنتج الزوجي، وهي مسموحة. \textbf{الناتج $n=3q+1$ الزوجي يُطرد:} غير مدعاة --- الناتج يخرج من مسار مستقل (M-4).
+\begin{notebox}
+\textbf{الخلاصة:} انتقلنا من انتقاء سعة المدخل إلى انتقاء قناة التفاعل نفسها --- في نطاقها المحدد: $O$ لا تمس $N_q$ الزوجي أبداً، في التطور الكامل. والعكس الفيزيائي موجود في الهاملتونيان، لكن الحافة العكسية ليست جزءاً من قانون بناء الشجرة، والجسر المعتمد ينقل البناء الأمامي فقط. تعريف، اشتقاق، دليل.
+\end{notebox}
+
+\section{علاقته بالعينة الحالية}
+العينة \texttt{jst-sample-ar.html} تبقى مرجعاً على مستوى القياس والعدّ: قاعدة $P_{\mathrm{cut}}$، المقسّم، الكفاءة، الجبهات. هذا الملف \texttt{jst-bridge-ar.html} هو الطبقة التأسيسية فوقها: يحدد ما الذي يعبر، وما الذي لا يعبر، وما الذي ما زال مفتوحاً. لا يُستخدم أي منهما لإثبات الآخر.
+
+\textbf{الملفات المرتبطة في المجلد نفسه:} \texttt{jst-bridge-ar.html} --- \texttt{jst-sample-ar.html} --- \texttt{jst-sample-en.html} --- \texttt{what-theory-ar.html} --- \texttt{what-theory-en.html} --- \texttt{what-story-ar.html} --- \texttt{what-story-en.html} --- \texttt{jst-tree-ar.html} --- \texttt{jst-tree-en.html}.
+
+\section*{المراجع والنسخ السابقة}
+\addcontentsline{toc}{section}{المراجع والنسخ السابقة}
+\begin{itemize}
+\item الإصدار الحالي: \textenglish{v2.0.0} --- 14 \textenglish{December} 2026 --- \textenglish{DOI}: 10.5281/zenodo.25156389.
+\item النسخة العربية \texttt{jst-bridge-ar.html} والنسخة الإنجليزية \texttt{jst-bridge-en.html} متطابقتان في البنية والمحتوى.
+\item المرجع العام: واحة الجبري --- \href{https://jabri-com.vercel.app/}{\textenglish{jabri-com.vercel.app}}.
+\item الملفات المصاحبة تُنتج من المجلد نفسه، ولا يُستخدم أي ملف لإثبات آخر.
+\end{itemize}
+\vspace{1cm}
+\begin{center}
+\small \textbf{\textenglish{JST-BRIDGE-AR}} --- من قانون الشجرة إلى قانون التفاعل الفيزيائي --- وصلة تحمل حمولة، لا جسر مرسوم.\\
+\small \textenglish{Eng. Abdulla Mohammed Nasser Al-Jabri} --- صنعاء، الجمهورية اليمنية --- \textenglish{ORCID} 0009-0003-3319-3822\\
+\small من صنعاء إلى العالم. --- 14 \textenglish{December} 2026.
+\end{center}
+\end{document}

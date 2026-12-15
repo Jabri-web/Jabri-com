@@ -1,0 +1,468 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\usepackage{mdframed}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{JST-DNA v3.4.1}
+\fancyhead[R]{م/عبدالله الجبري}
+\fancyfoot[C]{14 ديسمبر 2026 -- من صنعاء إلى العالم -- \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\newmdenv[linecolor=black,linewidth=0.6pt,leftmargin=4mm,rightmargin=4mm,topline=false,bottomline=false,innertopmargin=2mm,innerbottommargin=2mm]{callout}
+\newmdenv[linecolor=blue!60!black,backgroundcolor=blue!5,linewidth=0.6pt,leftmargin=4mm,rightmargin=4mm,topline=false,bottomline=false,innertopmargin=2mm,innerbottommargin=2mm]{calloutblue}
+\newmdenv[linecolor=red!60!black,backgroundcolor=red!5,linewidth=0.6pt,leftmargin=4mm,rightmargin=4mm,topline=false,bottomline=false,innertopmargin=2mm,innerbottommargin=2mm]{calloutred}
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large\bfseries رحلة شجرة الجبري AB\par}
+\vspace{4mm}
+{\large JST-DNA -- الموسوعة الكاملة -- من الألف إلى الياء\par}
+\vspace{4mm}
+{\large Al-Jabri's Affine DNA Theory -- The A/B Structure, Prefix Admissibility, and Repair Distance\par}
+\vspace{6mm}
+{\large م/عبدالله الجبري\par}
+{\normalsize باحث مستقل -- صنعاء -- الجمهورية اليمنية\par}
+\vspace{3mm}
+{\small ORCID: 0009-0003-3319-3822 -- البريد: jabri62018@gmail.com -- الموقع: jabri-com.vercel.app\par}
+{\small واحة الجبري / Heaven Al-Jabri -- تلغرام: t.me/jabri2025 -- GitHub: Jabri-web/Jabri\_Checkout\par}
+\vspace{4mm}
+{\small what-theory-ar.tex v3.4.1 -- JST-DNA v3.4.1 -- 14 ديسمبر 2026م\par}
+\vspace{4mm}
+\begin{callout}
+\textbf{تحديث v3.4.1 -- 14 ديسمبر 2026 -- الباب 10 وحده تغيّر حكمه:} أمس قلنا «الجسر لم يوجد». اليوم الجسر \textbf{موجود} كملف مستقل \texttt{jst-bridge-proof.html} / \texttt{jst-bridge-proof-en.html} -- \textbf{JST-BRIDGE-PROOF D4.2} -- توثيق متقدم لبرهان مشروط، بأربع مسائل مفتوحة معلنة، في الاتجاه الأمامي فقط. وما زال \textbf{غير موجود} كجسر إلى DNA العكسي. لا ننقل تناقض الاتجاه إلى الموسوعة، ولا نستخدم الجسر الأمامي لإثبات DNA العكسي. و«90\%» في المسودات السابقة كانت وصفاً تقديرياً، لا نتيجة اشتقاق، ولا تُستخدم في D4.2 كنسبة رياضية محسوبة.
+\end{callout}
+\vspace{4mm}
+{\small المؤلف الكامل في غير العناوين: عبدالله محمد ناصر الجبري -- Eng. Abdulla Mohammed Nasser Al-Jabri\par}
+\end{titlepage}
+\tableofcontents
+\clearpage
+\section{الباب 0 -- التحدي والرؤية العامة}
+تُقدّم الموسوعة \textbf{نظرية AB}: بنية تآلفية لوصف الشجرة الناتجة عن علاقة السوابق العكسية لتحويل كولاتز.
+\begin{callout}
+\textbf{هل يمكن قراءة مسار صعوداً من الجذر 1 إلى عدد n ككلمة على أبجدية من حرفين، ثم فحص قبول هذه الكلمة دون تشغيل التحويل الأمامي أولاً؟}
+\end{callout}
+\subsection{القرار المرجعي v3.3.0}
+\begin{calloutblue}
+\textbf{DNA العكسي -- أساس نظرية A/B:} $E(x)=2x$ \quad $O(x)=(x-1)/3$، مع $x \equiv 4 \pmod 6$ و $x \ne 4$.\\
+\textbf{التحويل الأمامي -- T فقط:} $T(n)=n/2$ إذا $n$ زوجي، و $3n+1$ إذا $n$ فردي.\\
+\textbf{لا نكتب الصيغة الأمامية بوصفها قناة DNA.} الصيغة $3q+1$ هي الفرع الفردي من $T$، لا قناة DNA.
+\end{calloutblue}
+\subsection{التحدي JST-110}
+\begin{enumerate}
+\item \textbf{التحدي 1 -- القانون العكسي:} قناتا DNA حالتان من القانون العكسي $F_{r,\delta}(x)=r x+\delta$ مع $E=F_{2,0}$ و $O=F_{1/3,-1/3}$.
+\item \textbf{التحدي 2 -- التقليم:} $1 \in P_{\mathrm{cut}}(4)$ مستحيل، لأن السابقة 1 محذوفة من $P_{\mathrm{cut}}$ تعريفاً.
+\item \textbf{التحدي 3 -- القياس:} من يفشّل التجربة \texttt{C42-C54} في \texttt{E\_raw}، بـ $r_i$ لكل قالب، وبـ $CI$ -- فليفشلها. عندها يسقط التحقيق التجريبي، لا البنية الرياضية.
+\item \textbf{التحدي 4 -- خاصية في T:} إذا كان $q$ فردياً، فإن $T(q)=3q+1 \equiv 4 \pmod 6$.
+\end{enumerate}
+\begin{callout}
+\textbf{القاعدة الحاكمة:} كل ادعاء ينتمي إلى واحد من ثلاثة مستويات: جبري مثبت، فيزيائي شرطي، مفتوح. لا يُرقّى ادعاء من مستوى إلى آخر دون برهان جديد.
+\end{callout}
+\section{الباب 1 -- التعاريف والرموز والاتجاهات}
+\subsection{التعاريف الثلاثة التي لا تُخلط}
+\begin{callout}
+\textbf{قناتا DNA -- العكسيتان:} $E(x)=2x$، $O(x)=(x-1)/3$ مع $x \equiv 4 \pmod 6$ و $x \ne 4$.\\
+\textbf{الفرع الفردي من T:} $3q+1$ على مجال $q$ الفردي فقط. فرع من $T$، لا قناة DNA.\\
+\textbf{T:} $T(n)=n/2$ إذا $n$ زوجي، و $3n+1$ إذا $n$ فردي. تحويل قطعي كامل، ليس دالة تآلفية واحدة.
+\end{callout}
+\subsection{الرموز}
+$W=w_1\ldots w_L$ كلمة DNA، $\Phi_W(x)=A\cdot x+B$، $R=A+B$ عند الجذر 1، $R_k$ ناتج البادئة $k$، $e$ عدد رموز $E$، $o$ عدد رموز $O$، $k^*$ موضع أول كسر، $d_{\mathrm{repair}}$ مسافة الإصلاح.
+\subsection{لماذا لا تكون $3q+1$ قناة DNA؟}
+\begin{calloutred}
+\textbf{الدليل العددي:} كلمة $EEEEO$ بالبناء الافتراضي $H$ تعطي $1\to2\to4\to8\to16\to49$. وبالقناتين العكسيتين تعطي $1\to2\to4\to8\to16\to5$. صيغة $A/B$ مشتقة من الثاني، لا من الأول.
+\end{calloutred}
+\subsection{القانونان العامان}
+\textbf{القانون العكسي:} $F_{r,\delta}(x)=r x+\delta$، مع $E=F_{2,0}$ و $O=F_{1/3,-1/3}$.\\
+\textbf{القانون الأمامي:} $T$ قطعي: $n/2$ على الزوجي، و $3n+1$ على الفردي. قانونان، لا قانون واحد يغطي الاتجاهين.
+\section{الباب 2 -- التحويل الأمامي T فقط}
+$T(n)=n/2$ إذا $n$ زوجي، و $3n+1$ إذا $n$ فردي. $T$ معرّف لكل $n\in\mathbb{N}^+$، ودالة وحيدة القيمة، وقطعية.
+\begin{callout}
+الفرع الفردي من $T$ هو $3q+1$ على مجال $q$ الفردي فقط. هو \textbf{فرع} من تحويل قطعي، لا قناة مستقلة، ولا دالة تآلفية شاملة.
+\end{callout}
+\subsection{حالة خاصة: $T(1)=4$}
+\begin{calloutred}
+$T(1)=4$. الحافة الأمامية $1\to4$ صحيحة في $T$. وهي التي تُنتج الدورة $1\to4\to2\to1$ في الاتجاه الأمامي، وهي سبب استبعاد 1 من $P_{\mathrm{cut}}(4)$ في الباب 3. التقليم يخص علاقة السوابق في البناء العكسي فقط، ولا ينفي حافة $T$.
+\end{calloutred}
+\subsection{البناء الافتراضي H}
+\begin{calloutblue}
+\textbf{البناء الافتراضي H -- اسم مستقل، لا فرع من T:} $H_E(q)=2q$، $H_O(q)=3q+1$. بناء افتراضي للنمو، لا فرعا التحويل $T$. \textbf{الدليل:} البناء $H$ من الجذر 1 ينحصر في قوى 2، لأن العدد الفردي الوحيد فيه هو الجذر 1 نفسه. إذن DNA لا يُبنى من $T$ ولا من $H$، بل من السوابق العكسية (الباب 4).
+\end{calloutblue}
+\section{الباب 3 -- علاقة السوابق: $P_{\mathrm{full}}$ و $P_{\mathrm{cut}}$}
+\begin{callout}
+$\mathbf{P_{\mathrm{full}}(n)=\{2n\}\cup\{(n-1)/3 : n\equiv 4 \pmod 6\}}$ -- كل السوابق الجبرية.\\
+$\mathbf{P_{\mathrm{cut}}(n)=P_{\mathrm{full}}(n)\setminus\{\text{عقدة زارت من قبل}\}}$ -- السوابق بعد قانون الزيارة الأولى. والاستبعاد الوحيد الذي يظهر في البناء العكسي من الجذر هو: $1\notin P_{\mathrm{cut}}(4)$.
+\end{callout}
+\subsection{اشتقاق من T}
+السابقة الزوجية: $n$ زوجي و $T(n)=m \Rightarrow n=2m$. السابقة الفردية: $n$ فردي و $T(n)=m \Rightarrow n=(m-1)/3$، ويجب أن يكون صحيحاً موجباً فردياً. الشرطان متكافئان مع $m\equiv 4 \pmod 6$.
+\subsection{المثال المركزي: $n=4$}
+\begin{calloutblue}
+$P_{\mathrm{full}}(4)=\{8,1\}$ -- قبل القطع.\\
+$P_{\mathrm{cut}}(4)=\{8\}$ -- بعد القطع.\\
+الجذر 1 زار أولاً، فلا يعود ابناً.
+\end{calloutblue}
+\subsection{القاعدة الذهبية}
+\textbf{العقد تُحفظ مرة واحدة في \texttt{seen}. الحواف تُحفظ كلها في \texttt{edgesFull} -- بما فيها حافة الدورة $4\to1$.} لا نخلط بين إزالة تكرار العقد وإزالة العلاقات.
+\subsection{التقليم ليس نفياً لحافة T}
+\begin{calloutred}
+التقليم \textbf{لا ينفي} الحافة الأمامية $1\to4$. $T(1)=4$ تبقى صحيحة. التقليم يخص علاقة السوابق في البناء العكسي فقط.
+\end{calloutred}
+\subsection{خصائص $P_{\mathrm{cut}}$}
+\begin{enumerate}
+\item الاحتواء: $P_{\mathrm{cut}}(m)\subseteq P_{\mathrm{full}}(m)$ لكل $m$.
+\item الأب الوحيد: لكل $n\ne1$ في شجرة $P_{\mathrm{cut}}$، له أب وحيد هو $T(n)$.
+\item أدنى حذف: حذف سابقة واحدة -- 1 من $P_{\mathrm{full}}(4)$ -- يكفي لإزالة تكرار الجذر.
+\end{enumerate}
+\section{الباب 4 -- بناء الشجرة، الطبقات، الجذر، الفروع، التاج}
+\begin{equation*}
+S_0=\{1\}, \qquad S_{n+1}=\left(\bigcup_{x\in S_n} P_{\mathrm{cut}}(x)\right)\setminus\bigcup_{j=0}^{n} S_j
+\end{equation*}
+نبدأ من \textbf{الجذر 1} -- وحده في الطبقة صفر. كل طبقة جديدة هي سوابق $P_{\mathrm{cut}}$ للطبقة قبلها -- بدون تكرار.\\
+الطبقات الأولى: $S_0=\{1\}$، $S_1=\{2\}$، $S_2=\{4\}$، $S_3=\{8\}$، $S_4=\{16\}$، $S_5=\{32,5\}$، $S_6=\{64,10\}$.\\
+\begin{calloutblue}
+27 لا يظهر في البناء الافتراضي $H$ أصلاً (الباب 2). يظهر في البناء العكسي كسابقة لاحقة عبر سلسلة $P_{\mathrm{cut}}$، وكلمته $DNA(27)$ تُقرأ من الجذر إلى 27 بالقناتين العكسيتين (الباب 14).
+\end{calloutblue}
+\section{الباب 5 -- DNA: الكلمة والقناتان}
+$W=w_1 w_2 \ldots w_L$، $w_i\in\{E,O\}$، تُقرأ من الجذر إلى العضو، بالقناتين العكسيتين.\\
+أمثلة: $EEEEO$ تعطي $5$ بالعكسي: $1\to2\to4\to8\to16\to5$. $EEO$ دورة جبرية في $P_{\mathrm{full}}$ فقط -- ليست كلمة DNA مقبولة في الشجرة المقلّمة. $DNA(27)$ طولها 111 وتعطي 27.
+\begin{calloutblue}
+\textbf{الكلمة هي سجل الرحلة كله:} ترتيب القنوات هو الذي يحدد $B$. تبديل واحد يغيّر $B$ كله -- ويُبقي $A$ نفسه.
+\end{calloutblue}
+\section{الباب 6 -- النظرية التآلفية: اشتقاق A و B}
+\begin{callout}
+$\mathbf{\Phi_W(x)=A(W)\cdot x+B(W)}$\\
+$\mathbf{A(W)=2^e/3^o}$\\
+$\mathbf{B(W)=-\sum_{j:w_j=O} 2^{E_{>j}}/3^{O_{>j}+1}}$\\
+$\mathbf{R(W)=A(W)+B(W)}$
+\end{callout}
+\subsection{اشتقاق A}
+كل تطبيق للقناة $E$ العكسية يضرب المعامل في 2. كل تطبيق للقناة $O$ العكسية يضربه في $1/3$. وبعد جميع التطبيقات: $A=2^e/3^o$. إذن \textbf{$A$ يعتمد على عدد القنوات -- لا على ترتيبها.}
+\subsection{اشتقاق B}
+كل $O$ تُسهم بحد سالب يعتمد على ما بعدها من $E$ و $O$. لهذا \textbf{$B$ يعتمد على الترتيب كله.}
+\subsection{ضبط دقيق}
+$A$ و $B$ معاملان نسبيان -- لا يُشترط أن يكون كل منهما صحيحاً منفرداً. الذي يعطي العضو هو $R=A+B$. مثال: $W=EEEEO \to A=16/3$، $B=-1/3$، $R=5$ (بالعكسي).
+\section{الباب 7 -- البادئات وشروط القبول}
+لتكن $W_k=w_1\ldots w_k$ بادئة الكلمة بطول $k$. نحسب لكل بادئة: $R_k=A(W_k)+B(W_k)$.
+\begin{calloutblue}
+\textbf{$W$ مقبولة $\iff R_k\in\mathbb{Z}_{>0}$ لكل $k$، و $R_k\equiv 4 \pmod 6$ و $R_k\ne4$ قبل كل $O$ في الكلمة}
+\end{calloutblue}
+مثال: $E\to2$، $EE\to4$، $EEE\to8$، $EEEE\to16$، $EEEEO\to5$ -- مقبولة. القراءة: $R_4=16\equiv4\pmod6$ و $\ne4$، فيُقبل دخول $O$ بعده.
+\section{الباب 8 -- أول كسر ومسافة الإصلاح}
+\begin{callout}
+$\mathbf{k^*=\min\{k : \text{شرط القبول يفشل عند البادئة } W_k\}}$ -- موضع الكسر الأول.
+\end{callout}
+\subsection{مثال أول كسر (متحقق)}
+\textbf{تصحيح:} مثال تبديل الموضعين 3 و4 في $DNA(27)$ سُحب. كلمة $DNA(27)$ تبدأ بـ $EEEEO$، فالموضعان 3 و4 كلاهما $E$.\\
+\textbf{المثال الصحيح:} الكلمة $EEEO$. بادئاتها: $R_1=2$، $R_2=4$، $R_3=8$. عند البادئة الثالثة، الرمز التالي هو $O$، لكن $R_3=8\not\equiv4\pmod6$، فيُرفض دخول $O$. إذن $k^*=4$.
+\subsection{مسافة الإصلاح}
+\begin{calloutblue}
+$\mathbf{d_{\mathrm{repair}}(W)=\min_{V\in A(W)} d_{\mathrm{adj}}(W,V)}$، حيث $A(W)=\{V : V \text{ مقبولة و } V \text{ لها نفس رموز } W\}$، و $d_{\mathrm{adj}}$ أقل عدد من تبديلات الرمزين المتجاورين. إذا كانت $W$ مقبولة: $d_{\mathrm{repair}}(W)=0$.
+\end{calloutblue}
+إذا لم نجد إصلاحاً ضمن حد بحث معين، نسجل $d_{\mathrm{repair}}(W)>r$ فقط إذا اكتمل البحث في جميع المسارات حتى المسافة $r$.
+\section{الباب 9 -- النظريات واللمّات والبراهين}
+\begin{itemize}
+\item نظرية A: $A=2^e/3^o$ -- مثبت.
+\item نظرية B: $B=-\sum\ldots$ -- مثبت.
+\item نظرية البادئات: القبول $\iff$ سلامة كل البادئات (عكسياً) -- مثبت.
+\item مبرهنة أول كسر: $k^*$ يحدد أول مخالفة -- مثبت.
+\item لمّة التقليم: $1\notin P_{\mathrm{cut}}(4)$ تعريفاً -- مثبت.
+\item لمّة mod 6 في T: $q$ فردي $\Rightarrow T(q)=3q+1\equiv4\pmod6$ -- مثبت.
+\item مسافة الإصلاح: تعريف عام -- شرطي، ليست مبرهنة وجود عام.
+\item M3: شرطية.
+\item وجود DNA لكل $n$: مفتوح.
+\item حل كولاتز / RH: مفتوح -- هذا الملف لا يدعي حلهما.
+\end{itemize}
+\subsection{لمّة mod 6 في T -- برهان}
+$q$ فردي $\Rightarrow q=2m+1 \Rightarrow T(q)=3q+1=6m+4 \Rightarrow T(q)\equiv4\pmod6$.
+\subsection{لمّة التقليم -- برهان}
+قانون الزيارة الأولى + تعريف $P_{\mathrm{cut}}$ $\Rightarrow$ السابقة 1 من $P_{\mathrm{full}}(4)$ تُحذف. وأب 4 في الشجرة هو $T(4)=2$. وحافة $T$ الأمامية $1\to4$ تبقى صحيحة.
+
+\section{الباب 10 -- الجسر الفيزيائي: موجود كجسر أمامي مشروط -- لا جسر إلى DNA العكسي}
+\subsection{ما الذي تغيّر في v3.4.1؟}
+\begin{callout}
+\textbf{التصحيح التاريخي:} في v3.3.0 قلنا «الجسر لم يوجد» -- وكنا نعني: لم يوجد جسر مشتق يصل الفيزياء بـ DNA العكسي. هذا القول يبقى صحيحاً في نطاقه. وما تغيّر في v3.4.0 ثم v3.4.1 هو أن الجسر \textbf{وُجد} بصيغة أخرى محددة: ملف مستقل \texttt{jst-bridge-proof.html} / \texttt{jst-bridge-proof-en.html} -- \textbf{JST-BRIDGE-PROOF D4.2} -- توثيق متقدم لبرهان مشروط، بأربع مسائل مفتوحة معلنة، في الاتجاه الأمامي فقط.
+\end{callout}
+\begin{calloutblue}
+\textbf{تعريف الجسر في JST-BRIDGE-PROOF:} الجسر المرسوم لا يحمل شيئاً. الجسر الحقيقي هو قاعدة نقل واحدة: كل حافة مولّدة في الشجرة يجب أن تقابل عملية فيزيائية مسمّاة بمعاملها واتجاهها، وكل عملية فيزيائية في الجهاز يجب أن تعود إلى حافة أو تُستبعد بسبب صريح مسمّى. ما لا يحقق ذلك لا يعبر.
+\end{calloutblue}
+\subsection{ما الذي يربطه الجسر -- وما الذي لا يربطه؟}
+\begin{calloutred}
+\textbf{حدود الاتجاه:} \textbf{يربط:} القانون الأمامي للشجرة -- البناء الأمامي $q\to2q$ و $q\to3q+1$ -- بالتفاعلين الفيزيائيين $E$ و $O$.\\
+\textbf{لا يربط:} قناة DNA العكسية $O(x)=(x-1)/3$. العكس الفيزيائي $2q\to q+q$ و $3q+1\to q+q+q+1$ عمليتان فيزيائيتان، لكنهما \textbf{ليستا} الحافة العكسية للشجرة. الشجرة في بنائها الأمامي لا تستخدم الحافة العكسية. لذلك الجسر المعتمد ينقل البناء الأمامي فقط.
+\end{calloutred}
+\subsection{قانون المطابقة في JST-BRIDGE-PROOF}
+\textbf{قاعدة الشجرة:} $P_{\mathrm{cut}}(n)=\{2n\}\cup\{(n-1)/3 : n\equiv4\pmod6\}$، $P_{\mathrm{cut}}(4)=\{8\}$.\\
+\textbf{قانونا التفاعل:} $E(q): q+q\to2q$ \quad $O(q): q+q+q+1\to3q+1$.\\
+\textbf{الهاملتونيان:} $H_2=\hbar g_2 a_{2q}^\dagger a_q^2 + \mathrm{h.c.}$ \quad $H_4=\hbar g_4 a_{3q+1}^\dagger a_q^3 a_1 + \mathrm{h.c.}$\\
+الحد المرافق يعني أن العملية الفيزيائية قابلة للانعكاس فيزيائياً -- لا مجرد قراءة عكسية للشجرة.
+\subsection{تعريف العقدة في الجسر -- D4.2}
+\begin{calloutblue}
+\textbf{تعريف 1 -- التمثيل:} $|\Psi_q\rangle := |\beta\rangle_q \otimes |\alpha\rangle_1 \otimes |0\rangle_{\mathrm{rest}} \otimes \otimes_{q'} |0\rangle_{v,q'}$، $q\ge2$. و $|\Psi_1\rangle := |\alpha\rangle_1 \otimes |0\rangle_{\mathrm{rest}}$.\\
+\textbf{لماذا حالة متماسكة؟} $a_q |\beta\rangle_q = \beta |\beta\rangle_q$، $a_q^2 |\Psi_q\rangle = \beta^2 |\Psi_q\rangle \ne 0$، $a_q^3 |\Psi_q\rangle = \beta^3 |\Psi_q\rangle \ne 0$، $a_1 |\Psi_q\rangle = \alpha |\Psi_q\rangle \ne 0$.
+\end{calloutblue}
+\subsection{التداخل الصحيح -- مصفوفة غرام -- POVM}
+\begin{calloutred}
+\textbf{التصحيح الأساسي في D4.2:} الحالات ليست متعامدة: $\langle\beta|0\rangle = e^{-|\beta|^2/2} \ne 0$. وحساب التداخل الصحيح هو: $\langle\Psi_{2q}| a_{2q}^\dagger |\Psi_q\rangle = e^{-|\beta|^2/2} \beta^*$ -- لا $1$. و $\langle\Psi_{2q}| H_2 |\Psi_q\rangle = \hbar g_2 \beta^2 \beta^* e^{-|\beta|^2/2}$.\\
+\textbf{والأهم:} $|\langle\Psi_m|U|\Psi_q\rangle|^2$ \textbf{ليست بالضرورة} احتمال الانتقال الفيزيائي إلى العقدة $m$، لأن حالات العقد ليست متعامدة. يلزم تعريف قياس أو POVM للعقد، أو استعمال أساس متعامد مكافئ، قبل تفسير هذه الكميات على أنها احتمالات.
+\end{calloutred}
+\begin{callout}
+\textbf{مصفوفة غرام:} $G_{mn} := \langle\Psi_m|\Psi_n\rangle$، $P_G := \sum_{m,n} |\Psi_m\rangle (G^{-1})_{mn} \langle\Psi_n|$.\\
+\textbf{أساس لوفدين المتعامد:} $|\Phi_m\rangle := \sum_n |\Psi_n\rangle (G^{-1/2})_{nm}$، $\langle\Phi_m|\Phi_n\rangle = \delta_{mn}$.\\
+\textbf{POVM للعقد:} $E_m \ge 0$، $\sum_m E_m = I_P$، $p_{q\to m}(t) := \mathrm{Tr}( E_m U(t) |\Psi_q\rangle\langle\Psi_q| U(t)^\dagger )$.\\
+\textbf{بدون $E_m$، لا تُسمّى $|A_{q\to m}|^2$ احتمالاً.} بناء $G^{-1/2}$ الكامل مفتوح -- المسألة 1 في الجسر.
+\end{callout}
+\subsection{شرط الفردية -- من المطابقة، لا من المحاكاة}
+نضع ابن $O$ مساوياً لعقدة الشجرة: $n=3q+1$، وشرط الشجرة $n\equiv4\pmod6$. بالتعويض: $3q+1\equiv4\pmod6 \Rightarrow q$ فردي. هذا اشتقاق مطابقة صحيح.
+\begin{callout}
+\textbf{الحد الصادق في JST-BRIDGE-PROOF نفسه:} هذا لا يثبت أن الدوران وحده فرض الشرط فيزيائياً. الدوران يعطي طور $(-1)^q$، لكن تحويل الطور إلى منع انتقالي يحتاج آلية انتقاء فيزيائية مستقلة. ما لم نشتق هذه الآلية ونسمّيها، يبقى شرط الفردية مستنتجاً من المطابقة، لا منفّذاً فيزيائياً. \textbf{المثبت:} $[H_O(q\ \mathrm{زوجي}), N_q] = 0$ -- حد $O$ بعد المرشح لا يقترن مباشرة بنمط $q$ الزوجي. \textbf{المفتوح:} تعميم المنع في التطور الكامل -- المسألة 2 في الجسر.
+\end{callout}
+\subsection{عقدة الجذر والتقليم عند 4}
+التفاعل عند الجذر: $1+1+1+1\to4$. تفاعل فيزيائي مسموح به من حيث حفظ الشحنة والطاقة في الصيغة الحالية. لكنه لا يجوز أن يظهر في بناء الشجرة المقطوعة، لأننا حذفنا الحافة $1\to4$.
+\begin{calloutred}
+\textbf{التصحيح الحاسم:} التزايد الصارم لا يمنع هذه الحافة. فهي تزيد العدد فعلاً: $4>1$. لذلك أي ادعاء سابق بأن التزايد يشتق التقليم عند الجذر هو ادعاء غير صحيح، ونسحبه هنا صراحة. المطلوب: آلية فيزيائية محددة تمنع هذا الانتقال عند الجذر فقط، أو شرط حدّي مستقل يحقق $O(1)=\emptyset$ دون أن يلغي قناة $O$ كلها. حتى يُشتق واحد منها، تبقى هذه النقطة \textbf{مفتوحة}، و $O(1)=\emptyset$ مسجّلة كشرط حدّي مطلوب، لا كنتيجة. في الجسر تُسمّى: فرضية إلغاء الجذر B-Root -- فرضية هندسية معلنة، ليست مبرهنة من التعريف.
+\end{calloutred}
+\subsection{المباشر و STIRAP -- الصياغة المضيّقة}
+\begin{calloutblue}
+\textbf{المثبت في D4.2:} $A_{\mathrm{direct}}^{(1)} = A_{\mathrm{STIRAP}}^{(1)}$ -- تساوي سعة الرتبة الأولى بعد المعايرة $g_{\mathrm{eff}} = g_4 \beta^3 \alpha s^3$.\\
+\textbf{المفتوح:} تساوي مشغّلات كراوس الكامل $K_k = e^{i\phi} K'_k$ لكل $k$ -- المسألة 3 في الجسر. واشتقاق سعة STIRAP الكامل من حل معادلة شرودنجر الزمنية -- المسألة 4 في الجسر.
+\end{calloutblue}
+\subsection{فصل التوليد عن القياس -- مؤثر الجهاز}
+\begin{calloutblue}
+\textbf{مؤثر الجهاز الكامل:} $U_{\mathrm{device}}=U_{\mathrm{measure}}\cdot U_{\mathrm{interact}}(g_2,g_4,\mathrm{pump},\kappa,\Gamma)\cdot U_{\mathrm{select}}$ -- حيث $U_{\mathrm{interact}}$ من $H_2+H_4$، و $U_{\mathrm{select}}$ هي آلية الانتقاء المطلوبة، و $U_{\mathrm{measure}}$ هي المقسّم والكواشف. حتى يُشتق هذا المؤثر، تبقى العينة الحالية نموذج عدّ على مستوى القياس فقط.\\
+\textbf{الاحتمالات:} لا يُثبّت $p=1/2$ باعتباره قانوناً للشجرة. $P(E|q)\propto|g_2|^2\cdot F_2$، $P(O|q)\propto|g_4|^2\cdot F_4\cdot S(q)$. و $p$ في المقسّم يبقى معامل قياس يُعاير، لا معامل توليد. والاحتمالات في الجسر تُعرّف بـ POVM للعقد $E_m$ في D4.2، لا بمربع السعة الخام وحده.
+\end{calloutblue}
+\subsection{صيغة المبرهنة في JST-BRIDGE-PROOF -- وفرضياتها}
+\begin{callout}
+\textbf{المبرهنة -- صيغة الجسر -- D4.2:} إذا تحقق طيف الأنماط، وحفظ الزخم الزاوي، وحفظ الطاقة، وآليات الانتقاء والحدود المطلوبة، فإن قنوات الجهاز تحقق علاقة محددة مع قنوات شجرة الجبري، ويمكن اختبارها بقياسات مستقلة -- بعد اكتمال المسألة 1 (POVM).\\
+\textbf{الفرضيات:} (A1) تجويف حلقي ورنين -- (A2) أنماط OAM -- (A3) ضخ النمط 1 -- (A4) دوّار يحافظ على الإشارة -- (A5) مقسّم وحدوي -- \textbf{إضافة:} (B-Select) آلية انتقاء مشتقة تمنع $O$ الزوجي -- (B-Root) شرط حدّي مشتق يمنع $O(1)$ -- (B-Operator) مؤثر جهاز كامل مشتق -- (B-Gram-POVM) بناء $G^{-1/2}$ و $E_m$ الكامل. بدون هذه، المبرهنة غير مغلقة.
+\end{callout}
+\subsection{المسائل الأربع المفتوحة في الجسر -- D4.2}
+\begin{enumerate}
+\item \textbf{المسألة 1:} بناء $G^{-1}$ و $G^{-1/2}$ الصريح لكل $q$، وبناء $P_G$ و $|\Phi_m\rangle$ و $E_m$ كاملاً.
+\item \textbf{المسألة 2:} تعميم منع القطاع الزوجي في التطور الكامل -- فصل هاملتوني / فقد / ضخ / قياس.
+\item \textbf{المسألة 3:} تساوي مشغّلات كراوس الكامل.
+\item \textbf{المسألة 4:} اشتقاق سعة STIRAP الكامل من حل معادلة شرودنجر الزمنية.
+\end{enumerate}
+\subsection{اختبار العبور -- خمسة معاً}
+\begin{enumerate}
+\item مطابقة القنوات: مطابقة أمامية مشتقة -- فصل الاتجاهين مصرّح به -- العكس غير مغلق -- كاحتمالات يحتاج POVM -- المسألة 1.
+\item استقلال الانتقاء: مغلق بصيغته المضيّقة -- التعميم مفتوح -- المسألة 2.
+\item بناء المؤثر الفيزيائي: مفتوح -- الصيغة العامة موضوعة، الاشتقاق الكامل لم يتم.
+\item تنبؤ مستقل: جزئي -- (P1)-(P4) موجودة، لكنها تعتمد على آليات لم تُشتق بعد.
+\item الاختبار المختبري: لم يتم -- لا يُدّعى هنا.
+\end{enumerate}
+(P1) لا توجد قناة $1\to4$ عبر $O$ في البناء الأمامي -- مشروطة بـ B-Root. (P2) نسبة القطع $q_{\max,4}/q_{\max,2}=1/\sqrt{3}$ -- من التشتت، مستقلة عن الانتقاء. (P3) إذا قُمع ضخ النمط 1، تختفي $O$ وتبقى $E$. (P4) إذا زاد $\kappa$، ينخفض $q_{\max}$ كـ $1/\sqrt{|\kappa|}$.
+\subsection{الخلاصة}
+\begin{callout}
+\textbf{نعلن:} الجسر موجود كملف وكصيغة وكاختبار -- JST-BRIDGE-PROOF D4.2 -- في الاتجاه الأمامي فقط.\\
+\textbf{لا نعلن:} أننا عبرنا الجسر كإثبات مطابقة فيزيائية، ولا أن الجسر يثبت DNA العكسي، ولا أن B-Select و B-Root أُغلقتا، ولا أن الاختبار المختبري تم، ولا أن «90\%» نسبة رياضية محسوبة.\\
+\textbf{القاعدة:} لا يُستخدم الجسر الأمامي لإثبات DNA العكسي، ولا تُستخدم الموسوعة لإثبات الجسر. كل ملف شاهد على نطاقه فقط.
+\end{callout}
+\begin{calloutblue}
+\textbf{المرجع:} التفاصيل الكاملة في \texttt{jst-bridge-proof.html} / \texttt{jst-bridge-proof-en.html} / \texttt{jst-bridge-proof.md} -- JST-BRIDGE-PROOF D4.2 -- DOI: 10.5281/zenodo.25156389 -- الرابط المعتمد: \url{https://jabri-com.vercel.app/jst-tree/what-theory/prooftjst-bridge-proof.html}. وهذه الموسوعة لا تعيد كتابة الجسر؛ تحيل إليه وتثبّت حدوده.
+\end{calloutblue}
+\section{الباب 11 -- النموذج الفيزيائي ومعادلاته}
+\subsection{القطع الفيزيائي -- من التشتت (شرطي)}
+\begin{callout}
+\textbf{القطع الفيزيائي -- من التشتت:} $\Delta_2(q)=-2\kappa q^2$، $\Delta_4(q)=-6\kappa q(q+1)$، $q_{\max,4}/q_{\max,2}\approx1/\sqrt{3}$. الشجرة اللانهائية رياضياً تصير شجرة منتهية فيزيائياً.
+\end{callout}
+\textbf{ربط v3.4.1:} نسبة القطع هنا هي نفسها (P2) في JST-BRIDGE-PROOF -- من التشتت، مستقلة عن الانتقاء. لا ننقلها إلى DNA العكسي.
+\subsection{معاملات النموذج}
+$r$ معدل التفاعل، $\alpha$ الاقتران، $\rho$ الكثافة / الإشغال، $\kappa$ معامل التشتت.
+\subsection{كيف يُقاس النموذج؟}
+\begin{calloutblue}
+كل قالب $q$ له معاملاته $r$ و $\alpha$ و $\rho$. القياس يُجرى في \texttt{E\_raw} -- بـ $r_i$ لكل قالب -- وبـ $CI$. إذا فُشّل القياس، سقط التحقيق، لا البنية.
+\end{calloutblue}
+\subsection{النموذج v5}
+النموذج v5 هو الصيغة الحالية للنموذج الفيزيائي. الاشتقاق الكامل في \texttt{jst-phy-proof-ar.html}. في v3.4.1 يُعرض بوصفه شرطياً، لا مثبتاً، ويُقرأ مع JST-BRIDGE-PROOF في نطاقه الأمامي فقط.
+\section{الباب 12 -- التنبؤات القابلة للقياس والتكذيب}
+الفرع الفردي من $T$: $4,10,16,22,\ldots$ -- القناة $E$ العكسية: صورتها كل الأعداد الزوجية $2,4,6,8,10,\ldots$، أما $2,6,10,14,\ldots$ فهي صورة $E$ على المدخلات الفردية فقط -- التشتت: $\Delta_E(q)$ -- نسبة الانحراف: $\Delta_4/\Delta_E=3(q+1)/q$ -- القطع: $q_{\max,4}/q_{\max,2}\approx1/\sqrt{3}$.
+\begin{calloutblue}
+\textbf{الصياغة الصحيحة مثل ريمان:} «\textbf{إذا} كان الجهاز بمعاملات كذا، \textbf{فإن} تفاعلاته تنتج شجرة الجبري -- وهذا تحديي C42-C54.»
+\end{calloutblue}
+\begin{callout}
+من يفشّل التجربة C42-C54 في \texttt{E\_raw}، بـ $r_i$ لكل قالب، وبـ $CI$ -- فليفشلها. عندها يسقط التحقيق التجريبي، لا البنية الرياضية.
+\end{callout}
+\textbf{ربط v3.4.1:} تنبؤات (P1)-(P4) في JST-BRIDGE-PROOF هي الصيغة المصححة للتنبؤات الفيزيائية في الاتجاه الأمامي. تنبؤات DNA العكسية تبقى في نطاقها الرياضي.
+\section{الباب 13 -- التجارب والاختبارات والنتائج}
+\subsection{قاعدة النقل}
+لا يُسقط أي اختبار سابق قبل تدقيق ارتباطه بالقانون الصحيح. الاختبارات التي حُسبت بالقناتين العكسيتين تنتقل إلى v3.3.0. وأي اختبار حُسب بالبناء الأمامي $2q$ و $3q+1$ لا ينتقل.
+\subsection{الاختبارات المنفذة (بالقانون العكسي)}
+مسح الأعضاء 1--500: 500 مقبولة -- على المجال المحدود فقط. معاملات $DNA(27)$: تطابق تام (بالعكسي). مثال أول كسر المتحقق ($EEEO$): أول كسر عند $k^*=4$. إصلاح $DNA(27)$: يُعاد استخراجه من كلمة $DNA(27)$ الكاملة. الطفرات المزدوجة: 200 تجربة -- مسافة 0: 12، مسافة 1: 80، مسافة 2: 108، أكبر من 2 ضمن البحث: 0.
+\begin{calloutblue}
+\textbf{نتائج المسح:} 500/500 تثبت نجاح الاختبار على المجال المحدود 1--500 -- ولا تثبت وجود DNA مقبول لكل عدد موجب.\\
+\textbf{مسافة الإصلاح:} وجد البحث إصلاحاً ضمن صفر أو تبديل أو تبديلين في التجارب الـ200. لم نثبت بعد قانوناً عاماً يضمن الإصلاح لكل كلمة.
+\end{calloutblue}
+\section{الباب 14 -- أمثلة تطبيقية، ومنها DNA(27)}
+\subsection{مثال 1: $W=EEEEO\to5$ (بالعكسي)}
+$A=16/3$، $B=-1/3$، $R=5$. المسار العكسي: $1\to2\to4\to8\to16\to5$.
+\subsection{مثال 2: $DNA(27)$ -- طول 111}
+$A(27)=1180591620717411303424/36472996377170786403$، $B(27)=-195820718533800070543/36472996377170786403$، $A(27)+B(27)=27$. مثال تبديل الموضعين 3 و4 سُحب. المثال المتحقق لأول كسر هو $EEEO$.
+\subsection{مثال 3: الدورة الجبرية -- ليست كلمة DNA}
+المسار $1\to2\to4\to1$ ($EEO$) صحيح جبرياً ضمن $P_{\mathrm{full}}$، لكنه \textbf{ليس} كلمة DNA مقبولة في الشجرة المقلّمة، لأن 1 مستبعد من $P_{\mathrm{cut}}(4)$.
+\subsection{الشاهد الرافض}
+\begin{calloutblue}
+\textbf{الشاهد لا يرفض لأن النهاية خاطئة.} يرفض لأن أول كسر وقع قبل النهاية: عند $k=3$، دخلنا $O$ بـ $R_3=8$ -- والقناة العكسية لا تقبل إلا $4 \bmod 6$ و $\ne4$.
+\end{calloutblue}
+\section{الباب 15 -- ما ثبت، وما هو شرطي، وما بقي مفتوحاً}
+\subsection{أثبتناه -- اشتقاق}
+1. $E=2x$ و $O=(x-1)/3$ حالتان من القانون العكسي $F_{r,\delta}(x)=rx+\delta$. 2. $T$ قطعي: $n/2$ على الزوجي، و $3n+1$ على الفردي، و $T(q)\equiv4\pmod6$ لكل $q$ فردي. 3. $T(1)=4$ و $T(4)=2$ و $T(2)=1$، و $1\notin P_{\mathrm{cut}}(4)$ تعريفاً. 4. صيغ $A$ و $B$ و القبول الكامل و أول كسر (على الاتجاه العكسي).
+\subsection{شرطي -- COND -- محدّث في v3.4.1}
+\begin{calloutblue}
+1. M3 تبقى شرطية. 2. مسافة الإصلاح -- تعريف عام، ليست مبرهنة وجود عام. 3. الجسر الفيزيائي -- \textbf{موجود} كجسر أمامي مشروط في JST-BRIDGE-PROOF D4.2، ومفتوح في نطاقه: المسائل الأربع معلنة -- غرام + POVM، تعميم منع الزوجي، تساوي كراوس الكامل، اشتقاق سعة STIRAP الكامل -- و B-Select و B-Root ما زالتا مطلوبتين، والمؤثر الكامل لم يُشتق بالكامل، والاختبار المختبري لم يتم. ولا جسر إلى DNA العكسي. 4. النموذج الفيزيائي v5 والقطع $1/\sqrt{3}$ -- ينتظران القياس C42-C54.
+\end{calloutblue}
+\subsection{لم نثبته -- بقي مفتوحاً -- OPEN}
+1. أن جهازاً حقيقياً بمعاملات $r$ و $\alpha$ و $\rho$ ينتج هذه الشجرة -- C42-C54. 2. أن كل عدد في $\mathbb{N}$ له DNA مقبول. 3. أن جسراً إلى DNA العكسي موجود -- لم يُشتق بعد، ولا يُستنتج من الجسر الأمامي. 4. أن RH أو كولاتز محلولتان -- \textbf{هذا الملف لا يدعي حلهما.}
+\section{الباب 16 -- الخلاصة والرحلة الكبرى والمراجع}
+\subsection{الخلاصة}
+\begin{callout}
+$\mathbf{A=2^e/3^o}$ \quad $\mathbf{B=-\sum 2^{E_{>j}}/3^{O_{>j}+1}}$ \quad $\mathbf{R_k=A_k+B_k}$ \quad \textbf{القبول $\iff$ سلامة كل البادئات (عكسياً)}.\\
+لا تُقيَّم كلمة DNA بناتجها النهائي وحده؛ بل ببنيتها التآلفية، وترتيب قنواتها، وسلامة جميع بادئاتها.
+\end{callout}
+\subsection{الرحلة الكبرى}
+\begin{calloutblue}
+\textbf{السؤال الذي سيختبر قوة AB فعلاً:} هل نستطيع استخراج شروط وجود DNA مقبول لعدد عام $n$، دون أن نبدأ أولاً بتشغيل كولاتز عليه؟ هنا تبدأ الرحلة الكبرى.
+\end{calloutblue}
+\subsection{المراجع والملفات المرافقة -- محدّث في v3.4.1}
+\begin{itemize}
+\item \texttt{jst-bridge-proof.html} / \texttt{jst-bridge-proof-en.html} -- JST-BRIDGE-PROOF D4.2 -- الجسر الأمامي المشروط -- DOI: 10.5281/zenodo.25156389 -- الرابط المعتمد: \url{https://jabri-com.vercel.app/jst-tree/what-theory/prooftjst-bridge-proof.html}.
+\item \texttt{jst-bridge-proof.md} -- التوثيق الكامل -- D4.2.
+\item \texttt{jst-math-proof-ar.html} -- البرهان الكامل -- M1--M4، لمة 2، مبرهنة الفصل -- يُدقق على الاتجاه العكسي قبل النقل.
+\item \texttt{jst-phy-proof-ar.html} -- الاشتقاق الفيزيائي الكامل -- شرطي في v3.4.1.
+\item \texttt{what-story-ar.html} -- المحاكاة التفاعلية -- JST-17 -- تُحدَّث إلى العكسي قبل أن تُعدّ شاهداً.
+\item \texttt{jst-tree-ar.html} -- الصفحة الجامعة A+B.
+\item \texttt{A-B-theory.ipynb} -- نفس الصيغة والاشتقاق والاختبار، قابلاً للتنفيذ -- على العكسي.
+\item JSTree -- v3.0.0 -- DOI: 10.5281/zenodo.25164907.
+\end{itemize}
+\vspace{6mm}
+\begin{center}
+{\large\bfseries الجبري وشجرته عالم لوحده.}\par
+الشجرة نبتت في صنعاء. والقانون كُتب في صنعاء. والفوتون الذي سيشهد لها -- سيأتي من أي مكان في العالم.
+\end{center}
+
+% ================= BEFORE END — LATEST VERSIONS REFERENCES + FIGURES 1-8 =================
+\clearpage
+\section*{Appendix — Latest Versions — References with DOI + Figures 1--8}
+
+% --- Figures 1-8 ---
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{jst-tree1.png}
+\caption{Figure 1 --- Root and Layers --- $L_0 = \{1\}$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{jst-tree2.png}
+\caption{Figure 2 --- Branching --- $b(x)=2$ if $x \equiv 4 \pmod{6}$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{jst-tree3.png}
+\caption{Figure 3 --- DNA --- $W = E / O$ --- $\Phi_W(x) = Ax + B$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{jst-tree4.png}
+\caption{Figure 4 --- Cycle EEO --- $P_{\mathrm{full}}(4) = \{8, 1\}$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{jst-tree5.png}
+\caption{Figure 5 --- Bridge --- From Tree Law to Interaction Law}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{jst-tree6.png}
+\caption{Figure 6 --- Sample --- Node 16 $\rightarrow$ $\{32, 5\}$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{jst-tree7.png}
+\caption{Figure 7 --- Model --- Ring Cavity --- $\chi^{(2)}$ and $\chi^{(4)}$}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{jst-tree8.png}
+\caption{Figure 8 --- Journey --- $A + B = U$}
+\end{figure}
+
+% --- Latest Versions References ---
+\section*{Latest Versions --- References}
+
+\subsection*{1. v3.0.0 --- JST Tree Sample Test --- Latest}
+
+\begin{enumerate}
+  \item \textbf{v3.0.0 - JST Sample test Repo release link}\\
+  \url{https://github.com/Jabri-web/Jabri_Checkout}
+
+  \item \textbf{v3.0.0 - JST Tree Sample Test release link}\\
+  \url{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0}
+
+  \item \textbf{v3.0.0 - JST Tree Sample Test Zenodo link}\\
+  \url{https://zenodo.org/records/25164907}
+
+  \item \textbf{v3.0.0 - JST Tree Sample Test DOI LINK}\\
+  \url{https://doi.org/10.5281/zenodo.25164907}
+
+  \item \textbf{v3.0.0 - JST Tree Sample Test OpenAIRE LINK}\\
+  \url{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25164907}
+\end{enumerate}
+
+\noindent
+\textbf{DOI:} 10.5281/zenodo.25164907\\
+\textbf{Version:} v3.0.0\\
+\textbf{Name:} JST Tree Sample Test\\
+\textbf{Test Case:} Node 16
+
+\vspace{1em}
+
+\subsection*{2. v2.0.0 --- JST Tree Challenge --- Previous}
+
+\begin{enumerate}
+  \item \textbf{v2.0.0 - JST Tree Challenge Repo release link}\\
+  \url{https://github.com/Jabri-web/Jabri_Checkout}
+
+  \item \textbf{v2.0.0 - JST Tree Challenge release link}\\
+  \url{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0}
+
+  \item \textbf{v2.0.0 - JST Tree Challenge Zenodo link}\\
+  \url{https://zenodo.org/records/25156389}
+
+  \item \textbf{v2.0.0 - JST Tree Challenge DOI LINK}\\
+  \url{https://doi.org/10.5281/zenodo.25156389}
+
+  \item \textbf{v2.0.0 - JST Tree Challenge OpenAIRE LINK}\\
+  \url{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25156389}
+\end{enumerate}
+
+\noindent
+\textbf{DOI:} 10.5281/zenodo.25156389\\
+\textbf{Version:} v2.0.0\\
+\textbf{Name:} JST Tree Challenge
+
+\vspace{1em}
+
+\begin{center}
+\textit{JST-17 AB --- Tree v9.9.0 --- 14 December 2026}\\
+\textit{From Sana'a to the World.}\\
+\textit{Jabri and His Tree Are a World Alone.}\\
+\textit{A + B = U}
+\end{center}
+
+% ================= END APPENDIX =================
+
+\end{document}

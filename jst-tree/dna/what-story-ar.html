@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة شجرة الجبري AB — JST-17 AB · Tree v9.9.1</title>
+<link rel="canonical" href="https://jabri-com.vercel.app/jst-tree/what-story/what-story-ar.html">
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial,sans-serif;background:#fffdf8;margin:0;padding:12px;line-height:1.9;color:#141210}
+h1{font-size:24px;text-align:center;margin:6px 0}
+h2{font-size:20px;border-bottom:2px solid #a67c1a;padding-bottom:6px;margin-top:34px}
+h3{font-size:16px;margin-top:20px;color:#3a2f1a}
+.sub{text-align:center;font-size:13px;color:#666}
+.callout{border:1px solid #e8ddd0;border-right:5px solid #a67c1a;background:#faf3e8;padding:14px 16px;border-radius:8px;margin:14px 0}
+.hero{background:linear-gradient(135deg,#141210,#3a2f1a);color:#fff;border-radius:16px;padding:24px;text-align:center}
+.hero .big{font-size:22px;font-weight:800}
+.finale{background:linear-gradient(135deg,#faf3e8,#fff);border:2px solid #a67c1a;border-radius:16px;padding:24px;text-align:center}
+.finale .big{font-size:20px;font-weight:800}
+.ab-nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 18px;font-size:13px}
+.ab-nav a{padding:7px 12px;border-radius:18px;background:#141210;color:#fff;text-decoration:none;border:1px solid #333}
+.ab-nav a.b{background:#2a9d8f}
+.ab-nav a.ab{background:#b58900}
+.controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0;align-items:center}
+select,input,button{padding:8px 12px;border-radius:6px;font-size:14px;border:1px solid #ccc;background:#fff}
+button{border:none;background:#333;color:#fff;cursor:pointer}
+button.green{background:#2a9d8f}
+button.amber{background:#b58900}
+button.purple{background:#6a1b9a}
+button.grey{background:#555}
+#tree-container{position:relative;width:100%;max-width:1200px;background:#fff;border:1px solid #ddd;border-radius:8px;overflow:scroll;margin:0 auto;height:520px}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.edge{stroke:#b0b0b0;stroke-width:1.2;fill:none}
+.edge.onpath{stroke:#b58900;stroke-width:2.2}
+.edge.cycle{stroke:#c62828;stroke-width:2;stroke-dasharray:6 4;fill:none}
+.node{position:absolute;width:26px;height:26px;margin-left:-13px;margin-top:-13px;border-radius:50%;background:#fff;border:1.5px solid #888;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;cursor:default}
+.node.branch{border-color:#2a9d8f;border-width:2px}
+.node.onpath{background:#ffe066;border-color:#b58900}
+.node.current{background:#2a9d8f;color:#fff}
+.audit-box{max-width:1200px;margin:14px auto 0;background:#eef7ee;border:1px solid #8fc48f;border-radius:8px;padding:12px;font-size:12px}
+.pathbox{max-width:1200px;margin:12px auto 0;background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px;font-size:13px;direction:ltr;text-align:left;font-family:monospace;word-break:break-all;max-height:200px;overflow:auto}
+.status{max-width:1200px;margin:10px auto 0;text-align:center;font-size:13px;color:#555}
+pre{background:#111;color:#f5f5f5;padding:14px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;font-size:14px}
+footer{max-width:1200px;margin:24px auto;text-align:center;color:#666;font-size:13px;border-top:1px solid #ddd;padding-top:14px}
+details{max-width:1200px;margin:10px auto;background:#f7f7f7;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:12px}
+details summary{cursor:pointer;font-weight:700;color:#333}
+.edge-log{font-family:monospace;direction:ltr;text-align:left;font-size:11px;max-height:180px;overflow:auto;background:#fff;padding:8px;border-radius:6px;margin-top:6px}
+.dna-log{font-family:monospace;direction:ltr;text-align:left;font-size:11.5px;background:#fff;padding:8px;border-radius:6px;margin-top:6px;max-height:340px;overflow:auto}
+.dna-log div{padding:2px 4px;border-bottom:1px dotted #eee}
+.dna-log .fail{background:#ffe6e6;color:#a00;font-weight:700}
+.tag{display:inline-block;padding:1px 7px;border-radius:8px;font-size:10px;font-weight:700;color:#fff;margin-inline-start:4px}
+.tag.ok{background:#2a9d8f}.tag.no{background:#c62828}.tag.warn{background:#b58900}
+.result-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.result-table th,.result-table td{border:1px solid #ccc;padding:5px;text-align:center}
+.result-table th{background:#e0e0e0}
+.result-table .pass{color:#2a9d8f;font-weight:800}
+.result-table .fail{color:#c62828;font-weight:800}
+.warning-box{background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px}
+.proof-links{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1200px;margin:18px auto}
+@media (max-width:640px){.proof-links{grid-template-columns:1fr}}
+.proof-card{display:block;text-decoration:none;color:inherit;background:linear-gradient(135deg,#faf3e8,#fff);border:2px solid #a67c1a;border-radius:14px;padding:20px;text-align:center;transition:transform .15s, box-shadow .15s}
+.proof-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(166,124,26,.25)}
+.proof-card.phys{border-color:#1565c0;background:linear-gradient(135deg,#e3f2fd,#fff)}
+.proof-card.phys:hover{box-shadow:0 6px 20px rgba(21,101,192,.25)}
+.proof-card .icon{font-size:36px;margin-bottom:8px}
+.proof-card .title{font-size:18px;font-weight:800;color:#141210;margin-bottom:6px}
+.proof-card .sub{font-size:13px;color:#555;line-height:1.6}
+.proof-card .file{display:inline-block;margin-top:10px;padding:4px 12px;background:#141210;color:#fff;border-radius:16px;font-size:11px;font-family:monospace;direction:ltr}
+.proof-card.phys .file{background:#1565c0}
+</style>
+</head>
+<body>
+
+<nav class="ab-nav">
+  <a href="/jst-tree/jst-tree990/">A — المسار الرياضي (V940–V990)</a>
+  <a class="b" href="/jst-tree/what-story/what-story-ar.html">B — القصة</a>
+  <a class="b" href="/jst-tree/what-theory/what-theory-ar.html">B — النظرية</a>
+  <a class="ab" href="/jst-tree/jst-tree-ar.html">A+B — الجامعة</a>
+</nav>
+
+<header>
+  <div class="sub">
+    الاثنين — 14 ديسمبر 2026م — JST — Jabri Structural Theory — <b>JST-17 AB · Tree v9.9.1</b><br>
+    Eng. Abdulla Al-Jabri — Independent Researcher — Sana'a
+  </div>
+  <h1>رحلة شجرة الجبري AB<br><span style="font-size:16px">JST-17 AB · Tree v9.9.1 — كل الحكاية في ملف واحد</span></h1>
+  <div class="hero">
+    <p class="big">اختبارات مرجعية قابلة للتشغيل 🌹</p>
+    <p>لا غش. لا أوهام. الشجرة مبنية على أسس صارمة — والحساب هو الحكم.</p>
+    <p>صعوداً وهبوطاً — من الجذر إلى التاج، ومن التاج إلى الجذر.</p>
+    <p style="font-size:13px;opacity:0.85;margin-top:10px">تُشغَّل الاختبارات التسعة تلقائياً عند التحميل، وتُعرض نتائجها في §8.</p>
+  </div>
+  <div class="callout">
+    <b>القاعدة:</b> الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.<br>
+    <b>روح «خط الستين»:</b> صياغة عامة، اشتقاق واضح، ثم نتائج الاختبار — دون خلط البرهان بالقياس العددي.
+  </div>
+</header>
+
+<main style="max-width:1200px;margin:auto">
+
+<h2>1. رحلة AB — التعريف</h2>
+<p>كلمة DNA: W = w<sub>1</sub>…w<sub>L</sub>، w<sub>i</sub> ∈ {E,O}، تُقرأ من الجذر إلى العضو:</p>
+<pre>E(x) = 2x
+O(x) = (x-1)/3</pre>
+<p>قناة O مقبولة فقط إذا كان x ∈ Z<sub>&gt;0</sub> و x ≡ 4 (mod 6).</p>
+<div class="callout"><b>Φ<sub>W</sub>(x) = A(W)·x + B(W)</b></div>
+
+<h2>2. A — معامل النمو</h2>
+<div class="callout"><b>A(W) = 2<sup>e</sup> / 3<sup>o</sup></b> — يعتمد على عدد القنوات، لا على ترتيبها.</div>
+
+<h2>3. B — معامل الترتيب</h2>
+<div class="callout">
+  <b>B(W) = - Σ<sub>j: w<sub>j</sub>=O</sub> 2<sup>E<sub>&gt;j</sub></sup> / 3<sup>O<sub>&gt;j</sub>+1</sup></b><br>
+  <b>R(W) = A(W) + B(W)</b>
+</div>
+<div class="callout">
+  <b>ضبط دقيق:</b> <b>A, B ∈ ℚ</b> — معاملان نسبيان، وليسا بالضرورة عددين صحيحين. قيمة R = A + B تكون عدداً صحيحاً موجباً عندما تكون الكلمة مقبولة وتبدأ من الجذر 1. مثال EEEEO → A=16/3، B=−1/3، A+B=5.
+</div>
+
+<h2>4. القبول الكامل — البادئات</h2>
+<div class="callout">
+  <b>الشرط:</b> إذا كان الرمز w<sub>j</sub> = O، فالشرط: <b>R<sub>j-1</sub> ≡ 4 (mod 6)</b>.<br>
+  <b>W مقبولة ⟺ R<sub>k</sub> ∈ Z<sub>&gt;0</sub> ∀k، و R<sub>j-1</sub> ≡ 4 (mod 6) لكل j حيث w<sub>j</sub>=O</b><br>
+  <b>الأبجدية:</b> {E, O} حصراً. أي رمز آخر يُرفض قبل الفحص.
+</div>
+
+<h2>5. أول كسر</h2>
+<div class="callout"><b>k* = min { k : شرط القبول يفشل عند البادئة W<sub>k</sub> }</b></div>
+
+<h2>6. مسافة الإصلاح</h2>
+<div class="callout"><b>d<sub>repair</sub>(W) = min<sub>V ∈ A(W)</sub> d<sub>adj</sub>(W, V)</b></div>
+<div class="callout">
+  <b>تعريف صريح للعناصر:</b><br>
+  • <b>A(W)</b>: مجموعة الكلمات المقبولة (التي تجتاز شرط §4) بنفس طول W.<br>
+  • <b>d<sub>adj</sub></b>: مسافة هامينغ على الرموز — عدد المواضع التي تختلف فيها الكلمتان.<br>
+  • <b>نطاق البحث التجريبي:</b> 200 كلمة، أطوال من 1 إلى 8، على الأعداد من 1 إلى 500.<br>
+  • <b>النتيجة التجريبية:</b> إصلاح ضمن 0 (12 حالة)، 1 (80 حالة)، 2 (108 حالات).<br>
+  • <b>ما لم يُثبت:</b> لا يوجد قانون عام يضمن أن d<sub>repair</sub>(W) ≤ 2 لكل كلمة. الأرقام أعلاه وصفية لنطاق التجربة فقط.
+</div>
+
+<h2>7. البراهين — الاثبات الرياضي والاشتقاق الفيزيائي</h2>
+<div class="callout">
+  <b>لماذا زرّان وليس جدولاً؟</b> جدول الحالة يختزل البرهان في كلمة واحدة — وهذا اختزال غير أمين. البرهان يحتاج مساحة، واشتقاقاً، وإحالات. لذلك نفتح البابين مباشرة إلى الملفَّين الكاملَين:
+</div>
+
+<div class="proof-links">
+  <a class="proof-card" href="jst-math-proof-ar.html">
+    <div class="icon">📐</div>
+    <div class="title">الاثبات الرياضي</div>
+    <div class="sub">
+      M1 — توصيف السوابق<br>
+      M2 — حد التفرع |L<sub>d</sub>| ≤ 2<sup>d</sup><br>
+      M3 — رتابة (شرطي، مع الخطوة الناقصة معلنة)<br>
+      M4 — h(v)=d على L<sub>d</sub><br>
+      Lemma 2 — التكافؤ الأمامي والعكسي<br>
+      مبرهنة الفصل — تكافؤ، لا تثبت أي طرف
+    </div>
+    <span class="file">jst-math-proof-ar.html</span>
+  </a>
+  <a class="proof-card phys" href="jst-phy-proof-ar.html">
+    <div class="icon">⚛️</div>
+    <div class="title">الاشتقاق الفيزيائي</div>
+    <div class="sub">
+      النموذج الفيزيائي v5<br>
+      قابل للاختبار، بلا قياسات<br>
+      ليس دليلاً تجريبياً<br>
+      ولا برهاناً على كولاتز<br>
+      يربط بنية AB بالنموذج الفيزيائي
+    </div>
+    <span class="file">jst-phy-proof-ar.html</span>
+  </a>
+</div>
+
+<div class="warning-box">
+  <b>⚠️ تنبيه أساسي:</b> نجاح الاختبارات على 27 أو 84 أو 160 أو 500 <b>لا يعني</b> اكتمال الشجرة (⋃L_d = ℕ⁺). اكتمال الشجرة حدسية مفتوحة. الاختبارات تفحص <b>الاتساق الداخلي</b> لنظرية AB على حالات محددة، لا تثبت الحدسية العامة.
+</div>
+
+<h2>8. الشجرة — صعوداً وهبوطاً (تفاعلي)</h2>
+
+<div class="controls">
+  <label><b>عدد المستويات D:</b></label>
+  <select id="depthMax"><option value="6">6</option><option value="8" selected>8</option><option value="10">10</option><option value="12">12</option></select>
+  <button id="btn-gen" class="green">توليد المستويات</button>
+  <label><b>n للمسار:</b></label>
+  <input id="nPath" type="text" value="27" style="width:120px">
+  <button id="btn-path">مسار</button>
+  <button id="btn-down" class="amber">هبوط ↓</button>
+  <button id="btn-up" class="amber">صعود ↑</button>
+</div>
+
+<div class="controls">
+  <label><b>الاختبارات المرجعية:</b></label>
+  <select id="testSelect">
+    <option value="27">1 — العضو 27 (DNA بطول 111)</option>
+    <option value="5">2 — العضو 5 (EEEEO)</option>
+    <option value="cycle">3 — الدورة (EEO)</option>
+    <option value="84">4 — العضو 84</option>
+    <option value="160">5 — العضو 160</option>
+    <option value="21">6 — العضو 21</option>
+    <option value="badword">7 — كلمة DNA غير مقبولة</option>
+    <option value="firstbreak">8 — أول كسر</option>
+    <option value="abmatch">9 — مطابقة A+B مع الحساب المباشر</option>
+  </select>
+  <button id="btn-run-test" class="purple">تشغيل الاختبار</button>
+  <button id="btn-run-all" class="grey">تشغيل كل الاختبارات</button>
+</div>
+
+<div class="callout">
+  <b>تنبيه العمق:</b> الرسم المحدود افتراضياً D=8. مسار 27 طوله 111 — المسار شهادة حسابية، والرسم المحدود لا يحتويه كاملاً. «لم يظهر ضمن العمق المحدد» ≠ «لم يوجد في الشجرة».<br><br>
+  <b>الحواف الدورية:</b> الدورة P<sub>full</sub>(4)={8,1} تُعرض كحافة منحنية حمراء متقطعة — لا تُحذف بواسطة <code>seen</code>، بل تُفصل وظيفياً.
+</div>
+
+<div class="audit-box" id="cert-box">
+  <b>الشهادات الأربعة للرحلة:</b>
+  <div id="cert-content">… اختر n ثم اضغط «مسار» أو «هبوط» أو «صعود» أو شغّل اختباراً مرجعياً.</div>
+</div>
+
+<p class="status" id="status">…</p>
+
+<div id="tree-container" dir="ltr"><svg id="tree-svg"></svg><div id="tree-nodes"></div></div>
+
+<div class="pathbox" id="pathbox">…</div>
+
+<details id="edgeLogBox">
+  <summary>سجل الحواف العكسية (edgeLog) — قابل للطي</summary>
+  <div class="edge-log" id="edgeLogContent">…</div>
+</details>
+
+<details id="dnaLogBox">
+  <summary>سجل DNA التآلفي الكامل (بادئة بادئة)</summary>
+  <div class="dna-log" id="dnaLogContent">…</div>
+</details>
+
+<h2>9. روح النظرية — والرحلة الكبرى</h2>
+<div class="callout">
+  <b>روح النظرية:</b><br>
+  رحلة الشجرة ليست مجرد الوصول إلى التاج؛ بل أن يكون لكل خطوة في الرحلة أصل صحيح، ولكل قناة شرط مستوفى، ولكل مسار سجل يمكن إعادة بنائه.<br><br>
+  <b>إذا وصل المسار إلى الجذر، أمكن إعادة بناء رحلته والتحقق من قنواتها.</b>
+</div>
+<div class="callout">
+  <b>السؤال البحثي المفتوح:</b><br>
+  هل نستطيع استخراج شروط وجود DNA مقبول لعدد عام n، دون أن نبدأ أولاً بتشغيل كولاتز عليه؟<br>
+  هذا هو السؤال الذي سيختبر قوة AB فعلاً — الانتقال من «إعادة بناء مسار معروف والتحقق منه» إلى «اشتقاق شروط وجود المسار نفسه».<br>
+  هنا تبدأ الرحلة الكبرى. 😂🌹
+</div>
+
+<div class="finale">
+  <p class="big">اذهب من جذر شجرة الجبري إلى تاجها…<br>ستعود حتماً لجذرها، أو تتبعثر في الفضاء!</p>
+  <p>AB معنا في فهم الشجرة وفحص مساراتها — ولن تسمح لنا بالغش في الطريق.</p>
+  <p>🌹 من صنعاء إلى العالم — #فلسطين_عربية</p>
+</div>
+
+</main>
+
+<footer>
+<b>Eng. Abdulla Mohammed Nasser Al-Jabri</b> — Independent Researcher<br>
+Sana'a - Republic of Yemen — ORCID: 0009-0003-3319-3822 — jabri62018@gmail.com — jabri-com.vercel.app<br>
+رحلة شجرة الجبري AB — JST-17 AB · Tree v9.9.1 — 14 December 2026 (Monday) — من صنعاء إلى العالم
+</footer>
+
+<script>
+(function(){"use strict";
+
+/* ═══════════ المحرك 0: T — الهبوط ═══════════ */
+function T_big(n){return n%2n===0n?n/2n:3n*n+1n}
+const STEP_LIMIT=100000;
+function crownToRoot(nStr){
+  let nBig;try{nBig=BigInt(nStr)}catch(e){return{status:"INVALID",path:[],steps:0}}
+  if(nBig<1n)return{status:"INVALID",path:[],steps:0};
+  const path=[nBig];let y=nBig,steps=0;
+  while(y!==1n&&steps<STEP_LIMIT){y=T_big(y);path.push(y);steps++}
+  if(y!==1n)return{status:"UNRESOLVED WITHIN LIMIT",path,steps};
+  return{status:"RESOLVED",path,steps};
+}
+
+/* ═══════════ المحرك 1: P_full ═══════════ */
+/* ✅ إصلاح 1: السابق الزوجي هو 2n وليس 2 */
+function preimages_big(n){
+  const r=[2n*n];
+  if((n-1n)%3n===0n){
+    const m=(n-1n)/3n;
+    if(m>0n&&m%2n===1n)r.push(m);
+  }
+  return r;
+}
+
+/* ═══════════ المحرك 2: AB — مع إصلاح الأبجدية ═══════════ */
+function bgcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t}return a||1n}
+function frac(n,d){if(d<0n){n=-n;d=-d}const g=bgcd(n,d);return{n:n/g,d:d/g}}
+function fadd(a,b){return frac(a.n*b.d+b.n*a.d,a.d*b.d)}
+function fstr(f){return f.d===1n?String(f.n):`${f.n}/${f.d}`}
+
+function abAudit(w){
+  if(w.some(s => s !== 'E' && s !== 'O')){
+    return {
+      ok:false,
+      unknown:true,
+      reason:'رمز خارج الأبجدية {E,O}',
+      rows:[], A:null, B:null
+    };
+  }
+  let A=frac(1n,1n),B=frac(0n,1n),Rdirect=1n;const rows=[];let ok=true,reason='كل البادئات صحيحة',firstBreak=null;
+  rows.push({k:0,R:String(Rdirect),A:'1',B:'0',Raff:'1',match:true,note:'البداية'});
+  for(let k=0;k<w.length;k++){
+    const s=w[k];
+    if(s==='O'&&Rdirect%6n!==4n){
+      ok=false;reason=`قبل O في الموضع j=${k+1}: R_${k}=${Rdirect} ≢ 4 mod 6`;firstBreak=k;
+      rows.push({k:k+1,R:String(Rdirect),A:fstr(A),B:fstr(B),Raff:fstr(fadd(A,B)),match:false,note:'FAIL: O قبل شرط mod 6'});
+      break;
+    }
+    if(s==='E'){A=frac(2n*A.n,A.d);B=frac(2n*B.n,B.d);Rdirect=2n*Rdirect}
+    else{A=frac(A.n,3n*A.d);B=frac(B.n-B.d,3n*B.d);Rdirect=(Rdirect-1n)/3n}
+    if(Rdirect<=0n){
+      ok=false;reason=`R_${k+1}=${Rdirect} ليس موجباً`;firstBreak=k;
+      rows.push({k:k+1,R:String(Rdirect),A:fstr(A),B:fstr(B),Raff:fstr(fadd(A,B)),match:false,note:'FAIL: R ليس موجباً'});
+      break;
+    }
+    const R_aff=fadd(A,B);const match=(R_aff.d===1n&&R_aff.n===Rdirect);
+    rows.push({k:k+1,R:String(Rdirect),A:fstr(A),B:fstr(B),Raff:fstr(R_aff),match,note:match?'':'FAIL: عدم تطابق A+B'});
+    if(!match){ok=false;reason=`عند k=${k+1}: R_direct=${Rdirect} ≠ A+B=${fstr(R_aff)}`;firstBreak=k;break}
+  }
+  return{ok,firstBreak,reason,rows,A,B,Rdirect,cumA:A,cumB:B};
+}
+
+function dnaWordFromUpPath(up){
+  const w=[];
+  for(let i=0;i<up.length-1;i++){
+    const a=up[i],b=up[i+1];
+    if(b===2n*a)w.push('E');
+    else if((a-1n)%3n===0n&&b===(a-1n)/3n)w.push('O');
+    else w.push('?');
+  }
+  return w;
+}
+
+/* ═══════════ المحرك 3: Audit ═══════════ */
+function verifyReversePath(downPath){
+  const up=[...downPath].reverse();
+  let ok=true;const rows=[];
+  for(let i=0;i<up.length-1;i++){
+    const a=up[i],b=up[i+1];
+    const pf=preimages_big(a).map(String);
+    const inP=pf.includes(String(b));
+    rows.push({from:String(a),to:String(b),pf,ok:inP});
+    if(!inP)ok=false;
+  }
+  return{ok,up,rows};
+}
+
+const MAX_TREE_DEPTH=30;
+const NODE_LIMIT=200000;
+function treeEngineUpLimited(target,maxDepth){
+  const parent=new Map([['1',null]]);const depth=new Map([['1',0]]);
+  const seen=new Set(['1']);const edgeLog=[];let frontier=[1n];
+  let nodeCount=1;
+  for(let d=0;d<maxDepth;d++){
+    const nxt=[];
+    for(const u of frontier){
+      for(const v of preimages_big(u)){
+        const vKey=String(v);
+        edgeLog.push(`${v} ∈ P_full(${u})`);
+        if(!seen.has(vKey)){
+          if(nodeCount >= NODE_LIMIT){
+            return{status:'NODE_LIMIT_REACHED',found:false,path:null,depth:null,edgeLog,seenCount:seen.size,nodeCount};
+          }
+          seen.add(vKey);parent.set(vKey,String(u));depth.set(vKey,d+1);nxt.push(v);
+          nodeCount++;
+        }
+        else if(u===4n&&v===1n){
+          edgeLog.push(`🔁 دورة: 1 ∈ P_full(4) — موجود مسبقاً`);
+        }
+      }
+    }
+    frontier=nxt;
+    if(seen.has(String(target)))break;
+  }
+  if(!seen.has(String(target)))return{status:'NOT_FOUND_WITHIN_DEPTH',found:false,path:null,depth:null,edgeLog,seenCount:seen.size,nodeCount};
+  const path=[];let cur=String(target);
+  while(cur!==null){path.push(BigInt(cur));cur=parent.get(cur)}
+  path.reverse();
+  return{status:'FOUND',found:true,path,depth:depth.get(String(target)),edgeLog,seenCount:seen.size,nodeCount};
+}
+
+function* infiniteInverseTree(){
+  const seen=new Set(['1']);let frontier=[1n],depth=0,total=1;
+  while(true){
+    yield{depth,frontier:[...frontier],total};
+    const nxt=[];
+    for(const u of frontier)for(const v of preimages_big(u)){
+      const vKey=String(v);
+      if(!seen.has(vKey)){seen.add(vKey);nxt.push(v)}
+    }
+    frontier=nxt;total+=nxt.length;depth++;
+  }
+}
+
+function buildLimited(D){
+  const map=new Map(),levels=[],gen=infiniteInverseTree();
+  const cycleEdges=[];
+  let cycleAdded=false;
+  for(let d=0;d<=D;d++){
+    const{depth,frontier,total}=gen.next().value;
+    levels.push({depth,nodes:[...frontier],total});
+    for(const v of frontier){
+      const key=String(v);
+      if(!map.has(key))map.set(key,{val:v,children:[],depth});
+    }
+    /* ✅ إصلاح 2: منع ربط الجذر 1 كطفل لأبيه (الدورة 1→4→1) */
+    if(d>0)for(const v of frontier){
+      if(v===1n)continue;
+      const p=T_big(v);
+      if(map.has(String(p))){map.get(String(p)).children.push(v);}
+    }
+    if(map.has('4') && !cycleAdded){cycleEdges.push({from:4n,to:1n});cycleAdded=true;}
+  }
+  return{map,levels,cycleEdges};
+}
+
+const container=document.getElementById('tree-container');
+const svg=document.getElementById('tree-svg');
+const box=document.getElementById('tree-nodes');
+let tree=null,D=8,pathSet=new Set(),currentNode=null,animTimer=null;
+let cycleEdges=[];
+
+function stopAnim(){if(animTimer){clearInterval(animTimer);animTimer=null}}
+function render(){
+  if(!tree)return;
+  const nodes=[...tree.values()];
+  const maxDepth=Math.max(...nodes.map(n=>n.depth));
+  const H=Math.max(600,maxDepth*40+120);
+  container.style.height=Math.min(H,1200)+'px';
+  const W=container.clientWidth||900;const PADX=20,PADY=30;
+  const leaves=nodes.filter(n=>n.children.length===0).sort((a,b)=>a.val<b.val?-1:a.val>b.val?1:0);
+  const li=new Map(leaves.map((n,i)=>[String(n.val),i]));
+  const xm=new Map();
+  (function ax(v){
+    const key=String(v);const n=tree.get(key);if(!n)return 0;
+    if(!n.children.length){xm.set(key,li.get(key)??0);return li.get(key)??0}
+    const xs=n.children.map(ax);
+    const m=(Math.min(...xs)+Math.max(...xs))/2;
+    xm.set(key,m);return m;
+  })(1n);
+  const pos=new Map();
+  for(const n of nodes){
+    const key=String(n.val);
+    const px=leaves.length<=1?W/2:PADX+(xm.get(key)/(leaves.length-1))*(W-2*PADX);
+    const py=H-PADY-(n.depth/Math.max(1,maxDepth))*(H-2*PADY);
+    pos.set(key,{x:px,y:py});
+  }
+  svg.innerHTML='';box.innerHTML='';
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  for(const n of nodes)for(const c of n.children){
+    const a=pos.get(String(n.val)),b=pos.get(String(c));if(!a||!b)continue;
+    const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);
+    l.setAttribute('x2',b.x);l.setAttribute('y2',b.y);
+    const onPath=pathSet.has(String(n.val))&&pathSet.has(String(c));
+    l.setAttribute('class','edge'+(onPath?' onpath':''));
+    svg.appendChild(l);
+  }
+  for(const ce of cycleEdges){
+    const a=pos.get(String(ce.from)),b=pos.get(String(ce.to));if(!a||!b)continue;
+    const mx=(a.x+b.x)/2,my=(a.y+b.y)/2-40;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d',`M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`);
+    p.setAttribute('class','edge cycle');
+    svg.appendChild(p);
+    const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x',mx);t.setAttribute('y',my-4);
+    t.setAttribute('fill','#c62828');t.setAttribute('font-size','11');
+    t.setAttribute('text-anchor','middle');t.textContent='دورة';
+    svg.appendChild(t);
+  }
+  for(const n of nodes){
+    const p=pos.get(String(n.val));if(!p)continue;
+    const d=document.createElement('div');
+    d.className='node'+(n.children.length>=2?' branch':'')+(pathSet.has(String(n.val))?' onpath':'')+(currentNode===String(n.val)?' current':'');
+    d.style.left=p.x+'px';d.style.top=p.y+'px';d.textContent=String(n.val);
+    box.appendChild(d);
+  }
+}
+function generate(){
+  stopAnim();
+  D=parseInt(document.getElementById('depthMax').value,10);
+  const built=buildLimited(D);
+  tree=built.map;cycleEdges=built.cycleEdges;
+  pathSet=new Set();currentNode=null;
+  document.getElementById('pathbox').textContent='…';
+  document.getElementById('status').textContent=`تم توليد ${built.levels.length} مستوى — ${tree.size} عقدة — ${cycleEdges.length} حافة دورية.`;
+  render();
+}
+
+function buildCertificates(nStr){
+  const box=document.getElementById('cert-content');
+  const target=BigInt(nStr);
+  const r=crownToRoot(nStr);
+  if(r.status!=="RESOLVED"){box.innerHTML=`⚠️ ${nStr}: ${r.status} — تجاوز حسابي فقط.`;return}
+  const down=r.path;
+  let c1=true;for(let i=0;i<down.length-1;i++){if(T_big(down[i])!==down[i+1])c1=false}
+  const rev=verifyReversePath(down);
+  const up=rev.up;
+  const c2=rev.ok;
+  const w=dnaWordFromUpPath(up);
+  const ab=abAudit(w);
+
+  let c3=false;
+  if(ab.ok && ab.A){
+    const finalAB=fadd(ab.A,ab.B);
+    c3 = ab.Rdirect === target && finalAB.d === 1n && finalAB.n === target;
+  }
+
+  const eng=treeEngineUpLimited(target,MAX_TREE_DEPTH);
+  let matchLimited=null;
+  if(eng.found){matchLimited=eng.path.length===up.length&&eng.path.every((v,i)=>v===up[i]);}
+
+  let html=`<b>n=${nStr} — كلمة DNA (من الاتساق العكسي):</b> <code>${w.join('')||'(لا كلمة)'}</code><br><br>`;
+  html+=`<b>شهادة 1 — المسار الأمامي T:</b> ${c1?'<span class="tag ok">PASS</span>':'<span class="tag no">FAIL</span>'}<br><span style="font-family:monospace;font-size:11px;direction:ltr;display:block">${down.map(String).join(' → ')}</span><br>`;
+  html+=`<b>شهادة 2 — اتساق الحواف العكسية (تحقق، ليس اكتشافاً):</b> ${c2?'<span class="tag ok">PASS</span>':'<span class="tag no">FAIL</span>'}<br>`;
+  html+=`<span style="font-family:monospace;font-size:11px;direction:ltr;display:block">${up.map(String).join(' → ')}</span>`;
+  html+=`<span style="font-size:11px;color:#666">هذا يفحص اتساق عكس المسار المحسوب، لا يكتشف الوصول مستقلاً.</span><br>`;
+  html+=`<b>شهادة 3 — DNA التآلفية (مع مطابقة نهائية):</b> ${c3?'<span class="tag ok">PASS</span>':'<span class="tag no">FAIL</span>'} — ${ab.ok?'':'أول إخفاق عند k='+(ab.firstBreak+1)+': '+ab.reason}<br>`;
+  if(ab.A){
+    const finalAB=fadd(ab.A,ab.B);
+    html+=`R_direct=${ab.Rdirect} | A=${fstr(ab.A)} , B=${fstr(ab.B)} , A+B=${fstr(finalAB)} | ${c3?'<span class="tag ok">مطابقة ✓</span>':'<span class="tag no">عدم مطابقة</span>'}<br>`;
+  }
+  html+=`<b>شهادة 4 — بحث عكسي محدود (مستقل في البناء، حد ${MAX_TREE_DEPTH}):</b> `;
+  if(eng.status==='FOUND'){
+    html+=`<span class="tag ok">وُجد</span> عند عمق ${eng.depth} — ${eng.nodeCount} عقدة مولدة<br>`;
+    html+=`مطابقة مسار البحث العكسي مع عكس T: ${matchLimited?'<span class="tag ok">✓ PASS</span>':'<span class="tag no">✗ مختلف</span>'}<br>`;
+  } else if(eng.status==='NODE_LIMIT_REACHED'){
+    html+=`<span class="tag warn">NODE_LIMIT_REACHED</span> — ${eng.nodeCount} عقدة (الحد ${NODE_LIMIT})<br>`;
+  } else {
+    html+=`<span class="tag warn">لم يظهر ضمن العمق ${MAX_TREE_DEPTH}</span><br><span style="font-size:11px;color:#666">«لم يظهر» ≠ «لم يوجد». الشهادة 2 تفحص الاتساق على المسار المحسوب.</span><br>`;
+  }
+  const allOk=c1&&c2&&c3;
+  html+=`<br><b>الحكم على هذه الحالة:</b> ${allOk?'<span class="tag ok">اجتاز الاختبارات المحددة لهذه الحالة</span>':'<span class="tag no">تحت الإصلاح</span>'}<br><span style="font-size:11px;color:#666">هذا الحكم على n=${nStr} تحديداً، لا على اكتمال الشجرة.</span>`;
+  box.innerHTML=html;
+
+  document.getElementById('edgeLogContent').innerHTML=eng.edgeLog.map(l=>`<div>${l}</div>`).join('');
+
+  const dnaEl=document.getElementById('dnaLogContent');
+  let dnaHtml=`<div><b>W = ${w.join('')}</b> (طول ${w.length})</div>`;
+  for(const row of ab.rows){
+    const cls=row.match?'':'fail';
+    dnaHtml+=`<div class="${cls}">k=${row.k}: R=${row.R} | A=${row.A} , B=${row.B} , A+B=${row.Raff} ${row.match?'✓':'✗'} ${row.note?'— '+row.note:''}</div>`;
+  }
+  if(ab.A){
+    dnaHtml+=`<div style="margin-top:6px;border-top:2px solid #a67c1a;padding-top:6px"><b>التركيب الكامل:</b> A=${fstr(ab.A)} , B=${fstr(ab.B)} , R=${fstr(fadd(ab.A,ab.B))}</div>`;
+  }
+  dnaEl.innerHTML=dnaHtml;
+}
+
+function showPath(){
+  const nStr=document.getElementById('nPath').value.trim();if(!nStr)return;
+  stopAnim();
+  const r=crownToRoot(nStr);
+  const pb=document.getElementById('pathbox');
+  if(r.status!=="RESOLVED"){pb.textContent=`⚠️ ${nStr}: ${r.status} — تجاوز حسابي فقط.`;return}
+  pathSet=new Set(r.path.map(String));currentNode=null;
+  buildCertificates(nStr);
+  pb.textContent=`${nStr} → 1: ${r.path.map(String).join(' → ')}`;
+  document.getElementById('status').textContent=`مسار ${nStr} — ${r.path.length-1} خطوة. RESOLVED.`;
+  render();
+}
+function simulateDown(){
+  const nStr=document.getElementById('nPath').value.trim();if(!nStr)return;
+  stopAnim();
+  const r=crownToRoot(nStr);
+  if(r.status!=="RESOLVED"){document.getElementById('pathbox').textContent=`لا يمكن محاكاة الهبوط: ${nStr} ${r.status}.`;return}
+  const p=r.path.map(String);pathSet=new Set(p);let i=0;
+  animTimer=setInterval(()=>{
+    currentNode=p[i];
+    document.getElementById('pathbox').textContent=`هبوط — خطوة ${i+1}/${p.length}: ${p[i]} — المسار: ${p.join(' → ')}`;
+    render();i++;
+    if(i>=p.length){stopAnim();buildCertificates(nStr);document.getElementById('status').textContent=`انتهت محاكاة الهبوط: ${nStr} → 1 في ${p.length-1} خطوة.`}
+  },600);
+}
+function simulateUp(){
+  const nStr=document.getElementById('nPath').value.trim();if(!nStr)return;
+  stopAnim();
+  const r=crownToRoot(nStr);
+  if(r.status!=="RESOLVED"){document.getElementById('pathbox').textContent=`لا يمكن محاكاة الصعود: ${nStr} ${r.status}.`;return}
+  const p=[...r.path].reverse();pathSet=new Set(p.map(String));let i=0;
+  animTimer=setInterval(()=>{
+    currentNode=String(p[i]);const cur=p[i];
+    const nxtVal=i+1<p.length?p[i+1]:null;
+    const pre=preimages_big(cur).map(String);
+    const step=nxtVal!==null?`${nxtVal} ∈ P_full(${cur}) = [${pre.join(', ')}] ${pre.includes(String(nxtVal))?'✓':'✗'}`:`وصلنا إلى ${nStr}`;
+    document.getElementById('pathbox').textContent=`صعود — خطوة ${i+1}/${p.length}: ${cur} — ${step}`;
+    render();i++;
+    if(i>=p.length){stopAnim();buildCertificates(nStr);document.getElementById('status').textContent=`انتهت محاكاة الصعود (اتساق عكسي): 1 → ${nStr} في ${p.length-1} خطوة.`}
+  },600);
+}
+
+function runTest(id){
+  const box=document.getElementById('cert-content');
+  switch(id){
+    case '27': document.getElementById('nPath').value='27'; showPath(); break;
+    case '5': {
+      const w=['E','E','E','E','O'];
+      const ab=abAudit(w);
+      let direct=1n;const steps=['1'];
+      for(const s of w){direct=(s==='E')?2n*direct:(direct-1n)/3n;steps.push(String(direct))}
+      box.innerHTML=`<b>اختبار 2 — العضو 5 — EEEEO</b><br>الكلمة: ${w.join('')}<br>المسار المباشر: ${steps.join(' → ')} = ${direct}<br>`
+        +`A=${fstr(ab.A)} , B=${fstr(ab.B)} , A+B=${fstr(fadd(ab.A,ab.B))}<br>`
+        +`الحكم: ${direct===5n&&fadd(ab.A,ab.B).n===5n&&fadd(ab.A,ab.B).d===1n?'<span class="tag ok">PASS</span>':'<span class="tag no">FAIL</span>'}<br><br>`
+        +ab.rows.map(r=>`k=${r.k}: R=${r.R} | A+B=${r.Raff} ${r.match?'✓':'✗'}`).join('<br>');
+      break;
+    }
+    case 'cycle': {
+      const w=['E','E','O'];let x=1n;const steps=[];let ok=true;
+      for(const s of w){const before=x;x=(s==='E')?2n*x:(x-1n)/3n;steps.push(`${s}(${before})=${x} ${s==='O'&&before%6n!==4n?'✗':'✓'}`);if(s==='O'&&before%6n!==4n)ok=false}
+      const pf=preimages_big(4n).map(String);
+      const cycleOk=pf.includes('1')&&pf.includes('8')&&x===1n;
+      const ab=abAudit(w);
+      box.innerHTML=`<b>اختبار 3 — الدورة EEO</b><br>`
+        +`1 —E→ 2 —E→ 4 —O→ 1<br>خطوات: ${steps.join(' ، ')}<br>`
+        +`P_full(4) = [${pf.join(', ')}] — يحتوي 1 و 8: ${cycleOk?'<span class="tag ok">✓ محفوظة</span>':'<span class="tag no">✗</span>'}<br><br>`
+        +`فحص AB: ${ab.rows.map(r=>`k=${r.k}: R=${r.R} | A+B=${r.Raff} ${r.match?'✓':'✗'}`).join('<br>')}<br><br>`
+        +`<b>الحكم:</b> ${ok&&cycleOk&&ab.ok?'<span class="tag ok">PASS</span>':'<span class="tag no">تحت الإصلاح</span>'}`;
+      break;
+    }
+    case '84': case '160': case '21': {
+      document.getElementById('nPath').value=id;showPath();break;
+    }
+    case 'badword': {
+      const w=['O','O','O'];
+      const ab=abAudit(w);
+      box.innerHTML=`<b>اختبار 7 — كلمة DNA غير مقبولة</b><br>الكلمة: ${w.join('')}<br>`
+        +`الفحص: ${ab.ok?'<span class="tag ok">مقبولة (غير متوقع)</span>':'<span class="tag no">مرفوضة ✓</span>'}<br>`
+        +`السبب: ${ab.reason}<br>${ab.firstBreak!==undefined?'أول إخفاق عند k='+(ab.firstBreak+1):''}<br><br>`
+        +ab.rows.map(r=>`k=${r.k}: R=${r.R} | A+B=${r.Raff} ${r.match?'✓':'✗'} ${r.note?'— '+r.note:''}`).join('<br>')
+        +`<br><br><b>الحكم:</b> ${!ab.ok?'<span class="tag ok">PASS — رفض سليم</span>':'<span class="tag no">FAIL</span>'}`;
+      break;
+    }
+    case 'firstbreak': {
+      const w=['E','E','E','O','O'];
+      const ab=abAudit(w);
+      box.innerHTML=`<b>اختبار 8 — أول كسر</b><br>الكلمة: ${w.join('')}<br>`
+        +`${ab.ok?'<span class="tag ok">مقبولة — لا كسر</span>':'<span class="tag no">مرفوضة</span>'}<br>`
+        +`أول إخفاق: ${ab.ok?'—':('k*='+(ab.firstBreak+1)+' — '+ab.reason)}<br><br>`
+        +ab.rows.map(r=>`k=${r.k}: R=${r.R} | A+B=${r.Raff} ${r.match?'✓':'✗'} ${r.note?'— '+r.note:''}`).join('<br>');
+      break;
+    }
+    case 'abmatch': {
+      const nStr='27';const r=crownToRoot(nStr);
+      const rev=verifyReversePath(r.path);
+      const w=dnaWordFromUpPath(rev.up);
+      const ab=abAudit(w);
+      const final=fadd(ab.A,ab.B);
+      box.innerHTML=`<b>اختبار 9 — مطابقة A+B مع الحساب المباشر (n=27)</b><br>`
+        +`طول الكلمة: ${w.length}<br>`
+        +`A = ${fstr(ab.A)}<br>B = ${fstr(ab.B)}<br>A+B = ${fstr(final)}<br>`
+        +`R_direct = ${ab.Rdirect}<br>`
+        +`<b>الحكم:</b> ${final.d===1n&&final.n===27n&&ab.Rdirect===27n?'<span class="tag ok">PASS</span>':'<span class="tag no">FAIL</span>'}<br><br>`
+        +`<span style="font-size:11px;color:#666">تطابق الحسابين شهادة اتساق، ليس برهاناً على حدسية كولاتز.</span>`;
+      break;
+    }
+  }
+}
+
+function runAllTests(){
+  const box=document.getElementById('cert-content');
+  const results=[];
+  function test(name,fn){try{const r=fn();results.push({name,ok:r.ok,detail:r.detail||''})}catch(e){results.push({name,ok:false,detail:'خطأ: '+e.message})}}
+
+  test('1 — العضو 27',()=>{
+    const r=crownToRoot('27');
+    if(r.status!=='RESOLVED')return{ok:false,detail:'لم يصل الهبوط إلى الجذر'};
+    const rev=verifyReversePath(r.path);
+    const ab=abAudit(dnaWordFromUpPath(rev.up));
+    const fin=fadd(ab.A,ab.B);
+    return{ok:rev.ok&&ab.ok&&fin.n===27n&&fin.d===1n,detail:`${r.path.length-1} خطوة`}
+  });
+  test('2 — EEEEO (n=5)',()=>{
+    const ab=abAudit(['E','E','E','E','O']);
+    const fin=fadd(ab.A,ab.B);
+    return{ok:ab.ok&&fin.n===5n&&fin.d===1n,detail:`A+B=${fstr(fin)}`}
+  });
+  test('3 — الدورة EEO',()=>{
+    const ab=abAudit(['E','E','O']);
+    const pf=preimages_big(4n).map(String);
+    return{ok:ab.ok&&pf.includes('1')&&pf.includes('8'),detail:'P_full(4)={8,1}'}
+  });
+  test('4 — العضو 84',()=>{
+    const r=crownToRoot('84');
+    const rev=verifyReversePath(r.path);
+    const ab=abAudit(dnaWordFromUpPath(rev.up));
+    return{ok:r.status==='RESOLVED'&&rev.ok&&ab.ok,detail:`${r.path.length-1} خطوة`}
+  });
+  test('5 — العضو 160',()=>{
+    const r=crownToRoot('160');
+    const rev=verifyReversePath(r.path);
+    const ab=abAudit(dnaWordFromUpPath(rev.up));
+    return{ok:r.status==='RESOLVED'&&rev.ok&&ab.ok,detail:`${r.path.length-1} خطوة`}
+  });
+  test('6 — العضو 21',()=>{
+    const r=crownToRoot('21');
+    const rev=verifyReversePath(r.path);
+    const ab=abAudit(dnaWordFromUpPath(rev.up));
+    return{ok:r.status==='RESOLVED'&&rev.ok&&ab.ok,detail:`${r.path.length-1} خطوة`}
+  });
+  test('7 — كلمة غير مقبولة',()=>{
+    const ab=abAudit(['O','O','O']);
+    return{ok:!ab.ok,detail:'مرفوضة كما يجب'}
+  });
+  test('8 — أول كسر',()=>{
+    const ab=abAudit(['E','E','E','O','O']);
+    return{ok:!ab.ok && ab.firstBreak===3,detail: ab.ok ? 'FAIL: لم يُكتشف الكسر' : 'أول كسر عند الموضع '+(ab.firstBreak+1)}
+  });
+  test('9 — A+B vs Direct (n=27)',()=>{
+    const r=crownToRoot('27');
+    if(r.status!=='RESOLVED')return{ok:false,detail:'لم يصل الهبوط إلى الجذر'};
+    const rev=verifyReversePath(r.path);
+    if(!rev.ok)return{ok:false,detail:'فشل تدقيق الحواف العكسية'};
+    const ab=abAudit(dnaWordFromUpPath(rev.up));
+    if(!ab.ok)return{ok:false,detail:'فشل تدقيق DNA'};
+    const fin=fadd(ab.A,ab.B);
+    return{ok:ab.Rdirect===27n && fin.n===27n && fin.d===1n,detail:'A+B='+fstr(fin)+' — R_direct='+ab.Rdirect}
+  });
+
+  let html='<b>نتائج تشغيل كل الاختبارات:</b><table class="result-table"><thead><tr><th>#</th><th>الاختبار</th><th>النتيجة</th><th>تفصيل</th></tr></thead><tbody>';
+  let pass=0;
+  results.forEach((r,i)=>{
+    if(r.ok)pass++;
+    html+=`<tr><td>${i+1}</td><td>${r.name}</td><td class="${r.ok?'pass':'fail'}">${r.ok?'PASS':'FAIL'}</td><td style="font-size:11px">${r.detail}</td></tr>`;
+  });
+  html+=`</tbody></table><p style="margin-top:8px"><b>الإجمالي: ${pass}/${results.length} — ${pass===results.length?'<span class="tag ok">كل الاختبارات اجتازت</span>':'<span class="tag no">يوجد إخفاق</span>'}</b></p>`;
+  html+='<p style="font-size:11px;color:#666;margin-top:8px">⚠️ اجتياز هذه الاختبارات يخص الحالات المحددة أعلاه، ولا يثبت اكتمال الشجرة (⋃L_d = ℕ⁺) — التي تبقى حدسية مفتوحة.</p>';
+  box.innerHTML=html;
+}
+
+document.getElementById('btn-gen').onclick=generate;
+document.getElementById('btn-path').onclick=showPath;
+document.getElementById('btn-down').onclick=simulateDown;
+document.getElementById('btn-up').onclick=simulateUp;
+document.getElementById('btn-run-test').onclick=()=>runTest(document.getElementById('testSelect').value);
+document.getElementById('btn-run-all').onclick=runAllTests;
+window.addEventListener('resize',()=>{if(tree)render()});
+
+generate();
+setTimeout(()=>{ runAllTests(); }, 100);
+
+})();
+</script>
+
+</body>
+</html>

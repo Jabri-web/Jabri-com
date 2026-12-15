@@ -1,0 +1,220 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic]{Amiri}
+\definecolor{jstgold}{HTML}{B8860B}
+\definecolor{jstblue}{HTML}{0B3D66}
+\definecolor{jstlight}{HTML}{F7F2E3}
+\newtcolorbox{notebox}{breakable,enhanced,colback=jstlight,colframe=jstgold,boxrule=0.8pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm}
+\newtcolorbox{claimbox}{breakable,enhanced,colback=white,colframe=jstblue,boxrule=0.8pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small JST-BRIDGE}
+\fancyhead[L]{\small م/عبدالله الجبري}
+\fancyfoot[R]{\small 14 ديسمبر 2026}
+\fancyfoot[C]{\small من صنعاء إلى العالم}
+\fancyfoot[L]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\title{\textbf{JST-BRIDGE}\\\large من قانون الشجرة إلى قانون التفاعل الفيزيائي}
+\author{م/عبدالله الجبري}
+\date{14 ديسمبر 2026}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\Large\bfseries JST-BRIDGE\par}
+\vspace{0.4cm}
+{\Huge\bfseries من قانون الشجرة إلى قانون التفاعل الفيزيائي\par}
+\vspace{0.6cm}
+{\Large م/عبدالله الجبري\par}
+\vspace{0.4cm}
+{\large نظرية الجبري البنيوية\\ Jabri Structural Theory\par}
+\vspace{0.8cm}
+\begin{claimbox}
+\centering
+\textbf{بيانات المؤلف الكاملة}\\
+الاسم الرباعي: عبدالله محمد ناصر الجبري\\
+الاسم بالحروف اللاتينية: Eng.\ Abdulla Mohammed Nasser Al-Jabri\\
+الدور: باحث مستقل --- Independent Researcher\\
+المكان: صنعاء --- الجمهورية اليمنية --- Sana'a, Republic of Yemen\\
+ORCID: 0009-0003-3319-3822\\
+البريد: jabri62018@gmail.com\\
+الموقع: \href{https://jabri-com.vercel.app/}{jabri-com.vercel.app}\\
+واحة الجبري: \href{https://jabri-com.vercel.app/}{واحة الجبري / Heaven Al-Jabri}\\
+قناة تلغرام: \href{https://t.me/jabri2025}{t.me/jabri2025}\\
+GitHub: \href{https://github.com/Jabri-web/Jabri_Checkout}{Jabri-web/Jabri\_Checkout}\\
+DOI: 10.5281/zenodo.25156389\\
+النسخة: v2.0.0 --- JST Tree Challenge\\
+تاريخ الإصدار: 14 ديسمبر 2026
+\end{claimbox}
+\vfill
+{\small الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.\par}
+{\small من صنعاء إلى العالم.\par}
+\end{titlepage}
+\tableofcontents
+\clearpage
+\section*{ملاحظة المنهج}
+\addcontentsline{toc}{section}{ملاحظة المنهج}
+هذا الملف ليس إعادة كتابة للعينة. العينة الحالية تبقى مرجعاً. هذا قسم تأسيسي جديد: تحويل الجسر من تشابه إلى علاقة تحويل فيزيائي محددة قابلة للاختبار. الحالة الصادقة: لم نعبر الجسر بعد كإثبات مطابقة فيزيائية. ما عبرناه: حددنا بالضبط أين يجب أن تتصل الوصلة، وأين كانت غير مكتملة.
+\section{مبدأ الجسر --- وصلة تحمل حمولة}
+الجسر المرسوم لا يحمل شيئاً. الجسر الحقيقي هو قاعدة نقل واحدة: كل حافة مولّدة في الشجرة يجب أن تقابل عملية فيزيائية مسمّاة بمعاملها واتجاهها، وكل عملية فيزيائية في الجهاز يجب أن تعود إلى حافة أو تُستبعد بسبب صريح مسمّى. ما لا يحقق ذلك لا يعبر.
+\begin{notebox}
+نميّز من الآن ثلاثة أشياء لا يجوز خلطها: \textbf{التوليد الفيزيائي} (عملية تفاعل لها حد مرافق)، و\textbf{قناة الشجرة العكسية} (قراءة رياضية من الابن إلى الأب)، و\textbf{القياس} (مقسّم + كاشف). التوليد الفيزيائي له عكس فيزيائي. قناة الشجرة العكسية ليست بالضرورة عملية فيزيائية.
+\end{notebox}
+\section{قانون المطابقة بين الشجرة والتفاعل}
+\textbf{قاعدة الشجرة:}
+\begin{equation}
+P_{\mathrm{cut}}(n) = \{2n\} \cup \{(n-1)/3 : n \equiv 4 \pmod 6\}, \quad P_{\mathrm{cut}}(4) = \{8\}
+\end{equation}
+\textbf{قانونا التفاعل الفيزيائي:}
+\begin{equation}
+E(q): q + q \to 2q, \qquad O(q): q + q + q + 1 \to 3q + 1
+\end{equation}
+كل تفاعل له حد مرافق:
+\begin{equation}
+H_2 = \hbar g_2 a_{2q}^{\dagger} a_q^2 + \mathrm{h.c.}, \qquad H_4 = \hbar g_4 a_{3q+1}^{\dagger} a_q^3 a_1 + \mathrm{h.c.}
+\end{equation}
+\begin{notebox}
+\textbf{التمييز الحاسم:} العكس الفيزيائي لا يساوي الحافة العكسية للشجرة. الشجرة في بنائها الأمامي لا تستخدم الحافة العكسية. الجهاز الفيزيائي قد يسمح بالعكس. لذلك يجب أن نحدد أي اتجاه ننقله عبر الجسر، وأي اتجاه نمنعه بشرط جهازي صريح.
+\end{notebox}
+\subsection{اتجاه الجسر المعتمد}
+\textbf{الاتجاه المنقول:} أمامي فقط، من الأب إلى الابن: $q \to 2q$ و $q \to 3q+1$. \textbf{الاتجاه غير المنقول تلقائياً:} العكس الفيزيائي لا يُنقل إلى الشجرة إلا إذا أثبتنا أن الجهاز يعمل في نظام لا يسمح به، أو أننا نقيس في نظام يفصل الاتجاهين.
+\section{شرط القناة الثانية من المطابقة}
+نضع ابن $O$ مساوياً لعقدة الشجرة: $n = 3q+1$، وشرط الشجرة $n \equiv 4 \pmod 6$. بالتعويض:
+\begin{equation}
+3q + 1 \equiv 4 \pmod 6 \Rightarrow 3q \equiv 3 \pmod 6 \Rightarrow q \equiv 1 \pmod 2
+\end{equation}
+\begin{equation}
+\Box \quad q \text{ فردي}
+\end{equation}
+هذا اشتقاق مطابقة صحيح: شرط الفردية يظهر من مطابقة القاعدتين، لا من إدخاله يدوياً في المحاكاة.
+\begin{notebox}
+\textbf{الحد الصادق:} هذا لا يثبت أن الدوران وحده فرض الشرط فيزيائياً. الدوران يعطي طور $(-1)^q$، لكن تحويل الطور إلى منع انتقالي يحتاج آلية انتقاء فيزيائية مستقلة تمنع $q$ الزوجي من فتح قناة $O$ ولا تمنع $q$ الفردي. ما لم نشتق هذه الآلية ونسمّيها، يبقى شرط الفردية مستنتجاً من المطابقة، لا منفّذاً فيزيائياً.
+\end{notebox}
+\section{عقدة الجذر 1 والتقليم عند 4}
+التفاعل عند الجذر:
+\begin{equation}
+1 + 1 + 1 + 1 \to 4
+\end{equation}
+هذا تفاعل فيزيائي مسموح به من حيث حفظ الشحنة والطاقة في الصيغة الحالية. لكنه لا يجوز أن يظهر في بناء الشجرة المقطوعة، لأننا حذفنا الحافة $1 \to 4$.
+\begin{equation}
+\text{المطلوب في البناء:} \quad O(1) = \emptyset, \quad \text{مع بقاء } O(q) \text{ متاحة لكل } q \text{ فردي و } q > 1
+\end{equation}
+\textbf{التصحيح الحاسم:} التزايد الصارم لا يمنع هذه الحافة. فهي تزيد العدد فعلاً: $4 > 1$. لذلك أي ادعاء سابق بأن التزايد يشتق التقليم عند الجذر هو ادعاء غير صحيح، ونسحبه هنا صراحة.
+\begin{notebox}
+\textbf{ما نحتاجه فعلاً:} آلية فيزيائية محددة تمنع هذا الانتقال عند الجذر فقط، أو شرط حدّي مستقل يحقق $O(1)=\emptyset$ دون أن يلغي قناة $O$ كلها. حتى يُشتق واحد منها، تبقى هذه النقطة مفتوحة، ولا نسمّيها نتيجة مشتقة.
+\end{notebox}
+\textbf{قاعدة التسجيل:} في كل مكان في هذا الملف، $O(1)=\emptyset$ مسجّلة كشرط حدّي مطلوب، لا كنتيجة.
+\section{إعادة بناء نموذج العينة --- فصل التوليد عن القياس}
+المشكلة التي لا نتجاوزها: المقسّم 50:50 يوزع سعة فوتون على مسارين، لكنه لا يفسّر تلقائياً تفاعلات تحويل الأنماط غير اللاخطية. افتراض أن المقسّم يمثل التفاعلات هو خلط مستويين.
+\subsection{مؤثر الجهاز الكامل --- الصيغة المطلوبة}
+\begin{equation}
+U_{\mathrm{device}} = U_{\mathrm{measure}} \cdot U_{\mathrm{interact}}(g_2, g_4, \mathrm{pump}, \kappa, \Gamma) \cdot U_{\mathrm{select}}
+\end{equation}
+حيث $U_{\mathrm{interact}}$ من $H_2 + H_4$، و $U_{\mathrm{select}}$ هي آلية الانتقاء المطلوبة في القسم 2، و $U_{\mathrm{measure}}$ هي المقسّم والكواشف.
+\subsection{احتمالات الانتقال --- لا تثبيت p}
+لا يُثبّت $p = 1/2$ باعتباره قانوناً للشجرة. الاحتمالات تُحسب من معاملات التفاعل والضخ:
+\begin{equation}
+P(E \mid q) \propto |g_2|^2 \cdot F_2(\mathrm{pump}, \kappa, \Gamma), \quad P(O \mid q) \propto |g_4|^2 \cdot F_4(\mathrm{pump}, \kappa, \Gamma) \cdot S(q)
+\end{equation}
+\begin{equation}
+S_{\mathrm{par}}(q) = 1 \text{ لـ } q \text{ فردي} , \; 0 \text{ لـ } q \text{ زوجي} \quad | \quad S_{\mathrm{root}}(q) = 0 \text{ لـ } q=1 , \; 1 \text{ لـ } q>1
+\end{equation}
+و $p$ في المقسّم يبقى معامل قياس يُعاير، لا معامل توليد.
+\section{إعادة تعريف المبرهنة الفيزيائية}
+\begin{notebox}
+\textbf{المبرهنة --- صيغة الجسر:} إذا تحقق طيف الأنماط، وحفظ الزخم الزاوي، وحفظ الطاقة، وآليات الانتقاء والحدود المطلوبة، فإن قنوات الجهاز تحقق علاقة محددة مع قنوات شجرة الجبري، ويمكن اختبارها بقياسات مستقلة.
+\end{notebox}
+\textbf{الفرضيات الصريحة:} (A1) تجويف حلقي ورنين --- (A2) أنماط OAM --- (A3) ضخ النمط 1 --- (A4) دوّار يحافظ على الإشارة --- (A5) مقسّم وحدوي --- \textbf{إضافة:} (B-Select) آلية انتقاء مشتقة تمنع $O$ الزوجي --- (B-Root) شرط حدّي مشتق يمنع $O(1)$ --- (B-Operator) مؤثر جهاز كامل مشتق. بدون B-Select و B-Root و B-Operator، المبرهنة غير مغلقة.
+\subsection{تصنيف النتائج --- خمس طبقات لا تُخلط}
+\begin{itemize}
+\item \textbf{مشتقة رياضياً:} المطابقة $q$ فردي من $3q+1 \equiv 4 \pmod 6$ --- الطيف $\omega_q = q\Omega$.
+\item \textbf{مستنتجة من فرضيات الجهاز:} قناتا E و O من $\chi^2$ و $\chi^4$ تحت (A1)-(A5).
+\item \textbf{مشروطة بالمعايرة:} $p$ و $\eta$ و $g_2 , g_4$ --- تُقاس ولا تُفترض.
+\item \textbf{قابلة للاختبار:} (P1)-(P4) + اختبارات الجسر --- تنبؤات عددية تختلف باختلاف معاملات الجهاز.
+\item \textbf{غير مثبتة تجريبياً:} مطابقة الطبيعة للشجرة --- آلية الانتقاء --- منع $O(1)$ --- المؤثر الكامل.
+\end{itemize}
+\section{اختبار عبور جسر اليمن}
+لا نعلن العبور لأننا كتبنا معادلات على جانبيه. العبور يُعلن عند تحقق الخمسة معاً: (1) مطابقة القنوات، (2) استقلال الانتقاء، (3) بناء المؤثر الفيزيائي، (4) تنبؤ مستقل، (5) الاختبار المختبري.
+\subsection{التوقعات القابلة للفحص --- (P1)-(P4)}
+\textbf{(P1)} لا توجد قناة $1 \to 4$ عبر $O$ في البناء الأمامي --- مشروطة بـ B-Root. \textbf{(P2)} نسبة القطع $q_{\max,4} / q_{\max,2} \to 1/\sqrt{3}$ --- حد تقاربي، مشتق بدقة في M-3.4. \textbf{(P3)} إذا قُمع ضخ النمط 1، تختفي $O$ وتبقى $E$. \textbf{(P4)} إذا زاد $\kappa$، ينخفض $q_{\max}$ كـ $1/\sqrt{|\kappa|}$.
+\begin{notebox}
+هذا أول عبور حقيقي في الاشتقاق، حتى لو لم نصل بعد إلى إثبات المطابقة الفيزيائية: عرفنا بالضبط أين يجب أن يتصل الجانبان، وأين كانت الوصلة السابقة غير مكتملة. لا نريد جسراً مرسوماً بين الرياضيات والفيزياء؛ نريد وصلة تحمل حمولة المعادلات فعلاً.
+\end{notebox}
+\section{ملحق M-1 --- B-X / B-Select / B-Root}
+\textbf{B-X:} أساس فوك $|\{n_m\}\rangle$، و $\Delta_m = N_m - N_m^{\mathrm{ref}}$. في $O$: $\Delta_q=+3$ ، $\Delta_1=+1$ ، $\Delta_n=-1$. و $X(\Delta)$ = النمط الوحيد $m \ne 1$ الذي يحقق $\Delta_m>0$، فيكون $X(\Delta_O)=q$ ، $X(\Delta_E)=2q$. الحكم: تعريف تشغيلي من قياس $\Delta$، لا ضرورة فيزيائية. وعند $q=1$: $|\Psi_O(4)\rangle = |n_1=N_{\mathrm{ref}}+4,\dots\rangle$ ، $\Delta_1=+4$ --- متميزة في الإشغال، ولا تثبت منعاً.
+\textbf{B-Select (M-1):} $A_D(q) \propto 1-(-1)^q$ ، $S_{\mathrm{par}}(q)=(1-(-1)^q)/2$. الحكم: تداخل صحيح رياضياً، ربطه بالتفاعل في M-2 ثم صحح تطبيعه في M-3.
+\textbf{B-Root (M-1):} الاستدلال بالفصل القياسي مسحوب. المنع لم يُشتق. مفتوحة.
+\section{ملحق M-2 --- B-Root إلغاء، ربط B-Select، B-Operator}
+\textbf{B-Root:} $H_4(q=1)=\hbar g_4 a_4^{\dagger} a_1^4+\mathrm{h.c.}$ ، $H_{\mathrm{cancel}}=-\hbar g_4' a_4^{\dagger} a_1^4+\mathrm{h.c.}$ ، فيكون $H_{\mathrm{total}}=\hbar(g_4-g_4')a_4^{\dagger} a_1^4+\mathrm{h.c.}$ ، وينعدم عند $g_4'=g_4$. إلغاء مضبوط، نطاقه يُحدد في M-3.1.
+\textbf{ربط B-Select (صيغة M-2 تُسحب):} كانت $a_{q,\mathrm{eff}}=(1-(-1)^q)a_q/\sqrt{2}$ مع ثابت $C$. الصحيح في M-3.2: $g_{4,\mathrm{eff}}(q)=g_4\cdot((1-(-1)^q)/2)^3$.
+\textbf{B-Operator (M-2):} $U_{\mathrm{int}}(t)=\exp(-i H_{\mathrm{int,eff}} t/\hbar)$ لنظام مغلق. يُستكمل بليندبلاد في M-3.3.
+\textbf{P2/P4 (M-2):} $\Delta_O=6\kappa q(q+1)$ ، $\Delta_E=2\kappa q^2$. الحد الدقيق في M-3.4.
+\section{ملحق M-3 --- تدقيق: نطاق B-Root، تطبيع B-Select، ليندبلاد، حد القطع الدقيق}
+\textbf{B-Root:} $H_4=\sum_q \hbar g_4 a_{3q+1}^{\dagger}a_q^3a_1+\mathrm{h.c.}$ ، $H_{\mathrm{cancel}}$ مؤثر على فضاء فوك الكلي. $[H_{\mathrm{cancel}},N_q]=0$ لـ $q>1$. الإلغاء يلغي سعة $O$ من الرتبة الأولى عند $q=1$ فقط، لا يمنع إنتاج 4 عبر $E$: $1\to2\to4$ مسموح.
+\textbf{B-Select:} $U_{BS}=(1/\sqrt{2})[[1,1],[1,-1]]$، والمخرجان $a_{\mathrm{out},1}=(1-(-1)^q)/2\cdot a_q$ ، $a_{\mathrm{out},2}=(1+(-1)^q)/2\cdot a_q$ (بصيغة المدخل فقط، والتكملة الوحدوية مع الفراغ في M-4). $g_{4,\mathrm{eff}}=g_4\cdot((1-(-1)^q)/2)^3$.
+\textbf{B-Operator:} $d\rho/dt=-(i/\hbar)[H,\rho]+\sum_j \mathcal{D}[L_j]\rho$ ، $\mathcal{D}[L]\rho=L\rho L^{\dagger}-(1/2)\{L^{\dagger}L,\rho\}$ ، $L_{\mathrm{loss},m}=\sqrt{\gamma_m}a_m$ ، $L_{\phi,m}=\sqrt{\gamma_{\phi,m}}N_m$. تقدير البقايا في M-3 كان ناقصاً ويُصحح في M-4.
+\textbf{P2/P4:} معيار $6|\kappa|q(q+1)\le\Gamma$ ، $q^*_O=(\sqrt{1+2\Gamma/(3|\kappa|)}-1)/2$ ، $q_{\max,O}=\lfloor q^*_O \rfloor$ ، $q_{\max,E}=\lfloor \sqrt{\Gamma/(2|\kappa|)} \rfloor$ ، والنسبة $\to 1/\sqrt{3}$ حد تقاربي.
+\section{ملحق M-4 --- حل هندسة B-Select}
+\textbf{التشخيص:} عند $q$ فردي، الناتج $3q+1$ زوجي دائماً. فأي مرشح «كل الأنماط» يعمل على المدخل والناتج معاً يقتل القناة التي ينتقيها. الحل: المتداخل على الرجل الداخلة فقط.
+\textbf{المسارات الثلاثة:} (1) انتقاء المدخل $q$ --- يمر بالمرشح. (2) ضخ النمط 1 --- مقرن مستقل، لا يمر بالمتداخل. (3) استقبال الناتج $n=3q+1$ --- مفكك مستقل، لا يعود إلى المتداخل.
+\textbf{التحويل الكامل مع الفراغ:} ليكن $r=(-1)^q$. بعد المقسم الأول والدوران وإزاحة الطور وإعادة الجمع:
+\begin{equation}
+a_{\mathrm{out},1} = \frac{r-1}{2} a_q + \frac{r+1}{2} a_v, \qquad a_{\mathrm{out},2} = \frac{r+1}{2} a_q + \frac{r-1}{2} a_v
+\end{equation}
+\begin{equation}
+[a_{\mathrm{out},i}, a_{\mathrm{out},j}^{\dagger}] = \delta_{ij} \quad \text{--- التحويل وحدوي، مع مؤثر الفراغ في كل مخرج}
+\end{equation}
+\begin{equation}
+q \text{ فردي: } a_{\mathrm{out},1} = -a_q, \qquad q \text{ زوجي: } a_{\mathrm{out},1} = a_v
+\end{equation}
+\textbf{حد التفاعل:} $H_{4,\mathrm{eff}} = \hbar g_4 a_n^{\dagger} (a_{\mathrm{out},1})^3 a_1 + \mathrm{h.c.}$ ، و $a_v|0\rangle_v=0$ فيقتل حدود الفراغ الأمامية، فيبقى $g_{4,\mathrm{eff}}=-g_4$ للفردي و $0$ للزوجي. والناتج يخرج من مسار 3 ولا يعود إلى المتداخل.
+\textbf{B-Root (M-4):} $A_q \propto L\cdot \mathrm{sinc}(\Delta k_q L/2)$ ، $\Delta k_q=\beta_{3q+1}-3\beta_q-\beta_1$. انتقائية المقطع الثاني لكل $q$ فرضية تصميم تحتاج $\beta_m$، لا نتيجة.
+\textbf{B-Operator (M-4):} $L_{\mathrm{pump}}=\sqrt{\gamma_p}N_1$ لانتشار طور ماركوفي. البقايا $H_{\mathrm{res}}=\hbar[\delta g+i g_4 \delta\phi]a_4^{\dagger}a_1^4+\mathrm{h.c.}$ --- من عدم التطابق، لا من $\delta a_1$ وحدها. والكاشف $E_n=\sum_{k\ge n}\binom{k}{n}\eta^n(1-\eta)^{k-n}|k\rangle\langle k|$ لكاشف عدّ بلا ضجيج مظلم؛ والكاشف متعدد الأنماط في M-5.
+\section{ملحق M-5 --- النطاق الدقيق: انتقاء القناة الأمامية أم منع القطاع الزوجي؟}
+\textbf{الاختيار:} نثبت الأقوى، بمعناه المحدد. \textbf{ما لا ندّعيه:} لا ندّعي أن عدد إشغال النمط الزوجي $N_q$ يبقى صفراً في الجهاز كله. فهذا خاطئ: قناة $E$ تنتج أنماطاً زوجية ($q \to 2q$)، وهي مسموحة في الشجرة. \textbf{ما نثبته:} قناة $O$ وحدها لا تنقل أي سعة إلى القطاع الزوجي ولا منه، في التطور الكامل، بما فيه الحد المرافق:
+\begin{equation}
+\frac{d}{dt} \langle N_q \rangle_O = 0 \quad \text{لكل } q \text{ زوجي --- هذا هو الادعاء الدقيق}
+\end{equation}
+\textbf{الفرضيات:} (1) مساعد مستقل $v_q$ لكل نمط. (2) كل المساعدات في الفراغ: $|\Psi(0)\rangle = |\psi\rangle_{\mathrm{modes}} \otimes \otimes_q |0\rangle_{v,q}$. (3) المصرف نهائي، بلا تغذية راجعة: $L_{v,q}=\sqrt{\gamma_{v,q}}a_{v,q}$، و $[L_{v,q},N_q]=0$. (4) المتداخل على فرع $O$ فقط.
+\textbf{البرهان:} عند $q$ زوجي: $s_q=0$ و $t_q=1$، فيكون $a_{\mathrm{out},1}=a_{v,q}$. لذلك:
+\begin{equation}
+H_O(q \text{ زوجي}) = \hbar g_4 a_n^{\dagger} (a_{v,q})^3 a_1 + \mathrm{h.c.}, \quad n = 3q+1
+\end{equation}
+والحد المرافق $(H_O)^{\dagger} \ni \hbar g_4^* (a_{v,q}^{\dagger})^3 a_n a_1^{\dagger}$ يستطيع فعلاً إنشاء ثلاثة فوتونات في نمط المساعد $v_q$ إذا وُجد فوتون في الناتج $n$. لكنه ينشئ فوتونات في $v_q$، لا في $q$. والفرق بينهما هو كل البرهان. لأن $H_O(q \text{ زوجي})$ لا يحتوي على $a_q$ ولا على $a_q^{\dagger}$ إطلاقاً:
+\begin{equation}
+[H_O(q \text{ زوجي}), N_q] = 0, \qquad [H_O, N_q] = 0 \text{ لكل } q \text{ زوجي}
+\end{equation}
+والمبدّل صفر للمؤثر كله، لا للحد الأمامي وحده. مع معادلة ليندبلاد ومصارف $v_q$، تبقى مساهمة $O$ في $d/dt\langle N_q\rangle$ صفراً في كل زمن، وحدوياً ومبدداً. ولا توجد حلقة مغلقة $v \to q$، لأن المتداخل يعمل مرة واحدة على الرجل الداخلة، وفوتونات $v_q$ تذهب إلى المصرف.
+\begin{notebox}
+\textbf{الخلاصة:} انتقلنا من انتقاء سعة المدخل إلى انتقاء قناة التفاعل نفسها --- في نطاقها المحدد: $O$ لا تمس $N_q$ الزوجي أبداً، في التطور الكامل. والعكس الفيزيائي موجود في الهاملتونيان، لكن الحافة العكسية ليست جزءاً من قانون بناء الشجرة، والجسر المعتمد ينقل البناء الأمامي فقط. تعريف، اشتقاق، دليل.
+\end{notebox}
+\section{علاقته بالعينة الحالية}
+العينة \texttt{jst-sample-ar.html} تبقى مرجعاً على مستوى القياس والعدّ: قاعدة $P_{\mathrm{cut}}$، المقسّم، الكفاءة، الجبهات. هذا الملف \texttt{jst-bridge-ar.html} هو الطبقة التأسيسية فوقها: يحدد ما الذي يعبر، وما الذي لا يعبر، وما الذي ما زال مفتوحاً. لا يُستخدم أي منهما لإثبات الآخر.
+\textbf{الملفات المرتبطة في المجلد نفسه:} \texttt{jst-bridge-en.html} --- \texttt{jst-sample-ar.html} --- \texttt{jst-sample-en.html} --- \texttt{what-theory-ar.html} --- \texttt{what-theory-en.html} --- \texttt{what-story-ar.html} --- \texttt{what-story-en.html} --- \texttt{jst-tree-ar.html} --- \texttt{jst-tree-en.html}.
+\section*{المراجع والنسخ السابقة}
+\addcontentsline{toc}{section}{المراجع والنسخ السابقة}
+\begin{itemize}
+\item الإصدار الحالي: v2.0.0 --- 14 ديسمبر 2026 --- DOI: 10.5281/zenodo.25156389.
+\item النسخة العربية الحالية \texttt{jst-bridge-ar.html} والنسخة الإنجليزية \texttt{jst-bridge-en.html} متطابقتان في البنية والمحتوى.
+\item المرجع العام: واحة الجبري --- \href{https://jabri-com.vercel.app/}{jabri-com.vercel.app}.
+\item الملفات المرافقة تُنتج من المجلد نفسه، ولا يُستخدم أي ملف لإثبات الآخر.
+\end{itemize}
+\vspace{1cm}
+\begin{center}
+\small \textbf{JST-BRIDGE-AR} --- من قانون الشجرة إلى قانون التفاعل الفيزيائي --- وصلة تحمل حمولة، لا جسر مرسوم.\\
+\small عبدالله محمد ناصر الجبري --- صنعاء، الجمهورية اليمنية --- ORCID 0009-0003-3319-3822\\
+\small من صنعاء إلى العالم. --- 14 ديسمبر 2026.
+\end{center}
+\end{document}

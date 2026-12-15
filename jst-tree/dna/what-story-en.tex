@@ -1,0 +1,229 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Al-Jabri Tree Journey AB}
+\fancyhead[R]{\small JST-17 AB · Tree v9.9.1}
+\fancyfoot[C]{\thepage}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{\textbf{Al-Jabri Tree Journey AB}\\[4pt]
+\large JST-17 AB · Tree v9.9.1\\[6pt]
+\normalsize A Structural-Algebraic Theory of the Inverse Tree}
+\author{Eng. Abdulla Al-Jabri\\[2pt]
+\small Independent Researcher — Sana'a, Republic of Yemen\\
+\small ORCID: 0009-0003-3319-3822\\
+\small \texttt{jabri62018@gmail.com}}
+\date{14 December 2026 (Monday)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We present the \textbf{AB} theory for analysing the inverse tree of the Collatz map. A journey from root to node is read as a DNA word over the alphabet $\{E,O\}$, with $E(x)=2x$ and $O(x)=(x-1)/3$. We derive the affine composition coefficients $A(W)$ and $B(W)$, state the full prefix-acceptance conditions, and define the first break and the repair distance. The final status table is presented honestly: what is proved, what remains conditional, and what is an open conjecture. We do not claim a proof of the Collatz conjecture, nor tree completeness.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Definition}
+
+\begin{definition}[DNA word]
+Let $W = w_1 w_2 \cdots w_L$, with $w_i \in \{E, O\}$. The word is read from root to node through the two channels:
+\[
+E(x) = 2x, \qquad O(x) = \frac{x-1}{3}.
+\]
+\end{definition}
+
+\begin{definition}[Acceptance of channel $O$]
+Channel $O$ is accepted at $x$ if and only if $x \in \mathbb{Z}_{>0}$ and $x \equiv 4 \pmod 6$.
+\end{definition}
+
+\begin{definition}[Affine composition]
+For each word $W$, the composition is defined as:
+\[
+\Phi_W(x) = A(W)\,x + B(W).
+\]
+\end{definition}
+
+\section{The growth coefficient $A$}
+
+\begin{theorem}[Formula for $A$]
+For a word $W$ with $e$ copies of $E$ and $o$ copies of $O$:
+\[
+A(W) = \frac{2^{e}}{3^{o}}.
+\]
+$A$ depends on the channel counts, not on their order.
+\end{theorem}
+
+\begin{proof}
+Each $E$ channel multiplies by $2$; each $O$ channel divides by $3$ (after subtracting $1$, which is handled by $B$). Since multiplication and division commute on the coefficient of $x$, $A$ is independent of order. \qedhere
+\end{proof}
+
+\section{The order coefficient $B$}
+
+\begin{theorem}[Formula for $B$]
+For a word $W$:
+\[
+B(W) = -\sum_{\substack{j=1 \\ w_j = O}}^{L} \frac{2^{E_{>j}}}{3^{O_{>j}+1}},
+\]
+where $E_{>j}$ and $O_{>j}$ are the numbers of $E$ and $O$ channels, respectively, in positions after $j$.
+\end{theorem}
+
+\begin{proof}
+Induct on word length. An $E$ channel doubles both $A$ and $B$. An $O$ channel maps $\Phi_W(x) = Ax+B$ to:
+\[
+\Phi_{WO}(x) = \frac{\Phi_W(x)-1}{3} = \frac{A}{3}x + \frac{B-1}{3}.
+\]
+Summing these contributions yields the formula. \qedhere
+\end{proof}
+
+\begin{remark}[Precision]
+$A, B \in \mathbb{Q}$ — rational coefficients, not necessarily integers. The value $R(W) := A(W)+B(W)$ is a positive integer when the word is accepted and starts from root $1$. Example $EEEEO$:
+\[
+A = \frac{16}{3}, \quad B = -\frac{1}{3}, \quad A+B = 5.
+\]
+\end{remark}
+
+\section{Full acceptance — prefixes}
+
+\begin{definition}[Prefix value]
+For a word $W$, define $R_k := A(W_k)+B(W_k)$ where $W_k$ is the prefix of length $k$.
+\end{definition}
+
+\begin{theorem}[Acceptance condition]
+$W$ is accepted if and only if:
+\begin{enumerate}[label=(\roman*)]
+  \item $R_k \in \mathbb{Z}_{>0}$ for all $k \in \{1,\dots,L\}$.
+  \item For every $j$ with $w_j = O$: $\;R_{j-1} \equiv 4 \pmod 6$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+Checking only $R_L$ is insufficient. Condition (ii) requires that every entry into an $O$ channel satisfies the alphabet condition at that specific moment.
+\end{remark}
+
+\section{First break}
+
+\begin{definition}[First break]
+\[
+k^{*}(W) = \min\{k \in \{1,\dots,L\} : \text{acceptance fails at } W_k\}.
+\]
+\end{definition}
+
+\begin{remark}
+If no such $k^{*}$ exists, the word is accepted. The first break is the first position where prefix conditions collapse — we do not judge the word as a whole only.
+\end{remark}
+
+\section{Repair distance}
+
+\begin{definition}[Repair distance]
+\[
+d_{\mathrm{repair}}(W) = \min_{V \in \mathcal{A}(W)} d_{\mathrm{adj}}(W, V),
+\]
+where:
+\begin{itemize}
+  \item $\mathcal{A}(W)$: the set of accepted words (satisfying §4) of the same length as $W$.
+  \item $d_{\mathrm{adj}}$: Hamming distance on symbols — the number of positions where the two words differ.
+\end{itemize}
+\end{definition}
+
+\begin{remark}[Experimental scope]
+On $200$ words, lengths $1$ to $8$, integers $1$ to $500$:
+\[
+d_{\mathrm{repair}} = 0\ (12), \quad 1\ (80), \quad 2\ (108).
+\]
+\textbf{No general law} is proved guaranteeing $d_{\mathrm{repair}}(W) \le 2$ for every word. The figures above are descriptive of the tested range only.
+\end{remark}
+
+\section{Final status table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{4.5cm}p{1.8cm}p{4.5cm}p{1.5cm}@{}}
+\toprule
+\textbf{Item} & \textbf{Status} & \textbf{Verdict} & \textbf{Ref.} \\
+\midrule
+Definition of $P_{\mathrm{full}}$ & proved & exact inverse of $T$ & §8a \\
+Preventing root re-insertion via \texttt{seen} & proved & edge preserved in $P_{\mathrm{full}}(4)=\{8,1\}$ & §8a \\
+M1 — preimage characterization & proved & — & §8a \\
+M2 — branching bound $|L_d| \le 2^d$ & proved & — & §8b \\
+M3 — monotonicity of $|L_d|$ & \textbf{conditional} & missing step declared & §8c \\
+M4 — $h(v)=d$ on $L_d$ & proved & structural induction & §8d \\
+Lemma 2 — forward/backward equivalence & proved & for those reaching 1, both directions & §8e \\
+Separation theorem & proved & equivalence, proves neither side & §8f \\
+JST-22-A / 23 / 24 / 25-A & numerical & within tested range & — \\
+JST-35 / 36 / 37 & numerical & tree certificate up to $D=16$ & — \\
+Physical model v5 & theoretical & testable, no measurements & — \\
+\midrule
+Reachability of every $n \in \mathbb{N}^{+}$ & \textbf{open} & Collatz conjecture & — \\
+$\bigcup_d L_d = \mathbb{N}^{+}$ & \textbf{open} & tree completeness & — \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{tcolorbox}[colback=yellow!10,colframe=orange!70!black,title=Essential warning]
+Success of the tests on $27$, $84$, $160$, or $500$ \textbf{does not mean} tree completeness. Tree completeness is an open conjecture. The tests check internal consistency of AB theory on specific cases; they do not prove the general conjecture.
+\end{tcolorbox}
+
+\section{Proof summaries}
+
+\subsection*{§8a — M1: preimage characterization}
+From the definition of preimages, the even channel yields one preimage $2n$, and the odd channel adds a preimage exactly when $n \equiv 4 \pmod 6$:
+\[
+P_{\mathrm{full}}(n) = \{2n\} \cup \begin{cases} \left\{\tfrac{n-1}{3}\right\} & n \equiv 4 \pmod 6, \\ \varnothing & \text{otherwise}. \end{cases}
+\]
+
+\subsection*{§8b — M2: branching bound}
+Each node has at most two children. Hence $|L_{d+1}| \le 2|L_d|$, and by induction $|L_d| \le 2^d$.
+
+\subsection*{§8c — M3: monotonicity of $|L_d|$ (conditional)}
+The injection $u \mapsto 2u$ preserves distinctness, but alone it does not prove that $2u \in L_{d+1}$ rather than an earlier layer. Monotonicity holds only if one proves: for every $u \in L_d$, $2u \notin \bigcup_{j \le d} L_j$. \textbf{This step is missing — hence M3 is conditional.}
+
+\subsection*{§8d — M4: $h(v)=d$ on $L_d$}
+Layers are defined by first arrival. Hence node depth equals first-arrival time, by structural induction on $d$.
+
+\subsection*{§8e — Lemma 2}
+The forward map is a function; every correct reverse path corresponds to a forward path traversed backwards — for those reaching $1$, in both directions.
+
+\subsection*{§8f — Separation theorem}
+Completeness of the layer union $\iff$ every $n$ has a reverse path from the root $\iff$ every $n$ reaches $1$ forward. Equivalence — proves neither side.
+
+\section{The open research question}
+
+\begin{tcolorbox}[colback=blue!5,colframe=blue!50!black,title=Central question]
+Can we derive the existence conditions of an accepted DNA word for a general $n$, \textbf{without} first running Collatz on it?
+\end{tcolorbox}
+
+This is the heart of the AB project. The nine tests and four certificates are inspection tools, not an answer to this question.
+
+\section*{References}
+\begin{itemize}
+  \item Al-Jabri, A. (2026). \textit{JST-17 AB · Tree v9.9.1}. \texttt{jabri-com.vercel.app}.
+  \item Lagarias, J. C. (Ed.) (2010). \textit{The Ultimate Challenge: The $3x+1$ Problem}. AMS.
+\end{itemize}
+
+\end{document}

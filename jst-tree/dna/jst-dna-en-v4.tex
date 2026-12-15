@@ -1,0 +1,107 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\title{Appendix M-3.5 --- The Exact Ratio Before the Limit: Completion of P2}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\section*{Source and Status}
+
+This appendix is transferred, derivation-for-derivation, from \texttt{jst-bridge-ar.html} --- Appendix M-3.5 --- JST-BRIDGE.
+M-3.5.5 and M-3.5.6 are transferred together; the proof is not separated from its conditions.
+The rulings of M-1 through M-5 remain unchanged.
+
+\textbf{Status of this appendix:} a conditional derivation only. It does not prove that nature satisfies the spectrum and cutoff hypotheses,
+and it does not promote P2 to an experimentally established physical result. Everything in it is conditional on the dispersion and cutoff hypotheses.
+
+\section{M-3.5.1 --- Cutoff Criterion and the Two Dispersion Formulas}
+
+\begin{equation*}
+\Delta_E(q) = 2\kappa q^2, \qquad \Delta_O(q) = 6\kappa q(q+1).
+\end{equation*}
+Cutoff criterion: $6|\kappa| q(q+1) \leq \Gamma$ for channel $O$, and $2|\kappa| q^2 \leq \Gamma$ for channel $E$.
+
+\section{M-3.5.2 --- Exact Solution Before the Floor}
+
+Definition: $X = \Gamma / |\kappa|$, $X > 0$. Then:
+\begin{equation*}
+q^*_E = \sqrt{\frac{\Gamma}{2|\kappa|}} = \sqrt{\frac{X}{2}}.
+\end{equation*}
+From $q^2 + q - \Gamma/(6|\kappa|) = 0$, the discriminant is $1 + 2X/3$, and the positive root is:
+\begin{equation*}
+q^*_O = \frac{-1 + \sqrt{1 + 2X/3}}{2}.
+\end{equation*}
+
+\section{M-3.5.3 --- Exact Ratio Without Taking the Limit}
+
+\begin{equation*}
+R(X) = \frac{q^*_O}{q^*_E} = \frac{\sqrt{1 + 2X/3} - 1}{\sqrt{2X}}
+= \sqrt{\frac{1}{3} + \frac{1}{2X}} - \frac{1}{\sqrt{2X}}.
+\end{equation*}
+For every finite $X$: $0 < R(X) < 1/\sqrt{3}$ --- approach from below.
+
+\section{M-3.5.4 --- First Correction}
+
+\begin{equation*}
+R(X) = \frac{1}{\sqrt{3}} - \frac{1}{\sqrt{2X}} + \frac{\sqrt{3}}{4X} + O(X^{-2}).
+\end{equation*}
+The leading correction is negative, with coefficient $-1/\sqrt{2}$ and order $X^{-1/2}$.
+Example: $X = 200$ gives $R \approx 0.57735 - 0.05000 + 0.00217 = 0.52952$.
+
+\section{M-3.5.5 --- Floor Error}
+
+\begin{equation*}
+R_{\mathrm{floor}} = \frac{\lfloor q^*_O \rfloor}{\lfloor q^*_E \rfloor}, \qquad
+|R_{\mathrm{floor}} - R(X)| \leq \frac{2}{\lfloor q^*_E \rfloor}, \quad q^*_E \geq 2.
+\end{equation*}
+Proof: put $a = q^*_O$ and $b = q^*_E$ and $B = \lfloor b \rfloor$.
+From M-3.5.3 we have $0 < a < b$. From the definition of floor:
+\begin{equation*}
+\left| \frac{\lfloor a \rfloor}{B} - \frac{a}{b} \right|
+\leq \frac{a - \lfloor a \rfloor}{B} + \frac{a(b-B)}{bB}
+< \frac{1}{B} + \frac{1}{B} = \frac{2}{B}.
+\end{equation*}
+This is an ``improved proven bound'', not a ``sharp bound'': we have not proved that equality or approach to it is attainable under the constraints of the problem.
+The floor error is of order $O(X^{-1/2})$ --- the same order as the leading correction --- so it must not be neglected in numerical comparison.
+Comparison with experiment is made against $R_{\mathrm{floor}}$, not against $1/\sqrt{3}$.
+
+\section{M-3.5.6 --- General Form and the Condition for $1/\sqrt{3}$ to Appear}
+
+Let $\Gamma_O(t)$ and $\Gamma_E(t)$ be positive, with limit variable $t$.
+With shared $\kappa$: put $X_E(t) = \Gamma_E(t)/|\kappa(t)|$ and $X_O(t) = \Gamma_O(t)/|\kappa(t)|$
+--- $X$ here is a cutoff coefficient, not the limit variable. The limit variable is $t$.
+If $L = \lim_{t\to\infty} \Gamma_O(t)/\Gamma_E(t)$ exists, with $0 < L < \infty$,
+and the divergence condition $X_E(t) \to \infty$ holds, then:
+\begin{equation*}
+\lim_{t\to\infty} R(t) = \sqrt{\frac{L}{3}}.
+\end{equation*}
+The divergence condition is necessary: neglecting the constant term $(-1)$ in the $O$-channel root is valid only if the cutoff coefficient itself diverges.
+Counterexample: if $\Gamma_O$ and $\Gamma_E$ stay positive constants, their ratio is constant (and has a limit),
+but $R$ stays fixed at its exact value and need not equal $\sqrt{L/3}$.
+Under the two conditions --- a positive finite limit $L$ for the ratio, and divergence $X_E(t) \to \infty$ --- we have:
+$\lim R = 1/\sqrt{3}$ if and only if $L = 1$.
+And if the ratio $\Gamma_O(t)/\Gamma_E(t)$ oscillates and does not converge, then in the shared-$\kappa$ case there is no final limit in this form, and we do not declare one.
+
+If $\kappa$ also differs: $X_O(t) = \Gamma_O(t)/|\kappa_O(t)|$ and $X_E(t) = \Gamma_E(t)/|\kappa_E(t)|$.
+The single composite ratio is:
+\begin{equation*}
+L_* = \lim_{t\to\infty} \left[ \frac{\Gamma_O(t)}{\Gamma_E(t)} \cdot \frac{|\kappa_E(t)|}{|\kappa_O(t)|} \right].
+\end{equation*}
+If $L_*$ exists, with $0 < L_* < \infty$, and $X_O(t) \to \infty$ and $X_E(t) \to \infty$ hold, then:
+\begin{equation*}
+\lim R = \sqrt{\frac{L_*}{3}}.
+\end{equation*}
+Convergence of the two ratios separately is sufficient, not necessary:
+each ratio may fail to converge while their product converges by cancellation of oscillations.
+Therefore: we declare no final limit in this form except when the positive finite limit $L_*$ exists
+and $X_O(t) \to \infty$ and $X_E(t) \to \infty$ hold.
+
+\section*{What Would Falsify It}
+
+Measuring $q_{\max,4}/q_{\max,2}$ at known $X$ and comparing it with $R_{\mathrm{floor}}(X)$, not with $1/\sqrt{3}$.
+If it disagrees outside the floor bound, this cutoff formula falls --- not the whole bridge.
+
+\end{document}

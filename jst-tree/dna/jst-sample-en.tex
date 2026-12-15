@@ -1,0 +1,416 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[english]{babel}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\usepackage{geometry}
+\geometry{a4paper,margin=2.2cm}
+\usepackage{fancyhdr}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small JST-106 v1.3 + JST-SAMPLE}
+\fancyhead[R]{\small Jabri Tree --- Derivation and Sample}
+\fancyfoot[C]{\small \thepage}
+\fancyfoot[L]{\small From Sana'a to the World}
+\fancyfoot[R]{\small \textcopyright\ 2026 Eng. Abdulla Mohammed Nasser Al-Jabri}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+\vspace*{1.0cm}
+{\Large\bfseries JST-106 v1.3 + JST-SAMPLE}\\[0.4cm]
+{\LARGE\bfseries Jabri Tree --- Derivation and Sample}\\[0.4cm]
+{\large Al-Jabri Tree --- Derivation and Sample}\\[0.8cm]
+{\large The derivation and the sample --- from the root to the crown, and from the crown back to the root}\\[1.0cm]
+\rule{0.7\textwidth}{0.8pt}\\[0.6cm]
+{\large\bfseries Eng. Abdulla Mohammed Nasser Al-Jabri}\\[0.3cm]
+{\large Eng. Abdulla Mohammed Nasser Al-Jabri}\\[0.4cm]
+Independent Researcher --- Sana'a, Republic of Yemen\\
+Independent Researcher --- Sana'a, Republic of Yemen\\[0.5cm]
+ORCID: 0009-0003-3319-3822\\
+Email: \href{mailto:jabri62018@gmail.com}{jabri62018@gmail.com}\\
+Website: \href{https://jabri-com.vercel.app/}{jabri-com.vercel.app}\\[0.6cm]
+{\large 13 December 2026}\\[0.2cm]
+{\large Version: JST-106 v1.3 --- Final Corrected Version}\\[0.2cm]
+DOI: \href{https://doi.org/10.5281/zenodo.25156389}{10.5281/zenodo.25156389}\\[0.8cm]
+\rule{0.7\textwidth}{0.8pt}\\[0.4cm]
+{\large Al-Jabri and his tree are a world of their own.}
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------------- Abstract ----------------
+\section{Abstract}
+This document presents a physical derivation of the two laws of the Jabri Tree, and a testable numerical sample applying the children rule. One tree, one root, one parent for every node, one road back. Calculation is one thing, interpretation is another, proof is a third --- and the Tree states its own law.
+
+The document separates three functions, each in its own place: the forward map, the children of the inverse tree, and the parent function. Confusing them is the source of most errors in earlier formulations, and here the naming is fixed once and for all.
+
+% ---------------- Introduction ----------------
+\section{Introduction}
+\subsection{Research Question}
+Can the two laws of the Jabri Tree be derived from stated physical postulates, and can the transition of a node to its children be represented in an optical network, with the distribution of detection events measured and compared with what the Tree structure predicts?
+
+\subsection{Precision Map}
+\begin{longtable}{p{0.32\textwidth}p{0.58\textwidth}}
+\toprule
+\textbf{Item} & \textbf{Status} \\
+\midrule
+\endhead
+Children rule of the Tree & Defined mathematically and applied in the sample. \\
+Nonlinear transformations & Conditional derivation from interaction and angular-selection postulates. \\
+Odd selection & Law of the Jabri Tree, an input from its law. \\
+Pruning at 4 & Consequence of the first-visit definition of the Tree. \\
+Beamsplitter & Mathematical model for amplitude distribution. \\
+Next step & Device and measurements. \\
+\bottomrule
+\end{longtable}
+
+% ---------------- Definitions ----------------
+\section{Fundamental Definitions: Three Functions, Not One}
+\begin{definition}[Forward map]
+The forward map $T$ is single-valued:
+\begin{equation}
+T(m) = \begin{cases}
+m/2 & m \text{ even} \\
+3m+1 & m \text{ odd}
+\end{cases}
+\end{equation}
+Examples: $T(8)=4$, $T(10)=5$, $T(5)=16$, $T(3)=10$.
+\end{definition}
+
+\begin{definition}[Children of the inverse tree]
+The children of a node $n$ are the solutions of $T(m)=n$:
+\begin{equation}
+P(n) = \{2n\} \cup \left\{\frac{n-1}{3} : n \equiv 4 \pmod 6\right\}.
+\end{equation}
+Examples: $P(16)=\{32,5\}$, $P(4)=\{8,1\}$, $P_{\mathrm{cut}}(4)=\{8\}$.
+\end{definition}
+
+\begin{definition}[Parent function]
+The parent function is the forward map itself: $p(m)=T(m)$. Every node has one parent. Examples: $p(8)=4$, $p(10)=5$, $p(32)=16$, $p(5)=16$.
+\end{definition}
+
+\textbf{Naming correction:} The formula $F(3)=\{6,10\}$ mixes the map with the children set. The correct statements are: $T(3)=10$, and $P(3)=\{6\}$. The formula $p(n)=(n-1)/3$ for $n\equiv 4 \pmod 6$ is not the parent function; the parent function is $T$. What $(n-1)/3$ gives is one child in $P(n)$, not the parent.
+
+\begin{longtable}{p{0.22\textwidth}p{0.38\textwidth}p{0.30\textwidth}}
+\toprule
+\textbf{Function} & \textbf{What it does} & \textbf{Example} \\
+\midrule
+\endhead
+$T$ --- Forward map & Takes a node and gives its forward image & $T(3)=10$ \\
+$P(n)$ --- Inverse children & Takes a node and gives what branched from it inversely & $P(4)=\{8,1\}$ \\
+$p(n)$ --- Parent & Takes a node and gives its unique parent, $p=T$ & $p(10)=5$ \\
+\bottomrule
+\end{longtable}
+
+% ---------------- Physical assumptions ----------------
+\section{Physical Assumptions}
+\begin{itemize}
+\item (A1) Ring cavity, resonance condition.
+\item (A2) OAM modes: $L_z \lvert q\rangle = \hbar q \lvert q\rangle$.
+\item (A3) Mode $1$ is pumped.
+\item (A4) Rotor preserves charge sign.
+\item (A4*) Odd-selection Law of the Jabri Tree: $A_D(q)=(1-(-1)^q)/2$ --- Odd enters O, even does not enter.
+\item (A5) 50:50 unitary beamsplitter.
+\item (A6) First-visit tree --- every node is visited once, parent is unique.
+\end{itemize}
+
+% ---------------- Derivation ----------------
+\section{Derivation}
+
+\subsection{Spectrum}
+\begin{lemma}[Spectrum]
+\begin{equation}
+\omega_q^{(0)} = q\Omega, \qquad \Omega = \frac{c}{n_0 R}.
+\end{equation}
+\begin{equation}
+\omega_q = \omega_q^{(0)} - \kappa q^2 = q\Omega - \kappa q^2.
+\end{equation}
+\end{lemma}
+The linear is the base. The quadratic is its extension --- dispersion correction above the base.
+
+\subsection{Angular Selection}
+\begin{lemma}[Angular selection]
+\begin{equation}
+\int_0^{2\pi} e^{i(-m+\sum i_j)\phi}\,d\phi = 2\pi\,\delta_{m,\sum i_j} \implies m = \sum i_j.
+\end{equation}
+\end{lemma}
+
+\subsection{Even Branch}
+\begin{lemma}[Branch E]
+\begin{equation}
+H_2 = \hbar g_2 a_{2q}^\dagger a_q^2 + \text{h.c.} \implies m = 2q.
+\end{equation}
+\end{lemma}
+
+\subsection{Threefold Branch}
+\begin{lemma}[Branch O]
+\begin{equation}
+H_4 = \hbar g_4 a_{3q+1}^\dagger a_q^3 a_1 + \text{h.c.} \implies m = 3q+1.
+\end{equation}
+\end{lemma}
+
+\subsection{Odd Selection: Law of the Tree}
+\begin{lemma}[Odd selection]
+\begin{equation}
+A_D(q) = \frac{1-(-1)^q}{2}.
+\end{equation}
+\end{lemma}
+This is the Jabri Tree's selection law: Odd enters O, even does not enter. Its law, and it states it.
+
+\subsection{Pruning at 4}
+\begin{lemma}[Pruning]
+\begin{equation}
+P(4) = \{8,\,1\}.
+\end{equation}
+Because $2\times 4 = 8$, and $(4-1)/3 = 1$ with $4 \equiv 4 \pmod 6$.
+\begin{equation}
+P_{\mathrm{cut}}(4) = \{8\}.
+\end{equation}
+\end{lemma}
+\textbf{First visit:} The Tree visits every node once. Node $1$ visited first as root. So we do not revisit it as a child of $4$. We delete the edge $4 \to 1$, and keep $4 \to 8$.
+
+\subsection{Dispersion}
+\begin{lemma}[Dispersion]
+\begin{equation}
+\Delta_2(q) = -2\kappa q^2, \qquad \Delta_4(q) = -6\kappa q(q+1).
+\end{equation}
+\begin{equation}
+\boxed{\frac{q_{\max,4}}{q_{\max,2}} \approx \frac{1}{\sqrt{3}}}.
+\end{equation}
+\end{lemma}
+
+\subsection{Building O from Sequential Sum-Frequency Interactions}
+\begin{itemize}
+\item Stage 1: $q+q \to 2q$.
+\item Stage 2: $q+1 \to q+1$.
+\item Stage 3: $2q+(q+1) \to 3q+1$.
+\end{itemize}
+\begin{equation}
+\Delta_E + \Delta_a + \Delta_b = \omega_{3q+1} - 3\omega_q - \omega_1.
+\end{equation}
+Each stage has its own resonance: $\Delta_E=0$ and $\Delta_a=0$ and $\Delta_b=0$ each separately. Zero sum is not enough.
+
+% ---------------- Predictions ----------------
+\section{Results and Predictions}
+\begin{longtable}{p{0.25\textwidth}p{0.30\textwidth}p{0.35\textwidth}}
+\toprule
+\textbf{Experiment} & \textbf{Tree Prediction} & \textbf{What Refutes It} \\
+\midrule
+\endhead
+Interference filter & Separation of even from odd & Absence of alternation. \\
+Second channel & $4,10,16,22,\ldots$ & Non-matching outputs above leakage. \\
+First channel --- for odd & $2,6,10,14,\ldots$ & Absence of pattern despite coupling and resonance. \\
+First channel --- for all $q$ & $2,4,6,8,\ldots$ & Absence of pattern despite coupling and resonance. \\
+Dispersion & Deviations according to $\Delta_E(q)$ & Systematic deviation from equations. \\
+Deviation ratio & $\Delta_4/\Delta_E = 3(q+1)/q$ & Measured ratio disagreeing with model. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Blind Prediction Test}
+Calibrate the device with a set of $q$ values, predict in advance the outputs of unused values, measure them without changing selection settings.
+
+% ---------------- Sample ----------------
+\section{Numerical Sample: JST-SAMPLE}
+The sample represents a photon distribution between paths named after the Tree's children --- beamsplitter + detectors. Nonlinear interactions are in Part One, counting is in Part Two --- two stages in one world.
+
+\subsection{Sample Question}
+Can the transition of a Tree node to its children be represented in an optical network, then measure the distribution of detection events and compare it with what the Tree structure predicts?
+
+\subsection{Sample Setup}
+\begin{longtable}{p{0.35\textwidth}p{0.55\textwidth}}
+\toprule
+\textbf{Parameter} & \textbf{Default Value} \\
+\midrule
+\endhead
+Input node $n$ & $16$ \\
+Number of photons / trials $N_0$ & $100\,000$ \\
+Probability to route to first channel $p$ & $0.5$ \\
+Path efficiency per stage $\eta$ & $0.92$ \\
+Number of stages $D$ & $1$ \\
+\bottomrule
+\end{longtable}
+Interpretation of $p$: power / detection share routed to the first child channel before loss.
+
+\subsection{Children Rule}
+\begin{equation}
+P(n) = \{2n\} \cup \{(n-1)/3 \text{ if } n \equiv 4 \pmod 6\}.
+\end{equation}
+With pruning: $P(4)=\{8,1\}$ before cut, and $P_{\mathrm{cut}}(4)=\{8\}$ after.
+\begin{equation}
+P(16) = \{32,\,5\}.
+\end{equation}
+Node $16$ has two children in the inverse tree: $32$ and $5$. The forward map is different: $T(16)=8$.
+
+\subsection{Optical Equation}
+For the ideal two-input / two-output beamsplitter:
+\begin{equation}
+U = \begin{pmatrix} \sqrt{p} & i\sqrt{1-p} \\ i\sqrt{1-p} & \sqrt{p} \end{pmatrix}.
+\end{equation}
+\begin{equation}
+\lvert\psi_{\mathrm{out}}\rangle = \sqrt{p}\,\lvert a\rangle + i\sqrt{1-p}\,\lvert b\rangle.
+\end{equation}
+\begin{equation}
+P(a)=p,\quad P(b)=1-p,\quad P(a)+P(b)=1.
+\end{equation}
+The photon does not duplicate. It spreads in a superposition of two paths. Accumulated counts come from repeating the experiment.
+
+\subsection{Sample Results: Example $n=16$}
+\begin{longtable}{p{0.12\textwidth}p{0.20\textwidth}p{0.18\textwidth}p{0.22\textwidth}p{0.22\textwidth}}
+\toprule
+\textbf{Channel} & \textbf{Child Node} & \textbf{Probability} & \textbf{Count Before Loss} & \textbf{Count After Loss} \\
+\midrule
+\endhead
+1 & 32 & 0.5000 & 50,000 & 46,000 \\
+2 & 5 & 0.5000 & 50,000 & 46,000 \\
+\bottomrule
+\end{longtable}
+Probability balance is preserved before loss; total loss is computed separately. Total before loss $100\,000$, after loss $92\,000$.
+
+\subsection{Expansion to Multiple Stages}
+\begin{enumerate}
+\item Start with frontier $\{n\}$, and seen set $\{n\}$.
+\item At each depth $d$: replace every node in the frontier by its children from $P_{\mathrm{cut}}$, and add new children to the seen set.
+\item If the frontier empties, stop. The actual depth is the last depth the frontier reached.
+\item Expected events at actual depth $d$: $N_0\eta^{d}$.
+\end{enumerate}
+Example $n=16$, $D=1$:
+\begin{longtable}{p{0.15\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}}
+\toprule
+\textbf{Depth $d$} & \textbf{Nodes in Frontier} & \textbf{Cumulative Distinct Nodes} & \textbf{Events $N_0\eta^d$} \\
+\midrule
+\endhead
+0 & 1 & 1 & 100,000 \\
+1 & 2 & 3 & 92,000 \\
+\bottomrule
+\end{longtable}
+
+\subsection{What Can Be Checked with the Sample?}
+\begin{enumerate}
+\item Matching the number of actual outputs to the number of children given by the Tree rule.
+\item Measuring probability / power of each channel and calibrating $p$.
+\item Measuring efficiency of each path separately.
+\item Testing repeatability by changing $N_0$, $p$, $\eta$ and network depth.
+\item Testing interference only when channels are recombined to a common output with phase control.
+\end{enumerate}
+
+\subsection{Tree Law Register}
+\begin{longtable}{p{0.35\textwidth}p{0.55\textwidth}}
+\toprule
+\textbf{Item} & \textbf{Law in Jabri Tree} \\
+\midrule
+\endhead
+Children rule $P(n)$ & Tree Law --- $P(4)=\{8,1\} \to P_{\mathrm{cut}}(4)=\{8\}$. \\
+Forward map $T$ & Tree Law --- separate from $P(n)$. \\
+Amplitude distribution $\sqrt{p}$ and $\sqrt{1-p}$ & Ideal beamsplitter representation; $p$ is a measurable parameter. \\
+Probability sum conservation & Mathematical result from state normalization before loss. \\
+Loss law $\eta^d$ & Conditional on homogeneous efficiency --- and on actual $d$. \\
+Odd selection & Jabri Tree Law --- $A_D=(1-(-1)^q)/2$. \\
+Pruning at 4 & First-visit definition --- $P(4)=\{8,1\} \to P_{\mathrm{cut}}(4)=\{8\}$. \\
+\bottomrule
+\end{longtable}
+
+% ---------------- Protocol ----------------
+\section{Inspection Protocol}
+Single-photon source or photon-pair source, calibratable beamsplitter / wave comparator, guided paths representing child channels, and single-photon detectors. Record pulse counts, detection rates, coincidences, back-loss, and efficiency of each detector and path.
+
+% ---------------- Conclusion ----------------
+\section{Conclusion}
+Jabri Tree: one tree, one root, one parent for every node, one road back. The derivation builds the forward map, the sample applies the children rule, and first visit cuts the return to the root.
+
+% ---------------- References ----------------
+\section{References and Previous Versions}
+\subsection{Current Reference}
+\begin{itemize}
+\item JST-106 v1.3 + JST-SAMPLE --- Jabri Tree: Derivation and Sample, 13 December 2026.
+\item Reference release: v2.0.0 --- JST Tree Challenge.
+\item DOI: \href{https://doi.org/10.5281/zenodo.25156389}{10.5281/zenodo.25156389}.
+\item Zenodo record: \href{https://zenodo.org/records/25156389}{zenodo.org/records/25156389}.
+\item OpenAIRE record: \href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25156389}{explore.openaire.eu}.
+\item Release repository: \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0}{Jabri-web/Jabri\_Checkout --- v2.0.0}.
+\item Website: \href{https://jabri-com.vercel.app/}{jabri-com.vercel.app}.
+\end{itemize}
+
+\subsection{Previous Versions}
+\begin{longtable}{p{0.22\textwidth}p{0.28\textwidth}p{0.40\textwidth}}
+\toprule
+\textbf{Version} & \textbf{Identifier} & \textbf{Note} \\
+\midrule
+\endhead
+v9.2.0 & DOI: 10.5281/zenodo.24833659 & Earlier version in the JST series. \\
+v9.3.0 & DOI: 10.5281/zenodo.24843146 & Frozen draft, 4 December 2026; reference for JST-106. \\
+v9.4.0 & DOI: 10.5281/zenodo.24900465 & JST --- Jabri Structural Theory. \\
+v2.0.0 & DOI: 10.5281/zenodo.25156389 & JST Tree Challenge; current reference. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Related Working Files}
+\begin{itemize}
+\item \texttt{jst-106-sample-ar.html} --- Interactive version: Derivation + Sample --- Arabic.
+\item \texttt{jst-106-sample-en.html} --- Interactive version: Derivation + Sample --- English.
+\item \texttt{jst-sample-ar.html} --- Model --- Arabic.
+\item \texttt{jst-challenge.html} --- Challenge --- Arabic.
+\item \texttt{jst-tree1.png} to \texttt{jst-tree8.png} --- Tree figures, placed beside the \texttt{.tex} file under the same names.
+\end{itemize}
+
+\vspace{1cm}
+\begin{center}
+\rule{0.6\textwidth}{0.6pt}\\[0.3cm]
+From Sana'a to the World.\\
+Eng. Abdulla Mohammed Nasser Al-Jabri --- \href{mailto:jabri62018@gmail.com}{jabri62018@gmail.com} --- \href{https://jabri-com.vercel.app/}{jabri-com.vercel.app}\\
+ORCID: 0009-0003-3319-3822\\
+Edition: 13 December 2026 --- \textcopyright\ 2026
+\end{center}
+
+
+% ================= Links of This Version =================
+\section*{Links of This Version}
+\label{sec:links-v3}
+
+\begin{center}
+\textbf{JST Sample Test --- v3.0.0}
+\end{center}
+
+\begin{enumerate}
+  \item \textbf{v3.0.0 - JST Sample test Repo release link}\\
+  \url{https://github.com/Jabri-web/Jabri_Checkout}
+
+  \item \textbf{v3.0.0 - JST Tree Sample Test release link}\\
+  \url{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0}
+
+  \item \textbf{v3.0.0 - JST Tree Sample Test Zenodo link}\\
+  \url{https://zenodo.org/records/25164907}
+
+  \item \textbf{v3.0.0 - JST Tree Sample Test DOI LINK}\\
+  \url{https://doi.org/10.5281/zenodo.25164907}
+
+  \item \textbf{v3.0.0 - JST Tree Sample Test OpenAIRE LINK}\\
+  \url{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25164907}
+\end{enumerate}
+
+\vspace{1em}
+\noindent
+\textbf{DOI:} 10.5281/zenodo.25164907\\
+\textbf{Version:} v3.0.0 --- JST Tree Sample Test\\
+\textbf{Site:} \url{https://jabri-com.vercel.app/}
+
+\vspace{1em}
+\begin{center}
+\emph{From Sana'a to the World.}\\
+\emph{Jabri and His Tree Are a World Alone.}
+\end{center}
+
+\end{document}

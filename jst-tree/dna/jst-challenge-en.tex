@@ -1,0 +1,281 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\title{A Tree Says: Find a Number Outside My Structure \\ Al-Jabri Tree}
+\author{Eng.\ Abdulla Mohammed Nasser Al-Jabri \\ Independent Researcher \\ Sana'a - Republic of Yemen \\ ORCID: 0009-0003-3319-3822 --- jabri62018@gmail.com --- jabri-com.vercel.app}
+\date{8 December 2026 / 13 December 2026 --- \texttt{jst-challenge-en.tex} v6.0}
+\begin{document}
+\maketitle
+\noindent\textbf{Name in headers:} Eng.\ Abdulla Al-Jabri \\
+\textbf{Reference:} \texttt{jabri-v930-ar.tex} --- OE v9.3.0 --- Frozen draft, 4 December 2026. \\
+\textbf{Records:} v9.2.0 DOI: 10.5281/zenodo.24833659 --- v9.3.0 DOI: 10.5281/zenodo.24843146.
+
+\begin{center}
+\href{https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-challenge-en.html}{English HTML} \quad
+\href{https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-challenge.html}{Arabic HTML} \quad
+\texttt{jst-challenge.tex}
+\end{center}
+
+% ---------- Abstract ----------
+\section*{Abstract}
+We derive Al-Jabri's tree from physical postulates, prove its internal geometry mathematically from frozen definitions, and state its completeness as a conjecture falsifiable by a single number. The paper separates three things: derivation, proof, and conjecture. What is proved is said to be proved; what is not proved is said to be not proved.\\
+\textbf{Rule:} Computation is one thing, interpretation is another, proof is a third.\\
+\textbf{Sentence:} Tonight's work is complete as derivation and protocol. The missing loop is measurement. And we do not claim we measured it.
+
+% ---------- Keywords ----------
+\section*{Keywords}
+Al-Jabri tree --- JST --- physical derivation --- mathematical proof --- basin --- mirror --- DNA --- conjecture --- falsifiability.
+
+% ---------- Contents ----------
+\section*{Contents}
+\textbf{This contents list is a reader's guide to the paper, not a closed certificate of achievement.} A title appearing here does not mean its content is proved. What is proved is known from the text of the section itself, not from its presence in the contents.
+\begin{enumerate}
+\item Abstract.
+\item Keywords.
+\item Contents.
+\item Introduction and research problem.
+\item Definitions and mathematical basis.
+\item Lemmas and proofs.
+\item Levels and the growth law.
+\item DNA, basin, mirror.
+\item The physical model and its derivations.
+\item Testable predictions.
+\item The conjecture and the open challenge.
+\item Results and discussion.
+\item Limits and what is not proved.
+\item Reproducibility.
+\item References.
+\item Appendices and figures.
+\end{enumerate}
+
+% ---------- Introduction ----------
+\section*{Introduction and research problem}
+\textbf{Problem:} Is $B(1) = \mathbb{N}^+$? Does my structure contain every number that belongs to it?\\
+The tree itself is mathematical. Its application to the photon is physical. Confusing them is the source of all confusion.\\
+Mathematics gives the structure. Physics gives the verification.\\
+\textbf{Sentence for the committee:} The tree is a mathematical object. Its physical realisation is a testable claim.\\
+We do not claim that the Collatz conjecture has been closed. We present three separated things: a physical derivation, a mathematical proof of what is proved only, and a conjecture + open challenge.
+
+% ---------- Definitions ----------
+\section*{Definitions and mathematical basis}
+\begin{align*}
+E(q) &= 2q, \qquad O(q) = 3q+1 \\
+S_0 &= \{1\}, \quad S_{n+1} = E(S_n) \cup O(S_n \cap \{\text{odd}\}), \quad S = \bigcup_{n\ge 0} S_n
+\end{align*}
+Pruned law: $P_{\mathrm{cut}}(x)=\{2x\}$ plus $\{(x-1)/3\}$ if $x \equiv 4 \pmod 6$ and $x\ge 4$, deleting $1$ if it appears.
+
+% ---------- Lemmas ----------
+\section*{Lemmas and proofs}
+\textbf{Lemma 1 --- Growth:} $E(q)-q=q>0$, $O(q)-q=2q+1>0$.\\
+\textbf{Lemma 2 --- No return:} Any forward orbit is strictly increasing.\\
+\textbf{Lemma 3 --- Unique parent:}
+\[
+p(n)=\begin{cases} n/2 & n \text{ even} \\ (n-1)/3 & n \equiv 4 \pmod 6 \end{cases}
+\]
+Priority $E>O$ resolves merging at $4$: $p(4)=2$.\\
+\textbf{Lemma 4 --- The tree:} Iterating $p$ is strictly decreasing, ends at $1$.\\
+\textbf{Lemma 5 --- Pruning at 4:} Generated edge $2\to 4$ via $E$. Non-generated edge $1\to 4$ via $O$.\\
+\textbf{Lemma 6 --- Closure:} $S$ is the smallest forward closure of $1$ under $E$ and $O$.\\
+\textbf{Lemma R7 --- Odd selection:} $A_D(q)=(1-(-1)^q)/2$.
+
+% ---------- Levels ----------
+\section*{Levels and the growth law}
+$L_0=\{1\}$, $L_1=\{2\}$, $L_2=\{4\}$, $L_3=\{8\}$, $L_4=\{16\}$, $L_5=\{32,5\}$, $L_6=\{64,10\}$, $L_7=\{128,21,20,3\}$, $L_8=\{256,42,40,6\}$, $L_9=\{512,85,84,80,13,12\}$, $L_{10}=\{1024,170,168,160,26,24\}$, $L_{11}=\{2048,341,340,336,320,53,52,48\}$, $L_{12}=\{4096,682,680,113,672,640,106,104,17,96\}$.\\
+Node counts: $1,1,1,1,1,2,2,4,4,6,6,8,10$. Sum up to $L_{10}=29$. Sum up to $L_{12}=47$.
+\[
+|L(d+1)|=|L_d|+C(d), \qquad C(d+1)=N_d(2)+N_d(5)
+\]
+
+% ---------- DNA ----------
+\section*{DNA, basin, mirror}
+\[
+\Phi_W(x)=Ax+B, \quad A=2^{N_E}/3^{N_O}, \quad R=\Phi_W(1)=A+B
+\]
+\[
+B_k(u)=\{v : p^k(v)=u\}, \quad |B_{k+1}(u)|=|B_k(u)|+C_k(u)
+\]
+\[
+B_{k+1}(u)=B_k(2u)\cup B_k((u-1)/3), \quad L_D=\bigsqcup_{u\in L_{D-k}} B_k(u)
+\]
+\[
+C_{k+1}(u)=N_k(u,2)+N_k(u,5), \quad W_{k+1}(u)=E\,W_k(2u)\sqcup O\,W_k((u-1)/3)
+\]
+The letter is added at the beginning. $\mathrm{Mirror}(\mathrm{Mirror}(W))=W$.
+
+% ---------- Physical ----------
+\section*{The physical model and its derivations}
+Assumptions: (A1) ring $R$, $\beta(\omega_q)\cdot 2\pi R=2\pi q$. (A2) $L_z|q\rangle=\hbar q|q\rangle$. (A3) mode $1$ is pumped. (A4) MZ with $\pi$ rotation. (A5) unitary 50:50 splitter. (A6) radial integral $\neq 0$.
+\begin{align*}
+\text{Spectrum: } \omega_q &= q\Omega, \quad \Omega=c/(n_0R) \\
+\text{Angular selection: } m &= \sum i_j \\
+H_2 &= \hbar g_2 a_{2q}^\dagger a_q^2 + h.c. \implies m=2q \\
+H_4 &= \hbar g_4 a_{3q+1}^\dagger a_q^3 a_1 + h.c. \implies m=3q+1 \\
+A_D(q) &= (1-(-1)^q)/2 \\
+\omega_q &= q\Omega-\kappa q^2, \quad \Delta_2=-2\kappa q^2, \quad \Delta_4=-6\kappa q(q+1) \\
+q_{\max,4}/q_{\max,2} &= 1/\sqrt{3}
+\end{align*}
+
+% ---------- Predictions ----------
+\section*{Testable predictions}
+\begin{enumerate}
+\item Structure prediction: the tree contains its full structure by the ascent law.
+\item Growth prediction: any basin grows by the local $C$ law.
+\item Residue prediction: $C_{k+1}(u)=N_k(u,2)+N_k(u,5)$, needing mod 18 then mod 54.
+\item Mirror prediction: records of any basin are built by adding a letter at the beginning.
+\item Level-13 prediction: $C_{12}=4$. So $|L_{13}|=14$. $L_{13}=\{8192,1365,1364,227,1360,226,1344,1280,213,212,35,208,34,192\}$.
+\item (P1) No channel $1\to 4$ via $O$ in the forward construction.
+\item (P2) Cutoff ratio $=1/\sqrt{3}$.
+\item (P3) Without pumping $1$, $O$ disappears and $E$ remains.
+\item (P4) If $\kappa$ grows, $q_{\max}$ falls as $1/\sqrt{|\kappa|}$.
+\end{enumerate}
+Every prediction is testable. The challenge is written: if one bracket is wrong --- let them show it.
+
+% ---------- Conjecture ----------
+\section*{The conjecture and the open challenge}
+\textbf{My structure contains every number that belongs to it.} \textbf{As a challenge:} I dare you to bring a number that is not in my structure?
+\[
+B(1) \stackrel{?}{=} \mathbb{N}^+
+\]
+Whoever finds one positive number outside the tree has demolished the conjecture. Whoever proves that no such number exists has proved the Collatz conjecture.\\
+Not finding a number outside the tree to this day is \textbf{not a proof}. It is strong verification.
+
+% ---------- Results ----------
+\section*{Results and discussion}
+We proved the tree mathematically: from definition + growth + well-founding. We proved the tree physically: from resonance + $L_z$ + $\chi^{(2)}$ + $\chi^{(4)}$.\\
+\textbf{Foundations are complete as derivation and protocol. The missing loop is measurement. And we do not claim we measured it.}
+
+% ---------- Limits ----------
+\section*{Limits and what is not proved}
+\textbf{What we proved:} how $2q$ and $3q+1$ come out, how the odd is selected, how $4$ is pruned.\\
+\textbf{What we did not prove:} why nature chooses this tree in particular --- that is interpretation, not derivation.\\
+\textbf{What we did not prove:} that every positive integer belongs to the basin of the root --- a conjecture.\\
+\textbf{What we did not prove:} a closed formula for basin size.\\
+Proving that basin partitions cover each existing level does not prove that the union of levels equals all positive integers.
+
+% ---------- Reproducibility ----------
+\section*{Reproducibility}
+\textbf{Recomputed:} levels $L_0$ to $L_{12}$ from $P_{\mathrm{cut}}$, the growth law, the residue law, basin $5$ up to $B_6$.\\
+\textbf{Not performed:} physical measurement. The physical derivation is presented for examination; it is not claimed to have been measured.\\
+Reproduction starts from the frozen definitions, not from the results.
+
+% ---------- References ----------
+\section*{References}
+\begin{enumerate}
+\item \texttt{jabri-v930-ar.tex} --- OE v9.3.0 --- Frozen draft, 4 December 2026 --- approved reference file.
+\item v9.2.0 record --- DOI: 10.5281/zenodo.24833659.
+\item v9.3.0 record --- DOI: 10.5281/zenodo.24843146.
+\item JST-ONE --- 8 December 2026.
+\item JST-114-F --- physical clause (F1--F4) + assumptions A1--A6.
+\item JST-114-M --- mathematical appendix.
+\item JST-114-T --- predictions P1--P6.
+\end{enumerate}
+
+% ---------- Appendices ----------
+\section*{Appendices and figures}
+\textbf{Appendix A --- Level 13:} $C_{12}=4$, so $|L_{13}|=14$.\\
+\textbf{Appendix B --- Figures:} figures of the tree follow the reference files. A drawing describes what was built; it does not prove what was not proved. Place the image files beside the \texttt{tex} file with the same names: \texttt{jst-tree1.png} to \texttt{jst-tree8.png}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{jst-tree1.png}
+\caption{jst-tree1.png --- From 1 to 8 --- the root}
+\label{fig:jst-tree1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{jst-tree2.png}
+\caption{jst-tree2.png --- From 1 to 8}
+\label{fig:jst-tree2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{jst-tree3.png}
+\caption{jst-tree3.png --- From 1 to 8}
+\label{fig:jst-tree3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{jst-tree4.png}
+\caption{jst-tree4.png --- From 1 to 8}
+\label{fig:jst-tree4}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{jst-tree5.png}
+\caption{jst-tree5.png --- From 1 to 8}
+\label{fig:jst-tree5}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{jst-tree6.png}
+\caption{jst-tree6.png --- From 1 to 8}
+\label{fig:jst-tree6}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{jst-tree7.png}
+\caption{jst-tree7.png --- From 1 to 8}
+\label{fig:jst-tree7}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{jst-tree8.png}
+\caption{jst-tree8.png --- From 1 to 8}
+\label{fig:jst-tree8}
+\end{figure}
+
+\vspace{1em}
+\noindent Edition 13 December 2026 --- \copyright\ 2026 Eng.\ Abdulla Mohammed Nasser Al-Jabri --- From Sana'a to the world.\\
+Eng.\ Abdulla Mohammed Nasser Al-Jabri --- Independent Researcher --- Sana'a - Republic of Yemen\\
+ORCID: 0009-0003-3319-3822 --- jabri62018@gmail.com --- jabri-com.vercel.app\\
+v9.2.0 DOI: 10.5281/zenodo.24833659 --- v9.3.0 DOI: 10.5281/zenodo.24843146 --- Reference: jabri-v930-ar.tex
+
+
+% ================= JST v2.0.0 — LINKS — قبل نهاية الملفات =================
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  citecolor=blue
+}
+
+% ---------- JST Tree Challenge — v2.0.0 — الروابط الخمسة ----------
+\section*{JST Tree Challenge — v2.0.0 — Links}
+
+\begin{itemize}
+  \item \textbf{1. Repo — v2.0.0 release repo link:}\\
+  \url{https://github.com/Jabri-web/Jabri_Checkout}
+
+  \item \textbf{2. Release — v2.0.0 JST Tree Challenge release link:}\\
+  \url{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0}
+
+  \item \textbf{3. Zenodo.org — v2.0.0 tree challenge record:}\\
+  \url{https://zenodo.org/records/25156389}
+
+  \item \textbf{4. DOI record — v2.0.0 challenge:}\\
+  \url{https://doi.org/10.5281/zenodo.25156389}
+
+  \item \textbf{5. OpenAIRE record — v2.0.0 tree challenge:}\\
+  \url{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25156389}
+\end{itemize}
+
+\vspace{1em}
+\noindent
+\textbf{DOI:} \url{https://doi.org/10.5281/zenodo.25156389} \\
+\textbf{Version:} v2.0.0 — JST Tree Challenge \\
+\textbf{Site:} \url{https://jabri-com.vercel.app/}
+
+% ================= END JST v2.0.0 — LINKS =================
+\end{document}

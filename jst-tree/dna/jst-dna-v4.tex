@@ -1,0 +1,110 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\title{ملحق M-3.5 --- النسبة الدقيقة قبل الحد: استكمال P2}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri}
+\date{15 ديسمبر 2026}
+\begin{document}
+\maketitle
+
+\section*{المرجع والحالة}
+
+هذا الملحق منقول، اشتقاقاً باشتقاق، من \textenglish{\texttt{jst-bridge-ar.html}} --- ملحق M-3.5 --- JST-BRIDGE.
+يُنقل M-3.5.5 و M-3.5.6 معاً، ولا يُفصل البرهان عن شروطه. أحكام M-1 إلى M-5 باقية دون تغيير.
+
+\textbf{وضع هذا الملحق:} اشتقاق شرطي فقط. لا يثبت أن الطبيعة تحقق فرضيتي الطيف والقطع،
+ولا يرقّي P2 إلى نتيجة فيزيائية مثبتة. كل ما فيه مشروط بفرضيتي التشتت والقطع.
+
+\section{M-3.5.1 --- معيار القطع وصيغتا التشتت}
+
+\begin{equation*}
+\Delta_E(q) = 2\kappa q^2, \qquad \Delta_O(q) = 6\kappa q(q+1).
+\end{equation*}
+معيار القطع: $6|\kappa| q(q+1) \leq \Gamma$ لقناة $O$، و $2|\kappa| q^2 \leq \Gamma$ لقناة $E$.
+
+\section{M-3.5.2 --- الحل الدقيق قبل الأرضية}
+
+تعريف: $X = \Gamma / |\kappa|$، $X > 0$. إذن:
+\begin{equation*}
+q^*_E = \sqrt{\frac{\Gamma}{2|\kappa|}} = \sqrt{\frac{X}{2}}.
+\end{equation*}
+ومن $q^2 + q - \Gamma/(6|\kappa|) = 0$، المميز $= 1 + 2X/3$، والجذر الموجب:
+\begin{equation*}
+q^*_O = \frac{-1 + \sqrt{1 + 2X/3}}{2}.
+\end{equation*}
+
+\section{M-3.5.3 --- النسبة الدقيقة دون أخذ الحد}
+
+\begin{equation*}
+R(X) = \frac{q^*_O}{q^*_E} = \frac{\sqrt{1 + 2X/3} - 1}{\sqrt{2X}}
+= \sqrt{\frac{1}{3} + \frac{1}{2X}} - \frac{1}{\sqrt{2X}}.
+\end{equation*}
+ولكل $X$ منتهٍ: $0 < R(X) < 1/\sqrt{3}$ --- أي الاقتراب من الأسفل.
+
+\section{M-3.5.4 --- التصحيح الأول}
+
+\begin{equation*}
+R(X) = \frac{1}{\sqrt{3}} - \frac{1}{\sqrt{2X}} + \frac{\sqrt{3}}{4X} + O(X^{-2}).
+\end{equation*}
+التصحيح القائد سالب، معامله $-1/\sqrt{2}$، ورتبته $X^{-1/2}$.
+مثال: $X = 200$ يعطي $R \approx 0.57735 - 0.05000 + 0.00217 = 0.52952$.
+
+\section{M-3.5.5 --- خطأ الأرضية}
+
+\begin{equation*}
+R_{\mathrm{floor}} = \frac{\lfloor q^*_O \rfloor}{\lfloor q^*_E \rfloor}, \qquad
+|R_{\mathrm{floor}} - R(X)| \leq \frac{2}{\lfloor q^*_E \rfloor}, \quad q^*_E \geq 2.
+\end{equation*}
+البرهان: ضع $a = q^*_O$ و $b = q^*_E$ و $B = \lfloor b \rfloor$.
+من M-3.5.3 لدينا $0 < a < b$. ومن تعريف الأرضية:
+\begin{equation*}
+\left| \frac{\lfloor a \rfloor}{B} - \frac{a}{b} \right|
+\leq \frac{a - \lfloor a \rfloor}{B} + \frac{a(b-B)}{bB}
+< \frac{1}{B} + \frac{1}{B} = \frac{2}{B}.
+\end{equation*}
+هذا «حدّ محسّن مثبت»، لا «حدّ حاد»: لم نثبت أن المساواة أو الاقتراب منها ممكنان ضمن قيود المسألة.
+وخطأ الأرضية من رتبة $O(X^{-1/2})$ --- من نفس رتبة التصحيح القائد --- فلا يجوز إهماله في المقارنة العددية.
+المقارنة مع التجربة تجري على $R_{\mathrm{floor}}$، لا على $1/\sqrt{3}$.
+
+\section{M-3.5.6 --- الصيغة العامة وشرط ظهور $1/\sqrt{3}$}
+
+لتكن $\Gamma_O(t)$ و $\Gamma_E(t)$ موجبتين، ومتغير الحدّ هو $t$.
+مع $\kappa$ مشتركة: ضع $X_E(t) = \Gamma_E(t)/|\kappa(t)|$ و $X_O(t) = \Gamma_O(t)/|\kappa(t)|$
+--- و $X$ هنا معامل قطع، لا متغير الحدّ. متغير الحدّ هو $t$.
+إذا وُجد $L = \lim_{t\to\infty} \Gamma_O(t)/\Gamma_E(t)$، وكان $0 < L < \infty$،
+وتحقق شرط التباعد $X_E(t) \to \infty$، فإن:
+\begin{equation*}
+\lim_{t\to\infty} R(t) = \sqrt{\frac{L}{3}}.
+\end{equation*}
+وشرط التباعد ضروري: إهمال الحد الثابت $(-1)$ في جذر قناة $O$ لا يصح إلا إذا تباعد معامل القطع نفسه.
+مثال مضاد: إذا ظل $\Gamma_O$ و $\Gamma_E$ ثوابت موجبة، فإن نسبة العرضين ثابتة (ولها نهاية)،
+لكن $R$ تبقى ثابتة بالقيمة الدقيقة، ولا يلزم أن تساوي $\sqrt{L/3}$.
+وتحت شرطي وجود نهاية موجبة منتهية $L$ وتباعد $X_E(t) \to \infty$، يكون:
+$\lim R = 1/\sqrt{3}$ إذا وفقط إذا $L = 1$.
+وإذا تذبذبت النسبة $\Gamma_O(t)/\Gamma_E(t)$ ولا تتقارب، فلا حدّ نهائي بهذه الصيغة في الحالة المشتركة، ولا نعلنه.
+
+وإذا اختلف $\kappa$ أيضاً: $X_O(t) = \Gamma_O(t)/|\kappa_O(t)|$ و $X_E(t) = \Gamma_E(t)/|\kappa_E(t)|$.
+والنسبة المركبة الواحدة:
+\begin{equation*}
+L_* = \lim_{t\to\infty} \left[ \frac{\Gamma_O(t)}{\Gamma_E(t)} \cdot \frac{|\kappa_E(t)|}{|\kappa_O(t)|} \right].
+\end{equation*}
+إذا وُجدت $L_*$، وكانت $0 < L_* < \infty$، وتحقق $X_O(t) \to \infty$ و $X_E(t) \to \infty$، فإن:
+\begin{equation*}
+\lim R = \sqrt{\frac{L_*}{3}}.
+\end{equation*}
+وتقارب النسبتين منفردتين شرط كافٍ، لا شرط لازم:
+فقد لا تتقارب كل نسبة على حدة، بينما يتقارب حاصل ضربهما بتعويض التذبذب بينهما.
+لذلك: لا نعلن حداً نهائياً بهذه الصيغة إلا عند وجود النهاية الموجبة المنتهية $L_*$،
+وتحقق $X_O(t) \to \infty$ و $X_E(t) \to \infty$.
+
+\section*{ما يكذّبه}
+
+قياس $q_{\max,4}/q_{\max,2}$ عند $X$ معلوم، ومقارنته بـ $R_{\mathrm{floor}}(X)$، لا بـ $1/\sqrt{3}$.
+فإذا خالفها خارج حدّ الأرضية، سقطت صيغة القطع هذه، لا الجسر كله.
+
+\end{document}

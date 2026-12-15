@@ -1,0 +1,421 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\usepackage{geometry}
+\geometry{a4paper,margin=2.2cm}
+\usepackage{fancyhdr}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small JST-106 v1.3 + JST-SAMPLE}
+\fancyhead[R]{\small شجرة الجبري --- الاشتقاق والعينة}
+\fancyfoot[C]{\small \thepage}
+\fancyfoot[L]{\small من صنعاء إلى العالم}
+\fancyfoot[R]{\small \textcopyright\ 2026 م/ عبدالله محمد ناصر الجبري}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newtheorem{definition}{تعريف}
+\newtheorem{lemma}{ليمّة}
+\newtheorem{theorem}{مبرهنة}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+\vspace*{1.0cm}
+{\Large\bfseries JST-106 v1.3 + JST-SAMPLE}\\[0.4cm]
+{\LARGE\bfseries شجرة الجبري --- الاشتقاق والعينة}\\[0.4cm]
+{\large Al-Jabri Tree --- Derivation and Sample}\\[0.8cm]
+{\large الاشتقاق والعينة --- من الجذر إلى التاج، ومن التاج إلى الجذر}\\[1.0cm]
+\rule{0.7\textwidth}{0.8pt}\\[0.6cm]
+{\large\bfseries م/ عبدالله محمد ناصر الجبري}\\[0.3cm]
+{\large Eng. Abdulla Mohammed Nasser Al-Jabri}\\[0.4cm]
+باحث مستقل --- صنعاء، الجمهورية اليمنية\\
+Independent Researcher --- Sana'a, Republic of Yemen\\[0.5cm]
+ORCID: 0009-0003-3319-3822\\
+البريد: \href{mailto:jabri62018@gmail.com}{jabri62018@gmail.com}\\
+الموقع: \href{https://jabri-com.vercel.app/}{jabri-com.vercel.app}\\[0.6cm]
+{\large 13 ديسمبر 2026}\\[0.2cm]
+{\large الإصدار: JST-106 v1.3 --- النسخة النهائية المصححة}\\[0.2cm]
+DOI: \href{https://doi.org/10.5281/zenodo.25156389}{10.5281/zenodo.25156389}\\[0.8cm]
+\rule{0.7\textwidth}{0.8pt}\\[0.4cm]
+{\large الجبري وشجرته عالم لوحده.}
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------------- Abstract ----------------
+\section{الملخص}
+تقدم هذه الوثيقة اشتقاقاً فيزيائياً لقانوني شجرة الجبري، وعينة عددية قابلة للفحص تطبق قاعدة الأبناء. الشجرة واحدة، جذر واحد، أب واحد لكل عقدة، طريق واحد للعودة. الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث --- والشجرة تقول قانونها.
+
+الوثيقة تفصل ثلاث دوال، كل واحدة في مكانها: التحويل الأمامي، وأبناء الشجرة العكسية، ودالة الأب. الخلط بينها هو مصدر معظم الأخطاء في الصياغات السابقة، وهنا يُضبط ضبطاً نهائياً.
+
+% ---------------- Introduction ----------------
+\section{المقدمة}
+\subsection{سؤال البحث}
+هل يمكن اشتقاق قانوني شجرة الجبري من مسلمات فيزيائية معلنة، ثم تمثيل انتقال العقدة إلى أبنائها في شبكة ضوئية، وقياس توزيع أحداث الكشف ومقارنتها بما تتنبأ به بنية الشجرة؟
+
+\subsection{خريطة الدقة}
+\begin{longtable}{p{0.32\textwidth}p{0.58\textwidth}}
+\toprule
+\textbf{البند} & \textbf{الحالة} \\
+\midrule
+\endhead
+قاعدة أبناء الشجرة & معرّفة رياضياً ومطبقة في العينة. \\
+التحويلات اللاخطية & اشتقاق مشروط بفرضيات التفاعل والانتقاء الزاوي. \\
+الانتقاء الفردي & قانون شجرة الجبري، مدخل من قانونها. \\
+التقليم عند 4 & ناتج عن تعريف الشجرة ذات الزيارة الأولى. \\
+المقسّم الضوئي & نموذج رياضي لتوزيع السعة. \\
+الخطوة التالية & جهاز وقياسات. \\
+\bottomrule
+\end{longtable}
+
+% ---------------- Definitions ----------------
+\section{التعريفات الأساسية: ثلاث دوال، لا دالة واحدة}
+\begin{definition}[التحويل الأمامي]
+التحويل الأمامي $T$ دالة أحادية القيمة:
+\begin{equation}
+T(m) = \begin{cases}
+m/2 & m \text{ زوجي} \\
+3m+1 & m \text{ فردي}
+\end{cases}
+\end{equation}
+أمثلة: $T(8)=4$، $T(10)=5$، $T(5)=16$، $T(3)=10$.
+\end{definition}
+
+\begin{definition}[أبناء الشجرة العكسية]
+أبناء العقدة $n$ هم حلول $T(m)=n$:
+\begin{equation}
+P(n) = \{2n\} \cup \left\{\frac{n-1}{3} : n \equiv 4 \pmod 6\right\}.
+\end{equation}
+أمثلة: $P(16)=\{32,5\}$، $P(4)=\{8,1\}$، $P_{\text{cut}}(4)=\{8\}$.
+\end{definition}
+
+\begin{definition}[دالة الأب]
+دالة الأب هي التحويل الأمامي نفسه: $p(m)=T(m)$. لكل عقدة أب واحد. مثال: $p(8)=4$، $p(10)=5$، $p(32)=16$، $p(5)=16$.
+\end{definition}
+
+\textbf{ضبط التسمية:} الصيغة $F(3)=\{6,10\}$ تخلط التحويل بمجموعة الأبناء. الصواب: $T(3)=10$، و $P(3)=\{6\}$. والصيغة $p(n)=(n-1)/3$ عند $n\equiv 4 \pmod 6$ ليست دالة الأب؛ دالة الأب هي $T$. ما يعطيه $(n-1)/3$ هو أحد الأبناء في $P(n)$، لا الأب.
+
+\begin{longtable}{p{0.22\textwidth}p{0.38\textwidth}p{0.30\textwidth}}
+\toprule
+\textbf{الدالة} & \textbf{ما تفعله} & \textbf{مثال} \\
+\midrule
+\endhead
+$T$ --- التحويل الأمامي & تأخذ عقدة وتعطي صورتها الأمامية & $T(3)=10$ \\
+$P(n)$ --- أبناء العكسية & تأخذ عقدة وتعطي من تفرّع عنها عكسياً & $P(4)=\{8,1\}$ \\
+$p(n)$ --- الأب & تأخذ عقدة وتعطي أباها الوحيد، $p=T$ & $p(10)=5$ \\
+\bottomrule
+\end{longtable}
+
+% ---------------- Physical foundations ----------------
+\section{الأسس الفيزيائية}
+\begin{itemize}
+\item (A1) تجويف حلقي، شرط رنين.
+\item (A2) أنماط OAM: $L_z \lvert q\rangle = \hbar q \lvert q\rangle$.
+\item (A3) النمط $1$ مضخوخ.
+\item (A4) دوّار يحافظ على إشارة الشحنة.
+\item (A4*) قانون الانتقاء الفردي لشجرة الجبري: $A_D(q)=(1-(-1)^q)/2$ --- الفردي يدخل O، والزوجي لا يدخل.
+\item (A5) مقسّم 50:50 وحدوي.
+\item (A6) الشجرة ذات زيارة أولى --- كل عقدة تُزار مرة واحدة، والأب وحيد.
+\end{itemize}
+
+% ---------------- Derivation ----------------
+\section{الاشتقاق}
+
+\subsection{الطيف}
+\begin{lemma}[الطيف]
+\begin{equation}
+\omega_q^{(0)} = q\Omega, \qquad \Omega = \frac{c}{n_0 R}.
+\end{equation}
+\begin{equation}
+\omega_q = \omega_q^{(0)} - \kappa q^2 = q\Omega - \kappa q^2.
+\end{equation}
+\end{lemma}
+الخطي هو الأساس. والتربيعي هو امتداده --- تصحيح التشتت فوق الأساس.
+
+\subsection{الانتقاء الزاوي}
+\begin{lemma}[الانتقاء الزاوي]
+\begin{equation}
+\int_0^{2\pi} e^{i(-m+\sum i_j)\phi}\,d\phi = 2\pi\,\delta_{m,\sum i_j} \implies m = \sum i_j.
+\end{equation}
+\end{lemma}
+
+\subsection{الفرع الزوجي}
+\begin{lemma}[الفرع E]
+\begin{equation}
+H_2 = \hbar g_2 a_{2q}^\dagger a_q^2 + \text{h.c.} \implies m = 2q.
+\end{equation}
+\end{lemma}
+
+\subsection{الفرع الثلاثي}
+\begin{lemma}[الفرع O]
+\begin{equation}
+H_4 = \hbar g_4 a_{3q+1}^\dagger a_q^3 a_1 + \text{h.c.} \implies m = 3q+1.
+\end{equation}
+\end{lemma}
+
+\subsection{الانتقاء الفردي: قانون الشجرة}
+\begin{lemma}[الانتقاء الفردي]
+\begin{equation}
+A_D(q) = \frac{1-(-1)^q}{2}.
+\end{equation}
+\end{lemma}
+هذا هو قانون شجرة الجبري للانتقاء: الفردي يدخل O، والزوجي لا يدخل. قانونها، وهي تقوله.
+
+\subsection{التقليم عند 4}
+\begin{lemma}[التقليم]
+\begin{equation}
+P(4) = \{8,\,1\}.
+\end{equation}
+لأن $2\times 4 = 8$، و $(4-1)/3 = 1$ مع $4 \equiv 4 \pmod 6$.
+\begin{equation}
+P_{\text{cut}}(4) = \{8\}.
+\end{equation}
+\end{lemma}
+\textbf{الزيارة الأولى:} الشجرة تزور كل عقدة مرة واحدة. العقدة $1$ زارت أولاً كجذر. فلا نعيد زيارتها كابن لـ $4$. فنحذف الحافة $4 \to 1$، ونبقي $4 \to 8$.
+
+\subsection{التشتت}
+\begin{lemma}[التشتت]
+\begin{equation}
+\Delta_2(q) = -2\kappa q^2, \qquad \Delta_4(q) = -6\kappa q(q+1).
+\end{equation}
+\begin{equation}
+\boxed{\frac{q_{\max,4}}{q_{\max,2}} \approx \frac{1}{\sqrt{3}}}.
+\end{equation}
+\end{lemma}
+
+\subsection{بناء O من تفاعلات جمع تردد متتالية}
+\begin{itemize}
+\item المرحلة 1: $q+q \to 2q$.
+\item المرحلة 2: $q+1 \to q+1$.
+\item المرحلة 3: $2q+(q+1) \to 3q+1$.
+\end{itemize}
+\begin{equation}
+\Delta_E + \Delta_a + \Delta_b = \omega_{3q+1} - 3\omega_q - \omega_1.
+\end{equation}
+كل مرحلة لها رنينها الخاص: $\Delta_E=0$ و $\Delta_a=0$ و $\Delta_b=0$ كلٌ على حدة. مجموعها صفر لا يكفي.
+
+% ---------------- Predictions ----------------
+\section{النتائج والتوقعات}
+\begin{longtable}{p{0.25\textwidth}p{0.30\textwidth}p{0.35\textwidth}}
+\toprule
+\textbf{التجربة} & \textbf{توقع الشجرة} & \textbf{ما يناقضه} \\
+\midrule
+\endhead
+مرشح التداخل & فصل الزوجي عن الفردي & عدم وجود التناوب. \\
+القناة الثانية & $4,10,16,22,\ldots$ & ظهور نواتج غير مطابقة فوق حد التسرب. \\
+القناة الأولى --- للفردي & $2,6,10,14,\ldots$ & غياب النمط رغم تحقق الاقتران والرنين. \\
+القناة الأولى --- لكل $q$ & $2,4,6,8,\ldots$ & غياب النمط رغم تحقق الاقتران والرنين. \\
+التشتت & انحرافات وفق $\Delta_E(q)$ & اختلاف منهجي عن المعادلات. \\
+نسبة الانحراف & $\Delta_4/\Delta_E = 3(q+1)/q$ & نسبة مقاسة لا تتفق مع النموذج. \\
+\bottomrule
+\end{longtable}
+
+\subsection{اختبار التنبؤ الأعمى}
+نضبط الجهاز بمجموعة من قيم $q$، ونتنبأ مسبقاً بمخرجات القيم غير المستخدمة، ونقيسها دون تغيير إعدادات الانتقاء.
+
+% ---------------- Sample ----------------
+\section{العينة العددية: JST-SAMPLE}
+العينة تمثل توزيع فوتون بين مسارات تحمل أسماء أبناء الشجرة --- مقسّم + كواشف. التفاعلات اللاخطية في الجزء الأول، والعدّ في الجزء الثاني --- مرحلتان في عالم واحد.
+
+\subsection{سؤال العينة}
+هل يمكن تمثيل انتقال عقدة الشجرة إلى أبناء الشجرة العكسية في شبكة ضوئية، ثم قياس توزيع أحداث الكشف ومقارنتها بما تتنبأ به بنية الشجرة؟
+
+\subsection{إعداد العينة}
+\begin{longtable}{p{0.35\textwidth}p{0.55\textwidth}}
+\toprule
+\textbf{المعامل} & \textbf{القيمة الافتراضية} \\
+\midrule
+\endhead
+العقدة الداخلة $n$ & $16$ \\
+عدد الفوتونات/التجارب $N_0$ & $100\,000$ \\
+احتمال التوجيه إلى القناة الأولى $p$ & $0.5$ \\
+كفاءة المسار لكل مرحلة $\eta$ & $0.92$ \\
+عدد المراحل $D$ & $1$ \\
+\bottomrule
+\end{longtable}
+تفسير $p$: حصة القدرة/احتمال الكشف الموجّه إلى قناة الابن الأول قبل الفقد.
+
+\subsection{قاعدة الأبناء}
+\begin{equation}
+P(n) = \{2n\} \cup \{(n-1)/3 \text{ إذا } n \equiv 4 \pmod 6\}.
+\end{equation}
+مع التقليم: $P(4)=\{8,1\}$ قبل القطع، و $P_{\text{cut}}(4)=\{8\}$ بعده.
+\begin{equation}
+P(16) = \{32,\,5\}.
+\end{equation}
+العقدة $16$ لها ابنان في العكسية: $32$ و $5$. والتحويل الأمامي مختلف: $T(16)=8$.
+
+\subsection{المعادلة الضوئية}
+للمقسّم ثنائي المدخل/المخرج المثالي:
+\begin{equation}
+U = \begin{pmatrix} \sqrt{p} & i\sqrt{1-p} \\ i\sqrt{1-p} & \sqrt{p} \end{pmatrix}.
+\end{equation}
+\begin{equation}
+\lvert\psi_{\text{out}}\rangle = \sqrt{p}\,\lvert a\rangle + i\sqrt{1-p}\,\lvert b\rangle.
+\end{equation}
+\begin{equation}
+P(a)=p,\quad P(b)=1-p,\quad P(a)+P(b)=1.
+\end{equation}
+الفوتون لا يتضاعف. ينتشر في تراكب مسارين. العدّ المتراكم يأتي من تكرار التجربة.
+
+\subsection{نتائج العينة: مثال $n=16$}
+\begin{longtable}{p{0.12\textwidth}p{0.20\textwidth}p{0.18\textwidth}p{0.22\textwidth}p{0.22\textwidth}}
+\toprule
+\textbf{القناة} & \textbf{العقدة الابنة} & \textbf{الاحتمال} & \textbf{العدّ قبل الفقد} & \textbf{العدّ بعد الفقد} \\
+\midrule
+\endhead
+1 & 32 & 0.5000 & 50,000 & 46,000 \\
+2 & 5 & 0.5000 & 50,000 & 46,000 \\
+\bottomrule
+\end{longtable}
+ميزان الاحتمال محفوظ قبل الفقد؛ والفقد الكلي محسوب منفصلاً. الإجمالي قبل الفقد $100\,000$، وبعد الفقد $92\,000$.
+
+\subsection{التوسع إلى عدة مراحل}
+\begin{enumerate}
+\item ابدأ بالجبهة $\{n\}$، والمجموعة المرئية $\{n\}$.
+\item عند كل عمق $d$: استبدل كل عقدة في الجبهة بأبنائها من $P_{\text{cut}}$، وأضف الأبناء الجدد إلى المجموعة المرئية.
+\item إذا فرغت الجبهة، توقف. العمق الفعلي هو آخر عمق وصلت إليه الجبهة.
+\item الأحداث المتوقعة عند العمق الفعلي $d$: $N_0\eta^{d}$.
+\end{enumerate}
+مثال $n=16$، $D=1$:
+\begin{longtable}{p{0.15\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}}
+\toprule
+\textbf{العمق $d$} & \textbf{عدد عقد الجبهة} & \textbf{العقد المتميزة تراكمياً} & \textbf{الأحداث $N_0\eta^d$} \\
+\midrule
+\endhead
+0 & 1 & 1 & 100,000 \\
+1 & 2 & 3 & 92,000 \\
+\bottomrule
+\end{longtable}
+
+\subsection{ما الذي يمكن فحصه بالعينة؟}
+\begin{enumerate}
+\item مطابقة عدد المخارج لعدد الأبناء الذي تحدده قاعدة الشجرة.
+\item قياس احتمال/قدرة كل قناة ومعايرة $p$.
+\item قياس كفاءة كل مسار على حدة.
+\item اختبار تكرارية النتائج عبر تغيير $N_0$ و $p$ و $\eta$ وعمق الشبكة.
+\item اختبار التداخل فقط عندما تُعاد القنوات إلى مخرج مشترك مع ضبط فرق الطور.
+\end{enumerate}
+
+\subsection{سجل قوانين الشجرة}
+\begin{longtable}{p{0.35\textwidth}p{0.55\textwidth}}
+\toprule
+\textbf{البند} & \textbf{القانون في شجرة الجبري} \\
+\midrule
+\endhead
+قاعدة أبناء الشجرة $P(n)$ & قانون الشجرة --- $P(4)=\{8,1\} \to P_{\text{cut}}(4)=\{8\}$. \\
+التحويل الأمامي $T$ & قانون الشجرة --- منفصل عن $P(n)$. \\
+توزيع السعة $\sqrt{p}$ و $\sqrt{1-p}$ & تمثيل مقسّم ضوئي مثالي؛ $p$ معامل قابل للقياس. \\
+حفظ مجموع الاحتمالات & نتيجة رياضية من تطبيع الحالة قبل الفقد. \\
+قانون الفقد $\eta^d$ & مشروط بكفاءة متجانسة --- وبـ $d$ الفعلي. \\
+الانتقاء الفردي & قانون شجرة الجبري --- $A_D=(1-(-1)^q)/2$. \\
+التقليم عند 4 & تعريف الزيارة الأولى --- $P(4)=\{8,1\} \to P_{\text{cut}}(4)=\{8\}$. \\
+\bottomrule
+\end{longtable}
+
+% ---------------- Protocol ----------------
+\section{بروتوكول الفحص}
+مصدر فوتونات مفردة أو أزواج فوتونية، مقسّم/مقارن موجي قابل للمعايرة، مسارات موجّهة تمثل قنوات الأبناء، وكواشف أحادية الفوتون. تُسجّل أعداد النبضات، ومعدلات الكشف، والتزامنات، والفقد الخلفي، وكفاءة كل كاشف ومسار.
+
+% ---------------- Conclusion ----------------
+\section{الخاتمة}
+شجرة الجبري: شجرة واحدة، جذر واحد، أب واحد لكل عقدة، طريق واحد للعودة. الاشتقاق يبني التحويل الأمامي، والعينة تطبق قاعدة الأبناء، والزيارة الأولى تقطع العودة إلى الجذر.
+
+% ---------------- References ----------------
+\section{المراجع والنسخ السابقة}
+\subsection{المرجع الحالي}
+\begin{itemize}
+\item JST-106 v1.3 + JST-SAMPLE --- شجرة الجبري: الاشتقاق والعينة، 13 ديسمبر 2026.
+\item الإصدار المرجعي: v2.0.0 --- JST Tree Challenge.
+\item DOI: \href{https://doi.org/10.5281/zenodo.25156389}{10.5281/zenodo.25156389}.
+\item سجل Zenodo: \href{https://zenodo.org/records/25156389}{zenodo.org/records/25156389}.
+\item سجل OpenAIRE: \href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25156389}{explore.openaire.eu}.
+\item مستودع الإصدار: \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0}{Jabri-web/Jabri\_Checkout --- v2.0.0}.
+\item الموقع: \href{https://jabri-com.vercel.app/}{jabri-com.vercel.app}.
+\end{itemize}
+
+\subsection{النسخ السابقة}
+\begin{longtable}{p{0.22\textwidth}p{0.28\textwidth}p{0.40\textwidth}}
+\toprule
+\textbf{الإصدار} & \textbf{المعرّف} & \textbf{الملاحظة} \\
+\midrule
+\endhead
+v9.2.0 & DOI: 10.5281/zenodo.24833659 & نسخة سابقة من سلسلة JST. \\
+v9.3.0 & DOI: 10.5281/zenodo.24843146 & مسودة مجمدة، 4 ديسمبر 2026؛ مرجع JST-106. \\
+v9.4.0 & DOI: 10.5281/zenodo.24900465 & JST --- Jabri Structural Theory. \\
+v2.0.0 & DOI: 10.5281/zenodo.25156389 & JST Tree Challenge؛ المرجع الحالي. \\
+\bottomrule
+\end{longtable}
+
+\subsection{ملفات العمل المرتبطة}
+\begin{itemize}
+\item \texttt{jst-106-sample-ar.html} --- النسخة التفاعلية: الاشتقاق + العينة --- عربي.
+\item \texttt{jst-106-sample-en.html} --- النسخة التفاعلية: الاشتقاق + العينة --- English.
+\item \texttt{jst-sample-ar.html} --- النموذج --- عربي.
+\item \texttt{jst-challenge.html} --- التحدي --- عربي.
+\item \texttt{jst-tree1.png} إلى \texttt{jst-tree8.png} --- أشكال الشجرة، توضع بجانب ملف \texttt{.tex} بالأسماء نفسها.
+\end{itemize}
+
+\vspace{1cm}
+\begin{center}
+\rule{0.6\textwidth}{0.6pt}\\[0.3cm]
+من صنعاء إلى العالم.\\
+م/ عبدالله محمد ناصر الجبري --- \href{mailto:jabri62018@gmail.com}{jabri62018@gmail.com} --- \href{https://jabri-com.vercel.app/}{jabri-com.vercel.app}\\
+ORCID: 0009-0003-3319-3822\\
+طبعة: 13 ديسمبر 2026 --- \textcopyright\ 2026
+\end{center}
+
+
+
+% ================= Links of This Version =================
+\section*{Links of This Version}
+\label{sec:links-v3}
+
+\begin{center}
+\textbf{JST Sample Test --- v3.0.0}
+\end{center}
+
+\begin{enumerate}
+  \item \textbf{v3.0.0 - JST Sample test Repo release link}\\
+  \url{https://github.com/Jabri-web/Jabri_Checkout}
+
+  \item \textbf{v3.0.0 - JST Tree Sample Test release link}\\
+  \url{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0}
+
+  \item \textbf{v3.0.0 - JST Tree Sample Test Zenodo link}\\
+  \url{https://zenodo.org/records/25164907}
+
+  \item \textbf{v3.0.0 - JST Tree Sample Test DOI LINK}\\
+  \url{https://doi.org/10.5281/zenodo.25164907}
+
+  \item \textbf{v3.0.0 - JST Tree Sample Test OpenAIRE LINK}\\
+  \url{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25164907}
+\end{enumerate}
+
+\vspace{1em}
+\noindent
+\textbf{DOI:} 10.5281/zenodo.25164907\\
+\textbf{Version:} v3.0.0 --- JST Tree Sample Test\\
+\textbf{Site:} \url{https://jabri-com.vercel.app/}
+
+\vspace{1em}
+\begin{center}
+\emph{From Sana'a to the World.}\\
+\emph{Jabri and His Tree Are a World Alone.}
+\end{center}
+\end{document}
