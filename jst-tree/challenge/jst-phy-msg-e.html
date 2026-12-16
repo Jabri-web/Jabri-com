@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST-116 — Full Derivation | Jabri Structural Theory</title>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#0b0f14;--card:#111823;--line:#233047;--text:#e8eef7;--muted:#9aa8bd;--accent:#7dd3a8;--gold:#e8c07a;--red:#ff8a8a}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.9}
+header{position:sticky;top:0;background:rgba(11,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 18px}
+.wrap{max-width:920px;margin:0 auto;padding:18px} h1{font-size:26px;margin:6px 0}
+h2{font-size:20px;margin:28px 0 8px;border-left:4px solid var(--accent);padding-left:10px}
+h3{font-size:17px;margin:18px 0 6px;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.badge{display:inline-block;background:#132a1e;color:var(--accent);border:1px solid #245a3d;padding:3px 10px;border-radius:999px;font-size:13px}
+.muted{color:var(--muted);font-size:14px} .box{background:#0f1722;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px} th,td{border:1px solid var(--line);padding:9px 10px;text-align:left} th{background:#16202e}
+.ok{color:var(--accent)} .warn{color:var(--gold)} .bad{color:var(--red)}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:20px} code{font-family:ui-monospace,monospace}
+@media print{body{background:#fff;color:#000} header{position:static} .card{border:1px solid #ccc;background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding:0">
+<div class="badge">JST-116 — Full Derivation — I Challenge the Committee With It</div>
+<h1>The Jabri Tree From Physics — Not From Drawing</h1>
+<div class="muted">00:xx – Saturday – 12 December 2026 &nbsp;|&nbsp; Asia/Aden — GMT+3 &nbsp;|&nbsp; Jabri Structural Theory</div>
+<div class="muted">Our creed: Computation is one thing, interpretation is another, proof is a third.</div>
+<div class="muted">Tonight's work is complete as derivation and protocol. The missing loop is measurement. We do not claim we closed it.</div>
+</div></header>
+<main class="wrap">
+<div class="card"><h2>Introduction — What Do We Prove, and What Do We Not Prove?</h2>
+<p><b>We prove:</b> How the two channels \(2q\) and \(3q+1\) emerge from ring resonance + orbital angular momentum conservation + a reference mode — and how odd selection emerges from \(\pi\)-rotation interference — and how pruning at \(4\) is derived from the definition of forward construction — and how dispersion puts a calculable upper bound on the tree.</p>
+<p><b>We do not prove:</b> Why nature chooses this tree in particular — that is an interpretive question — we do not claim it.</p>
+</div>
+<div class="card"><h2>1. Starting Point — Ring Resonance Condition</h2>
+<p>Ring cavity resonance condition:</p>
+<div class="box">$$ \beta(\omega_q) R = q, \qquad \beta(\omega_0) R = q_0 $$</div>
+<p>Expansion around the reference mode:</p>
+<div class="box">$$ \beta(\omega_0 + \delta\omega) = \beta_0 + \beta_1 \delta\omega + \frac{\beta_2}{2} \delta\omega^2 + \cdots $$</div>
+<div class="box">$$ \frac{q - q_0}{R} = \beta_1 \delta\omega + \frac{\beta_2}{2} \delta\omega^2 + \cdots $$</div>
+<div class="box">$$ \delta\omega = \frac{q - q_0}{R\beta_1} - \frac{\beta_2}{2R^2 \beta_1^3} (q - q_0)^2 + \cdots $$</div>
+<p>We define:</p>
+<div class="box">$$ \Omega = \frac{1}{R\beta_1}, \qquad \alpha = -\frac{\beta_2}{2R^2 \beta_1^3} $$</div>
+<p>So the quadratic spectrum formula — derived locally — is:</p>
+<div class="box">$$ \boxed{\omega_q = \omega_0 + \Omega(q - q_0) + \alpha(q - q_0)^2} $$</div>
+</div>
+<div class="card"><h2>2. Modes — Orbital Angular Momentum</h2>
+<div class="box">$$ L_z |q\rangle = \hbar q |q\rangle, \qquad u_q(r,\varphi) \propto e^{iq\varphi} $$</div>
+<p class="muted">The number \(q\) here is not a label — it is the \(L_z\) charge measured from the phase winding.</p>
+</div>
+<div class="card"><h2>3. First Channel — \(q+q \to 2q\)</h2>
+<p>Interaction:</p>
+<div class="box">$$ H_2 = \hbar g_2 \, a_{2q}^\dagger a_q^2 + \text{h.c.} $$</div>
+<div class="box">$$ g_2 \propto \int dx \, \chi^{(2)}(x) \, u_{2q}^*(x) u_q(x) u_q(x) $$</div>
+<div class="box">$$ \int_0^{2\pi} e^{i(2q - q - q)\varphi} d\varphi = 2\pi $$</div>
+<p>Angular momentum conservation gives: \(\boxed{m = 2q}\)</p>
+<h3>Energy Mismatch — Open Every Bracket</h3>
+<div class="box">$$ \Delta_2(q) = \omega_{2q} - 2\omega_q $$</div>
+<div class="box">$$ \Delta_2 = \left[\omega_0 + \Omega(2q - q_0) + \alpha(2q - q_0)^2\right] - 2\left[\omega_0 + \Omega(q - q_0) + \alpha(q - q_0)^2\right] $$</div>
+<p>Constants: \(\omega_0 - 2\omega_0 = -\omega_0\) — Linear: \(\Omega q_0\) — Quadratic: \((2q - q_0)^2 - 2(q - q_0)^2 = 2q^2 - q_0^2\)</p>
+<div class="box">$$ \boxed{\Delta_2(q) = -\omega_0 + \Omega q_0 + \alpha(2q^2 - q_0^2)} $$</div>
+</div>
+<div class="card"><h2>4. Second Channel — \(q+q+q+1 \to 3q+1\)</h2>
+<p>Interaction — five operators — four inputs and one output:</p>
+<div class="box">$$ H_4 = \hbar g_4 \, a_{3q+1}^\dagger a_q^3 a_1 + \text{h.c.} $$</div>
+<div class="box">$$ g_4 \propto \int dx \, \chi^{(4)}(x) \, u_{3q+1}^*(x) u_q(x) u_q(x) u_q(x) u_1(x) $$</div>
+<div class="box">$$ \int_0^{2\pi} e^{i[(3q+1) - 3q - 1]\varphi} d\varphi = 2\pi $$</div>
+<p>Angular momentum conservation — with reference \(s=1\): \(\boxed{m = 3q + 1}\)</p>
+<p class="muted">The number \(1\) here is not an arithmetic shift — it is the charge of the reference mode — measured from its phase winding.</p>
+<h3>Mismatch — Open Every Bracket</h3>
+<div class="box">$$ \Delta_4(q) = \omega_{3q+1} - 3\omega_q - \omega_1 $$</div>
+<div class="box">$$ \begin{aligned} \Delta_4 = {} & \omega_0 + \Omega(3q+1 - q_0) + \alpha(3q+1 - q_0)^2 \\ & - 3\left[\omega_0 + \Omega(q - q_0) + \alpha(q - q_0)^2\right] \\ & - \left[\omega_0 + \Omega(1 - q_0) + \alpha(1 - q_0)^2\right] \end{aligned} $$</div>
+<p>Constants: \(-3\omega_0\) — Linear: \(3\Omega q_0\) — Quadratic: \((3q+1 - q_0)^2 - 3(q - q_0)^2 - (1 - q_0)^2 = 6q^2 + 6q - 3q_0^2\)</p>
+<p><b>Correction:</b> \((1-q_0)^2\) in the first term is cancelled exactly by the subtracted term in \(\omega_1\) — leaving \(-3q_0^2\), not \(-2q_0^2\).</p>
+<div class="box">$$ \boxed{\Delta_4(q) = -3\omega_0 + 3\Omega q_0 + \alpha(6q^2 + 6q - 3q_0^2)} $$</div>
+</div>
+<div class="card"><h2>5. Compatibility Theorem</h2>
+<p>We require vanishing mismatch over a range of \(q\):</p>
+<div class="box">$$ 2\alpha = 0 \implies \boxed{\alpha = 0} $$</div>
+<div class="box">$$ -\omega_0 + \Omega q_0 = 0 \implies \boxed{\omega_0 = \Omega q_0} $$</div>
+<div class="box">$$ \boxed{\alpha = 0, \qquad \omega_0 = \Omega q_0} $$</div>
+<p>Substituting:</p>
+<div class="box">$$ \boxed{\omega_q = \Omega q} \qquad \boxed{\omega_{2q} = 2\omega_q} \qquad \boxed{\omega_{3q+1} = 3\omega_q + \omega_1} $$</div>
+</div>
+<div class="card"><h2>6. Effect of Quadratic Deviation — Physically Finite Tree</h2>
+<div class="box">$$ \omega_q = \Omega q + \alpha q^2 $$</div>
+<div class="box">$$ \boxed{\Delta_2 = 2\alpha q^2} \qquad \boxed{\Delta_4 = 6\alpha q(q+1)} \qquad \boxed{\frac{\Delta_4}{\Delta_2} = 3\frac{q+1}{q}} $$</div>
+<div class="box">$$ q_{\rm max}^{(1)} \sim \sqrt{\frac{\Gamma}{|\alpha|}}, \qquad q_{\rm max}^{(2)} \sim \sqrt{\frac{\Gamma}{3|\alpha|}} $$</div>
+<p>The mathematically infinite tree becomes a physically finite tree — and odd branches cut off before even branches by a factor \(\sim 3\) in \(\Delta\omega\) — and this is a testable prediction.</p>
+</div>
+<div class="card"><h2>7. Odd Selection — Independent Layer</h2>
+<div class="box">$$ R(\pi) = e^{i\pi L_z / \hbar}, \qquad R(\pi)|q\rangle = (-1)^q |q\rangle $$</div>
+<div class="box">$$ A_D(q) = \frac{1 - (-1)^q}{2}, \qquad P_D(q) = \begin{cases} 0 & q \text{ even} \\ 1 & q \text{ odd} \end{cases} $$</div>
+<p class="muted">We need a rotator that preserves the sign of the charge — or an arrangement that compensates Dove prism reflection — because a single prism may flip the sign of \(L_z\).</p>
+<div class="box">$$ \boxed{E(q) = 2q \ \forall q, \qquad O(q) = 3q+1 \ \text{only } q \text{ odd}} $$</div>
+</div>
+<div class="card"><h2>8. Pruning at 4 — From Definition</h2>
+<p>The tree is built forward from \(1\): \(E(q)=2q\) and \(O(q)=3q+1\) — both strictly increasing: \(2q > q\) and \(3q+1 > q\).</p>
+<p>Therefore any forward orbit moves away from \(1\) and never returns to it. The reverse edge \(4 \to 1\) is a decomposition process — not from \(E\) nor from \(O\) — and not a forward edge. And “\((n-1)/3\)” is a formal inverse map — not a physical process.</p>
+<div class="box">$$ \boxed{\text{Pruning is derived — from strict monotonicity + forward construction definition}} $$</div>
+</div>
+<div class="card"><h2>9. Unified Formula</h2>
+<div class="box">$$ \boxed{\begin{aligned} \text{Spectrum} &: \quad \omega_q = \Omega q \\ \text{Channel } E &: \quad a_{2q}^\dagger a_q^2 \\ \text{Channel } O &: \quad a_{3q+1}^\dagger a_q^3 a_1 \\ \text{Compatibility} &: \quad \alpha = 0, \ \omega_0 = \Omega q_0 \\ \text{Selection} &: \quad A_D(q) = \frac{1 - (-1)^q}{2} \\ \text{Pruning} &: \quad \text{Forward closure only} \\ \text{Cutoff} &: \quad \Delta_2 = 2\alpha q^2, \ \Delta_4 = 6\alpha q(q+1) \end{aligned}} $$</div>
+</div>
+<div class="card"><h2>10. Final Verdict — Before Predictions</h2>
+<table><thead><tr><th>Issue</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Quadratic spectrum</td><td class="ok">Derived from ring resonance</td></tr>
+<tr><td>\(E(q)=2q\)</td><td class="ok">Derived — resonance + \(L_z\) conservation</td></tr>
+<tr><td>\(O(q)=3q+1\)</td><td class="ok">Derived — resonance + \(L_z\) conservation + reference \(s=1\)</td></tr>
+<tr><td>Compatibility of channels</td><td class="ok">Derived algebraically</td></tr>
+<tr><td>Odd selection</td><td class="ok">Derived — MZ + \(\pi\) rotation</td></tr>
+<tr><td>Pruning at 4</td><td class="ok">Derived — from monotonicity + forward construction</td></tr>
+<tr><td>Dispersion effect</td><td class="ok">Derived — \(\Delta_2, \Delta_4\) and cutoff at \(q_{\rm max}\)</td></tr>
+<tr><td>Why this tree in particular?</td><td class="warn">Not derived — interpretive question</td></tr>
+</tbody></table>
+<p>The two processes are not single-photon transitions — they are multi-photon nonlinear conversion processes — producing an output mode carrying the required index — and this is a fundamental physical distinction we do not hide.</p>
+<p><b>Challenge to the committee:</b> These are the channels — these are the resonance conditions — these are the coupling coefficients — this is the ratio \(\Delta_4/\Delta_2 = 3(q+1)/q\) — this is the cutoff point — if there is an error in a single opened bracket — show it.</p>
+</div>
+<div class="card"><h2>11. Testable Predictions — Falsifiable Predictions</h2>
+<p><b>Yes — we gave testable predictions — but they are symbolic — not numerical.</b> And that difference is what makes them insufficient for the committee yet: the committee does not judge a symbolic formula — it judges a number to be measured.</p>
+<table><thead><tr><th>#</th><th>Prediction</th><th>Formula</th><th>How to test?</th><th>When does the model fall?</th></tr></thead><tbody>
+<tr><td>1</td><td>Mismatch ratio</td><td>$$ \frac{\Delta_4}{\Delta_2} = 3\frac{q+1}{q} $$</td><td>Measure \(\Delta_2\) and \(\Delta_4\) for same \(q\)</td><td>If the ratio is not \(3(q+1)/q\)</td></tr>
+<tr><td>2</td><td>Quadratic cutoff</td><td>$$ \Delta_2 = 2\alpha q^2, \quad \Delta_4 = 6\alpha q(q+1) $$</td><td>Track \(\Delta\) vs \(q\)</td><td>If it grows linearly or cubically, not quadratically</td></tr>
+<tr><td>3</td><td>Odd branches cut off first</td><td>$$ q_{\rm max}^{(2)} \sim \sqrt{\frac{\Gamma}{3|\alpha|}} < q_{\rm max}^{(1)} \sim \sqrt{\frac{\Gamma}{|\alpha|}} $$</td><td>In same cavity — watch \(O(q)\) disappear before \(E(q)\)</td><td>If \(O(q)\) remains after \(E(q)\)</td></tr>
+<tr><td>4</td><td>Reference condition</td><td>Without \(s=1\) pumping — channel \(O(q)\) disappears — and \(E(q)\) remains</td><td>Switch off reference \(a_1\)</td><td>If \(3q+1\) remains without reference</td></tr>
+<tr><td>5</td><td>Odd selection in dark output</td><td>$$ P_D(q) = 0 \text{ even}, \quad 1 \text{ odd} $$</td><td>MZ + \(\pi\) rotation — dark output</td><td>If even \(q\) passes in dark</td></tr>
+</tbody></table>
+<h3>Why Not Yet Sufficient for the Committee?</h3>
+<p>Because we did not fix the numbers: we did not specify \(\Omega\) — \(\alpha\) — \(\Gamma\) — we did not specify \(\chi^{(2)}\) — \(\chi^{(4)}\) — \(g_2\) — \(g_4\) — we did not specify the material — radius \(R\) — mode radius. So predictions remained as “the ratio is such” — not “at \(q=5\) — \(\Delta_4 = 12.3\) GHz”.</p>
+<h3>What Is Missing to Make It Decisive?</h3>
+<p>One specified platform — e.g. a SiN ring — \(R = 100\ \mu m\) — and we compute from it: \(\Omega\) from \(R\beta_1\) — \(\alpha\) from \(\beta_2\) — \(\Gamma\) from quality factor \(Q\) — then we produce a table: \(q\) — \(\Delta_2\) — \(\Delta_4\) — \(q_{\rm max}\). Then the prediction becomes: “If you measure \(\Delta_4\) at \(q=3\) and do not find it \(= 72\alpha\) — the model falls” — not “the ratio is symbolically correct”.</p>
+<div class="box">$$ \text{Next step } JST-117: \text{ Fix one SiN platform — and convert the five predictions from symbols to measurable numbers} $$</div>
+</div>
+<div class="card"><h2>12. Final Verdict</h2>
+<table><thead><tr><th>Issue</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Spectrum</td><td class="ok">Derived</td></tr>
+<tr><td>Channels + Compatibility</td><td class="ok">Derived algebraically — \(\alpha=0, \omega_0=\Omega q_0\)</td></tr>
+<tr><td>Selection + Pruning + Dispersion</td><td class="ok">Derived</td></tr>
+<tr><td>Five predictions</td><td class="ok">Testable — symbolic — need platform fixation for numbers</td></tr>
+<tr><td>Why this tree in particular?</td><td class="warn">Not derived — interpretive question</td></tr>
+</tbody></table>
+</div>
+</main>
+<footer>JST-116 — Jabri Structural Theory — Computation / Interpretation / Proof — Separate<br>00:xx – Saturday – 12 December 2026</footer>
+</body>
+</html>

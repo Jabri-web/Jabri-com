@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST-PHY-WA — The Complete Derivation</title>
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#2a2f3a;--txt:#e8eaf0;--mut:#9aa3b2;--acc:#7cc4ff;--grn:#7ce2a8;--yel:#ffd479;--red:#ff8a8a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+  header{border:1px solid var(--line);background:linear-gradient(180deg,#1a1e27,#12151c);border-radius:16px;padding:22px 22px 18px}
+  .kicker{color:var(--acc);font-weight:700;letter-spacing:.3px;font-size:13px}
+  h1{margin:6px 0 6px;font-size:28px;line-height:1.4}
+  .sub{color:var(--mut);font-size:15px}
+  .badge{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:999px;background:#122a3f;border:1px solid #2b4d6d;color:var(--acc);font-size:13px;font-weight:700}
+  .assump{margin:20px 0;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px 20px}
+  .assump h2{margin:0 0 10px;font-size:18px}
+  .assump ol{margin:0;padding-inline-start:20px;color:var(--txt)}
+  .assump li{margin:6px 0}
+  .assump code{color:var(--yel)}
+  section{margin:20px 0;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px 22px}
+  h2{margin:0 0 12px;font-size:21px}
+  h3{margin:18px 0 8px;font-size:17px;color:var(--acc)}
+  p{margin:10px 0}
+  .eq{background:#0d1016;border:1px solid #232836;border-radius:10px;padding:14px 16px;margin:12px 0;text-align:center;direction:ltr;font-size:17px;overflow-x:auto}
+  .eq b{color:var(--grn)}
+  .box{background:#101a12;border:1px solid #2b4d3a;border-radius:12px;padding:14px 16px;margin:14px 0}
+  .box b{color:var(--grn)}
+  .warn{background:#1f1712;border:1px solid #4a3422;border-radius:12px;padding:14px 16px;margin:14px 0}
+  .warn b{color:var(--yel)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr} h1{font-size:23px}}
+  .cell{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#12151c}
+  .cell b{display:block;margin-bottom:4px}
+  .cell span{color:var(--mut);font-size:14px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#1a1e27}
+  td{background:#12151c}
+  .foot{color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:26px}
+  .small{color:var(--mut);font-size:14px}
+  .tag{color:var(--mut);font-size:13px}
+</style>
+<script>
+  window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$']] } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">JST-PHY-WA &nbsp;•&nbsp; Physical Derivation</div>
+  <h1>The Complete Derivation of the Tree from Orbital Angular Momentum Conservation</h1>
+  <div class="sub">From a ring cavity + two nonlinear interactions + an interferometer — every step from an equation, every coefficient from an integral, every cutoff from a resonance condition.</div>
+  <div class="badge">Presented as is to the committee — no talk</div>
+</header>
+
+<div class="assump">
+  <h2>Stated Assumptions — Before the Derivation</h2>
+  <ol>
+    <li><code>(A1)</code> Ring cavity of radius <code>R</code>, resonance condition: <code>β(ω<sub>q</sub>)·2πR = 2πq</code></li>
+    <li><code>(A2)</code> OAM modes: <code>L<sub>z</sub> |q⟩ = ħ q |q⟩</code> , <code>q = 0,1,2,…</code></li>
+    <li><code>(A3)</code> Mode <code>1</code> is pumped — occupied, not merely present in the spectrum</li>
+    <li><code>(A4)</code> Rotator preserves the sign of the charge, it does not flip <code>q → -q</code></li>
+    <li><code>(A5)</code> Unitary <code>50:50</code> beam splitter</li>
+  </ol>
+  <p class="small">Nothing else is assumed. Everything that follows is derived.</p>
+</div>
+
+<section>
+  <h2>Lemma 1 — The Spectrum</h2>
+  <p>Resonance condition:</p>
+  <div class="eq">β(ω<sub>q</sub>) = q / R</div>
+  <p>In a non-dispersive medium <code>β = n<sub>0</sub> ω / c</code>:</p>
+  <div class="eq">n<sub>0</sub> ω<sub>q</sub> / c = q / R</div>
+  <div class="box"><b>$$\boxed{\omega_q = q\Omega, \quad \Omega = c/(n_0 R)}$$</b><br>Ω is fixed by R and n<sub>0</sub>. No choice.</div>
+</section>
+
+<section>
+  <h2>Lemma 2 — Angular Selection Rule</h2>
+  <p>Expand the field:</p>
+  <div class="eq">E = Σ<sub>m</sub> [ a<sub>m</sub> u<sub>m</sub>(r) e<sup>imφ</sup> e<sup>i k<sub>m</sub> z - i ω<sub>m</sub> t</sup> + h.c. ]</div>
+  <p>For any interaction term <code>a<sub>m</sub>† Π a<sub>i<sub>j</sub></sub></code>, the angular part is:</p>
+  <div class="eq">∫<sub>0</sub><sup>2π</sup> dφ e<sup>i(-m + Σ i<sub>j</sub>)φ</sup> = 2π δ<sub>m, Σ i<sub>j</sub></sub></div>
+  <div class="box"><b>$$\boxed{m = \sum i_j}$$</b><br>Orbital angular momentum conservation — not a numerical rule.</div>
+</section>
+
+<section>
+  <h2>Lemma 3 — Branch E — from χ<sup>(2)</sup></h2>
+  <div class="eq">H<sub>int</sub><sup>(2)</sup> ∝ ∫ d³r χ<sup>(2)</sup> E³</div>
+  <p>One term: <code>a<sub>m</sub>† a<sub>i</sub> a<sub>j</sub></code></p>
+  <p>From Lemma 2: <code>m = i + j</code>. Set <code>i = j = q</code>:</p>
+  <div class="box"><b>$$\boxed{m = 2q}$$</b></div>
+  <div class="eq"><b>$$\boxed{H_2 = \hbar g_2\, a_{2q}^{\dagger} a_q^2 + \mathrm{h.c.}}$$</b></div>
+  <div class="eq">g<sub>2</sub> ∝ √(ω<sub>2q</sub> ω<sub>q</sub> ω<sub>q</sub>) ∫ r dr u<sub>2q</sub>* u<sub>q</sub>² × 2π</div>
+  <p>Energy conservation from Lemma 1:</p>
+  <div class="eq">ω<sub>q</sub> + ω<sub>q</sub> = 2qΩ = ω<sub>2q</sub> ✅</div>
+  <p class="small">The factor 2 came from δ<sub>m,i+j</sub>.</p>
+</section>
+
+<section>
+  <h2>Lemma 4 — Branch O — from χ<sup>(4)</sup></h2>
+  <div class="eq">H<sub>int</sub><sup>(4)</sup> ∝ ∫ d³r χ<sup>(4)</sup> E⁵</div>
+  <p>One term: <code>a<sub>m</sub>† a<sub>i</sub> a<sub>j</sub> a<sub>k</sub> a<sub>s</sub></code></p>
+  <p>From Lemma 2: <code>m = i + j + k + s</code></p>
+  <p>Set <code>i=j=k=q</code>, and <code>s=1</code> — the mode whose measured twist is <code>1</code>, the smallest non-zero twist:</p>
+  <div class="box"><b>$$\boxed{m = 3q+1}$$</b></div>
+  <div class="eq"><b>$$\boxed{H_4 = \hbar g_4\, a_{3q+1}^{\dagger} a_q^3 a_1 + \mathrm{h.c.}}$$</b></div>
+  <div class="eq">g<sub>4</sub> ∝ √(ω<sub>3q+1</sub> ω<sub>q</sub>³ ω<sub>1</sub>) ∫ r dr u<sub>3q+1</sub>* u<sub>q</sub>³ u<sub>1</sub> × 2π</div>
+  <p>Energy conservation from Lemma 1:</p>
+  <div class="eq">ω<sub>q</sub> + ω<sub>q</sub> + ω<sub>q</sub> + ω<sub>1</sub> = 3qΩ + Ω = (3q+1)Ω = ω<sub>3q+1</sub> ✅</div>
+  <p>Angular check:</p>
+  <div class="eq">∫<sub>0</sub><sup>2π</sup> e<sup>i[(3q+1)-3q-1]φ</sup> dφ = 2π</div>
+  <p class="small">The +1 shift came from the charge of the reference mode in δ<sub>m,i+j+k+s</sub>. It was not inserted as a numerical shift.</p>
+</section>
+
+<section>
+  <h2>Lemma 5 — Odd Selection — from Rotation</h2>
+  <p>Rotation operator:</p>
+  <div class="eq">R(θ) = exp(i θ L<sub>z</sub> / ħ)</div>
+  <div class="eq">R(π) |q⟩ = e<sup>i π q</sup> |q⟩ = (-1)<sup>q</sup> |q⟩</div>
+  <p>Two-arm interferometer. Arm <code>A</code> is free, arm <code>B</code> contains <code>R(π)</code> with sign preservation — (A4).</p>
+  <p>First splitter:</p>
+  <div class="eq">|ψ<sub>1</sub>⟩ = (1/√2)(|q⟩<sub>A</sub> + |q⟩<sub>B</sub>)</div>
+  <p>After rotation:</p>
+  <div class="eq">|ψ<sub>2</sub>⟩ = (1/√2)(|q⟩<sub>A</sub> + (-1)<sup>q</sup> |q⟩<sub>B</sub>)</div>
+  <p>Second splitter — dark port <code>D = (A-B)/√2</code>:</p>
+  <div class="box"><b>$$ \boxed{A_D(q) = (1-(-1)^q)/2} $$</b></div>
+  <div class="eq"><b>$$ \boxed{P_D(q) = 0 \text{ for } q \text{ even},\quad 1 \text{ for } q \text{ odd}} $$</b></div>
+  <p class="small">The phase comes from R(π). The minus sign comes from unitarity of the splitter U†U = I. No assumption.</p>
+</section>
+
+<section>
+  <h2>Lemma 6 — Pruning at 4 — from Forward Construction</h2>
+  <p><b>Definition.</b> The tree is the forward closure:</p>
+  <div class="eq">S<sub>0</sub> = {1} &nbsp;&nbsp; , &nbsp;&nbsp; S<sub>n+1</sub> = E(S<sub>n</sub>) ∪ O(S<sub>n</sub> ∩ {odd})</div>
+  <p><b>Strict monotonicity:</b></p>
+  <div class="eq">E(q) - q = q &gt; 0 &nbsp;&nbsp; , &nbsp;&nbsp; O(q) - q = 2q+1 &gt; 0</div>
+  <p>Hence any forward orbit is:</p>
+  <div class="eq">1 = q<sub>0</sub> &lt; q<sub>1</sub> &lt; q<sub>2</sub> &lt; …</div>
+  <p>No return to <code>1</code>. So the edge <code>4 → 1</code> is not generated — not forbidden.</p>
+  <h3>Unique-parent function</h3>
+  <div class="eq">p(n) = n/2 &nbsp; if n even &nbsp;&nbsp; , &nbsp;&nbsp; p(n) = (n-1)/3 &nbsp; if n ≡ 4 mod 6</div>
+  <p>For <code>n &gt; 1</code>: <code>p(n) &lt; n</code>. Hence iterating <code>p</code> ends at <code>1</code>. No cycles. No merging.</p>
+  <h3>Case 4</h3>
+  <div class="eq">p(4) = 4/2 = 2</div>
+  <p>The algebraic inverse <code>(4-1)/3 = 1</code> is a formal inverse, not a forward edge.</p>
+  <div class="box"><b>Generated edge: 2 → 4 via E<br>Non-generated edge: 1 → 4 via O</b></div>
+  <p class="small">Pruning is derived from monotonicity + the unique-parent definition.</p>
+</section>
+
+<section>
+  <h2>Lemma 7 — Dispersion Effect — Physical Cutoff</h2>
+  <p>With dispersion:</p>
+  <div class="eq">n(ω<sub>q</sub>) ω<sub>q</sub> = q c / R &nbsp;&nbsp; , &nbsp;&nbsp; n(ω) = n<sub>0</sub> + n<sub>1</sub> ω &nbsp;&nbsp; , &nbsp;&nbsp; κ = n<sub>1</sub> Ω² / n<sub>0</sub></div>
+  <div class="box"><b>$$\boxed{\omega_q = q\Omega - \kappa q^2}$$</b></div>
+  <p>Mismatch:</p>
+  <div class="eq"><b>$$\boxed{\Delta_2(q) = \omega_{2q} - 2\omega_q = -2\kappa q^2}$$</b></div>
+  <div class="eq"><b>$$\boxed{\Delta_4(q) = \omega_{3q+1} - 3\omega_q - \omega_1 = -6\kappa q(q+1)}$$</b></div>
+  <p>A channel works while <code>|Δ| &lt; Γ</code>, where <code>Γ</code> is the resonance linewidth:</p>
+  <div class="grid">
+    <div class="cell"><b>q<sub>max,2</sub> ≈ √(Γ / 2|κ|)</b><span>Cutoff of the even channel</span></div>
+    <div class="cell"><b>q<sub>max,4</sub> ≈ √(Γ / 6|κ|)</b><span>Cutoff of the odd channel</span></div>
+  </div>
+  <div class="eq"><b>q<sub>max,4</sub> / q<sub>max,2</sub> ≈ 1/√3</b></div>
+  <p>If <code>κ = 0</code>: <code>Δ<sub>2</sub> = Δ<sub>4</sub> = 0</code> for all <code>q</code>.</p>
+  <p class="small">The mathematically infinite tree becomes a physically finite tree. The cutoff is fixed by κ and Γ.</p>
+</section>
+
+<section>
+  <h2>Theorem — Synthesis</h2>
+  <p>Under <code>(A1)-(A5)</code>:</p>
+  <table>
+    <thead><tr><th>Component</th><th>Derived Result</th></tr></thead>
+    <tbody>
+      <tr><td>1. Spectrum</td><td><code>ω<sub>q</sub> = qΩ</code></td></tr>
+      <tr><td>2. Even branch</td><td><code>H<sub>2</sub> = ħ g<sub>2</sub> a<sub>2q</sub>† a<sub>q</sub>² + h.c.</code> → <code>2q</code></td></tr>
+      <tr><td>3. Odd branch</td><td><code>H<sub>4</sub> = ħ g<sub>4</sub> a<sub>3q+1</sub>† a<sub>q</sub>³ a<sub>1</sub> + h.c.</code> → <code>3q+1</code></td></tr>
+      <tr><td>4. Selection</td><td><code>A<sub>D</sub>(q) = (1-(-1)<sup>q</sup>)/2</code> → odd only</td></tr>
+      <tr><td>5. Pruning</td><td><code>p(4) = 2</code> → edge <code>1→4</code> is not generated</td></tr>
+      <tr><td>6. Cutoff</td><td><code>q<sub>max</sub> ≈ √(Γ/|κ|)</code> , odd cuts off before even by factor <code>1/√3</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Testable Predictions</h3>
+  <div class="warn">
+    <b>(P1)</b> No channel <code>1 → 4</code> via <code>O</code> in the forward construction.<br>
+    <b>(P2)</b> Cutoff ratio <code>q<sub>max,4</sub> / q<sub>max,2</sub> = 1/√3</code>.<br>
+    <b>(P3)</b> If pumping of mode <code>1</code> is suppressed, channel <code>O</code> disappears entirely and only channel <code>E</code> remains.<br>
+    <b>(P4)</b> If dispersion <code>κ</code> increases, <code>q<sub>max</sub></code> decreases as <code>1/√|κ|</code>.
+  </div>
+</section>
+
+<div class="foot">
+  This is the complete derivation. Every step from an equation. Every coefficient from an integral. Every cutoff from a resonance condition.<br>
+  <span class="tag">The question that remains outside the derivation — why does the system choose this particular forward construction? — is a question of interpretation, not of derivation. — JST-PHY-WA</span>
+</div>
+
+</div>
+</body>
+</html>
