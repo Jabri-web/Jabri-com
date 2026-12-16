@@ -1,0 +1,502 @@
+% jst-bridge-proof-en.tex — JST-BRIDGE-PROOF — D4.2 — ENGLISH
+% FIXED FOR OVERLEAF — XeLaTeX ONLY — Do NOT use pdfLaTeX
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setotherlanguage{arabic}
+\newfontfamily\arabicfont[Script=Arabic]{Noto Naskh Arabic}
+
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\usepackage[most]{tcolorbox}
+\usepackage{caption}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{JST-BRIDGE-PROOF D4.2}
+\fancyhead[R]{Eng. Abdulla Al-Jabri}
+\fancyfoot[C]{14 December 2026 -- From Sanaa to the World -- \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newtcolorbox{callout}{colback=white,colframe=black,breakable,boxrule=0.6pt,left=4mm,right=4mm,top=2mm,bottom=2mm}
+\newtcolorbox{calloutblue}{colback=blue!5,colframe=blue!60!black,breakable,boxrule=0.6pt,left=4mm,right=4mm,top=2mm,bottom=2mm}
+\newtcolorbox{calloutred}{colback=red!5,colframe=red!60!black,breakable,boxrule=0.6pt,left=4mm,right=4mm,top=2mm,bottom=2mm}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Large\bfseries JST Bridge Proof\par}
+\vspace{4mm}
+{\large From the Tree Law to the Physical Interaction Law\par}
+\vspace{4mm}
+{\large JST-BRIDGE-PROOF -- Bridge Passport\par}
+\vspace{6mm}
+{\large Eng. Abdulla Mohammed Nasser Al-Jabri\par}
+{\normalsize Independent Researcher -- Sanaa -- Republic of Yemen\par}
+\vspace{3mm}
+{\small ORCID: 0009-0003-3319-3822 -- Email: jabri62018@gmail.com -- Site: jabri-com.vercel.app\par}
+\vspace{4mm}
+{\small jst-bridge-proof-en.tex vD4.2 -- 14 December 2026\par}
+\vspace{4mm}
+{\small DOI: 10.5281/zenodo.25156389 -- Version: v2.0.0\par}
+{\small Canonical: \url{https://jabri-com.vercel.app/jst-tree/what-theory/prooftjst-bridge-proof.html}\par}
+\vspace{4mm}
+\begin{callout}
+\textbf{Status -- D4.2:} Advanced documentation of a conditional proof -- with four declared open problems -- no claim of 100\% completeness, no calculated percentage, and no laboratory measurement. ``90\%'' in earlier drafts was an estimate, not a derived number, and is not used in D4.2.
+\end{callout}
+\vspace{4mm}
+\begin{calloutblue}
+\textbf{Bridge definition:} A drawn bridge carries nothing. The real bridge is one transfer rule: every generated edge in the tree must correspond to a named physical process with its coefficient and direction, and every physical process in the device must return to an edge or be excluded by an explicit named reason.
+\end{calloutblue}
+\vspace{4mm}
+{\small From Sanaa -- to the Oasis -- to the World. \par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% ================= 1 =================
+\section{Node Definition -- The Foundation}
+\subsection{Fock Space}
+\[
+F = \otimes_m F_m \otimes_q F_{v,q} \qquad
+[a_m , a_{m'}^\dagger] = \delta_{m,m'} \qquad
+[a_{v,q} , a_{v,q'}^\dagger] = \delta_{q,q'}
+\]
+\subsection{Pump Sea}
+\[
+|P\rangle = |\alpha\rangle_1 = e^{-|\alpha|^2/2} \sum_{k\ge0} \alpha^k / \sqrt{k!} \, |k\rangle_1 \qquad |\alpha|^2 = N_p \gg 1
+\]
+\subsection{Definition 1 -- Representation}
+\[
+|\Psi_q\rangle := |\beta\rangle_q \otimes |\alpha\rangle_1 \otimes |0\rangle_{\mathrm{rest}} \otimes \otimes_{q'} |0\rangle_{v,q'} \quad , \quad q \ge 2
+\]
+\[
+|\Psi_1\rangle := |\alpha\rangle_1 \otimes |0\rangle_{\mathrm{rest}} \otimes \otimes_{q'} |0\rangle_{v,q'}
+\]
+\begin{callout}
+$|\beta\rangle_q$ is a coherent state in mode $q$ -- $|\beta|^2 = \bar{N}_q \gg 1$. $|\alpha\rangle_1$ is the pump sea -- the same for all nodes. $|0\rangle_{\mathrm{rest}}$ is all other modes in vacuum.
+\end{callout}
+\subsection{Why a Coherent State?}
+\[
+a_q |\beta\rangle_q = \beta |\beta\rangle_q \qquad
+a_q^2 |\Psi_q\rangle = \beta^2 |\Psi_q\rangle \ne 0 \qquad
+a_q^3 |\Psi_q\rangle = \beta^3 |\Psi_q\rangle \ne 0 \qquad
+a_1 |\Psi_q\rangle = \alpha |\Psi_q\rangle \ne 0
+\]
+\begin{calloutblue}
+\textbf{Consistency:} Node definition $\iff$ Photon number $\iff$ Interaction operator.
+\end{calloutblue}
+\subsection{Theorem 1 -- Uniqueness of Representation}
+\begin{callout}
+For each $q \ge 1$, there is one $|\Psi_q\rangle$ up to one global phase -- the phase of $\alpha$ -- with coherent amplitude $\beta$ in $q$, the same pump sea $|\alpha\rangle_1$ for all $q$, and all other modes in vacuum.
+\end{callout}
+
+% ================= 2 =================
+\section{Tree Law -- Direction}
+\[
+P_{\mathrm{cut}}(n) = \{2n\} \cup \{ (n-1)/3 : n \equiv 4 \pmod 6 \}
+\qquad
+P_{\mathrm{cut}}(n) \ni (n-1)/3 \iff n = 3q+1
+\]
+\begin{itemize}
+\item \textbf{Tree -- $3q+1 \to q$:} Inverse edge -- reading from child to parent.
+\item \textbf{Device -- $q \to 3q+1$:} Forward generation -- $|\Psi_q\rangle \to |\Psi_{3q+1}\rangle$.
+\end{itemize}
+\begin{callout}
+\textbf{The bridge} is the map $n \mapsto |\Psi_n\rangle$ + the channel $\Phi$ on $\{|\Psi_n\rangle\}$ with:
+\[
+\Phi(|\Psi_q\rangle\langle\Psi_q|) = \sum_{m \in P_{\mathrm{cut}}(q)} p_{q\to m} |\Psi_m\rangle\langle\Psi_m| + (\mathrm{loss})
+\]
+where $p_{q\to m}$ is computed from $H$ and the pump -- not assumed -- with a defined measurement in Section 6.
+\end{callout}
+
+% ================= 3 =================
+\section{Declared Assumptions}
+\begin{itemize}
+\item (A1) Ring cavity: $\beta(\omega_q)\cdot 2\pi R = 2\pi q$.
+\item (A2) OAM modes: $L_z |q\rangle = \hbar q |q\rangle$.
+\item (A3) Mode-1 pump: $|P\rangle = |\alpha\rangle_1$ -- $N_p \gg 1$.
+\item (A4) Sign-preserving rotor -- does not flip $q \to -q$.
+\item (A5) Unitary beam splitter: $U_{BS}$.
+\item (A6) Rotating frame: $\omega_0$ is the pump carrier -- removed by a defined unitary.
+\item (A7) Independent ancilla per $q$: $v_q$ independent.
+\item (A8) Terminal sink: $v_q$ goes to an absorbing sink -- no $v \to q$ loop.
+\item (A9) Interferometer on O branch only -- E branch bypasses it.
+\item (A10) Measurable calibrations: $g_2 , g_4 , \kappa , \Gamma , \gamma , \eta$ -- measured.
+\item (B-Root) Root-cancellation hypothesis: $H_{\mathrm{cancel}}$ -- Section 10 -- declared geometric hypothesis.
+\end{itemize}
+
+% ================= 4 =================
+\section{Spectrum and Angular Selection}
+\subsection{Lemma 1 -- Spectrum}
+\[
+\beta(\omega_q) = q / R \quad , \quad \beta = n_0 \omega / c \implies \omega_q = q\Omega \quad , \quad \Omega = c / (n_0 R)
+\]
+\subsection{Lemma 2 -- Angular Selection}
+\[
+\int_0^{2\pi} d\varphi \, e^{i(-m + \sum i_j)\varphi} = 2\pi \, \delta_{m, \sum i_j} \implies m = \sum i_j
+\]
+
+% ================= 5 =================
+\section{Hamiltonian and Rotating Frame}
+\[
+H = H_0 + H_2 + H_4 + H_{\mathrm{cancel}} + H_{\mathrm{pump}} + H_{BS}
+\]
+\[
+H_0 = \sum_m \hbar \omega_m N_m \qquad
+H_2 = \sum_q \hbar g_2 a_{2q}^\dagger a_q^2 + \mathrm{h.c.} \qquad
+H_4 = \sum_q \hbar g_4 a_{3q+1}^\dagger a_q^3 a_1 + \mathrm{h.c.}
+\]
+\[
+a_q |\Psi_q\rangle = \beta |\Psi_q\rangle \qquad
+a_q^2 |\Psi_q\rangle = \beta^2 |\Psi_q\rangle \qquad
+a_q^3 |\Psi_q\rangle = \beta^3 |\Psi_q\rangle \qquad
+a_1 |\Psi_q\rangle = \alpha |\Psi_q\rangle
+\]
+$U_R(t)$ is a unitary with the actual pump carrier $\omega_c$ -- measured.
+\[
+H_R = U_R^\dagger H U_R - i\hbar U_R^\dagger \partial_t U_R \qquad
+\Delta_2^R = 2\alpha q^2 \qquad
+\Delta_4^R = 6\alpha q(q+1)
+\]
+
+% ================= 6 =================
+\section{Full Transformation -- Gram + Orthogonal Basis + POVM}
+\subsection{The Problem -- Why $H|\Psi\rangle$ Is Not Enough}
+\[
+H_2 |\Psi_q\rangle = \hbar g_2 \beta^2 a_{2q}^\dagger |\Psi_q\rangle \ne |\Psi_{2q}\rangle
+\]
+The channel is not defined by $H|\Psi\rangle = |\Psi'\rangle$. It is defined by transition amplitudes \textbf{and} a defined measurement.
+\subsection{Raw Amplitudes -- Not Probabilities Yet}
+\[
+U(t) = e^{-iHt/\hbar} \qquad
+A_{q\to m}(t) := \langle\Psi_m| U(t) |\Psi_q\rangle
+\]
+\begin{calloutred}
+\textbf{Explicit warning -- the core correction in D4.2:} $|\langle\Psi_m|U|\Psi_q\rangle|^2$ is \textbf{not necessarily} the physical transition probability to node $m$, because node states are not orthogonal. A node measurement or POVM, or an equivalent orthogonal basis, must be defined before interpreting these quantities as probabilities.
+\end{calloutred}
+\subsection{Gram Matrix -- Correct in Principle}
+\[
+\langle\beta|0\rangle = e^{-|\beta|^2/2} \ne 0 \qquad
+G_{mn} := \langle\Psi_m|\Psi_n\rangle
+\]
+Correct overlap calculation:
+\[
+|\Psi_q\rangle = |\beta\rangle_q |\alpha\rangle_1 |0\rangle_{2q} \cdots \qquad
+|\Psi_{2q}\rangle = |0\rangle_q |\alpha\rangle_1 |\beta\rangle_{2q} \cdots
+\]
+\[
+\langle\Psi_{2q}| a_{2q}^\dagger |\Psi_q\rangle = e^{-|\beta|^2/2} \beta^* \qquad
+\langle\Psi_{2q}| H_2 |\Psi_q\rangle = \hbar g_2 \beta^2 \beta^* e^{-|\beta|^2/2} \qquad
+G_{2q,q} = \langle\Psi_{2q}|\Psi_q\rangle = e^{-|\beta|^2}
+\]
+\[
+P_G := \sum_{m,n} |\Psi_m\rangle (G^{-1})_{mn} \langle\Psi_n|
+\]
+$P_G$ is correct \textbf{if} the states are linearly independent and the Gram matrix is on a finite set or qualified for convergence. \textbf{$P = \sum |\Psi_n\rangle\langle\Psi_n|$ is not used as an orthogonal projector.}
+\subsection{Equivalent Orthogonal Basis -- L\"owdin}
+\[
+|\Phi_m\rangle := \sum_n |\Psi_n\rangle (G^{-1/2})_{nm} \qquad
+\langle\Phi_m|\Phi_n\rangle = \delta_{mn}
+\]
+where $G^{-1/2}$ is the inverse square root of the Gram matrix -- exists if $G$ is positive definite. Full construction of $G^{-1/2}$ for all $q$ is not yet closed -- Open Problem 1.
+\subsection{Node POVM -- The Defined Probabilities}
+\[
+E_m \ge 0 \quad , \quad \sum_m E_m = I_P \quad , \quad
+p_{q\to m}(t) := \mathrm{Tr}( E_m U(t) |\Psi_q\rangle\langle\Psi_q| U(t)^\dagger )
+\]
+where $I_P$ is the identity on the representation space after orthogonalisation. \textbf{Without $E_m$, $|A_{q\to m}|^2$ is not called a probability.}
+\subsection{Corrected Amplitudes -- First Order}
+\[
+A_{q\to 2q}^{(1)} = - i t g_2 \beta^2 \beta^* e^{-|\beta|^2/2} \qquad
+A_{q\to 3q+1}^{(1)} = - i t g_4 \beta^3 \alpha \beta^* e^{-|\beta|^2/2} s^3 \qquad
+s = -(1 - (-1)^q)/2
+\]
+These are \textbf{amplitudes} -- they become probabilities only via $E_m$.
+\subsection{Open Problem 1 -- Declared -- Exact Form}
+\begin{calloutred}
+\textbf{Open Problem 1:} Construct explicit $G^{-1}$ and $G^{-1/2}$ for all $q$, construct $P_G$, $|\Phi_m\rangle$ and $E_m$ fully, and prove $\sum_m p_{q\to m} + p_{\mathrm{leak}} = 1$ to the required order.\\
+\textbf{Status:} General form correct -- overlap corrected -- full projector construction open.
+\end{calloutred}
+
+% ================= 7-8 =================
+\section{Channel E}
+\[
+H_2(q) = \hbar g_2 a_{2q}^\dagger a_q^2 + \mathrm{h.c.} \qquad
+A_{q\to 2q}^{(1)} = - i t g_2 \beta^2 \beta^* e^{-|\beta|^2/2}
+\]
+E chain: $|\Psi_1\rangle \to |\Psi_2\rangle \to |\Psi_4\rangle \to |\Psi_8\rangle \to \cdots$\\
+\textbf{Status:} Channel E proved as amplitude -- as a probability channel it needs POVM -- Problem 1.
+
+\section{Channel O}
+\[
+H_4(q) = \hbar g_4 a_{3q+1}^\dagger a_q^3 a_1 + \mathrm{h.c.} \qquad
+A_{q\to 3q+1}^{(1)} = - i t g_4 \beta^3 \alpha \beta^* e^{-|\beta|^2/2} s^3
+\]
+Energy and momentum: $\omega_q+\omega_q+\omega_q+\omega_1 = \omega_{3q+1}$ and $m = q+q+q+1 = 3q+1$.\\
+\textbf{Status:} Channel O proved as amplitude -- as a probability channel it needs POVM -- Problem 1.
+
+% ================= 9 =================
+\section{Oddness Condition}
+\[
+n = 3q+1 \quad , \quad n \equiv 4 \pmod 6 \implies q \equiv 1 \pmod 2 \qquad \square \; q \; \mathrm{odd}
+\]
+
+% ================= 10 =================
+\section{Root -- Cancellation Hypothesis}
+\[
+\langle\Psi_4| H_4(1) |\Psi_1\rangle = \hbar g_4 \alpha^4 \ne 0 \; \mathrm{in \; general}
+\]
+\textbf{Zero does not follow from the definition alone.}
+\[
+H_{\mathrm{cancel}} = -\hbar g_4' a_4^\dagger a_1^4 + \mathrm{h.c.} \qquad
+g_4' = g_4 \; , \; \mathrm{phase} \; \pi \qquad
+H_{\mathrm{total}}(q=1) = 0
+\]
+\begin{calloutred}
+\textbf{Root-cancellation hypothesis -- B-Root -- declared geometric hypothesis -- not a theorem derived from the definition.}
+\end{calloutred}
+\begin{itemize}
+\item $q$ odd -- for oddness selection.
+\item $q \ge 3$ -- for accepted branches after excluding the root.
+\end{itemize}
+$1 \to 2 \to 4$ allowed -- via E. $1 \to 4$ via O forbidden -- by B-Root hypothesis.
+
+% ================= 11 =================
+\section{Selection Geometry -- Three Paths}
+\begin{itemize}
+\item \textbf{1 -- Input selection $q$:} $q$ only -- \textbf{Yes -- here only.}
+\item \textbf{2 -- Mode-1 pump:} $1$ only -- No.
+\item \textbf{3 -- Output reception $n=3q+1$:} $n$ only -- No.
+\end{itemize}
+\[
+U_{BS} = (1/\sqrt{2}) \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \qquad
+a_{\mathrm{out},1} = -(1 - (-1)^q)/2 \cdot a_q + (1 + (-1)^q)/2 \cdot a_v
+\]
+\[
+H_{4,\mathrm{eff}} = \hbar g_4 a_n^\dagger (a_{\mathrm{out},1})^3 a_1 + \mathrm{h.c.} \quad , \quad n = 3q+1 \qquad
+g_{4,\mathrm{eff}}(q) = g_4 \cdot s^3 = - g_4 \; \mathrm{for} \; q \; \mathrm{odd} \; , \; 0 \; \mathrm{for} \; q \; \mathrm{even}
+\]
+Closure conditions: interferometer on the input leg only -- second output is an isolated sink -- pump from an independent coupler -- output by an independent demultiplexer.
+
+% ================= 12 =================
+\section{Full Device Operator -- Even-Sector Blocking -- Narrow Form}
+\[
+H_{\mathrm{total}} = H_0 + H_E + H_O + H_{\mathrm{cancel}} + H_{\mathrm{pump}} + H_{BS}
+\]
+\begin{itemize}
+\item $H_0$: $[H_0, N_q] = 0$.
+\item $H_O$: $[H_O, N_q] = 0$ -- proved in Section 12.1.
+\item $H_E$: $[H_E, N_q] \ne 0$ in general -- \textbf{allowed -- E channel produces even -- separated explicitly.}
+\item $H_{\mathrm{cancel}}$: $[H_{\mathrm{cancel}}, N_q] = 0$ for $q > 1$.
+\item $H_{\mathrm{pump}}$: $[H_{\mathrm{pump}}, N_q] = 0$ for $q \ne 1$.
+\item $H_{BS}$: $[H_{BS}, N_q] = 0$ outside the input leg.
+\end{itemize}
+\subsection{Theorem 2 -- Narrow Form -- Proved}
+\begin{callout}
+\textbf{Theorem 2 -- Narrow.} Under assumptions of Section 3 + Section 11: $[H_O(q \; \mathrm{even}), N_q] = 0$. That is: \textbf{the $O$ term after the filter does not couple directly to even $q$.}
+\end{callout}
+\textbf{Proof:} For $q$ even: $a_{\mathrm{out},1} = a_{v,q}$. So $H_O(q \; \mathrm{even})$ creates photons in $v_q$ -- not in $q$ -- and contains neither $a_q$ nor $a_q^\dagger$.\\
+\textbf{What it does not claim:} It does not claim $d/dt \langle N_q\rangle_O = 0$ in the full evolution for all states.
+\subsection{Open Problem 2}
+\begin{calloutred}
+\textbf{Problem 2:} A sharper formulation of even-sector blocking in the full evolution -- separating Hamiltonian / loss / pump / measurement in Lindblad -- and defining ``the O contribution''.\\
+\textbf{Status:} Partial result correct -- generalisation open.
+\end{calloutred}
+
+% ================= 13 =================
+\section{Direct and STIRAP -- Narrow Form}
+\begin{itemize}
+\item Direct: Input $a_q^3$ on $|\beta\rangle_q$ -- Pumps $1$ only -- Mechanism $\chi^{(4)}$.
+\item STIRAP: One photon in the level model -- Pumps $1$ and $q+1$ -- Mechanism two steps.
+\end{itemize}
+\subsection{Theorem 3 -- Narrow Form -- Proved}
+\begin{callout}
+\textbf{Theorem 3 -- Narrow.} Under the five conditions in Section 13.3 + calibration $g_{\mathrm{eff}}$: $A_{\mathrm{direct}}^{(1)} = A_{\mathrm{STIRAP}}^{(1)}$. That is: \textbf{first-order transition amplitude equality after calibration.}
+\end{callout}
+\[
+A_{\mathrm{direct}}^{(1)} = - i t g_4 \beta^3 \alpha \beta^* e^{-|\beta|^2/2} s^3 \qquad
+A_{\mathrm{STIRAP}}^{(1)} = - i t g_{\mathrm{eff}}^{\mathrm{STIRAP}} \beta^* e^{-|\beta|^2/2} \qquad
+g_{\mathrm{eff}}^{\mathrm{STIRAP}} = g_4 \beta^3 \alpha s^3
+\]
+\textbf{What it does not claim:} It does not claim $K_k = e^{i\phi} K'_k$ for all Kraus operators.
+\subsection{Open Problem 3}
+\begin{calloutred}
+\textbf{Problem 3:} Prove full equality of the two channels -- by computing actual $K_k$ and $K'_k$ or proving their identity -- in amplitude, phase, survival, loss, and exit from $P$.\\
+\textbf{Status:} First-order amplitude equality proved under the assumed STIRAP amplitude derivation and calibration -- full Kraus equality open.
+\end{calloutred}
+\subsection{Dark State -- Five Conditions}
+\[
+H/\hbar = \begin{pmatrix} 0 & g_a & 0 \\ g_a & 0 & g_b \\ 0 & g_b & 0 \end{pmatrix} \qquad
+|D\rangle = (g_b |q\rangle - g_a |3q+1\rangle) / \sqrt{g_a^2+g_b^2}
+\]
+\begin{enumerate}
+\item Reversed pulse order -- Stokes before Pump.
+\item Temporal overlap -- $\int g_a g_b dt \ne 0$.
+\item Adiabatic gap -- $\min_t \sqrt{g_a^2+g_b^2} \cdot T \gg 1$.
+\item Start and end -- $|D(t_i)\rangle = |q\rangle$ , $|D(t_f)\rangle = |3q+1\rangle$.
+\item Loss -- $\gamma_m T \ll 1$ -- or in Lindblad.
+\end{enumerate}
+\[
+P_{\mathrm{leak}} \le \max_t |\langle B|\partial_t D\rangle|^2 / (g_a^2+g_b^2) \qquad P_{\mathrm{leak}} \ll 1
+\]
+
+% ================= 14 =================
+\section{Cutoff and Dispersion}
+\[
+n(\omega) = n_0 + n_1 \omega \quad , \quad \kappa = n_1 \Omega^2 / n_0 -- \omega_q = q\Omega - \kappa q^2 \qquad
+\Delta_2 = -2\kappa q^2 \qquad \Delta_4 = -6\kappa q(q+1)
+\]
+\[
+6|\kappa| q(q+1) \le \Gamma \qquad
+q_{\max,O} = \lfloor( \sqrt{1 + 2\Gamma/(3|\kappa|)} - 1 ) / 2\rfloor \qquad
+q_{\max,E} = \lfloor\sqrt{\Gamma / (2|\kappa|)}\rfloor \qquad
+q_{\max,4} / q_{\max,2} \to 1/\sqrt{3}
+\]
+First sinc zero at $|\Delta|t = 2\pi$. Criterion $|\Delta|t < \pi$ is a chosen threshold -- declared.
+
+% ================= 15 =================
+\section{Full Evolution -- Lindblad -- Measurement -- Residuals}
+\[
+d\rho/dt = -(i/\hbar)[H_{\mathrm{total}}, \rho] + \sum_j D[L_j]\rho \qquad
+L_{\mathrm{loss},m} = \sqrt{\gamma_m} a_m \qquad
+L_{\phi,m} = \sqrt{\gamma_{\phi,m}} N_m \qquad
+L_{\mathrm{pump}} = \sqrt{\gamma_p} N_1
+\]
+\[
+|c_0|^2 + |c_2|^2 + A_D(q) |c_4|^2 = 1 - R_2 \qquad
+R_2 = O( (g_2 t)^4 + (g_4 t)^4 )
+\]
+\[
+H_{\mathrm{res}} = \hbar [ \delta g + i g_4 \delta\phi ] a_4^\dagger a_1^4 + \mathrm{h.c.} \qquad
+|\mathrm{residual \; amplitude}| \propto \sqrt{ |\delta g|^2 + (g_4 \delta\phi)^2 }
+\]
+Realistic POVM measurement -- for detection:
+\[
+E_n = \sum_{k\ge n} C(k,n) \eta^n (1-\eta)^{k-n} |k\rangle\langle k| \qquad
+P(n) = \mathrm{Tr}( E_n \rho ) \quad , \quad \sum_n E_n = I
+\]
+\textbf{Note:} $E_n$ here is for photon detection -- and $E_m$ in Section 6 is for nodes -- two different definitions -- do not confuse them.
+
+% ================= 16 =================
+\section{Physical Theorem -- Narrow Form}
+\begin{callout}
+\textbf{Theorem -- Bridge form -- D4.2:} Under assumptions A1-A10 + B-Root + Definition 1, the device channels on the representation space $\{|\Psi_n\rangle\}$ satisfy -- with amplitudes of Section 6 and measurement $E_m$ upon completion of Problem 1:
+\[
+\Phi(|\Psi_q\rangle\langle\Psi_q|) = p_{q\to 2q} |\Psi_{2q}\rangle\langle\Psi_{2q}| + p_{q\to 3q+1} |\Psi_{3q+1}\rangle\langle\Psi_{3q+1}| + (\mathrm{loss})
+\]
+where: $p_{q\to 2q}$ from the amplitude of Section 6 -- for all $q$. $p_{q\to 3q+1} = 0$ if $q$ even -- Theorem 2 narrow. $p_{1\to 4} = 0$ -- by B-Root hypothesis. $p_{q\to 3q+1}$ from the amplitude of Section 6 if $q$ odd and $q \ge 3$. Direct and STIRAP give the same first-order amplitude -- Theorem 3 narrow -- full Kraus equality open.
+\end{callout}
+
+% ================= 17 =================
+\section{Predictions P1-P4}
+\begin{itemize}
+\item \textbf{(P1)} No $1 \to 4$ channel via O -- by B-Root hypothesis.
+\item \textbf{(P2)} $q_{\max,4} / q_{\max,2} \to 1/\sqrt{3}$ -- asymptotic limit.
+\item \textbf{(P3)} If mode-$1$ pump is suppressed, O disappears and E remains.
+\item \textbf{(P4)} If $\kappa$ increases, $q_{\max}$ falls as $1/\sqrt{|\kappa|}$.
+\end{itemize}
+
+% ================= 18 =================
+\section{Tests C42-C54}
+\begin{itemize}
+\item C43: Raw interaction $a_4^\dagger a_1^4$ -- cancelled by B-Root hypothesis.
+\item C44: Oddness filter + $q \ge 3$ -- Theorem 2 narrow + B-Root.
+\item C47: Direct and STIRAP test the same first-order amplitude -- Theorem 3 narrow.
+\item C48: Oddness from an independent law -- narrow commutator.
+\item C50: No intermediate occupation from adiabatic limit + five conditions + $P_{\mathrm{leak}} \ll 1$.
+\item C51: Transfer computed in both orders.
+\item C52: No numbers without $g_a , g_b$ and pulse shapes.
+\item C54: Proportionality to $I$ conditional on all other factors fixed -- on channel $\Phi$.
+\end{itemize}
+
+% ================= 19 =================
+\section{Yemen Bridge Crossing Test}
+\begin{itemize}
+\item 1. Representation definition: $|\Psi_n\rangle$ unique and consistent with photon number -- \textbf{closed}.
+\item 2. Channel matching: Interactions and child rules -- correct direction -- \textbf{closed as amplitudes -- as probabilities needs POVM -- Problem 1}.
+\item 3. Selection independence: Oddness and edge blocking -- \textbf{closed in narrow form -- generalisation open}.
+\item 4. Physical operator construction: Operator consistent with interactions, pump, and measurement -- \textbf{closed as formulation -- values are calibrations}.
+\item 5. Independent prediction: Results vary with parameters -- \textbf{closed -- (P1)-(P4)}.
+\item 6. Laboratory test: Real measurements -- \textbf{not done -- not claimed}.
+\end{itemize}
+\begin{calloutblue}
+\textbf{Mathematical-physical crossing -- advanced documentation of a conditional proof -- with four declared open problems. Laboratory crossing not done -- it is the next step -- we do not confuse them. ``90\%'' in earlier versions was an estimate -- not a derived result -- and is not used in D4.2 as a calculated percentage.}
+\end{calloutblue}
+
+% ================= 20 =================
+\section{Claim Registry}
+\begin{itemize}
+\item $P_{\mathrm{cut}}$ rule: Input mathematical definition.
+\item Node definition $|\Psi_n\rangle$: Definition 1 -- coherent state $|\beta\rangle_q$.
+\item Channel $\Phi$: Defined by amplitudes $A_{q\to m}$ + measurement $E_m$ -- Section 6 -- amplitudes alone are not probabilities.
+\item Overlap: $\langle\Psi_{2q}| a_{2q}^\dagger |\Psi_q\rangle = e^{-|\beta|^2/2} \beta^*$ -- correct.
+\item Gram: $G_{mn}$ -- correct in principle -- full $G^{-1/2}$ construction open.
+\item Even-sector blocking: Theorem 2 narrow -- generalisation open.
+\item Direct vs STIRAP equality: Theorem 3 narrow -- first-order amplitude -- full Kraus open.
+\item Root blocking $O(1)=\emptyset$: \textbf{B-Root hypothesis -- declared}.
+\item Nature matching: Not proved -- needs device and measurements.
+\item C52 numbers: \textbf{Not certified}.
+\item ``90\%'': \textbf{Previous estimate -- not a calculated percentage -- not used in D4.2}.
+\end{itemize}
+
+% ================= 21 =================
+\section{Four Open Problems -- Declared}
+\subsection{Problem 1 -- Full Gram + POVM Construction}
+\begin{calloutred}
+Construct explicit $G^{-1}$ and $G^{-1/2}$ for all $q$, construct $P_G$, $|\Phi_m\rangle$ and $E_m$ fully, and prove $\sum_m p_{q\to m} + p_{\mathrm{leak}} = 1$ to the required order.\\
+\textbf{Status:} General form correct -- overlap corrected -- full projector construction open.
+\end{calloutred}
+\subsection{Problem 2 -- Generalisation of Even-Sector Blocking}
+\begin{calloutred}
+Sharper formulation of even-sector blocking in the full evolution -- separating Hamiltonian / loss / pump / measurement in Lindblad -- and defining ``the O contribution''.\\
+\textbf{Status:} Partial result correct -- generalisation open.
+\end{calloutred}
+\subsection{Problem 3 -- Full Kraus Equality}
+\begin{calloutred}
+Prove full equality of the two channels -- by computing actual $K_k$ and $K'_k$ or proving their identity -- in amplitude, phase, survival, loss, and exit from $P$.\\
+\textbf{Status:} First-order amplitude equality proved under calibration -- full equality open.
+\end{calloutred}
+\subsection{Problem 4 -- Full STIRAP Amplitude Derivation}
+\begin{calloutred}
+Derive the STIRAP amplitude from the full time-dependent Schr\"odinger solution -- not only first order -- with proof that calibration $g_{\mathrm{eff}} = g_4 \beta^3 \alpha s^3$ achieves amplitude equality to the required order.\\
+\textbf{Status:} Open -- declared here for the first time in D4.2.
+\end{calloutred}
+
+% ================= 22 =================
+\section{What Is Not Proved in This File}
+\begin{itemize}
+\item That nature realises Al-Jabri's tree -- needs device and measurements -- not done.
+\item Values of $g_2 , g_4 , \kappa , \Gamma , \gamma , \eta , \beta , \alpha$ -- calibrations -- measured.
+\item A laboratory design realising A1-A10 + B-Root -- needs construction and measurement.
+\item $P_{\mathrm{transfer}}$ numbers -- need $g_a , g_b$ and pulse shapes.
+\item The four problems -- Section 21 -- open -- declared -- not hidden.
+\item The ``90\%'' ratio as a result -- \textbf{not a derived result -- previous estimate -- not claimed}.
+\end{itemize}
+\begin{callout}
+\textbf{A complete proof does not mean a proof without assumptions. A complete proof means: no hidden step, no unnamed assumption, no number not derived from a declared assumption.}\\
+\textbf{This file -- D4.2 -- documents what is proved -- and names what is not proved by its name -- it does not confuse them.}
+\end{callout}
+
+\vspace{6mm}
+\begin{center}
+{\large\bfseries JST-BRIDGE-PROOF -- D4.2 -- jst-bridge-proof-en.tex\par}
+Calculation is one thing, interpretation is another, proof is a third.\\
+From Sanaa -- to the Oasis -- to the World.\\
+\url{https://jabri-com.vercel.app/} -- \url{https://doi.org/10.5281/zenodo.25156389}
+\end{center}
+
+\end{document}

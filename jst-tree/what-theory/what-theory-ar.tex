@@ -6,7 +6,7 @@
 \newfontfamily\arabicfont[Script=Arabic]{Amiri}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
-\usepackage[most]{tcolorbox}
+\usepackage{mdframed}
 \usepackage{geometry}
 \geometry{margin=2.2cm}
 \usepackage{fancyhdr}
@@ -17,9 +17,9 @@
 \fancyfoot[C]{14 ديسمبر 2026 -- من صنعاء إلى العالم -- \thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\newtcolorbox{callout}{colback=white,colframe=black,breakable,boxrule=0.6pt,left=4mm,right=4mm,top=2mm,bottom=2mm}
-\newtcolorbox{calloutblue}{colback=blue!5,colframe=blue!60!black,breakable,boxrule=0.6pt,left=4mm,right=4mm,top=2mm,bottom=2mm}
-\newtcolorbox{calloutred}{colback=red!5,colframe=red!60!black,breakable,boxrule=0.6pt,left=4mm,right=4mm,top=2mm,bottom=2mm}
+\newmdenv[linecolor=black,linewidth=0.6pt,leftmargin=4mm,rightmargin=4mm,topline=false,bottomline=false,innertopmargin=2mm,innerbottommargin=2mm]{callout}
+\newmdenv[linecolor=blue!60!black,backgroundcolor=blue!5,linewidth=0.6pt,leftmargin=4mm,rightmargin=4mm,topline=false,bottomline=false,innertopmargin=2mm,innerbottommargin=2mm]{calloutblue}
+\newmdenv[linecolor=red!60!black,backgroundcolor=red!5,linewidth=0.6pt,leftmargin=4mm,rightmargin=4mm,topline=false,bottomline=false,innertopmargin=2mm,innerbottommargin=2mm]{calloutred}
 \begin{document}
 \begin{titlepage}
 \centering
