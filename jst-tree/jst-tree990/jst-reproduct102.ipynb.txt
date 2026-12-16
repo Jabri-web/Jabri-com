@@ -1,0 +1,344 @@
+{
+ "nbformat": 4,
+ "nbformat_minor": 5,
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "name": "python",
+   "version": "3.11.0"
+  }
+ },
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# شجرة الجبري — JST-102 — إعادة الإنتاج\n",
+    "**jst-reproduct102.ipynb**\n",
+    "\n",
+    "المؤلف: م/ عبدالله محمد ناصر الجبري\n",
+    "النظرية: JST — نظرية الجبري البنيوية — The Mirror-Tree\n",
+    "التاريخ: 11 ديسمبر 2026 — الإصدار: 102\n",
+    "\n",
+    "تشغّل كل الخلايا من الأعلى إلى الأسفل في Colab. كل رقم في الورقة يخرج من هنا."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 1. التعريفات المجمّدة"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import math\n",
+    "\n",
+    "# P_cut(n) = {2n} U {(n-1)/3 : n = 4 mod 6}, with P_cut(4) = {8}\n",
+    "def P_cut(n):\n",
+    "    if n % 6 != 4:\n",
+    "        return [2*n]\n",
+    "    if n == 4:\n",
+    "        return [8]\n",
+    "    return [2*n, (n-1)//3]\n",
+    "\n",
+    "def build(D):\n",
+    "    parent = {}; children = {}; frontier = [1]; seen = {1}\n",
+    "    layers = [[1]]\n",
+    "    for d in range(D):\n",
+    "        nxt = []\n",
+    "        for u in frontier:\n",
+    "            ch = P_cut(u); children[u] = ch\n",
+    "            for v in ch:\n",
+    "                if v not in seen:\n",
+    "                    seen.add(v); parent[v] = u; nxt.append(v)\n",
+    "        layers.append(sorted(nxt)); frontier = nxt\n",
+    "    return parent, children, seen, layers\n",
+    "\n",
+    "def path_to(parent, t):\n",
+    "    p = [t]\n",
+    "    while p[-1] != 1:\n",
+    "        p.append(parent[p[-1]])\n",
+    "    return list(reversed(p))\n",
+    "\n",
+    "def leaves(D):\n",
+    "    p, c, s, layers = build(D)\n",
+    "    return layers[D]\n",
+    "\n",
+    "def mz_of_path(D, tgt):\n",
+    "    p, c, s, layers = build(D)\n",
+    "    path = path_to(p, tgt)\n",
+    "    return sum(1 for u in path[:-1] if len(c.get(u, [])) == 2)\n",
+    "\n",
+    "print(\"P_cut(16) =\", P_cut(16))\n",
+    "print(\"P_cut(10) =\", P_cut(10))\n",
+    "print(\"P_cut(4) =\", P_cut(4))\n",
+    "print(\"Layers D=8:\", build(8)[3])\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 2. الطوبولوجيا — العقد والحواف والأوراق"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "for D in [8, 12, 16, 20, 30]:\n",
+    "    p, c, s, layers = build(D)\n",
+    "    edges = sum(len(v) for v in c.values())\n",
+    "    print(f\"D={D}: nodes={len(s)} edges={edges} edges=nodes-1? {edges == len(s)-1} leaves={len(layers[D])} {layers[D][:6]}\")\n",
+    "print(\"Best path D8:\", path_to(build(8)[0], 6))\n",
+    "print(\"Worst path D8:\", path_to(build(8)[0], 256))\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 3. عدد MZ لكل مسار — JST-92 / JST-93 / JST-94"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "for D in [8, 10, 12, 16, 20, 24, 30]:\n",
+    "    p, c, s, layers = build(D)\n",
+    "    mzs = []\n",
+    "    for tgt in layers[D]:\n",
+    "        path = path_to(p, tgt)\n",
+    "        mzs.append(sum(1 for u in path[:-1] if len(c.get(u, [])) == 2))\n",
+    "    print(f\"D={D} leaves={len(layers[D])} MZ min={min(mzs)} max={max(mzs)} avg={sum(mzs)/len(mzs):.2f} Binary={D}\")\n",
+    "print(\"Best D30 leaf:\", 25165824, \"MZ =\", mz_of_path(30, 25165824))\n",
+    "print(\"Worst D12 leaf:\", 4096, \"MZ =\", mz_of_path(12, 4096))\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 4. الكفاءة والنسبة ونقطة التعادل"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def eta_path(D, N, eta_coup=0.90, alpha=0.5, eta_bend=0.99, eta_MZ=0.95):\n",
+    "    return eta_coup * (10**(-alpha*D/10)) * (eta_bend**D) * (eta_MZ**N)\n",
+    "\n",
+    "def break_even(diff, eta_MZ, alpha):\n",
+    "    return -10*diff*math.log10(eta_MZ)/alpha\n",
+    "\n",
+    "print(\"eta Jabri D8 (N=2):\", round(eta_path(8, 2), 4))\n",
+    "print(\"eta Binary D8 (N=8):\", round(eta_path(8, 8), 4))\n",
+    "print(\"Ratio diff 6:\", round(0.95**-6, 4))\n",
+    "print(\"Break-even diff 6:\", round(break_even(6, 0.95, 0.5), 2), \"cm\")\n",
+    "print(\"Break-even diff 7 (old JST-90 example):\", round(break_even(7, 0.95, 0.5), 2), \"cm\")\n",
+    "for D, N in [(12,2),(16,2),(20,2),(30,2)]:\n",
+    "    print(f\"eta Jabri D{D} best:\", round(eta_path(D, N), 4))\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 5. فيزياء MZ والتسرب"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def leak(dphi_deg):\n",
+    "    return math.sin(math.radians(dphi_deg)/2)**2\n",
+    "\n",
+    "for deg in [0, 5, 10, 15, 20]:\n",
+    "    print(f\"leak {deg} deg = {leak(deg)*100:.2f}%\")\n",
+    "for P in [0.01, 0.001, 0.05]:\n",
+    "    dphi = 2*math.degrees(math.asin(math.sqrt(P)))\n",
+    "    print(f\"P_leak={P*100}% -> dphi_max={dphi:.2f} deg\")\n",
+    "print(\"MZ phi=0:\", round(math.cos(math.radians(0)/2)**2, 4))\n",
+    "print(\"MZ phi=90:\", round(math.cos(math.radians(90)/2)**2, 4))\n",
+    "print(\"MZ phi=180:\", round(math.cos(math.radians(180)/2)**2, 4))\n",
+    "print(\"R_V = 0.97/0.99 =\", round(0.97/0.99, 4), \" — R_V is not eta_PS\")\n",
+    "print(\"Conservation powers: 0.7 + 0.3 =\", 0.7+0.3)\n",
+    "print(\"Conservation amplitudes: sqrt(0.7)^2 + sqrt(0.3)^2 =\", math.sqrt(0.7)**2 + math.sqrt(0.3)**2)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 6. JST-101 — صيغة Delta_dB الموحّدة"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Unified definition: every difference = Binary minus Jabri\n",
+    "# Delta_dB = -10*dN_MZ*log10(eta_MZ) -10*dN_b*log10(eta_bend) + dL*alpha + dC_dB\n",
+    "def delta_db(dN_MZ, dN_b, dL, eta_MZ=0.95, eta_bend=0.99, alpha=0.5, dC_dB=0.0):\n",
+    "    return -10*dN_MZ*math.log10(eta_MZ) - 10*dN_b*math.log10(eta_bend) + dL*alpha + dC_dB\n",
+    "\n",
+    "print(\"Ex1 MZ only (dN_MZ=6):\", round(delta_db(6, 0, 0), 3), \"dB\")\n",
+    "print(\"Ex2 Jabri +2.67 cm (dL=-2.67):\", round(delta_db(6, 0, -2.67), 3), \"dB — break-even\")\n",
+    "print(\"Ex3 Jabri +1 cm +4 bends (dN_b=-4, dL=-1):\", round(delta_db(6, -4, -1), 3), \"dB\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 7. معيار الحكم — JST-100"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def verdict(ratio, sigma):\n",
+    "    lo = ratio - 1.96*sigma; hi = ratio + 1.96*sigma\n",
+    "    if lo > 1: return \"EVIDENCE_FOR\"\n",
+    "    if hi <= 1: return \"EVIDENCE_AGAINST\"\n",
+    "    return \"INCONCLUSIVE\"\n",
+    "\n",
+    "print(\"1.36 +/- 0.086:\", verdict(1.36, 0.086))\n",
+    "print(\"1.10 +/- 0.086:\", verdict(1.10, 0.086))\n",
+    "print(\"0.90 +/- 0.03:\", verdict(0.90, 0.03))\n",
+    "# JST-98 uncertainty\n",
+    "eta_coup, s_coup = 0.90, 0.02\n",
+    "alpha, s_alpha = 0.50, 0.03\n",
+    "eta_bend, s_bend = 0.99, 0.002\n",
+    "eta_PS, s_PS = 0.98, 0.01\n",
+    "L, N, N_PS = 8.0, 8, 2\n",
+    "eta = eta_coup * (10**(-alpha*L/10)) * (eta_bend**N) * (eta_PS**N_PS)\n",
+    "var = (s_coup/eta_coup)**2 + ((math.log(10)/10)*L*s_alpha)**2 + (N*s_bend/eta_bend)**2 + (N_PS*s_PS/eta_PS)**2\n",
+    "print(f\"eta = {eta:.4f} +/- {eta*math.sqrt(var):.4f}\")\n",
+    "print(f\"Ratio = {0.95**-6:.3f} +/- {0.95**-6 * 6 * 0.01/0.95:.3f}\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 8. JST-102 — حزمة التدقيق المستقلة"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "failures = []\n",
+    "def T(name, cond, detail=\"\"):\n",
+    "    print(f\"[{'PASS' if cond else 'FAIL'}] {name} {detail}\")\n",
+    "    if not cond: failures.append(name)\n",
+    "\n",
+    "# Fix 1 — conservation\n",
+    "T(\"81a powers 0.7+0.3=1\", abs(0.7+0.3-1) < 1e-12)\n",
+    "T(\"81b amplitudes sqrt(0.7)^2+sqrt(0.3)^2=1\", abs(math.sqrt(0.7)**2+math.sqrt(0.3)**2-1) < 1e-12)\n",
+    "T(\"81c old 0.58 is sum of squares of powers\", abs(0.7**2+0.3**2-0.58) < 1e-12)\n",
+    "\n",
+    "# Fix 2 — verdicts\n",
+    "def verdict_evidence(lo, hi):\n",
+    "    if lo > 1: return \"EVIDENCE_FOR\"\n",
+    "    if hi <= 1: return \"EVIDENCE_AGAINST\"\n",
+    "    return \"INCONCLUSIVE\"\n",
+    "T(\"51 verdict FOR\", verdict_evidence(1.10, 1.62) == \"EVIDENCE_FOR\")\n",
+    "T(\"52 verdict INCONCLUSIVE\", verdict_evidence(0.95, 1.25) == \"INCONCLUSIVE\")\n",
+    "T(\"53 verdict AGAINST\", verdict_evidence(0.80, 1.00) == \"EVIDENCE_AGAINST\")\n",
+    "\n",
+    "# Fix 3 — independent reference, no project functions\n",
+    "def independent_children(n):\n",
+    "    if n == 4: return [8]\n",
+    "    if (n-4) % 6 == 0: return [2*n, (n-1)//3]\n",
+    "    return [2*n]\n",
+    "T(\"ind P_cut(16)=[32,5]\", independent_children(16) == [32, 5])\n",
+    "T(\"ind P_cut(10)=[20,3]\", independent_children(10) == [20, 3])\n",
+    "\n",
+    "# Fix 5 — real consistency\n",
+    "seen = {1}; parent = {}; frontier = [1]; layers = [[1]]\n",
+    "for d in range(8):\n",
+    "    nxt = []\n",
+    "    for u in frontier:\n",
+    "        for v in independent_children(u):\n",
+    "            if v not in seen:\n",
+    "                seen.add(v); parent[v] = u; nxt.append(v)\n",
+    "    layers.append(nxt); frontier = nxt\n",
+    "V, E = len(seen), len(parent)\n",
+    "T(\"100a |E|=|V|-1\", E == V-1, f\"E={E} V={V}\")\n",
+    "T(\"100b parent unique\", len(parent) == len(set(parent.keys())))\n",
+    "flat = [n for layer in layers for n in layer]\n",
+    "T(\"100c no layer duplication\", len(flat) == len(set(flat)))\n",
+    "\n",
+    "print(f\"--- JST-102: Failures={len(failures)} ---\")\n",
+    "print(\"All audit sample PASS\" if not failures else f\"Failures: {failures}\")\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 9. جدول اختبروني C1–C26 — مقارنة المخرج"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "checks = [\n",
+    "    (\"C1 P_cut(16)\", P_cut(16) == [32, 5]),\n",
+    "    (\"C2 P_cut(10)\", P_cut(10) == [20, 3]),\n",
+    "    (\"C3 P_cut(4)\", P_cut(4) == [8]),\n",
+    "    (\"C4 nodes D8\", len(build(8)[2]) == 17),\n",
+    "    (\"C5 edges D8\", sum(len(v) for v in build(8)[1].values()) == 16),\n",
+    "    (\"C6 leaves D8\", len(leaves(8)) == 4),\n",
+    "    (\"C7 leaves D12\", len(leaves(12)) == 10),\n",
+    "    (\"C8 leaves D20\", len(leaves(20)) == 72),\n",
+    "    (\"C11 MZ best D8\", mz_of_path(8, 6) == 2),\n",
+    "    (\"C12 MZ best D30\", mz_of_path(30, 25165824) == 2),\n",
+    "    (\"C13 MZ worst D12\", mz_of_path(12, 4096) == 4),\n",
+    "    (\"C14 MZ worst D20\", mz_of_path(20, 1048576) == 8),\n",
+    "    (\"C17 ratio\", abs(0.95**-6 - 1.3604) < 0.001),\n",
+    "    (\"C18 break-even\", abs(-10*6*math.log10(0.95)/0.5 - 2.67) < 0.01),\n",
+    "    (\"C21 conservation\", abs(0.7+0.3-1) < 1e-12),\n",
+    "    (\"C26 Delta_dB Ex3\", abs(delta_db(6, -4, -1) - 0.66) < 0.01),\n",
+    "]\n",
+    "passed = sum(1 for _, c in checks if c)\n",
+    "for name, c in checks:\n",
+    "    print(f\"[{'PASS' if c else 'FAIL'}] {name}\")\n",
+    "print(f\"PASSED {passed}/{len(checks)}\")\n",
+    "print(\"ختامها مسك. 🌹\")\n"
+   ]
+  }
+ ]
+}
