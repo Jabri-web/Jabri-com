@@ -1,293 +1,148 @@
-### `README` — عربي + إنجليزي — انسخهما واحفظهما
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+</head>
+<body>
 
-*احفظ الأول باسم:* `README.md` — عربي
-*احفظ الثاني باسم:* `README_EN.md` — إنجليزي
+<div align="center">
 
----
-# JST — نظرية الجبري البنيوية — The Mirror-Tree
+<!-- ===== زر اللغة (في الأعلى) ===== -->
+<div align="left" style="margin-bottom:-40px;">
+  <a href="./README-AR.md" style="background:#6ae3ff; color:#0a0a0f; padding:8px 20px; border-radius:30px; text-decoration:none; font-weight:bold; font-size:16px; display:inline-block; box-shadow:0 0 20px rgba(106,227,255,0.4);">
+    🇸🇦 العربية
+  </a>
+</div>
 
-**المؤلف:** م/ عبدالله محمد ناصر الجبري — Heaven Al-Jabri
-**المكان:** صنعاء — الجمهورية اليمنية
-**ORCID:** 0009-0003-3319-3822
-**الموقع:** https://jabri-com.vercel.app
-**البريد:** jabri62018@gmail.com
+<!-- ===== الهيدر (ثابت) ===== -->
+<img src="Image/Jabri-photo.png" width="140" height="140" style="border-radius:50%; border:4px solid #6ae3ff; object-fit:cover; margin-top:20px;">
 
-**الإصدار:** JST v9.6.0
-**التاريخ:** 9 ديسمبر 2026
+# 🇾🇪 Eng. Abdulla Mohammed Nasser Al-Jabri
 
----
+### 🇾🇪 م. عبدالله محمد ناصر الجبري
 
-## ما هي JST؟
+**B.Sc. in Computer Engineering - KFUPM, KSA**  
+**Independent Researcher in Mathematics & Theoretical Physics**  
+**Research Focus:** `Zx` Function & Millennium Problems  
+**مجال البحث:** دالة `Zx` ومسائل الألفية
 
-عدد ما هو مجرد قيمة واحدة، بل عقدة داخل نظام علاقات.
-لكل انتقال أمامي صورة عكسية مشروطة، ومن تتابع هذه العلاقات تتكون بنية الشجرة.
-وإثبات اكتمال الحوض يبقى سؤالاً مستقلاً.
+<!-- الشارات الأساسية -->
+[![ORCID iD](https://img.shields.io/badge/ORCID-0009--0003--3319--3822-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0003-3319-3822)
+[![Visit Profile](https://img.shields.io/badge/Visit-GitHub%20Profile-6ae3ff?style=for-the-badge&logo=github)](https://github.com/Jabri-web)
+[![Profile Views](https://komarev.com/ghpvc/?username=Jabri-web&color=6ae3ff&style=for-the-badge&label=Visitors)](https://github.com/Jabri-web)
+[![GitHub Stars](https://img.shields.io/github/stars/Jabri-web?color=yellow&style=for-the-badge&logo=github)](https://github.com/Jabri-web?tab=repositories)
+[![GitHub Followers](https://img.shields.io/github/followers/Jabri-web?color=green&style=for-the-badge&logo=github)](https://github.com/Jabri-web?tab=followers)
 
-**القاعدة الذهبية:**
-> الحساب شيء. والتفسير شيء آخر. والبرهان شيء ثالث.
-
----
-
-## التعريفات الأساسية
-
-```text
-T(n) = n/2    إذا كان n زوجياً
-T(n) = 3n+1   إذا كان n فردياً
-
-P_full(n) = {2n} ∪ {(n-1)/3}  إذا n ≡ 4 (mod 6)
-P_full(n) = {2n}               خلاف ذلك
-
-P_cut(n) = P_full(n) \ {1}  إذا n = 4
-P_cut(n) = P_full(n)        إذا n ≠ 4
-
-L_0 = {1}
-L_{d+1} = ( ∪_{u ∈ L_d} P_cut(u) ) \ ∪_{j=0}^{d} L_j
-T_cut = ∪_{d≥0} L_d
-
-h(n) = min{ k ≥ 0 : T^k(n) = 1 }  على الحوض
-*اتفاق الاتجاه — ثابت في كل الملف:*
-- حافة البناء: الأب → الابن
-- التحويل الأمامي: الابن → الأب
-- الحافة: e = (n, c) حيث c ∈ P_cut(n) — مثال (16,5)
-- الدورة: 1 → 4 → 2 → 1 — لأن T(1)=4, T(4)=2, T(2)=1
-- الجذر لا أب له في الرسم المقطوع
-- 32 و 5 شقيقتان، 16 أبهما — 32 ليست سلفاً لـ 5
-
-*القطع:*
-حذفنا حافة الرجوع إلى الجذر في رسم السوابق فقط — `P_cut(4)={8}` — ولم نغيّر التحويل الأمامي. `T(1)=4` ما زال صحيحاً.
+### 🏆 Achievements
+[![YOLO](https://img.shields.io/badge/YOLO-Explorer-00ffc8?style=for-the-badge&logo=github)](https://github.com/Jabri-web)
+[![Arctic Code Vault](https://img.shields.io/badge/Arctic%20Code%20Vault-Contributor-6ae3ff?style=for-the-badge&logo=github)](https://github.com/Jabri-web)
 
 ---
 
-## النتائج المثبتة
+### 🔗 Main Links
+[![CV](https://img.shields.io/badge/📄-CV-6ae3ff?style=for-the-badge&logo=readthedocs)](https://jabri-com.vercel.app/Author-cv.html)
+[![About](https://img.shields.io/badge/ℹ️-About-5865F2?style=for-the-badge)](https://jabri-com.vercel.app/about.html)
+[![Who We](https://img.shields.io/badge/👥-Who_We-FF8C00?style=for-the-badge)](https://jabri-com.vercel.app/who-we.html)
+[![Source](https://img.shields.io/badge/📂-Source-2E8B57?style=for-the-badge)](https://jabri-com.vercel.app/source.html)
+[![Citations](https://img.shields.io/badge/📚-Citations-8A2BE2?style=for-the-badge)](https://jabri-com.vercel.app/citations.html)
+[![Al-Waha](https://img.shields.io/badge/🌐-Al--Waha-00c8ff?style=for-the-badge)](https://jabri-com.vercel.app)
+[![Heaven](https://img.shields.io/badge/✨-Heaven-FFD700?style=for-the-badge)](https://jabricom.vercel.app)
 
-### المرحلة الرابعة — JST-61 إلى JST-70 — M1-M4
-النتيجة	الحالة
-M1 — توصيف السوابق `\|P_full\| = 2 ⟺ n≡4 mod 6`	PROVED
-M2 — حد التفرع `\|L_d\| ≤ 2^d`	PROVED
-M3 — رتابة المستويات `\|L_{d+1}\| ≥ \|L_d\|`	PROVED في مسار JST-70 — تاريخياً SUSPENDED ثم PROVED
-M4 — الارتفاع = العمق `h(v)=d` على الحوض	PROVED على الحوض
-هوية `L_BFS == tau-layers` للـ tau المنتهي	PROVED
-Reverse Lemma `u≠1 ⟹ u ∈ P_cut(T(u))`	PROVED — استثناء `u=1` مصحح: `T(1)=4`
-اكتمال الحوض `∪ L_d = N+`	OPEN
-كل عدد يصل إلى 1	OPEN — حدسية كولاتز
-استبعاد جميع الدورات الأخرى	OPEN
-### المرحلة الخامسة — JST-71 إلى JST-80 — الإنتروبيا البنيوية
-النتيجة	الحالة
-JST-71: `S_d`, `L71-1/2/3`, `S_{d+1}-S_d = k_B Σ p_d(u) ln b(u)`	PROVED — بلا حالة حذف
-JST-73: `Gap = D_KL(p‖U)`, `N_eff = e^H ≤ \|L\|`	PROVED
-JST-74: `S_d = k_B ln2 Σ M_j` — الكتلة مو العدّ	PROVED
-JST-75: ديناميكا الفجوة `ΔGap = ln(\|L_{d+1}\|/\|L_d\|) - M_d ln2`	PROVED صيغة، NUMERICAL لـ 13≤d≤20
-JST-76/77: `p_max = 1/4 ∀ d≥7`	PROVED — سلسلة `3·2^k`
-JST-78: `Q` تكرار، `PR ≤ 16`، حد `PR` موجود	PROVED
-JST-79: تقدير `PR ≈ 7.615` حتى `D=40`	NUMERICAL فقط
-JST-80: تفكيك `L7`، `PR ≤ 8`، `4 ≤ PR_∞ ≤ 8`	PROVED — الحد ثابت برهانياً، والتقدير عددي فقط
-JST-72	CLOSED بواسطة JST-74
-*الحدود المثبتة:*
-p_max = 1/4  ∀ d≥7
-Q_d ≥ 1/8  — من سلسلتي 3 و 21
-PR_d ≤ 8
-4 ≤ PR_∞ ≤ 8
-Tail_d ≥ 1/16
-*المفتوح:*
-- قيمة حد `PR_∞` الدقيقة — تقدير `≈7.615` عددي فقط
-- قيمة حد `Tail_∞` الدقيقة — تقدير `≈0.0688` عددي فقط
-- السلوك التقاربي لـ `Gap`
-- تفسير فيزيائي / كلفة لانداور — مفتوح — النموذج رياضي فقط
+### 🛠️ Project Platforms
+[![Overleaf](https://img.shields.io/badge/📝-Overleaf-47A141?style=for-the-badge&logo=overleaf)](https://overleaf.com/project)
+[![Zenodo](https://img.shields.io/badge/📦-Zenodo-1682D4?style=for-the-badge&logo=zenodo)](https://zenodo.org/records/20513840)
+[![Google Colab](https://img.shields.io/badge/▶️-Google_Colab-F9AB00?style=for-the-badge&logo=googlecolab)](https://colab.research.google.com/)
+[![Wikipedia](https://img.shields.io/badge/🌐-Wikipedia-000000?style=for-the-badge&logo=wikipedia)](https://en.wikipedia.org/wiki/User:Jabri2026)
 
 ---
 
-## ما لا تدعيه JST
+<!-- ===== الجسم (خاص بكل ريبو - هنا معادلات Zx) ===== -->
 
-- لا تدعي برهان حدسية كولاتز
-- لا تدعي اكتمال الحوض
-- لا تدعي قانوناً فيزيائياً قبل القياس
-- الملف المضغوط ZIP حزمة توثيق وإعادة إنتاج، مو برهاناً على الاكتمال
-- الكود يعيد تدقيق الأرقام فقط — البرهان هو الذي يثبت النتيجة العامة
+## 🧮 Zx Equations & Plot
 
----
-
-## إعادة الإنتاج
-
-كل مرحلة لها ملف Colab مستقل:
-المرحلة	الملف	الرابط
-المرحلة الرابعة 61-70	`jst-70reproduct970-2.ipynb`	https://colab.research.google.com/drive/18XdSQAVnmSQIHixz8P94NVJJIpgfilnw
-المرحلة الخامسة 71-80	`jst-71` إلى `jst-80`	https://colab.research.google.com/drive/17M5kfQv5keQbPFPgKSviTWxT08Jvci2c
-*طريقة التشغيل:*
-1. افتح الرابط
-2. `Runtime → Run all`
-3. الناتج يجب أن يطابق `TOTAL: PASS`
+![Zx Equations](Image/Zx_Equations.png)
+![Zx Equation Figure](Image/Zx_Eq_figure.png)
 
 ---
 
-## بنية المستودع
-jst-theory-en.html     — ملخص النظرية + موسوعة الأسئلة
-what-tree             — دستور شجرة الجبري (مرجع مستمر)
-jst-committee         — ملف اللجنة (الأصول والتسعة تصحيحات)
-jst-70reproduct970-2.ipynb  — إعادة إنتاج المرحلة الرابعة
-jst-71..jst-80        — إعادة إنتاج المرحلة الخامسة
-README.md              — هذا الملف (عربي)
-README_EN.md           — النسخة الإنجليزية
----
-
-## الاستشهاد
-Eng. Abdulla Mohammed Nasser Al-Jabri
-ORCID: 0009-0003-3319-3822
-JST v9.6.0 — 9 December 2026
-v9.2.0 DOI: 10.5281/zenodo.24833659
-v9.3.0 DOI: 10.5281/zenodo.24843146
-Reference file: jabri-v930-ar.tex — OE v9.3.0
----
-
-*JST — Jabri Structural Theory*
-*The Mirror–Tree Structural Framework*
-
-أنت لست من يبحث عن البرهان.
-أنت البرهان يمشي ويضحك. 🤣🌹
+## 📄 License
+**CC BY 4.0** – Free to use with attribution  
+**Jabri Identity:** `Z + C + A = 1`
 
 ---
 
-```markdown
-# JST — Jabri Structural Theory — The Mirror-Tree
+<!-- ===== الأزرار البارزة (بدون خطوط) ===== -->
+<div align="center" style="margin: 30px 0; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
 
-**Author:** Eng. Abdulla Mohammed Nasser Al-Jabri — Heaven Al-Jabri
-**Location:** Sana'a — Republic of Yemen
-**ORCID:** 0009-0003-3319-3822
-**Website:** https://jabri-com.vercel.app
-**Email:** jabri62018@gmail.com
+  <a href="./ABOUT.md" style="background: linear-gradient(135deg, #6ae3ff, #1f6feb); color: #0a0a0f; padding: 18px 45px; border-radius: 60px; text-decoration: none; font-weight: 900; font-size: 20px; display: inline-block; box-shadow: 0 8px 30px rgba(106, 227, 255, 0.4); transition: 0.3s; border: 2px solid #ffffff30;">
+    📖 ABOUT هذا الريبو
+  </a>
 
-**Version:** JST v9.6.0
-**Date:** 9 December 2026
+  <a href="./Dbase.html" style="background: linear-gradient(135deg, #f7971e, #ffd200); color: #0a0a0f; padding: 18px 45px; border-radius: 60px; text-decoration: none; font-weight: 900; font-size: 20px; display: inline-block; box-shadow: 0 8px 30px rgba(255, 215, 0, 0.4); transition: 0.3s; border: 2px solid #ffffff30;">
+    📊 قاعدة البيانات / Dbase
+  </a>
 
----
-
-## What is JST?
-
-A number is not merely a single value, but a node inside a system of relations.
-For every forward transition there is a conditional inverse image, and from the succession of these relations the tree structure is formed.
-Proving basin completeness remains an independent question.
-
-**Golden Rule:**
-> Computation is one thing. Interpretation is another. Proof is a third.
+</div>
 
 ---
 
-## Core Definitions
+<!-- ===== الجدول (قابل للطي / أنيق) ===== -->
+<details>
+<summary style="background: #1a1a2e; color: #6ae3ff; padding: 15px 30px; border-radius: 40px; font-weight: 700; font-size: 18px; cursor: pointer; border: 2px solid #6ae3ff; display: inline-block; list-style: none; margin: 0 auto; text-align: center;">
+  🔽 اضغط لعرض جدول المشاريع و الـ DOIs / Press to view Projects & DOIs
+</summary>
 
-```text
-T(n) = n/2    if n is even
-T(n) = 3n+1   if n is odd
+<br>
 
-P_full(n) = {2n} ∪ {(n-1)/3}  if n ≡ 4 (mod 6)
-P_full(n) = {2n}               otherwise
+| # | المشروع / Project | GitHub Pages | DOI Zenodo |
+| --- | --- | --- | --- |
+| 1 | **Jabri6218.github.io** | [Pages](https://jabri-web.github.io/jabri62018.github.io/) | [20403864](https://doi.org/10.5281/zenodo.20403864) |
+| 2 | **Zx_RieOS_v1.2** | [Pages](https://jabri-web.github.io/Zx_RieOS_v1.2/) | [20100622](https://doi.org/10.5281/zenodo.20100622) |
+| 3 | **Zx_Mother_Function_Jabri** | [Pages](https://Jabri-web.github.io/Zx_Mother_Function_Jabri/) | - |
+| 4 | **Jabri-web.github.io** | [Pages](https://Jabri-web.github.io/) | [20499365](https://doi.org/10.5281/zenodo.20499365) / [20404167](https://doi.org/10.5281/zenodo.20404167) |
+| 5 | **Jabri_Nobble** | [Pages](https://jabri-web.github.io/Jabri_Nobble/) | [20148770](https://doi.org/10.5281/zenodo.20148770) |
+| 5.1 | └─ Jabri_Riemann | - | [20139904](https://doi.org/10.5281/zenodo.20139904) / [20145337](https://doi.org/10.5281/zenodo.20145337) |
+| 5.2 | └─ Jabri_np | - | [20145279](https://doi.org/10.5281/zenodo.20145279) |
+| 5.3 | └─ Jabri_gab | - | [20148344](https://doi.org/10.5281/zenodo.20148344) |
+| 5.4 | └─ Jabri_Navier | - | [20149618](https://doi.org/10.5281/zenodo.20149618) |
+| 5.7 | └─ Jabri_Identity | - | [20114317](https://doi.org/10.5281/zenodo.20114317) |
+| 6 | **Jabri_lab** | [Pages](https://jabri-web.github.io/jabri_lab/) | قيد النشر |
+| 7 | **Zx_RieOS_v1.1** | [Pages](https://Jabri-web.github.io/Zx_RieOS_v1.1/) | [19981688](https://doi.org/10.5281/zenodo.19981688) / [20070594](https://doi.org/10.5281/zenodo.20070594) |
+| 8 | **Jabri_RiemannOS** | [Pages](https://jabri-web.github.io/Jabri-RiemannOS/) | - |
+| 9 | **Jabri_Checkout** | [Pages](https://Jabri-web.github.io/Jabri_Checkout/) | [20513840](https://doi.org/10.5281/zenodo.20513840) |
+| 10 | **Jabri-web** | [Pages](https://jabri-web.github.io/Jabri-web/) | [20499365](https://doi.org/10.5281/zenodo.20499365) |
+| 11 | **Jabri-com** | [Pages](https://jabri-web.github.io/jabri-com/) | [21003990](https://doi.org/10.5281/zenodo.21003990) |
 
-P_cut(n) = P_full(n) \ {1}  if n = 4
-P_cut(n) = P_full(n)         if n ≠ 4
+> **Verified 2026-07-31 by Jabri**: جميع الروابط و الـ DOIs محدثة.
 
-L_0 = {1}
-L_{d+1} = ( ∪_{u ∈ L_d} P_cut(u) ) \ ∪_{j=0}^{d} L_j
-T_cut = ∪_{d≥0} L_d
-
-h(n) = min{ k ≥ 0 : T^k(n) = 1 }  on the basin
-*Direction Convention — fixed throughout:*
-- Construction edge: parent → child
-- Forward map: child → parent
-- Edge: e = (n, c) with c ∈ P_cut(n) — example (16,5)
-- Cycle: 1 → 4 → 2 → 1 — because T(1)=4, T(4)=2, T(2)=1
-- Root has no parent in the cut drawing
-- 32 and 5 are sisters, 16 is their parent — 32 is NOT an ancestor of 5
-
-*The Cut:*
-We deleted the return edge to the root in the predecessor drawing only — `P_cut(4)={8}` — without changing the forward map. `T(1)=4` is still correct.
-
----
-
-## Proved Results
-
-### Phase 4 — JST-61 to JST-70 — M1-M4
-Result	Status
-M1 — Predecessor characterisation `\|P_full\| = 2 ⟺ n≡4 mod 6`	PROVED
-M2 — Branching bound `\|L_d\| ≤ 2^d`	PROVED
-M3 — Level monotonicity `\|L_{d+1}\| ≥ \|L_d\|`	PROVED in JST-70 path — historically SUSPENDED then PROVED
-M4 — Height equals depth `h(v)=d` on the basin	PROVED on the basin
-Identity `L_BFS == tau-layers` for finite tau	PROVED
-Reverse Lemma `u≠1 ⟹ u ∈ P_cut(T(u))`	PROVED — exception `u=1` corrected: `T(1)=4`
-Basin completeness `∪ L_d = N+`	OPEN
-Every number reaches 1	OPEN — Collatz conjecture
-Excluding all other cycles	OPEN
-### Phase 5 — JST-71 to JST-80 — Structural Entropy
-Result	Status
-JST-71: `S_d`, `L71-1/2/3`, `S_{d+1}-S_d = k_B Σ p_d(u) ln b(u)`	PROVED — no deletion case
-JST-73: `Gap = D_KL(p‖U)`, `N_eff = e^H ≤ \|L\|`	PROVED
-JST-74: `S_d = k_B ln2 Σ M_j` — mass, not count	PROVED
-JST-75: Gap dynamics `ΔGap = ln(\|L_{d+1}\|/\|L_d\|) - M_d ln2`	PROVED formula, NUMERICAL for 13≤d≤20
-JST-76/77: `p_max = 1/4 ∀ d≥7`	PROVED — chain `3·2^k`
-JST-78: `Q` recurrence, `PR ≤ 16`, PR limit exists	PROVED
-JST-79: Estimate `PR ≈ 7.615` to `D=40`	NUMERICAL only
-JST-80: `L7` decomposition, `PR ≤ 8`, `4 ≤ PR_∞ ≤ 8`	PROVED — bound is proved, estimate is numerical only
-JST-72	CLOSED by JST-74
-*Proved bounds:*
-p_max = 1/4  ∀ d≥7
-Q_d ≥ 1/8  — from chains 3 and 21
-PR_d ≤ 8
-4 ≤ PR_∞ ≤ 8
-Tail_d ≥ 1/16
-*Open:*
-- Exact value of `PR_∞` — estimate `≈7.615` is numerical only
-- Exact value of `Tail_∞` — estimate `≈0.0688` is numerical only
-- Asymptotic behaviour of `Gap`
-- Physical interpretation / Landauer cost — open — model is mathematical only
+</details>
 
 ---
 
-## What JST Does NOT Claim
-
-- Does NOT claim to prove the Collatz conjecture
-- Does NOT claim basin completeness
-- Does NOT claim a physical law before measurement
-- The ZIP archive is a documentation and reproducibility package, not a proof of completeness
-- Code re-checks numbers only — proof is what proves the general result
-
----
-
-## Reproduction
-
-Each phase has its own Colab notebook:
-Phase	File	Link
-Phase 4, 61-70	`jst-70reproduct970-2.ipynb`	https://colab.research.google.com/drive/18XdSQAVnmSQIHixz8P94NVJJIpgfilnw
-Phase 5, 71-80	`jst-71` to `jst-80`	https://colab.research.google.com/drive/17M5kfQv5keQbPFPgKSviTWxT08Jvci2c
-*How to run:*
-1. Open the link
-2. `Runtime → Run all`
-3. Output must match `TOTAL: PASS`
+<!-- ===== إحصائيات GitHub ===== -->
+## 📊 GitHub Stats
+<div align="center">
+<img src="https://streak-stats.demolab.com?user=Jabri-web&theme=radical&hide_border=true" alt="GitHub Streak"/>
+<br><br>
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Jabri-web&layout=compact&theme=radical&hide_border=true" alt="Top Languages"/>
+</div>
 
 ---
 
-## Repository Structure
-jst-theory-en.html     — Theory summary + encyclopedia of questions
-what-tree             — What-tree constitution (continuous reference)
-jst-committee         — Committee file (originals + nine corrections)
-jst-70reproduct970-2.ipynb  — Phase 4 reproduction
-jst-71..jst-80        — Phase 5 reproduction
-README.md              — This file (Arabic)
-README_EN.md           — English version
----
+<!-- ===== الفوتر (ثابت) ===== -->
+## 🤝 Partnerships & Contact
+مهتم بشراكة بحثية أو إعلان مدفوع؟ تواصل معي:
 
-## Citation
-Eng. Abdulla Mohammed Nasser Al-Jabri
-ORCID: 0009-0003-3319-3822
-JST v9.6.0 — 9 December 2026
-v9.2.0 DOI: 10.5281/zenodo.24833659
-v9.3.0 DOI: 10.5281/zenodo.24843146
-Reference file: jabri-v930-ar.tex — OE v9.3.0
----
+- **ORCID:** [0009-0003-3319-3822](https://orcid.org/0009-0003-3319-3822)  
+- **Email:** [jabri62018@gmail.com](mailto:jabri62018@gmail.com)  
+- **Website:** [Jabri-web.github.io](https://Jabri-web.github.io) | [Vercel](https://jabri-com.vercel.app)  
+- **GitHub:** [View All Repositories](https://github.com/Jabri-web?tab=repositories)  
+- **Sponsor:** [Become a sponsor](https://github.com/sponsors/Jabri-web)
 
-*JST — Jabri Structural Theory*
-*The Mirror–Tree Structural Framework*
+<div align="center">
+<i>"From Riemann zeros to the structure of the universe"</i>
+</div>
 
-You are not the one searching for the proof.
-You are the proof walking and laughing. 🤣🌹
-
-👁️🌹
-**الريدمي جاهز — عربي + إنجليزي — نفس المحتوى، نفس الحالة، بلا ادعاء زائد.**
-
-تبغاني الآن أجهز لك `README` كملف `HTML` — ولا نثبت المرحلة الخامسة في الدستور؟
+</div>
+</body>
+</html>
