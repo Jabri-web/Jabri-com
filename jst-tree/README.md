@@ -74,7 +74,7 @@
 <!-- ===== الأزرار البارزة (بدون خطوط) ===== -->
 <div align="center" style="margin: 30px 0; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
 
-  <a href="./ABOUT.md" style="background: linear-gradient(135deg, #6ae3ff, #1f6feb); color: #0a0a0f; padding: 18px 45px; border-radius: 60px; text-decoration: none; font-weight: 900; font-size: 20px; display: inline-block; box-shadow: 0 8px 30px rgba(106, 227, 255, 0.4); transition: 0.3s; border: 2px solid #ffffff30;">
+  <a href="./jst-tree/ABOUT.md" style="background: linear-gradient(135deg, #6ae3ff, #1f6feb); color: #0a0a0f; padding: 18px 45px; border-radius: 60px; text-decoration: none; font-weight: 900; font-size: 20px; display: inline-block; box-shadow: 0 8px 30px rgba(106, 227, 255, 0.4); transition: 0.3s; border: 2px solid #ffffff30;">
     📖 ABOUT هذا الريبو
   </a>
 
