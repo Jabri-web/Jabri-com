@@ -9,13 +9,13 @@
 
 <!-- ===== زر اللغة (في الأعلى) ===== -->
 <div align="left" style="margin-bottom:-40px;">
-  <a href="./README-AR.md" style="background:#6ae3ff; color:#0a0a0f; padding:8px 20px; border-radius:30px; text-decoration:none; font-weight:bold; font-size:16px; display:inline-block; box-shadow:0 0 20px rgba(106,227,255,0.4);">
+  <a href="./jst-tree/README-AR.md" style="background:#6ae3ff; color:#0a0a0f; padding:8px 20px; border-radius:30px; text-decoration:none; font-weight:bold; font-size:16px; display:inline-block; box-shadow:0 0 20px rgba(106,227,255,0.4);">
     🇸🇦 العربية
   </a>
 </div>
 
 <!-- ===== الهيدر (ثابت) ===== -->
-<img src="Image/Jabri-photo.png" width="140" height="140" style="border-radius:50%; border:4px solid #6ae3ff; object-fit:cover; margin-top:20px;">
+<img src="./image/Jabri-photo.png" width="140" height="140" style="border-radius:50%; border:4px solid #6ae3ff; object-fit:cover; margin-top:20px;">
 
 # 🇾🇪 Eng. Abdulla Mohammed Nasser Al-Jabri
 
