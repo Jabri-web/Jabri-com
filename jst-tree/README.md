@@ -60,8 +60,8 @@
 
 ## 🧮 Zx Equations & Plot
 
-![Zx Equations](./image/Zx_Equations.png)
-![Zx Equation Figure](./image/Zx_Eq_figure.png)
+![Zx Equations](./Image/Zx_Equations.png)
+![Zx Equation Figure](./Image/Zx_Eq_figure.png)
 
 ---
 
