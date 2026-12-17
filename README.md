@@ -99,6 +99,215 @@ Database of all Zx projects + Links + DOI
 
 > **Verified 2026-06-09 by Al-Jabri**: All links 1-11 are working. All DOI `10.5281`. No changes after today.
 
+
+---
+
+<details>
+<summary><b>🌴 إظهار آخر الإصدارات — Show Latest Versions — اضغط هنا ▼</b></summary>
+
+<br>
+
+## آخر الإصدارات — Latest Versions
+
+### 1. v9.9.0 — JST Tree code jst 81-102 — الأحدث
+
+1. **v9.9.0 - JST Tree code jst81-102 repo link**
+   https://github.com/Jabri-web/jabri.com
+2. **v9.9.0 - JST Tree code jst81-102 release link**
+   https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0
+3. **v9.9.0 - Zenodo link**
+   https://zenodo.org/records/25298518
+4. **v9.9.0 - DOI link**
+   https://doi.org/10.5281/zenodo.25298518
+5. **v9.9.0 - OpenAIRE link**
+   https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25298518
+
+**DOI:** 10.5281/zenodo.25298518
+**Version:** v9.9.0
+**Name:** JST Tree code jst 81-102
+
+---
+
+### 2. v9.8.0 — JST Tree code 71-80
+
+1. **v9.8.0 - Repo link**
+   https://github.com/Jabri-web/jabri.com
+2. **v9.8.0 - JST Tree code 71-80 release link**
+   https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0
+3. **v9.8.0 - Zenodo link**
+   https://zenodo.org/records/25297599
+4. **v9.8.0 - DOI link**
+   https://doi.org/10.5281/zenodo.25297599
+5. **v9.8.0 - OpenAIRE link**
+   https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25297599
+
+**DOI:** 10.5281/zenodo.25297599
+**Version:** v9.8.0
+**Name:** JST Tree code 71-80
+
+---
+
+### 3. v9.7.0 — JST Tree code 61-70
+
+1. **v9.7.0 - Repo link**
+   https://github.com/Jabri-web/jabri.com
+2. **v9.7.0 - JST Tree code 61-70 release link**
+   https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0
+3. **v9.7.0 - Zenodo link**
+   https://zenodo.org/records/25295795
+4. **v9.7.0 - DOI link**
+   https://doi.org/10.5281/zenodo.25295795
+5. **v9.7.0 - OpenAIRE link**
+   https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25295795
+
+**DOI:** 10.5281/zenodo.25295795
+**Version:** v9.7.0
+**Name:** JST Tree code 61-70
+
+---
+
+### 4. v9.6.0 — JST Tree code jst-51 to 60
+
+1. **v9.6.0 - JST repo link**
+   https://github.com/Jabri-web/jabri.com
+2. **v9.6.0 - JST Tree code jst-51 to 60 release link**
+   https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0
+3. **v9.6.0 - Zenodo link**
+   https://zenodo.org/records/25294986
+4. **v9.6.0 - DOI link**
+   https://doi.org/10.5281/zenodo.25294986
+5. **v9.6.0 - OpenAIRE link**
+   https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25294986
+
+**DOI:** 10.5281/zenodo.25294986
+**Version:** v9.6.0
+**Name:** JST Tree code jst-51 to 60
+
+---
+
+### 5. v4.4.4 — JST-DNA Memory
+
+1. **v4.4.4 - JST-DNA repo link**
+   https://github.com/Jabri-web/jabri.com
+2. **v4.4.4 - JST-DNA Memory release link**
+   https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4
+3. **v4.4.4 - DNA Zenodo link**
+   https://zenodo.org/records/25261372
+4. **v4.4.4 - DNA DOI link**
+   https://doi.org/10.5281/zenodo.25261372
+5. **v4.4.4 - DNA OpenAIRE link**
+   https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25261372
+
+**DOI:** 10.5281/zenodo.25261372
+**Version:** v4.4.4
+**Name:** JST-DNA Memory
+
+---
+
+### 6. v4.3.3 — What Theory
+
+1. **v4.3.3 - What Theory repo link**
+   https://github.com/Jabri-web/jabri.com
+2. **v4.3.3 - What Theory release link**
+   https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3
+3. **v4.3.3 - What Theory Zenodo link**
+   https://zenodo.org/records/25259668
+4. **v4.4.4 - What Theory DOI link**
+   https://doi.org/10.5281/zenodo.25259668
+5. **v4.3.3 - What Theory OpenAIRE link**
+   https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25259668
+
+**DOI:** 10.5281/zenodo.25259668
+**Version:** v4.3.3
+**Name:** What Theory
+
+---
+
+### 7. v4.2.2 — What Story
+
+1. **v4.2.2 - What Story repo link**
+   https://github.com/Jabri-web/jabri.com
+2. **v4.2.2 - What Story release link**
+   https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2
+3. **v4.2.2 - What Story Zenodo link**
+   https://zenodo.org/records/25258154
+4. **v4.2.2 - What Story DOI link**
+   https://doi.org/10.5281/zenodo.25258154
+5. **v4.2.2 - What Story OpenAIRE link**
+   https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25258154
+
+**DOI:** 10.5281/zenodo.25258154
+**Version:** v4.2.2
+**Name:** What Story
+
+---
+
+### 8. v4.1.1 — JST Tree Bridge
+
+1. **v4.1.1 - JST Tree Bridge Repo link**
+   https://github.com/Jabri-web/jabri.com
+2. **v4.1.1 - JST Tree Bridge release link**
+   https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1
+3. **v4.1.1 - JST Tree Bridge Zenodo link**
+   https://zenodo.org/records/25257034
+4. **v4.1.1 - JST Tree Bridge DOI link**
+   https://doi.org/10.5281/zenodo.25257034
+5. **v4.1.1 - JST Tree Bridge OpenAIRE link**
+   https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25257034
+
+**DOI:** 10.5281/zenodo.25257034
+**Version:** v4.1.1
+**Name:** JST Tree Bridge
+
+---
+
+### 9. v3.0.0 — JST Tree Sample Test
+
+1. **v3.0.0 - JST Sample test Repo link**
+   https://github.com/Jabri-web/Jabri_Checkout
+2. **v3.0.0 - JST Tree Sample Test release link**
+   https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0
+3. **v3.0.0 - JST Tree Sample Test Zenodo link**
+   https://zenodo.org/records/25164907
+4. **v3.0.0 - JST Tree Sample Test DOI LINK**
+   https://doi.org/10.5281/zenodo.25164907
+5. **v3.0.0 - JST Tree Sample Test OpenAIRE LINK**
+   https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907
+
+**DOI:** 10.5281/zenodo.25164907
+**Version:** v3.0.0
+**Name:** JST Tree Sample Test
+**Test Case:** Node 16
+
+---
+
+### 10. v2.0.0 — JST Tree Challenge
+
+1. **v2.0.0 - JST Tree Challenge Repo link**
+   https://github.com/Jabri-web/Jabri_Checkout
+2. **v2.0.0 - JST Tree Challenge release link**
+   https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0
+3. **v2.0.0 - JST Tree Challenge Zenodo link**
+   https://zenodo.org/records/25156389
+4. **v2.0.0 - JST Tree Challenge DOI LINK**
+   https://doi.org/10.5281/zenodo.25156389
+5. **v2.0.0 - JST Tree Challenge OpenAIRE LINK**
+   https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389
+
+**DOI:** 10.5281/zenodo.25156389
+**Version:** v2.0.0
+**Name:** JST Tree Challenge
+
+---
+
+> *JST-17 AB — Tree v9.9.0 — 16 December 2026*
+> *From Sana'a to the World.*
+> *Jabri and His Tree Are a World Alone.*
+> *A + B = U*
+
+</details>
+
+
 </details>
 
 ## 📘 About This Repo
