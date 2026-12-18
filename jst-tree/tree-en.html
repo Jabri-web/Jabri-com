@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Jabri's Tree — Mathematical + Physical Proof — JST-17 AB · Tree v9.9.1</title>
+<meta name="description" content="Al-Jabri's Tree — Mathematical + Physical Proof — From Root to Crown, and from Crown to Root — Full derivations and proofs.">
+<link rel="canonical" href="https://jabri-com.vercel.app/jst-tree/tree-en.html">
+<link rel="alternate" hreflang="ar" href="tree-ar.html">
+<link rel="alternate" hreflang="en" href="tree-en.html">
+<style>
+:root{
+  --bg:#0b1220; --panel:#121d30; --panel2:#17243a; --line:#2b3b55;
+  --txt:#edf3ff; --muted:#aab8ce; --cyan:#67d7e8; --gold:#f3c969;
+  --green:#80d6a5; --red:#ff8d8d; --purple:#c084fc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2d 65%,#0b1220);
+  color:var(--txt);font-family:Arial,Helvetica,sans-serif;line-height:1.85}
+main{max-width:1120px;margin:auto;padding:24px 16px 60px}
+header{padding:22px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+h1{font-size:clamp(26px,4.5vw,42px);margin:0 0 8px;color:var(--cyan);line-height:1.4}
+h2{font-size:22px;margin:28px 0 12px;border-left:4px solid var(--gold);padding-left:12px;color:var(--gold)}
+h3{font-size:18px;margin:22px 0 8px;color:var(--cyan)}
+h4{font-size:16px;margin:16px 0 6px;color:var(--txt)}
+p{margin:8px 0;color:var(--muted)}
+small,.muted{color:var(--muted)}
+.card{background:linear-gradient(180deg,var(--panel),#101a2b);border:1px solid var(--line);
+  border-radius:15px;padding:22px;margin:16px 0}
+.hero{background:linear-gradient(135deg,#141210,#3a2f1a);color:#fff;border-radius:16px;
+  padding:26px;text-align:center;margin:16px 0;border:1px solid var(--gold)}
+.hero .big{font-size:24px;font-weight:800;margin:0}
+.hero p{margin:10px 0;color:#f5ede0}
+.note{border-left:4px solid var(--gold);padding:12px 16px;background:#182337;
+  border-radius:8px;color:#e6edf8;margin:14px 0}
+.note.cyan{border-left-color:var(--cyan);background:#11232c}
+.note.green{border-left-color:var(--green);background:#12291c}
+.note.red{border-left-color:var(--red);background:#2a1212}
+.note.purple{border-left-color:var(--purple);background:#221232}
+.math{direction:ltr;text-align:center;background:#0a1422;border:1px solid var(--line);
+  padding:14px;border-radius:10px;font-family:Consolas,monospace;
+  overflow-wrap:anywhere;margin:12px 0;color:#d9f7ff;font-size:15px;line-height:1.9}
+pre{background:#0a1422;color:#d9f7ff;padding:14px;border-radius:10px;overflow:auto;
+  direction:ltr;text-align:left;font-size:14px;border:1px solid var(--line);
+  font-family:Consolas,monospace;line-height:1.7}
+code{color:#b9edff;background:#0a1422;padding:2px 6px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+th{background:#0f1a2b;color:var(--gold);font-weight:bold}
+tr:nth-child(even) td{background:#0e1725}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:bold}
+.badge.gold{background:#3a2f13;color:var(--gold);border:1px solid #6b551f}
+.badge.cyan{background:#12313a;color:var(--cyan);border:1px solid #1f5563}
+.badge.green{background:#1a3a2a;color:var(--green);border:1px solid #2a5a3a}
+.badge.red{background:#3a1212;color:var(--red);border:1px solid #6b1f1f}
+.badge.purple{background:#2a123a;color:var(--purple);border:1px solid #5b1f6b}
+.toc{background:var(--panel2);border:1px solid var(--line);border-radius:14px;
+  padding:18px 22px;margin:16px 0}
+.toc h2{margin-top:0;border:none;padding:0}
+.toc ol{padding-left:22px;margin:8px 0}
+.toc li{margin:6px 0}
+.toc a{color:var(--txt);text-decoration:none}
+.toc a:hover{color:var(--cyan);text-decoration:underline}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+.kpi{background:#0a1422;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.kpi b{display:block;font-size:24px;color:var(--gold);margin-bottom:4px}
+.kpi span{font-size:12px;color:var(--muted)}
+.hero-badge{display:inline-block;background:var(--gold);color:#111;padding:4px 14px;
+  border-radius:999px;font-weight:800;margin:4px}
+.hero-badge2{display:inline-block;background:transparent;color:var(--cyan);
+  border:1px solid var(--cyan);padding:4px 14px;border-radius:999px;font-weight:700;margin:4px}
+.btn{display:inline-block;background:#176477;color:#fff;border-radius:10px;
+  padding:10px 18px;text-decoration:none;font-weight:bold;margin:6px 4px}
+.btn2{display:inline-block;background:#34445d;color:#fff;border-radius:10px;
+  padding:10px 18px;text-decoration:none;font-weight:bold;margin:6px 4px}
+.btn:hover{background:#1e90b0}
+.btn2:hover{background:#4a5e7a}
+footer{border-top:1px solid var(--line);padding-top:18px;margin-top:28px;
+  color:var(--muted);font-size:13px;text-align:center}
+.section-num{display:inline-block;background:var(--cyan);color:#0a1422;
+  width:32px;height:32px;line-height:32px;text-align:center;border-radius:50%;
+  font-weight:800;margin-right:8px;font-size:15px}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px;color:var(--muted)}
+strong{color:var(--txt)}
+.quote{border-left:4px solid var(--gold);background:#182337;padding:14px 18px;
+  border-radius:8px;margin:14px 0;font-style:italic;color:#e6edf8}
+.lang-switch{position:fixed;top:18px;right:18px;z-index:9999;display:flex;gap:8px}
+.lang-switch a{background:var(--gold);color:#111;padding:8px 16px;border-radius:999px;
+  text-decoration:none;font-weight:800;font-size:14px;border:2px solid var(--gold);
+  box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.lang-switch a:hover{background:#fff}
+</style>
+</head>
+<body>
+
+<!-- Language switcher to Arabic version in same folder -->
+<div class="lang-switch" role="navigation" aria-label="Language switcher">
+  <a href="tree-ar.html" hreflang="ar" lang="ar" title="النسخة العربية — Arabic version">🇾🇪 العربية</a>
+</div>
+
+<main>
+
+<header>
+  <div class="muted">🌳 JST — Jabri Structural Tree · Tree v9.9.1 · JST-17 AB</div>
+  <h1>Al-Jabri's Tree<br><span style="font-size:18px;color:var(--muted);font-weight:normal">Mathematical + Physical Proof — From Root to Crown, and from Crown to Root</span></h1>
+  <p style="color:var(--gold);font-weight:700">From Sana'a to the World — Jabri and His Tree Are a World Alone 🌴</p>
+  <div>
+    <span class="hero-badge">JST-17 AB · Tree v9.9.1</span>
+    <span class="hero-badge2">15 December 2026</span>
+    <span class="hero-badge2">DOI: 10.5281/zenodo.25156389</span>
+  </div>
+  <div style="margin-top:12px">
+    <a class="btn" href="https://jabri-com.vercel.app/">🌐 Jabri Oasis</a>
+    <a class="btn2" href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0">📦 v3.0.0</a>
+    <a class="btn2" href="https://doi.org/10.5281/zenodo.25164907">DOI v3.0.0</a>
+  </div>
+  <p style="margin-top:14px;font-size:13px">
+    🌍 <strong>Arabic version / النسخة العربية:</strong>
+    <a href="tree-ar.html" hreflang="ar" lang="ar" style="color:var(--gold);text-decoration:underline">tree-ar.html</a>
+  </p>
+</header>
+
+<div class="quote">
+  <strong>Rule:</strong> Calculation is one thing, interpretation is another, and proof is a third.<br>
+  <strong>Spirit of "Line Sixty":</strong> general formulation, clear derivation, then test results — without mixing proof with numerical measurement.
+</div>
+
+<!-- ============================================================ -->
+<!-- Project Card -->
+<!-- ============================================================ -->
+<section class="card" id="project-card">
+  <h2>📌 Project Card</h2>
+  <div class="grid2">
+    <div class="kpi"><b>JST</b><span>Trunk · Tree v9.9.1</span></div>
+    <div class="kpi"><b>17</b><span>Chapters (0–16) + Appendix</span></div>
+    <div class="kpi"><b>10</b><span>Versions with DOI</span></div>
+    <div class="kpi"><b>1</b><span>Tree — one root — one parent</span></div>
+  </div>
+  <table>
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td><strong>Name</strong></td><td>JST — Jabri Structural Tree</td></tr>
+    <tr><td><strong>Version</strong></td><td>JST-17 AB · Tree v9.9.1</td></tr>
+    <tr><td><strong>Date</strong></td><td>15 December 2026</td></tr>
+    <tr><td><strong>Author</strong></td><td>Eng. Abdulla Mohammed Nasser Al-Jabri — Independent Researcher — Sana'a, Yemen 🇾🇪</td></tr>
+    <tr><td><strong>ORCID</strong></td><td>0009-0003-3319-3822</td></tr>
+    <tr><td><strong>Email</strong></td><td>jabri62018@gmail.com</td></tr>
+    <tr><td><strong>Website</strong></td><td>jabri-com.vercel.app</td></tr>
+    <tr><td><strong>Vision</strong></td><td>The Tree is not a drawing. It is a system A+B — A = Tree and Mathematics — B = Story and Theory — A+B = Unified Journey — U = Site.</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- Problem -->
+<!-- ============================================================ -->
+<section class="card" id="problem">
+  <h2>🧩 The Problem</h2>
+  <p><strong>Central question:</strong> Can we read a path upward from Root 1 to a number n as a word over a two-letter alphabet, and then test the admissibility of that word without first running the forward transformation?</p>
+  
+  <div class="note green">
+    <strong>We prove:</strong> that the two tree channels <code>E: 2q</code> and <code>O: 3q+1</code>, odd selection, pruning at 4, the harmonic spectrum, and the lattice matrix — all follow from four stated foundations, with no per-channel tuning.
+  </div>
+  <div class="note red">
+    <strong>We do not prove:</strong> that nature chose this tree, nor that a chip was fabricated and measured. All numbers are model parameters, not measurements. The committee can falsify the model with a single test from the "test me" table.
+  </div>
+
+  <h3>Stated Assumptions (A1–A5)</h3>
+  <ul>
+    <li><strong>(A1)</strong> Ring cavity of radius R, resonance condition: <code>β(ω_q) · 2πR = 2πq</code></li>
+    <li><strong>(A2)</strong> OAM modes: <code>L_z |q⟩ = ħq |q⟩</code></li>
+    <li><strong>(A3)</strong> Mode 1 is pumped — occupied, not merely present in the spectrum</li>
+    <li><strong>(A4)</strong> A rotator that preserves the sign of the charge, not flipping <code>q → -q</code></li>
+    <li><strong>(A5)</strong> A unitary 50:50 splitter</li>
+  </ul>
+
+  <h3>Falsification Criterion</h3>
+  <p>If one arc is wrong — show it. If <code>1→4</code> via O appears in forward construction — pruning falls. If the cut ratio is not <code>1/√3</code> — cutting falls.</p>
+
+  <h3>The Challenge JST-110 — Unified Formulation</h3>
+  <div class="note gold">
+    <p><strong>This is a complete derivation. Open to challenge. Open to falsification.</strong></p>
+    <ol>
+      <li><strong>Challenge 1 — Inverse Law:</strong> Whoever finds an error in that the two DNA channels are two cases of the inverse law <code>F_{r,δ}(x) = r·x + δ</code> with <code>E = F_{2,0}</code> and <code>O = F_{1/3,−1/3}</code> — let them show it. <span class="badge purple">Algebraic</span></li>
+      <li><strong>Challenge 2 — Pruning:</strong> Whoever proves <code>1 ∈ P_cut(4)</code> — <strong>this is impossible</strong>, because predecessor 1 is deleted from P_cut by definition. The real challenge: whoever proves pruning destroys the tree structure — let them show it. <span class="badge purple">Algebraic/Definitional</span></li>
+      <li><strong>Challenge 3 — Measurement:</strong> Whoever falsifies experiment <code>C42-C54</code> in <code>E_raw</code>, with <code>r_i</code> per template, and with <code>CI</code> — let them falsify it. <span class="badge cyan">Physical</span></li>
+      <li><strong>Challenge 4 — Property in T:</strong> If q is odd, then <code>T(q) = 3q+1 ≡ 4 (mod 6)</code>. Whoever finds an odd q giving otherwise — let them show it. <span class="badge purple">Algebraic</span></li>
+    </ol>
+    <p style="text-align:center;font-weight:800;color:var(--gold);margin-top:12px">Accepted with distinction… or under repair! 🌹</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Objectives -->
+<!-- ============================================================ -->
+<section class="card" id="goals">
+  <h2>🎯 Objectives</h2>
+  <ol>
+    <li>Define the algebraic structural tree and its two directions (forward construction T and descending verification).</li>
+    <li>Formulate the basic equations: E, O, P_cut, and the affine theory.</li>
+    <li>Present the assumptions, theorems, and lemmas <strong>with their full proofs</strong>.</li>
+    <li>Complete the mathematical derivation of <code>Φ_W(x) = A·x + B</code>.</li>
+    <li>Complete the physical derivation linking the two channels E and O to χ² and χ⁴ interactions.</li>
+    <li>Formulate testable and falsifiable predictions (P1–P4 + M-3.5).</li>
+    <li>Present the sample and the physical model (ring optical network).</li>
+    <li>Clarify the bridge between mathematics and physics — JST-BRIDGE v2.0.0.</li>
+    <li>Conclusion: what is proven, what is conditional, what remains open.</li>
+  </ol>
+</section>
+
+<!-- ============================================================ -->
+<!-- Table of Contents -->
+<!-- ============================================================ -->
+<nav class="toc" id="toc">
+  <h2>📖 Table of Contents</h2>
+  <ol>
+    <li><a href="#definitions">Definitions</a> — Channels, T, P_full, P_cut, Layers</li>
+    <li><a href="#equations">Equations</a> — E, O, b(x), Φ_W, A, B, R, Δ₂, Δ₄</li>
+    <li><a href="#hypotheses">Assumptions and Theorems</a> — 7 Lemmas + full proofs</li>
+    <li><a href="#math-derivation">Mathematical Derivation</a> — A, B, Admissibility, First Fracture, Repair Distance</li>
+    <li><a href="#physics-derivation">Physical Derivation</a> — H₂, H₄, staged O construction, odd selection</li>
+    <li><a href="#predictions">Predictions and Challenge</a> — P1–P4 + M-3.5 + C42-C54</li>
+    <li><a href="#sample-model">Sample and Model</a> — Ring network, DNA(27), tests</li>
+    <li><a href="#bridge">The Bridge</a> — JST-BRIDGE v2.0.0 — D4.1</li>
+    <li><a href="#conclusion">Conclusion</a> — What is proven, what is conditional, what remains open</li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<!-- 1. Definitions -->
+<!-- ============================================================ -->
+<section class="card" id="definitions">
+  <h2><span class="section-num">1</span> Definitions</h2>
+
+  <h3>Three Things — Do Not Mix</h3>
+  <table>
+    <tr><th>Definition</th><th>Formula</th><th>Direction</th></tr>
+    <tr>
+      <td><strong>The two DNA channels — inverse — basis of A/B</strong></td>
+      <td><code>E(x) = 2x</code> · <code>O(x) = (x−1)/3</code> with <code>x ≡ 4 (mod 6)</code> and <code>x ≠ 4</code></td>
+      <td>Root → Member (inverse)</td>
+    </tr>
+    <tr>
+      <td><strong>Odd branch of T</strong></td>
+      <td><code>3q+1</code> on odd q only — a branch of T, not a DNA channel</td>
+      <td>Member → Root (partial forward)</td>
+    </tr>
+    <tr>
+      <td><strong>T — Full piecewise transformation</strong></td>
+      <td><code>T(n) = n/2</code> if n even · <code>3n+1</code> if n odd</td>
+      <td>Member → Root (full forward)</td>
+    </tr>
+  </table>
+
+  <h3>The Root</h3>
+  <div class="math">L_0 = {1}</div>
+
+  <h3>Virtual construction H — independent name, not a branch of T</h3>
+  <div class="math">H_E(q) = 2q  ,  H_O(q) = 3q+1</div>
+  <div class="note red">
+    <strong>Proof:</strong> The H construction from Root 1 is confined to powers of 2 — because the only odd number in that construction is Root 1 itself: <code>H_E(q)=2q</code> is always even, and <code>H_O(q)=3q+1</code> is even when q is odd. So after the first layer, no odd input remains for <code>H_O</code>, and 27 never appears. <strong>Therefore DNA is not built from T nor from H, but from inverse predecessors.</strong>
+  </div>
+
+  <h3>The Predecessor Relation: P_full and P_cut</h3>
+  <div class="math">P_full(n) = {2n} ∪ {(n−1)/3 : n ≡ 4 (mod 6)}
+P_cut(n) = P_full(n) ∖ {previously visited node}</div>
+  <p><strong>P_full</strong> asks: who can be a child of n algebraically? <strong>P_cut</strong> asks: who remains a child of n after deleting what was visited before?</p>
+
+  <div class="note cyan">
+    <strong>Central example:</strong><br>
+    <code>P_full(4) = {8, 1}</code> — before cutting.<br>
+    <code>P_cut(4) = {8}</code> — after cutting.<br>
+    Root 1 was visited first, so it does not return as a child. The algebraic inverse <code>(4−1)/3 = 1</code> is an algebraic predecessor, not an edge generated in the P_cut tree. And <code>T(4) = 2</code> — that is, the parent of 4 in the tree is 2.
+  </div>
+
+  <h3>Layer Law</h3>
+  <div class="math">S_0 = {1}
+S_{n+1} = ( ∪_{x ∈ S_n} P_cut(x) ) \ ∪_{j=0}^{n} S_j</div>
+
+  <h3>First Predecessors Table</h3>
+  <table>
+    <tr><th>n</th><th>P_full(n)</th><th>P_cut(n)</th><th>Note</th></tr>
+    <tr><td>1</td><td>{2}</td><td>{2}</td><td>Root — no O predecessor</td></tr>
+    <tr><td>2</td><td>{4}</td><td>{4}</td><td>—</td></tr>
+    <tr><td>4</td><td>{8, 1}</td><td>{8}</td><td>Pruning here: 1 excluded</td></tr>
+    <tr><td>5</td><td>{10}</td><td>{10}</td><td>5 ≢ 4 (mod 6)</td></tr>
+    <tr><td>10</td><td>{20, 3}</td><td>{20, 3}</td><td>10 ≡ 4 (mod 6)</td></tr>
+    <tr><td>16</td><td>{32, 5}</td><td>{32, 5}</td><td>16 ≡ 4 (mod 6)</td></tr>
+  </table>
+
+  <h3>First Layers (by inverse predecessors)</h3>
+  <table>
+    <tr><th>Layer</th><th>Nodes</th><th>How it came</th></tr>
+    <tr><td>S₀</td><td>{1}</td><td>Root</td></tr>
+    <tr><td>S₁</td><td>{2}</td><td>P_cut(1) = {2}</td></tr>
+    <tr><td>S₂</td><td>{4}</td><td>P_cut(2) = {4}</td></tr>
+    <tr><td>S₃</td><td>{8}</td><td>P_cut(4) = {8} — and 1 excluded</td></tr>
+    <tr><td>S₄</td><td>{16}</td><td>P_cut(8) = {16}</td></tr>
+    <tr><td>S₅</td><td>{32, 5}</td><td>P_cut(16) = {32, 5}</td></tr>
+    <tr><td>S₆</td><td>{64, 10}</td><td>P_cut(32)={64} , P_cut(5)={10}</td></tr>
+  </table>
+
+  <h3>DNA: The Word and the Two Channels</h3>
+  <div class="math">W = w_1 w_2 ... w_L,  w_i ∈ {E, O}</div>
+  <p>Read from Root to Member, via the two inverse channels. Each word determines a unique path. <code>e</code> = number of E symbols — <code>o</code> = number of O symbols.</p>
+  <table>
+    <tr><th>W</th><th>e</th><th>o</th><th>R</th></tr>
+    <tr><td>EEEEO</td><td>4</td><td>1</td><td>5 — inverse: 1→2→4→8→16→5</td></tr>
+    <tr><td>EEO</td><td>2</td><td>1</td><td>Algebraic cycle in P_full only — not an accepted DNA word in the pruned tree</td></tr>
+    <tr><td>DNA(27)</td><td>—</td><td>—</td><td>27 — length 111</td></tr>
+  </table>
+
+  <h3>The Golden Rule</h3>
+  <div class="note gold">
+    <strong>Nodes are stored once in <code>seen</code>.</strong><br>
+    <strong>Edges are all stored in <code>edgesFull</code> — including the cycle edge 4 → 1.</strong><br>
+    Do not confuse "preventing node repetition" with "removing relations".
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. Equations -->
+<!-- ============================================================ -->
+<section class="card" id="equations">
+  <h2><span class="section-num">2</span> Equations</h2>
+
+  <h3>Channel Equations</h3>
+  <div class="math">E(x) = 2x
+O(x) = (x-1)/3
+b(x) = 2 if x ≡ 4 mod 6 , x ≥ 4 — else b(x) = 1</div>
+
+  <h3>Layer Equations</h3>
+  <div class="math">L_0 = {1}
+L_{d+1} = ( ∪_{x∈L_d} P_cut(x) ) \ ( ∪_{j=0}^{d} L_j )
+P_cut(x) = {2x} ∪ { (x-1)/3 if x ≡ 4 mod 6 , x ≥ 4 else ∅ }
+p_cut(n) = n/2 if n even</div>
+
+  <h3>The Affine Theory</h3>
+  <div class="math">Φ_W(x) = A(W)·x + B(W)
+A(W) = 2^e / 3^o
+B(W) = - Σ_{j: w_j=O} 2^{E_{>j}} / 3^{O_{>j}+1}
+R(W) = A(W) + B(W)</div>
+
+  <h3>Admissibility Conditions</h3>
+  <div class="math">R_k ∈ Z_{>0} for every prefix
+w_j = O ⇒ R_{j-1} ≡ 4 (mod 6) , R_{j-1} ≠ 4</div>
+
+  <h3>Repair Distance</h3>
+  <div class="math">d_repair(W) = min { |W Δ W'| : W' valid , W' has same symbols as W }</div>
+
+  <h3>Physical Model Equations</h3>
+  <div class="math">R(π)|q⟩ = (-1)^q |q⟩ , A_D(q) = (1-(-1)^q)/2 — odd only
+U = [ √p   i√(1-p) ; i√(1-p)   √p ] , |ψ_out⟩ = √p |a⟩ + i√(1-p) |b⟩
+P(a)=p , P(b)=1-p , P(a)+P(b)=1
+ω_q = qΩ - κ q² , Δ_2 = -2κ q² , Δ_4 = -6κ q(q+1) , q_max,4 / q_max,2 = 1/√3</div>
+
+  <h3>Interaction Hamiltonians</h3>
+  <div class="math">H_2 = ħ g_2 a_{2q}† a_q² + h.c. → m = 2q
+H_4 = ħ g_4 a_{3q+1}† a_q³ a_1 + h.c. → m = 3q+1</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. Assumptions and Theorems -->
+<!-- ============================================================ -->
+<section class="card" id="hypotheses">
+  <h2><span class="section-num">3</span> Assumptions and Theorems — With Full Proofs</h2>
+
+  <div class="note purple">
+    <strong>Three boxes — do not mix them:</strong> <span class="badge purple">Proven</span> <span class="badge gold">Conditional</span> <span class="badge red">Open</span><br>
+    We do not say "proven" except for what has been proven. We do not say "open" except for what is actually open.
+  </div>
+
+  <h3>Stated Assumptions (A1–A6)</h3>
+  <ul>
+    <li><strong>(A1)</strong> Ring R, <code>β(ω_q)·2πR = 2πq</code></li>
+    <li><strong>(A2)</strong> <code>L_z |q⟩ = ħq |q⟩</code></li>
+    <li><strong>(A3)</strong> Mode 1 is pumped</li>
+    <li><strong>(A4)</strong> Rotator preserving the sign of the charge</li>
+    <li><strong>(A4*)</strong> Odd selection law: <code>A_D(q) = (1-(-1)^q)/2</code> — odd enters O, even does not</li>
+    <li><strong>(A5)</strong> Unitary 50:50 splitter</li>
+    <li><strong>(A6)</strong> First-visit tree — each node visited once, and the parent is unique</li>
+  </ul>
+
+  <h3>Lemma 1 — Strict Increase (with proof)</h3>
+  <div class="math">E(x) - x = x > 0
+O(x) - x = (x-1)/3 - x = -(2x+1)/3 < 0 — in the upward direction</div>
+  <p><strong>Direction clarification:</strong> In building the tree from root to leaves we use P_cut — in it, children are larger than the parent: <code>2x > x</code>, and <code>(x-1)/3 < x</code> but it appears only when the parent is large (<code>x≡4 mod 6</code>). Therefore we define increase on the full forward path, not on O alone.</p>
+  <p><strong>Precise formulation of forward increase:</strong> If <code>y ∈ P_cut(x)</code> and <code>y ≠ (x-1)/3</code>, then <code>y > x</code>. If <code>y=(x-1)/3</code>, then y is a second child opening a new basin, not a return to the root because <code>y > 1</code> and y has not appeared in previous layers by the definition of <code>L_{d+1}</code>.</p>
+
+  <h3>Lemma 2 — No Return — No Repetition (with proof)</h3>
+  <div class="math">L_{d+1} ∩ ( ∪_{j=0}^{d} L_j ) = ∅ — by definition</div>
+  <p><strong>Proof:</strong> Directly by definition, no node appears twice. And there is no return to 1 after leaving it, because <code>1 ∈ L_0</code> only.</p>
+
+  <h3>Lemma 3 — Unique Parent Function (with proof)</h3>
+  <div class="math">p(n) = n/2 if n even , (n-1)/3 if n ≡ 4 mod 6</div>
+  <p><strong>But in the pruned tree we choose the unique parent law:</strong></p>
+  <div class="math">p_cut(n) = n/2 if n even — and (n-1)/3 is excluded as parent when n is even</div>
+  <div class="note cyan">
+    <strong>Proof:</strong> If we accept both parents for <code>n ≡ 4 mod 6</code>, parent uniqueness breaks. Therefore we choose <code>p_cut</code> so that S remains a tree, not a general graph. <span class="badge purple">Proven</span>
+  </div>
+
+  <h3>Lemma 4 — Termination at 1 — No Cycles (with proof)</h3>
+  <div class="math">p_cut(n) < n for all n > 1</div>
+  <p><strong>Proof:</strong> Iterating <code>p_cut</code> is strictly decreasing in the natural numbers — a decreasing sequence terminates. Hence there exists K such that <code>p_cut^K(n)=1</code>. No cycles. No merging. <span class="badge purple">Proven</span></p>
+
+  <h3>Lemma 5 — Pruning at 4 (with proof)</h3>
+  <div class="math">p_cut(4) = 4/2 = 2
+Generated edge: 2 → 4 via E
+Non-generated edge: 1 → 4 via O</div>
+  <div class="note green">
+    <strong>Proof:</strong> First-visit law + definition of P_cut ⇒ predecessor 1 is deleted from <code>P_full(4)</code>, because Root 1 was visited first. The algebraic inverse <code>(4-1)/3=1</code> is a formal inverse, not a forward edge in the pruned tree. <strong>And the forward edge 1 → 4 of T remains correct; pruning does not negate it.</strong> <span class="badge purple">Proven</span>
+  </div>
+
+  <h3>Lemma 6 — Branching Law (with proof)</h3>
+  <div class="math">b(x) = |P_cut(x)| = 2 if x ≡ 4 mod 6 , x ≥ 4 — else b(x) = 1</div>
+  <p><strong>Proof:</strong> Branching is local: it depends on x only. Layer <code>d(x)</code> is global: it depends on the path. Record W is historical: it depends on the order of operations. Neither d can be derived from b alone, nor W from d alone.</p>
+
+  <h3>Lemma 7 — mod 6 property in T (with proof)</h3>
+  <div class="math">q odd ⇒ q = 2m+1 ⇒ T(q) = 3q+1 = 6m+4 ⇒ T(q) ≡ 4 (mod 6)</div>
+  <div class="note green"><strong>Proof:</strong> Direct. <span class="badge purple">Proven</span></div>
+
+  <h3>Theorem — Inverse DNA — Full Proof by Induction</h3>
+  <div class="note gold">
+    <strong>Required:</strong> For every valid W, <code>Φ_W^{-1}(Φ_W(1)) = 1</code>.
+  </div>
+
+  <p><strong>Operations and their inverses:</strong></p>
+  <div class="math">E(x)=2x , E^{-1}(y)=y/2
+O(x)=(x-1)/3 , O^{-1}(y)=3y+1
+E^{-1}(E(x))=x , O^{-1}(O(x))=x — inverse of each channel on its domain of validity</div>
+
+  <p><strong>Proof by induction on record length n:</strong></p>
+  <ul>
+    <li><strong>Base:</strong> n=0 — R=1 — and the return is correct.</li>
+    <li><strong>Induction step:</strong> Assume inverting the first n-1 operations returns to 1. The last operation is either E or O. In both cases, after inverting the last operation we return to <code>x_{n-1}</code>, then the induction hypothesis applies.</li>
+  </ul>
+  <div class="math">w_1^{-1} ∘ w_2^{-1} ∘ ... ∘ w_n^{-1} (R) = 1</div>
+
+  <p><strong>In affine DNA form:</strong></p>
+  <div class="math">Φ_W^{-1}(R) = Φ_W^{-1}(Φ_W(1)) = 1 — (R - B)/A = 1</div>
+
+  <div class="note green">
+    <strong>Result:</strong> This proof is complete within its scope, and contains no assumption about number universality. Ascent builds the record, and descent undoes the record. <span class="badge purple">Proven</span>
+  </div>
+
+  <h3>Results Table — With Each Claim Marked</h3>
+  <table>
+    <tr><th>Result</th><th>Status</th><th>Statement</th></tr>
+    <tr><td>Theory A</td><td><span class="badge purple">Proven</span></td><td>A = 2^e / 3^o — direct derivation from the two inverse channels</td></tr>
+    <tr><td>Theory B</td><td><span class="badge purple">Proven</span></td><td>B = -Σ … — derivation by inverse composition</td></tr>
+    <tr><td>Prefix theorem</td><td><span class="badge purple">Proven</span></td><td>Admissibility ⟺ validity of all prefixes (inverse)</td></tr>
+    <tr><td>First fracture theorem</td><td><span class="badge purple">Proven</span></td><td>k* determines the first violation</td></tr>
+    <tr><td>Pruning lemma</td><td><span class="badge purple">Proven</span></td><td>1 ∉ P_cut(4) by definition — from the first-visit law</td></tr>
+    <tr><td>mod 6 lemma in T</td><td><span class="badge purple">Proven</span></td><td>q odd ⇒ T(q) = 3q+1 ≡ 4 (mod 6)</td></tr>
+    <tr><td>Repair distance</td><td><span class="badge gold">Conditional</span></td><td>General definition — not a general existence theorem</td></tr>
+    <tr><td>M3</td><td><span class="badge gold">Conditional</span></td><td>Remains conditional — do not turn into a theorem before completing the missing proof step</td></tr>
+    <tr><td>Existence of DNA for every n</td><td><span class="badge red">Open</span></td><td>General existence question — the theory has not yet opened it</td></tr>
+    <tr><td>Solving Collatz / RH</td><td><span class="badge red">Open</span></td><td>This file does not claim to solve them</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. Mathematical Derivation -->
+<!-- ============================================================ -->
+<section class="card" id="math-derivation">
+  <h2><span class="section-num">4</span> Mathematical Derivation</h2>
+
+  <h3>Derivation of A</h3>
+  <p>Every application of the inverse channel <strong>E</strong> multiplies the coefficient by 2: <code>E(x)=2x</code>. Every application of the inverse channel <strong>O</strong> multiplies it by 1/3: <code>O(x)=(1/3)x − 1/3</code>. After all applications:</p>
+  <div class="math">A = 2^e / 3^o</div>
+  <div class="note green"><strong>Therefore A depends on the number of channels — not on their order.</strong> <span class="badge purple">Proven</span></div>
+
+  <h3>Derivation of B</h3>
+  <p>Every <strong>O</strong> contributes a negative term depending on what follows it of E and O. <code>E_>j</code> = number of E symbols after position j. <code>O_>j</code> = number of O symbols after position j.</p>
+  <div class="math">B(W) = - Σ_{j: w_j=O} 2^{E_{>j}} / 3^{O_{>j}+1}</div>
+  <div class="note green"><strong>Therefore B depends on the entire order.</strong> <span class="badge purple">Proven</span></div>
+
+  <h3>Precision — Meaning of A and B</h3>
+  <div class="note cyan">
+    A and B are rational coefficients in the affine composition — it is not required that each individually be integer. What gives the member is <code>R = A + B</code>.<br>
+    <strong>Example:</strong> <code>W = EEEEO</code> → <code>A = 16/3</code> — <code>B = -1/3</code> — <code>R = 5</code> (inverse).
+  </div>
+
+  <h3>Prefixes and Admissibility Conditions</h3>
+  <p>Let <code>W_k = w₁…w_k</code> be the prefix of the word of length k. We compute for each prefix: <code>R_k = A(W_k) + B(W_k)</code>.</p>
+  <div class="note gold">
+    <strong>W is valid ⟺</strong> <code>R_k ∈ Z_{>0} ∀k</code>, and <code>R_k ≡ 4 (mod 6)</code> and <code>R_k ≠ 4</code> before every O in the word.
+  </div>
+  <p>This is the complete admissibility criterion — not just correctness of the final result. We test each prefix — and show the first failure position — not merely PASS / FAIL.</p>
+
+  <h3>Quick Example (inverse)</h3>
+  <table>
+    <tr><th>k</th><th>W_k</th><th>R_k</th><th>Result</th></tr>
+    <tr><td>1</td><td>E</td><td>2</td><td>PASS</td></tr>
+    <tr><td>2</td><td>EE</td><td>4</td><td>PASS</td></tr>
+    <tr><td>3</td><td>EEE</td><td>8</td><td>PASS</td></tr>
+    <tr><td>4</td><td>EEEE</td><td>16</td><td>PASS</td></tr>
+    <tr><td>5</td><td>EEEEO</td><td>5</td><td>PASS — valid</td></tr>
+  </table>
+  <p>Reading: <code>R₄=16 ≡ 4 (mod 6)</code> and <code>≠ 4</code>, so O entry after it is accepted, giving <code>R₅=5</code>.</p>
+
+  <h3>First Fracture</h3>
+  <div class="math">k* = min { k : admissibility fails at prefix W_k }</div>
+  <p>The first fracture separates the original violation from subsequent violations that may result from continuing the computation after a non-valid prefix.</p>
+
+  <h4>First fracture example (verified)</h4>
+  <div class="note gold">
+    <strong>Correct example:</strong> The word <code>EEEO</code>.
+    <ul>
+      <li>Its prefixes: <code>R₁=2</code>, <code>R₂=4</code>, <code>R₃=8</code>.</li>
+      <li>At the third prefix, the next symbol is O, but <code>R₃=8 ≢ 4 (mod 6)</code>, so O entry is refused.</li>
+      <li><strong>So k*=4, which is the first fracture.</strong></li>
+    </ul>
+  </div>
+
+  <h3>Repair Distance</h3>
+  <div class="math">A(W) = { V : V valid and V has the same symbols as W }
+d_repair(W) = min_{V ∈ A(W)} d_adj(W, V)</div>
+  <p>where <code>d_adj</code> is the minimum number of adjacent-symbol swaps needed to transform W into V. If W is valid: <code>d_repair(W) = 0</code>. <span class="badge gold">General definition</span></p>
+
+  <div class="note gold">
+    <strong>Precision:</strong> If we do not find a repair within a given search bound, we record <code>d_repair(W) > r</code> only if the search is completed across all paths up to distance r. Merely finding no repair with a bounded algorithm — does not prove impossibility of repair.
+  </div>
+
+  <h3>Double-Mutation Results (200 trials)</h3>
+  <table>
+    <tr><th>Detected repair distance</th><th>Count</th></tr>
+    <tr><td>0</td><td>12</td></tr>
+    <tr><td>1</td><td>80</td></tr>
+    <tr><td>2</td><td>108</td></tr>
+    <tr><td>Greater than 2 within search</td><td>0</td></tr>
+  </table>
+  <div class="note gold"><span class="badge gold">Numerical</span> The double-mutation results are very encouraging — but the precise formulation is: the search found a repair within 0, 1, or 2 swaps across the 200 trials. We have not yet proven a general law guaranteeing repair for every word.</div>
+
+  <h3>Applied Examples</h3>
+
+  <h4>Example 1: W = EEEEO → 5 (inverse)</h4>
+  <div class="math">A = 16/3 , B = -1/3 , R = 5</div>
+  <p>The inverse path: <code>1 → 2 → 4 → 8 → 16 → 5</code>. A depends on the number — B depends on the order — R is the result.</p>
+
+  <h4>Example 2: DNA(27) — length 111</h4>
+  <div class="math">A(27) = 1180591620717411303424 / 36472996377170786403
+B(27) = -195820718533800070543 / 36472996377170786403
+A(27) + B(27) = 27</div>
+
+  <h4>Example 3: The algebraic cycle — not a DNA word</h4>
+  <div class="note red">
+    The path <code>1 → 2 → 4 → 1</code> (EEO) is algebraically correct within P_full, but it is <strong>not</strong> an accepted DNA word in the pruned tree, because 1 is excluded from <code>P_cut(4)</code>. We call it <strong>the algebraic cycle in the full relation</strong>, not an example of an accepted DNA word.<br>
+    <code>P_full(4) = {8, 1}</code> — the cycle edge 4 → 1 is drawn in the full graph.<br>
+    <code>P_cut(4) = {8}</code> — in the tree. And 1 is excluded by definition.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. Physical Derivation -->
+<!-- ============================================================ -->
+<section class="card" id="physics-derivation">
+  <h2><span class="section-num">5</span> Physical Derivation</h2>
+
+  <div class="note red">
+    <strong>⚠️ Essential correction (v3.3.0/v3.4.0):</strong> The earlier physical derivation derives <code>3q+1</code> from <code>χ⁽⁴⁾</code>, i.e. it derives the odd branch of T, not the inverse DNA channel. If DNA is inverse, then the bridge needs an inverse derivation: the physical channel <code>3q+1</code> is a branch of T, and the DNA channel is its algebraic inverse <code>(x−1)/3</code>. This inverse derivation has not yet been provided, and therefore the bridge is <strong>conditional and open</strong>, not proven.
+  </div>
+
+  <h3>Spectrum</h3>
+  <div class="math">ω_q^(0) = qΩ , Ω = c / (n_0 R)
+ω_q = ω_q^(0) - κ q² = qΩ - κ q²</div>
+  <p>The linear is the base. The quadratic is its extension — dispersion correction over the base.</p>
+
+  <h3>Angular Selection</h3>
+  <div class="math">∫₀^{2π} e^{i(-m + Σi_j)φ} dφ = 2π δ_{m, Σi_j}  ⟹  m = Σi_j</div>
+
+  <h3>Branch E — from χ⁽²⁾</h3>
+  <div class="math">H_2 = ħ g_2 a_{2q}† a_q² + h.c.  ⟹  m = 2q</div>
+  <p>The factor 2 comes from <code>δ_{m,i+j}</code> in orbital angular momentum conservation. Energy conservation: <code>ω_q + ω_q = 2qΩ = ω_{2q}</code> ✅</p>
+
+  <h3>Branch O — from χ⁽⁴⁾</h3>
+  <div class="math">H_4 = ħ g_4 a_{3q+1}† a_q³ a_1 + h.c.  ⟹  m = 3q+1</div>
+  <p>The +1 shift comes from the charge of the reference mode <code>a₁</code> in <code>δ_{m,i+j+k+s}</code>. It was not inserted as a computational shift. Energy conservation: <code>3qΩ + Ω = (3q+1)Ω = ω_{3q+1}</code> ✅</p>
+
+  <h3>Odd Selection — from Rotation</h3>
+  <div class="math">R(π)|q⟩ = (-1)^q |q⟩
+A_D(q) = (1 - (-1)^q)/2  ⟹  P_D(q) = 0 for q even , 1 for q odd</div>
+  <p><span class="badge cyan">Hybrid</span> The algebra is mathematical (MZ), but (A4) is a physical choice.</p>
+
+  <h3>Pruning at 4 — from Forward Construction</h3>
+  <div class="math">p(4) = 2  ⟹  P_cut(4) = {8} instead of {8,1}</div>
+
+  <h3>Dispersion — Physical Cutoff</h3>
+  <p>With dispersion <code>κ = n_1 Ω²/n_0</code>:</p>
+  <div class="math">ω_q = qΩ - κ q²
+Δ_2(q) = -2κ q² , Δ_4(q) = -6κ q(q+1)
+q_max,2 ≈ √(Γ / 2|κ|) , q_max,4 ≈ √(Γ / 6|κ|)
+⟹  q_max,4 / q_max,2 ≈ 1/√3</div>
+
+  <h3>Building O from Sequential Sum-Frequency Interactions — 3 Stages</h3>
+  <div class="note gold">
+    <strong>Essential correction:</strong> If the direct transition <code>3q+1 ← q+q+q+1</code> is implemented as a single interaction, it is a fourth-order nonlinear interaction. Therefore we build the second channel here from sequential second-order sum-frequency interactions.
+  </div>
+
+  <h4>Stage 1: Creating 2q</h4>
+  <div class="math">q + q → 2q  (H_E)</div>
+
+  <h4>Stage 2: Creating q+1</h4>
+  <div class="math">H_a = ħ g_a a_{q+1}† a_q a_1 + h.c.</div>
+  <p>Momentum condition: <code>q+1 = q+1</code> ✅. Energy condition: <code>ω_{q+1} = ω_q + ω_1</code>.</p>
+
+  <h4>Stage 3: Creating 3q+1</h4>
+  <div class="math">2q + (q+1) → 3q+1  (H_b)
+H_b = ħ g_b a_{3q+1}† a_{2q} a_{q+1} + h.c.</div>
+  <p>Momentum condition: <code>3q+1 = 2q + (q+1)</code> ✅. Energy condition: <code>ω_{3q+1} = ω_{2q} + ω_{q+1}</code>.</p>
+
+  <div class="note cyan">
+    <strong>Algebraic result:</strong> <code>Δ_E + Δ_a + Δ_b = ω_{3q+1} − 3ω_q − ω_1</code><br>
+    <strong>Warning:</strong> Vanishing of the sum of mismatches alone is not enough to prove resonance at every stage. Each of <code>Δ_E=0</code>, <code>Δ_a=0</code>, and <code>Δ_b=0</code> must be checked <strong>separately</strong>, so that a mismatch in one stage is not hidden by compensation in another.
+  </div>
+
+  <h3>Deriving the Tree Condition</h3>
+  <ul>
+    <li>From interference: <code>q ≡ 1 (mod 2)</code></li>
+    <li>From sum-frequency interactions: <code>u = 3q+1</code></li>
+    <li>Hence: <code>u = 6k+4 ⟹ u ≡ 4 (mod 6)</code> — and conversely.</li>
+  </ul>
+  <div class="note green">
+    <strong>Central result:</strong> The oddness condition was not inserted inside the definition of the nonlinear interaction; it emerged from the interference device, then was converted algebraically into a remainder condition on the output mode.
+  </div>
+
+  <h3>The Unified Theorem — The Tree Speaks</h3>
+  <ol>
+    <li>Spectrum: <code>ω_q = qΩ</code></li>
+    <li>Even: <code>H₂ → 2q</code></li>
+    <li>Odd: <code>H₄ → 3q+1</code></li>
+    <li>Selection: <code>A_D = (1-(-1)^q)/2</code></li>
+    <li>Pruning: <code>p(4)=2</code></li>
+    <li>Cutoff: <code>q_max ≈ √(Γ/|κ|)</code>, odd cuts before even by <code>1/√3</code></li>
+  </ol>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. Predictions and Challenge -->
+<!-- ============================================================ -->
+<section class="card" id="predictions">
+  <h2><span class="section-num">6</span> Predictions and Challenge</h2>
+
+  <h3>Quantitative Predictions (P1–P4)</h3>
+  <table>
+    <tr><th>#</th><th>Prediction</th><th>Test</th></tr>
+    <tr><td>P1</td><td>No channel <code>1→4</code> via O in forward construction</td><td>Pump 1 only</td></tr>
+    <tr><td>P2</td><td>Cut ratio <code>q_max,4 / q_max,2 → 1/√3</code></td><td>Increase q until cutoff</td></tr>
+    <tr><td>P3</td><td>Without pumping 1, O disappears and E remains</td><td>Turn off pump 1</td></tr>
+    <tr><td>P4</td><td>If κ increases, <code>q_max</code> decreases as <code>1/√|κ|</code></td><td>Change n1</td></tr>
+  </table>
+
+  <h3>"Test Me" Table — Decisive Tests</h3>
+  <table>
+    <tr><th>Experiment</th><th>Theoretical prediction</th><th>What falsifies the prediction</th></tr>
+    <tr><td>Interference filter</td><td>Separation of even from odd</td><td>Absence of alternation</td></tr>
+    <tr><td>Second channel</td><td>Outputs 4,10,16,22,...</td><td>Appearance of non-matching outputs above leakage threshold</td></tr>
+    <tr><td>First channel</td><td>2,4,6,8,...</td><td>Absence of the mode despite coupling and resonance being satisfied</td></tr>
+    <tr><td>Dispersion</td><td>Deviations according to Δ_E(q)</td><td>Systematic deviation from the equations</td></tr>
+    <tr><td>Deviation ratio</td><td>Δ_4/Δ_E = 3(q+1)/q</td><td>Measured ratio inconsistent with the model</td></tr>
+  </table>
+
+  <h3>M-3.5 — The Exact Ratio Before the Limit</h3>
+  <div class="note cyan">
+    <strong>Original reference:</strong> Transcribed verbatim from <code>jst-bridge-ar.html</code> — Appendix M-3.5. M-3.5.5 and M-3.5.6 are transcribed together, and the proof is not separated from its conditions.
+  </div>
+
+  <p><strong>Definition:</strong> <code>X = Γ / |κ|</code> , <code>X > 0</code>.</p>
+
+  <h4>M-3.5.1 — Cutoff criterion and dispersion formulas</h4>
+  <div class="math">Δ_E(q) = 2κq² , Δ_O(q) = 6κq(q+1)
+Cutoff criterion: 6|κ|q(q+1) ≤ Γ for channel O , and 2|κ|q² ≤ Γ for channel E</div>
+
+  <h4>M-3.5.2 — Exact solution before floor</h4>
+  <div class="math">q*_E = √(Γ/(2|κ|)) = √(X/2)
+q² + q − Γ/(6|κ|) = 0 , discriminant = 1+2X/3 , positive root:
+q*_O = (−1+√(1+2X/3))/2</div>
+
+  <h4>M-3.5.3 — Exact ratio without taking the limit</h4>
+  <div class="math">R(X) = q*_O/q*_E = (√(1+2X/3)−1)/√(2X) = √(1/3+1/(2X)) − 1/√(2X)
+And for every finite X: 0 < R(X) < 1/√3 — approaching from below</div>
+
+  <h4>M-3.5.4 — First correction</h4>
+  <div class="math">R(X) = 1/√3 − 1/√(2X) + √3/(4X) + O(X⁻²)</div>
+  <p>The leading correction is negative — its coefficient is <code>−1/√2</code>, and its order is <code>X^(−1/2)</code>. Example: <code>X = 200</code> gives <code>R ≈ 0.57735 − 0.05000 + 0.00217 = 0.52952</code>.</p>
+
+  <h4>M-3.5.5 — Floor error (proven improved bound, not sharp bound)</h4>
+  <div class="math">R_floor = ⌊q*_O⌋/⌊q*_E⌋
+|R_floor − R(X)| ≤ 2/⌊q*_E⌋ when q*_E ≥ 2</div>
+  <p><strong>Proof:</strong> Put <code>a = q*_O</code>, <code>b = q*_E</code>, and <code>B = ⌊b⌋</code>. From M-3.5.3 we have <code>0 < a < b</code>. From the definition of floor: <code>|⌊a⌋/B − a/b| ≤ (a−⌊a⌋)/B + a(b−B)/(bB) < 1/B + 1/B = 2/B</code>.</p>
+  <div class="note gold">
+    This is a <strong>"proven improved bound"</strong>, not a <strong>"sharp bound"</strong>: we have not proven that equality or approach to it is possible under the problem's constraints. And the floor error is of order <code>O(X^(−1/2))</code> — the same order as the leading correction — so it must not be neglected in numerical comparison. <strong>Comparison with experiment is done on <code>R_floor</code>, not on <code>1/√3</code>.</strong>
+  </div>
+
+  <h4>M-3.5.6 — General formula and condition for appearance of 1/√3</h4>
+  <p>Let <code>Γ_O(t)</code> and <code>Γ_E(t)</code> be positive, with limit variable <code>t</code>. With shared <code>κ</code>: <code>X_E(t) = Γ_E(t)/|κ(t)|</code> and <code>X_O(t) = Γ_O(t)/|κ(t)|</code>. If <code>L = lim_{t→∞} Γ_O(t)/Γ_E(t)</code> exists, and <code>0 < L < ∞</code>, and <code>X_E(t) → ∞</code>, then:</p>
+  <div class="math">lim_{t→∞} R(t) = √(L/3)</div>
+  <p><strong>The divergence condition is necessary:</strong> neglecting the constant term <code>(−1)</code> in the O-channel root is valid only if the cutoff parameter itself diverges. Under both conditions — existence of a finite positive limit <code>L</code> and divergence <code>X_E(t) → ∞</code>:</p>
+  <div class="math">lim R = 1/√3  if and only if  L = 1</div>
+
+  <h3>Blind Prediction Test</h3>
+  <ol>
+    <li>We tune the device using one set of q values.</li>
+    <li>We do not use the other values in tuning the device.</li>
+    <li>We predict in advance the outputs of the unused values.</li>
+    <li>We measure them without changing the selection settings.</li>
+    <li>We compare prediction with measurement.</li>
+  </ol>
+  <div class="note green">
+    <strong>If the model predicts the unused values, that is stronger evidence than reproducing the cases the device was tuned on.</strong>
+  </div>
+
+  <h3>The Challenge C42-C54</h3>
+  <div class="note gold">
+    Whoever falsifies experiment <code>C42-C54</code> in <code>E_raw</code>, with <code>r_i</code> per template, and with <code>CI</code> — let them falsify it. Then the experimental verification falls, not the mathematical structure. <span class="badge cyan">Physical — Conditional</span>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. Sample and Model -->
+<!-- ============================================================ -->
+<section class="card" id="sample-model">
+  <h2><span class="section-num">7</span> Sample and Model</h2>
+
+  <h3>Physical Model — Ring Optical Network</h3>
+  <p>The model is a representation of the tree rule in a ring optical network.</p>
+  <div class="grid2">
+    <div class="kpi"><b>Node</b><span>OAM mode with charge q</span></div>
+    <div class="kpi"><b>Son</b><span>Mode generated by nonlinear interaction</span></div>
+    <div class="kpi"><b>Branching</b><span>Optical channels</span></div>
+    <div class="kpi"><b>Detector</b><span>Event counter</span></div>
+  </div>
+
+  <h3>Parameters</h3>
+  <table>
+    <tr><th>Parameter</th><th>Role</th></tr>
+    <tr><td>n</td><td>Incoming node</td></tr>
+    <tr><td>N_0</td><td>Photon number</td></tr>
+    <tr><td>p</td><td>Routing probability — measurable, not assumed p=1/2 as law</td></tr>
+    <tr><td>η</td><td>Path efficiency</td></tr>
+    <tr><td>D</td><td>Number of stages</td></tr>
+    <tr><td>r</td><td>Interaction rate</td></tr>
+    <tr><td>α</td><td>Coupling</td></tr>
+    <tr><td>ρ</td><td>Density / occupation</td></tr>
+    <tr><td>κ</td><td>Dispersion coefficient</td></tr>
+  </table>
+
+  <h3>The Optical Equation</h3>
+  <div class="math">U = [ √p  i√(1-p) ; i√(1-p)  √p ]
+|ψ_out⟩ = √p |a⟩ + i√(1-p) |b⟩
+P(a)=p , P(b)=1-p , P(a)+P(b)=1</div>
+  <div class="note cyan"><strong>The photon does not duplicate — it spreads in a superposition of two paths. The accumulated count comes from repeating the trial.</strong></div>
+
+  <h3>The Digital Sample — Examinable</h3>
+  <p>Since the physical model is theoretical, the "sample" that can be examined is a <strong>digital/programmatic sample</strong>:</p>
+  <ul>
+    <li><strong>Al-Jabri's Tree (JST Tree):</strong> structure of nodes and levels. You can examine the number of nodes in each level, the counting law, and symmetry.</li>
+    <li><strong>Testable predictions:</strong> P1–P4 + M-3.5.</li>
+  </ul>
+
+  <h3>The Nine Reference Tests (JST-17 AB)</h3>
+  <table>
+    <tr><th>#</th><th>Test</th><th>Expected result</th></tr>
+    <tr><td>1</td><td>Member 27 (DNA of length 111)</td><td>PASS</td></tr>
+    <tr><td>2</td><td>Member 5 (EEEEO)</td><td>PASS</td></tr>
+    <tr><td>3</td><td>Cycle EEO — P_full(4)={8,1}</td><td>PASS</td></tr>
+    <tr><td>4</td><td>Member 84</td><td>PASS</td></tr>
+    <tr><td>5</td><td>Member 160</td><td>PASS</td></tr>
+    <tr><td>6</td><td>Member 21</td><td>PASS</td></tr>
+    <tr><td>7</td><td>Non-valid DNA word (OOO)</td><td>PASS — correct rejection</td></tr>
+    <tr><td>8</td><td>First fracture (EEEOO)</td><td>PASS — first fracture at k=4</td></tr>
+    <tr><td>9</td><td>Matching A+B with direct computation (n=27)</td><td>PASS</td></tr>
+  </table>
+
+  <div class="note red">
+    <strong>⚠️ Essential warning:</strong> Success of tests on 27, 84, 160, or 500 <strong>does not mean</strong> the tree is complete (<code>⋃L_d = ℕ⁺</code>). Tree completeness is an open conjecture. The tests examine the <strong>internal consistency</strong> of the AB theory on specific cases, and do not prove the general conjecture.
+  </div>
+
+  <h3>The Four Certificates of the Journey</h3>
+  <ol>
+    <li><strong>Certificate 1 — Forward path T:</strong> T(n) matches the path steps</li>
+    <li><strong>Certificate 2 — Reverse-edge consistency:</strong> reversal of path = ascent — <strong>verification, not discovery</strong></li>
+    <li><strong>Certificate 3 — Affine DNA (with final match):</strong> A+B = R_direct = n</li>
+    <li><strong>Certificate 4 — Bounded reverse search:</strong> independent construction via P_full up to depth 30</li>
+  </ol>
+
+  <h3>Scan Results</h3>
+  <div class="note gold">
+    <strong>500/500</strong> prove test success on the bounded domain 1–500 — <strong>and do not prove</strong> existence of valid DNA for every positive integer. That is an independent general existence question, not yet opened by the theory.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 8. The Bridge -->
+<!-- ============================================================ -->
+<section class="card" id="bridge">
+  <h2><span class="section-num">8</span> The Bridge — JST-BRIDGE v2.0.0 — D4.1</h2>
+
+  <div class="note green">
+    <strong>Definition of the bridge:</strong> A drawn bridge carries nothing. A real bridge is a <strong>single transfer rule</strong>: every edge generated in the tree must match a named physical process with its coefficient and direction, and every physical process in the device must return to an edge or be excluded by a named explicit reason. <strong>What does not achieve that does not cross.</strong>
+  </div>
+
+  <div class="note red">
+    <strong>⚠️ Direction limits — read before any transfer:</strong><br>
+    <strong>It links:</strong> the forward law of the tree — the forward construction <code>q → 2q</code> and <code>q → 3q+1</code> — to the two physical interactions E and O.<br>
+    <strong>It does not link:</strong> the inverse DNA channel <code>O(x) = (x−1)/3</code>. The physical inverse <code>2q → q+q</code> and <code>3q+1 → q+q+q+1</code> are physical processes, but they are <strong>not</strong> the inverse edge of the tree. The tree in its forward construction does not use the inverse edge.<br>
+    <strong>Therefore:</strong> The adopted bridge carries forward construction only, and the physical inverse is not transferred to the tree unless we prove that the device operates in a regime that does not allow it, or that we measure in a regime that separates the two directions. This has not been claimed in JST-BRIDGE.
+  </div>
+
+  <h3>The Matching Law in JST-BRIDGE</h3>
+  <div class="math">Tree rule: P_cut(n) = {2n} ∪ {(n−1)/3 : n ≡ 4 (mod 6)} , P_cut(4) = {8}
+Interaction laws: E(q): q+q → 2q | O(q): q+q+q+1 → 3q+1
+Hamiltonians: H₂ = ħ g₂ a_{2q}† a_q² + h.c. | H₄ = ħ g₄ a_{3q+1}† a_q³ a₁ + h.c.</div>
+  <p><strong>The Hermitian conjugate <code>h.c.</code></strong> means that the physical process is physically reversible — not merely an inverse reading of the tree.</p>
+
+  <h3>Root Node and Pruning at 4 — The Crucial Correction</h3>
+  <div class="note red">
+    <strong>⚠️ The crucial correction — in JST-BRIDGE and in the encyclopedia together:</strong><br>
+    <strong>Strict increase does not prevent this edge.</strong> It does increase the number: <code>4 > 1</code>. Therefore <strong>any earlier claim that increase derives pruning at the root is incorrect, and we retract it here explicitly.</strong><br>
+    What is required: <strong>a specific physical mechanism</strong> that prevents this transition at the root only, or <strong>an independent boundary condition</strong> that achieves <code>O(1)=∅</code> without disabling the O channel entirely.<br>
+    Until one of these is derived, this point remains <strong>open</strong>, and <code>O(1)=∅</code> is recorded as a required boundary condition, <strong>not a result</strong>.
+  </div>
+
+  <h3>Full Device Operator — Required Formula</h3>
+  <div class="math">U_device = U_measure · U_interact(g₂, g₄, pump, κ, Γ) · U_select</div>
+  <ul>
+    <li><code>U_interact</code> from H₂+H₄</li>
+    <li><code>U_select</code> is the required selection mechanism</li>
+    <li><code>U_measure</code> is the splitter and the detectors</li>
+    <li>Until this operator is derived, the current sample remains <strong>a counting model at the measurement level only</strong>.</li>
+  </ul>
+
+  <h3>The Theorem — Bridge Form and Its Assumptions</h3>
+  <div class="note gold">
+    <strong>Theorem:</strong> If the mode spectrum, angular momentum conservation, energy conservation, and the required selection mechanisms and boundaries are all satisfied, then the device channels realize a definite relation with the channels of Al-Jabri's tree, and this can be tested by independent measurements.<br><br>
+    <strong>Assumptions:</strong> (A1) ring cavity and resonance — (A2) OAM modes — (A3) mode 1 pumped — (A4) signal-preserving rotator — (A5) unitary splitter — <strong>additional:</strong> (B-Select) derived selection mechanism preventing even O — (B-Root) derived boundary condition preventing O(1) — (B-Operator) derived full device operator.<br><br>
+    <strong>⚠️ Without B-Select, B-Root, and B-Operator, the theorem is not closed.</strong>
+  </div>
+
+  <h3>The Crossing Test — Five Together</h3>
+  <table>
+    <tr><th>#</th><th>Test</th><th>Criterion</th><th>Status in JST-BRIDGE</th></tr>
+    <tr><td>1</td><td>Channel matching</td><td>Proving the relation between interactions and children laws in the correct direction</td><td><strong>Forward matching derived</strong> — inverse not closed</td></tr>
+    <tr><td>2</td><td>Selection independence</td><td>Deriving the oddness condition and the mechanism preventing the deleted edge without inserting them as computational instructions</td><td><strong>Open:</strong> we need B-Select and B-Root mechanisms</td></tr>
+    <tr><td>3</td><td>Building the physical operator</td><td>Formulating a transition operator consistent with interactions, pumping, and measurement</td><td><strong>Open:</strong> general formula in place, full derivation not completed</td></tr>
+    <tr><td>4</td><td>Independent prediction</td><td>Numerical results varying with device parameters, then tested</td><td><strong>Partial:</strong> (P1)-(P4) exist, but depend on mechanisms not yet derived</td></tr>
+    <tr><td>5</td><td>Laboratory test</td><td>Comparing predictions with real measurements, not simulation results only</td><td><strong>Not done</strong> — not claimed here</td></tr>
+  </table>
+
+  <h3>Conclusion — What We Announce and What We Do Not</h3>
+  <table>
+    <tr><th>We announce</th><th>We do not announce</th></tr>
+    <tr>
+      <td>The bridge exists as a file, a formula, and a test — <strong>JST-BRIDGE v2.0.0</strong> — in the forward direction only.</td>
+      <td>
+        - That we crossed the bridge as a physical matching proof.<br>
+        - That the bridge proves inverse DNA.<br>
+        - That B-Select and B-Root are closed.<br>
+        - That the laboratory test has been done.
+      </td>
+    </tr>
+  </table>
+
+  <div class="note green">
+    <strong>The rule preventing incorrect transfer:</strong> The forward bridge is not used to prove inverse DNA, and the encyclopedia is not used to prove the bridge. <strong>Each file is a witness within its own scope only.</strong>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 9. Conclusion -->
+<!-- ============================================================ -->
+<section class="card" id="conclusion">
+  <h2><span class="section-num">9</span> Conclusion</h2>
+
+  <div class="quote">
+    <strong>A = 2^e / 3^o</strong> | <strong>B = -Σ 2^{E_>j} / 3^{O_>j+1}</strong> | <strong>R_k = A_k + B_k</strong> | <strong>Admissibility ⟺ validity of all prefixes (inverse)</strong>
+  </div>
+
+  <h3>What Is Proven, What Is Conditional, What Remains Open</h3>
+
+  <h4>What We Proved — Derivation <span class="badge purple">Proven</span></h4>
+  <ol>
+    <li>That <code>E = 2x</code> and <code>O = (x−1)/3</code> are two cases of the inverse law <code>F_{r,δ}(x) = r·x + δ</code>.</li>
+    <li>That T is piecewise: <code>n/2</code> on even, and <code>3n+1</code> on odd, and that <code>T(q) ≡ 4 (mod 6)</code> for every odd q.</li>
+    <li>That <code>T(1)=4</code> and <code>T(4)=2</code> and <code>T(2)=1</code>, and that <code>1 ∉ P_cut(4)</code> by definition.</li>
+    <li>The formulas for A and B, full admissibility, and first fracture (in the inverse direction).</li>
+  </ol>
+
+  <h4>Conditional — COND <span class="badge gold">Conditional</span></h4>
+  <ol>
+    <li>M3 remains conditional — we do not turn it into a theorem before completing the missing proof step.</li>
+    <li>Repair distance — a general definition, not a general existence theorem.</li>
+    <li>The physical bridge — <strong>exists</strong> as a conditional forward bridge in JST-BRIDGE v2.0.0, and is open within its scope: B-Select and B-Root are still required, the full operator has not been fully derived, and the laboratory test has not been done. <strong>And there is no bridge to inverse DNA.</strong></li>
+    <li>The physical model v5 and the cutoff <code>1/√3</code> — waiting for the measurement <code>C42-C54</code>.</li>
+  </ol>
+
+  <h4>What We Did Not Prove — Remains Open — OPEN <span class="badge red">Open</span></h4>
+  <ol>
+    <li>That a real device with parameters r, α, and ρ produces this tree — <code>C42-C54</code>.</li>
+    <li>That every number in ℕ has an accepted DNA.</li>
+    <li>That a bridge to inverse DNA exists — not yet derived, and not to be inferred from the forward bridge.</li>
+    <li>That RH or Collatz is solved — <strong>this file does not claim to solve them.</strong></li>
+  </ol>
+
+  <h3>The Grand Journey</h3>
+  <div class="note cyan">
+    <strong>The question that will truly test the power of AB — the grand journey:</strong><br>
+    Can we extract the conditions for the existence of an accepted DNA for a general number n, without first running Collatz on it?<br>
+    <strong>Here begins the grand journey.</strong> 😂🌹
+  </div>
+
+  <div class="quote">
+    <strong>Jabri and His Tree Are a World Alone. 🌴</strong><br>
+    The tree grew in Sana'a. And the law was written in Sana'a. And the photon that will bear witness for it — will come from anywhere in the world.
+  </div>
+
+  <div style="text-align:center;margin-top:20px">
+    <a class="btn" href="https://jabri-com.vercel.app/">🌐 jabri-com.vercel.app</a>
+    <a class="btn2" href="https://doi.org/10.5281/zenodo.25156389">DOI — Zenodo v2.0.0</a>
+    <a class="btn2" href="https://doi.org/10.5281/zenodo.25164907">DOI — Zenodo v3.0.0</a>
+    <a class="btn" href="tree-ar.html" hreflang="ar" lang="ar" style="background:var(--gold);color:#111">🇾🇪 العربية</a>
+  </div>
+</section>
+
+<footer>
+  <strong>Eng. Abdulla Mohammed Nasser Al-Jabri</strong> — Independent Researcher<br>
+  Sana'a — Republic of Yemen — ORCID: 0009-0003-3319-3822<br>
+  jabri62018@gmail.com — jabri-com.vercel.app<br>
+  <strong>JST-17 AB · Tree v9.9.1</strong> — 15 December 2026 — From Sana'a to the World 🌴🇾🇪<br>
+  <span style="color:var(--cyan)">A + B = U</span>
+  <p style="margin-top:10px;font-size:12px">
+    🌍 <strong>Arabic version / النسخة العربية:</strong>
+    <a href="tree-ar.html" hreflang="ar" lang="ar" style="color:var(--gold);text-decoration:underline">tree-ar.html</a>
+  </p>
+</footer>
+
+</main>
+
+<!-- ================= APPENDIX — Latest Versions — START ================= -->
+<style>
+  .jst-appendix-wrap{margin:30px 0;border:2px solid #0b6b3a;border-radius:14px;overflow:hidden;font-family:inherit}
+  .jst-appendix-btn{width:100%;padding:16px 18px;border:0;cursor:pointer;background:#0b6b3a;color:#fff;font-size:18px;font-weight:800;display:flex;justify-content:space-between;align-items:center;text-align:start}
+  .jst-appendix-btn:hover{background:#084d29}
+  .jst-appendix-btn span.arrow{font-size:22px;transition:transform .25s}
+  .jst-appendix-btn[aria-expanded="true"] span.arrow{transform:rotate(180deg)}
+  .jst-appendix-content{display:none;padding:20px;background:#f7fff9;color:#141210}
+  .jst-appendix-content.open{display:block}
+  .jst-appendix-content h2{color:#0b6b3a;border-bottom:2px solid #0b6b3a;padding-bottom:8px}
+  .jst-appendix-content h3{margin:22px 0 8px;color:#0b6b3a}
+  .jst-appendix-content h3:first-child{margin-top:0}
+  .jst-appendix-content ol{line-height:1.9;padding-inline-start:22px}
+  .jst-appendix-content a{word-break:break-all;color:#0b5394}
+  .jst-appendix-content .doi-box{background:#fff;border:1px solid #cfe8d8;border-radius:10px;padding:12px 14px;margin:8px 0 18px;line-height:1.8}
+  .jst-appendix-footer{text-align:center;line-height:1.9;margin-top:20px;font-style:italic}
+</style>
+
+<div class="jst-appendix-wrap" dir="ltr">
+  <button type="button" class="jst-appendix-btn" id="jstAppendixBtn" aria-expanded="false" aria-controls="jstAppendixContent" onclick="document.getElementById('jstAppendixContent').classList.toggle('open');var b=document.getElementById('jstAppendixBtn');var o=document.getElementById('jstAppendixContent').classList.contains('open');b.setAttribute('aria-expanded',o);document.getElementById('jstAppendixLabel').textContent=o?'Hide Latest Versions — إخفاء آخر الإصدارات':'Show Latest Versions — إظهار آخر الإصدارات';">
+    <span id="jstAppendixLabel">Show Latest Versions — إظهار آخر الإصدارات</span>
+    <span class="arrow">▼</span>
+  </button>
+
+  <div class="jst-appendix-content" id="jstAppendixContent">
+
+    <h2 style="text-align:center;margin-top:0">Latest Versions — آخر الإصدارات</h2>
+
+    <!-- 1. v9.9.0 -->
+    <h3>1. v9.9.0 — JST Tree code jst 81-102 — Latest</h3>
+    <ol>
+      <li><b>v9.9.0 - JST Tree code jst81-102 repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.9.0 - JST Tree code jst81-102 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0</a></li>
+      <li><b>v9.9.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25298518" target="_blank" rel="noopener">https://zenodo.org/records/25298518</a></li>
+      <li><b>v9.9.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25298518" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25298518</a></li>
+      <li><b>v9.9.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25298518" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25298518</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25298518<br><b>Version:</b> v9.9.0<br><b>Name:</b> JST Tree code jst 81-102</div>
+
+    <!-- 2. v9.8.0 -->
+    <h3>2. v9.8.0 — JST Tree code 71-80</h3>
+    <ol>
+      <li><b>v9.8.0 - Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.8.0 - JST Tree code 71-80 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0</a></li>
+      <li><b>v9.8.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25297599" target="_blank" rel="noopener">https://zenodo.org/records/25297599</a></li>
+      <li><b>v9.8.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25297599" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25297599</a></li>
+      <li><b>v9.8.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25297599" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25297599</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25297599<br><b>Version:</b> v9.8.0<br><b>Name:</b> JST Tree code 71-80</div>
+
+    <!-- 3. v9.7.0 -->
+    <h3>3. v9.7.0 — JST Tree code 61-70</h3>
+    <ol>
+      <li><b>v9.7.0 - Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.7.0 - JST Tree code 61-70 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0</a></li>
+      <li><b>v9.7.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25295795" target="_blank" rel="noopener">https://zenodo.org/records/25295795</a></li>
+      <li><b>v9.7.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25295795" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25295795</a></li>
+      <li><b>v9.7.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25295795" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25295795</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25295795<br><b>Version:</b> v9.7.0<br><b>Name:</b> JST Tree code 61-70</div>
+
+    <!-- 4. v9.6.0 -->
+    <h3>4. v9.6.0 — JST Tree code jst-51 to 60</h3>
+    <ol>
+      <li><b>v9.6.0 - JST repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.6.0 - JST Tree code jst-51 to 60 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0</a></li>
+      <li><b>v9.6.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25294986" target="_blank" rel="noopener">https://zenodo.org/records/25294986</a></li>
+      <li><b>v9.6.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25294986" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25294986</a></li>
+      <li><b>v9.6.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25294986" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25294986</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25294986<br><b>Version:</b> v9.6.0<br><b>Name:</b> JST Tree code jst-51 to 60</div>
+
+    <!-- 5. v4.4.4 -->
+    <h3>5. v4.4.4 — JST-DNA Memory</h3>
+    <ol>
+      <li><b>v4.4.4 - JST-DNA repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.4.4 - JST-DNA Memory release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4</a></li>
+      <li><b>v4.4.4 - DNA Zenodo link</b><br><a href="https://zenodo.org/records/25261372" target="_blank" rel="noopener">https://zenodo.org/records/25261372</a></li>
+      <li><b>v4.4.4 - DNA DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25261372" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25261372</a></li>
+      <li><b>v4.4.4 - DNA OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25261372" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25261372</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25261372<br><b>Version:</b> v4.4.4<br><b>Name:</b> JST-DNA Memory</div>
+
+    <!-- 6. v4.3.3 -->
+    <h3>6. v4.3.3 — What Theory</h3>
+    <ol>
+      <li><b>v4.3.3 - What Theory repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.3.3 - What Theory release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3</a></li>
+      <li><b>v4.3.3 - What Theory Zenodo link</b><br><a href="https://zenodo.org/records/25259668" target="_blank" rel="noopener">https://zenodo.org/records/25259668</a></li>
+      <li><b>v4.3.3 - What Theory DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25259668" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25259668</a></li>
+      <li><b>v4.3.3 - What Theory OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25259668" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25259668</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25259668<br><b>Version:</b> v4.3.3<br><b>Name:</b> What Theory</div>
+
+    <!-- 7. v4.2.2 -->
+    <h3>7. v4.2.2 — What Story</h3>
+    <ol>
+      <li><b>v4.2.2 - What Story repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.2.2 - What Story release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2</a></li>
+      <li><b>v4.2.2 - What Story Zenodo link</b><br><a href="https://zenodo.org/records/25258154" target="_blank" rel="noopener">https://zenodo.org/records/25258154</a></li>
+      <li><b>v4.2.2 - What Story DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25258154" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25258154</a></li>
+      <li><b>v4.2.2 - What Story OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25258154" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25258154</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25258154<br><b>Version:</b> v4.2.2<br><b>Name:</b> What Story</div>
+
+    <!-- 8. v4.1.1 -->
+    <h3>8. v4.1.1 — JST Tree Bridge</h3>
+    <ol>
+      <li><b>v4.1.1 - JST Tree Bridge Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge Zenodo link</b><br><a href="https://zenodo.org/records/25257034" target="_blank" rel="noopener">https://zenodo.org/records/25257034</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25257034" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25257034</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25257034" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25257034</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25257034<br><b>Version:</b> v4.1.1<br><b>Name:</b> JST Tree Bridge</div>
+
+    <!-- 9. v3.0.0 -->
+    <h3>9. v3.0.0 — JST Tree Sample Test</h3>
+    <ol>
+      <li><b>v3.0.0 - JST Sample test Repo link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test release link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test Zenodo link</b><br><a href="https://zenodo.org/records/25164907" target="_blank" rel="noopener">https://zenodo.org/records/25164907</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test DOI LINK</b><br><a href="https://doi.org/10.5281/zenodo.25164907" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25164907</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test OpenAIRE LINK</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25164907<br><b>Version:</b> v3.0.0<br><b>Name:</b> JST Tree Sample Test<br><b>Test Case:</b> Node 16</div>
+
+    <!-- 10. v2.0.0 -->
+    <h3>10. v2.0.0 — JST Tree Challenge</h3>
+    <ol>
+      <li><b>v2.0.0 - JST Tree Challenge Repo link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge release link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge Zenodo link</b><br><a href="https://zenodo.org/records/25156389" target="_blank" rel="noopener">https://zenodo.org/records/25156389</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge DOI LINK</b><br><a href="https://doi.org/10.5281/zenodo.25156389" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25156389</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge OpenAIRE LINK</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25156389<br><b>Version:</b> v2.0.0<br><b>Name:</b> JST Tree Challenge</div>
+
+    <div class="jst-appendix-footer">
+      JST-17 AB — Tree v9.9.0 — 16 December 2026<br>
+      From Sana'a to the World.<br>
+      Jabri and His Tree Are a World Alone.<br>
+      A + B = U
+    </div>
+
+  </div>
+</div>
+<!-- ================= APPENDIX — END ================= -->
+
+
+<!-- ===== JST button — v3.1.2 — corrected labels ===== -->
+<style>
+  .jst-toggle-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold,#a67c1a);background:#141210;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin:18px 0 10px}
+  .jst-toggle-btn:hover{background:#3a2f1a}
+  .jst-folders-footer{border:1px solid var(--line,#e8ddd0);border-radius:14px;background:var(--soft,#faf3e8);padding:14px;margin:10px 0 16px}
+  .jst-folders-footer .wrap{max-width:900px;margin:auto}
+  .jst-folders-footer .group-title{text-align:center;font-weight:800;margin:14px 0 8px;font-size:14px;color:#141210}
+  .jst-folders-footer .top-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .jst-folders-footer .nav-item{display:inline-block;padding:7px 13px;border-radius:999px;border:1px solid var(--gold,#a67c1a);background:#fff;color:var(--ink,#141210);text-decoration:none;font-weight:700;font-size:13px}
+  .jst-folders-footer .nav-item:hover{background:#141210;color:#fff}
+  .jst-back-btn{display:block;margin:12px auto 0;padding:7px 16px;border-radius:999px;border:1px solid var(--line,#e8ddd0);background:#fff;cursor:pointer;font-weight:700;color:#141210}
+  body.dark .jst-folders-footer{background:#1e1a14}
+  body.dark .jst-folders-footer .group-title{color:#f5ede0}
+  body.dark .jst-folders-footer .nav-item{background:#1e1a14;color:#f5ede0}
+  body.dark .jst-back-btn{background:#1e1a14;color:#f5ede0}
+</style>
+
+<div>
+  <button type="button" class="jst-toggle-btn" id="jstToggleBtn" aria-expanded="false" aria-controls="jst-folders-footer">
+    <span class="txt" data-ar="🌴 JST — ملفات شجرة الجبري" data-en="🌴 JST — Al-Jabri Tree Files">🌴 JST — Al-Jabri Tree Files</span>
+    <span id="jstArrow">▾</span>
+  </button>
+</div>
+
+<div id="jst-folders-footer" class="jst-folders-footer" aria-hidden="true" hidden>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/Page11.html" class="nav-item">🏠 <span class="txt" data-ar="واحة الجبري" data-en="Jabri Oasis">Jabri Oasis</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="📄 النسخة الحالية — V9.9.0" data-en="📄 Current Version — V9.9.0">📄 Current Version — V9.9.0</span></div>
+
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-proof-v7.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="Tree derivation — Arabic">Tree derivation — Arabic</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-proof-v7e.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — إنجليزي" data-en="Tree derivation — English">Tree derivation — English</span></a>
+
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-index.html" class="nav-item">📄 <span class="txt" data-ar="فهرس الشجرة — إنجليزي" data-en="Tree index — E">Tree index — E</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-index-ar.html" class="nav-item">📄 <span class="txt" data-ar="فهرس الشجرة — عربي" data-en="Tree index — A">Tree index — A</span></a>
+
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-challenge.html" class="nav-item">📄 <span class="txt" data-ar="التحدي — عربي" data-en="Challenge — Arabic">Challenge — Arabic</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-challenge-en.html" class="nav-item">📄 <span class="txt" data-ar="التحدي — إنجليزي" data-en="Challenge — English">Challenge — English</span></a>
+
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-theory/what-theory-ar.html" class="nav-item">📄 <span class="txt" data-ar="النظرية — عربي" data-en="Theory — Arabic">Theory — Arabic</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-theory/what-theory-en.html" class="nav-item">📄 <span class="txt" data-ar="النظرية — إنجليزي" data-en="Theory — English">Theory — English</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-story/what-story-ar.html" class="nav-item">📖 <span class="txt" data-ar="القصة — عربي" data-en="Story — Arabic">Story — Arabic</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-story/what-story-en.html" class="nav-item">📖 <span class="txt" data-ar="القصة — إنجليزي" data-en="Story — English">Story — English</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/jst-paper102-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 102 — عربي" data-en="Paper 102 — Arabic">Paper 102 — Arabic</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/jst-paper102-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 102 — إنجليزي" data-en="Paper 102 — English">Paper 102 — English</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-phy-wa.html" class="nav-item">⚛️ <span class="txt" data-ar="الاشتقاق الفيزيائي" data-en="Physical Derivation">Physical Derivation</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/bridge/jst-bridge-wa.md" class="nav-item">🌉 <span class="txt" data-ar="الجسر" data-en="Bridge">Bridge</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="🗂️ أوراق قديمة" data-en="🗂️ Old Papers">🗂️ Old Papers</span></div>
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-challenge.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 980 — عربي" data-en="Paper 980 — Arabic">Paper 980 — Arabic</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-challenge-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 980 — إنجليزي" data-en="Paper 980 — English">Paper 980 — English</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-sample.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 970 — عربي" data-en="Paper 970 — Arabic">Paper 970 — Arabic</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-sample-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 970 — إنجليزي" data-en="Paper 970 — English">Paper 970 — English</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-bridge.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 960 — عربي" data-en="Paper 960 — Arabic">Paper 960 — Arabic</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-bridge-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 960 — إنجليزي" data-en="Paper 960 — English">Paper 960 — English</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-story.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 950 — عربي" data-en="Paper 950 — Arabic">Paper 950 — Arabic</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-story-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 950 — إنجليزي" data-en="Paper 950 — English">Paper 950 — English</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-theory.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 940 — عربي" data-en="Paper 940 — Arabic">Paper 940 — Arabic</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-theory-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 940 — إنجليزي" data-en="Paper 940 — English">Paper 940 — English</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-dna-v4.html" class="nav-item">📄 <span class="txt" data-ar="موسوعة JST-DNA v4.0.0 — عربي" data-en="JST-DNA Encyclopedia v4.0.0 — Arabic">JST-DNA Encyclopedia v4.0.0 — Arabic</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-dna-en-v4.html" class="nav-item">📄 <span class="txt" data-ar="موسوعة JST-DNA v4.0.0 — إنجليزي" data-en="JST-DNA Encyclopedia v4.0.0 — English">JST-DNA Encyclopedia v4.0.0 — English</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-index-ar.html" class="nav-item">📄 <span class="txt" data-ar="الفهرس — عربي" data-en="Index — Arabic">Index — Arabic</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-index-en.html" class="nav-item">📄 <span class="txt" data-ar="الفهرس — إنجليزي" data-en="Index — English">Index — English</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree930/jst-paper930-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 930 — عربي" data-en="Paper 930 — Arabic">Paper 930 — Arabic</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree930/jst-paper930-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 930 — إنجليزي" data-en="Paper 930 — English">Paper 930 — English</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="🖼️ صور الشجرة" data-en="🖼️ Tree Images">🖼️ Tree Images</span></div>
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree1.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 1 — الجذر والطبقات" data-en="Image 1 — Root and Layers">Image 1 — Root and Layers</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree2.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 2 — التفرع" data-en="Image 2 — Branching">Image 2 — Branching</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree3.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 3 — DNA" data-en="Image 3 — DNA">Image 3 — DNA</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree4.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 4 — الدورة EEO" data-en="Image 4 — EEO Cycle">Image 4 — EEO Cycle</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree5.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 5 — الجسر" data-en="Image 5 — Bridge">Image 5 — Bridge</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree6.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 6 — العينة 16" data-en="Image 6 — Sample 16">Image 6 — Sample 16</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree7.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 7 — النموذج الفيزيائي" data-en="Image 7 — Physical Model">Image 7 — Physical Model</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree8.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 8 — الرحلة" data-en="Image 8 — Journey">Image 8 — Journey</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/atlas.png" class="nav-item">🗺️ <span class="txt" data-ar="الأطلس" data-en="Atlas">Atlas</span></a>
+    </nav>
+  </div>
+  <button type="button" class="jst-back-btn" id="jstBackBtn"><span class="txt" data-ar="↑ العودة للفوتر العام" data-en="↑ Back to General Footer">↑ Back to General Footer</span></button>
+</div>
+
+<script>
+(function () {
+  function initJSTFooter() {
+    var btn = document.getElementById('jstToggleBtn');
+    var back = document.getElementById('jstBackBtn');
+    var box = document.getElementById('jst-folders-footer');
+    var arrow = document.getElementById('jstArrow');
+    if (!btn || !box || btn.dataset.initialized === 'true') return;
+    btn.dataset.initialized = 'true';
+    var lang = (document.documentElement.lang || 'en').toLowerCase().indexOf('en') !== -1 ? 'en' : 'ar';
+    document.querySelectorAll('#jstToggleBtn .txt, #jst-folders-footer .txt, #jstBackBtn .txt').forEach(function(el){
+      var t = el.getAttribute('data-' + lang);
+      if(t) el.textContent = t;
+    });
+    function openJST(scroll) {
+      box.hidden = false; box.classList.add('open'); box.setAttribute('aria-hidden','false');
+      btn.setAttribute('aria-expanded','true'); if(arrow) arrow.textContent='▴';
+      if(scroll) box.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    function closeJST(scroll) {
+      box.classList.remove('open'); box.setAttribute('aria-hidden','true'); box.hidden = true;
+      btn.setAttribute('aria-expanded','false'); if(arrow) arrow.textContent='▾';
+      if(scroll) btn.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    btn.addEventListener('click', function(){ if(box.hidden) openJST(true); else closeJST(true); });
+    if(back) back.addEventListener('click', function(){ closeJST(true); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !box.hidden) closeJST(false); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initJSTFooter);
+  else initJSTFooter();
+  window.initJSTFooter = initJSTFooter;
+})();
+</script>
+
+
+<!-- Day/Night theme button -->
+<style>
+  #themeBtn{
+    position:fixed; bottom:18px; left:18px; z-index:9999;
+    width:52px; height:52px; border-radius:50%;
+    border:1px solid #999; background:#fff; color:#222;
+    font-size:22px; cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);
+  }
+  body.dark{ background:#121212 !important; color:#e8e8e8 !important; }
+  body.dark h1, body.dark h2, body.dark h3, body.dark h4{ color:#8ab4ff !important; }
+  body.dark a{ color:#8ab4ff !important; }
+  body.dark header p, body.dark .small, body.dark footer{ color:#bbb !important; }
+  body.dark nav.main,
+  body.dark .card,
+  body.dark .status,
+  body.dark pre,
+  body.dark blockquote,
+  body.dark .corr{ background:#1e1e1e !important; border-color:#333 !important; color:#e8e8e8 !important; }
+  body.dark .card.oasis{ background:#2a2410 !important; border-color:#8a6d00 !important; }
+  body.dark .card.new{ border-color:#2a7a3a !important; }
+  body.dark .part{ background:#1a3a5c !important; color:#fff !important; }
+  body.dark table, body.dark th, body.dark td{ color:#e8e8e8 !important; border-color:#444 !important; }
+  body.dark th{ background:#2a2a2a !important; color:#fff !important; }
+  body.dark tr:nth-child(even) td{ background:#1a1a1a !important; }
+  body.dark pre{ background:#1a1a1a !important; }
+  body.dark blockquote{ background:#1a2a1e !important; }
+  body.dark .corr{ background:#2a2410 !important; }
+  body.dark .badge{ background:#2a7a3a !important; }
+  body.dark .badge.open{ background:#8a1f1f !important; }
+  body.dark #themeBtn{ background:#222 !important; color:#fff !important; border-color:#555 !important; }
+</style>
+
+<button id="themeBtn" title="Day / Night">🌙</button>
+
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  var saved = null;
+  try{ saved = localStorage.getItem('jst-theme'); }catch(e){}
+  if(saved === 'dark'){
+    document.body.classList.add('dark');
+    btn.textContent = '☀️';
+  }
+  btn.onclick = function(){
+    var isDark = document.body.classList.toggle('dark');
+    btn.textContent = isDark ? '☀️' : '🌙';
+    try{ localStorage.setItem('jst-theme', isDark ? 'dark' : 'light'); }catch(e){}
+  };
+})();
+</script>
+
+</body>
+</html>
