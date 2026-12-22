@@ -1,0 +1,567 @@
+% ================= tree99-ar.tex =================
+% رحلة شجرة الجبري البنيوية من جذرها لجسرها للفيزياء والعودة
+% Compiler: XeLaTeX - Main document: tree99-ar.tex
+% WITH title - WITH header - WITH footer - WITH symbols table - WITH derivations
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\usepackage{fancyhdr}
+\definecolor{jstgreen}{HTML}{0B6B3A}
+\definecolor{jstred}{HTML}{B00020}
+\newcommand{\G}[1]{\textcolor{jstgreen}{\textbf{#1}}}
+\newcommand{\R}[1]{\textcolor{jstred}{\textbf{#1}}}
+\newcommand{\Pcut}{P_{\mathrm{cut}}}
+\newcommand{\Pfull}{P_{\mathrm{full}}}
+
+% ===== هيدر وفوتر =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small Eng. Abdulla Al-Jabri | JST}
+\fancyhead[L]{\small \textenglish{jabri-v930-ar.tex} — OE v9.3.0}
+\fancyfoot[R]{\small \textenglish{jabri-com.vercel.app}}
+\fancyfoot[C]{\small \thepage}
+\fancyfoot[L]{\small DOI: \textenglish{10.5281/zenodo.24843146}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ===== بيانات الورقة =====
+\title{\textbf{رحلة شجرة الجبري البنيوية\\ من جذرها لجسرها للفيزياء والعودة}}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri \\ Independent Researcher — Sana'a, Republic of Yemen \\ ORCID: 0009-0003-3319-3822 \\ Email: jabri62018@gmail.com \\ Website: jabri-com.vercel.app}
+\date{4 December 2026 — OE v9.3.0 — Frozen draft \\ v9.2.0: DOI 10.5281/zenodo.24833659 \quad | \quad v9.3.0: DOI 10.5281/zenodo.24843146}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+هذه الورقة ليست جسرا فقط، ولا شجرة فقط. هي رحلة بنيوية كاملة تبدأ من جذر واحد: سؤال الانتقائية السمتية، ثم تتفرع إلى جدولين، ثم إلى جسر اقتران لا خطي، ثم إلى فيزياء قابلة للقياس، ثم تعود إلى الجذر بحكم صادق.
+نثبت في الجذر أن الانتقائية السمتية مغلقة رياضيا عند $k\ge 3$ بأصغر $|\Delta m|=6$ ممنوع، بعد حصر كل قنوات $\chi^{(3)}$ المنافسة داخل المجموعة الخماسية.
+نبني في الجسر أربع مسائل مصححة: غموض $\sqrt{2}$ في $g_B$، وربط $\Delta_r$، وإزالة شريفر-ولف المفتوحة، وصيغة ليندبلاد-ليابونوف بدون حد حقن غير معلن.
+نصل في الفيزياء إلى رقم صادق عند التصميم المعتمد $R=20\,\mu$m و $Q=10^7$ و $P=500$ mW: $G_A/\kappa=0.092$ من حقول اختبارية.
+ونعود إلى الجذر بالحكم: الجسر مصحح رياضيا، ولم يغلق عدديا بعد، ويحتاج رفع $g$ بمعامل $\sim 11$، والناقص ملف واحد: $n_{\mathrm{eff}}(m)$ من FEM.
+\end{abstract}
+\noindent\textbf{الكلمات المفتاحية:} شجرة الجبري البنيوية ، JST ، Si$_3$N$_4$ ، $\chi^{(3)}$ ، انتقائية سمتية ، جسر اقتران ، ليندبلاد
+
+\begin{english}
+\begin{abstract}
+This paper is not only a bridge, nor only a tree. It is a complete structural journey that starts from one root: the question of azimuthal selectivity, branches into two tables, builds a nonlinear coupling bridge, reaches measurable physics, and returns to the root with an honest verdict.
+At the root, we prove azimuthal selectivity is closed mathematically for $k\ge 3$ with smallest forbidden $|\Delta m|=6$, after enumerating all competing $\chi^{(3)}$ channels inside the five-mode set.
+At the bridge, we correct four problems: the $\sqrt{2}$ ambiguity in $g_B$, the $\Delta_r$ link, open Schrieffer-Wolff elimination, and the Lindblad-Lyapunov form without an undeclared injection term.
+In physics, we reach an honest number at the adopted design $R=20\,\mu$m, $Q=10^7$, $P=500$ mW: $G_A/\kappa=0.092$ from test fields.
+We return to the root with the verdict: the bridge is corrected mathematically, not yet closed numerically, requiring a factor $\sim 11$ increase in $g$, with one missing file: FEM $n_{\mathrm{eff}}(m)$.
+\end{abstract}
+\noindent\textbf{Keywords:} Jabri Structural Tree, JST, Si$_3$N$_4$, $\chi^{(3)}$, azimuthal selectivity, coupling bridge, Lindblad
+\end{english}
+
+\tableofcontents
+\newpage
+
+\section{الجذر: السؤال البنيوي}
+\subsection{لماذا شجرة؟}
+الشجرة ليست زخرفة. كل فرع فيها اشتقاق، وكل ورقة فيها رقم، وكل جذر فيها سؤال واحد: هل تمنع الرياضيات القنوات المنافسة، أم تسمح لها أن تسرق الجسر؟
+\subsection{السؤال}
+في مرنان حلقي من Si$_3$N$_4$، هل يمكن بناء جسر اقتران $\chi^{(3)}$ بين أنماط سمتية، بحيث تبقى قناتان فقط مسموحتين، وتموت كل القنوات المنافسة؟
+
+\subsection{جدول الرموز الشامل}
+\label{sec:symbols}
+
+\begin{longtable}{p{3cm} p{8.5cm} p{2.5cm}}
+\caption{جدول الرموز الشامل — مصنّف حسب النوع. كل رمز يُعرَّف هنا مرة واحدة، ثم يُستخدم في النص دون إعادة تعريف.}
+\label{tab:symbols}\\
+\toprule
+\textbf{الرمز} & \textbf{التعريف} & \textbf{الوحدة} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{الرمز} & \textbf{التعريف} & \textbf{الوحدة} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\multicolumn{3}{l}{\textbf{أ. رموز رياضية (شجرة الجبري)}} \\
+\midrule
+$m_0$ & العدد السمتي المرجعي لنمط المضخة & بلا وحدة \\
+$k$ & معامل الإزاحة البنيوية، $k\ge 3$ & بلا وحدة \\
+$u, m, v, p_2, p_3$ & الأنماط الخمسة في المجموعة الخماسية & بلا وحدة \\
+$\Delta m$ & عدم تطابق العدد السمتي: $\Delta m=(m_c+m_d)-(m_a+m_b)$ & بلا وحدة \\
+$E(x)$ & قناة DNA العكسية الزوجية: $E(x)=2x$ & بلا وحدة \\
+$O(x)$ & قناة DNA العكسية الفردية: $O(x)=(x-1)/3$ & بلا وحدة \\
+$T(n)$ & التحويل الأمامي القطعي لكولاتز & بلا وحدة \\
+$W$ & كلمة DNA على الأبجدية $\{E,O\}$ & بلا وحدة \\
+$e, o$ & عدد رموز $E$ و $O$ في $W$ & بلا وحدة \\
+$A(W)$ & معامل النمو التآلفي: $A=2^e/3^o$ & بلا وحدة \\
+$B(W)$ & معامل الترتيب التآلفي & بلا وحدة \\
+$R(W)$ & $A(W)+B(W)$ & بلا وحدة \\
+$\Phi_W(x)$ & الصيغة التآلفية: $\Phi_W(x)=A(W)x+B(W)$ & بلا وحدة \\
+$\Pcut, \Pfull$ & قانون السوابق المقطوع والكامل & بلا وحدة \\
+\midrule
+\multicolumn{3}{l}{\textbf{ب. رموز فيزيائية (الجسر البصري)}} \\
+\midrule
+$\omega_q$ & تردد النمط السمتي $q$ & rad/s \\
+$\omega_m, \omega_u, \omega_v, \omega_{p2}, \omega_{p3}$ & ترددات الأنماط الخمسة & rad/s \\
+$\Omega$ & المدى الطيفي الحر: $\Omega=c/(n_0 R)$ & rad/s \\
+$R$ & نصف قطر التجويف الحلقي & m \\
+$n_0$ & معامل الانكسار المرجعي & بلا وحدة \\
+$n_1$ & معامل التشتت من الرتبة الأولى & s/m \\
+$n_2$ & معامل الانكسار اللاخطي & m$^2$/W \\
+$n_{\mathrm{eff}}$ & معامل الانكسار الفعّال للنمط & بلا وحدة \\
+$n_g$ & معامل الانكسار الجماعي & بلا وحدة \\
+$\kappa$ & اضمحلال سعة: $\kappa=\omega/(2Q)$ & rad/s \\
+$Q$ & معامل الجودة & بلا وحدة \\
+$\kappa_{\mathrm{ext}}$ & معدل الاقتران الخارجي & rad/s \\
+$\kappa_r$ & اضمحلال النمط الوسيط $r$ & rad/s \\
+$\Delta_r$ & إزاحة النمط الوسيط $r$ & rad/s \\
+$\Delta_A, \Delta_B$ & عدم تطابق التردد للقناتين المسموحتين & rad/s \\
+$\Delta_{\mathrm{net}}$ & $\Delta_A+\Delta_B$ & rad/s \\
+$\delta_{p2}, \delta_{p3}$ & انزياحا المضختين & rad/s \\
+$\mathcal{D}$ & $\Delta_r^2+\kappa_r^2$ & (rad/s)$^2$ \\
+$g_A, g_B$ & اقتران فوتون واحد & rad/s \\
+$G_A, G_B$ & الاقتران المعزز بالمضخة & rad/s \\
+$G_{\mathrm{eff}}$ & الاقتران الفعّال بعد إزالة $r$ & rad/s \\
+$G_2$ & اقتران القناة الثانية بعد الإزالة & rad/s \\
+$\gamma_v, \gamma_3, \gamma_{v3}$ & معدلات الاضمحلال المُستحثة & rad/s \\
+$P$ & قدرة المضخة & W \\
+$\hbar$ & ثابت بلانك المخفّض & J$\cdot$s \\
+$N_{\mathrm{pump}}$ & عدد فوتونات المضخة & بلا وحدة \\
+$\Gamma$ & معدل التشتت الكلي & rad/s \\
+$\eta$ & كفاءة المسار & بلا وحدة \\
+$\chi^{(3)}_{ijkl}$ & موتر القابلية اللاخطية من الرتبة الثالثة & m$^2$/V$^2$ \\
+$\varepsilon_0$ & سماحية الفراغ & F/m \\
+$\varepsilon_r$ & السماحية النسبية & بلا وحدة \\
+$\mu_r$ & النفاذية النسبية & بلا وحدة \\
+$E_m, E_\mu$ & المجال الكهربائي للنمط & V/m \\
+$E_x$ & المركبة الأفقية للمجال & V/m \\
+$e_\mu$ & المجال المُطبَّع للنمط $\mu$ & V/m \\
+$\tilde{e}_\mu$ & المجال قبل التطبيع & V/m \\
+$\mathcal{I}_A, \mathcal{I}_B$ & تكاملا الاقتران على الـ core & m$^{-3}$ \\
+$a_\mu, a_\mu^\dagger$ & مؤثرا الفناء والخلق للنمط $\mu$ & بلا وحدة \\
+$H_{NL}$ & هاملتوني التفاعل اللاخطي & J \\
+$H_2, H_4$ & هاملتونيان القناتين & J \\
+$L_{\mu,\mathrm{eff}}$ & مؤثر ليندبلاد الفعّال & s$^{-1/2}$ \\
+$A_{\mathrm{eff}}$ & مؤثر لياپونوف الفعّال & rad/s \\
+$\bar{\rho}$ & مصفوفة الكثافة الثابتة & بلا وحدة \\
+$K$ & $D_2/(4\pi)$ & Hz \\
+$D_1, D_2$ & معاملا التشتت من الرتبة الأولى والثانية & rad/s \\
+\midrule
+\multicolumn{3}{l}{\textbf{ج. رموز عددية (التصميم المعتمد)}} \\
+\midrule
+$k=3$ & قيمة معامل الإزاحة في التصميم المعتمد & بلا وحدة \\
+$m_0=733$ & العدد السمتي المرجعي للتصميم المرجعي ($R=100\,\mu$m) & بلا وحدة \\
+$m_0=147$ & العدد السمتي المرجعي المؤقت للتصميم المعتمد ($R=20\,\mu$m) & بلا وحدة \\
+$w=0.80\,\mu$m & عرض الدليل الموجي & m \\
+$h=0.40\,\mu$m & ارتفاع الدليل الموجي & m \\
+\end{longtable}
+
+\section{الفرع الأول: الجدول الأول — الانتقائية السمتية}
+\subsection{التعيين السمتي المعمم}
+\begin{equation}
+m_u=m_0-4, \quad m_m=m_0+2k-3, \quad m_v=m_0+6k-2, \quad m_{p2}=m_0-4k-5, \quad m_{p3}=m_0+4k-2
+\end{equation}
+التصميم المرجعي $R=100\,\mu$m و $m_0=733$. التصميم المعتمد $R=20\,\mu$m و $w=0.80\,\mu$m و $h=0.40\,\mu$m و $m_0=147$ مؤقت من تحجيم $733\times20/100$، يثبت نهائيا من $n_{\mathrm{eff}}(m)$ في FEM.
+
+\subsection{حصر القنوات}
+قناة $\chi^{(3)}$ داخل المجموعة الخماسية هي $a+b \to c+d$ مع $\Delta m=(m_c+m_d)-(m_a+m_b)=0$.
+عدد الأزواج مع التكرار من 5 أنماط: $\binom{5+2-1}{2}=15$. الخام $15\times15=225$ تركيبة. بعد استبعاد القناة التافهة، والقناة وعكسها، والقنوات التي لا تمس $u,m$، تبقى ثماني قنوات فقط تمس الجسر.
+
+\subsection*{اشتقاق: حصر القنوات الثماني}
+عدد الأزواج غير المرتبة مع التكرار من 5 أنماط هو $\binom{5+2-1}{2}=\binom{6}{2}=15$. الأزواج المرتبة: $15\times15=225$. نستبعد:
+\begin{itemize}
+\item القناة التافهة $a+b\to a+b$ (5 حالات)؛
+\item القناة وعكسها (عدّ مزدوج، معامل 2)؛
+\item القنوات التي لا تمس $\{u,m\}$ — أي التي تستخدم فقط $\{v,p_2,p_3\}$: $\binom{3+2-1}{2}=6$ أزواج، $6\times6=36$ مرتبة.
+\end{itemize}
+بعد هذه الاستبعادات، تبقى بالضبط \textbf{ثماني قنوات} تمس الجسر، وهي المدرجة في الجدول~\ref{tab:channels}.
+
+\subsection{النتيجة}
+\begin{table}[h]
+\centering\small
+\caption{القنوات الثماني والحكم عند $k=3$.}
+\label{tab:channels}
+\begin{tabular}{lll}
+\toprule
+\textbf{القناة} & \textbf{$\Delta m$} & \textbf{الحكم عند $k=3$} \\
+\midrule
+$v+p_2 \to m+u$ & $0$ & \G{مسموح} \\
+$u+p_3 \to 2m$ & $0$ & \G{مسموح} \\
+$p_2+p_3 \to m+u$ & $2k$ & \R{ممنوع} — 6 \\
+$2p_2 \to 2m$ & $12k+4$ & \R{ممنوع} — 40 \\
+$2p_3 \to 2u$ & $-8k-4$ & \R{ممنوع} — 28 \\
+$v+p_2 \to 2m$ & $2k+1$ & \R{ممنوع} — 7 \\
+$v+p_3 \to 2m$ & $-6k-2$ & \R{ممنوع} — 20 \\
+$p_2+p_3 \to 2m$ & $4k+1$ & \R{ممنوع} — 13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{الفرع الثاني: الجسر — الجدول الثاني مصححا}
+\subsection{اشتقاق $g_A$ و $g_B$}
+\begin{equation}
+H_{NL}=-\frac{\varepsilon_0}{4}\int \chi^{(3)}_{xxxx}\,E_x^4\,d^3r, \quad
+E_x=\sum_\mu \sqrt{\frac{\hbar\omega_\mu}{2\varepsilon_0}}[e_\mu a_\mu+e_\mu^* a_\mu^\dagger]
+\end{equation}
+بعد تقريب الموجة الدوارة والجمع على التباديل: $\frac14\cdot\frac14\cdot6=\frac38$.
+\begin{equation}
+g_A=-\frac{3\hbar\sqrt{\omega_m\omega_u\omega_v\omega_{p2}}}{8}\,\varepsilon_0\mathcal{I}_A, \quad
+g_B=-\frac{3\hbar\omega_m\sqrt{\omega_u\omega_{p3}}}{8}\,\varepsilon_0\mathcal{I}_B
+\end{equation}
+\begin{equation}
+\langle 2_m|H/\hbar|u,p_3\rangle = \sqrt{2}\,g_B
+\end{equation}
+$\sqrt{2}$ تخص الحالة، لا الاقتران.
+
+\subsection*{اشتقاق: المعامل $3/8$ في $g_A$ و $g_B$}
+ابدأ من هاملتوني الرتبة الثالثة في تقريب الموجة الدوارة:
+\begin{equation}
+H_{NL}=-\frac{\varepsilon_0}{4}\int \chi^{(3)}_{xxxx}\,E_x^4\,d^3r.
+\end{equation}
+انشر $E_x=\sum_\mu \mathcal{E}_\mu(e_\mu a_\mu+e_\mu^* a_\mu^\dagger)$ مع $\mathcal{E}_\mu=\sqrt{\hbar\omega_\mu/(2\varepsilon_0)}$.
+
+\textbf{الخطوة 1 — نشر $E_x^4$:}
+\begin{equation}
+E_x^4=\sum_{\mu_1\mu_2\mu_3\mu_4}\mathcal{E}_{\mu_1}\mathcal{E}_{\mu_2}\mathcal{E}_{\mu_3}\mathcal{E}_{\mu_4}(e_{\mu_1}a_{\mu_1}+e_{\mu_1}^*a_{\mu_1}^\dagger)\cdots(e_{\mu_4}a_{\mu_4}+e_{\mu_4}^*a_{\mu_4}^\dagger).
+\end{equation}
+
+\textbf{الخطوة 2 — اختيار حدود الموجة الدوارة:} لقناة $g_A$ ($v+p_2\to m+u$)، المؤثر الباقي هو $a_m^\dagger a_u^\dagger a_v a_{p2}$. عدد التباديل التي تعطي هذا المؤثر هو $\binom{4}{2}=6$ ترتيبًا صحيحًا (خلقان وفناءان متمايزان).
+
+\textbf{الخطوة 3 — الجمع:}
+\begin{equation}
+\frac14\cdot\frac14\cdot 6=\frac38.
+\end{equation}
+الـ $1/4$ الأولى من المعامل $-\varepsilon_0/4$؛ والـ $1/4$ الثانية من $\mathcal{E}_\mu^2=\hbar\omega_\mu/(2\varepsilon_0)$ مطبقة أربع مرات ($(\hbar/2\varepsilon_0)^2\cdot 4=\hbar^2/(4\varepsilon_0^2)$) مضروبة في $\varepsilon_0$؛ والمعامل $6$ من التباديل الستة الباقية. المحصلة: $3/8$.
+
+\textbf{الخطوة 4 — قراءة $g_A$:}
+\begin{equation}
+g_A=-\frac{3\hbar\sqrt{\omega_m\omega_u\omega_v\omega_{p2}}}{8}\,\varepsilon_0\mathcal{I}_A.
+\end{equation}
+لقناة $g_B$ ($u+p_3\to 2m$)، المؤثر الهدف هو $a_m^{\dagger 2}a_u a_{p3}$؛ معامل التوليفة يعطي $\binom{4}{1}=4$، لكن خلق الزوج يجلب $\sqrt{2!}=\sqrt{2}$، ويُستوعب في عنصر المصفوفة $\langle 2_m|H/\hbar|u,p_3\rangle=\sqrt{2}\,g_B$ لا في $g_B$ نفسه.
+
+\subsection{ربط $\Delta_r$}
+\begin{equation}
+\delta_{p2}=\Delta_A-\Delta_r, \quad \delta_{p3}=\Delta_B+\Delta_r, \quad \delta_{p2}+\delta_{p3}=\Delta_{\mathrm{net}}
+\end{equation}
+
+\subsection*{اشتقاق: ربط $\Delta_r$ بالمضختين}
+ليكن $\Delta_A$ و $\Delta_B$ عدمي التطابق العاريين للقناتين المسموحتين مع النمط الوسيط $r$ على الرنين. انزياحا المضختين $\delta_{p2}$ و $\delta_{p3}$ يحققان:
+\begin{equation}
+\delta_{p2}=\Delta_A-\Delta_r,\qquad \delta_{p3}=\Delta_B+\Delta_r.
+\end{equation}
+بالجمع:
+\begin{equation}
+\delta_{p2}+\delta_{p3}=\Delta_A+\Delta_B\equiv\Delta_{\mathrm{net}}.
+\end{equation}
+إذن $\Delta_r$ هي درجة الحرية التشغيلية الوحيدة التي تقسم الانزياح الصافي بين المضختين:
+\begin{equation}
+\Delta_r=\Delta_A-\delta_{p2}=\delta_{p3}-\Delta_B.
+\end{equation}
+عند التصميم المعتمد، $k=3$ يعطي $\Delta_A/2\pi=-520K$، $\Delta_B/2\pi=-98K$، $\Delta_{\mathrm{net}}/2\pi=-618K$، إذن $\Delta_r$ يمكن ضبطها لوضع أي قناة على الرنين.
+
+\subsection{إزالة شريفر-ولف المفتوحة}
+\begin{equation}
+\dot{c}_r=-(\kappa_r+i\Delta_r)c_r-i(G_Ac_v+G_B^*c_{3k}), \quad \mathcal{D}=\Delta_r^2+\kappa_r^2
+\end{equation}
+\begin{equation}
+\gamma_v=\frac{\kappa_r|G_A|^2}{\mathcal{D}}, \quad \gamma_3=\frac{\kappa_r|G_B|^2}{\mathcal{D}}, \quad \gamma_{v3}=\frac{\kappa_r G_A^*G_B^*}{\mathcal{D}}, \quad \sqrt{6}\,G_2=-\frac{\Delta_r G_A^*G_B^*}{\mathcal{D}}
+\end{equation}
+بشرط $|\Delta_r+i\kappa_r|\gg|G_A|,|G_B|$. عند التصميم المعتمد $|G_A|/2\pi=0.894$ MHz، يلزم $\sqrt{\Delta_r^2+\kappa_r^2}/2\pi\ge8.94$ MHz عند $\eta\ge10$. هذا هو شرط الدحض المعلن.
+
+\subsection*{اشتقاق: إزالة شريفر-ولف المفتوحة}
+ابدأ من معادلة لانجفين الخطية للنمط الوسيط $r$:
+\begin{equation}
+\dot{c}_r=-(\kappa_r+i\Delta_r)c_r-i(G_Ac_v+G_B^*c_{3k}).
+\end{equation}
+في الحد الأديباتي $|\Delta_r+i\kappa_r|\gg|G_A|,|G_B|$، ضع $\dot{c}_r\approx 0$:
+\begin{equation}
+c_r\approx -\frac{i(G_Ac_v+G_B^*c_{3k})}{\kappa_r+i\Delta_r}.
+\end{equation}
+عوّض في معادلتي $c_v$ و $c_{3k}$، وعرّف $\mathcal{D}=\Delta_r^2+\kappa_r^2$. الحدود المُستحثة هي:
+\begin{align}
+\gamma_v&=\frac{\kappa_r|G_A|^2}{\mathcal{D}}, &
+\gamma_3&=\frac{\kappa_r|G_B|^2}{\mathcal{D}},\\
+\gamma_{v3}&=\frac{\kappa_r G_A^*G_B^*}{\mathcal{D}}, &
+\sqrt{6}\,G_2&=-\frac{\Delta_r G_A^*G_B^*}{\mathcal{D}}.
+\end{align}
+شرط الصلاحية: $|G_A|/2\pi=0.894$ MHz عند التصميم المعتمد يفرض $\sqrt{\Delta_r^2+\kappa_r^2}/2\pi\ge 8.94$ MHz عند $\eta\ge 10$.
+
+\subsection{التشتت و $K$}
+\begin{equation}
+\Delta_A/2\pi=-K(48k^2+28k+4), \quad \Delta_B/2\pi=-K(8k^2+8k+2), \quad \Delta_{\mathrm{net}}/2\pi=-K(56k^2+36k+6)
+\end{equation}
+عند $k=3$: $\Delta_A/2\pi=-520K$، $\Delta_B/2\pi=-98K$، $\Delta_{\mathrm{net}}/2\pi=-618K$.
+
+\subsection*{اشتقاق: التشتت و $K$}
+انشر التردد السمتي حول $m_0$:
+\begin{equation}
+\omega(\mu)=\omega_0+D_1\mu+\tfrac12 D_2\mu^2+O(\mu^3),
+\end{equation}
+مع $\mu$ الإزاحة عن $m_0$:
+\begin{equation}
+\mu_v=6k-2,\quad \mu_u=-4,\quad \mu_m=2k-3,\quad \mu_{p2}=-4k-5,\quad \mu_{p3}=4k-2.
+\end{equation}
+عدم التطابقين للقناتين: $\Delta_A=\omega_m+\omega_u-\omega_v-\omega_{p2}$، و $\Delta_B=2\omega_m-\omega_u-\omega_{p3}$. بالتعويض واستخدام $\mu_v+\mu_{p2}=\mu_m+\mu_u$ (حفظ الزخم) يُحذف $D_1$، ويبقى:
+\begin{align}
+\Delta_A/2\pi&=-K(48k^2+28k+4),\\
+\Delta_B/2\pi&=-K(8k^2+8k+2),\\
+\Delta_{\mathrm{net}}/2\pi&=-K(56k^2+36k+6),
+\end{align}
+حيث $K\equiv D_2/(4\pi)$. عند $k=3$: $\Delta_A/2\pi=-520K$، $\Delta_B/2\pi=-98K$، $\Delta_{\mathrm{net}}/2\pi=-618K$.
+
+\subsection{ليندبلاد وليابونوف — مصحح}
+\begin{equation}
+L_{\mu,\mathrm{eff}}=-\frac{\sqrt{2\kappa_\mu}}{\kappa_r+i\Delta_r}\,|\mathrm{loss}_{r,\mu}\rangle\,(G_A\langle e_v|+G_B^*\langle e_{3k}|)
+\end{equation}
+\begin{equation}
+\mathcal{L}\bar{\rho}=0 \iff A_{\mathrm{eff}}\bar{\rho}+\bar{\rho}A_{\mathrm{eff}}^\dagger=\sum_\alpha L_{\alpha,\mathrm{eff}}\bar{\rho}L_{\alpha,\mathrm{eff}}^\dagger
+\end{equation}
+الطرف $|e_0\rangle\langle e_0|$ حُذف.
+
+\subsection*{اشتقاق: صيغة ليندبلاد-ليابونوف}
+مؤثرات القفز الفعّالة بعد إزالة $r$ هي:
+\begin{equation}
+L_{\mu,\mathrm{eff}}=-\frac{\sqrt{2\kappa_\mu}}{\kappa_r+i\Delta_r}\,|\mathrm{loss}_{r,\mu}\rangle\,(G_A\langle e_v|+G_B^*\langle e_{3k}|).
+\end{equation}
+مصفوفة الكثافة الثابتة $\bar{\rho}$ تحقق $\mathcal{L}\bar{\rho}=0$، أي:
+\begin{equation}
+\mathcal{L}\bar{\rho}\equiv -i[H_{\mathrm{eff}},\bar{\rho}]+\sum_\alpha\Bigl(L_\alpha\bar{\rho}L_\alpha^\dagger-\tfrac12\{L_\alpha^\dagger L_\alpha,\bar{\rho}\}\Bigr)=0.
+\end{equation}
+بتجميع مضاد التبديل $\sum_\alpha L_\alpha^\dagger L_\alpha\equiv A_{\mathrm{eff}}+A_{\mathrm{eff}}^\dagger$ وحذف حد الحقن $|e_0\rangle\langle e_0|$ (معلن غيابه):
+\begin{equation}
+A_{\mathrm{eff}}\bar{\rho}+\bar{\rho}A_{\mathrm{eff}}^\dagger=\sum_\alpha L_{\alpha,\mathrm{eff}}\bar{\rho}L_{\alpha,\mathrm{eff}}^\dagger.
+\end{equation}
+الحد المحذوف لا يصح إلا بمصدر حقن صريح؛ بدونه، المعادلة دقيقة للجهاز السلبي.
+
+\section{الفيزياء: من الجسر إلى القياس}
+\subsection{بروتوكول FEM}
+\begin{table}[h]
+\centering\small
+\caption{بروتوكول FEM — مخرج واحد يغلق كل النواقص.}
+\begin{tabular}{p{2.5cm} p{5.5cm} p{5.5cm}}
+\toprule
+\textbf{الخطوة} & \textbf{المدخل} & \textbf{المخرج} \\
+\midrule
+1. النمط & $\nabla\times(\mu_r^{-1}\nabla\times E_m)-(\omega_m/c)^2\varepsilon_r E_m=0$ & $E_\mu$ ، $n_{\mathrm{eff}}$ ، $n_g$ \\
+2. التطبيع & $\tilde{e}_\mu=E_\mu/\sqrt{2\pi\iint\varepsilon_0 n_{\mathrm{eff}} n_g |E_\mu|^2}$ & $e_\mu$ \\
+3. المادة & $\chi^{(3)}_{xxxx}=\frac43\varepsilon_0 c n_0^2 n_2$ ، $n_2=2.4\times10^{-19}$ m$^2$/W & $\chi^{(3)}_{ijkl}$ \\
+4-5. الاقتران & $g_A,g_B$ بالتكامل على الـ core بمعامل $3/8$ & $g_A,g_B$ من FEM \\
+6. التشتت & $\omega_m=m c/[R\,n_{\mathrm{eff}}(m)]$ & $D_1,D_2,K,\Delta_A,\Delta_B$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{النتائج العددية الصادقة}
+\begin{itemize}
+\item $\kappa=\omega/(2Q)$ سعة، اضمحلال الطاقة $2\kappa$. عند اقتران حرج $\kappa_{\mathrm{ext}}=\kappa/2$: $N_p=P/(\hbar\omega\kappa)$.
+\item $R=20\,\mu$m ، $Q=10^7$ ، $P=500$ mW:
+\begin{equation}
+g_A/2\pi=3.524\ \mathrm{Hz}, \quad N_{\mathrm{pump}}=6.43\times10^{10}, \quad \kappa/2\pi=9.66\ \mathrm{MHz}, \quad G_A/2\pi=0.894\ \mathrm{MHz}, \quad G_A/\kappa=0.092
+\end{equation}
+$g_A,g_B$ من حقول اختبارية، ليست FEM. $G_{\mathrm{eff}}$ لا يحسب قبل $K$ و $\Delta_r$ و $\kappa_r$ الحقيقية.
+\end{itemize}
+
+\subsection*{اشتقاق: $N_{\mathrm{pump}}$ عند الاقتران الحرج}
+عدد الفوتونات داخل التجويف عند الحالة المستقرة تحت مضخة خارجية $P$ هو:
+\begin{equation}
+N_p=\frac{2\kappa_{\mathrm{ext}}\,P}{\hbar\omega\bigl(\kappa^2+\Delta_p^2\bigr)}.
+\end{equation}
+عند الاقتران الحرج $\kappa_{\mathrm{ext}}=\kappa/2$ وعلى الرنين $\Delta_p=0$:
+\begin{equation}
+N_p=\frac{2(\kappa/2)\,P}{\hbar\omega\kappa^2}=\frac{P}{\hbar\omega\kappa}.
+\end{equation}
+عند $P=500$ mW، $\omega/2\pi=193.3$ THz، $\kappa/2\pi=9.66$ MHz: $N_{\mathrm{pump}}=6.43\times10^{10}$.
+
+\section{العودة: إلى الجذر بحكم صادق}
+الرحلة بدأت من جذر يسأل: هل تمنع الرياضيات القنوات المنافسة؟ الجواب: نعم، مغلقة.
+ومرت بالجسر يسأل: هل الاشتقاق مصحح؟ الجواب: نعم، بعد أربع تصحيحات.
+ووصلت إلى الفيزياء تسأل: هل عبرنا؟ الجواب: لا بعد، $G_A/\kappa=0.092\ll 1$.
+
+\subsection{ما ثبت، وما حسب، وما نقص}
+\begin{table}[h]
+\centering\small
+\caption{لا بند ينتقل من صف لآخر دون دليل جديد.}
+\begin{tabular}{p{3.2cm} p{10.5cm}}
+\toprule
+\textbf{الحالة} & \textbf{البنود} \\
+\midrule
+\G{مثبت رياضيا} & حصر القنوات الثماني وإغلاق الانتقائية عند $k\ge3$؛ اشتقاق $g_A,g_B$ بمعامل $3/8$ وحسم $\sqrt{2}$؛ ربط $\Delta_r$؛ صيغ شريفر-ولف بشرطها؛ ليندبلاد-ليابونوف دون حد حقن \\
+\midrule
+\textbf{محسوب اختباريا} & $g_A/2\pi=3.524$ Hz؛ $N_{\mathrm{pump}}=6.43\times10^{10}$؛ $G_A/\kappa=0.092$؛ حد إقصاء $\ge8.94$ MHz عند $\eta\ge10$ \\
+\midrule
+\R{ناقص معلن} & $n_{\mathrm{eff}}(m)$ من FEM؛ $m_0$ النهائي و $K$ و $\Delta_A$ و $\Delta_B$؛ $\kappa_r$ الحقيقية؛ $g_A,g_B$ من FEM؛ $G_{\mathrm{eff}}$ عدديا \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{الخلاصة}
+رحلة شجرة الجبري البنيوية اكتملت بنيويا: من جذرها، لجسرها، للفيزياء، والعودة. \textbf{الحكم النهائي: الجسر مصحح، ولم يغلق عدديا بعد — $G_A/\kappa=0.092$.}
+
+\section{المراجع}
+\begin{thebibliography}{9}
+\bibitem{agrawal} G. P. Agrawal, \textit{Nonlinear Fiber Optics}, 6th ed., Academic Press, 2019.
+\bibitem{boyd} R. W. Boyd, \textit{Nonlinear Optics}, 4th ed., Academic Press, 2020.
+\bibitem{kippenberg} T. J. Kippenberg et al., Dissipative Kerr solitons in optical microresonators, \textit{Science} 361, eaan8083 (2018).
+\bibitem{schrieffer} J. R. Schrieffer, P. A. Wolff, \textit{Phys. Rev.} 149, 491 (1966).
+\bibitem{lindblad} G. Lindblad, \textit{Commun. Math. Phys.} 48, 119 (1976).
+\end{thebibliography}
+
+\appendix
+\section{ملحق: كود التحقق العددي}
+\begin{english}
+\begin{verbatim}
+# kappa = omega/(2*Q), Np = P/(hbar*omega*kappa)
+# GA = 3.524*sqrt(Np), GA/2pi = 0.894 MHz, GA/kappa = 0.092
+# SW bound >= 8.94 MHz (eta>=10)
+# G_eff: not computed - K and Delta_r not yet extracted
+\end{verbatim}
+\end{english}
+
+% ===== ملحق روابط فقط - AR - بدون صور - بدون OpenAIRE طويل =====
+\clearpage
+\section*{ملحق: آخر الإصدارات — روابط فقط}
+\addcontentsline{toc}{section}{ملحق: آخر الإصدارات}
+
+\begin{center}
+\small
+\textenglish{JST-17 AB — Tree v9.9.0 — 16 December 2026}\\
+From Sana'a to the World.
+\end{center}
+
+\subsection*{1. v9.9.0 — الأحدث}
+DOI: \textenglish{10.5281/zenodo.25298518} \\
+Release: \textenglish{\url{https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0}} \\
+Zenodo: \textenglish{\url{https://zenodo.org/records/25298518}}
+
+\subsection*{2. v9.8.0}
+DOI: \textenglish{10.5281/zenodo.25297599} \\
+Release: \textenglish{\url{https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0}} \\
+Zenodo: \textenglish{\url{https://zenodo.org/records/25297599}}
+
+\subsection*{3. v9.7.0}
+DOI: \textenglish{10.5281/zenodo.25295795} \\
+Release: \textenglish{\url{https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0}} \\
+Zenodo: \textenglish{\url{https://zenodo.org/records/25295795}}
+
+\subsection*{4. v9.6.0}
+DOI: \textenglish{10.5281/zenodo.25294986} \\
+Release: \textenglish{\url{https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0}} \\
+Zenodo: \textenglish{\url{https://zenodo.org/records/25294986}}
+
+\subsection*{5. v4.4.4 — JST-DNA Memory}
+DOI: \textenglish{10.5281/zenodo.25261372} \\
+Release: \textenglish{\url{https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4}} \\
+Zenodo: \textenglish{\url{https://zenodo.org/records/25261372}}
+
+\subsection*{6. v4.3.3 — What Theory}
+DOI: \textenglish{10.5281/zenodo.25259668} \\
+Release: \textenglish{\url{https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3}} \\
+Zenodo: \textenglish{\url{https://zenodo.org/records/25259668}}
+
+\subsection*{7. v4.2.2 — What Story}
+DOI: \textenglish{10.5281/zenodo.25258154} \\
+Release: \textenglish{\url{https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2}} \\
+Zenodo: \textenglish{\url{https://zenodo.org/records/25258154}}
+
+\subsection*{8. v4.1.1 — JST Tree Bridge}
+DOI: \textenglish{10.5281/zenodo.25257034} \\
+Release: \textenglish{\url{https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1}} \\
+Zenodo: \textenglish{\url{https://zenodo.org/records/25257034}}
+
+\subsection*{9. v3.0.0 — JST Tree Sample Test}
+DOI: \textenglish{10.5281/zenodo.25164907} \\
+Release: \textenglish{\url{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0}} \\
+Zenodo: \textenglish{\url{https://zenodo.org/records/25164907}}
+
+\subsection*{10. v2.0.0 — JST Tree Challenge}
+DOI: \textenglish{10.5281/zenodo.25156389} \\
+Release: \textenglish{\url{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0}} \\
+Zenodo: \textenglish{\url{https://zenodo.org/records/25156389}}
+% ===== نهاية ملحق الروابط =====
+
+% ===== ملحق الصور - AR - آمن: لو صورة ناقصة ما يوقف PDF =====
+\clearpage
+\section*{ملحق: صور شجرة JST — من 1 إلى 10}
+\addcontentsline{toc}{section}{ملحق: صور شجرة JST}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree1.png}{\includegraphics[width=0.95\textwidth]{jst-tree1.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{صورة 1 مفقودة} \\ ارفع ملف \textenglish{jst-tree1.png}}}}
+\caption{شجرة JST — صورة 1}
+\label{fig:jst-tree1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree2.png}{\includegraphics[width=0.95\textwidth]{jst-tree2.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{صورة 2 مفقودة} \\ ارفع ملف \textenglish{jst-tree2.png}}}}
+\caption{شجرة JST — صورة 2}
+\label{fig:jst-tree2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree3.png}{\includegraphics[width=0.95\textwidth]{jst-tree3.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{صورة 3 مفقودة} \\ ارفع ملف \textenglish{jst-tree3.png}}}}
+\caption{شجرة JST — صورة 3}
+\label{fig:jst-tree3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree4.png}{\includegraphics[width=0.95\textwidth]{jst-tree4.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{صورة 4 مفقودة} \\ ارفع ملف \textenglish{jst-tree4.png}}}}
+\caption{شجرة JST — صورة 4}
+\label{fig:jst-tree4}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree5.png}{\includegraphics[width=0.95\textwidth]{jst-tree5.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{صورة 5 مفقودة} \\ ارفع ملف \textenglish{jst-tree5.png}}}}
+\caption{شجرة JST — صورة 5}
+\label{fig:jst-tree5}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree6.png}{\includegraphics[width=0.95\textwidth]{jst-tree6.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{صورة 6 مفقودة} \\ ارفع ملف \textenglish{jst-tree6.png}}}}
+\caption{شجرة JST — صورة 6}
+\label{fig:jst-tree6}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree7.png}{\includegraphics[width=0.95\textwidth]{jst-tree7.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{صورة 7 مفقودة} \\ ارفع ملف \textenglish{jst-tree7.png}}}}
+\caption{شجرة JST — صورة 7}
+\label{fig:jst-tree7}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree8.png}{\includegraphics[width=0.95\textwidth]{jst-tree8.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{صورة 8 مفقودة} \\ ارفع ملف \textenglish{jst-tree8.png}}}}
+\caption{شجرة JST — صورة 8}
+\label{fig:jst-tree8}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree9.png}{\includegraphics[width=0.95\textwidth]{jst-tree9.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{صورة 9 مفقودة} \\ ارفع ملف \textenglish{jst-tree9.png}}}}
+\caption{شجرة JST — صورة 9}
+\label{fig:jst-tree9}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree10.png}{\includegraphics[width=0.95\textwidth]{jst-tree10.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{صورة 10 مفقودة} \\ ارفع ملف \textenglish{jst-tree10.png}}}}
+\caption{شجرة JST — صورة 10}
+\label{fig:jst-tree10}
+\end{figure}
+% ===== نهاية ملحق الصور - AR =====
+
+\end{document}

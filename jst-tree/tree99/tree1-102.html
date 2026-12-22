@@ -1,0 +1,166 @@
+<!-- ================= واحة الجبري | JST - الجداول والأزرار - مثبتة بالأرقام الصادقة ================= -->
+<style>
+.jst-x{font-family:Tahoma,Arial,sans-serif;border:2px solid #0b6b3a;border-radius:14px;overflow:hidden;margin:28px 0;background:#f7fff9;color:#141210}
+.jst-x h2{margin:0;padding:16px 18px;background:#0b6b3a;color:#fff;font-size:20px}
+.jst-x h3{color:#0b6b3a;margin:22px 18px 8px;border-bottom:1px solid #cfe8d8;padding-bottom:4px}
+.jst-x p,.jst-x label{margin:8px 18px;line-height:1.9;display:block}
+.jst-x .math{direction:ltr;text-align:center;background:#0a1422;color:#d9f7ff;padding:12px;border-radius:10px;margin:10px 18px;font-family:Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.jst-x .box{margin:10px 18px;padding:12px 14px;background:#fffdf0;border-radius:8px}
+.jst-x .table-wrap{overflow-x:auto;margin:10px 18px}
+.jst-x table{width:100%;border-collapse:collapse;font-size:14px}
+.jst-x th,.jst-x td{border:1px solid #cfe8d8;padding:9px;vertical-align:top}
+.jst-x th{background:#0b6b3a;color:#fff}
+.jst-x button{background:#0b6b3a;color:#fff;border:none;padding:10px 18px;border-radius:10px;cursor:pointer;font-family:Tahoma;font-size:15px;margin:6px}
+.jst-x button.gold{background:#b8962a}
+.jst-x pre{display:none;background:#0a1422;color:#d9f7ff;padding:12px;border-radius:10px;margin:10px 18px;overflow-x:auto;font-family:Consolas,monospace;font-size:13px;text-align:left;direction:ltr;white-space:pre-wrap}
+.jst-x .result{display:none;margin:10px 18px;padding:12px;background:#fffdf0;border-radius:8px}
+.jst-x input[type=range]{width:80%;margin:0 18px}
+.jst-x canvas{display:block;margin:10px auto;background:#0a1422;border-radius:10px;max-width:100%}
+</style>
+
+<section class="jst-x" dir="rtl" style="text-align:right">
+<h2>🌴 واحة الجبري | JST — الجدولان + FEM + الأزرار</h2>
+<div class="math">m_v = 6k+731 , m_u = 729 , m_m = 2k+730 , m_{p2} = 728-4k , m_{p3} = 4k+731 , m_0 = 733</div>
+
+<h3>الجدول الأول: Δm — الاشتقاق سطرا سطرا</h3>
+<div class="table-wrap"><table>
+<tr><th>القناة</th><th>الاشتقاق الكامل</th><th>الناتج</th></tr>
+<tr><td>v + p₂ → m + u</td><td>Δm = (2k+730)+729−(6k+731)−(728−4k) = 2k+1459−2k−1459</td><td><b>0</b></td></tr>
+<tr><td>u + p₃ → 2m</td><td>Δm = 2(2k+730)−729−(4k+731) = 4k+1460−4k−1460</td><td><b>0</b></td></tr>
+<tr><td>p₂ + p₃ → m + u</td><td>Δm = (2k+730)+729−(728−4k)−(4k+731) = 2k+1459−1459</td><td><b>2k</b></td></tr>
+<tr><td>2p₂ → 2m</td><td>Δm = 2(2k+730)−2(728−4k) = 4k+1460−1456+8k</td><td><b>12k+4</b></td></tr>
+<tr><td>2p₃ → 2u</td><td>Δm = 2(729)−2(4k+731) = 1458−8k−1462</td><td><b>−8k−4</b></td></tr>
+<tr><td>v + p₂ → 2m</td><td>Δm = 2(2k+730)−(6k+731)−(728−4k) = 4k+1460−6k−731−728+4k</td><td><b>2k+1</b></td></tr>
+<tr><td>v + p₃ → 2m</td><td>Δm = 2(2k+730)−(6k+731)−(4k+731) = 4k+1460−10k−1462</td><td><b>−6k−2</b></td></tr>
+<tr><td>p₂ + p₃ → 2m</td><td>Δm = 2(2k+730)−(728−4k)−(4k+731) = 4k+1460−728+4k−4k−731</td><td><b>4k+1</b></td></tr>
+</table></div>
+
+<h3>الجدول الثاني: مسائل الجسر الأربع — الاشتقاق كاملا</h3>
+<div class="table-wrap"><table>
+<tr><th>المسألة</th><th>الاشتقاق الكامل</th><th>الناتج</th></tr>
+<tr><td>1. g_A و g_B</td><td>H_χ³ = −(1/4)ε₀∫χE⁴ ، E⁺ = √(ħω/2)·e·a ، حاصل 4 سعات = ħ²√(...)/4 ، ×(−1/4)×6 = −3/8<br>∫ε₀n_eff n_g|e|²=1 → [e]=V·m⁻¹·J⁻¹/²</td><td><b>g_A = −(3ħ√(ω_mω_uω_vω_{p2})/8)·ε₀∫χe⁴<br>g_B = −(3ħω_m√(ω_uω_{p3})/8)·ε₀∫χe⁴</b></td></tr>
+<tr><td>2. إزالة SW المفتوحة</td><td>ċ_r = −(κ_r+iΔ_r)c_r − i(G_A c_v+G_B* c_{3k})<br>⇒ c_r = −i(G_A c_v+G_B* c_{3k})/(κ_r+iΔ_r) ، 𝒟 = Δ_r²+κ_r²<br>A_ind = [1/(κ_r+iΔ_r)]·[[|G_A|², G_A*G_B*],[G_A G_B, |G_B|²]]</td><td><b>γ_v = κ_r|G_A|²/𝒟 , γ₃ = κ_r|G_B|²/𝒟<br>γ_{v3} = κ_r G_A*G_B*/𝒟 , √6·G₂ = −Δ_r G_A*G_B*/𝒟</b></td></tr>
+<tr><td>3. انتقائية القناة</td><td>Δ_A/2π=−K(48k²+28k+4) ، Δ_B/2π=−K(8k²+8k+2)<br>Δ_net = −K(56k²+36k+6) ، δ_{p2}+δ_{p3}=Δ_net</td><td><b>المنافسات مستبعدة سمتيا + شرط تشغيل معلن</b></td></tr>
+<tr><td>4. Lindblad و Lyapunov</td><td>L_{μ,eff} = −[√(2κ_μ)/(κ_r+iΔ_r)]·|loss_{r,μ}⟩(G_A⟨e_v| + G_B*⟨e_{3k}|)<br>K_eff = ∑_α L_{α,eff}†L_{α,eff} ≡ A_eff + A_eff†<br>A_eff ρ̄+ρ̄A_eff† = |e₀⟩⟨e₀|</td><td><b>Hamiltonian ≡ Effective Lindblad ≡ Lyapunov (شامل 2γ_{v3})</b></td></tr>
+</table></div>
+
+<h3>🔬 FEM — بروتوكول التحقق العددي</h3>
+<p>التصميم المرجعي Si₃N₄ في SiO₂ ‏(R=100 μm ، w=1.45 μm ، h=0.725 μm). قسم بروتوكول، لا نتائج.</p>
+<div class="math">∇ × ( μ_r⁻¹ ∇ × E_m ) − (ω_m/c)² ε_r(r,z,ω_m) E_m = 0</div>
+<div class="math">ẽ_μ(r,z) = E_μ(r,z) / √[ 2π ∫∫ ε₀·n_eff,μ·n_g,μ·|E_μ|² r dr dz ] , e_μ = ẽ_μ e^{im_μ φ}</div>
+<div class="math">χ⁽³⁾_{xxxx} = (4/3)·ε₀·c·n₀²·n₂ , n₂ = 2.4×10⁻¹⁹ m²/W</div>
+<div class="math">g_A = −[3ħ√(ω_m·ω_u·ω_v·ω_{p2})/8]·ε₀·2π ∫∫_{core} χ⁽³⁾_{ijkl} ẽ_{m,i}* ẽ_{u,j}* ẽ_{v,k} ẽ_{p2,l} r dr dz</div>
+<div class="math">g_B = −[3ħ·ω_m·√(ω_u·ω_{p3})/8]·ε₀·2π ∫∫_{core} χ⁽³⁾_{ijkl} ẽ_{m,i}* ẽ_{m,j}* ẽ_{u,k} ẽ_{p3,l} r dr dz</div>
+
+<h3>▶ زر الكود والناتج — التصميمان بالأرقام الصادقة</h3>
+<div class="table-wrap"><table>
+<tr><th>التصميم</th><th>g_A/2π , g_B/2π</th><th>الحالة</th></tr>
+<tr><td>R=100 μm ، w=1.45 ، h=0.725</td><td><b>0.6279 Hz , 0.6336 Hz</b></td><td>حقول اختبارية مولّدة</td></tr>
+<tr><td>R=20 μm ، w=0.80 ، h=0.40</td><td><b>3.524 Hz , 3.546 Hz</b></td><td>حقول اختبارية مولّدة، التعيين السمتي لم يُعد اشتقاقه بعد</td></tr>
+</table></div>
+<button onclick="toggleJST('code-g')">👀 عرض الكود</button>
+<button class="gold" onclick="toggleJST('out-g')">📊 عرض الناتج</button>
+<a href="https://colab.research.google.com/drive/1Z12-z3uit7b0QDm-inFZJApdqzA6VU-w" target="_blank" rel="noopener"><button>▶ Colab</button></a>
+<pre id="code-g">from scipy.constants import hbar, epsilon_0 as eps0, mu_0, c, pi
+res = compute_couplings_gA_gB(r, dr, dz, core, modes)  # prefactor 3/8, n2 = 2.4e-19
+print(res)</pre>
+<div class="result" id="out-g"><b>📊 ناتج bridge.csv (12000 صف، حقول اختبارية ليست FEM):</b><br>
+R=20 μm: g_A/2π = <b>3.524 Hz</b> ، g_B/2π = <b>3.546 Hz</b><br>
+عند Q=10⁷ و P=500 mW: N_pump = 6.43e10 ، κ/2π = 9.66 MHz<br>
+G_A/2π = <b>0.894 MHz</b> ، G_A/κ = <b>0.092</b><br>
+G_eff: لا يُحسب — Δ_A لم يُستخرج من التشتت بعد</div>
+
+<h3>🌉 زر محاكاة الجسر — R=20 μm</h3>
+<label>قدرة المضخة P (mW): <b id="p-val">500</b></label>
+<input type="range" id="p-pump" min="10" max="500" value="500" oninput="document.getElementById('p-val').innerText=this.value">
+<label>معامل الجودة Q (×10⁶): <b id="q-val">10</b></label>
+<input type="range" id="p-q" min="0.2" max="10" step="0.1" value="10" oninput="document.getElementById('q-val').innerText=this.value">
+<button onclick="runBridgeSim()">🌉 شغّل محاكاة الجسر</button>
+<canvas id="bridge-canvas" width="600" height="220"></canvas>
+<div class="result" id="sim-res"><b>📊 ناتج المحاكاة:</b><br><span id="sim-text">دوس الزر أولا...</span></div>
+<div class="box"><b>الحكم:</b> <span id="sim-verdict">بانتظار التشغيل...</span></div>
+</section>
+
+<section class="jst-x" dir="ltr" style="text-align:left">
+<h2>🌴 Jabri Oasis | JST — Both Tables + FEM + Buttons</h2>
+<div class="math">m_v = 6k+731 , m_u = 729 , m_m = 2k+730 , m_{p2} = 728-4k , m_{p3} = 4k+731 , m_0 = 733</div>
+<h3>Table 1: Δm</h3>
+<div class="table-wrap"><table>
+<tr><th>Channel</th><th>Result</th></tr>
+<tr><td>v + p₂ → m + u</td><td><b>0</b></td></tr>
+<tr><td>u + p₃ → 2m</td><td><b>0</b></td></tr>
+<tr><td>p₂ + p₃ → m + u</td><td><b>2k</b></td></tr>
+<tr><td>2p₂ → 2m</td><td><b>12k+4</b></td></tr>
+<tr><td>2p₃ → 2u</td><td><b>−8k−4</b></td></tr>
+<tr><td>v + p₂ → 2m</td><td><b>2k+1</b></td></tr>
+<tr><td>v + p₃ → 2m</td><td><b>−6k−2</b></td></tr>
+<tr><td>p₂ + p₃ → 2m</td><td><b>4k+1</b></td></tr>
+</table></div>
+<h3>Table 2: The Four Bridge Problems</h3>
+<div class="table-wrap"><table>
+<tr><th>Problem</th><th>Result</th></tr>
+<tr><td>1. g_A and g_B</td><td><b>Prefactor 3/8, E⁺ = √(ħω/2)·e·a</b></td></tr>
+<tr><td>2. Open SW Elimination</td><td><b>γ_v = κ_r|G_A|²/𝒟 , γ_{v3} = κ_r G_A*G_B*/𝒟 , √6·G₂ = −Δ_r G_A*G_B*/𝒟</b></td></tr>
+<tr><td>3. Channel Selectivity</td><td><b>Δ_net = −K(56k²+36k+6)</b></td></tr>
+<tr><td>4. Lindblad–Lyapunov</td><td><b>K_eff ≡ A_eff + A_eff†</b></td></tr>
+</table></div>
+<h3>🔬 FEM + Honest Numbers</h3>
+<p>Reference design R=100 μm: g_A/2π = 0.6279 Hz, g_B/2π = 0.6336 Hz (synthetic test fields). Compact R=20 μm test fields: g_A/2π = 3.524 Hz, g_B/2π = 3.546 Hz; at Q=10⁷, P=500 mW: G_A/2π = 0.894 MHz, κ/2π = 9.66 MHz, G_A/κ = 0.092. G_eff not computed until Δ_A is extracted from dispersion.</p>
+<div style="text-align:center">
+<a href="https://colab.research.google.com/drive/1Z12-z3uit7b0QDm-inFZJApdqzA6VU-w" target="_blank" rel="noopener"><button>▶ Run the Bridge Code — Colab</button></a>
+</div>
+</section>
+
+<script>
+function toggleJST(id){
+  var el=document.getElementById(id);
+  el.style.display=(el.style.display==='block')?'none':'block';
+}
+function runBridgeSim(){
+  var P=parseFloat(document.getElementById('p-pump').value)*1e-3;
+  var Q=parseFloat(document.getElementById('p-q').value)*1e6;
+  var gA_Hz=3.524, gB_Hz=3.546;
+  var hbar=1.0545718e-34, omega=2*Math.PI*193.3e12;
+  var kappa=omega/(2*Q), kappa_Hz=kappa/(2*Math.PI);
+  var Np=P/(hbar*omega*kappa);
+  var GA_Hz=gA_Hz*Math.sqrt(Np), GB_Hz=gB_Hz*Math.sqrt(Np);
+  document.getElementById('sim-res').style.display='block';
+  document.getElementById('sim-text').innerHTML=
+    'g_A/2π = 3.524 Hz , g_B/2π = 3.546 Hz (حقول اختبارية R=20 μm)<br>'+
+    'N_pump ≈ '+Np.toExponential(2)+' فوتون (κ_ext ≈ κ)<br>'+
+    'G_A/2π = '+(GA_Hz/1e6).toFixed(3)+' MHz , G_B/2π = '+(GB_Hz/1e6).toFixed(3)+' MHz<br>'+
+    'κ/2π = '+(kappa_Hz/1e6).toFixed(2)+' MHz , G_A/κ = '+(GA_Hz/kappa_Hz).toFixed(3)+'<br>'+
+    'G_eff: لا يُحسب — Δ_A لم يُستخرج من التشتت بعد';
+  document.getElementById('sim-verdict').innerText=
+    (GA_Hz>kappa_Hz) ? 'G_A > κ عند هذه القيم' :
+    'G_A/κ = '+(GA_Hz/kappa_Hz).toFixed(3)+' ≪ 1 — الاقتران أضعف من الفقد، والعبور يحتاج عاملا إضافيا في G_A نفسه';
+  var cv=document.getElementById('bridge-canvas'),ctx=cv.getContext('2d'),x=20;
+  var anim=setInterval(function(){
+    ctx.clearRect(0,0,600,220);
+    ctx.strokeStyle='#0b6b3a';ctx.lineWidth=6;
+    ctx.beginPath();ctx.moveTo(20,150);ctx.lineTo(580,150);ctx.stroke();
+    ctx.fillStyle='#b8962a';ctx.font='22px Tahoma';
+    ctx.fillText('Pcut',10,190);ctx.fillText('Pcut(n)',490,190);
+    ctx.font='32px Tahoma';ctx.fillText('🧔',x,145);
+    ctx.fillStyle='#fff';ctx.font='14px Tahoma';ctx.fillText('الجبري',x,175);
+    x+=6;
+    if(x>=540){clearInterval(anim);ctx.font='20px Tahoma';ctx.fillStyle='#7dff9a';
+      ctx.fillText('G_A/κ = '+(GA_Hz/kappa_Hz).toFixed(3),240,60);}
+  },40);
+}
+</script>
+<!-- ================= END ================= -->
+
+
+<button onclick="copyJST()" style="background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer">
+  📋 نسخ
+</button>
+
+<script>
+  function copyJST() {
+    var txt = document.getElementById('myCode').innerText;
+    navigator.clipboard.writeText(txt).then(() => {
+      alert('تم النسخ ✅');
+    });
+  }
+</script>

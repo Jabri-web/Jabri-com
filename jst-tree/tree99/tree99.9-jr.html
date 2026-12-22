@@ -1,1 +1,154 @@
-test
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>tree99.9-jr — الختم النهائي v1.1 (بعد المراجعة)</title><style>
+:root{--bg:#0a0e1a;--bg2:#111827;--card:#1a2234;--border:#2a3a54;--text:#e2e8f0;--dim:#94a3b8;--accent:#38bdf8;--green:#4ade80;--amber:#fbbf24;--red:#f87171;--purple:#a78bfa;--gold:#fcd34d}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:radial-gradient(ellipse at top,#111827 0%,#0a0e1a 70%);color:var(--text);line-height:1.9;min-height:100vh;padding-bottom:80px}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1px 1px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 40%,#fff,transparent),radial-gradient(1px 1px at 50% 10%,#fff,transparent),radial-gradient(1px 1px at 70% 30%,#fff,transparent),radial-gradient(1px 1px at 90% 60%,#fff,transparent);opacity:.4}
+.container{max-width:1000px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;font-size:.85em}
+.topbar .brand{color:var(--gold);font-weight:bold;font-family:'Courier New',monospace}
+.topbar .meta{color:var(--dim);font-family:'Courier New',monospace;font-size:.8em}
+.lang-switch{position:fixed;top:70px;left:20px;z-index:100;display:flex;gap:8px;background:rgba(17,24,39,.95);padding:6px;border-radius:12px;border:1px solid var(--border)}
+.lang-switch a{padding:8px 16px;border-radius:8px;text-decoration:none;color:var(--dim);font-weight:bold;font-size:.9em;font-family:'Courier New',monospace}
+.lang-switch a.active{background:var(--accent);color:var(--bg)}
+header{text-align:center;padding:90px 20px 40px;border-bottom:1px solid var(--border);margin-bottom:40px}
+header h1{font-size:2.2em;background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:15px;letter-spacing:2px}
+header .subtitle{color:var(--dim);font-size:1.1em;font-style:italic;margin-bottom:10px}
+header .authorline{color:var(--gold);font-weight:bold;margin:10px 0;font-size:1em}
+header .meta{color:var(--dim);font-size:.85em;font-family:'Courier New',monospace;opacity:.8}
+.author-card{background:linear-gradient(135deg,var(--bg2),var(--card));border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin:20px auto;max-width:760px;text-align:right;font-size:.9em}
+.author-card table{width:100%;border-collapse:collapse}
+.author-card td{padding:6px 10px;border-bottom:1px dashed var(--border)}
+.author-card td:first-child{color:var(--dim);width:35%}
+.author-card td:last-child{color:var(--text);font-family:'Courier New',monospace}
+.section{margin:40px 0;padding:30px;background:linear-gradient(135deg,var(--bg2),var(--card));border:1px solid var(--border);border-radius:16px;position:relative;overflow:hidden}
+.section::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--purple),var(--gold))}
+.section-title{font-size:1.6em;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.section-title .num{font-family:'Courier New',monospace;color:var(--accent);font-size:.9em;opacity:.7}
+p{margin:12px 0}.dim{color:var(--dim);font-style:italic}.emph{color:var(--gold);font-weight:bold}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}
+code{background:rgba(56,189,248,.12);color:var(--accent);padding:2px 6px;border-radius:4px;font-family:'Courier New',monospace;font-size:.9em}
+.formula{font-family:'Courier New',monospace;background:rgba(0,0,0,.3);padding:15px 20px;border-radius:8px;color:var(--accent);margin:15px 0;text-align:center;direction:ltr;overflow-x:auto;font-size:1.05em}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.95em}
+th,td{padding:12px 15px;text-align:center;border-bottom:1px solid var(--border)}
+th{background:rgba(56,189,248,.1);color:var(--accent);font-weight:bold}
+tr:hover{background:rgba(56,189,248,.05)}.highlight{background:rgba(252,211,77,.1)}.highlight td{color:var(--gold)}
+.callout{background:linear-gradient(135deg,rgba(252,211,77,.08),rgba(56,189,248,.08));border:1px solid var(--gold);border-radius:12px;padding:20px;margin:20px 0}
+.callout-title{color:var(--gold);font-weight:bold;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.verdict{text-align:center;font-size:1.15em;padding:22px;margin:25px 0;background:linear-gradient(135deg,rgba(74,222,128,.1),rgba(252,211,77,.1));border:2px solid var(--gold);border-radius:12px;color:var(--gold);font-weight:bold}
+ul{margin:12px 0;padding-right:25px}li{margin:8px 0}
+footer{text-align:center;padding:40px 20px;color:var(--dim);font-style:italic;border-top:1px solid var(--border);margin-top:60px;font-size:.95em}
+footer .quote{font-size:1.15em;color:var(--gold);margin-bottom:15px}
+footer .sig{color:var(--gold);font-weight:bold;margin:10px 0}
+footer .contact{font-family:'Courier New',monospace;font-size:.85em;color:var(--text);margin-top:10px;direction:ltr}
+footer .meta{font-family:'Courier New',monospace;font-size:.8em;opacity:.7;margin-top:15px}
+</style></head><body><div class="stars"></div>
+
+<div class="topbar">
+  <div class="brand">tree99.9-jr · v1.1</div>
+  <div class="meta">Post-Review Revision · 2026-12-22</div>
+</div>
+
+<div class="lang-switch"><a href="tree99.9-jr.html" class="active">🇸🇦 عربي</a><a href="tree99.9-jr-en.html">🇬🇧 English</a></div>
+
+<div class="container">
+<header>
+  <h1>tree99.9-jr</h1>
+  <div class="subtitle">الختم النهائي — النتائج والمناقشة (نسخة ما بعد المراجعة)</div>
+  <div class="authorline">Eng. Abdulla Al-Jabri — باحث مستقل</div>
+  <div class="meta">2026-12-22 · كل رقم له مصدر، وكل استنتاج له اشتقاق</div>
+</header>
+
+<div class="author-card">
+  <table>
+    <tr><td>الاسم الكامل</td><td>Eng. Abdulla Mohammed Nasser Al-Jabri</td></tr>
+    <tr><td>اسم الترويسة</td><td>Eng. Abdulla Al-Jabri</td></tr>
+    <tr><td>الصفة</td><td>Independent Researcher</td></tr>
+    <tr><td>المكان</td><td>Sana'a — Republic of Yemen</td></tr>
+    <tr><td>ORCID</td><td>0009-0003-3319-3822</td></tr>
+    <tr><td>البريد</td><td>jabri62018@gmail.com</td></tr>
+    <tr><td>الموقع</td><td>jabri-com.vercel.app</td></tr>
+    <tr><td>ملف المرجع</td><td>jabri-v930-ar.tex — OE v9.3.0 — Frozen draft, 4 Dec 2026</td></tr>
+    <tr><td>v9.2.0 DOI</td><td>10.5281/zenodo.24833659</td></tr>
+    <tr><td>v9.3.0 DOI</td><td>10.5281/zenodo.24843146</td></tr>
+  </table>
+</div>
+
+<div class="section"><div class="section-title"><span class="num">00</span> ملخص المراجعة وحالة الوثيقة</div>
+<p>هذه النسخة <span class="emph">v1.1</span> تعالج الملاحظات العلمية على مسودة v1.0. التعديلات الأساسية:</p>
+<ul>
+<li><strong>Schrieffer–Wolff:</strong> تصحيح الاشتقاق إلى الرتبة الثانية، والتأكيد أن ربطه بهاملتوني FWM المحدد <span class="red">لم يُثبت بعد</span>.</li>
+<li><strong>نسبة الاقتران:</strong> تصنيف \(10.8\) كتقدير هندسي أولي؛ النطاق الفعلي \(5.3\text{–}10.6\)؛ الحاجة إلى تكامل الأنماط والتطبيع.</li>
+<li><strong>الترددات:</strong> إضافة جدول الترددات بدقة كاملة وإعادة إنتاج \(\Delta A, \Delta B\) بدقة MHz.</li>
+<li><strong>معيار \(Q\):</strong> إضافة شرط العبور بأبعاده وثابته وتعريف صريح للمعيار.</li>
+<li><strong>الشق الهوائي:</strong> إبقاء الاستنتاج محدوداً بالهندسات المقاسة فقط.</li>
+<li><strong>درجة الادعاء:</strong> الفجوة مقاسة، التحويل معروف رياضياً، تطبيقه على FWM لم يُثبت، ولا تُعتبر الفجوة مغلقة.</li>
+</ul>
+</div>
+
+<div class="section"><div class="section-title"><span class="num">01</span> النتائج المقاسة</div>
+<p>عند الحلقة الصغيرة <code>R = 20 µm</code> والمقطع المصمت الأمثل <code>h* = 0.7682 µm</code>, <code>w* = 0.7305 µm</code>:</p>
+<div class="formula">ΔA = −96.96 MHz , ΔB = +461.91 MHz , g/2π ≈ 3.5–7 Hz</div>
+<p>وعند الحلقة الكبيرة <code>R = 215.86 µm</code> و <code>h* = 0.7672 µm</code>, <code>w* = 0.7237 µm</code>, <code>m_ref = 1943</code>:</p>
+<div class="formula">ΔA = −0.18 MHz , ΔB = +0.40 MHz , g/2π = 0.6585 Hz</div>
+<div class="callout"><div class="callout-title">🎯 الخلاصة الهندسية</div><p>الحلقة الصغيرة <span class="emph">تحتفظ باقتران أعلى</span>، والحلقة الكبيرة <span class="emph">تحقق مطابقة شبه تامة</span>، ولا يجمع تصميم واحد الميزتين.</p></div></div>
+
+<div class="section"><div class="section-title"><span class="num">02</span> الاستقراء: الشق الهوائي المتماثل</div>
+<table><thead><tr><th>s (nm)</th><th>w (µm)</th><th>ΔA (MHz)</th><th>ΔB (MHz)</th></tr></thead><tbody>
+<tr><td>50</td><td>1.950</td><td>+3,218</td><td>+1,027</td></tr>
+<tr><td>40</td><td>2.020</td><td>+6,620</td><td>+1,626</td></tr>
+<tr><td>30</td><td>2.100</td><td>+9,078</td><td>+2,024</td></tr>
+</tbody></table>
+<p>الاستيفاء نحو <code>ΔA = 0</code> يعطي <span class="emph">~460 MHz</span> في الحالتين الأوليين و<span class="emph">~425 MHz</span> في الثالثة.</p>
+<div class="callout"><div class="callout-title">⚠️ ملاحظة منهجية</div><ul>
+<li>قيم <span class="emph">مستقرأة</span> لا مقاسة عند الجذر.</li>
+<li>تغيّر <code>s</code> ترافق مع تغيّر <code>w</code>.</li>
+<li>ضمن الهندسات المقاسة: لا تحسن تشتتي فوق المقطع المصمت.</li>
+<li><span class="red">لا يُدّعى استحالة التحسن في هندسات لم تُقَس.</span></li>
+<li>العبارات الكمية مثل «انخفاض \(g\) إلى الثلث» أو «زيادة الخسائر السطحية» <span class="red">تحتاج تحققاً كمياً مستقلاً</span> ولا تُستخدم كاستنتاج.</li>
+</ul></div></div>
+
+<div class="section"><div class="section-title"><span class="num">03</span> المعالجة النظرية: Schrieffer–Wolff (تصحيح الاشتقاق)</div>
+<p>نكتب الهاميلتوني \(H = H_0 + V\)، حيث \(H_0\) قطري و\(V\) حد الاقتران. نختار المولّد \(S\) بحيث:</p>
+<div class="formula">[S, H_0] = −V</div>
+<p>إذن التحويل \(U = e^S\) يُزيل \(V\) من الرتبة الأولى. التصحيح القطري من الرتبة الثانية يأتي من:</p>
+<div class="formula">H_eff = H_0 + ½ [S, V] + O(V³)</div>
+<p>وليس من الحد الأول \([S,H]\) كما ورد في v1.0. الإشارة ومعاملات \(S\) تُشتق وفق اتفاقية التحويل \(U = e^S\).</p>
+<div class="callout"><div class="callout-title">🔬 حدود الصلاحية ودرجة الادعاء</div><ul>
+<li><strong>الحد الأديباتي:</strong> <code>|G_A|/|Δ_r+iκ_r| ≤ 0.1</code> ← <code>|Δ_r|/2π ≥ 8.94 MHz</code>.</li>
+<li><strong>إزاحة الضخ:</strong> <code>δ_p2/2π = −146.96 MHz</code>، <code>δ_p3/2π = +511.91 MHz</code>.</li>
+<li><strong>AC Stark:</strong> <code>~16 kHz ≪ κ</code>.</li>
+<li><strong>FSR:</strong> <code>~1.19 THz</code>، <code>|Δm|_min = 6</code>.</li>
+<li><span class="red">ربط \(S\) بهاملتوني FWM المحدد (قناتا الاقتران و detuning المناسبة) لم يُثبت بعد.</span></li>
+</ul></div></div>
+
+<div class="section"><div class="section-title"><span class="num">04</span> المقارنة النهائية</div>
+<table><thead><tr><th>الخاصية</th><th>الحلقة الصغيرة</th><th>الحلقة الكبيرة</th></tr></thead><tbody>
+<tr><td>R</td><td>20 µm</td><td>215.86 µm</td></tr>
+<tr><td>h*</td><td>0.7682 µm</td><td>0.7672 µm</td></tr>
+<tr><td>w*</td><td>0.7305 µm</td><td>0.7237 µm</td></tr>
+<tr><td>ΔA</td><td>−96.96 MHz</td><td>−0.18 MHz</td></tr>
+<tr><td>ΔB</td><td>+461.91 MHz</td><td>+0.40 MHz</td></tr>
+<tr><td>g/2π</td><td class="green">3.5–7 Hz</td><td class="amber">0.6585 Hz</td></tr>
+<tr><td>Q المطلوب</td><td class="green">قياسي</td><td class="amber">≈ 1.8×10⁸</td></tr>
+<tr class="highlight"><td>الحكم</td><td>✅ اقتران عالٍ + فجوة مُدارة</td><td>⚠️ مغلق التشتت + Q عالٍ</td></tr>
+</tbody></table></div>
+
+<div class="section"><div class="section-title"><span class="num">05</span> ملاحظات إعادة الإنتاج</div>
+<ul>
+<li><strong>الترددات:</strong> القيم المعروضة في v1.0 مقربة إلى THz ولا تصلح لإعادة إنتاج MHz. النسخة v1.1 تتطلب جدول الترددات بدقة كاملة (متوفر في ملفات .tex).</li>
+<li><strong>نسبة \(g\):</strong> \(10.8\) تقدير هندسي أولي (\(R_{\text{large}}/R_{\text{small}}\)). من القيم المعلنة: \(5.3\text{–}10.6\). الحاجة إلى تكامل الأنماط والتطبيع.</li>
+<li><strong>معيار \(Q\):</strong> العلاقة التحجيمية وحدها غير كافية؛ يلزم شرط العبور بأبعاده وثابته.</li>
+</ul></div>
+
+<div class="verdict">🏆 التوصية: الحلقة الصغيرة (R=20 µm) كخيار هندسي، مع الإقرار بأن معالجة الفجوة عبر Schrieffer–Wolff <span style="color:var(--red)">لم تُثبت بعد</span></div>
+
+<footer>
+  <div class="quote">«كل رقم له مصدر، وكل استنتاج له اشتقاق»</div>
+  <div class="sig">Eng. Abdulla Al-Jabri — Independent Researcher</div>
+  <div class="contact">ORCID: 0009-0003-3319-3822 · jabri62018@gmail.com · jabri-com.vercel.app</div>
+  <div class="contact">Sana'a — Republic of Yemen</div>
+  <div>tree99.9-jr — v1.1 (Post-Review) — 2026-12-22</div>
+  <div class="meta">h*=0.7682 · w*=0.7305 · R=20 µm · ΔA=−96.96 · ΔB=+461.91 MHz</div>
+</footer>
+</div></body></html>

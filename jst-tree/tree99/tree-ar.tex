@@ -1,0 +1,227 @@
+% ================= paper-ar.tex =================
+% رحلة شجرة الجبري البنيوية من جذرها لجسرها للفيزياء والعودة
+% Compiler: XeLaTeX - Main document: paper-ar.tex
+% NO title page - NO header - NO footer
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\definecolor{jstgreen}{HTML}{0B6B3A}
+\definecolor{jstred}{HTML}{B00020}
+\newcommand{\G}[1]{\textcolor{jstgreen}{\textbf{#1}}}
+\newcommand{\R}[1]{\textcolor{jstred}{\textbf{#1}}}
+
+% ===== مابش هيدر وفوتر =====
+\pagestyle{empty}
+
+\begin{document}
+
+% ===== كتلة العنوان والمؤلف - فوق أول صفحة فقط، مش ورقة عنوان =====
+\begin{center}
+{\Large\bfseries رحلة شجرة الجبري البنيوية\\ من جذرها لجسرها للفيزياء والعودة}
+\vspace{3mm}
+
+{\large Eng. Abdulla Mohammed Nasser Al-Jabri}
+\vspace{1mm}
+
+Independent Researcher — Sana'a, Republic of Yemen
+\vspace{1mm}
+
+ORCID: \textenglish{0009-0003-3319-3822} \quad | \quad Email: \textenglish{jabri62018@gmail.com} \quad | \quad Website: \textenglish{jabri-com.vercel.app}
+\vspace{1mm}
+
+Reference file: \textenglish{jabri-v930-ar.tex} — OE v9.3.0 — Frozen draft, 4 December 2026
+\vspace{1mm}
+
+v9.2.0 record: DOI \textenglish{10.5281/zenodo.24833659} \quad | \quad v9.3.0 record: DOI \textenglish{10.5281/zenodo.24843146}
+\end{center}
+\vspace{2mm}
+\hrule
+\vspace{3mm}
+
+% ===== الملخص =====
+\begin{abstract}
+هذه الورقة ليست جسرا فقط، ولا شجرة فقط. هي رحلة بنيوية كاملة تبدأ من جذر واحد: سؤال الانتقائية السمتية، ثم تتفرع إلى جدولين، ثم إلى جسر اقتران لا خطي، ثم إلى فيزياء قابلة للقياس، ثم تعود إلى الجذر بحكم صادق.
+
+نثبت في الجذر أن الانتقائية السمتية مغلقة رياضيا عند $k\ge 3$ بأصغر $|\Delta m|=6$ ممنوع.
+نبني في الجسر أربع مسائل مصححة: غموض $\sqrt{2}$ في $g_B$، وربط $\Delta_r$، وإزالة شريفر-ولف المفتوحة، وصيغة ليندبلاد-ليابونوف بدون حد حقن غير معلن.
+نصل في الفيزياء إلى رقم صادق عند التصميم المعتمد $R=20\,\mu$m و $Q=10^7$ و $P=500$ mW: $G_A/\kappa=0.092$ من حقول اختبارية.
+ونعود إلى الجذر بالحكم: الجسر مصحح رياضيا، ولم يغلق عدديا بعد، ويحتاج رفع $g$ بمعامل $\sim 11$، والناقص ملف واحد: $n_{\mathrm{eff}}(m)$ من FEM.
+\end{abstract}
+
+\noindent\textbf{الكلمات المفتاحية:} شجرة الجبري البنيوية ، JST ، Si$_3$N$_4$ ، $\chi^{(3)}$ ، انتقائية سمتية ، جسر اقتران ، ليندبلاد
+
+% ===== Abstract English =====
+\begin{english}
+\begin{abstract}
+This paper is not only a bridge, nor only a tree. It is a complete structural journey that starts from one root: the question of azimuthal selectivity, branches into two tables, builds a nonlinear coupling bridge, reaches measurable physics, and returns to the root with an honest verdict.
+
+At the root, we prove azimuthal selectivity is closed mathematically for $k\ge 3$ with smallest forbidden $|\Delta m|=6$.
+At the bridge, we correct four problems: the $\sqrt{2}$ ambiguity in $g_B$, the $\Delta_r$ link, open Schrieffer-Wolff elimination, and the Lindblad-Lyapunov form without an undeclared injection term.
+In physics, we reach an honest number at the adopted design $R=20\,\mu$m, $Q=10^7$, $P=500$ mW: $G_A/\kappa=0.092$ from test fields.
+We return to the root with the verdict: the bridge is corrected mathematically, not yet closed numerically, requiring a factor $\sim 11$ increase in $g$, with one missing file: FEM $n_{\mathrm{eff}}(m)$.
+\end{abstract}
+\noindent\textbf{Keywords:} Jabri Structural Tree, JST, Si$_3$N$_4$, $\chi^{(3)}$, azimuthal selectivity, coupling bridge, Lindblad
+\end{english}
+
+% ===== الفهرس =====
+\tableofcontents
+\newpage
+
+% ===== 1. الجذر =====
+\section{الجذر: السؤال البنيوي}
+\subsection{لماذا شجرة؟}
+الشجرة ليست زخرفة. كل فرع فيها اشتقاق، وكل ورقة فيها رقم، وكل جذر فيها سؤال واحد: هل تمنع الرياضيات القنوات المنافسة، أم تسمح لها أن تسرق الجسر؟
+
+\subsection{السؤال}
+في مرنان حلقي من Si$_3$N$_4$، هل يمكن بناء جسر اقتران $\chi^{(3)}$ بين أنماط سمتية، بحيث تبقى قناتان فقط مسموحتين، وتموت كل القنوات المنافسة؟
+
+% ===== 2. الجدول الأول =====
+\section{الفرع الأول: الجدول الأول — الانتقائية السمتية}
+\subsection{التعيين السمتي المعمم}
+\begin{equation}
+m_u=m_0-4, \quad m_m=m_0+2k-3, \quad m_v=m_0+6k-2, \quad m_{p2}=m_0-4k-5, \quad m_{p3}=m_0+4k-2
+\end{equation}
+التصميم المرجعي $R=100\,\mu$m و $m_0=733$. التصميم المعتمد للعبور $R=20\,\mu$m و $w=0.80\,\mu$m و $h=0.40\,\mu$m و $m_0=147$ مؤقت من تحجيم $733\times20/100$، يثبت نهائيا من $n_{\mathrm{eff}}(m)$ في FEM. قيمة $\Delta m$ لا تتغير لأنها تعتمد على الإزاحات فقط.
+
+\subsection{النتيجة}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+\textbf{القناة} & \textbf{$\Delta m$} & \textbf{الحكم عند $k=3$} \\
+\midrule
+$v+p_2 \to m+u$ & $0$ & \G{مسموح} \\
+$u+p_3 \to 2m$ & $0$ & \G{مسموح} \\
+$p_2+p_3 \to m+u$ & $2k$ & \R{ممنوع} — 6 \\
+$2p_2 \to 2m$ & $12k+4$ & \R{ممنوع} — 40 \\
+$2p_3 \to 2u$ & $-8k-4$ & \R{ممنوع} — 28 \\
+$v+p_2 \to 2m$ & $2k+1$ & \R{ممنوع} — 7 \\
+$v+p_3 \to 2m$ & $-6k-2$ & \R{ممنوع} — 20 \\
+$p_2+p_3 \to 2m$ & $4k+1$ & \R{ممنوع} — 13 \\
+\bottomrule
+\end{tabular}
+\caption{الجذر مغلق: لـ $k\ge 3$ أصغر $|\Delta m|$ ممنوع = 6.}
+\end{table}
+
+% ===== 3. الجسر =====
+\section{الفرع الثاني: الجسر — الجدول الثاني مصححا}
+\subsection{1. $g_A$ و $g_B$ — حسم الغموض بالتعريف}
+\begin{equation}
+g_A=-\frac{3\hbar\sqrt{\omega_m\omega_u\omega_v\omega_{p2}}}{8}\,\varepsilon_0\mathcal{I}_A, \quad
+g_B=-\frac{3\hbar\omega_m\sqrt{\omega_u\omega_{p3}}}{8}\,\varepsilon_0\mathcal{I}_B
+\end{equation}
+$\mathcal{I}_A,\mathcal{I}_B$ تكاملان متماثلان كليا بمعامل مشترك $3/8$. عنصر المصفوفة إلى $|2_m\rangle$ يحمل $\sqrt{2}$ إضافية:
+\begin{equation}
+\langle 2_m|H/\hbar|u,p_3\rangle = \sqrt{2}\,g_B
+\end{equation}
+ولا تدخل في $g_B$ نفسه.
+
+\subsection{2. ربط $\Delta_r$}
+\begin{equation}
+\delta_{p2}=\Delta_A-\Delta_r, \quad \delta_{p3}=\Delta_B+\Delta_r, \quad \delta_{p2}+\delta_{p3}=\Delta_{\mathrm{net}}
+\end{equation}
+إذن $\Delta_r$ درجة حرية تشغيل، وليست رقما مخترعا.
+
+\subsection{3. إزالة شريفر-ولف المفتوحة}
+\begin{equation}
+\dot{c}_r=-(\kappa_r+i\Delta_r)c_r-i(G_Ac_v+G_B^*c_{3k}), \quad \mathcal{D}=\Delta_r^2+\kappa_r^2
+\end{equation}
+\begin{equation}
+\gamma_v=\frac{\kappa_r|G_A|^2}{\mathcal{D}}, \quad \gamma_3=\frac{\kappa_r|G_B|^2}{\mathcal{D}}, \quad \gamma_{v3}=\frac{\kappa_r G_A^*G_B^*}{\mathcal{D}}, \quad \sqrt{6}\,G_2=-\frac{\Delta_r G_A^*G_B^*}{\mathcal{D}}
+\end{equation}
+بشرط $|\Delta_r+i\kappa_r|\gg|G_A|,|G_B|$.
+
+\subsection{4. التشتت و $K$}
+\begin{equation}
+\omega(\mu)=\omega_0+D_1\mu+\frac{D_2}{2}\mu^2, \quad K\equiv D_2/(4\pi) \ \mathrm{Hz}
+\end{equation}
+\begin{equation}
+\Delta_A/2\pi=-K(48k^2+28k+4), \quad \Delta_B/2\pi=-K(8k^2+8k+2), \quad \Delta_{\mathrm{net}}/2\pi=-K(56k^2+36k+6)
+\end{equation}
+
+\subsection{5. ليندبلاد وليابونوف — مصحح}
+\begin{equation}
+L_{\mu,\mathrm{eff}}=-\frac{\sqrt{2\kappa_\mu}}{\kappa_r+i\Delta_r}\,|\mathrm{loss}_{r,\mu}\rangle\,(G_A\langle e_v|+G_B^*\langle e_{3k}|)
+\end{equation}
+\begin{equation}
+\mathcal{L}\bar{\rho}=0 \iff A_{\mathrm{eff}}\bar{\rho}+\bar{\rho}A_{\mathrm{eff}}^\dagger=\sum_\alpha L_{\alpha,\mathrm{eff}}\bar{\rho}L_{\alpha,\mathrm{eff}}^\dagger
+\end{equation}
+الطرف $|e_0\rangle\langle e_0|$ حُذف: لا يصح إلا بمصدر حقن معلن.
+
+% ===== 4. الفيزياء =====
+\section{الفيزياء: من الجسر إلى القياس}
+\subsection{بروتوكول FEM}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{p{2.5cm} p{5.5cm} p{5.5cm}}
+\toprule
+\textbf{الخطوة} & \textbf{المدخل} & \textbf{المخرج} \\
+\midrule
+1. النمط & $\nabla\times(\mu_r^{-1}\nabla\times E_m)-(\omega_m/c)^2\varepsilon_r E_m=0$ ، Si$_3$N$_4$ في SiO$_2$ & $E_\mu$ ، $n_{\mathrm{eff}}$ ، $n_g$ \\
+2. التطبيع & $\tilde{e}_\mu=E_\mu/\sqrt{2\pi\iint\varepsilon_0 n_{\mathrm{eff}} n_g |E_\mu|^2 r\,dr\,dz}$ & $e_\mu=\tilde{e}_\mu e^{im_\mu\phi}$ \\
+3. المادة & $\chi^{(3)}_{xxxx}=\frac{4}{3}\varepsilon_0 c n_0^2 n_2$ ، $n_2=2.4\times10^{-19}$ m$^2$/W & $\chi^{(3)}_{ijkl}$ \\
+4-5. الاقتران & $g_A,g_B$ بالتكامل على الـ core بمعامل $3/8$ & $g_A,g_B$ من FEM \\
+6. التشتت & $\omega_m=m c/[R\,n_{\mathrm{eff}}(m)]$ حول $m_0$ & $D_1,D_2,K,\Delta_A,\Delta_B$ \\
+\bottomrule
+\end{tabular}
+\caption{بروتوكول FEM — مخرج واحد يغلق كل النواقص.}
+\end{table}
+
+\subsection{النتائج العددية الصادقة}
+\begin{itemize}
+\item $\kappa$ = اضمحلال سعة: $\kappa=\omega/(2Q)$ ، اضمحلال الطاقة $2\kappa$.
+\item عند اقتران حرج $\kappa_{\mathrm{ext}}=\kappa/2$ ورنين: $N_p=P/(\hbar\omega\kappa)$.
+\item التصميم المعتمد $R=20\,\mu$m ، $Q=10^7$ ، $P=500$ mW:
+\begin{equation}
+g_A/2\pi=3.524\ \mathrm{Hz}, \quad N_{\mathrm{pump}}=6.43\times10^{10}, \quad \kappa/2\pi=9.66\ \mathrm{MHz}, \quad G_A/2\pi=0.894\ \mathrm{MHz}, \quad G_A/\kappa=0.092
+\end{equation}
+$g_A,g_B$ من حقول اختبارية، ليست FEM.
+\item $G_{\mathrm{eff}}$ لا يحسب عدديا قبل $K$ و $\Delta_r$ و $\kappa_r$ الحقيقية.
+\end{itemize}
+
+% ===== 5. العودة =====
+\section{العودة: إلى الجذر بحكم صادق}
+الرحلة بدأت من جذر يسأل: هل تمنع الرياضيات القنوات المنافسة؟ الجواب: نعم، مغلقة.
+ومرت بالجسر يسأل: هل الاشتقاق مصحح؟ الجواب: نعم، بعد أربع تصحيحات.
+ووصلت إلى الفيزياء تسأل: هل عبرنا؟ الجواب: لا بعد، $G_A/\kappa=0.092\ll 1$.
+
+العودة ليست فشلا. العودة هي أن الشجرة عرفت حدودها: رياضيا مغلقة، عدديا تحتاج رفع $g$ بمعامل $\sim 11$ على الأقل، والناقص معلن لا مخفي: ملف واحد $n_{\mathrm{eff}}(m)$ من FEM يثبت $m_0$ و $K$ و $\Delta_A$ و $\Delta_B$، و $\kappa_r=\Gamma_{\mathrm{rad}}+\Gamma_{\mathrm{ext}}$ يعبئ $\gamma_v,\gamma_3,\gamma_{v3},G_2$.
+
+\section{الخلاصة}
+رحلة شجرة الجبري البنيوية اكتملت بنيويا: من جذرها، لجسرها، للفيزياء، والعودة. \textbf{الحكم النهائي: الجسر مصحح، ولم يغلق عدديا بعد — $G_A/\kappa=0.092$.}
+
+% ===== مراجع =====
+\section{المراجع}
+\begin{thebibliography}{9}
+\bibitem{agrawal} G. P. Agrawal, \textit{Nonlinear Fiber Optics}, 6th ed., Academic Press, 2019.
+\bibitem{boyd} R. W. Boyd, \textit{Nonlinear Optics}, 4th ed., Academic Press, 2020.
+\bibitem{kippenberg} T. J. Kippenberg, A. L. Gaeta, M. Lipson, M. L. Gorodetsky, Dissipative Kerr solitons in optical microresonators, \textit{Science} 361, eaan8083 (2018).
+\bibitem{schrieffer} J. R. Schrieffer, P. A. Wolff, Relation between the Anderson and Kondo Hamiltonians, \textit{Phys. Rev.} 149, 491 (1966).
+\bibitem{lindblad} G. Lindblad, On the generators of quantum dynamical semigroups, \textit{Commun. Math. Phys.} 48, 119 (1976).
+\end{thebibliography}
+
+% ===== ملحق =====
+\appendix
+\section{ملحق: كود التحقق العددي}
+\begin{english}
+\begin{verbatim}
+# bridgeNumbers(P=500 mW, Q=1e7)
+# kappa = omega/(2*Q), Np = P/(hbar*omega*kappa)
+# GA = 3.524*sqrt(Np), kappa/2pi = 9.66 MHz
+# GA/2pi = 0.894 MHz, GA/kappa = 0.092
+# G_eff: not computed - K and Delta_r not yet extracted
+\end{verbatim}
+\end{english}
+
+\end{document}
+% ================= END paper-ar.tex =================

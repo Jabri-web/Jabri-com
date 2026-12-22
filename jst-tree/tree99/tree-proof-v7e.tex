@@ -1,0 +1,150 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{margin=2cm}
+\usepackage{polyglossia}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[breakable]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setmainlanguage{english}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{tree-proof-v7e}
+\fancyhead[R]{Al-Jabri Tree Derivation}
+\fancyfoot[C]{\thepage\ -- From Sanaa to the World}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\newtcolorbox{mybox}[1]{colback=yellow!10,colframe=orange!70!black,title={#1},breakable}
+
+\begin{document}
+
+\begin{center}
+{\LARGE \textbf{tree-proof-v7e}}\\[4pt]
+{\large \textbf{Mathematical and Physical Derivation of the Al-Jabri Tree, Checked by Sample}}\\[4pt]
+Eng. Abdulla Mohammed Nasser Al-Jabri\\
+Independent Researcher\\
+Sana'a -- Republic of Yemen\\
+ORCID: 0009-0003-3319-3822\\
+jabri62018@gmail.com\\
+jabri-com.vercel.app -- Jabri Oasis\\
+16 December 2026 -- v7e
+\end{center}
+
+\section*{Project Card}
+\textbf{Project Name:} Mathematical and Physical Derivation of the Al-Jabri Tree, Checked by Sample.
+
+\textbf{Problem:}
+\begin{enumerate}
+\item The cut-tree definition $P_{\mathrm{cut}}$ and root $1$ were ambiguous, confusing definitional deletion with a domain restriction.
+\item Structural measurement, physical model, conditional derivation, and experimental proof were conflated.
+\item The basin identity and quadratic bound were stated without a separate construction proving disjointness.
+\item The sample sections contained placeholders instead of computed verification numbers.
+\end{enumerate}
+
+\textbf{Goals:}
+\begin{enumerate}
+\item Settle $P_{\mathrm{cut}}$ and root $1$ with two separate, explicit conventions.
+\item Close the Basin Law: recursion, disjointness by odd part, quadratic construction, and corrected identity.
+\item Separate the four levels without overreach.
+\item Present M-3.5.6 as a full conditional proof.
+\item Give a computed, re-runnable sample with explicit limits: no general proof that every number reaches $1$, no experimental spectrum proof.
+\item Make the file auditable: every result carries its proof grade.
+\end{enumerate}
+
+\section{Definitions}
+$T(n)=n/2$ if $n$ is even, and $3n+1$ if $n$ is odd.
+\[
+P_{\mathrm{full}}(n)=\{2n\}\cup\left\{\frac{n-1}{3}: n\equiv 4 \pmod 6,\ n>1\right\}.
+\]
+$B(r,D)=\{n: T^k(n)=r \text{ for } k\le D\}$, and $s_D(r)=|B(r,D)|$.
+Certificate rule: every edge must be recomputed directly from the law; any edge without a certificate is invalid.
+
+\section{Equations}
+$P_{\mathrm{struct}}(4)=\{8\}$: definitional deletion of $1$ in the cut tree.
+$P_{\mathrm{domain}}(n)=P_{\mathrm{full}}(n)\cap S$: a domain-only inspection restriction, whose properties do NOT transfer automatically to the full tree.
+Root $1$: in the full tree $T(1)=4$ and the edge $1\to 4$ exists, and $1$ is not terminal. In the cut tree $1$ is a conventional terminal root, the edge $1\to 4$ is definitionally removed, and the edge $2\to 1$ remains because $T(2)=1$.
+Basin recursion:
+\[
+B_0(r)=\{r\},\quad F_{d+1}(r)=\left(\bigcup_{n\in F_d(r)}P_{\mathrm{cut}}(n)\right)\setminus B_d(r),\quad B_{d+1}(r)=B_d(r)\cup F_{d+1}(r).
+\]
+
+\section{Hypotheses and Theorems}
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Statement & Grade & What proves / falsifies it \\
+\hline
+Path Reversal Law & Theorem & Direct even/odd substitution \\
+Basin Law & Theorem & Separate construction below \\
+Corrected Identity & Theorem & Corrected index + counting \\
+Quadratic Bound & Theorem & $p_k$ construction \\
+M-3.5.6 & Conditional & Proves only if condition holds \\
+Spectrum / Cut Hypothesis & Hypothesis & Not proven \\
+JST-Physical-1 & Conditional & Measurement + derivation, no experimental proof \\
+Every number reaches 1 & Open & Not proven \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Mathematical Derivation -- Basin Law Closed}
+\textbf{Step 1:} Forward orbit $T$. \textbf{Step 2:} Inverse $P_{\mathrm{full}}$.
+\textbf{Step 3:} Path Reversal Law: if $y_{i+1}\in T^{-1}(y_i)$ then $T(y_{i+1})=y_i$, by direct substitution.
+\textbf{Step 4:} Disjointness by odd part: every $n$ is uniquely $n=o\cdot 2^t$ with $o$ odd. If $o_1\ne o_2$ the two chains are disjoint. Parent uniqueness alone is not enough.
+\textbf{Step 5:} Basin recursion by the new frontier, as in Section 2.
+\textbf{Step 6:} Inclusion $B(40,D-3)\subseteq B(5,D)$ via $40\to 20\to 10\to 5$.
+\textbf{Step 7 -- Corrected Identity (Theorem):}
+\[
+B(5,D)=B(40,D-3)\sqcup C_D,\qquad |C_D|=D+2,\qquad s_D(5)=s_{D-3}(40)+D+2,\quad D\ge 3.
+\]
+The old formula $s_D(5)=s_D(40)+D-3$ was an indexing error: it used $s_D(40)$ instead of $s_{D-3}(40)$, and $D-3$ instead of $D+2$.
+Proof: partition $B(5,D)$ by whether the forward path passes through $40$. Paths through $40$ are exactly $B(40,D-3)$. The rest stay on the small trunk and its first branches, giving $C_D=\{3,5,6,10,20\}$ plus the doubling chain from $12$: $D=3$ gives $C=\{3,5,6,10,20\}$, $D=4$ adds $12$, $D=5$ adds $24$, $D=6$ adds $48$, and each depth adds exactly one new node, so $|C_D|=D+2$.
+Computed check: $D=3: 6=1+5$; $D=4: 9=3+6$; $D=5: 12=5+7$; $D=6: 16=8+8$; $D=7: 21=12+9$; $D=8: 28=18+10$; $D=9: 37=26+11$; $D=10: 49=37+12$.
+\textbf{Step 8 -- Quadratic Bound:} define $p_k=(5\cdot 2^{2k+1}-1)/3$. It is odd, strictly increasing, and distinct for distinct $k$. Define $N_k=\{p_k\cdot 2^t: 0\le t\le D-2k-2\}$. Then $N_k\subseteq B(5,D)$, disjoint by odd part, $|N_k|=D-2k-1$, and the sum is $D^2/4+O(D)$. Splitting $k$ by $k\bmod 4$ gives the four families $F_1,F_2,F_3,F_4$. Hence $s_D(5)\ge D^2/4+O(D)$.
+\textbf{Step 9 -- Limit:} the Basin Law describes basin size and growth; it does not prove that every number reaches $1$.
+
+\section{Physical Derivation JST-Physical-1}
+From postulates to dynamics to tree, not from the drawing. Law first, then table, then interpretation.
+\[
+\mathrm{Field}(n)=(\mathrm{depth}(n),\mathrm{width}(n),\mathrm{reverse\text{-}cost}(n)).
+\]
+Four separate levels: (1) structural measurement, (2) physical model, (3) conditional bridge derivation, (4) missing experimental proof. JST-Physical-1 is (1) and (3) only: no Hamiltonian proof of branch selection, no experimental proof.
+
+\section{Predictions and Challenge}
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+Prediction & Formula & Test & Falsifier \\
+\hline
+Basin growth & $s_D(5)\ge D^2/4+O(D)$ & Direct counting & Computed counterexample \\
+Basin identity & $s_D(5)=s_{D-3}(40)+D+2$ & Direct counting & Computed counterexample \\
+Path meeting & LCA & Meeting matrix & Matrix mismatch \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{mybox}{The Central Challenge}
+The Tree challenges finding any number that does not return to $1$ under Collatz. Find any $n\in \mathbb{N}^+$ whose orbit under $T$ does NOT reach $1$. The domain is $\mathbb{N}^+$, NOT $\mathbb{R}$: $T$ is not defined as a Collatz map on all reals. Status: Open. No such $n$ is known. Finding one would falsify the return claim; proving none exists is the missing general proof.
+\end{mybox}
+
+\section{Sample and Model}
+Verification only, not a general proof. Domain $n=1..200$. With bound $500$ steps: $200/200$ reach $1$. With bound $100$ steps: $162/200$; the rest are longer paths only, e.g.\ $27$ needs $111$ steps, not counterexamples. Path $16\to 1$ is $16,8,4,2,1$. Basin sizes: $B(5,D)=1,2,4,6,9,12,16$ and $B(40,D)=1,3,5,8,12,18,26$ for $D=0..6$. And $P_{\mathrm{full}}(4)=\{8,1\}$, $P_{\mathrm{full}}(1)=\{2\}$, $P_{\mathrm{full}}(5)=\{10\}$, $P_{\mathrm{full}}(16)=\{5,32\}$, $T(1)=4$.
+
+\section{Bridge and Its Derivation}
+M-1 forward base. M-2 direct inverse. M-3 path inverse. M-3.5.6 conditional derivation: hypotheses H1-H3 in full, then the equation of condition, then algebraic steps 1-4, then what is proved if the condition holds, and what is NOT proved if it is absent: no spectrum, no cut, no general return. M-4 basin identities. M-5 field formulation. The transition from a common $\Gamma$ to distinct $\Gamma_O,\Gamma_E$ is conditional only, with a scope note.
+
+\section{Conclusion}
+\textbf{What was done:} derivation, protocol, computed verification, closed Basin Law, corrected identity, separated levels, computed sample.\\
+\textbf{What was NOT done:} the measurement loop, a general proof that every number reaches $1$, an experimental spectrum proof.
+
+\section{Tree Images (1--10)}
+Images at \texttt{/jst-tree/image/jst-tree1.png} to \texttt{jst-tree10.png}: 1 Root and Layers, 2 Branching, 3 DNA, 4 EEO Cycle, 5 Bridge, 6 Sample 16, 7 Physical Model, 8 Journey, 9 Image 9, 10 Image 10. Included when the files exist:
+\IfFileExists{/jst-tree/image/jst-tree1.png}{\includegraphics[width=0.8\textwidth]{/jst-tree/image/jst-tree1.png}}{}
+\IfFileExists{/jst-tree/image/jst-tree2.png}{\includegraphics[width=0.8\textwidth]{/jst-tree/image/jst-tree2.png}}{}
+
+\section{References and Versions}
+JST v9.9.0 -- v2.0.0, Zenodo DOI 10.5281/zenodo.24900465 and 10.5281/zenodo.24833659 and 10.5281/zenodo.24843146. Full links in the corresponding HTML file.
+
+\end{document}

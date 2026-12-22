@@ -1,0 +1,565 @@
+% ================= tree99-en.tex =================
+% Jabri Structural Tree Journey — From Its Root to Its Bridge, to Physics, and Back
+% Compiler: XeLaTeX - Main document: tree99-en.tex
+% WITH title - WITH header - WITH footer - WITH symbols table - WITH derivations
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setotherlanguage{arabic}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\usepackage{fancyhdr}
+\definecolor{jstgreen}{HTML}{0B6B3A}
+\definecolor{jstred}{HTML}{B00020}
+\newcommand{\G}[1]{\textcolor{jstgreen}{\textbf{#1}}}
+\newcommand{\R}[1]{\textcolor{jstred}{\textbf{#1}}}
+\newcommand{\Pcut}{P_{\mathrm{cut}}}
+\newcommand{\Pfull}{P_{\mathrm{full}}}
+
+% ===== Header and footer =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small Eng. Abdulla Al-Jabri | JST}
+\fancyhead[L]{\small jabri-v930-en.tex — OE v9.3.0}
+\fancyfoot[R]{\small jabri-com.vercel.app}
+\fancyfoot[C]{\small \thepage}
+\fancyfoot[L]{\small DOI: 10.5281/zenodo.24843146}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ===== Paper metadata =====
+\title{\textbf{Jabri Structural Tree Journey\\ From Its Root to Its Bridge, to Physics, and Back}}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri \\ Independent Researcher — Sana'a, Republic of Yemen \\ ORCID: 0009-0003-3319-3822 \\ Email: jabri62018@gmail.com \\ Website: jabri-com.vercel.app}
+\date{4 December 2026 — OE v9.3.0 — Frozen draft \\ v9.2.0: DOI 10.5281/zenodo.24833659 \quad | \quad v9.3.0: DOI 10.5281/zenodo.24843146}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+This paper is not only a bridge, nor only a tree. It is a complete structural journey that starts from one root: the question of azimuthal selectivity, branches into two tables, builds a nonlinear coupling bridge, reaches measurable physics, and returns to the root with an honest verdict.
+At the root, we prove azimuthal selectivity is closed mathematically for $k\ge 3$ with smallest forbidden $|\Delta m|=6$, after enumerating all competing $\chi^{(3)}$ channels inside the five-mode set.
+At the bridge, we correct four problems: the $\sqrt{2}$ ambiguity in $g_B$, the $\Delta_r$ link, open Schrieffer-Wolff elimination, and the Lindblad-Lyapunov form without an undeclared injection term.
+In physics, we reach an honest number at the adopted design $R=20\,\mu$m, $Q=10^7$, $P=500$ mW: $G_A/\kappa=0.092$ from test fields.
+We return to the root with the verdict: the bridge is corrected mathematically, not yet closed numerically, requiring a factor $\sim 11$ increase in $g$, with one missing file: FEM $n_{\mathrm{eff}}(m)$.
+\end{abstract}
+\noindent\textbf{Keywords:} Jabri Structural Tree, JST, Si$_3$N$_4$, $\chi^{(3)}$, azimuthal selectivity, coupling bridge, Lindblad
+
+\begin{arabic}
+\begin{abstract}
+هذه الورقة ليست جسرا فقط، ولا شجرة فقط. هي رحلة بنيوية كاملة تبدأ من جذر واحد: سؤال الانتقائية السمتية، ثم تتفرع إلى جدولين، ثم إلى جسر اقتران لا خطي، ثم إلى فيزياء قابلة للقياس، ثم تعود إلى الجذر بحكم صادق.
+نثبت في الجذر أن الانتقائية السمتية مغلقة رياضيا عند $k\ge 3$ بأصغر $|\Delta m|=6$ ممنوع، بعد حصر كل قنوات $\chi^{(3)}$ المنافسة داخل المجموعة الخماسية.
+نبني في الجسر أربع مسائل مصححة: غموض $\sqrt{2}$ في $g_B$، وربط $\Delta_r$، وإزالة شريفر-ولف المفتوحة، وصيغة ليندبلاد-ليابونوف بدون حد حقن غير معلن.
+نصل في الفيزياء إلى رقم صادق عند التصميم المعتمد $R=20\,\mu$m و $Q=10^7$ و $P=500$ mW: $G_A/\kappa=0.092$ من حقول اختبارية.
+ونعود إلى الجذر بالحكم: الجسر مصحح رياضيا، ولم يغلق عدديا بعد، ويحتاج رفع $g$ بمعامل $\sim 11$، والناقص ملف واحد: $n_{\mathrm{eff}}(m)$ من FEM.
+\end{abstract}
+\noindent\textbf{الكلمات المفتاحية:} شجرة الجبري البنيوية ، JST ، Si$_3$N$_4$ ، $\chi^{(3)}$ ، انتقائية سمتية ، جسر اقتران ، ليندبلاد
+\end{arabic}
+
+\tableofcontents
+\newpage
+
+\section{The Root: The Structural Question}
+\subsection{Why a tree?}
+A tree is not decoration. Every branch is a derivation, every leaf is a number, and every root is a single question: do the mathematics forbid the competing channels, or do they let them steal the bridge?
+\subsection{The question}
+In a Si$_3$N$_4$ ring resonator, can a $\chi^{(3)}$ coupling bridge be built between azimuthal modes such that only two channels remain allowed, and all competing channels die?
+
+\subsection{Comprehensive Symbol Table}
+\label{sec:symbols}
+
+\begin{longtable}{p{3cm} p{8.5cm} p{2.5cm}}
+\caption{Comprehensive symbol table — grouped by type. Every symbol is defined here exactly once and used thereafter without redefinition.}
+\label{tab:symbols}\\
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Definition} & \textbf{Unit} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\multicolumn{3}{l}{\textbf{A. Mathematical symbols (Jabri Tree)}} \\
+\midrule
+$m_0$ & Reference azimuthal number of the pump mode & dimensionless \\
+$k$ & Structural shift parameter, $k\ge 3$ & dimensionless \\
+$u, m, v, p_2, p_3$ & The five modes in the five-mode set & dimensionless \\
+$\Delta m$ & Azimuthal mismatch: $\Delta m=(m_c+m_d)-(m_a+m_b)$ & dimensionless \\
+$E(x)$ & Even inverse DNA channel: $E(x)=2x$ & dimensionless \\
+$O(x)$ & Odd inverse DNA channel: $O(x)=(x-1)/3$ & dimensionless \\
+$T(n)$ & Forward Collatz map & dimensionless \\
+$W$ & DNA word over $\{E,O\}$ & dimensionless \\
+$e, o$ & Counts of $E$ and $O$ in $W$ & dimensionless \\
+$A(W)$ & Affine growth coefficient: $A=2^e/3^o$ & dimensionless \\
+$B(W)$ & Affine order coefficient & dimensionless \\
+$R(W)$ & $A(W)+B(W)$ & dimensionless \\
+$\Phi_W(x)$ & Affine form: $\Phi_W(x)=A(W)x+B(W)$ & dimensionless \\
+$\Pcut, \Pfull$ & Pruned and full predecessor laws & dimensionless \\
+\midrule
+\multicolumn{3}{l}{\textbf{B. Physical symbols (optical bridge)}} \\
+\midrule
+$\omega_q$ & Azimuthal mode frequency $q$ & rad/s \\
+$\omega_m, \omega_u, \omega_v, \omega_{p2}, \omega_{p3}$ & Frequencies of the five modes & rad/s \\
+$\Omega$ & Free spectral range: $\Omega=c/(n_0 R)$ & rad/s \\
+$R$ & Ring cavity radius & m \\
+$n_0$ & Reference refractive index & dimensionless \\
+$n_1$ & First-order dispersion coefficient & s/m \\
+$n_2$ & Nonlinear refractive index & m$^2$/W \\
+$n_{\mathrm{eff}}$ & Effective mode index & dimensionless \\
+$n_g$ & Group index & dimensionless \\
+$\kappa$ & Amplitude decay: $\kappa=\omega/(2Q)$ & rad/s \\
+$Q$ & Quality factor & dimensionless \\
+$\kappa_{\mathrm{ext}}$ & External coupling rate & rad/s \\
+$\kappa_r$ & Decay of the intermediate mode $r$ & rad/s \\
+$\Delta_r$ & Detuning of the intermediate mode $r$ & rad/s \\
+$\Delta_A, \Delta_B$ & Frequency mismatch of the two allowed channels & rad/s \\
+$\Delta_{\mathrm{net}}$ & $\Delta_A+\Delta_B$ & rad/s \\
+$\delta_{p2}, \delta_{p3}$ & Pump detunings & rad/s \\
+$\mathcal{D}$ & $\Delta_r^2+\kappa_r^2$ & (rad/s)$^2$ \\
+$g_A, g_B$ & Single-photon coupling & rad/s \\
+$G_A, G_B$ & Pump-enhanced coupling & rad/s \\
+$G_{\mathrm{eff}}$ & Effective coupling after eliminating $r$ & rad/s \\
+$G_2$ & Second-channel coupling after elimination & rad/s \\
+$\gamma_v, \gamma_3, \gamma_{v3}$ & Induced decay rates & rad/s \\
+$P$ & Pump power & W \\
+$\hbar$ & Reduced Planck constant & J$\cdot$s \\
+$N_{\mathrm{pump}}$ & Number of pump photons & dimensionless \\
+$\Gamma$ & Total dissipation rate & rad/s \\
+$\eta$ & Path efficiency & dimensionless \\
+$\chi^{(3)}_{ijkl}$ & Third-order nonlinear susceptibility tensor & m$^2$/V$^2$ \\
+$\varepsilon_0$ & Vacuum permittivity & F/m \\
+$\varepsilon_r$ & Relative permittivity & dimensionless \\
+$\mu_r$ & Relative permeability & dimensionless \\
+$E_m, E_\mu$ & Mode electric field & V/m \\
+$E_x$ & Transverse field component & V/m \\
+$e_\mu$ & Normalized mode field $\mu$ & V/m \\
+$\tilde{e}_\mu$ & Unnormalized mode field & V/m \\
+$\mathcal{I}_A, \mathcal{I}_B$ & Coupling integrals over the core & m$^{-3}$ \\
+$a_\mu, a_\mu^\dagger$ & Mode $\mu$ annihilation and creation operators & dimensionless \\
+$H_{NL}$ & Nonlinear interaction Hamiltonian & J \\
+$H_2, H_4$ & Channel Hamiltonians & J \\
+$L_{\mu,\mathrm{eff}}$ & Effective Lindblad operator & s$^{-1/2}$ \\
+$A_{\mathrm{eff}}$ & Effective Lyapunov operator & rad/s \\
+$\bar{\rho}$ & Steady-state density matrix & dimensionless \\
+$K$ & $D_2/(4\pi)$ & Hz \\
+$D_1, D_2$ & First- and second-order dispersion coefficients & rad/s \\
+\midrule
+\multicolumn{3}{l}{\textbf{C. Numerical symbols (adopted design)}} \\
+\midrule
+$k=3$ & Structural shift in the adopted design & dimensionless \\
+$m_0=733$ & Reference azimuthal number for the reference design ($R=100\,\mu$m) & dimensionless \\
+$m_0=147$ & Provisional reference azimuthal number for the adopted design ($R=20\,\mu$m) & dimensionless \\
+$w=0.80\,\mu$m & Waveguide width & m \\
+$h=0.40\,\mu$m & Waveguide height & m \\
+\end{longtable}
+
+\section{Branch One: Table 1 — Azimuthal Selectivity}
+\subsection{Generalized azimuthal assignment}
+\begin{equation}
+m_u=m_0-4, \quad m_m=m_0+2k-3, \quad m_v=m_0+6k-2, \quad m_{p2}=m_0-4k-5, \quad m_{p3}=m_0+4k-2
+\end{equation}
+Reference design $R=100\,\mu$m, $m_0=733$. Adopted design $R=20\,\mu$m, $w=0.80\,\mu$m, $h=0.40\,\mu$m, $m_0=147$ provisional from scaling $733\times20/100$, to be finalized from FEM $n_{\mathrm{eff}}(m)$.
+
+\subsection{Channel enumeration}
+A $\chi^{(3)}$ channel inside the five-mode set is $a+b \to c+d$ with $\Delta m=(m_c+m_d)-(m_a+m_b)=0$.
+The number of unordered pairs with repetition from 5 modes is $\binom{5+2-1}{2}=15$. Raw combinations: $15\times15=225$. After removing the trivial channel, its reverse, and the channels not touching $u,m$, exactly eight channels remain that touch the bridge.
+
+\subsection*{Derivation: eight-channel enumeration}
+The number of unordered pairs with repetition from 5 modes is $\binom{5+2-1}{2}=\binom{6}{2}=15$. Ordered pairs: $15\times15=225$. We remove:
+\begin{itemize}
+\item the trivial channel $a+b\to a+b$ (5 cases);
+\item the channel and its reverse (double counting, factor 2);
+\item channels not touching $\{u,m\}$ — i.e. those involving only $\{v,p_2,p_3\}$: $\binom{3+2-1}{2}=6$ pairs, $6\times6=36$ ordered.
+\end{itemize}
+After these exclusions, exactly \textbf{eight channels} remain that touch the bridge; they appear in Table~\ref{tab:channels}.
+
+\subsection{Result}
+\begin{table}[h]
+\centering\small
+\caption{The eight channels and the verdict at $k=3$.}
+\label{tab:channels}
+\begin{tabular}{lll}
+\toprule
+\textbf{Channel} & \textbf{$\Delta m$} & \textbf{Verdict at $k=3$} \\
+\midrule
+$v+p_2 \to m+u$ & $0$ & \G{allowed} \\
+$u+p_3 \to 2m$ & $0$ & \G{allowed} \\
+$p_2+p_3 \to m+u$ & $2k$ & \R{forbidden} — 6 \\
+$2p_2 \to 2m$ & $12k+4$ & \R{forbidden} — 40 \\
+$2p_3 \to 2u$ & $-8k-4$ & \R{forbidden} — 28 \\
+$v+p_2 \to 2m$ & $2k+1$ & \R{forbidden} — 7 \\
+$v+p_3 \to 2m$ & $-6k-2$ & \R{forbidden} — 20 \\
+$p_2+p_3 \to 2m$ & $4k+1$ & \R{forbidden} — 13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Branch Two: The Bridge — Table 2 Corrected}
+\subsection{Derivation of $g_A$ and $g_B$}
+\begin{equation}
+H_{NL}=-\frac{\varepsilon_0}{4}\int \chi^{(3)}_{xxxx}\,E_x^4\,d^3r, \quad
+E_x=\sum_\mu \sqrt{\frac{\hbar\omega_\mu}{2\varepsilon_0}}[e_\mu a_\mu+e_\mu^* a_\mu^\dagger]
+\end{equation}
+After the rotating-wave approximation and summing over permutations: $\frac14\cdot\frac14\cdot6=\frac38$.
+\begin{equation}
+g_A=-\frac{3\hbar\sqrt{\omega_m\omega_u\omega_v\omega_{p2}}}{8}\,\varepsilon_0\mathcal{I}_A, \quad
+g_B=-\frac{3\hbar\omega_m\sqrt{\omega_u\omega_{p3}}}{8}\,\varepsilon_0\mathcal{I}_B
+\end{equation}
+\begin{equation}
+\langle 2_m|H/\hbar|u,p_3\rangle = \sqrt{2}\,g_B
+\end{equation}
+The $\sqrt{2}$ belongs to the state, not to the coupling.
+
+\subsection*{Derivation: the $3/8$ prefactor in $g_A$ and $g_B$}
+Start from the third-order nonlinear Hamiltonian in the rotating-wave approximation:
+\begin{equation}
+H_{NL}=-\frac{\varepsilon_0}{4}\int \chi^{(3)}_{xxxx}\,E_x^4\,d^3r.
+\end{equation}
+Expand $E_x=\sum_\mu \mathcal{E}_\mu(e_\mu a_\mu+e_\mu^* a_\mu^\dagger)$ with $\mathcal{E}_\mu=\sqrt{\hbar\omega_\mu/(2\varepsilon_0)}$.
+
+\textbf{Step 1 — expand $E_x^4$:}
+\begin{equation}
+E_x^4=\sum_{\mu_1\mu_2\mu_3\mu_4}\mathcal{E}_{\mu_1}\mathcal{E}_{\mu_2}\mathcal{E}_{\mu_3}\mathcal{E}_{\mu_4}(e_{\mu_1}a_{\mu_1}+e_{\mu_1}^*a_{\mu_1}^\dagger)\cdots(e_{\mu_4}a_{\mu_4}+e_{\mu_4}^*a_{\mu_4}^\dagger).
+\end{equation}
+
+\textbf{Step 2 — select the rotating-wave terms:} for $g_A$ (channel $v+p_2\to m+u$), the surviving operator is $a_m^\dagger a_u^\dagger a_v a_{p2}$. The number of permutations yielding this operator is $\binom{4}{2}=6$ valid orderings (two distinct creations and two distinct annihilations).
+
+\textbf{Step 3 — combine:}
+\begin{equation}
+\frac14\cdot\frac14\cdot 6=\frac38.
+\end{equation}
+The first $1/4$ comes from $-\varepsilon_0/4$; the second $1/4$ from $\mathcal{E}_\mu^2=\hbar\omega_\mu/(2\varepsilon_0)$ applied four times ($(\hbar/2\varepsilon_0)^2\cdot 4=\hbar^2/(4\varepsilon_0^2)$) times $\varepsilon_0$; the factor $6$ from the six surviving permutations. Net: $3/8$.
+
+\textbf{Step 4 — read off $g_A$:}
+\begin{equation}
+g_A=-\frac{3\hbar\sqrt{\omega_m\omega_u\omega_v\omega_{p2}}}{8}\,\varepsilon_0\mathcal{I}_A.
+\end{equation}
+For $g_B$ (channel $u+p_3\to 2m$), the target operator is $a_m^{\dagger 2}a_u a_{p3}$; the binomial factor gives $\binom{4}{1}=4$, but pair creation brings $\sqrt{2!}=\sqrt{2}$, absorbed into the matrix element $\langle 2_m|H/\hbar|u,p_3\rangle=\sqrt{2}\,g_B$ rather than into $g_B$ itself.
+
+\subsection{The $\Delta_r$ link}
+\begin{equation}
+\delta_{p2}=\Delta_A-\Delta_r, \quad \delta_{p3}=\Delta_B+\Delta_r, \quad \delta_{p2}+\delta_{p3}=\Delta_{\mathrm{net}}
+\end{equation}
+
+\subsection*{Derivation: the $\Delta_r$ link}
+Let $\Delta_A$ and $\Delta_B$ be the bare frequency mismatches of the two allowed channels with the intermediate mode $r$ at resonance. The two pump detunings $\delta_{p2}$ and $\delta_{p3}$ must satisfy:
+\begin{equation}
+\delta_{p2}=\Delta_A-\Delta_r,\qquad \delta_{p3}=\Delta_B+\Delta_r.
+\end{equation}
+Sum:
+\begin{equation}
+\delta_{p2}+\delta_{p3}=\Delta_A+\Delta_B\equiv\Delta_{\mathrm{net}}.
+\end{equation}
+Hence $\Delta_r$ is the single operating degree of freedom that splits the net detuning between the two pumps:
+\begin{equation}
+\Delta_r=\Delta_A-\delta_{p2}=\delta_{p3}-\Delta_B.
+\end{equation}
+At the adopted design, $k=3$ gives $\Delta_A/2\pi=-520K$, $\Delta_B/2\pi=-98K$, $\Delta_{\mathrm{net}}/2\pi=-618K$, so $\Delta_r$ can be tuned to put either channel on resonance.
+
+\subsection{Open Schrieffer-Wolff elimination}
+\begin{equation}
+\dot{c}_r=-(\kappa_r+i\Delta_r)c_r-i(G_Ac_v+G_B^*c_{3k}), \quad \mathcal{D}=\Delta_r^2+\kappa_r^2
+\end{equation}
+\begin{equation}
+\gamma_v=\frac{\kappa_r|G_A|^2}{\mathcal{D}}, \quad \gamma_3=\frac{\kappa_r|G_B|^2}{\mathcal{D}}, \quad \gamma_{v3}=\frac{\kappa_r G_A^*G_B^*}{\mathcal{D}}, \quad \sqrt{6}\,G_2=-\frac{\Delta_r G_A^*G_B^*}{\mathcal{D}}
+\end{equation}
+Under the condition $|\Delta_r+i\kappa_r|\gg|G_A|,|G_B|$. At the adopted design $|G_A|/2\pi=0.894$ MHz, requiring $\sqrt{\Delta_r^2+\kappa_r^2}/2\pi\ge8.94$ MHz at $\eta\ge10$. This is the declared falsification condition.
+
+\subsection*{Derivation: open Schrieffer-Wolff elimination}
+Start from the linearized Langevin equation for the intermediate mode $r$:
+\begin{equation}
+\dot{c}_r=-(\kappa_r+i\Delta_r)c_r-i(G_Ac_v+G_B^*c_{3k}).
+\end{equation}
+In the adiabatic limit $|\Delta_r+i\kappa_r|\gg|G_A|,|G_B|$, set $\dot{c}_r\approx 0$:
+\begin{equation}
+c_r\approx -\frac{i(G_Ac_v+G_B^*c_{3k})}{\kappa_r+i\Delta_r}.
+\end{equation}
+Substitute into the equations for $c_v$ and $c_{3k}$ and define $\mathcal{D}=\Delta_r^2+\kappa_r^2$. The induced terms are:
+\begin{align}
+\gamma_v&=\frac{\kappa_r|G_A|^2}{\mathcal{D}}, &
+\gamma_3&=\frac{\kappa_r|G_B|^2}{\mathcal{D}},\\
+\gamma_{v3}&=\frac{\kappa_r G_A^*G_B^*}{\mathcal{D}}, &
+\sqrt{6}\,G_2&=-\frac{\Delta_r G_A^*G_B^*}{\mathcal{D}}.
+\end{align}
+Validity condition: $|G_A|/2\pi=0.894$ MHz at the adopted design requires $\sqrt{\Delta_r^2+\kappa_r^2}/2\pi\ge 8.94$ MHz at $\eta\ge 10$.
+
+\subsection{Dispersion and $K$}
+\begin{equation}
+\Delta_A/2\pi=-K(48k^2+28k+4), \quad \Delta_B/2\pi=-K(8k^2+8k+2), \quad \Delta_{\mathrm{net}}/2\pi=-K(56k^2+36k+6)
+\end{equation}
+At $k=3$: $\Delta_A/2\pi=-520K$, $\Delta_B/2\pi=-98K$, $\Delta_{\mathrm{net}}/2\pi=-618K$.
+
+\subsection*{Derivation: dispersion and $K$}
+Expand the azimuthal frequency around $m_0$:
+\begin{equation}
+\omega(\mu)=\omega_0+D_1\mu+\tfrac12 D_2\mu^2+O(\mu^3),
+\end{equation}
+with $\mu$ the offset from $m_0$:
+\begin{equation}
+\mu_v=6k-2,\quad \mu_u=-4,\quad \mu_m=2k-3,\quad \mu_{p2}=-4k-5,\quad \mu_{p3}=4k-2.
+\end{equation}
+The two channel mismatches are $\Delta_A=\omega_m+\omega_u-\omega_v-\omega_{p2}$ and $\Delta_B=2\omega_m-\omega_u-\omega_{p3}$. Substituting and using $\mu_v+\mu_{p2}=\mu_m+\mu_u$ (momentum conservation) eliminates $D_1$, leaving:
+\begin{align}
+\Delta_A/2\pi&=-K(48k^2+28k+4),\\
+\Delta_B/2\pi&=-K(8k^2+8k+2),\\
+\Delta_{\mathrm{net}}/2\pi&=-K(56k^2+36k+6),
+\end{align}
+where $K\equiv D_2/(4\pi)$. At $k=3$: $\Delta_A/2\pi=-520K$, $\Delta_B/2\pi=-98K$, $\Delta_{\mathrm{net}}/2\pi=-618K$.
+
+\subsection{Lindblad-Lyapunov — corrected}
+\begin{equation}
+L_{\mu,\mathrm{eff}}=-\frac{\sqrt{2\kappa_\mu}}{\kappa_r+i\Delta_r}\,|\mathrm{loss}_{r,\mu}\rangle\,(G_A\langle e_v|+G_B^*\langle e_{3k}|)
+\end{equation}
+\begin{equation}
+\mathcal{L}\bar{\rho}=0 \iff A_{\mathrm{eff}}\bar{\rho}+\bar{\rho}A_{\mathrm{eff}}^\dagger=\sum_\alpha L_{\alpha,\mathrm{eff}}\bar{\rho}L_{\alpha,\mathrm{eff}}^\dagger
+\end{equation}
+The $|e_0\rangle\langle e_0|$ term is dropped.
+
+\subsection*{Derivation: Lindblad-Lyapunov form}
+The effective jump operators after eliminating $r$ are:
+\begin{equation}
+L_{\mu,\mathrm{eff}}=-\frac{\sqrt{2\kappa_\mu}}{\kappa_r+i\Delta_r}\,|\mathrm{loss}_{r,\mu}\rangle\,(G_A\langle e_v|+G_B^*\langle e_{3k}|).
+\end{equation}
+The steady-state density matrix $\bar{\rho}$ satisfies $\mathcal{L}\bar{\rho}=0$, i.e.:
+\begin{equation}
+\mathcal{L}\bar{\rho}\equiv -i[H_{\mathrm{eff}},\bar{\rho}]+\sum_\alpha\Bigl(L_\alpha\bar{\rho}L_\alpha^\dagger-\tfrac12\{L_\alpha^\dagger L_\alpha,\bar{\rho}\}\Bigr)=0.
+\end{equation}
+Grouping the anti-commutator $\sum_\alpha L_\alpha^\dagger L_\alpha\equiv A_{\mathrm{eff}}+A_{\mathrm{eff}}^\dagger$ and dropping the $|e_0\rangle\langle e_0|$ injection term (declared absent):
+\begin{equation}
+A_{\mathrm{eff}}\bar{\rho}+\bar{\rho}A_{\mathrm{eff}}^\dagger=\sum_\alpha L_{\alpha,\mathrm{eff}}\bar{\rho}L_{\alpha,\mathrm{eff}}^\dagger.
+\end{equation}
+The dropped term would only be valid with an explicit injection source; without it, the equation is exact for the passive device.
+
+\section{Physics: From Bridge to Measurement}
+\subsection{FEM protocol}
+\begin{table}[h]
+\centering\small
+\caption{FEM protocol — one output closes every gap.}
+\begin{tabular}{p{2.5cm} p{5.5cm} p{5.5cm}}
+\toprule
+\textbf{Step} & \textbf{Input} & \textbf{Output} \\
+\midrule
+1. Mode & $\nabla\times(\mu_r^{-1}\nabla\times E_m)-(\omega_m/c)^2\varepsilon_r E_m=0$ & $E_\mu$, $n_{\mathrm{eff}}$, $n_g$ \\
+2. Normalization & $\tilde{e}_\mu=E_\mu/\sqrt{2\pi\iint\varepsilon_0 n_{\mathrm{eff}} n_g |E_\mu|^2}$ & $e_\mu$ \\
+3. Material & $\chi^{(3)}_{xxxx}=\frac43\varepsilon_0 c n_0^2 n_2$, $n_2=2.4\times10^{-19}$ m$^2$/W & $\chi^{(3)}_{ijkl}$ \\
+4-5. Coupling & $g_A,g_B$ integrated over the core with prefactor $3/8$ & $g_A,g_B$ from FEM \\
+6. Dispersion & $\omega_m=m c/[R\,n_{\mathrm{eff}}(m)]$ & $D_1,D_2,K,\Delta_A,\Delta_B$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Honest numerical results}
+\begin{itemize}
+\item $\kappa=\omega/(2Q)$ amplitude decay, energy decay $2\kappa$. At critical coupling $\kappa_{\mathrm{ext}}=\kappa/2$: $N_p=P/(\hbar\omega\kappa)$.
+\item $R=20\,\mu$m, $Q=10^7$, $P=500$ mW:
+\begin{equation}
+g_A/2\pi=3.524\ \mathrm{Hz}, \quad N_{\mathrm{pump}}=6.43\times10^{10}, \quad \kappa/2\pi=9.66\ \mathrm{MHz}, \quad G_A/2\pi=0.894\ \mathrm{MHz}, \quad G_A/\kappa=0.092
+\end{equation}
+$g_A,g_B$ are from test fields, not FEM. $G_{\mathrm{eff}}$ is not computed before the real $K$, $\Delta_r$, $\kappa_r$.
+\end{itemize}
+
+\subsection*{Derivation: $N_{\mathrm{pump}}$ at critical coupling}
+The intracavity photon number at steady state under external pump $P$ is:
+\begin{equation}
+N_p=\frac{2\kappa_{\mathrm{ext}}\,P}{\hbar\omega\bigl(\kappa^2+\Delta_p^2\bigr)}.
+\end{equation}
+At critical coupling $\kappa_{\mathrm{ext}}=\kappa/2$ and on resonance $\Delta_p=0$:
+\begin{equation}
+N_p=\frac{2(\kappa/2)\,P}{\hbar\omega\kappa^2}=\frac{P}{\hbar\omega\kappa}.
+\end{equation}
+At $P=500$ mW, $\omega/2\pi=193.3$ THz, $\kappa/2\pi=9.66$ MHz: $N_{\mathrm{pump}}=6.43\times10^{10}$.
+
+\section{Return: Back to the Root with an Honest Verdict}
+The journey began at a root that asks: do the mathematics forbid the competing channels? The answer: yes, closed.
+It passed the bridge asking: is the derivation corrected? The answer: yes, after four corrections.
+It reached physics asking: have we crossed? The answer: not yet, $G_A/\kappa=0.092\ll 1$.
+
+\subsection{What is proven, what is computed, what is missing}
+\begin{table}[h]
+\centering\small
+\caption{No item moves from one row to another without new evidence.}
+\begin{tabular}{p{3.2cm} p{10.5cm}}
+\toprule
+\textbf{Status} & \textbf{Items} \\
+\midrule
+\G{Proven mathematically} & Eight-channel enumeration and closing of selectivity at $k\ge3$; derivation of $g_A,g_B$ with prefactor $3/8$ and resolution of $\sqrt{2}$; the $\Delta_r$ link; Schrieffer-Wolff formulas with their validity condition; Lindblad-Lyapunov without an undeclared injection term \\
+\midrule
+\textbf{Computed from test fields} & $g_A/2\pi=3.524$ Hz; $N_{\mathrm{pump}}=6.43\times10^{10}$; $G_A/\kappa=0.092$; exclusion bound $\ge8.94$ MHz at $\eta\ge10$ \\
+\midrule
+\R{Declared missing} & FEM $n_{\mathrm{eff}}(m)$; final $m_0$, $K$, $\Delta_A$, $\Delta_B$; real $\kappa_r$; FEM $g_A,g_B$; numerical $G_{\mathrm{eff}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+The structural journey of the Jabri Tree is complete structurally: from its root, to its bridge, to physics, and back. \textbf{Final verdict: the bridge is corrected, not yet closed numerically — $G_A/\kappa=0.092$.}
+
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{agrawal} G. P. Agrawal, \textit{Nonlinear Fiber Optics}, 6th ed., Academic Press, 2019.
+\bibitem{boyd} R. W. Boyd, \textit{Nonlinear Optics}, 4th ed., Academic Press, 2020.
+\bibitem{kippenberg} T. J. Kippenberg et al., Dissipative Kerr solitons in optical microresonators, \textit{Science} 361, eaan8083 (2018).
+\bibitem{schrieffer} J. R. Schrieffer, P. A. Wolff, \textit{Phys. Rev.} 149, 491 (1966).
+\bibitem{lindblad} G. Lindblad, \textit{Commun. Math. Phys.} 48, 119 (1976).
+\end{thebibliography}
+
+\appendix
+\section{Appendix: Numerical Verification Code}
+\begin{verbatim}
+# kappa = omega/(2*Q), Np = P/(hbar*omega*kappa)
+# GA = 3.524*sqrt(Np), GA/2pi = 0.894 MHz, GA/kappa = 0.092
+# SW bound >= 8.94 MHz (eta>=10)
+# G_eff: not computed - K and Delta_r not yet extracted
+\end{verbatim}
+
+% ===== Appendix: latest releases — links only =====
+\clearpage
+\section*{Appendix: Latest Releases — Links Only}
+\addcontentsline{toc}{section}{Appendix: Latest Releases}
+
+\begin{center}
+\small
+JST-17 AB — Tree v9.9.0 — 16 December 2026\\
+From Sana'a to the World.
+\end{center}
+
+\subsection*{1. v9.9.0 — latest}
+DOI: 10.5281/zenodo.25298518 \\
+Release: \url{https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0} \\
+Zenodo: \url{https://zenodo.org/records/25298518}
+
+\subsection*{2. v9.8.0}
+DOI: 10.5281/zenodo.25297599 \\
+Release: \url{https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0} \\
+Zenodo: \url{https://zenodo.org/records/25297599}
+
+\subsection*{3. v9.7.0}
+DOI: 10.5281/zenodo.25295795 \\
+Release: \url{https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0} \\
+Zenodo: \url{https://zenodo.org/records/25295795}
+
+\subsection*{4. v9.6.0}
+DOI: 10.5281/zenodo.25294986 \\
+Release: \url{https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0} \\
+Zenodo: \url{https://zenodo.org/records/25294986}
+
+\subsection*{5. v4.4.4 — JST-DNA Memory}
+DOI: 10.5281/zenodo.25261372 \\
+Release: \url{https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4} \\
+Zenodo: \url{https://zenodo.org/records/25261372}
+
+\subsection*{6. v4.3.3 — What Theory}
+DOI: 10.5281/zenodo.25259668 \\
+Release: \url{https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3} \\
+Zenodo: \url{https://zenodo.org/records/25259668}
+
+\subsection*{7. v4.2.2 — What Story}
+DOI: 10.5281/zenodo.25258154 \\
+Release: \url{https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2} \\
+Zenodo: \url{https://zenodo.org/records/25258154}
+
+\subsection*{8. v4.1.1 — JST Tree Bridge}
+DOI: 10.5281/zenodo.25257034 \\
+Release: \url{https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1} \\
+Zenodo: \url{https://zenodo.org/records/25257034}
+
+\subsection*{9. v3.0.0 — JST Tree Sample Test}
+DOI: 10.5281/zenodo.25164907 \\
+Release: \url{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0} \\
+Zenodo: \url{https://zenodo.org/records/25164907}
+
+\subsection*{10. v2.0.0 — JST Tree Challenge}
+DOI: 10.5281/zenodo.25156389 \\
+Release: \url{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0} \\
+Zenodo: \url{https://zenodo.org/records/25156389}
+% ===== end appendix links =====
+
+% ===== Appendix: figures — safe: missing image does not break PDF =====
+\clearpage
+\section*{Appendix: JST Tree Figures — 1 to 10}
+\addcontentsline{toc}{section}{Appendix: JST Tree Figures}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree1.png}{\includegraphics[width=0.95\textwidth]{jst-tree1.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{Figure 1 missing} \\ upload jst-tree1.png}}}
+\caption{JST Tree — Figure 1}
+\label{fig:jst-tree1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree2.png}{\includegraphics[width=0.95\textwidth]{jst-tree2.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{Figure 2 missing} \\ upload jst-tree2.png}}}
+\caption{JST Tree — Figure 2}
+\label{fig:jst-tree2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree3.png}{\includegraphics[width=0.95\textwidth]{jst-tree3.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{Figure 3 missing} \\ upload jst-tree3.png}}}
+\caption{JST Tree — Figure 3}
+\label{fig:jst-tree3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree4.png}{\includegraphics[width=0.95\textwidth]{jst-tree4.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{Figure 4 missing} \\ upload jst-tree4.png}}}
+\caption{JST Tree — Figure 4}
+\label{fig:jst-tree4}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree5.png}{\includegraphics[width=0.95\textwidth]{jst-tree5.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{Figure 5 missing} \\ upload jst-tree5.png}}}
+\caption{JST Tree — Figure 5}
+\label{fig:jst-tree5}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree6.png}{\includegraphics[width=0.95\textwidth]{jst-tree6.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{Figure 6 missing} \\ upload jst-tree6.png}}}
+\caption{JST Tree — Figure 6}
+\label{fig:jst-tree6}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree7.png}{\includegraphics[width=0.95\textwidth]{jst-tree7.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{Figure 7 missing} \\ upload jst-tree7.png}}}
+\caption{JST Tree — Figure 7}
+\label{fig:jst-tree7}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree8.png}{\includegraphics[width=0.95\textwidth]{jst-tree8.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{Figure 8 missing} \\ upload jst-tree8.png}}}
+\caption{JST Tree — Figure 8}
+\label{fig:jst-tree8}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree9.png}{\includegraphics[width=0.95\textwidth]{jst-tree9.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{Figure 9 missing} \\ upload jst-tree9.png}}}
+\caption{JST Tree — Figure 9}
+\label{fig:jst-tree9}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{jst-tree10.png}{\includegraphics[width=0.95\textwidth]{jst-tree10.png}}{\fbox{\parbox{0.9\textwidth}{\centering \textbf{Figure 10 missing} \\ upload jst-tree10.png}}}
+\caption{JST Tree — Figure 10}
+\label{fig:jst-tree10}
+\end{figure}
+% ===== end appendix figures =====
+
+\end{document}

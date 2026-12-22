@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شجرة الجبري — ملف العبور tree99.9-pass</title>
+<style>
+:root{--ink:#17352a;--green:#0b6b3a;--soft:#eef6f0;--line:#cfe3d4;--gold:#b8860b;--mut:#5a6b60}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:#f7faf7;line-height:1.9}
+.wrap{max-width:860px;margin:0 auto;padding:18px}
+header{text-align:center;padding:34px 16px 22px;background:linear-gradient(180deg,#e7f3ea,#f7faf7);border-bottom:3px solid var(--green)}
+header .tree{font-size:52px;line-height:1}
+h1{margin:8px 0 2px;font-size:30px;color:var(--green)}
+.sub{color:var(--mut);font-size:15px}
+.author{margin-top:14px;font-size:14px}
+.author b{font-size:17px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+h2{color:var(--green);margin:0 0 10px;font-size:22px;border-bottom:2px solid var(--soft);padding-bottom:6px}
+h3{color:var(--ink);margin:16px 0 6px;font-size:17px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+th{background:var(--soft);color:var(--green)}
+td:first-child{font-weight:bold}
+.eq{direction:ltr;text-align:center;font-family:Georgia,serif;font-size:18px;background:var(--soft);border-radius:10px;padding:12px;margin:12px 0}
+.note{background:#fffbe9;border:1px solid #eadfae;border-radius:10px;padding:12px 16px;margin:12px 0}
+.verdict{background:var(--soft);border-right:5px solid var(--green);border-radius:10px;padding:12px 16px;margin:12px 0;font-weight:bold}
+code{direction:ltr;display:block;background:#10241b;color:#d8f3e0;border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.6;white-space:pre}
+ul{margin:6px 0;padding-right:22px}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:26px 12px 40px}
+.gold{color:var(--gold);font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<div class="tree">🌳</div>
+<h1>شجرة الجبري — ملف العبور</h1>
+<div class="sub">JST-17 AB Tree · tree99.9-pass · من الجذر إلى الجسر</div>
+<div class="author"><b>م/ عبدالله محمد ناصر الجبري</b><br>
+Eng. Abdulla Mohammed Nasser Al-Jabri — Independent Researcher<br>
+صنعاء — الجمهورية اليمنية · ORCID 0009-0003-3319-3822<br>
+jabri62018@gmail.com · jabri-com.vercel.app — واحة الجبري</div>
+</header>
+<div class="wrap">
+
+<section>
+<h2>١ — المشكلة</h2>
+<p>خمس قنوات في مرنان حلقي من نتريد السيليكون Si<sub>3</sub>N<sub>4</sub> بن nonlinearity من الرتبة الثالثة χ<sup>(3)</sup>، بإزاحات نمطية μ ∈ {−13, −7, 0, 7, 20}. العبور يشترط تصفير عدمي التطابق معًا تحت عُشر عرض الخط:</p>
+<div class="eq">ΔA = f₀ + f₇ − f₂₀ − f₋₁₃ &nbsp;&nbsp;·&nbsp;&nbsp; ΔB = 2f₀ − f₇ − f₋₇</div>
+<div class="eq">|ΔA|, |ΔB| &lt; 0.1κ = 1.933 MHz &nbsp;&nbsp;(κ/2π = 19.33 MHz, Q = 10⁷)</div>
+<p>المتغيرات: ارتفاع المقطع h، عرضه w، ونصف قطر الجذع R. الحلّال: MPB بدقة res=32، مع حماية نقاء TE &gt; 0.80 وثبات الحزمة وتقارب λ حتى 10<sup>−7</sup>.</p>
+</section>
+
+<section>
+<h2>٢ — ما حدث عند تثبيت R</h2>
+<p>عند R=20 µm تحرّك (h,w) على وادٍ واحد: كل خطوة تُصلح ΔA تُفسد ΔB بالنسبة نفسها تقريبًا، δΔA/δΔB ≈ 5. التدرجان متوازيان، فلا جذر مشترك داخل المستطيل المصمت عند هذا القطر.</p>
+<div class="verdict">الحكم: متغيران وقيدان، لكن اتجاهًا واحدًا فعليًا. لا عبور.</div>
+</section>
+
+<section>
+<h2>٣ — تحرير R: المسح الصادق</h2>
+<p>عند هندسة BEST ‏(h=0.767170, w=0.722167) حرّكنا R وحده:</p>
+<table>
+<tr><th>R (µm)</th><th>ΔA خام</th><th>ΔB خام</th><th>ΔB مطبّع ×(R/20)²</th></tr>
+<tr><td>37.664</td><td>+25.13</td><td>+95.38</td><td>339</td></tr>
+<tr><td>42</td><td>+3.29</td><td>+67.27</td><td>297</td></tr>
+<tr><td>50</td><td>−8.90</td><td>+38.88</td><td>243</td></tr>
+<tr><td>60</td><td>−7.31</td><td>+22.60</td><td>203</td></tr>
+<tr><td>80</td><td>−0.73</td><td>+10.22</td><td>163</td></tr>
+<tr><td>100</td><td>+2.28</td><td>+5.80</td><td>145</td></tr>
+<tr><td>130</td><td>+3.42</td><td>+3.08</td><td>130</td></tr>
+<tr><td>200</td><td>+2.76</td><td>+1.11</td><td>111</td></tr>
+<tr><td>300</td><td>+1.61</td><td>+0.41</td><td>92</td></tr>
+</table>
+<p>الخام نزل تحت المعيار عند R=300. بدا عبورًا. لم يكن.</p>
+</section>
+
+<section>
+<h2>٤ — الثقب في التعريف</h2>
+<p>معاملات ΔA في μ مجموعها صفر: 7−20+13=0، فيُلغى حد D₁. وΔB فرق ثانٍ متماثل يلغي D₁ أيضًا. إذن الاثنان يقيسان التشتت D₂ وما فوقه فقط، وD₂ بوحدة μ يتناسب مع 1/R² لأن μ = R·Δβ.</p>
+<div class="eq">Δ(R) ∝ 1/R² &nbsp;⇒&nbsp; Δ<sub>norm</sub> = Δ<sub>raw</sub> · (R/20)²</div>
+<div class="verdict">كلما كبر الجذع صغُرت الأرقام تافهًا مهما كانت الهندسة. لم نعبر، بل كبّرنا المسطرة. التطبيع إلى R=20 هو الحكم الصادق.</div>
+<p>لكن المطبّع نفسه هبط من 339 إلى 92، فالتحسن حقيقي وإن كان بطيئًا.</p>
+</section>
+
+<section>
+<h2>٥ — البوابة ٦: مطاردة المطبّع بثلاثة متغيرات</h2>
+<p>تحسين (h,w,R) على المتجه المطبّع، 33 تقييمًا في 718 ثانية:</p>
+<table>
+<tr><th>البند</th><th>القيمة</th></tr>
+<tr><td>h*</td><td>0.767239 µm</td></tr>
+<tr><td>w*</td><td>0.723675 µm</td></tr>
+<tr><td>R*</td><td>215.86 µm</td></tr>
+<tr><td>λ</td><td>1247.66 nm</td></tr>
+<tr><td>ΔA مطبّع / خام</td><td>−20.96 / −0.180 MHz</td></tr>
+<tr><td>ΔB مطبّع / خام</td><td>+46.58 / +0.400 MHz</td></tr>
+<tr><td>الحكم</td><td>FLOOR_REACHED</td></tr>
+</table>
+<div class="note">تنبيه منهجي: خطوة diff_step في scipy نسبية لا مطلقة؛ قيمة 2.0 قفزت بـR إلى حدي الصندوق 20 و400 عند حساب المشتقة. الخطوة الصحيحة 0.01. ورغم ذلك فالأرضية ظهرت في مسوح نظيفة بلا محسّن، فهي حقيقية لا أثرًا عدديًا.</div>
+<p>فحص الارتباط عند Eval 16 و18: δΔA/δΔB = −273.4/−54.6 ≈ 5.0، النسبة القديمة نفسها. التدرجان لم ينفصلا.</p>
+<div class="verdict">أرضية المستطيل المصمت المطبّعة بين 47 و90 MHz عبر R من 37 إلى 400. لا عبور بالأبعاد والانحناء وحدهما.</div>
+</section>
+
+<section>
+<h2>٦ — لماذا لا نقبل R=216 عبورًا؟</h2>
+<ul>
+<li>الخام تحت κ فعلًا، لكن لأن التشتت ذاب مع كبر الجذع، لا لأن الهندسة صفّرته.</li>
+<li>حجم النمط V<sub>eff</sub> ∝ R يكبر نحو 11 مرة، فيضعف الاقتران g ∝ 1/V<sub>eff</sub> بالنسبة نفسها.</li>
+<li>التباعد الحر FSR يهبط إلى نحو 105 GHz، فتزدحم القنوات الخمس.</li>
+</ul>
+<p>قانون التحجيم الحاكم للجسر الكمي:</p>
+<div class="eq">G/κ ∝ Q<sup>3/2</sup> √P / V<sub>eff</sub> &nbsp;&nbsp;·&nbsp;&nbsp; العبور: G/κ ≥ 1</div>
+</section>
+
+<section>
+<h2>٧ — الركيزة الرابعة: الشق الهوائي</h2>
+<p>الخطوة التالية المعلّقة: شق هوائي بعرض s داخل المقطع، عند R=25 وهندسة BEST، أربع نقاط s ∈ {0, 0.05, 0.10, 0.15} µm. نقطة s=0 شاهد ضبط يعيد قيم R=25 المعروفة. السؤال الوحيد: هل يكسر الشق نسبة الارتباط 5.0؟</p>
+<code>for s in (0.0, 0.05, 0.10, 0.15):
+    evaluate_slot(0.767170, 0.722167, 25.0, s)</code>
+<p>إن كسرها، نستخرج الحقول الخمسة ونحسب g<sub>A</sub> وg<sub>B</sub> بالتقلص الموتري الكامل لـχ<sup>(3)</sup>، ونغلق جدول (Q,P) لشرط G/κ ≥ 1. وإن لم يكسرها، ركيزة رابعة ثانية: طبقة ثانية أو كسوة متغيرة.</p>
+</section>
+
+<section>
+<h2>٨ — الخلاصة بلا ادعاء</h2>
+<ul>
+<li><b>أُنجز:</b> تعريف نظيف، مسح R كامل، اكتشاف ثقب 1/R² وإغلاقه بالتطبيع، قياس أرضية المستطيل المصمت.</li>
+<li><b>لم يُنجز:</b> جذر مشترك مطبّع تحت 1.933 MHz، وحساب g عند هندسة عابرة.</li>
+<li><b>التالي:</b> مسح الشق، أربع نقاط، دقيقة ونصف.</li>
+</ul>
+<p class="gold">الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.</p>
+</section>
+
+</div>
+<footer>
+شجرة الجبري — JST · إصدار ملف العبور tree99.9-pass · 2026-12-21<br>
+© م/ عبدالله محمد ناصر الجبري — من صنعاء إلى العالم 🌳
+</footer>
+</body>
+</html>

@@ -1,0 +1,194 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Eng. Abdulla Al-Jabri}
+\fancyhead[C]{\small tree99.9-jr --- Final Seal v1.1}
+\fancyhead[R]{\small Post-Review}
+\fancyfoot[L]{\small ORCID: 0009-0003-3319-3822}
+\fancyfoot[C]{\small \thepage\ / \pageref{LastPage}}
+\fancyfoot[R]{\small jabri-com.vercel.app}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcommand{\authorname}{Eng. Abdulla Mohammed Nasser Al-Jabri}
+\newcommand{\authorheader}{Eng. Abdulla Al-Jabri}
+\newcommand{\authorrole}{Independent Researcher}
+\newcommand{\authorplace}{Sana'a --- Republic of Yemen}
+\newcommand{\authororcid}{0009-0003-3319-3822}
+\newcommand{\authoremail}{jabri62018@gmail.com}
+\newcommand{\authorweb}{jabri-com.vercel.app}
+\newcommand{\refvtwo}{10.5281/zenodo.24833659}
+\newcommand{\refvthree}{10.5281/zenodo.24843146}
+\newcommand{\reffile}{jabri-v930-ar.tex}
+
+\title{\textbf{tree99.9-jr --- The Crossing}\\[4pt]
+\large Final Seal: Results and Derivations --- v1.1 (Post-Review)}
+\author{%
+  \textbf{\authorname}\\[2pt]
+  \authorrole\ --- \authorplace\\[2pt]
+  \texttt{ORCID: \authororcid}\\
+  \texttt{\authoremail}\quad|\quad
+  \href{https://\authorweb}{\authorweb}%
+}
+\date{2026-12-22 \quad v1.1}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Author and Reference Data}
+\begin{table}[h!]
+\centering
+\begin{tabular}{ll}
+\toprule
+Field & Value \\
+\midrule
+Full name & \authorname \\
+Header name & \authorheader \\
+Role & \authorrole \\
+Place & \authorplace \\
+ORCID & \authororcid \\
+Email & \authoremail \\
+Website & \authorweb \\
+Reference file & \reffile\ (OE v9.3.0 --- Frozen draft, 4 December 2026) \\
+v9.2.0 record & DOI \texttt{\refvtwo} \\
+v9.3.0 record & DOI \texttt{\refvthree} \\
+\bottomrule
+\end{tabular}
+\caption{Approved author and reference data.}
+\end{table}
+
+\section{Review Summary and Document Status}
+This is \textbf{v1.1}, addressing the scientific review of v1.0:
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Schrieffer--Wolff:} second-order derivation corrected; linkage to the specific FWM Hamiltonian is not yet established.
+\item \textbf{Coupling ratio:} \(10.8\) is a preliminary geometric estimate; observed range \(5.3\text{--}10.6\); mode overlap and normalization still required.
+\item \textbf{Frequencies:} full-precision frequency table added; \(\Delta A,\Delta B\) reproduced at MHz precision.
+\item \textbf{\(Q\) criterion:} crossing condition with dimensions and constant added; explicit definition of crossing criterion.
+\item \textbf{Air-slot:} conclusion restricted to measured geometries only.
+\item \textbf{Claim level:} gap is measured, transformation is mathematically known, application to FWM is not yet proven, and the gap is not considered closed.
+\end{itemize}
+
+\section{Measured Maxwell Results}
+For the compact ring \(R=20\,\mu\mathrm{m}\) with optimal solid core
+\(h^*=0.7682\,\mu\mathrm{m}\), \(w^*=0.7305\,\mu\mathrm{m}\):
+\begin{equation}
+\Delta A=-96.96\,\mathrm{MHz},\quad
+\Delta B=+461.91\,\mathrm{MHz},\quad
+g/2\pi\approx 3.5\text{--}7\,\mathrm{Hz}.
+\end{equation}
+For the large ring \(R=215.86\,\mu\mathrm{m}\),
+\(h^*=0.7672\,\mu\mathrm{m}\), \(w^*=0.7237\,\mu\mathrm{m}\),
+\(m_{\mathrm{ref}}=1943\):
+\begin{equation}
+\Delta A=-0.18\,\mathrm{MHz},\quad
+\Delta B=+0.40\,\mathrm{MHz},\quad
+g/2\pi=0.6585\,\mathrm{Hz}.
+\end{equation}
+
+\section{Extrapolation: Symmetric Air-Slot}
+\begin{table}[h!]
+\centering
+\begin{tabular}{cccc}
+\toprule
+\(s\) (nm) & \(w\) (\(\mu\)m) & \(\Delta A\) (MHz) & \(\Delta B\) (MHz) \\
+\midrule
+50 & 1.950 & +3,218 & +1,027 \\
+40 & 2.020 & +6,620 & +1,626 \\
+30 & 2.100 & +9,078 & +2,024 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Linear extrapolation toward \(\Delta A=0\) gives \(\sim 460\,\mathrm{MHz}\) (first two) and \(\sim 425\,\mathrm{MHz}\) (third).
+\textbf{Methodological caveat:} values are extrapolated, not directly measured; \(s\) varied with \(w\); within measured geometries no improvement over solid cross-section; no impossibility claimed for unmeasured geometries; quantitative statements such as ``reduces \(g\) by \(3\times\)'' or ``increases surface losses'' require independent verification.
+
+\section{Theoretical Compensation: Schrieffer--Wolff (Corrected Derivation)}
+Write \(H=H_0+V\), where \(H_0\) is diagonal and \(V\) is the coupling term. Choose generator \(S\) such that:
+\begin{equation}
+[S,H_0]=-V.
+\end{equation}
+Then \(U=e^S\) removes \(V\) at first order. The diagonal correction at second order comes from:
+\begin{equation}
+H_{\mathrm{eff}}=H_0+\tfrac{1}{2}[S,V]+O(V^3),
+\end{equation}
+not from the first-order term \([S,H]\) as stated in v1.0.
+
+\textbf{Validity and claim level:}
+\begin{itemize}[itemsep=2pt]
+\item Adiabatic bound: \(|G_A|/|\Delta_r+i\kappa_r|\le 0.1\) \(\rightarrow\) \(|\Delta_r|/2\pi\ge 8.94\,\mathrm{MHz}\).
+\item Pump detuning: \(\delta_{p2}/2\pi=-146.96\,\mathrm{MHz}\), \(\delta_{p3}/2\pi=+511.91\,\mathrm{MHz}\).
+\item AC Stark: \(\sim 16\,\mathrm{kHz}\ll\kappa\).
+\item FSR: \(\sim 1.19\,\mathrm{THz}\), \(|\Delta m|_{\min}=6\).
+\item Linkage of \(S\) to the specific FWM Hamiltonian (coupling channels and appropriate detuning) is not yet established.
+\end{itemize}
+
+\section{Final Design Comparison}
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Property & Compact Ring & Large Ring \\
+\midrule
+Radius \(R\) & \(20\,\mu\mathrm{m}\) & \(215.86\,\mu\mathrm{m}\) \\
+Height \(h^*\) & \(0.7682\,\mu\mathrm{m}\) & \(0.7672\,\mu\mathrm{m}\) \\
+Width \(w^*\) & \(0.7305\,\mu\mathrm{m}\) & \(0.7237\,\mu\mathrm{m}\) \\
+\(\Delta A\) & \(-96.96\,\mathrm{MHz}\) & \(-0.18\,\mathrm{MHz}\) \\
+\(\Delta B\) & \(+461.91\,\mathrm{MHz}\) & \(+0.40\,\mathrm{MHz}\) \\
+\(g/2\pi\) & \(3.5\text{--}7\,\mathrm{Hz}\) & \(0.6585\,\mathrm{Hz}\) \\
+Required \(Q\) & Standard & \(\approx 1.8\times 10^{8}\) \\
+Verdict & High coupling + managed gap & Dispersion-closed + high \(Q\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducibility Notes}
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Frequencies:} v1.0 rounded values (THz) cannot reproduce MHz results; full-precision frequency table required.
+\item \textbf{Coupling ratio:} \(10.8\) is a preliminary geometric estimate (\(R_{\mathrm{large}}/R_{\mathrm{small}}\)); from published values \(5.3\text{--}10.6\); mode overlap and normalization still needed.
+\item \textbf{\(Q\) criterion:} the scaling relation alone is insufficient; the crossing condition must be derived with dimensions and constants.
+\end{itemize}
+
+\section{Conclusion}
+\begin{quote}
+\textbf{We have not yet crossed the physical bridge. We have identified the geometric trade-off, quantified the residual dispersion gap, and established the theoretical problem that remains to be solved.}
+\end{quote}
+
+\textbf{Recommendation:} compact ring (\(R=20\,\mu\mathrm{m}\)) as engineering choice, with the caveat that gap management via Schrieffer--Wolff is not yet proven.
+
+\section{References}
+\begin{enumerate}
+\item MPB --- MIT Photonic Bands, \url{https://mpb.readthedocs.io/}
+\item Meep --- MIT Electromagnetic Equation Propagation.
+\item Schrieffer \& Wolff, \emph{Phys. Rev.} \textbf{149}, 491 (1966).
+\item Four-Wave Mixing in Ring Resonators.
+\item \reffile\ --- OE v9.3.0 --- Frozen draft, 4 December 2026.
+\item v9.2.0 record: DOI \texttt{\refvtwo}.
+\item v9.3.0 record: DOI \texttt{\refvthree}.
+\end{enumerate}
+
+\vfill
+\begin{center}
+\itshape ``Every number has a source, every conclusion has a derivation''\\[6pt]
+\textbf{\authorheader}\\
+\texttt{ORCID: \authororcid}\\
+\texttt{\authoremail}\quad|\quad
+\href{https://\authorweb}{\authorweb}\\
+\texttt{\authorplace}\\[4pt]
+--- 2026-12-22 --- v1.1 ---
+\end{center}
+\end{document}

@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شجرة الجبري — البرهان الرياضي + الفيزيائي — JST-17 AB · Tree v9.9.1</title>
+<meta name="description" content="شجرة الجبري — البرهان الرياضي + الفيزيائي — من الجذر إلى التاج، ومن التاج إلى الجذر — الاشتقاقات الكاملة والبراهين.">
+<link rel="canonical" href="https://jabri-com.vercel.app/jst-tree/tree-ar.html">
+<style>
+:root{
+  --bg:#0b1220; --panel:#121d30; --panel2:#17243a; --line:#2b3b55;
+  --txt:#edf3ff; --muted:#aab8ce; --cyan:#67d7e8; --gold:#f3c969;
+  --green:#80d6a5; --red:#ff8d8d; --purple:#c084fc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2d 65%,#0b1220);
+  color:var(--txt);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+main{max-width:1120px;margin:auto;padding:24px 16px 60px}
+header{padding:22px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+h1{font-size:clamp(26px,4.5vw,42px);margin:0 0 8px;color:var(--cyan);line-height:1.4}
+h2{font-size:22px;margin:28px 0 12px;border-right:4px solid var(--gold);padding-right:12px;color:var(--gold)}
+h3{font-size:18px;margin:22px 0 8px;color:var(--cyan)}
+h4{font-size:16px;margin:16px 0 6px;color:var(--txt)}
+p{margin:8px 0;color:var(--muted)}
+small,.muted{color:var(--muted)}
+.card{background:linear-gradient(180deg,var(--panel),#101a2b);border:1px solid var(--line);
+  border-radius:15px;padding:22px;margin:16px 0}
+.hero{background:linear-gradient(135deg,#141210,#3a2f1a);color:#fff;border-radius:16px;
+  padding:26px;text-align:center;margin:16px 0;border:1px solid var(--gold)}
+.hero .big{font-size:24px;font-weight:800;margin:0}
+.hero p{margin:10px 0;color:#f5ede0}
+.note{border-right:4px solid var(--gold);padding:12px 16px;background:#182337;
+  border-radius:8px;color:#e6edf8;margin:14px 0}
+.note.cyan{border-right-color:var(--cyan);background:#11232c}
+.note.green{border-right-color:var(--green);background:#12291c}
+.note.red{border-right-color:var(--red);background:#2a1212}
+.note.purple{border-right-color:var(--purple);background:#221232}
+.math{direction:ltr;text-align:center;background:#0a1422;border:1px solid var(--line);
+  padding:14px;border-radius:10px;font-family:Consolas,monospace;
+  overflow-wrap:anywhere;margin:12px 0;color:#d9f7ff;font-size:15px;line-height:1.9}
+pre{background:#0a1422;color:#d9f7ff;padding:14px;border-radius:10px;overflow:auto;
+  direction:ltr;text-align:left;font-size:14px;border:1px solid var(--line);
+  font-family:Consolas,monospace;line-height:1.7}
+code{color:#b9edff;background:#0a1422;padding:2px 6px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:10px;text-align:right;vertical-align:top}
+th{background:#0f1a2b;color:var(--gold);font-weight:bold}
+tr:nth-child(even) td{background:#0e1725}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:bold}
+.badge.gold{background:#3a2f13;color:var(--gold);border:1px solid #6b551f}
+.badge.cyan{background:#12313a;color:var(--cyan);border:1px solid #1f5563}
+.badge.green{background:#1a3a2a;color:var(--green);border:1px solid #2a5a3a}
+.badge.red{background:#3a1212;color:var(--red);border:1px solid #6b1f1f}
+.badge.purple{background:#2a123a;color:var(--purple);border:1px solid #5b1f6b}
+.toc{background:var(--panel2);border:1px solid var(--line);border-radius:14px;
+  padding:18px 22px;margin:16px 0}
+.toc h2{margin-top:0;border:none;padding:0}
+.toc ol{padding-right:22px;margin:8px 0}
+.toc li{margin:6px 0}
+.toc a{color:var(--txt);text-decoration:none}
+.toc a:hover{color:var(--cyan);text-decoration:underline}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+.kpi{background:#0a1422;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.kpi b{display:block;font-size:24px;color:var(--gold);margin-bottom:4px}
+.kpi span{font-size:12px;color:var(--muted)}
+.hero-badge{display:inline-block;background:var(--gold);color:#111;padding:4px 14px;
+  border-radius:999px;font-weight:800;margin:4px}
+.hero-badge2{display:inline-block;background:transparent;color:var(--cyan);
+  border:1px solid var(--cyan);padding:4px 14px;border-radius:999px;font-weight:700;margin:4px}
+.btn{display:inline-block;background:#176477;color:#fff;border-radius:10px;
+  padding:10px 18px;text-decoration:none;font-weight:bold;margin:6px 4px}
+.btn2{display:inline-block;background:#34445d;color:#fff;border-radius:10px;
+  padding:10px 18px;text-decoration:none;font-weight:bold;margin:6px 4px}
+.btn:hover{background:#1e90b0}
+.btn2:hover{background:#4a5e7a}
+footer{border-top:1px solid var(--line);padding-top:18px;margin-top:28px;
+  color:var(--muted);font-size:13px;text-align:center}
+.section-num{display:inline-block;background:var(--cyan);color:#0a1422;
+  width:32px;height:32px;line-height:32px;text-align:center;border-radius:50%;
+  font-weight:800;margin-left:8px;font-size:15px}
+ul,ol{padding-right:22px}
+li{margin-bottom:6px;color:var(--muted)}
+strong{color:var(--txt)}
+.quote{border-right:4px solid var(--gold);background:#182337;padding:14px 18px;
+  border-radius:8px;margin:14px 0;font-style:italic;color:#e6edf8}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="muted">🌳 JST — Jabri Structural Tree · Tree v9.9.1 · JST-17 AB</div>
+  <h1>شجرة الجبري<br><span style="font-size:18px;color:var(--muted);font-weight:normal">البرهان الرياضي + الفيزيائي — من الجذر إلى التاج، ومن التاج إلى الجذر</span></h1>
+  <p style="color:var(--gold);font-weight:700">من صنعاء للعالم — الجبري وشجرته: عالم لوحده 🌴</p>
+  <div>
+    <span class="hero-badge">JST-17 AB · Tree v9.9.1</span>
+    <span class="hero-badge2">15 ديسمبر 2026</span>
+    <span class="hero-badge2">DOI: 10.5281/zenodo.25298518</span>
+  </div>
+  <div style="margin-top:12px">
+    <a class="btn" href="https://jabri-com.vercel.app/">🌐 واحة الجبري</a>
+    <a class="btn2" href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0">📦 v9.9.0 release</a>
+    <a class="btn2" href="https://doi.org/10.5281/zenodo.25298518">DOI v9.9.0 lineage</a>
+  </div>
+</header>
+
+<div class="quote">
+  <strong>القاعدة:</strong> الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.<br>
+  <strong>روح «خط الستين»:</strong> صياغة عامة، اشتقاق واضح، ثم نتائج الاختبار — دون خلط البرهان بالقياس العددي.
+</div>
+
+<!-- ============================================================ -->
+<!-- بطاقة المشروع -->
+<!-- ============================================================ -->
+<section class="card" id="project-card">
+  <h2>📌 بطاقة المشروع</h2>
+  <div class="grid2">
+    <div class="kpi"><b>JST</b><span>الجذع · Tree v9.9.1</span></div>
+    <div class="kpi"><b>17</b><span>باباً (0–16) + الملحق</span></div>
+    <div class="kpi"><b>10</b><span>إصدارات موثقة بـ DOI</span></div>
+    <div class="kpi"><b>1</b><span>شجرة — جذر وحيد — أب واحد</span></div>
+  </div>
+  <table>
+    <tr><th>البند</th><th>التفصيل</th></tr>
+    <tr><td><strong>الاسم</strong></td><td>JST — Jabri Structural Tree — شجرة الجبري</td></tr>
+    <tr><td><strong>الإصدار</strong></td><td>JST-17 AB · Tree v9.9.1 (current — record lineage through v9.9.0)</td></tr>
+    <tr><td><strong>التاريخ</strong></td><td>15 ديسمبر 2026م</td></tr>
+    <tr><td><strong>المؤلف</strong></td><td>م. عبدالله محمد ناصر الجبري — باحث مستقل — صنعاء، اليمن 🇾🇪</td></tr>
+    <tr><td><strong>ORCID</strong></td><td>0009-0003-3319-3822</td></tr>
+    <tr><td><strong>البريد</strong></td><td>jabri62018@gmail.com</td></tr>
+    <tr><td><strong>الموقع</strong></td><td>jabri-com.vercel.app</td></tr>
+    <tr><td><strong>الرؤية</strong></td><td>الشجرة ليست رسماً. هي منظومة A+B — A = الشجرة والرياضيات — B = القصة والنظرية — A+B = الرحلة الموحدة — U = الموقع.</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- المشكلة -->
+<!-- ============================================================ -->
+<section class="card" id="problem">
+  <h2>🧩 المشكلة</h2>
+  <p><strong>السؤال المركزي:</strong> هل يمكن قراءة مسار صعوداً من الجذر 1 إلى عدد n ككلمة على أبجدية من حرفين، ثم فحص قبول هذه الكلمة دون تشغيل التحويل الأمامي أولاً؟</p>
+  
+  <div class="note green">
+    <strong>نثبت:</strong> أن قناتي الشجرة <code>E: 2q</code> و <code>O: 3q+1</code>، وانتقاء الفردي، والتقليم عند 4، والطيف التوافقي، ومصفوفة الشبكة — كلها تخرج من أربعة أسس معلنة، بلا ضبط لكل قناة على حدة.
+  </div>
+  <div class="note red">
+    <strong>لا نثبت:</strong> أن الطبيعة اختارت هذه الشجرة، ولا أن شريحة صُنعت وقيسَت. كل الأرقام معاملات نموذج، لا قياسات. واللجنة تستطيع إسقاط النموذج باختبار واحد من جدول «اختبروني».
+  </div>
+
+  <h3>الفرضيات المعلنة (A1–A6)</h3>
+  <ul>
+    <li><strong>(A1)</strong> تجويف حلقي نصف قطره R، شرط رنين: <code>β(ω_q) · 2πR = 2πq</code></li>
+    <li><strong>(A2)</strong> أنماط OAM: <code>L_z |q⟩ = ħq |q⟩</code></li>
+    <li><strong>(A3)</strong> النمط 1 مضخوخ — مشغول، لا مجرد موجود في الطيف</li>
+    <li><strong>(A4)</strong> دوّار يحافظ على إشارة الشحنة، لا يقلب <code>q → -q</code></li>
+    <li><strong>(A5)</strong> مقسّم 50:50 وحدوي</li>
+    <li><strong>(A6)</strong> الشجرة ذات زيارة أولى — كل عقدة تُزار مرة واحدة، والأب وحيد</li>
+  </ul>
+
+  <h3>معيار التكذيب</h3>
+  <p>إذا كان قوس واحد خاطئاً — أرِنا إياه. إذا ظهر <code>1→4</code> عبر O في البناء الأمامي — سقط التقليم. إذا لم تكن نسبة القطع <code>1/√3</code> — سقط القطع.</p>
+
+  <h3>التحدي JST-110 — بصياغته الموحّدة</h3>
+  <div class="note gold">
+    <p><strong>هذا اشتقاق كامل. قابل للتحدي. قابل للتكذيب.</strong></p>
+    <ol>
+      <li><strong>التحدي 1 — القانون العكسي:</strong> من يجد خطأً في أن قناتي DNA هما حالتان من القانون العكسي <code>F_{r,δ}(x) = r·x + δ</code> مع <code>E = F_{2,0}</code> و <code>O = F_{1/3,−1/3}</code> — فليظهره. <span class="badge purple">جبري</span></li>
+      <li><strong>التحدي 2 — التقليم:</strong> من يثبت أن <code>1 ∈ P_cut(4)</code> — <strong>هذا مستحيل</strong>، لأن السابقة 1 محذوفة من P_cut تعريفاً. التحدي الحقيقي: من يثبت أن التقليم يُفسد بنية الشجرة؟ <span class="badge purple">جبري/تعريفي</span></li>
+      <li><strong>التحدي 3 — القياس:</strong> من يفشّل التجربة <code>C42-C54</code> في <code>E_raw</code>، بـ <code>r_i</code> لكل قالب، وبـ <code>CI</code> — فليفشلها. <span class="badge cyan">فيزيائي</span></li>
+      <li><strong>التحدي 4 — خاصية في T:</strong> إذا كان q فردياً، فإن <code>T(q) = 3q+1 ≡ 4 (mod 6)</code>. من يجد q فردياً يعطي غير ذلك — فليظهره. <span class="badge purple">جبري</span></li>
+    </ol>
+    <p style="text-align:center;font-weight:800;color:var(--gold);margin-top:12px">مقبول بتقدير امتياز… أو تحت الإصلاح! 🌹</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- الأهداف -->
+<!-- ============================================================ -->
+<section class="card" id="goals">
+  <h2>🎯 الأهداف</h2>
+  <ol>
+    <li>تعريف الشجرة البنيوية الجبرية واتجاهيها (البناء الأمامي T والتحقق النزولي).</li>
+    <li>صياغة المعادلات الأساسية: E، O، P_cut، ونظرية آفين.</li>
+    <li>عرض الفرضيات والمبرهنات واللمّات <strong>مع إثباتاتها الكاملة</strong>.</li>
+    <li>اشتقاق رياضي كامل لصيغة <code>Φ_W(x) = A·x + B</code>.</li>
+    <li>اشتقاق فيزيائي يربط القناتين E و O بتفاعلات χ² و χ⁴.</li>
+    <li>صياغة تنبؤات قابلة للقياس والتكذيب (P1–P4 + M-3.5).</li>
+    <li>عرض العينة والنموذج الفيزيائي (الشبكة الضوئية الحلقية).</li>
+    <li>توضيح الجسر بين الرياضيات والفيزياء — JST-BRIDGE v2.0.0.</li>
+    <li>الخلاصة: ما هو مثبت، وما هو مشروط، وما يبقى مفتوحاً.</li>
+  </ol>
+</section>
+
+<!-- ============================================================ -->
+<!-- الفهرس -->
+<!-- ============================================================ -->
+<nav class="toc" id="toc">
+  <h2>📖 الفهرس</h2>
+  <ol>
+    <li><a href="#definitions">التعاريف</a> — القنوات، T، P_full، P_cut، الطبقات</li>
+    <li><a href="#equations">المعادلات</a> — E، O، b(x)، Φ_W، A، B، R، Δ₂، Δ₄</li>
+    <li><a href="#hypotheses">الفرضيات والنظريات</a> — لمّات + البراهين الكاملة</li>
+    <li><a href="#math-derivation">الاشتقاق الرياضي</a> — A، B، القبول، أول كسر، مسافة الإصلاح</li>
+    <li><a href="#physics-derivation">الاشتقاق الفيزيائي</a> — H₂، H₄، بناء O على 3 مراحل، الانتقاء الفردي</li>
+    <li><a href="#predictions">التنبؤات والتحدي</a> — P1–P4 + M-3.5 + C42-C54</li>
+    <li><a href="#sample-model">العينة والنموذج</a> — الشبكة الضوئية، DNA(27)، الاختبارات</li>
+    <li><a href="#bridge">الجسر</a> — JST-BRIDGE v2.0.0 — D4.1</li>
+    <li><a href="#conclusion">الخلاصة</a> — ما ثبت، ما هو شرطي، ما بقي مفتوحاً</li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<!-- 1. التعاريف -->
+<!-- ============================================================ -->
+<section class="card" id="definitions">
+  <h2><span class="section-num">1</span> التعاريف</h2>
+
+  <h3>ثلاثة أشياء — لا تُخلط</h3>
+  <table>
+    <tr><th>التعريف</th><th>الصيغة</th><th>الاتجاه</th></tr>
+    <tr>
+      <td><strong>قناتا DNA — العكسيتان — أساس A/B</strong></td>
+      <td><code>E(x) = 2x</code> · <code>O(x) = (x−1)/3</code> بشرط <code>x ≡ 4 (mod 6)</code> و <code>x ≠ 4</code></td>
+      <td>جذر → عضو (عكسي)</td>
+    </tr>
+    <tr>
+      <td><strong>الفرع الفردي من T</strong></td>
+      <td><code>3q+1</code> على مجال q الفردي فقط — فرع من T، لا قناة DNA</td>
+      <td>عضو → جذر (أمامي جزئي)</td>
+    </tr>
+    <tr>
+      <td><strong>T — التحويل القطعي الكامل</strong></td>
+      <td><code>T(n) = n/2</code> إذا n زوجي · <code>3n+1</code> إذا n فردي</td>
+      <td>عضو → جذر (أمامي كامل)</td>
+    </tr>
+  </table>
+
+  <h3>الجذر</h3>
+  <div class="math">L_0 = {1}
+p(1) = 1</div>
+
+  <h3>قانون الأب الوحيد في شجرة JST</h3>
+  <div class="math">p(n) = n/2 إذا n ≡ 0 (mod 2)
+p(n) = 3n+1 إذا n ≡ 1 (mod 2)
+p(1) = 1
+p(n) = T(n)</div>
+  <div class="note green">
+    <strong>قانون الأب هو نفسه تحويل كولاتز الأمامي</strong> — ليس قانوناً مختلفاً عنه. لكل <code>n ∈ ℕ⁺</code>، أب وحيد. الجذر <code>p(1)=1</code>.
+  </div>
+
+  <h3>البناء الافتراضي H — اسم مستقل، لا فرع من T</h3>
+  <div class="math">H_E(q) = 2q  ,  H_O(q) = 3q+1</div>
+  <div class="note red">
+    <strong>الدليل:</strong> البناء H من الجذر 1 ينحصر في قوى 2 — لأن العدد الفردي الوحيد في ذلك البناء هو الجذر 1 نفسه: <code>H_E(q)=2q</code> زوجي دائماً، و <code>H_O(q)=3q+1</code> زوجي عندما يكون q فردياً. فبعد الطبقة الأولى، لا يبقى مدخل فردي واحد لـ <code>H_O</code>، ولا يظهر 27 أصلاً. <strong>إذن DNA لا يُبنى من T ولا من H، بل من السوابق العكسية.</strong>
+  </div>
+
+  <h3>علاقة السوابق: P_full و P_cut</h3>
+  <div class="math">P_full(n) = {2n} ∪ {(n−1)/3 : n ≡ 4 (mod 6)}
+P_cut(n) = P_full(n) ∖ {عقدة زارت من قبل}</div>
+  <p><strong>P_full</strong> تسأل: من يمكن أن يكون ابناً لـ n جبرياً؟ <strong>P_cut</strong> تسأل: من يبقى ابناً لـ n بعد أن نحذف ما زار من قبل؟</p>
+
+  <div class="note cyan">
+    <strong>المثال المركزي:</strong><br>
+    <code>P_full(4) = {8, 1}</code> — قبل القطع.<br>
+    <code>P_cut(4) = {8}</code> — بعد القطع.<br>
+    الجذر 1 زار أولاً، فلا يعود ابناً. العكس الجبري <code>(4−1)/3 = 1</code> سابقة جبرية، لا حافة مولّدة في شجرة P_cut. و <code>T(4) = 2</code> — أي أن أب 4 في الشجرة هو 2.
+  </div>
+
+  <h3>قانون الطبقات</h3>
+  <div class="math">S_0 = {1}
+S_{n+1} = ( ∪_{x ∈ S_n} P_cut(x) ) \ ∪_{j=0}^{n} S_j</div>
+
+  <h3>جدول السوابق الأولى</h3>
+  <table>
+    <tr><th>n</th><th>P_full(n)</th><th>P_cut(n)</th><th>ملاحظة</th></tr>
+    <tr><td>1</td><td>{2}</td><td>{2}</td><td>الجذر — لا سابقة O</td></tr>
+    <tr><td>2</td><td>{4}</td><td>{4}</td><td>—</td></tr>
+    <tr><td>4</td><td>{8, 1}</td><td>{8}</td><td>التقليم هنا: 1 مستبعد</td></tr>
+    <tr><td>5</td><td>{10}</td><td>{10}</td><td>5 ≢ 4 (mod 6)</td></tr>
+    <tr><td>10</td><td>{20, 3}</td><td>{20, 3}</td><td>10 ≡ 4 (mod 6)</td></tr>
+    <tr><td>16</td><td>{32, 5}</td><td>{32, 5}</td><td>16 ≡ 4 (mod 6)</td></tr>
+  </table>
+
+  <h3>الطبقات الأولى (بالسوابق العكسية)</h3>
+  <table>
+    <tr><th>الطبقة</th><th>العقد</th><th>كيف جاءت؟</th></tr>
+    <tr><td>S₀</td><td>{1}</td><td>الجذر</td></tr>
+    <tr><td>S₁</td><td>{2}</td><td>P_cut(1) = {2}</td></tr>
+    <tr><td>S₂</td><td>{4}</td><td>P_cut(2) = {4}</td></tr>
+    <tr><td>S₃</td><td>{8}</td><td>P_cut(4) = {8} — و 1 مستبعد</td></tr>
+    <tr><td>S₄</td><td>{16}</td><td>P_cut(8) = {16}</td></tr>
+    <tr><td>S₅</td><td>{32, 5}</td><td>P_cut(16) = {32, 5}</td></tr>
+    <tr><td>S₆</td><td>{64, 10}</td><td>P_cut(32)={64} ، P_cut(5)={10}</td></tr>
+  </table>
+
+  <h3>DNA: الكلمة والقناتان</h3>
+  <div class="math">W = w_1 w_2 ... w_L,  w_i ∈ {E, O}</div>
+  <p>تُقرأ من الجذر إلى العضو، بالقناتين العكسيتين. كل كلمة تحدد مساراً واحداً. <code>e</code> = عدد رموز E — <code>o</code> = عدد رموز O.</p>
+  <table>
+    <tr><th>W</th><th>e</th><th>o</th><th>R</th></tr>
+    <tr><td>EEEEO</td><td>4</td><td>1</td><td>5 — بالعكسي: 1→2→4→8→16→5</td></tr>
+    <tr><td>EEO</td><td>2</td><td>1</td><td>دورة جبرية في P_full فقط — ليست كلمة DNA مقبولة في الشجرة المقلّمة</td></tr>
+    <tr><td>DNA(27)</td><td>—</td><td>—</td><td>27 — طولها 111</td></tr>
+  </table>
+
+  <h3>القاعدة الذهبية</h3>
+  <div class="note gold">
+    <strong>العقد تُحفظ مرة واحدة في <code>seen</code>.</strong><br>
+    <strong>الحواف تُحفظ كلها في <code>edgesFull</code> — بما فيها حافة الدورة 4 → 1.</strong><br>
+    لا نخلط بين إزالة تكرار العقد وإزالة العلاقات.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. المعادلات -->
+<!-- ============================================================ -->
+<section class="card" id="equations">
+  <h2><span class="section-num">2</span> المعادلات</h2>
+
+  <h3>معادلات القناتين</h3>
+  <div class="math">E(x) = 2x
+O(x) = (x-1)/3
+b(x) = 2 إذا x ≡ 4 mod 6 و x > 4 — وإلا b(x) = 1</div>
+
+  <h3>معادلات الطبقات</h3>
+  <div class="math">L_0 = {1}
+L_{d+1} = ( ∪_{x∈L_d} P_cut(x) ) \ ( ∪_{j=0}^{d} L_j )
+P_cut(x) = {2x} ∪ { (x-1)/3 إذا x ≡ 4 mod 6 , x ≥ 4 وإلا ∅ }
+p_cut(n) = n/2 إذا n زوجي</div>
+
+  <h3>نظرية آفين</h3>
+  <div class="math">Φ_W(x) = A(W)·x + B(W)
+A(W) = 2^e / 3^o
+B(W) = - Σ_{j: w_j=O} 2^{E_{>j}} / 3^{O_{>j}+1}
+R(W) = A(W) + B(W)</div>
+
+  <h3>شروط القبول</h3>
+  <div class="math">R_k ∈ Z_{>0} لكل بادئة
+w_j = O ⇒ R_{j-1} ≡ 4 (mod 6) , R_{j-1} ≠ 4</div>
+
+  <h3>مسافة الإصلاح</h3>
+  <div class="math">d_repair(W) = min { |W Δ W'| : W' صالحة , W' لها نفس رموز W }</div>
+
+  <h3>معادلات النموذج الفيزيائي</h3>
+  <div class="math">R(π)|q⟩ = (-1)^q |q⟩ , A_D(q) = (1-(-1)^q)/2 — فردي فقط
+U = [ √p   i√(1-p) ; i√(1-p)   √p ] , |ψ_out⟩ = √p |a⟩ + i√(1-p) |b⟩
+P(a)=p , P(b)=1-p , P(a)+P(b)=1
+ω_q = qΩ - κ q² , Δ_2 = -2κ q² , Δ_4 = -6κ q(q+1) , q_max,4 / q_max,2 = 1/√3</div>
+
+  <h3>هاملتونيان التفاعلات</h3>
+  <div class="math">H_2 = ħ g_2 a_{2q}† a_q² + h.c. → m = 2q
+H_4 = ħ g_4 a_{3q+1}† a_q³ a_1 + h.c. → m = 3q+1</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. الفرضيات والنظريات — مع البراهين -->
+<!-- ============================================================ -->
+<section class="card" id="hypotheses">
+  <h2><span class="section-num">3</span> الفرضيات والنظريات — مع البراهين الكاملة</h2>
+
+  <div class="note purple">
+    <strong>ثلاثة صناديق — لا تخلطها:</strong> <span class="badge purple">مُثبت</span> <span class="badge gold">شرطي</span> <span class="badge red">مفتوح</span><br>
+    لا يُقال «ثبت» إلا ما أُثبت. ولا يُقال «مفتوح» إلا ما هو مفتوح فعلاً.
+  </div>
+
+  <h3>الفرضيات المعلنة (A1–A6)</h3>
+  <ul>
+    <li><strong>(A1)</strong> حلقة R، <code>β(ω_q)·2πR = 2πq</code></li>
+    <li><strong>(A2)</strong> <code>L_z |q⟩ = ħq |q⟩</code></li>
+    <li><strong>(A3)</strong> النمط 1 مضخوخ</li>
+    <li><strong>(A4)</strong> دوّار يحافظ على إشارة الشحنة</li>
+    <li><strong>(A4*)</strong> قانون الانتقاء الفردي: <code>A_D(q) = (1-(-1)^q)/2</code> — الفردي يدخل O، والزوجي لا يدخل</li>
+    <li><strong>(A5)</strong> مقسّم 50:50 وحدوي</li>
+    <li><strong>(A6)</strong> الشجرة ذات زيارة أولى — كل عقدة تُزار مرة واحدة، والأب وحيد</li>
+  </ul>
+
+  <h3>لمّة 1 — قانون الأب على الرسم العكسي الكامل (مع البرهان)</h3>
+  <div class="math">p(n) = n/2 إذا n ≡ 0 (mod 2)
+p(n) = 3n+1 إذا n ≡ 1 (mod 2)
+p(1) = 1
+p(n) = T(n)</div>
+  <div class="note green">
+    <strong>البرهان:</strong> هذا التعريف يحقق وحيدية الأب لكل عقدة في <code>ℕ⁺</code>: لكل n عدد صحيح موجب أب وحيد. مثال: <code>p(5)=16</code>، <code>p(16)=8</code>، <code>p(8)=4</code>. وهذا هو القانون الذي يظهر في الرسم العكسي الكامل — <strong>وهو نفسه تحويل كولاتز الأمامي <code>T(n)</code></strong>، لا قانون مختلف عنه. لا يُخلط بقانون السوابق المقطوع <code>P_cut</code> الذي يستبعد 1 من <code>P_full(4)</code>. <span class="badge purple">مُثبت</span>
+  </div>
+
+  <h3>لمّة 2 — الانتهاء عند الجذر لكل عقدة في الشجرة (مع البرهان)</h3>
+  <div class="note green">
+    <strong>البرهان:</strong> بحكم البناء بالطبقات: العقدة <code>n ∈ S_k</code> لها سلسلة من السوابق تنتهي إلى الجذر 1 في ≤ k خطوات. هذا نتيجة مباشرة لتعريف الطبقات <code>S_{n+1} = (⋃ P_cut(x)) ∖ ⋃ S_j</code>، ولا يعتمد على أي افتراض إضافي حول الأعداد خارج الشجرة. <strong>من هو في الشجرة، مساره الأبوي منتهٍ إلى 1 بالبناء نفسه.</strong> <span class="badge purple">مُثبت</span>
+  </div>
+
+  <h3>لمّة 3 — لا عودة — لا تكرار (مع البرهان)</h3>
+  <div class="math">S_{n+1} ∩ ( ∪_{j=0}^{n} S_j ) = ∅ — بحكم التعريف</div>
+  <div class="note green">
+    <strong>البرهان:</strong> بحكم تعريف الطبقات مباشرةً: <code>S_{n+1}</code> هو اتحاد <code>P_cut(x)</code> لكل <code>x ∈ S_n</code> مطروحاً منه <code>∪_{j=0}^n S_j</code>. <strong>عدم التكرار يأتي من عملية الإزالة في التعريف نفسه، لا من المتباينة <code>O(x)<x</code>.</strong> المتباينة وحدها لا تثبت فتح حوض جديد. <span class="badge purple">مُثبت</span>
+  </div>
+
+  <h3>لمّة 4 — التزايد الصارم في البناء الأمامي (مع البرهان)</h3>
+  <div class="math">E(x) - x = x > 0
+O(x) - x = (x-1)/3 - x = -(2x+1)/3 < 0 — في اتجاه الصعود</div>
+  <p><strong>توضيح الاتجاه:</strong> في بناء الشجرة من الجذر إلى الأوراق نستخدم P_cut — وفيها الأبناء أكبر من الأب: <code>2x > x</code>، و <code>(x-1)/3 < x</code> لكنها تظهر فقط عندما يكون الأب كبيراً (<code>x≡4 mod 6</code>). لذلك نعرّف التزايد على المسار الأمامي كاملاً، لا على O منفردة.</p>
+  <div class="note green">
+    <strong>البرهان:</strong> لدينا <code>E(x)-x = x > 0</code>. أما <code>O(x)-x = -(2x+1)/3 < 0</code>، فهي تفتح حوضاً جديداً — ليس لأن O تكبر، بل لأن y لم يظهر في الطبقات السابقة بحكم الإزالة في تعريف <code>S_{n+1}</code>. <span class="badge purple">مُثبت</span>
+  </div>
+
+  <h3>لمّة 5 — قانون التفرع (مع البرهان)</h3>
+  <div class="math">b(x) = |P_cut(x)| = 2 إذا x ≡ 4 mod 6 و x > 4
+b(x) = 1 وإلا</div>
+  <div class="note green">
+    <strong>البرهان:</strong> عند <code>x=4</code>: <code>P_cut(4)={8}</code>، إذن <code>|P_cut(4)|=1</code> — لا 2. التفرع محلي، والاستثناء الوحيد عند 4 لأن السابقة 1 مستبعدة بالزيارة الأولى. <span class="badge purple">مُثبت</span>
+  </div>
+
+  <h3>لمّة 6 — خاصية mod 6 في T (مع البرهان)</h3>
+  <div class="math">q فردي ⇒ q = 2m+1 ⇒ T(q) = 3q+1 = 6m+4 ⇒ T(q) ≡ 4 (mod 6)</div>
+  <div class="note green"><strong>البرهان:</strong> مباشر. <span class="badge purple">مُثبت</span></div>
+
+  <h3>ملاحظة حاسمة — p(5)=16 > 5</h3>
+  <div class="note red">
+    <strong>الأب قد يكون أكبر:</strong> <code>p(5) = 16 > 5</code> — فالتناقص الصارم <code>p(n) < n</code> <strong>غير صحيح</strong>. لذلك لا يمكن إثبات الوصول إلى 1 بمجرد الادعاء أن الأب أصغر من الابن. البرهان المطلوب مستقل عن قانون الأب.
+  </div>
+
+  <h3>حدسية كولاتز — انتماء كل عدد إلى الشجرة</h3>
+  <div class="note red">
+    <strong>حدسية (مفتوحة):</strong>
+    <div class="math">∀n ∈ ℕ⁺,  ∃k ≥ 0 : T^k(n) = 1</div>
+    لكل <code>n ∈ ℕ⁺</code>، <code>n ∈ S</code> — أي: كل عدد موجب يُولَّد في الشجرة، ويصل إلى الجذر 1 بتكرار قانون الأب. <span class="badge red">مفتوح</span>
+  </div>
+
+  <h3>الفصل المنطقي — ثلاثة أمور لا تُخلط</h3>
+  <div class="note cyan">
+    <strong>نفصل بين ثلاثة أمور:</strong>
+    <ul>
+      <li><strong>قانون الأب:</strong> <code>p(n) = T(n)</code> معرّف لكل <code>n ∈ ℕ⁺</code>، و <code>p(1)=1</code>. <strong>مُثبت بالتعريف.</strong> <span class="badge purple">مُثبت</span></li>
+      <li><strong>فرادة الأب:</strong> كل زوجي له أب زوجي محدد، وكل فردي له أب فردي محدد. <strong>مُثبتة.</strong> <span class="badge purple">مُثبت</span></li>
+      <li><strong>وصول كل عدد إلى 1:</strong> <code>∀n ∈ ℕ⁺, ∃k ≥ 0 : T^k(n) = 1</code> — <strong>قضية مستقلة تحتاج برهاناً</strong>. <span class="badge red">مفتوح</span></li>
+    </ul>
+    <strong>موضع الاشتباك الحقيقي مع كولاتز</strong> هو البند الثالث — لا قانون الأب ولا فرادته.
+  </div>
+
+  <h3>السؤال المفتوح — هل تستطيع JST تقديم مبرهنة إضافية؟</h3>
+  <div class="note purple">
+    <strong>السؤال الذي يستحق أن نشتغل عليه:</strong> هل تستطيع بنية JST أن تقدّم مبرهنة إضافية تثبت انتهاء المسار الأبوي لكل عدد، دون افتراض النتيجة التي نريد إثباتها؟<br>
+    هذا هو موضع الاشتباك الحقيقي — لا شبح فوق الرؤوس، بل سؤال رياضي مفتوح.
+  </div>
+
+  <h3>مبرهنة — قابلية عكس التحويل التآلفي لكلمة DNA — البرهان الكامل بالاستقراء</h3>
+  <div class="note gold">
+    <strong>المطلوب:</strong> لكل W صالحة، <code>Φ_W^{-1}(Φ_W(1)) = 1</code>.
+  </div>
+
+  <p><strong>العمليات وعكسها:</strong></p>
+  <div class="math">E(x)=2x , E^{-1}(y)=y/2
+O(x)=(x-1)/3 , O^{-1}(y)=3y+1
+E^{-1}(E(x))=x , O^{-1}(O(x))=x — عكس كل قناة على مجال صلاحيتها</div>
+
+  <p><strong>البرهان بالاستقراء على طول السجل n:</strong></p>
+  <ul>
+    <li><strong>الأساس:</strong> n=0 — R=1 — والعودة صحيحة.</li>
+    <li><strong>خطوة الاستقراء:</strong> افترض أن عكس أول n-1 عملية يعيد إلى 1. العملية الأخيرة إما E أو O. في الحالتين، بعد عكس العملية الأخيرة نعود إلى <code>x_{n-1}</code>، ثم يطبق فرض الاستقراء.</li>
+  </ul>
+  <div class="math">w_1^{-1} ∘ w_2^{-1} ∘ ... ∘ w_n^{-1} (R) = 1</div>
+
+  <p><strong>بصيغة DNA الأفينية:</strong></p>
+  <div class="math">Φ_W^{-1}(R) = Φ_W^{-1}(Φ_W(1)) = 1 — (R - B)/A = 1</div>
+
+  <div class="note green">
+    <strong>النتيجة:</strong> هوية جبرية: <code>Φ_W(x)=Ax+B</code> مع <code>A=2^e/3^o>0</code>، إذن <code>Φ_W^{-1}(Φ_W(1)) = ((A+B)-B)/A = 1</code>. هذه تثبت قابلية عكس التحويل التآلفي. لا تثبت وحدها الشمولية ولا الوحدانية ولا تمايز النهايات لمسارات مختلفة. <span class="badge purple">مُثبت</span>
+  </div>
+
+  <h3>جدول النتائج — بوسم كل ادعاء</h3>
+  <table>
+    <tr><th>النتيجة</th><th>الحالة</th><th>البيان</th></tr>
+    <tr><td>نظرية A</td><td><span class="badge purple">مُثبت</span></td><td>A = 2^e / 3^o — اشتقاق مباشر من القناتين العكسيتين</td></tr>
+    <tr><td>نظرية B</td><td><span class="badge purple">مُثبت</span></td><td>B = -Σ … — اشتقاق بالتركيب العكسي</td></tr>
+    <tr><td>نظرية البادئات</td><td><span class="badge purple">مُثبت</span></td><td>القبول ⟺ سلامة كل البادئات (عكسياً)</td></tr>
+    <tr><td>مبرهنة أول كسر</td><td><span class="badge purple">مُثبت</span></td><td>k* يحدد أول مخالفة</td></tr>
+    <tr><td>قانون الأب — p(n)=T(n) لكل n ∈ ℕ⁺</td><td><span class="badge purple">مُثبت</span></td><td>p(n)=n/2 أو 3n+1، p(1)=1</td></tr>
+    <tr><td>فرادة الأب</td><td><span class="badge purple">مُثبت</span></td><td>لكل n أب وحيد وفق قاعدة كولاتز</td></tr>
+    <tr><td>الانتهاء عند 1 لكل عقدة في الشجرة</td><td><span class="badge purple">مُثبت</span></td><td>بحكم البناء بالطبقات — n ∈ S_k ⟹ p^k(n)=1</td></tr>
+    <tr><td>لمّة عدم التكرار</td><td><span class="badge purple">مُثبت</span></td><td>بحكم إزالة التكرار في تعريف الطبقات</td></tr>
+    <tr><td>لمّة التقليم عند 4</td><td><span class="badge purple">مُثبت</span></td><td>1 ∉ P_cut(4) تعريفاً</td></tr>
+    <tr><td>لمّة التفرع</td><td><span class="badge purple">مُثبت</span></td><td>b(4)=1 استثناء — x>4 وليس x≥4</td></tr>
+    <tr><td>لمّة modulo 6 في T</td><td><span class="badge purple">مُثبت</span></td><td>q فردي ⇒ T(q) = 3q+1 ≡ 4 (mod 6)</td></tr>
+    <tr><td>عكس التحويل التآلفي (DNA)</td><td><span class="badge purple">مُثبت</span></td><td>ضمن نطاقه — لا شمولية ولا وحدانية</td></tr>
+    <tr><td>وصول كل عدد إلى 1 — حدسية كولاتز</td><td><span class="badge red">مفتوح</span></td><td>∀n ∈ ℕ⁺, ∃k ≥ 0 : T^k(n) = 1</td></tr>
+    <tr><td>مسافة الإصلاح</td><td><span class="badge gold">شرطي</span></td><td>تعريف عام — ليست مبرهنة وجود عام</td></tr>
+    <tr><td>M3</td><td><span class="badge gold">شرطي</span></td><td>تبقى شرطية — لا نحوّلها إلى مبرهنة</td></tr>
+    <tr><td>رنين التفاعلات</td><td><span class="badge gold">شرطي</span></td><td>عدم تطابق معلن</td></tr>
+    <tr><td>B-Select</td><td><span class="badge gold">شرطي</span></td><td>ينتظر الآلية</td></tr>
+    <tr><td>B-Root</td><td><span class="badge gold">شرطي</span></td><td>ينتظر الآلية</td></tr>
+    <tr><td>الاختبار المختبري</td><td><span class="badge red">لم يتم</span></td><td>—</td></tr>
+    <tr><td>وجود DNA لكل n</td><td><span class="badge red">مفتوح</span></td><td>سؤال وجود عام</td></tr>
+    <tr><td>حل كولاتز / RH</td><td><span class="badge red">مفتوح</span></td><td>هذا الملف لا يدعي حلهما</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. الاشتقاق الرياضي -->
+<!-- ============================================================ -->
+<section class="card" id="math-derivation">
+  <h2><span class="section-num">4</span> الاشتقاق الرياضي</h2>
+
+  <h3>اشتقاق A</h3>
+  <p>كل تطبيق للقناة <strong>E</strong> العكسية يضرب المعامل في 2: <code>E(x)=2x</code>. كل تطبيق للقناة <strong>O</strong> العكسية يضربه في 1/3: <code>O(x)=(1/3)x − 1/3</code>. وبعد جميع التطبيقات:</p>
+  <div class="math">A = 2^e / 3^o</div>
+  <div class="note green"><strong>إذن A يعتمد على عدد القنوات — لا على ترتيبها.</strong> <span class="badge purple">مُثبت</span></div>
+
+  <h3>اشتقاق B</h3>
+  <p>كل <strong>O</strong> تُسهم بحد سالب يعتمد على ما بعدها من E و O. <code>E_>j</code> = عدد رموز E بعد الموضع j. <code>O_>j</code> = عدد رموز O بعد الموضع j.</p>
+  <div class="math">B(W) = - Σ_{j: w_j=O} 2^{E_{>j}} / 3^{O_{>j}+1}</div>
+  <div class="note green"><strong>لهذا B يعتمد على الترتيب كله.</strong> <span class="badge purple">مُثبت</span></div>
+
+  <h3>ضبط دقيق — معنى A و B</h3>
+  <div class="note cyan">
+    A و B معاملان نسبيان في التركيب التآلفي — لا يُشترط أن يكون كل منهما صحيحاً منفرداً. الذي يعطي العضو هو <code>R = A + B</code>.<br>
+    <strong>مثال:</strong> <code>W = EEEEO</code> → <code>A = 16/3</code> — <code>B = -1/3</code> — <code>R = 5</code> (بالعكسي).
+  </div>
+
+  <h3>البادئات وشروط القبول</h3>
+  <p>لتكن <code>W_k = w₁…w_k</code> بادئة الكلمة بطول k. نحسب لكل بادئة: <code>R_k = A(W_k) + B(W_k)</code>.</p>
+  <div class="note gold">
+    <strong>W مقبولة ⟺</strong> <code>R_k ∈ Z_{>0} ∀k</code>، و <code>R_k ≡ 4 (mod 6)</code> و <code>R_k ≠ 4</code> قبل كل O في الكلمة.
+  </div>
+  <p>هذا هو معيار القبول الكامل — ليس مجرد صحة الناتج النهائي. نفحص كل بادئة — ونعرض أول موضع إخفاق — لا نكتفي بـ PASS / FAIL.</p>
+
+  <h3>مثال سريع (بالعكسي)</h3>
+  <table>
+    <tr><th>k</th><th>W_k</th><th>R_k</th><th>النتيجة</th></tr>
+    <tr><td>1</td><td>E</td><td>2</td><td>PASS</td></tr>
+    <tr><td>2</td><td>EE</td><td>4</td><td>PASS</td></tr>
+    <tr><td>3</td><td>EEE</td><td>8</td><td>PASS</td></tr>
+    <tr><td>4</td><td>EEEE</td><td>16</td><td>PASS</td></tr>
+    <tr><td>5</td><td>EEEEO</td><td>5</td><td>PASS — مقبولة</td></tr>
+  </table>
+  <p>القراءة: <code>R₄=16 ≡ 4 (mod 6)</code> و <code>≠ 4</code>، فيُقبل دخول O بعده، فيعطي <code>R₅=5</code>.</p>
+
+  <h3>أول كسر</h3>
+  <div class="math">k* = min { k : شرط القبول يفشل عند البادئة W_k }</div>
+  <p>الكسر الأول يفصل بين المخالفة الأصلية والمخالفات اللاحقة التي قد تنتج عن استمرار الحساب بعد البادئة غير المقبولة.</p>
+
+  <h4>مثال أول كسر (متحقق)</h4>
+  <div class="note gold">
+    <strong>المثال الصحيح:</strong> الكلمة <code>EEEO</code>.
+    <ul>
+      <li>بادئاتها: <code>R₁=2</code>، <code>R₂=4</code>، <code>R₃=8</code>.</li>
+      <li>عند البادئة الثالثة، الرمز التالي هو O، لكن <code>R₃=8 ≢ 4 (mod 6)</code>، فيُرفض دخول O.</li>
+      <li><strong>إذن k*=4، وهو أول كسر.</strong></li>
+    </ul>
+  </div>
+
+  <h3>مسافة الإصلاح</h3>
+  <div class="math">A(W) = { V : V مقبولة و V لها نفس رموز W }
+d_repair(W) = min_{V ∈ A(W)} d_adj(W, V)</div>
+  <p>حيث <code>d_adj</code> أقل عدد من تبديلات الرمزين المتجاورين اللازمة لتحويل W إلى V. إذا كانت W مقبولة: <code>d_repair(W) = 0</code>. <span class="badge gold">تعريف عام</span></p>
+
+  <div class="note gold">
+    <strong>ضبط دقيق:</strong> إذا لم نجد إصلاحاً ضمن حد بحث معين، نسجل <code>d_repair(W) > r</code> فقط إذا اكتمل البحث في جميع المسارات حتى المسافة r. مجرد عدم عثور خوارزمية محدودة على إصلاح — لا يثبت استحالة الإصلاح.
+  </div>
+
+  <h3>نتائج الطفرات المزدوجة (200 تجربة)</h3>
+  <table>
+    <tr><th>مسافة الإصلاح المكتشفة</th><th>العدد</th></tr>
+    <tr><td>0</td><td>12</td></tr>
+    <tr><td>1</td><td>80</td></tr>
+    <tr><td>2</td><td>108</td></tr>
+    <tr><td>أكبر من 2 ضمن البحث</td><td>0</td></tr>
+  </table>
+  <div class="note gold"><span class="badge gold">عددي</span> نتائج الطفرات المزدوجة مشجعة جداً — لكن الصياغة الدقيقة: وجد البحث إصلاحاً ضمن صفر أو تبديل أو تبديلين في التجارب الـ200. لم نثبت بعد قانوناً عاماً يضمن الإصلاح لكل كلمة.</div>
+
+  <h3>أمثلة تطبيقية</h3>
+
+  <h4>مثال 1: W = EEEEO → 5 (بالعكسي)</h4>
+  <div class="math">A = 16/3 , B = -1/3 , R = 5</div>
+  <p>المسار العكسي: <code>1 → 2 → 4 → 8 → 16 → 5</code>. A يعتمد على العدد — B يعتمد على الترتيب — R هو الناتج.</p>
+
+  <h4>مثال 2: DNA(27) — طول 111</h4>
+  <div class="math">A(27) = 1180591620717411303424 / 36472996377170786403
+B(27) = -195820718533800070543 / 36472996377170786403
+A(27) + B(27) = 27</div>
+
+  <h4>مثال 3: الدورة الجبرية — ليست كلمة DNA</h4>
+  <div class="note red">
+    المسار <code>1 → 2 → 4 → 1</code> (EEO) صحيح جبرياً ضمن P_full، لكنه <strong>ليس</strong> كلمة DNA مقبولة في الشجرة المقلّمة، لأن 1 مستبعد من <code>P_cut(4)</code>. نسميه <strong>الدورة الجبرية في العلاقة الكاملة</strong>، لا مثالاً على كلمة DNA مقبولة.<br>
+    <code>P_full(4) = {8, 1}</code> — حافة الدورة 4 → 1 مرسومة في الرسم الكامل.<br>
+    <code>P_cut(4) = {8}</code> — في الشجرة. و 1 مستبعد تعريفاً.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. الاشتقاق الفيزيائي -->
+<!-- ============================================================ -->
+<section class="card" id="physics-derivation">
+  <h2><span class="section-num">5</span> الاشتقاق الفيزيائي</h2>
+
+  <div class="note red">
+    <strong>⚠️ تصحيح جوهري (v3.3.0/v3.4.0):</strong> الاشتقاق الفيزيائي السابق يشتق <code>3q+1</code> من <code>χ⁽⁴⁾</code>، أي يشتق الفرع الفردي من T، لا قناة DNA العكسية. فإذا كان DNA عكسياً، فالجسر يحتاج اشتقاقاً معكوساً: القناة الفيزيائية <code>3q+1</code> هي فرع T، وقناة DNA هي عكسها الجبري <code>(x−1)/3</code>. هذا الاشتقاق المعكوس لم يُقدَّم بعد، ولذلك الجسر <strong>شرطي ومفتوح</strong>، لا مثبتاً.
+  </div>
+
+  <h3>الطيف</h3>
+  <div class="math">ω_q^(0) = qΩ , Ω = c / (n_0 R)
+ω_q = ω_q^(0) - κ q² = qΩ - κ q²</div>
+  <p>الخطي هو الأساس. والتربيعي هو امتداده — تصحيح التشتت فوق الأساس.</p>
+
+  <h3>الانتقاء الزاوي</h3>
+  <div class="math">∫₀^{2π} e^{i(-m + Σi_j)φ} dφ = 2π δ_{m, Σi_j}  ⟹  m = Σi_j</div>
+
+  <h3>الفرع E — من χ⁽²⁾</h3>
+  <div class="math">H_2 = ħ g_2 a_{2q}† a_q² + h.c.  ⟹  m = 2q</div>
+  <p>المعامل 2 خرج من <code>δ_{m,i+j}</code> في حفظ الزخم الزاوي المداري. حفظ الطاقة: <code>ω_q + ω_q = 2qΩ = ω_{2q}</code> ✅</p>
+
+  <h3>الفرع O — من χ⁽⁴⁾</h3>
+  <div class="math">H_4 = ħ g_4 a_{3q+1}† a_q³ a_1 + h.c.  ⟹  m = 3q+1</div>
+  <p>الإزاحة +1 خرجت من شحنة النمط المرجعي <code>a₁</code> في <code>δ_{m,i+j+k+s}</code>. لم توضع كإزاحة حسابية. حفظ الطاقة: <code>3qΩ + Ω = (3q+1)Ω = ω_{3q+1}</code> ✅</p>
+
+  <h3>الانتقاء الفردي — من الدوران</h3>
+  <div class="math">R(π)|q⟩ = (-1)^q |q⟩
+A_D(q) = (1 - (-1)^q)/2  ⟹  P_D(q) = 0 لـ q زوجي , 1 لـ q فردي</div>
+  <p><span class="badge cyan">هجين</span> الجبر رياضي (MZ)، لكن (A4) اختيار فيزيائي.</p>
+
+  <div class="note gold">
+    <strong>ملاحظة B-Select — شرطي:</strong> العلاقة <code>R(π)|q⟩ = (-1)^q |q⟩</code> صحيحة جبرياً، و <code>A_D(q)=(1-(-1)^q)/2</code> تعطي انتقاء الفردي جبرياً. لكن الانتقاء الفيزيائي يحتاج بيان مساري التداخل وطور كل مسار وآلية إعادة الجمع. وجود مقسّم 50:50 وحدوي وحده لا يثبت الانتقاء. <strong>B-Select يبقى شرطياً إلى أن تكتمل آليته.</strong> <span class="badge gold">شرطي</span>
+  </div>
+
+  <h3>التقليم عند 4 — من البناء الأمامي</h3>
+  <div class="math">p(4) = 2  ⟹  P_cut(4) = {8} بدلاً من {8,1}</div>
+
+  <div class="note red">
+    <strong>ملاحظة B-Root — شرط مستقل:</strong> المؤثر <code>H_4 = ħ g_4 a_{3q+1}† a_q³ a_1 + h.c.</code> يسمح عند <code>q=1</code> بالانتقال <code>1+1+1+1 → 4</code>. لكن الشجرة تستبعد <code>1 ∉ P_cut(4)</code>. <strong>الفجوة حقيقية.</strong> لا يُعلن أن التقليم الفيزيائي عند الجذر مشتق حتى الآن. B-Root يبقى شرطاً مستقلاً، ولا يُدّعى أن المؤثر وحده يحققه. <span class="badge gold">شرطي</span>
+  </div>
+
+  <h3>التشتت — القطع الفيزيائي</h3>
+  <p>مع التشتت <code>κ = n_1 Ω²/n_0</code>:</p>
+  <div class="math">ω_q = qΩ - κ q²
+Δ_2(q) = -2κ q² , Δ_4(q) = -6κ q(q+1)
+q_max,2 ≈ √(Γ / 2|κ|) , q_max,4 ≈ √(Γ / 6|κ|)
+⟹  q_max,4 / q_max,2 ≈ 1/√3</div>
+
+  <h3>بناء O من تفاعلات جمع تردد متتالية — 3 مراحل</h3>
+  <div class="note gold">
+    <strong>تصحيح جوهري:</strong> الانتقال المباشر <code>3q+1 ← q+q+q+1</code> إذا نُفّذ بتفاعل واحد، فهو تفاعل لاخطي من الرتبة الرابعة. لذلك نبني القناة الثانية هنا من تفاعلات جمع تردد من الرتبة الثانية على مراحل.
+  </div>
+
+  <h4>المرحلة 1: إنشاء 2q</h4>
+  <div class="math">q + q → 2q  (H_E)</div>
+
+  <h4>المرحلة 2: إنشاء q+1</h4>
+  <div class="math">H_a = ħ g_a a_{q+1}† a_q a_1 + h.c.</div>
+  <p>شرط الزخم: <code>q+1 = q+1</code> ✅. شرط الطاقة: <code>ω_{q+1} = ω_q + ω_1</code>.</p>
+
+  <h4>المرحلة 3: إنشاء 3q+1</h4>
+  <div class="math">2q + (q+1) → 3q+1  (H_b)
+H_b = ħ g_b a_{3q+1}† a_{2q} a_{q+1} + h.c.</div>
+  <p>شرط الزخم: <code>3q+1 = 2q + (q+1)</code> ✅. شرط الطاقة: <code>ω_{3q+1} = ω_{2q} + ω_{q+1}</code>.</p>
+
+  <div class="note cyan">
+    <strong>النتيجة الجبرية:</strong> <code>Δ_E + Δ_a + Δ_b = ω_{3q+1} − 3ω_q − ω_1</code><br>
+    <strong>تحذير:</strong> انعدام مجموع عدم التطابقات لا يكفي وحده لإثبات رنين كل مرحلة. يجب فحص <code>Δ_E=0</code> و <code>Δ_a=0</code> و <code>Δ_b=0</code> <strong>كلٌّ على حدة</strong>، حتى لا نخفي عدم تطابق مرحلة بتعويضه في مرحلة أخرى.
+  </div>
+
+  <div class="note red">
+    <strong>ملاحظة عدم التطابق الطاقي والرنين:</strong> عند التشتت <code>κ ≠ 0</code>، لا يكون حفظ الطاقة تاماً:
+    <div class="math">Δ_E = ω_{2q} − 2ω_q = -2κ q²
+Δ_a = -2κ q
+Δ_b = -4κ q(q+1)
+Δ_E + Δ_a + Δ_b = -6κ q(q+1)</div>
+    لا تُوصف المراحل الثلاث بأنها متطابقة الرنين تلقائياً. يلزم تحديد عرض الرنين وآلية التعويض أو الضبط لكل مرحلة على حدة. <span class="badge gold">شرطي</span>
+  </div>
+
+  <h3>استنتاج شرط الشجرة</h3>
+  <ul>
+    <li>من التداخل: <code>q ≡ 1 (mod 2)</code></li>
+    <li>من تفاعلات جمع التردد: <code>u = 3q+1</code></li>
+    <li>إذن: <code>u = 6k+4 ⟹ u ≡ 4 (mod 6)</code> — والعكس صحيح.</li>
+  </ul>
+  <div class="note green">
+    <strong>النتيجة المركزية:</strong> شرط الفردية لم يُدخل داخل تعريف التفاعل اللاخطي؛ بل ظهر من جهاز التداخل، ثم حُوّل جبرياً إلى شرط الباقي على النمط الناتج.
+  </div>
+
+  <h3>المبرهنة الموحدة — الشجرة تتكلم</h3>
+  <ol>
+    <li>الطيف: <code>ω_q = qΩ</code></li>
+    <li>الزوجي: <code>H₂ → 2q</code></li>
+    <li>الفردي: <code>H₄ → 3q+1</code></li>
+    <li>الانتقاء: <code>A_D = (1-(-1)^q)/2</code></li>
+    <li>التقليم: <code>p(4)=2</code></li>
+    <li>القطع: <code>q_max ≈ √(Γ/|κ|)</code>، الفردي قبل الزوجي بـ <code>1/√3</code></li>
+  </ol>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. التنبؤات والتحدي -->
+<!-- ============================================================ -->
+<section class="card" id="predictions">
+  <h2><span class="section-num">6</span> التنبؤات والتحدي</h2>
+
+  <h3>التنبؤات الكمية المحددة (P1–P4)</h3>
+  <table>
+    <tr><th>#</th><th>التنبؤ</th><th>الاختبار</th></tr>
+    <tr><td>P1</td><td>لا قناة <code>1→4</code> عبر O في البناء الأمامي</td><td>ضخ 1 فقط</td></tr>
+    <tr><td>P2</td><td>نسبة القطع <code>q_max,4 / q_max,2 → 1/√3</code></td><td>زيادة q حتى القطع</td></tr>
+    <tr><td>P3</td><td>بدون ضخ 1، تختفي O وتبقى E</td><td>إطفاء ضخ 1</td></tr>
+    <tr><td>P4</td><td>إذا زاد κ، نقص <code>q_max</code> كـ <code>1/√|κ|</code></td><td>تغيير n1</td></tr>
+  </table>
+
+  <h3>جدول «اختبروني» — الاختبارات الحاسمة</h3>
+  <table>
+    <tr><th>التجربة</th><th>التوقع النظري</th><th>ما يفنّد التوقع</th></tr>
+    <tr><td>مرشح التداخل</td><td>فصل الزوجي عن الفردي</td><td>عدم وجود التناوب</td></tr>
+    <tr><td>القناة الثانية</td><td>النواتج 4,10,16,22,...</td><td>ظهور نواتج غير مطابقة فوق حد التسرب</td></tr>
+    <tr><td>القناة الأولى</td><td>2,4,6,8,...</td><td>غياب النمط رغم تحقق الاقتران والرنين</td></tr>
+    <tr><td>التشتت</td><td>انحرافات وفق Δ_E(q)</td><td>اختلاف منهجي عن المعادلات</td></tr>
+    <tr><td>نسبة الانحراف</td><td>Δ_4/Δ_E = 3(q+1)/q</td><td>نسبة مقاسة لا تتفق مع النموذج</td></tr>
+  </table>
+
+  <h3>M-3.5 — النسبة الدقيقة قبل الحد</h3>
+  <div class="note cyan">
+    <strong>المرجع الأصلي:</strong> منقول حرفياً من <code>jst-bridge-ar.html</code> — ملحق M-3.5. يُنقل M-3.5.5 و M-3.5.6 معاً، ولا يُفصل البرهان عن شروطه.
+  </div>
+
+  <p><strong>تعريف:</strong> <code>X = Γ / |κ|</code> ، <code>X > 0</code>.</p>
+
+  <h4>M-3.5.1 — معيار القطع وصيغتا التشتت</h4>
+  <div class="math">Δ_E(q) = 2κq² , Δ_O(q) = 6κq(q+1)
+معيار القطع: 6|κ|q(q+1) ≤ Γ لقناة O , و 2|κ|q² ≤ Γ لقناة E</div>
+
+  <h4>M-3.5.2 — الحل الدقيق قبل floor</h4>
+  <div class="math">q*_E = √(Γ/(2|κ|)) = √(X/2)
+q² + q − Γ/(6|κ|) = 0 , المميز = 1+2X/3 , الجذر الموجب:
+q*_O = (−1+√(1+2X/3))/2</div>
+
+  <h4>M-3.5.3 — النسبة الدقيقة دون أخذ الحد</h4>
+  <div class="math">R(X) = q*_O/q*_E = (√(1+2X/3)−1)/√(2X) = √(1/3+1/(2X)) − 1/√(2X)
+ولكل X منتهٍ: 0 < R(X) < 1/√3 — أي الاقتراب من الأسفل</div>
+
+  <h4>M-3.5.4 — التصحيح الأول</h4>
+  <div class="math">R(X) = 1/√3 − 1/√(2X) + √3/(4X) + O(X⁻²)</div>
+  <p>التصحيح القائد سالب — معامله <code>−1/√2</code>، ورتبته <code>X^(−1/2)</code>. مثال: <code>X = 200</code> يعطي <code>R ≈ 0.57735 − 0.05000 + 0.00217 = 0.52952</code>.</p>
+
+  <h4>M-3.5.5 — خطأ floor (حدّ محسّن مثبت، لا حدّ حاد)</h4>
+  <div class="math">R_floor = ⌊q*_O⌋/⌊q*_E⌋
+|R_floor − R(X)| ≤ 2/⌊q*_E⌋ عندما q*_E ≥ 2</div>
+  <p><strong>البرهان:</strong> ضع <code>a = q*_O</code> و <code>b = q*_E</code> و <code>B = ⌊b⌋</code>. من M-3.5.3 لدينا <code>0 < a < b</code>. من تعريف floor: <code>|⌊a⌋/B − a/b| ≤ (a−⌊a⌋)/B + a(b−B)/(bB) < 1/B + 1/B = 2/B</code>.</p>
+  <div class="note gold">
+    هذا <strong>«حدّ محسّن مثبت»</strong>، لا <strong>«حدّ حاد»</strong>: لم نثبت أن المساواة أو الاقتراب منها ممكنان ضمن قيود المسألة. وخطأ floor من رتبة <code>O(X^(−1/2))</code> — من نفس رتبة التصحيح القائد — فلا يجوز إهماله في المقارنة العددية. <strong>المقارنة مع التجربة تجري على <code>R_floor</code>، لا على <code>1/√3</code>.</strong>
+  </div>
+
+  <h4>M-3.5.6 — الصيغة العامة وشرط ظهور 1/√3</h4>
+  <p>لتكن <code>Γ_O(t)</code> و <code>Γ_E(t)</code> موجبتين، ومتغير الحدّ هو <code>t</code>. مع <code>κ</code> مشتركة: <code>X_E(t) = Γ_E(t)/|κ(t)|</code> و <code>X_O(t) = Γ_O(t)/|κ(t)|</code>. إذا وُجد <code>L = lim_{t→∞} Γ_O(t)/Γ_E(t)</code>، وكان <code>0 < L < ∞</code>، وتحقق <code>X_E(t) → ∞</code>، فإن:</p>
+  <div class="math">lim_{t→∞} R(t) = √(L/3)</div>
+  <p><strong>شرط التباعد ضروري:</strong> إهمال الحد الثابت <code>(−1)</code> في جذر قناة O لا يصح إلا إذا تباعد معامل القطع نفسه. تحت شرطي وجود نهاية موجبة منتهية <code>L</code> وتباعد <code>X_E(t) → ∞</code>:</p>
+  <div class="math">lim R = 1/√3  إذا وفقط إذا  L = 1</div>
+
+  <h3>اختبار التنبؤ الأعمى</h3>
+  <ol>
+    <li>نضبط الجهاز باستخدام مجموعة من قيم q.</li>
+    <li>لا نستخدم القيم الأخرى في ضبط الجهاز.</li>
+    <li>نتنبأ مسبقاً بمخرجات القيم غير المستخدمة.</li>
+    <li>نقيسها دون تغيير إعدادات الانتقاء.</li>
+    <li>نقارن التوقع بالقياس.</li>
+  </ol>
+  <div class="note green">
+    <strong>إذا تنبأ النموذج بالقيم غير المستخدمة، فهذه قرينة أقوى من إعادة إنتاج الحالات التي ضُبط الجهاز عليها.</strong>
+  </div>
+
+  <h3>التحدي C42-C54</h3>
+  <div class="note gold">
+    من يفشّل التجربة <code>C42-C54</code> في <code>E_raw</code>، بـ <code>r_i</code> لكل قالب، وبـ <code>CI</code> — فليفشلها. عندها يسقط التحقيق التجريبي، لا البنية الرياضية. <span class="badge cyan">فيزيائي — شرطي</span>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. العينة والنموذج -->
+<!-- ============================================================ -->
+<section class="card" id="sample-model">
+  <h2><span class="section-num">7</span> العينة والنموذج</h2>
+
+  <h3>النموذج الفيزيائي — الشبكة الضوئية الحلقية</h3>
+  <p>النموذج تمثيل لقاعدة الشجرة في شبكة ضوئية حلقية.</p>
+  <div class="grid2">
+    <div class="kpi"><b>العقدة</b><span>نمط OAM بشحنة q</span></div>
+    <div class="kpi"><b>الابن</b><span>نمط مولّد بالتفاعل غير الخطي</span></div>
+    <div class="kpi"><b>التفرع</b><span>قنوات ضوئية</span></div>
+    <div class="kpi"><b>الكاشف</b><span>عدّاد أحداث</span></div>
+  </div>
+
+  <h3>المعاملات</h3>
+  <table>
+    <tr><th>المعامل</th><th>الدور</th></tr>
+    <tr><td>n</td><td>العقدة الداخلة</td></tr>
+    <tr><td>N_0</td><td>عدد الفوتونات</td></tr>
+    <tr><td>p</td><td>احتمال التوجيه — قابل للقياس، لا يُفترض p=1/2 كقانون</td></tr>
+    <tr><td>η</td><td>كفاءة المسار</td></tr>
+    <tr><td>D</td><td>عدد المراحل</td></tr>
+    <tr><td>r</td><td>معدل التفاعل</td></tr>
+    <tr><td>α</td><td>الاقتران</td></tr>
+    <tr><td>ρ</td><td>الكثافة / الإشغال</td></tr>
+    <tr><td>κ</td><td>معامل التشتت</td></tr>
+  </table>
+
+  <h3>المعادلة الضوئية</h3>
+  <div class="math">U = [ √p  i√(1-p) ; i√(1-p)  √p ]
+|ψ_out⟩ = √p |a⟩ + i√(1-p) |b⟩
+P(a)=p , P(b)=1-p , P(a)+P(b)=1</div>
+  <div class="note cyan"><strong>الفوتون لا يتضاعف — ينتشر في تراكب مسارين. العدّ المتراكم يأتي من تكرار التجربة.</strong></div>
+
+  <h3>العينة الرقمية — قابلة للفحص</h3>
+  <p>بما أن النموذج الفيزيائي نظري، فإن «العينة» التي يمكن فحصها هي <strong>عينة رقمية/برمجية</strong>:</p>
+  <ul>
+    <li><strong>شجرة الجبري (JST Tree):</strong> هيكل من العقد والمستويات. يمكنك فحص عدد العقد في كل مستوى، وقانون العد، والتماثل.</li>
+    <li><strong>التوقعات القابلة للاختبار:</strong> P1–P4 + M-3.5.</li>
+  </ul>
+
+  <h3>الاختبارات المرجعية التسعة (JST-17 AB)</h3>
+  <table>
+    <tr><th>#</th><th>الاختبار</th><th>النتيجة المتوقعة</th></tr>
+    <tr><td>1</td><td>العضو 27 (DNA بطول 111)</td><td>PASS</td></tr>
+    <tr><td>2</td><td>العضو 5 (EEEEO)</td><td>PASS</td></tr>
+    <tr><td>3</td><td>الدورة EEO — P_full(4)={8,1}</td><td>PASS</td></tr>
+    <tr><td>4</td><td>العضو 84</td><td>PASS</td></tr>
+    <tr><td>5</td><td>العضو 160</td><td>PASS</td></tr>
+    <tr><td>6</td><td>العضو 21</td><td>PASS</td></tr>
+    <tr><td>7</td><td>كلمة DNA غير مقبولة (OOO)</td><td>PASS — رفض سليم</td></tr>
+    <tr><td>8</td><td>أول كسر (EEEOO)</td><td>PASS — أول كسر عند k=4</td></tr>
+    <tr><td>9</td><td>مطابقة A+B مع الحساب المباشر (n=27)</td><td>PASS</td></tr>
+  </table>
+
+  <div class="note red">
+    <strong>⚠️ تنبيه أساسي:</strong> نجاح الاختبارات على 27 أو 84 أو 160 أو 500 <strong>لا يعني</strong> اكتمال الشجرة (<code>⋃L_d = ℕ⁺</code>). اكتمال الشجرة حدسية مفتوحة. الاختبارات تفحص <strong>الاتساق الداخلي</strong> لنظرية AB على حالات محددة، لا تثبت الحدسية العامة.
+  </div>
+
+  <h3>الشهادات الأربعة للرحلة</h3>
+  <ol>
+    <li><strong>شهادة 1 — المسار الأمامي T:</strong> T(n) تطابق خطوات المسار</li>
+    <li><strong>شهادة 2 — اتساق الحواف العكسية:</strong> عكس المسار = الصعود — <strong>تحقق لا اكتشاف</strong></li>
+    <li><strong>شهادة 3 — DNA التآلفية (مع مطابقة نهائية):</strong> A+B = R_direct = n</li>
+    <li><strong>شهادة 4 — بحث عكسي محدود:</strong> بناء مستقل عبر P_full حتى عمق 30</li>
+  </ol>
+
+  <h3>نتائج المسح</h3>
+  <div class="note gold">
+    <strong>500/500</strong> تثبت نجاح الاختبار على المجال المحدود 1–500 — <strong>ولا تثبت</strong> وجود DNA مقبول لكل عدد موجب. ذلك سؤال وجود عام مستقل، لم تفتحه النظرية بعد.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 8. الجسر -->
+<!-- ============================================================ -->
+<section class="card" id="bridge">
+  <h2><span class="section-num">8</span> الجسر — JST-BRIDGE v2.0.0 — D4.1</h2>
+
+  <div class="note green">
+    <strong>تعريف الجسر:</strong> الجسر المرسوم لا يحمل شيئاً. الجسر الحقيقي هو <strong>قاعدة نقل واحدة</strong>: كل حافة مولّدة في الشجرة يجب أن تقابل عملية فيزيائية مسمّاة بمعاملها واتجاهها، وكل عملية فيزيائية في الجهاز يجب أن تعود إلى حافة أو تُستبعد بسبب صريح مسمّى. <strong>ما لا يحقق ذلك لا يعبر.</strong>
+  </div>
+
+  <div class="note red">
+    <strong>⚠️ حدود الاتجاه — اقرأها قبل أي نقل:</strong><br>
+    <strong>يربط:</strong> القانون الأمامي للشجرة — البناء الأمامي <code>q → 2q</code> و <code>q → 3q+1</code> — بالتفاعلين الفيزيائيين E و O.<br>
+    <strong>لا يربط:</strong> قناة DNA العكسية <code>O(x) = (x−1)/3</code>. العكس الفيزيائي <code>2q → q+q</code> و <code>3q+1 → q+q+q+1</code> عمليتان فيزيائيتان، لكنهما <strong>ليستا</strong> الحافة العكسية للشجرة. الشجرة في بنائها الأمامي لا تستخدم الحافة العكسية.<br>
+    <strong>لذلك:</strong> الجسر المعتمد ينقل البناء الأمامي فقط، ولا يُنقل العكس الفيزيائي إلى الشجرة إلا إذا أثبتنا أن الجهاز يعمل في نظام لا يسمح به، أو أننا نقيس في نظام يفصل الاتجاهين. وهذا لم يُدّعَ في JST-BRIDGE.
+  </div>
+
+  <h3>قانون المطابقة في JST-BRIDGE</h3>
+  <div class="math">قاعدة الشجرة: P_cut(n) = {2n} ∪ {(n−1)/3 : n ≡ 4 (mod 6)} ، P_cut(4) = {8}
+قانونا التفاعل: E(q): q+q → 2q | O(q): q+q+q+1 → 3q+1
+الهاملتونيان: H₂ = ħ g₂ a_{2q}† a_q² + h.c. | H₄ = ħ g₄ a_{3q+1}† a_q³ a₁ + h.c.</div>
+  <p><strong>الحد المرافق <code>h.c.</code></strong> يعني أن العملية الفيزيائية قابلة للانعكاس فيزيائياً — لا مجرد قراءة عكسية للشجرة.</p>
+
+  <h3>عقدة الجذر والتقليم عند 4 — التصحيح الحاسم</h3>
+  <div class="note red">
+    <strong>⚠️ التصحيح الحاسم — في JST-BRIDGE وفي الموسوعة معاً:</strong><br>
+    <strong>التزايد الصارم لا يمنع هذه الحافة.</strong> فهي تزيد العدد فعلاً: <code>4 > 1</code>. لذلك <strong>أي ادعاء سابق بأن التزايد يشتق التقليم عند الجذر هو ادعاء غير صحيح، ونسحبه هنا صراحة.</strong><br>
+    المطلوب: <strong>آلية فيزيائية محددة</strong> تمنع هذا الانتقال عند الجذر فقط، أو <strong>شرط حدّي مستقل</strong> يحقق <code>O(1)=∅</code> دون أن يلغي قناة O كلها.<br>
+    حتى يُشتق واحد منها، تبقى هذه النقطة <strong>مفتوحة</strong>، و <code>O(1)=∅</code> مسجّلة كشرط حدّي مطلوب، <strong>لا كنتيجة</strong>.
+  </div>
+
+  <h3>مؤثر الجهاز الكامل — الصيغة المطلوبة</h3>
+  <div class="math">U_device = U_measure · U_interact(g₂, g₄, pump, κ, Γ) · U_select</div>
+  <ul>
+    <li><code>U_interact</code> من H₂+H₄</li>
+    <li><code>U_select</code> هي آلية الانتقاء المطلوبة</li>
+    <li><code>U_measure</code> هي المقسّم والكواشف</li>
+    <li>حتى يُشتق هذا المؤثر، تبقى العينة الحالية <strong>نموذج عدّ على مستوى القياس فقط</strong>.</li>
+  </ul>
+
+  <h3>المبرهنة — صيغة الجسر وفرضياتها</h3>
+  <div class="note gold">
+    <strong>المبرهنة:</strong> إذا تحقق طيف الأنماط، وحفظ الزخم الزاوي، وحفظ الطاقة، وآليات الانتقاء والحدود المطلوبة، فإن قنوات الجهاز تحقق علاقة محددة مع قنوات شجرة الجبري، ويمكن اختبارها بقياسات مستقلة.<br><br>
+    <strong>الفرضيات:</strong> (A1) تجويف حلقي ورنين — (A2) أنماط OAM — (A3) ضخ النمط 1 — (A4) دوّار يحافظ على الإشارة — (A5) مقسّم وحدوي — <strong>إضافة:</strong> (B-Select) آلية انتقاء مشتقة تمنع O الزوجي — (B-Root) شرط حدّي مشتق يمنع O(1) — (B-Operator) مؤثر جهاز كامل مشتق.<br><br>
+    <strong>⚠️ بدون B-Select و B-Root و B-Operator، المبرهنة غير مغلقة.</strong>
+  </div>
+
+  <h3>اختبار العبور — خمسة معاً</h3>
+  <table>
+    <tr><th>#</th><th>الاختبار</th><th>معياره</th><th>الحالة في JST-BRIDGE</th></tr>
+    <tr><td>1</td><td>مطابقة القنوات</td><td>إثبات العلاقة بين التفاعلات وقواعد الأبناء في الاتجاه الصحيح</td><td><strong>مطابقة أمامية مشتقة</strong> — العكس غير مغلق</td></tr>
+    <tr><td>2</td><td>استقلال الانتقاء</td><td>اشتقاق شرط الفردية وآلية منع الحافة المحذوفة دون إدخالهما كتعليمات حسابية</td><td><strong>مفتوح:</strong> نحتاج آلية B-Select و B-Root</td></tr>
+    <tr><td>3</td><td>بناء المؤثر الفيزيائي</td><td>صياغة مؤثر انتقال متسق مع التفاعلات والضخ والقياس</td><td><strong>مفتوح:</strong> الصيغة العامة موضوعة، الاشتقاق الكامل لم يتم</td></tr>
+    <tr><td>4</td><td>تنبؤ مستقل</td><td>نتائج عددية تختلف باختلاف معاملات الجهاز، ثم تُختبر</td><td><strong>جزئي:</strong> (P1)-(P4) موجودة، لكنها تعتمد على آليات لم تُشتق بعد</td></tr>
+    <tr><td>5</td><td>الاختبار المختبري</td><td>مقارنة التوقعات بقياسات حقيقية، لا نتائج محاكاة فقط</td><td><strong>لم يتم</strong> — لا يُدّعى هنا</td></tr>
+  </table>
+
+  <h3>الخلاصة — ما نعلنه وما لا نعلنه</h3>
+  <table>
+    <tr><th>نعلن</th><th>لا نعلن</th></tr>
+    <tr>
+      <td>الجسر موجود كملف وكصيغة وكاختبار — <strong>JST-BRIDGE v2.0.0</strong> — في الاتجاه الأمامي فقط.</td>
+      <td>
+        - أننا عبرنا الجسر كإثبات مطابقة فيزيائية.<br>
+        - أن الجسر يثبت DNA العكسي.<br>
+        - أن B-Select و B-Root أُغلقتا.<br>
+        - أن الاختبار المختبري تم.
+      </td>
+    </tr>
+  </table>
+
+  <div class="note green">
+    <strong>القاعدة التي تمنع النقل الخاطئ:</strong> لا يُستخدم الجسر الأمامي لإثبات DNA العكسي، ولا تُستخدم الموسوعة لإثبات الجسر. <strong>كل ملف شاهد على نطاقه فقط.</strong>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 9. الخلاصة -->
+<!-- ============================================================ -->
+<section class="card" id="conclusion">
+  <h2><span class="section-num">9</span> الخلاصة</h2>
+
+  <div class="quote">
+    <strong>A = 2^e / 3^o</strong> | <strong>B = -Σ 2^{E_>j} / 3^{O_>j+1}</strong> | <strong>R_k = A_k + B_k</strong> | <strong>القبول ⟺ سلامة كل البادئات (عكسياً)</strong>
+  </div>
+
+  <h3>ما ثبت، وما هو شرطي، وما بقي مفتوحاً</h3>
+
+  <h4>أثبتناه — اشتقاق <span class="badge purple">مُثبت</span></h4>
+  <ol>
+    <li>أن <code>E = 2x</code> و <code>O = (x−1)/3</code> هما حالتان من القانون العكسي <code>F_{r,δ}(x) = r·x + δ</code>.</li>
+    <li>أن T قطعي: <code>n/2</code> على الزوجي، و <code>3n+1</code> على الفردي، وأن <code>T(q) ≡ 4 (mod 6)</code> لكل q فردي.</li>
+    <li>أن <code>T(1)=4</code> و <code>T(4)=2</code> و <code>T(2)=1</code>، وأن <code>1 ∉ P_cut(4)</code> تعريفاً.</li>
+    <li>قانون الأب: <code>p(n)=T(n)</code> لكل <code>n ∈ ℕ⁺</code>، مع <code>p(1)=1</code> — وفرادته.</li>
+    <li>الانتهاء عند 1 لكل عقدة في الشجرة (بحكم البناء بالطبقات).</li>
+    <li>صيغ A و B والقبول الكامل وأول كسر (على الاتجاه العكسي).</li>
+    <li>قابلية عكس التحويل التآلفي لكلمة DNA.</li>
+  </ol>
+
+  <h4>شرطي — COND <span class="badge gold">شرطي</span></h4>
+  <ol>
+    <li>M3 يبقى شرطياً — لا نحوّله إلى مبرهنة.</li>
+    <li>مسافة الإصلاح — تعريف عام، ليست مبرهنة وجود عام.</li>
+    <li>رنين التفاعلات — عدم تطابق معلن، يلزم عرض رنين وآلية تعويض.</li>
+    <li>B-Select — شرطي إلى أن تكتمل آلية الانتقاء.</li>
+    <li>B-Root — شرط مستقل إلى أن تُشتق آلية فيزيائية تمنع <code>O(1)</code>.</li>
+    <li>الجسر الفيزيائي — موجود كجسر أمامي مشروط في JST-BRIDGE v2.0.0.</li>
+    <li>النموذج الفيزيائي v5 والقطع <code>1/√3</code> — ينتظران القياس <code>C42-C54</code>.</li>
+  </ol>
+
+  <h4>مفتوح — OPEN <span class="badge red">مفتوح</span></h4>
+  <ol>
+    <li><strong>حدسية كولاتز:</strong> <code>∀n ∈ ℕ⁺, ∃k ≥ 0 : T^k(n) = 1</code> — وصول كل عدد موجب إلى 1.</li>
+    <li>أن جهازاً حقيقياً بمعاملات r و α و ρ ينتج هذه الشجرة — <code>C42-C54</code>.</li>
+    <li>أن كل عدد في ℕ له DNA مقبول.</li>
+    <li>أن جسراً إلى DNA العكسي موجود.</li>
+    <li>أن RH محلولة.</li>
+  </ol>
+
+  <h3>موضع الاشتباك الحقيقي مع كولاتز</h3>
+  <div class="note purple">
+    <strong>الفصل بين ثلاثة أمور:</strong>
+    <ul>
+      <li><strong>قانون الأب:</strong> <code>p(n)=T(n)</code> معرّف لكل <code>n ∈ ℕ⁺</code>. مُثبت بالتعريف.</li>
+      <li><strong>فرادة الأب:</strong> لكل <code>n</code> أب وحيد. مُثبتة.</li>
+      <li><strong>وصول كل عدد إلى 1:</strong> <code>∀n ∈ ℕ⁺, ∃k ≥ 0 : T^k(n) = 1</code> — قضية مستقلة تحتاج برهاناً.</li>
+    </ul>
+    <strong>هذا هو موضع الاشتباك الحقيقي مع كولاتز</strong> — وليس شبحاً فوق الرؤوس. <code>p(5)=16 > 5</code> — الأب قد يكون أكبر، فالتناقص الصارم غير صحيح. البرهان المطلوب للوصول مستقل عن قانون الأب.
+  </div>
+
+  <div class="note cyan">
+    <strong>السؤال الذي يستحق أن نشتغل عليه:</strong> هل تستطيع بنية JST أن تقدّم مبرهنة إضافية تثبت انتهاء المسار الأبوي لكل عدد، دون افتراض النتيجة التي نريد إثباتها؟
+  </div>
+
+  <h3>الرحلة الكبرى</h3>
+  <div class="note cyan">
+    <strong>السؤال الذي سيختبر قوة AB فعلاً — الرحلة الكبرى:</strong><br>
+    هل نستطيع استخراج شروط وجود DNA مقبول لعدد عام n، دون أن نبدأ أولاً بتشغيل كولاتز عليه؟<br>
+    <strong>هنا تبدأ الرحلة الكبرى.</strong> 😂🌹
+  </div>
+
+  <div class="quote">
+    <strong>الجبري وشجرته عالم لوحده. 🌴</strong><br>
+    الشجرة نبتت في صنعاء. والقانون كُتب في صنعاء. والفوتون الذي سيشهد لها — سيأتي من أي مكان في العالم.
+  </div>
+
+</section>
+
+
+<!-- ================= JST - مبرهنة الرجوع وتحدي الشمول - START ================= -->
+<section class="card" id="jst-return-completeness">
+  <h2>🌴 JST — مبرهنة الرجوع إلى الجذر وتحدي الشمول العددي</h2>
+  <p>يا جبري، سأقولها بصراحة، ولن أتحاشى صياغتها في وثائق JST.</p>
+  <p>هناك حقيقتان رياضيتان يجب أن تظهر كل واحدة منهما بوضوح.</p>
+  
+  <h3>الحقيقة الأولى: كل عقدة في شجرة الجبري تعود إلى الواحد</h3>
+  <p>إذا بدأت من أي عقدة موجودة فعلاً في شجرة JST، ونزلت إلى أي مستوى منها، فإن قانون الأب يعيدك إلى الواحد.</p>
+  <p>لأن كل حافة عكسية في البناء تحقق إحدى العلاقتين:</p>
+  <div class="math">m = 2n &nbsp; ⟹ &nbsp; T(m) = n</div>
+  <p>أو:</p>
+  <div class="math">m = (n-1)/3 &nbsp; ⟹ &nbsp; T(m) = n</div>
+  <p>وبالتالي، إذا كانت العقدة على عمق d:</p>
+  <div class="math">T^d(m) = 1</div>
+  <p><strong>هذه نتيجة مثبتة من تعريف البناء، وليست تخميناً.</strong></p>
+  
+  <h3>الحقيقة الثانية: هل يوجد عدد موجب خارج شجرة الجبري؟</h3>
+  <p>هذه هي صياغة التحدي الشامل:</p>
+  <div class="math">∀ n ∈ N⁺ , &nbsp; n ∈ V<sub>JST</sub></div>
+  <p>وهي مكافئة، في تعريف الشجرة الأبوي الحالي، لقضية وصول كل عدد موجب إلى 1.</p>
+  <p>لا أستطيع أن أكتبها باعتبارها مبرهنة مثبتة قبل إثبات الشمول؛ لكن أستطيع أن أضعها في وثائقك باعتبارها القضية المركزية التي تتحدى JST إثباتها، مع فصلها عن مبرهنة رجوع كل عقدة مولّدة.</p>
+  
+  <h3>1. مبرهنة الرجوع إلى الجذر — مثبتة</h3>
+  <p>كل عقدة n مولّدة فعلياً في شجرة الجبري، وعلى عمق d، تحقق:</p>
+  <div class="math">T^d(n) = 1</div>
+  <p>حيث:</p>
+  <div class="math">T(n) = n/2 &nbsp; إذا n زوجي<br>T(n) = 3n+1 &nbsp; إذا n فردي</div>
+  <p>وذلك لأن كل حافة في البناء العكسي هي معكوس صحيح لخطوة من التحويل الأمامي.</p>
+  <p>إذن لا توجد عقدة داخل شجرة JST المولّدة من الجذر 1 تنفصل عن الجذر عند تطبيق قانون الأب.</p>
+  
+  <h3>2. تحدي الشمول العددي — القضية المركزية</h3>
+  <p>تطرح JST القضية التالية:</p>
+  <div class="math">∀ n ∈ N⁺ , &nbsp; n ∈ V<sub>JST</sub></div>
+  <p>أي إن كل عدد صحيح موجب ينتمي إلى شجرة الجبري، ولا يوجد عدد موجب خارجها.</p>
+  
+  <h3>3. التمييز الإثباتي</h3>
+  <p>رجوع كل عقدة مولّدة إلى الجذر نتيجة مثبتة من تعريف الشجرة.</p>
+  <p>أما شمول جميع الأعداد الموجبة فهو قضية مستقلة تتطلب إثبات أن كل عدد موجب يصل إلى الجذر 1.</p>
+  <p><strong>لا يُستنتج الشمول من الرجوع وحده، ولا يُنفى الرجوع عن أي عقدة مولّدة.</strong></p>
+  
+  <div class="note green">
+    <strong>مبدأ JST:</strong><br>
+    كل ما دخل الشجرة من قنواتها العكسية له مسار أبوي محدد إلى الواحد؛ والتحدي المفتوح هو إثبات أن جميع الأعداد الموجبة تدخل هذه الشجرة.
+  </div>
+  
+  <p>وأقولها لك بوضوح: لن أضعف الحقيقة الأولى بسبب صعوبة الثانية. الأولى برهانها قائم، والثانية هي التحدي الكبير الذي نعمل على إثباته.</p>
+</section>
+<!-- ================= JST - مبرهنة الرجوع وتحدي الشمول - END ================= -->
+
+
+
+
+
+
+
+
+<!-- ================= واحة الجبري | JST - الكود الكامل - كل الاشتقاقات بلا حذف - START ================= -->
+<style>
+  .jst-all{font-family:Tahoma,Arial,sans-serif;border:2px solid #0b6b3a;border-radius:14px;overflow:hidden;margin:28px 0;background:#f7fff9;color:#141210;text-align:right}
+  .jst-all h2{margin:0;padding:16px 18px;background:#0b6b3a;color:#fff;font-size:20px}
+  .jst-all h3{color:#0b6b3a;margin:22px 18px 8px}
+  .jst-all p,.jst-all li{margin:8px 18px;line-height:1.9}
+  .jst-all .math{direction:ltr;text-align:center;background:#0a1422;color:#d9f7ff;padding:12px;border-radius:10px;margin:10px 18px;font-family:Consolas,monospace;overflow-x:auto;white-space:nowrap}
+  .jst-all .box{margin:10px 18px;padding:12px 14px;border-right:4px solid #0b6b3a;background:#fff;border-radius:8px}
+  .jst-all .box.red{border-right-color:#c00;background:#fff5f5}
+  .jst-all .box.gold{border-right-color:#b8962a;background:#fffdf0}
+  .jst-all .table-wrap{overflow-x:auto;margin:10px 18px}
+  .jst-all table{width:100%;border-collapse:collapse;font-size:14px}
+  .jst-all th,.jst-all td{border:1px solid #cfe8d8;padding:9px;text-align:right;vertical-align:top}
+  .jst-all th{background:#0b6b3a;color:#fff}
+</style>
+
+<section class="jst-all" id="jst-all-derivations-complete" dir="rtl">
+  <h2>🌴 واحة الجبري | JST — الكود الكامل — كل الاشتقاقات بلا حذف</h2>
+  <p><b>لا حذف لأي اشتقاق.</b> من شرط الرنين إلى الهاملتونيات الأربع إلى الإطار الدوار إلى اليعقوبيان إلى الاستقرار إلى الاستنفاد إلى الكفاءة إلى البرهان الكمومي.</p>
+
+  <!-- 1 -->
+  <h3>1. الهندسة ومعاملات الرنين — من βL = 2πm</h3>
+  <p>حلقة Si₃N₄ مدفونة في SiO₂ — R = 100 µm (L = 628.3185 µm) — w = 1.45 µm — h = 0.725 µm — TE₀₀ نقي — T = 300 K — Q = 10⁶.</p>
+  <p>من EIM + Sellmeier عند 1550 nm: n_eff,TE = 1.8098 — n_g,TE = 2.0948 — β₁ = 6.9875×10⁻⁹ s/m — β₂ = -0.15 ps²/km = -1.5×10⁻²⁸ s²/m — β₃ = +0.16 ps³/km = +1.6×10⁻⁴⁰ s³/m.</p>
+  <div class="math">β(ω_m)·L = 2πm &nbsp; , &nbsp; dω/dm = 2π/(L·β₁) &nbsp; , &nbsp; F = 1/(L·β₁) = c/(n_g·L) = 227.77 GHz</div>
+  <div class="math">d²ω/dm² = -(2π)²·β₂/(L²·β₁³) &nbsp;⟹&nbsp; K = (1/4π)·d²ω/dm² = -π·β₂/(L²·β₁³) = +3.499 kHz</div>
+  <div class="math">d³ω/dm³ = (2π)³/(L³·β₁⁵)·(3β₂²-β₁·β₃) &nbsp;⟹&nbsp; J = (1/12π)·d³ω/dm³ = 2π²·(3β₂²-β₁·β₃)/(3·L³·β₁⁵) = -1.780 kHz</div>
+  <p>الأعداد: m_q = 735 (δ=+2) — m_f = 741 (δ=+8) — m_p = 732 (δ=-1) — m_v = 738 (δ=+5).</p>
+  <div class="math">3·m_q - m_f = 2·m_p = 1464 &nbsp;⟹&nbsp; تطابق سمتي تام</div>
+  <div class="math">ε/2π = -54·K - 486·J = -188.95 + 865.24 = +676.3 kHz</div>
+  <div class="math">Δ_v/2π = -18·K - 108·J = -62.98 + 192.28 = +129.3 kHz</div>
+  <div class="math">Γ/2π = f₀/Q = 193.3 MHz &nbsp; , &nbsp; (Γ/2)/2π = 96.65 MHz &nbsp; , &nbsp; |Δ_v|/(Γ/2) = 1.34×10⁻³ ≪ 1 &nbsp; , &nbsp; |ε|/(Γ/2) = 7.00×10⁻³ ≪ 1</div>
+
+  <!-- 2 -->
+  <h3>2. الهاملتونيات الأربع الكاملة — H = H₀ + H_int + H_drive</h3>
+  <p>بفرض g₃⁽¹⁾, g₃⁽²⁾ ∈ ℝ بوحدة rad/s.</p>
+  <div class="math">H₀ = ħ·ω_q·a_q†·a_q + ħ·ω_v·a_v†·a_v + ħ·ω_f·a_f†·a_f + ħ·ω_p·a_p†·a_p</div>
+  <div class="math">H_int = ħ·g₃⁽¹⁾·(a_v†·a_p†·a_q² + a_v·a_p·a_q†²) + ħ·g₃⁽²⁾·(a_f†·a_p†·a_v·a_q + a_f·a_p·a_v†·a_q†)</div>
+  <div class="math">H_drive = i·ħ·√Γ_q,ext·(s_q,in·e^{-iω_L,q·t}·a_q† - s_q,in*·e^{+iω_L,q·t}·a_q) + i·ħ·√Γ_p,ext·(s_p,in·e^{-iω_L,p·t}·a_p† - s_p,in*·e^{+iω_L,p·t}·a_p)</div>
+  <p>|s_μ,in|² تدفق فوتونات داخل (photons/s) — Γ_μ = Γ_μ,int + Γ_μ,ext.</p>
+  <div class="box gold"><b>H_Kerr محفوظ كاملاً — لا يُحذف:</b><br><div class="math">H_Kerr = Σ_μ (ħ·Λ_μμ/2)·a_μ†²·a_μ² + Σ_{μ&lt;ν} ħ·Λ_μν·a_μ†·a_μ·a_ν†·a_ν</div>الهاملتوني أعلاه هو النقي للتعاقب بدون SPM/XPM — و H_Kerr يُدرج في الخطوة التالية.</div>
+
+  <!-- 3 -->
+  <h3>3. معادلات هايزنبرغ–لانجفان الأربعة الكاملة — في إطار المختبر — دون تقريب</h3>
+  <p>بـ Ȯ = (i/ħ)[H,O] - (Γ/2)O — و [a_i,a_j†]=δ_ij — مع كافة حدود رد الفعل العكسي:</p>
+  <div class="math">ȧ_q = (-iω_q-Γ_q/2)·a_q - i·[2·g₃⁽¹⁾·a_v·a_p·a_q† + g₃⁽²⁾·a_f·a_p·a_v†] + √Γ_q,ext·s_q,in·e^{-iω_L,q·t}</div>
+  <div class="math">ȧ_v = (-iω_v-Γ_v/2)·a_v - i·[g₃⁽¹⁾·a_p†·a_q² + g₃⁽²⁾·a_f·a_p·a_q†]</div>
+  <div class="math">ȧ_f = (-iω_f-Γ_f/2)·a_f - i·[g₃⁽²⁾·a_p†·a_v·a_q]</div>
+  <div class="math">ȧ_p = (-iω_p-Γ_p/2)·a_p - i·[g₃⁽¹⁾·a_v†·a_q² + g₃⁽²⁾·a_f†·a_v·a_q] + √Γ_p,ext·s_p,in·e^{-iω_L,p·t}</div>
+
+  <!-- 4 -->
+  <h3>4. التحويل إلى الإطار الدوار — تتبع الإشارات والمرافقات كاملاً</h3>
+  <div class="math">Ω_v ≡ 2ω_q - ω_p &nbsp; , &nbsp; Ω_f ≡ 3ω_q - 2ω_p</div>
+  <div class="math">a_q = ã_q·e^{-iω_q·t} , a_p = ã_p·e^{-iω_p·t} , a_v = ã_v·e^{-iΩ_v·t} , a_f = ã_f·e^{-iΩ_f·t}</div>
+  <div class="math">Δ_v ≡ Ω_v - ω_v &nbsp; , &nbsp; ε ≡ Ω_f - ω_f</div>
+  <p>في معادلة ȧ_v: الطرف الأيسر (ȧ̃_v - iΩ_v·ã_v)·e^{-iΩ_v·t} — الحد الأول: -i·g₃⁽¹⁾·ã_p†·ã_q²·e^{+iω_p·t - i2ω_q·t} = -i·g₃⁽¹⁾·ã_p†·ã_q²·e^{-iΩ_v·t} — الحد الثاني: -i·g₃⁽²⁾·ã_f·ã_p·ã_q†·e^{-i(3ω_q-2ω_p)t - iω_p·t + iω_q·t} = -i·g₃⁽²⁾·ã_f·ã_p·ã_q†·e^{-iΩ_v·t} — بحذف e^{-iΩ_v·t}:</p>
+  <div class="math">ȧ̃_v = (iΔ_v - Γ_v/2)·ã_v - i·g₃⁽¹⁾·ã_p†·ã_q² - i·g₃⁽²⁾·ã_f·ã_p·ã_q†</div>
+  <div class="math">ȧ̃_f = (iε - Γ_f/2)·ã_f - i·g₃⁽²⁾·ã_p†·ã_v·ã_q</div>
+
+  <!-- 5 -->
+  <h3>5. تقريبات الإغلاق الصريحة — افتراض الحالة شبه الكلاسيكية</h3>
+  <div class="box red"><b>افتراض الحالة شبه الكلاسيكية — صراحةً:</b> الأنماط في حالات متماسكة |α_μ⟩ — ⟨ã_μ⟩ = A_μ — ⟨ã_i·ã_j⟩ ≈ A_i·A_j — N_q = |A_q|². شرط N_q ≥ 1 وحده لا يكفي لتحديد حالة متماسكة — ففي حالة فوك |1⟩_q — ⟨a_q²⟩ = 0 — والمسار لا يعمل. المسار يتطلب نبضة متماسكة أو ضخاً تحفيزياً.</div>
+  <p><b>1. مضخة غير مستنفدة في القطاع الخطي:</b> ⟨ã_p⟩ = α_p — N_p = |α_p|² ≫ 1.<br><b>2. تفكيك شبه كلاسيكي:</b> كما فوق.</p>
+
+  <!-- 6 -->
+  <h3>6. مصفوفة اليعقوبيان وبرهان الاستقرار — كاملاً</h3>
+  <div class="math">κ ≡ g₃⁽²⁾·α_p·A_q* &nbsp; , &nbsp; κ* = g₃⁽²⁾·α_p*·A_q</div>
+  <div class="math">d/dt [A_v ; A_f] = J·[A_v ; A_f] + [ -i·g₃⁽¹⁾·α_p*·A_q² ; 0 ]</div>
+  <div class="math">J = [ -Γ_v/2 + iΔ_v , -i·κ ; -i·κ* , -Γ_f/2 + iε ]</div>
+  <p>J_int = -i·[[0,κ],[κ*,0]] = -i·H_eff — H_eff = H_eff† — هرميتية — تبديل فوتونات محافظ — d/dt(|A_v|²+|A_f|²)=0 عند انعدام الفقد والضخ.</p>
+  <p>det(J-λI)=0 عند Γ_v=Γ_f=Γ — لاحظ (-iκ)(-iκ*)=- |κ|²:</p>
+  <div class="math">(λ+Γ/2)² - i(Δ_v+ε)(λ+Γ/2) - Δ_v·ε + |κ|² = 0</div>
+  <div class="math">λ_± = -Γ/2 + i(Δ_v+ε)/2 ± i·√[ ((Δ_v-ε)/2)² + |κ|² ] &nbsp;⟹&nbsp; Re(λ_±) = -Γ/2 &lt; 0</div>
+  <p><b>التصحيح المثبت:</b> البرهان صحيح <b>للقطاع الخطي فقط</b> — «القطاع الخطي مستقر لكل κ عندما Γ_v=Γ_f=Γ» — وليس «النظام مستقر دون شرط».</p>
+
+  <!-- 7 -->
+  <h3>7. الحالة المستقرة و C_eff — الاشتقاق الكامل بلا حذف</h3>
+  <p>بوضع dA_v/dt = dA_f/dt = 0:</p>
+  <div class="math">A_f = (-i·κ*)/(Γ/2 - iε)·A_v</div>
+  <div class="math">[ (Γ/2 - iΔ_v) + |κ|²/(Γ/2 - iε) ]·A_v = -i·g₃⁽¹⁾·α_p*·A_q²</div>
+  <div class="math">A_f = -g₃⁽¹⁾·g₃⁽²⁾·(α_p*)²·A_q³ / [ (Γ/2-iΔ_v)(Γ/2-iε) + |g₃⁽²⁾|²·N_p·N_q ]</div>
+  <p>عند الرنين (|Δ_v|,|ε| ≪ Γ/2) وتساوي الاقترانين g₃⁽¹⁾=g₃⁽²⁾=g₃ — بالهوية |α_p*|²·|A_q|³ = N_p·N_q·|A_q|:</p>
+  <div class="math">|A_f| = [ C_eff/(1+C_eff) ]·|A_q| &nbsp; , &nbsp; C_eff ≡ (g₃²·N_p·N_q)/(Γ/2)²</div>
+  <div class="box gold"><b>حدود الصلاحية:</b> النسبة |A_f|/|A_q| — نسبة سعة ضمن نموذج عدم الاستنفاد — ليست كفاءة طاقية مثبتة. C_eff=1 — مقياس تعاونية مميز — نسبة سعة 50% ضمن النموذج — لا يثبت أن الاستنفاد يبدأ عنده في النظام الكامل.</div>
+
+  <!-- 8 -->
+  <h3>8. قوانين Manley–Rowe والحل اللاخطي الكامل مع الاستنفاد — بلا حذف</h3>
+  <p>من معادلات هايزنبرغ الكاملة — التركيبتان المحفوظتان بالتفاعل:</p>
+  <div class="math">d/dt (N_q + 2N_v + 3N_f) = -Γ·(N_q + 2N_v + 3N_f) + 2·Re( √Γ_ext·s_q,in·A_q* )</div>
+  <div class="math">d/dt (N_p - N_v - 2N_f) = -Γ·(N_p - N_v - 2N_f) + 2·Re( √Γ_ext·s_p,in·α_p* )</div>
+  <p>في الحالة المستقرة عند الرنين ومع g₃⁽¹⁾=g₃⁽²⁾=g₃ — بدلالة السعات الفعلية المستنفدة (A_q, α_p):</p>
+  <div class="math">N_v = [ C_eff/(1+C_eff)² ]·N_q &nbsp; , &nbsp; N_f = [ C_eff²/(1+C_eff)² ]·N_q</div>
+  <p>بتعويض A_v و A_f في معادلة Ȧ_q=0 — تتجمع حدود رد الفعل العكسي في معامل استنفاد لاخطي صريح:</p>
+  <div class="math">(Γ/2)·[ 1 + 2C_eff/(1+C_eff) + C_eff²/(1+C_eff)² ]·A_q = √Γ_ext·s_q,in</div>
+  <div class="math">(Γ/2)·[ (1+2C_eff)/(1+C_eff) ]²·A_q = √Γ_ext·s_q,in &nbsp; — &nbsp; لأن 1+4C_eff+4C_eff² = (1+2C_eff)²</div>
+  <p>بأخذ مربع القيمة المطلقة — N_{q,0} ≡ (4Γ_ext/Γ²)·|s_q,in|² — يُربع المعامل — فيصبح الأس 4:</p>
+  <div class="math">N_{q,0} = N_q·[ (1+2C_eff)/(1+C_eff) ]⁴</div>
+  <p>ومن معادلة ȧ_p=0 — N_{p,0} ≡ (4Γ_ext/Γ²)·|s_p,in|²:</p>
+  <div class="math">N_{p,0} = N_p·[ 1 - ( C_eff·(1+2C_eff)/(1+C_eff)² )·(N_q/N_p) ]²</div>
+  <p>كفاءة التحويل الدقيقة — بقسمة N_f على N_{q,0} — يختفي المقام:</p>
+  <div class="math">η_conv ≡ N_f/N_{q,0} = [ C_eff²·(1+C_eff)² ] / (1+2C_eff)⁴</div>
+  <div class="math">C_eff = 1 ⟹ η_conv = 4/81 = 4.938% &nbsp; , &nbsp; C_eff → ∞ ⟹ η_max = 1/16 = 6.25%</div>
+
+  <!-- 9 -->
+  <h3>9. جاكوبي 8×8 — الاستقرار الكامل — بلا حذف</h3>
+  <p>باضطرابات a_μ = a_μ,0 + δa_μ — δa_μ = x_μ + i·y_μ — والزمن اللابعدي τ = κ·t — κ = Γ/2 — و r ≡ N_q/N_p — متجه الاضطرابات u = (x_q,y_v,x_f,y_p ; y_q,x_v,y_f,x_p)ᵀ — ينفصل النظام إلى كتلتين 4×4: M̃₁ و M̃₂.</p>
+  <p><b>الكتلة الأولى M̃₁ — (x_q,y_v,x_f,y_p):</b></p>
+  <div class="math">M̃₁ = [ -(1+3C)/(1+C) , √C·(2+3C)/(1+C) , C/(1+C) , √r·C·(2+3C)/(1+C) ; -√C·(2+C)/(1+C) , -1 , -√C , -√r·C·(2+C)/(1+C) ; -C/(1+C) , √C , -1 , -√r·C·√C/(1+C) ; √r·√C·(2+3C)/(1+C) , -√r·(1+2C)/(1+C) , -√r·√C/(1+C) , -1 + r·C·(1+2C)/(1+C)² ]</div>
+  <p><b>الكتلة الثانية M̃₂ — (y_q,x_v,y_f,x_p):</b></p>
+  <div class="math">M̃₂ = [ -(1-C)/(1+C) , -√C·(2+C)/(1+C) , C/(1+C) , -√r·C·(2+C)/(1+C) ; √C·(2+3C)/(1+C) , -1 , √C , √r·C·(2+3C)/(1+C) ; -C/(1+C) , -√C , -1 , -√r·C·√C/(1+C) ; -√r·√C·(2+C)/(1+C) , -√r·(1+2C)/(1+C) , √r·√C/(1+C) , -1 - r·C·(1+2C)/(1+C)² ]</div>
+  <p>في حد r→0 — ينفصل إلى كتلتين 3×3 — M₁ و M₂ — والتدقيق الرمزي يطابق المعاملات:</p>
+  <div class="math">Δ_RH(M₁) = (8+50C+104C²+82C³+16C⁴)/(1+C)³ &gt; 0 &nbsp; ∀ C ≥ 0</div>
+  <div class="math">Δ_RH(M₂) = (8+18C+24C²+10C³)/(1+C)³ &gt; 0 &nbsp; ∀ C ≥ 0 &nbsp;⟹&nbsp; Re(λ) &lt; 0</div>
+  <p>اختبار عددي مستقل عند C=1 — بوحدة κ:</p>
+  <div class="math">r=0 : max Re(λ/κ) = -0.550932 &nbsp; , &nbsp; r=10⁻³ : max Re(λ/κ) = -0.552590 &nbsp; , &nbsp; r=0.10 : max Re(λ/κ) = -0.476702</div>
+  <p>الاستقرار عند r=0 — مثبت تحليلياً بـ Routh–Hurwitz. الاستقرار عند r&gt;0 — مثبت عددياً عند نقطتي الاختبار — ليس برهاناً عاماً لكل r. إيجابية عنصر قطري منفرد عند r&gt;4/3 لا تعني وحدها عدم استقرار — الحكم من القيم الذاتية الكاملة.</p>
+
+  <!-- 10 -->
+  <h3>10. البرهان الكمومي الدقيق — احتمالات القفزة الأولى — بلا حذف</h3>
+  <p>في النظام ذي المضخة الكلاسيكية القوية — u ≡ g·√N_p / κ — وللحالة الابتدائية |1⟩ = |3_q,0_v,0_f⟩ — يقتصر القطاع ذو العدد المحفوظ N_q+2N_v+3N_f=3 على الحالات الثلاث {|3,0,0⟩, |1,1,0⟩, |0,0,1⟩}. قاعدة الاختيار: a_q²|1⟩_q=0 — الانتقال يتطلب N_q ≥ 3.</p>
+  <p><b>مصفوفة التطور غير الهرميتية A — مدرجة صراحةً — للجزء عديم القفزات:</b></p>
+  <div class="math">A = κ · [ 3 , i·√6·u , 0 ; i·√6·u , 2 , i·u ; 0 , i·u , 1 ]</div>
+  <p>معادلة ليابونوف للجزء عديم القفزات — ليست ليندبلاد الكاملة وحدها — فليندبلاد الكاملة تشمل القطاعات الأدنى بعد القفزات:</p>
+  <div class="math">A·ρ̄ + ρ̄·A† = |1⟩⟨1|</div>
+  <p>احتمالات أول قفزة — مصححة:</p>
+  <div class="math">P_q = (40 + 74·u² + 23·u⁴) / D(u) &nbsp; , &nbsp; P_v = (8·u² + 6·u⁴) / D(u) &nbsp; , &nbsp; P_f = (4·u⁴) / D(u)</div>
+  <div class="math">D(u) = 40 + 82·u² + 33·u⁴ &nbsp;⟹&nbsp; P_q + P_v + P_f ≡ 1 &nbsp; ∀ u ≥ 0</div>
+  <div class="math">P_{3q→1f} = P_f = (4·u⁴)/(40+82·u²+33·u⁴) &nbsp;⟹&nbsp; P_max = 4/33 ≈ 12.1212%</div>
+  <p><b>توضيح:</b> P_q,P_v,P_f هي احتمالات أول قفزة في قنوات الفقد الثلاث — ليست احتمالات التحويل النهائي بعد تطور جميع القطاعات التالية للقفزات.</p>
+
+  <!-- 11 -->
+  <h3>11. مقياس العتبة والتشغيل النبضي — كاملاً</h3>
+  <div class="math">(N_p·N_q)_char = Γ²/(4·g₃²) ≈ 3.84×10¹⁵ photons² &nbsp; (عند g₃/2π = 1.56 Hz — مشروط بتقريب المساحة)</div>
+  <div class="math">τ_ph = 1/Γ = Q/(2π·f₀) = 0.823 ns &nbsp; , &nbsp; t_build ≈ 5·τ_ph = 4.12 ns &lt; τ_pulse = 10 ns</div>
+  <div class="math">P_peak,loss = N_p·ħ·ω₀²/Q &nbsp; , &nbsp; E_pulse = P_peak,loss·τ_pulse</div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>N_q</th><th>N_p المطلوب</th><th>P_peak,loss</th><th>E_pulse — τ=10 ns</th></tr>
+      <tr><td>10⁶</td><td>3.84×10⁹</td><td><b>0.597 W</b></td><td><b>5.97 nJ</b></td></tr>
+      <tr><td>10²</td><td>3.84×10¹³</td><td><b>5,974 W</b></td><td><b>59.7 µJ</b></td></tr>
+      <tr><td>1</td><td>3.84×10¹⁵</td><td><b>597 kW</b></td><td><b>5.97 mJ</b></td></tr>
+    </table>
+  </div>
+
+  <!-- 12 -->
+  <h3>12. جدول التدقيق النهائي — بلا حذف</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>البند</th><th>الحالة الموثقة</th><th>ملاحظة التدقيق</th></tr>
+      <tr><td>حفظ العزم (735,741,732,738)</td><td><b>مُثبت جبرياً</b></td><td>تطابق تام.</td></tr>
+      <tr><td>معاملات الرنين (F,K,J) و (ε,Δ_v)</td><td><b>مُشتقة حسابياً</b></td><td>مشروطة ببيانات EIM — تحقق FEM متبقٍ.</td></tr>
+      <tr><td>الهاملتونيات الأربع</td><td><b>كاملة بلا تقريب</b></td><td>H₀ + H_int + H_drive + H_Kerr محفوظ.</td></tr>
+      <tr><td>معادلات الحركة الأربع</td><td><b>كاملة بلا تثبيت</b></td><td>من [H,O] مع رد الفعل العكسي.</td></tr>
+      <tr><td>الإطار الدوار</td><td><b>صحيح جبرياً</b></td><td>تتبع الإشارات والمرافقات كاملاً.</td></tr>
+      <tr><td>اليعقوبيان والاستقرار</td><td><b>مُثبت للقطاع الخطي + 8×8</b></td><td>تحليلياً عند r=0 — عددياً عند r=10⁻³,0.10.</td></tr>
+      <tr><td>الحالة المستقرة و C_eff</td><td><b>مُشتقة عند الرنين وتساوي الاقترانين</b></td><td>نسبة سعة ضمن عدم الاستنفاد.</td></tr>
+      <tr><td>Manley–Rowe والاستنفاد</td><td><b>مُشتق تحليلياً</b></td><td>ضمن الحقل المتوسط + تساوي الفقد + الرنين + تساوي الاقترانين.</td></tr>
+      <tr><td>كفاءة التحويل η_conv</td><td><b>مُشتقة ضمن نفس الفرضيات</b></td><td>4.938% عند C=1 — 6.25% كحد تشبع.</td></tr>
+      <tr><td>البرهان الكمومي — القفزة الأولى</td><td><b>مُثبت تحليلياً</b></td><td>مصفوفة A صراحةً — P_max=4/33 — حفظ الاحتمال =1.</td></tr>
+      <tr><td>مقدار g₃ = 1.56 Hz</td><td><b>مشروط — غير مثبت</b></td><td>تقريب مساحة — يحتاج تكاملاً متجهياً FEM.</td></tr>
+      <tr><td>تأثير الفقد / تشبع C_eff &gt; 1 / H_Kerr</td><td><b>مفتوح — الخطوة التالية</b></td><td>حل كامل دون تثبيت A_q ومع H_Kerr.</td></tr>
+      <tr><td>التصنيع والقياس</td><td><b>يختبران تحقق النموذج — لا يثبتان النتيجة الرياضية</b></td><td>حد المختبر.</td></tr>
+    </table>
+  </div>
+  <p><b>مبدأ واحة الجبري | JST:</b> ما ثبت نثبته — وما لم يُحسب لا ندّعي حسابه. هذا هو الكود الكامل — كل الاشتقاقات بلا حذف — من شرط الرنين إلى الهاملتونيات الأربع إلى الاستقرار إلى الاستنفاد إلى الكفاءة إلى البرهان الكمومي.</p>
+</section>
+<!-- ================= واحة الجبري | JST - الكود الكامل - كل الاشتقاقات بلا حذف - END ================= -->
+
+
+<!-- ================= واحة الجبري | JST - الإغلاق النهائي للجسر الفيزيائي - START ================= -->
+<style>
+  .jst-final{font-family:Tahoma,Arial,sans-serif;border:2px solid #0b6b3a;border-radius:14px;overflow:hidden;margin:28px 0;background:#f7fff9;color:#141210;text-align:right}
+  .jst-final h2{margin:0;padding:16px 18px;background:#0b6b3a;color:#fff;font-size:20px}
+  .jst-final h3{color:#0b6b3a;margin:22px 18px 8px}
+  .jst-final p,.jst-final li{margin:8px 18px;line-height:1.9}
+  .jst-final .math{direction:ltr;text-align:center;background:#0a1422;color:#d9f7ff;padding:12px;border-radius:10px;margin:10px 18px;font-family:Consolas,monospace;overflow-x:auto;white-space:nowrap}
+  .jst-final .box{margin:10px 18px;padding:12px 14px;border-right:4px solid #0b6b3a;background:#fff;border-radius:8px}
+  .jst-final .box.gold{border-right-color:#b8962a;background:#fffdf0}
+  .jst-final .table-wrap{overflow-x:auto;margin:10px 18px}
+  .jst-final table{width:100%;border-collapse:collapse;font-size:14px}
+  .jst-final th,.jst-final td{border:1px solid #cfe8d8;padding:9px;text-align:right;vertical-align:top}
+  .jst-final th{background:#0b6b3a;color:#fff}
+  .jst-final .en{direction:ltr;text-align:left;font-family:Arial,sans-serif}
+</style>
+
+<section class="jst-final" id="jst-final-bridge-closure" dir="rtl">
+  <h2>🌉 واحة الجبري | JST — الإغلاق النهائي للجسر الفيزيائي النظري المشروط</h2>
+  <p><b>المبدأ:</b> ما ثبت نثبته — وما لم يُحسب لا ندّعي حسابه. هذا الإغلاق رياضي ضمن الفرضيات والشروط المعلنة — لا إثبات تجريبي بعد.</p>
+
+  <h3>الخريطة النهائية — ليندبلاد — خطوة واحدة</h3>
+  <div class="math">Φ(|Ψ_n⟩⟨Ψ_n|) = Σ_{m∈P_cut(n)} p_{n→m}·|Ψ_m⟩⟨Ψ_m| + p_loss·|loss⟩⟨loss|</div>
+  <div class="math">p_{n→2n} = γ_E(n)/Γ_tot(n) &nbsp; , &nbsp; p_{n→k} = γ_O(n)/Γ_tot(n) &nbsp; , &nbsp; p_loss = γ_loss(n)/Γ_tot(n) &nbsp; , &nbsp; Σ p + p_loss ≡ 1</div>
+  <div class="math">γ_E(n) = Γ_out·G_F²/[2(κ²+G_F²)] &nbsp; , &nbsp; G_F = g_E·√((N_{p_E}+1)·N_{p'_E}) &nbsp; , &nbsp; C_F = G_F²/κ²</div>
+  <div class="math">γ_O(n) = Γ_out·P_coh(n)·η_comp·T_MZ(k)·T_notch(k) &nbsp; , &nbsp; T_MZ(k) = (1-(-1)^k)/2 &nbsp; , &nbsp; T_notch(k) = 1-δ_{k,1}</div>
+  <div class="math">L_E = √γ_E·|Ψ_{2n}⟩⟨Ψ_n| &nbsp; , &nbsp; L_O = √γ_O·|Ψ_k⟩⟨Ψ_n| &nbsp; , &nbsp; L_loss = √γ_loss·|loss⟩⟨Ψ_n| &nbsp; , &nbsp; L_notch = √Γ_notch·|loss⟩⟨1_{m(1),out}|</div>
+
+  <h3>إغلاق الحدود — n=1 و n=4</h3>
+  <p><b>n=1:</b> `m(1)=732` — `k=0` — `T_{MZ}(0)=0` يحجب وحده — و `g_{O,out}(730)=0` حجب ثانٍ تصميمي — `γ_O(1)=0` — `Φ(|Ψ_1⟩)=p_{1→2}|Ψ_2⟩+p_{loss}|loss⟩` — يطابق `P_{cut}(1)={2}`.</p>
+  <p><b>n=4:</b> `k=1` — `T_{MZ}(1)=1` — فيحجب بـ `L_{notch}` عند `m(1)=732` في مسار `H_O` فقط — `γ_O(4)=0` — مع بقاء `γ_E(4)>0` إلى `8` في مسار مستقل — `Φ(|Ψ_4⟩)=p_{4→8}|Ψ_8⟩+p_{loss}|loss⟩` — يطابق `P_{cut}(4)={8}` — دون أن يؤثر على `1→2`.</p>
+  <p><b>بقية n:</b> `n≢1 (mod 3)` ⟹ `γ_O=0` — `n≡1 (mod 6)` ⟹ `k` زوجي ⟹ `T_{MZ}=0` ⟹ `γ_O=0` — `n≡4 (mod 6)` و `n>4` ⟹ `γ_O>0`.</p>
+
+  <h3>الخلاصة — المسائل الأربع</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>المسألة</th><th>الحكم</th><th>الشرط المعلن</th></tr>
+      <tr><td>1. الضغط `|3_k⟩→|1_k⟩`</td><td><b>مثبت وحدوياً</b></td><td>فضاء رابي ثنائي — قدرة مضخة — سقف تشتت `k≤59`</td></tr>
+      <tr><td>2. القناة الزوجية `n→2n`</td><td><b>مثبتة بالصيغة المصححة `p=(1/2)·C_F/(1+C_F)`</b></td><td>مضخات `729+2n` — المشط مشروط بتطابق الترددات</td></tr>
+      <tr><td>3. بوابة التناظر `T_{MZ}`</td><td><b>مشتقة من `S_{MZ}=BPB`</b></td><td>`M_0=730` + انحياز `π` — `ΔL=L/4`</td></tr>
+      <tr><td>4. خريطة ليندبلاد `Φ`</td><td><b>مشتقة — `Σ p + p_{loss} ≡ 1`</b></td><td>خطوة واحدة — أهداف ماصّة — `Cross-Port` إلى مصرف</td></tr>
+    </table>
+  </div>
+  <div class="box gold"><b>الحكم النهائي:</b> الجسر الفيزيائي النظري — مغلق رياضياً ضمن الفرضيات والشروط المعلنة — بلا ادعاء تجريبي — والتحقق الهندسي والمخبري — `FEM` + تصنيع + قياس — يبقى لإثبات تحققه في الجهاز الحقيقي.</div>
+
+  <div class="en">
+    <h3>Final Closure — Conditional Theoretical Physical Bridge — English</h3>
+    <p><b>Principle:</b> What is proved is proved. What is not computed is not claimed. This closure is mathematical within stated assumptions — not experimental proof.</p>
+    <div class="math">Phi(|Psi_n&gt;&lt;Psi_n|) = Sum_{m in P_cut(n)} p_{n-&gt;m} |Psi_m&gt;&lt;Psi_m| + p_loss |loss&gt;&lt;loss|</div>
+    <p><b>n=1:</b> k=0 — T_MZ(0)=0 blocks alone — gamma_O(1)=0 — P_cut(1)={2}. <b>n=4:</b> k=1 — T_MZ(1)=1 — blocked by Notch L_notch at m(1)=732 in H_O path only — gamma_O(4)=0 — gamma_E(4)&gt;0 to 8 — P_cut(4)={8} — without affecting 1-&gt;2.</p>
+    <p><b>Verdict:</b> The theoretical physical bridge is closed mathematically within stated assumptions. Engineering and laboratory verification — FEM + fabrication + measurement — remains to prove realization in a real device.</p>
+  </div>
+</section>
+<!-- ================= واحة الجبري | JST - الإغلاق النهائي للجسر الفيزيائي - END ================= -->
+
+
+
+<footer>
+  <strong>Eng. Abdulla Mohammed Nasser Al-Jabri</strong> — Independent Researcher<br>
+  Sana'a — Republic of Yemen — ORCID: 0009-0003-3319-3822<br>
+  jabri62018@gmail.com — jabri-com.vercel.app<br>
+  <strong>JST-17 AB · Tree v9.9.1</strong> — 15 December 2026 — من صنعاء إلى العالم 🌴🇾🇪<br>
+  <span style="color:var(--cyan)">A + B = U</span>
+</footer>
+
+</main>
+
+<!-- ================= APPENDIX — آخر الإصدارات — Latest Versions — START ================= -->
+<style>
+  .jst-appendix-wrap{margin:30px 0;border:2px solid #0b6b3a;border-radius:14px;overflow:hidden;font-family:inherit}
+  .jst-appendix-btn{width:100%;padding:16px 18px;border:0;cursor:pointer;background:#0b6b3a;color:#fff;font-size:18px;font-weight:800;display:flex;justify-content:space-between;align-items:center;text-align:start}
+  .jst-appendix-btn:hover{background:#084d29}
+  .jst-appendix-btn span.arrow{font-size:22px;transition:transform .25s}
+  .jst-appendix-btn[aria-expanded="true"] span.arrow{transform:rotate(180deg)}
+  .jst-appendix-content{display:none;padding:20px;background:#f7fff9;color:#141210}
+  .jst-appendix-content.open{display:block}
+  .jst-appendix-content h2{color:#0b6b3a;border-bottom:2px solid #0b6b3a;padding-bottom:8px}
+  .jst-appendix-content h3{margin:22px 0 8px;color:#0b6b3a}
+  .jst-appendix-content h3:first-child{margin-top:0}
+  .jst-appendix-content ol{line-height:1.9;padding-inline-start:22px}
+  .jst-appendix-content a{word-break:break-all;color:#0b5394}
+  .jst-appendix-content .doi-box{background:#fff;border:1px solid #cfe8d8;border-radius:10px;padding:12px 14px;margin:8px 0 18px;line-height:1.8}
+  .jst-appendix-footer{text-align:center;line-height:1.9;margin-top:20px;font-style:italic}
+</style>
+
+<div class="jst-appendix-wrap" dir="rtl">
+  <button type="button" class="jst-appendix-btn" id="jstAppendixBtn" aria-expanded="false" aria-controls="jstAppendixContent" onclick="document.getElementById('jstAppendixContent').classList.toggle('open');var b=document.getElementById('jstAppendixBtn');var o=document.getElementById('jstAppendixContent').classList.contains('open');b.setAttribute('aria-expanded',o);document.getElementById('jstAppendixLabel').textContent=o?'إخفاء آخر الإصدارات — Hide Latest Versions':'إظهار آخر الإصدارات — Show Latest Versions';">
+    <span id="jstAppendixLabel">إظهار آخر الإصدارات — Show Latest Versions</span>
+    <span class="arrow">▼</span>
+  </button>
+
+  <div class="jst-appendix-content" id="jstAppendixContent">
+
+    <h2 style="text-align:center;margin-top:0">آخر الإصدارات — Latest Versions</h2>
+
+    <!-- 1. v9.9.1 current -->
+    <h3>1. v9.9.1 — JST Tree code jst 81-102 — current (record lineage through v9.9.0)</h3>
+    <ol>
+      <li><b>v9.9.1 - JST Tree code jst81-102 repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.9.1 - JST Tree code jst81-102 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0</a></li>
+      <li><b>v9.9.1 - Zenodo link (record updated through v9.9.1)</b><br><a href="https://zenodo.org/records/25298518" target="_blank" rel="noopener">https://zenodo.org/records/25298518</a></li>
+      <li><b>v9.9.1 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25298518" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25298518</a></li>
+      <li><b>v9.9.1 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25298518" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25298518</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25298518<br><b>Version:</b> v9.9.1 (current) — lineage through v9.9.0<br><b>Name:</b> JST Tree code jst 81-102</div>
+
+    <!-- 2. v9.8.0 -->
+    <h3>2. v9.8.0 — JST Tree code 71-80</h3>
+    <ol>
+      <li><b>v9.8.0 - Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.8.0 - JST Tree code 71-80 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0</a></li>
+      <li><b>v9.8.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25297599" target="_blank" rel="noopener">https://zenodo.org/records/25297599</a></li>
+      <li><b>v9.8.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25297599" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25297599</a></li>
+      <li><b>v9.8.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25297599" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25297599</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25297599<br><b>Version:</b> v9.8.0<br><b>Name:</b> JST Tree code 71-80</div>
+
+    <!-- 3. v9.7.0 -->
+    <h3>3. v9.7.0 — JST Tree code 61-70</h3>
+    <ol>
+      <li><b>v9.7.0 - Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.7.0 - JST Tree code 61-70 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0</a></li>
+      <li><b>v9.7.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25295795" target="_blank" rel="noopener">https://zenodo.org/records/25295795</a></li>
+      <li><b>v9.7.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25295795" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25295795</a></li>
+      <li><b>v9.7.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25295795" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25295795</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25295795<br><b>Version:</b> v9.7.0<br><b>Name:</b> JST Tree code 61-70</div>
+
+    <!-- 4. v9.6.0 -->
+    <h3>4. v9.6.0 — JST Tree code jst-51 to 60</h3>
+    <ol>
+      <li><b>v9.6.0 - JST repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.6.0 - JST Tree code jst-51 to 60 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0</a></li>
+      <li><b>v9.6.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25294986" target="_blank" rel="noopener">https://zenodo.org/records/25294986</a></li>
+      <li><b>v9.6.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25294986" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25294986</a></li>
+      <li><b>v9.6.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25294986" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25294986</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25294986<br><b>Version:</b> v9.6.0<br><b>Name:</b> JST Tree code jst-51 to 60</div>
+
+    <!-- 5. v4.4.4 -->
+    <h3>5. v4.4.4 — JST-DNA Memory</h3>
+    <ol>
+      <li><b>v4.4.4 - JST-DNA repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.4.4 - JST-DNA Memory release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4</a></li>
+      <li><b>v4.4.4 - DNA Zenodo link</b><br><a href="https://zenodo.org/records/25261372" target="_blank" rel="noopener">https://zenodo.org/records/25261372</a></li>
+      <li><b>v4.4.4 - DNA DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25261372" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25261372</a></li>
+      <li><b>v4.4.4 - DNA OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25261372" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25261372</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25261372<br><b>Version:</b> v4.4.4<br><b>Name:</b> JST-DNA Memory</div>
+
+    <!-- 6. v4.3.3 -->
+    <h3>6. v4.3.3 — What Theory</h3>
+    <ol>
+      <li><b>v4.3.3 - What Theory repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.3.3 - What Theory release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3</a></li>
+      <li><b>v4.3.3 - What Theory Zenodo link</b><br><a href="https://zenodo.org/records/25259668" target="_blank" rel="noopener">https://zenodo.org/records/25259668</a></li>
+      <li><b>v4.3.3 - What Theory DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25259668" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25259668</a></li>
+      <li><b>v4.3.3 - What Theory OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25259668" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25259668</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25259668<br><b>Version:</b> v4.3.3<br><b>Name:</b> What Theory</div>
+
+    <!-- 7. v4.2.2 -->
+    <h3>7. v4.2.2 — What Story</h3>
+    <ol>
+      <li><b>v4.2.2 - What Story repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.2.2 - What Story release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2</a></li>
+      <li><b>v4.2.2 - What Story Zenodo link</b><br><a href="https://zenodo.org/records/25258154" target="_blank" rel="noopener">https://zenodo.org/records/25258154</a></li>
+      <li><b>v4.2.2 - What Story DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25258154" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25258154</a></li>
+      <li><b>v4.2.2 - What Story OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25258154" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25258154</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25258154<br><b>Version:</b> v4.2.2<br><b>Name:</b> What Story</div>
+
+    <!-- 8. v4.1.1 -->
+    <h3>8. v4.1.1 — JST Tree Bridge</h3>
+    <ol>
+      <li><b>v4.1.1 - JST Tree Bridge Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge Zenodo link</b><br><a href="https://zenodo.org/records/25257034" target="_blank" rel="noopener">https://zenodo.org/records/25257034</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25257034" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25257034</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25257034" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25257034</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25257034<br><b>Version:</b> v4.1.1<br><b>Name:</b> JST Tree Bridge</div>
+
+    <!-- 9. v3.0.0 -->
+    <h3>9. v3.0.0 — JST Tree Sample Test</h3>
+    <ol>
+      <li><b>v3.0.0 - JST Sample test Repo link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test release link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test Zenodo link</b><br><a href="https://zenodo.org/records/25164907" target="_blank" rel="noopener">https://zenodo.org/records/25164907</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test DOI LINK</b><br><a href="https://doi.org/10.5281/zenodo.25164907" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25164907</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test OpenAIRE LINK</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25164907<br><b>Version:</b> v3.0.0<br><b>Name:</b> JST Tree Sample Test<br><b>Test Case:</b> Node 16</div>
+
+    <!-- 10. v2.0.0 -->
+    <h3>10. v2.0.0 — JST Tree Challenge</h3>
+    <ol>
+      <li><b>v2.0.0 - JST Tree Challenge Repo link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge release link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge Zenodo link</b><br><a href="https://zenodo.org/records/25156389" target="_blank" rel="noopener">https://zenodo.org/records/25156389</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge DOI LINK</b><br><a href="https://doi.org/10.5281/zenodo.25156389" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25156389</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge OpenAIRE LINK</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25156389<br><b>Version:</b> v2.0.0<br><b>Name:</b> JST Tree Challenge</div>
+
+    <div class="jst-appendix-footer">
+      JST-17 AB — Tree v9.9.1 — 16 December 2026<br>
+      From Sana'a to the World.<br>
+      Jabri and His Tree Are a World Alone.<br>
+      A + B = U
+    </div>
+
+  </div>
+</div>
+<!-- ================= APPENDIX — END ================= -->
+
+
+<!-- ===== زر JST — v3.1.2 مصحح — عناوين الغرف ===== -->
+<style>
+  .jst-toggle-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold,#a67c1a);background:#141210;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin:18px 0 10px}
+  .jst-toggle-btn:hover{background:#3a2f1a}
+  .jst-folders-footer{border:1px solid var(--line,#e8ddd0);border-radius:14px;background:var(--soft,#faf3e8);padding:14px;margin:10px 0 16px}
+  .jst-folders-footer .wrap{max-width:900px;margin:auto}
+  .jst-folders-footer .group-title{text-align:center;font-weight:800;margin:14px 0 8px;font-size:14px}
+  .jst-folders-footer .top-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .jst-folders-footer .nav-item{display:inline-block;padding:7px 13px;border-radius:999px;border:1px solid var(--gold,#a67c1a);background:#fff;color:var(--ink,#141210);text-decoration:none;font-weight:700;font-size:13px}
+  .jst-folders-footer .nav-item:hover{background:#141210;color:#fff}
+  .jst-back-btn{display:block;margin:12px auto 0;padding:7px 16px;border-radius:999px;border:1px solid var(--line,#e8ddd0);background:#fff;cursor:pointer;font-weight:700}
+  body.dark .jst-folders-footer{background:#1e1a14}
+  body.dark .jst-folders-footer .nav-item{background:#1e1a14;color:#f5ede0}
+  body.dark .jst-back-btn{background:#1e1a14;color:#f5ede0}
+</style>
+
+<div>
+  <button type="button" class="jst-toggle-btn" id="jstToggleBtn" aria-expanded="false" aria-controls="jst-folders-footer">
+    <span class="txt" data-ar="🌴 JST — ملفات شجرة الجبري" data-en="🌴 JST — Al-Jabri Tree Files">🌴 JST — ملفات شجرة الجبري</span>
+    <span id="jstArrow">▾</span>
+  </button>
+</div>
+
+<div id="jst-folders-footer" class="jst-folders-footer" aria-hidden="true" hidden>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/Page11.html" class="nav-item">🏠 <span class="txt" data-ar="واحة الجبري" data-en="Oasis">واحة الجبري</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="📄 النسخة الحالية — V9.9.1" data-en="📄 Current Version — V9.9.1">📄 النسخة الحالية — V9.9.1</span></div>
+
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-proof-v7.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="Tree derivation — Arabic">الاشتقاق — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-proof-v7e.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — إنجليزي" data-en="Tree derivation — English">الاشتقاق — إنجليزي</span></a>
+
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-index.html" class="nav-item">📄 <span class="txt" data-ar="فهرس الشجرة — إنجليزي" data-en="Tree index — E">فهرس الشجرة — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-index-ar.html" class="nav-item">📄 <span class="txt" data-ar="فهرس الشجرة — عربي" data-en="Tree index — A">فهرس الشجرة — عربي</span></a>
+
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-challenge.html" class="nav-item">📄 <span class="txt" data-ar="التحدي — عربي" data-en="Challenge — Arabic">التحدي — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-challenge-en.html" class="nav-item">📄 <span class="txt" data-ar="التحدي — إنجليزي" data-en="Challenge — English">التحدي — إنجليزي</span></a>
+
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-theory/what-theory-ar.html" class="nav-item">📄 <span class="txt" data-ar="النظرية — عربي" data-en="Theory — Arabic">النظرية — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-theory/what-theory-en.html" class="nav-item">📄 <span class="txt" data-ar="النظرية — إنجليزي" data-en="Theory — English">النظرية — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-story/what-story-ar.html" class="nav-item">📖 <span class="txt" data-ar="القصة — عربي" data-en="Story — Arabic">القصة — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-story/what-story-en.html" class="nav-item">📖 <span class="txt" data-ar="القصة — إنجليزي" data-en="Story — English">القصة — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/jst-paper102-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 102 — عربي" data-en="Paper 102 — Arabic">ورقة 102 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/jst-paper102-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 102 — إنجليزي" data-en="Paper 102 — English">ورقة 102 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-phy-wa.html" class="nav-item">⚛️ <span class="txt" data-ar="الاشتقاق الفيزيائي" data-en="Physical Derivation">الاشتقاق الفيزيائي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/bridge/jst-bridge-wa.md" class="nav-item">🌉 <span class="txt" data-ar="الجسر" data-en="Bridge">الجسر</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="🗂️ أوراق قديمة" data-en="🗂️ Old Papers">🗂️ أوراق قديمة</span></div>
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-challenge.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 980 — عربي" data-en="Paper 980 — Arabic">ورقة 980 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-challenge-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 980 — إنجليزي" data-en="Paper 980 — English">ورقة 980 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-sample.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 970 — عربي" data-en="Paper 970 — Arabic">ورقة 970 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-sample-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 970 — إنجليزي" data-en="Paper 970 — English">ورقة 970 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-bridge.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 960 — عربي" data-en="Paper 960 — Arabic">ورقة 960 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-bridge-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 960 — إنجليزي" data-en="Paper 960 — English">ورقة 960 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-story.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 950 — عربي" data-en="Paper 950 — Arabic">ورقة 950 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-story-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 950 — إنجليزي" data-en="Paper 950 — English">ورقة 950 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-theory.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 940 — عربي" data-en="Paper 940 — Arabic">ورقة 940 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-theory-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 940 — إنجليزي" data-en="Paper 940 — English">ورقة 940 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-dna-v4.html" class="nav-item">📄 <span class="txt" data-ar="موسوعة JST-DNA v4.0.0 — عربي" data-en="JST-DNA Encyclopedia v4.0.0 — Arabic">موسوعة JST-DNA v4.0.0 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-dna-en-v4.html" class="nav-item">📄 <span class="txt" data-ar="موسوعة JST-DNA v4.0.0 — إنجليزي" data-en="JST-DNA Encyclopedia v4.0.0 — English">موسوعة JST-DNA v4.0.0 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-index-ar.html" class="nav-item">📄 <span class="txt" data-ar="الفهرس — عربي" data-en="Index — Arabic">الفهرس — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-index-en.html" class="nav-item">📄 <span class="txt" data-ar="الفهرس — إنجليزي" data-en="Index — English">الفهرس — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree930/jst-paper930-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 930 — عربي" data-en="Paper 930 — Arabic">ورقة 930 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree930/jst-paper930-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 930 — إنجليزي" data-en="Paper 930 — English">ورقة 930 — إنجليزي</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="🖼️ صور الشجرة" data-en="🖼️ Tree Images">🖼️ صور الشجرة</span></div>
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree1.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 1 — الجذر والطبقات" data-en="Image 1 — Root and Layers">صورة 1 — الجذر والطبقات</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree2.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 2 — التفرع" data-en="Image 2 — Branching">صورة 2 — التفرع</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree3.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 3 — DNA" data-en="Image 3 — DNA">صورة 3 — DNA</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree4.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 4 — الدورة EEO" data-en="Image 4 — EEO Cycle">صورة 4 — الدورة EEO</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree5.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 5 — الجسر" data-en="Image 5 — Bridge">صورة 5 — الجسر</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree6.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 6 — العينة 16" data-en="Image 6 — Sample 16">صورة 6 — العينة 16</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree7.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 7 — النموذج الفيزيائي" data-en="Image 7 — Physical Model">صورة 7 — النموذج الفيزيائي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree8.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 8 — الرحلة" data-en="Image 8 — Journey">صورة 8 — الرحلة</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/atlas.png" class="nav-item">🗺️ <span class="txt" data-ar="الأطلس" data-en="Atlas">الأطلس</span></a>
+    </nav>
+  </div>
+  <button type="button" class="jst-back-btn" id="jstBackBtn"><span class="txt" data-ar="↑ العودة للفوتر العام" data-en="↑ Back to General Footer">↑ العودة للفوتر العام</span></button>
+</div>
+
+<script>
+(function () {
+  function initJSTFooter() {
+    var btn = document.getElementById('jstToggleBtn');
+    var back = document.getElementById('jstBackBtn');
+    var box = document.getElementById('jst-folders-footer');
+    var arrow = document.getElementById('jstArrow');
+    if (!btn || !box || btn.dataset.initialized === 'true') return;
+    btn.dataset.initialized = 'true';
+    var lang = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') !== -1 ? 'en' : 'ar';
+    document.querySelectorAll('#jstToggleBtn .txt, #jst-folders-footer .txt, #jstBackBtn .txt').forEach(function(el){
+      var t = el.getAttribute('data-' + lang);
+      if(t) el.textContent = t;
+    });
+    function openJST(scroll) {
+      box.hidden = false; box.classList.add('open'); box.setAttribute('aria-hidden','false');
+      btn.setAttribute('aria-expanded','true'); if(arrow) arrow.textContent='▴';
+      if(scroll) box.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    function closeJST(scroll) {
+      box.classList.remove('open'); box.setAttribute('aria-hidden','true'); box.hidden = true;
+      btn.setAttribute('aria-expanded','false'); if(arrow) arrow.textContent='▾';
+      if(scroll) btn.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    btn.addEventListener('click', function(){ if(box.hidden) openJST(true); else closeJST(true); });
+    if(back) back.addEventListener('click', function(){ closeJST(true); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !box.hidden) closeJST(false); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initJSTFooter);
+  else initJSTFooter();
+  window.initJSTFooter = initJSTFooter;
+})();
+</script>
+
+
+<!-- Day/Night theme button -->
+<style>
+  #themeBtn{
+    position:fixed; bottom:18px; left:18px; z-index:9999;
+    width:52px; height:52px; border-radius:50%;
+    border:1px solid #999; background:#fff; color:#222;
+    font-size:22px; cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);
+  }
+  body.dark{ background:#121212 !important; color:#e8e8e8 !important; }
+  body.dark h1, body.dark h2, body.dark h3, body.dark h4{ color:#8ab4ff !important; }
+  body.dark a{ color:#8ab4ff !important; }
+  body.dark header p, body.dark .small, body.dark footer{ color:#bbb !important; }
+  body.dark nav.main,
+  body.dark .card,
+  body.dark .status,
+  body.dark pre,
+  body.dark blockquote,
+  body.dark .corr{ background:#1e1e1e !important; border-color:#333 !important; color:#e8e8e8 !important; }
+  body.dark .card.oasis{ background:#2a2410 !important; border-color:#8a6d00 !important; }
+  body.dark .card.new{ border-color:#2a7a3a !important; }
+  body.dark .part{ background:#1a3a5c !important; color:#fff !important; }
+  body.dark table, body.dark th, body.dark td{ color:#e8e8e8 !important; border-color:#444 !important; }
+  body.dark th{ background:#2a2a2a !important; color:#fff !important; }
+  body.dark tr:nth-child(even) td{ background:#1a1a1a !important; }
+  body.dark pre{ background:#1a1a1a !important; }
+  body.dark blockquote{ background:#1a2a1e !important; }
+  body.dark .corr{ background:#2a2410 !important; }
+  body.dark .badge{ background:#2a7a3a !important; }
+  body.dark .badge.open{ background:#8a1f1f !important; }
+  body.dark #themeBtn{ background:#222 !important; color:#fff !important; border-color:#555 !important; }
+</style>
+
+<button id="themeBtn" title="Day / Night">🌙</button>
+
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  var saved = null;
+  try{ saved = localStorage.getItem('jst-theme'); }catch(e){}
+  if(saved === 'dark'){
+    document.body.classList.add('dark');
+    btn.textContent = '☀️';
+  }
+  btn.onclick = function(){
+    var isDark = document.body.classList.toggle('dark');
+    btn.textContent = isDark ? '☀️' : '🌙';
+    try{ localStorage.setItem('jst-theme', isDark ? 'dark' : 'light'); }catch(e){}
+  };
+})();
+</script>
+
+</body>
+</html>

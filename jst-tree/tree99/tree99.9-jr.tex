@@ -1,0 +1,198 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\newfontfamily\englishfont{Latin Modern Roman}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textenglish{Eng. Abdulla Al-Jabri}}
+\fancyhead[C]{\small \textenglish{tree99.9-jr --- Final Seal v1.1}}
+\fancyhead[R]{\small \textenglish{Post-Review}}
+\fancyfoot[L]{\small \textenglish{ORCID: 0009-0003-3319-3822}}
+\fancyfoot[C]{\small \thepage\ / \pageref{LastPage}}
+\fancyfoot[R]{\small \textenglish{jabri-com.vercel.app}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcommand{\authorname}{Eng. Abdulla Mohammed Nasser Al-Jabri}
+\newcommand{\authorheader}{Eng. Abdulla Al-Jabri}
+\newcommand{\authorrole}{Independent Researcher}
+\newcommand{\authorplace}{Sana'a --- Republic of Yemen}
+\newcommand{\authororcid}{0009-0003-3319-3822}
+\newcommand{\authoremail}{jabri62018@gmail.com}
+\newcommand{\authorweb}{jabri-com.vercel.app}
+\newcommand{\refvtwo}{10.5281/zenodo.24833659}
+\newcommand{\refvthree}{10.5281/zenodo.24843146}
+\newcommand{\reffile}{jabri-v930-ar.tex}
+
+\title{\textbf{tree99.9-jr --- العبور}\\[4pt]
+\large الختم النهائي: النتائج والاشتقاقات --- v1.1 (بعد المراجعة)}
+\author{%
+  \textbf{\authorname}\\[2pt]
+  \authorrole\ --- \authorplace\\[2pt]
+  \texttt{ORCID: \authororcid}\\
+  \texttt{\authoremail}\quad|\quad
+  \href{https://\authorweb}{\authorweb}%
+}
+\date{2026-12-22 \quad v1.1}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{بيانات المؤلف والمرجع}
+\begin{table}[h!]
+\centering
+\begin{tabular}{ll}
+\toprule
+الحقل & القيمة \\
+\midrule
+الاسم الكامل & \authorname \\
+اسم الترويسة & \authorheader \\
+الصفة & \authorrole \\
+المكان & \authorplace \\
+ORCID & \authororcid \\
+البريد & \authoremail \\
+الموقع & \authorweb \\
+ملف المرجع & \reffile\ (OE v9.3.0 --- Frozen draft, 4 December 2026) \\
+سجل v9.2.0 & DOI \texttt{\refvtwo} \\
+سجل v9.3.0 & DOI \texttt{\refvthree} \\
+\bottomrule
+\end{tabular}
+\caption{بيانات المؤلف والمرجع المعتمدة.}
+\end{table}
+
+\section{ملخص المراجعة وحالة الوثيقة}
+هذه النسخة \textbf{v1.1} تعالج الملاحظات العلمية على مسودة v1.0:
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Schrieffer--Wolff:} تصحيح الاشتقاق إلى الرتبة الثانية، والتأكيد أن ربطه بهاملتوني FWM المحدد لم يُثبت بعد.
+\item \textbf{نسبة الاقتران:} \(10.8\) تقدير هندسي أولي؛ النطاق الفعلي \(5.3\text{--}10.6\)؛ الحاجة إلى تكامل الأنماط والتطبيع.
+\item \textbf{الترددات:} إضافة جدول الترددات بدقة كاملة وإعادة إنتاج \(\Delta A,\Delta B\) بدقة MHz.
+\item \textbf{معيار \(Q\):} إضافة شرط العبور بأبعاده وثابته وتعريف صريح للمعيار.
+\item \textbf{الشق الهوائي:} إبقاء الاستنتاج محدوداً بالهندسات المقاسة فقط.
+\item \textbf{درجة الادعاء:} الفجوة مقاسة، التحويل معروف رياضياً، تطبيقه على FWM لم يُثبت، ولا تُعتبر الفجوة مغلقة.
+\end{itemize}
+
+\section{النتائج المقاسة}
+عند الحلقة الصغيرة \(R=20\,\mu\mathrm{m}\) والمقطع المصمت الأمثل
+\(h^*=0.7682\,\mu\mathrm{m}\)، \(w^*=0.7305\,\mu\mathrm{m}\):
+\begin{equation}
+\Delta A=-96.96\,\mathrm{MHz},\quad
+\Delta B=+461.91\,\mathrm{MHz},\quad
+g/2\pi\approx 3.5\text{--}7\,\mathrm{Hz}.
+\end{equation}
+وعند الحلقة الكبيرة \(R=215.86\,\mu\mathrm{m}\)،
+\(h^*=0.7672\,\mu\mathrm{m}\)، \(w^*=0.7237\,\mu\mathrm{m}\)،
+\(m_{\mathrm{ref}}=1943\):
+\begin{equation}
+\Delta A=-0.18\,\mathrm{MHz},\quad
+\Delta B=+0.40\,\mathrm{MHz},\quad
+g/2\pi=0.6585\,\mathrm{Hz}.
+\end{equation}
+
+\section{الاستقراء: الشق الهوائي المتماثل}
+\begin{table}[h!]
+\centering
+\begin{tabular}{cccc}
+\toprule
+\(s\) (nm) & \(w\) (\(\mu\)m) & \(\Delta A\) (MHz) & \(\Delta B\) (MHz) \\
+\midrule
+50 & 1.950 & +3,218 & +1,027 \\
+40 & 2.020 & +6,620 & +1,626 \\
+30 & 2.100 & +9,078 & +2,024 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+الاستيفاء نحو \(\Delta A=0\) يعطي \(\sim 460\,\mathrm{MHz}\) في الحالتين الأوليين و\(\sim 425\,\mathrm{MHz}\) في الثالثة.
+\textbf{ملاحظة منهجية:} القيم مستقرأة لا مقاسة؛ \(s\) ترافق مع تغيّر \(w\)؛ ضمن الهندسات المقاسة لا تحسن تشتتي فوق المقطع المصمت؛ لا يُدّعى استحالة التحسن في هندسات لم تُقَس؛ العبارات الكمية مثل «انخفاض \(g\) إلى الثلث» أو «زيادة الخسائر السطحية» تحتاج تحققاً كمياً مستقلاً.
+
+\section{المعالجة النظرية: Schrieffer--Wolff (تصحيح الاشتقاق)}
+نكتب \(H=H_0+V\)، حيث \(H_0\) قطري و\(V\) حد الاقتران. نختار المولّد \(S\) بحيث:
+\begin{equation}
+[S,H_0]=-V.
+\end{equation}
+إذن التحويل \(U=e^S\) يُزيل \(V\) من الرتبة الأولى. التصحيح القطري من الرتبة الثانية يأتي من:
+\begin{equation}
+H_{\mathrm{eff}}=H_0+\tfrac{1}{2}[S,V]+O(V^3),
+\end{equation}
+وليس من الحد الأول \([S,H]\) كما ورد في v1.0.
+
+\textbf{حدود الصلاحية ودرجة الادعاء:}
+\begin{itemize}[itemsep=2pt]
+\item الحد الأديباتي: \(|G_A|/|\Delta_r+i\kappa_r|\le 0.1\) \(\leftarrow\) \(|\Delta_r|/2\pi\ge 8.94\,\mathrm{MHz}\).
+\item إزاحة الضخ: \(\delta_{p2}/2\pi=-146.96\,\mathrm{MHz}\)، \(\delta_{p3}/2\pi=+511.91\,\mathrm{MHz}\).
+\item AC Stark: \(\sim 16\,\mathrm{kHz}\ll\kappa\).
+\item FSR: \(\sim 1.19\,\mathrm{THz}\)، \(|\Delta m|_{\min}=6\).
+\item ربط \(S\) بهاملتوني FWM المحدد (قناتا الاقتران و detuning المناسبة) لم يُثبت بعد.
+\end{itemize}
+
+\section{المقارنة النهائية}
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcc}
+\toprule
+الخاصية & الحلقة الصغيرة & الحلقة الكبيرة \\
+\midrule
+\(R\) & \(20\,\mu\mathrm{m}\) & \(215.86\,\mu\mathrm{m}\) \\
+\(h^*\) & \(0.7682\,\mu\mathrm{m}\) & \(0.7672\,\mu\mathrm{m}\) \\
+\(w^*\) & \(0.7305\,\mu\mathrm{m}\) & \(0.7237\,\mu\mathrm{m}\) \\
+\(\Delta A\) & \(-96.96\,\mathrm{MHz}\) & \(-0.18\,\mathrm{MHz}\) \\
+\(\Delta B\) & \(+461.91\,\mathrm{MHz}\) & \(+0.40\,\mathrm{MHz}\) \\
+\(g/2\pi\) & \(3.5\text{--}7\,\mathrm{Hz}\) & \(0.6585\,\mathrm{Hz}\) \\
+\(Q\) المطلوب & قياسي & \(\approx 1.8\times 10^{8}\) \\
+الحكم & اقتران عالٍ + فجوة مُدارة & مغلق التشتت + \(Q\) عالٍ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{ملاحظات إعادة الإنتاج}
+\begin{itemize}[itemsep=2pt]
+\item \textbf{الترددات:} القيم المعروضة في v1.0 مقربة إلى THz ولا تصلح لإعادة إنتاج MHz؛ يلزم جدول الترددات بدقة كاملة.
+\item \textbf{نسبة \(g\):} \(10.8\) تقدير هندسي أولي (\(R_{\mathrm{large}}/R_{\mathrm{small}}\))؛ من القيم المعلنة \(5.3\text{--}10.6\)؛ الحاجة إلى تكامل الأنماط والتطبيع.
+\item \textbf{معيار \(Q\):} العلاقة التحجيمية وحدها غير كافية؛ يلزم شرط العبور بأبعاده وثابته.
+\end{itemize}
+
+\section{الخلاصة}
+\begin{quote}
+\textbf{لم نعبر الجسر الفيزيائي بعد. لقد حدّدنا المفاضلة الهندسية، وقدّرنا فجوة التشتت المتبقية، وأسّسنا المسألة النظرية التي لا تزال بحاجة إلى حل.}\\[4pt]
+\textenglish{We have not yet crossed the physical bridge. We have identified the geometric trade-off, quantified the residual dispersion gap, and established the theoretical problem that remains to be solved.}
+\end{quote}
+
+\textbf{التوصية:} الحلقة الصغيرة (\(R=20\,\mu\mathrm{m}\)) كخيار هندسي، مع الإقرار بأن معالجة الفجوة عبر Schrieffer--Wolff لم تُثبت بعد.
+
+\section{المراجع}
+\begin{enumerate}
+\item MPB --- MIT Photonic Bands, \url{https://mpb.readthedocs.io/}
+\item Meep --- MIT Electromagnetic Equation Propagation.
+\item Schrieffer \& Wolff, \emph{Phys. Rev.} \textbf{149}, 491 (1966).
+\item Four-Wave Mixing in Ring Resonators.
+\item \reffile\ --- OE v9.3.0 --- Frozen draft, 4 December 2026.
+\item v9.2.0 record: DOI \texttt{\refvtwo}.
+\item v9.3.0 record: DOI \texttt{\refvthree}.
+\end{enumerate}
+
+\vfill
+\begin{center}
+\itshape «كل رقم له مصدر، وكل استنتاج له اشتقاق»\\[6pt]
+\textbf{\authorheader}\\
+\texttt{ORCID: \authororcid}\\
+\texttt{\authoremail}\quad|\quad
+\href{https://\authorweb}{\authorweb}\\
+\texttt{\authorplace}\\[4pt]
+--- 2026-12-22 --- v1.1 ---
+\end{center}
+\end{document}

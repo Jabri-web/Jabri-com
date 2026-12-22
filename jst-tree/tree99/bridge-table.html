@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شجرة الجبري — جسر المحبة | JST Bridge</title>
+<style>
+body{font-family:Tahoma,Arial,sans-serif;margin:0;background:#f4f7f4;color:#142014;line-height:1.8}
+header{background:#14532d;color:#fff;padding:24px;text-align:center}
+header h1{margin:0;font-size:26px} header p{margin:4px 0;opacity:.9}
+main{max-width:980px;margin:auto;padding:16px}
+section{background:#fff;border:2px solid #14532d;border-radius:12px;padding:16px;margin:16px 0;overflow-x:auto}
+h2{color:#14532d;margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:14px;direction:ltr}
+th,td{border:1px solid #b9cdb9;padding:6px 8px;text-align:center;white-space:nowrap}
+th{background:#14532d;color:#fff}
+tr:nth-child(even){background:#eef5ee}
+.ok{color:#14532d;font-weight:bold}.no{color:#991b1b;font-weight:bold}
+button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 18px;margin:4px;cursor:pointer;font-size:15px}
+button:hover{background:#1d6b3c}
+label{display:block;margin:10px 0 2px;font-weight:bold}
+input[type=range]{width:100%}
+.out{background:#eef5ee;border:1px dashed #14532d;border-radius:8px;padding:12px;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:15px;white-space:pre-wrap}
+.note{background:#fff7ed;border:1px solid #c2410c;border-radius:8px;padding:10px}
+.en{direction:ltr;text-align:left}
+footer{text-align:center;padding:20px;color:#14532d}
+</style>
+</head>
+<body>
+<header>
+<h1>🌳 شجرة الجبري ← جسر المحبة ← الفيزياء ← العودة إلى شجرة الجبري</h1>
+<p>JST Bridge — Jabri Structural Theory</p>
+<p>م/ عبدالله الجبري | Eng. Abdulla Al-Jabri — Sana'a, Yemen</p>
+</header>
+<main>
+
+<section>
+<h2>المعيار | Criterion</h2>
+<p>لا نغيّر المعادلات لإرضاء النتيجة، بل نجعل الفيزياء والحساب متسقين، ثم نختبر العبور في الاتجاهين.</p>
+<p class="en">We do not change equations to please the result. We make physics and computation consistent, then test the crossing in both directions.</p>
+<div class="note">
+<b>اصطلاح موحّد:</b> κ = ω/Q معدل فقد الطاقة، L = √κ a، و 9.66 MHz هي HWHM لا κ/2π.
+قيم g معايرة مفروضة، حقول اختبارية، ليست FEM. و G_eff لا يُحسب حتى يُستخرج Δ_A من FEM.
+</div>
+</section>
+
+<section>
+<h2>جدول التصميمين | Designs — Q=10⁷, P=500 mW, η_drive=1</h2>
+<table id="designs"></table>
+</section>
+
+<section>
+<h2>القنوات الثماني Δm | Eight channels</h2>
+<table>
+<tr><th>Channel</th><th>Δm</th><th>Status k≥3</th></tr>
+<tr><td>A</td><td>0</td><td class="ok">allowed</td></tr>
+<tr><td>B</td><td>0</td><td class="ok">allowed</td></tr>
+<tr><td>p2+p3−μ</td><td>2k</td><td class="no">forbidden</td></tr>
+<tr><td>2p2</td><td>12k+4</td><td class="no">forbidden</td></tr>
+<tr><td>2p3</td><td>−8k−4</td><td class="no">forbidden</td></tr>
+<tr><td>v+p2−2m</td><td>2k+1</td><td class="no">forbidden</td></tr>
+<tr><td>v+p3−2m</td><td>−6k−2</td><td class="no">forbidden</td></tr>
+<tr><td>p2+p3−2m</td><td>4k+1</td><td class="no">forbidden</td></tr>
+</table>
+<p dir="ltr">m<sub>m</sub>=2k+730, m<sub>v</sub>=6k+731, m<sub>u</sub>=729, m<sub>p2</sub>=728−4k, m<sub>p3</sub>=4k+731<br>
+Δ<sub>A</sub>=−3.499(48k²+28k+4) kHz, Δ<sub>B</sub>=−3.499(8k²+8k+2) kHz, Δ<sub>net</sub>=Δ<sub>A</sub>+Δ<sub>B</sub></p>
+</section>
+
+<section>
+<h2>جدول السيناريوهات | Scenarios — channel A, η_drive=1</h2>
+<table id="scenarios"></table>
+</section>
+
+<section>
+<h2>المحاكاة | Simulation</h2>
+<button onclick="setDesign(100)">R = 100 µm</button>
+<button onclick="setDesign(20)">R = 20 µm</button>
+<button onclick="preset()">آخر تعديل: Q=10⁷, P=500</button>
+
+<label>Q: <span id="qVal"></span></label>
+<input type="range" id="q" min="6" max="7.477" step="0.001" value="7">
+<label>P (mW): <span id="pVal"></span></label>
+<input type="range" id="p" min="10" max="1000" step="10" value="500">
+<label>η_drive: <span id="eVal"></span></label>
+<input type="range" id="eta" min="0.1" max="2" step="0.1" value="1">
+<label>k: <span id="kVal"></span></label>
+<input type="range" id="k" min="3" max="6002" step="1" value="3">
+
+<div class="out" id="out"></div>
+<p class="note">الحكم الصادق: G/κ &lt; 1 يعني اقتراناً ضعيفاً بعد. العبور القوي يحتاج g من FEM حقيقي أو Q أعلى، لا إعادة تسمية κ.</p>
+</section>
+
+<section class="en">
+<h2>English summary</h2>
+<p>Azimuthal selection allows only channels A and B (Δm=0); the other six are forbidden for k≥3.
+With κ=ω/Q, L=√κ a, η<sub>drive</sub>=1, Q=10⁷ and P=500 mW: κ/2π=19.33 MHz, HWHM=9.66 MHz,
+N<sub>pump</sub>=3.2142×10¹⁰. For the assumed g<sub>A</sub>=3.524 Hz at R=20 µm, G<sub>A</sub>/2π=0.631788 MHz and
+G<sub>A</sub>/κ=0.032684: weak coupling. g values are assumed calibration from synthetic fields, not FEM.
+G<sub>eff</sub> is not computed until Δ<sub>A</sub> is extracted from FEM dispersion.</p>
+</section>
+
+</main>
+<footer>من صنعاء إلى العالم | From Sana'a to the world 🌳</footer>
+
+<script>
+const hbar=1.054571817e-34, f0=193.3e12, omega=2*Math.PI*f0;
+const DESIGNS={100:{w:1.45,h:0.725,gA:0.6279,gB:0.6336},
+               20:{w:0.80,h:0.40,gA:3.524,gB:3.546}};
+let R=20;
+function numbers(g,Q,PmW,eta){
+  const kappa=omega/Q;
+  const N=eta*(PmW*1e-3)/(hbar*omega*kappa);
+  const G=Math.abs(g)*Math.sqrt(N);
+  return {kappaMHz:kappa/(2*Math.PI)/1e6,hwhm:kappa/(4*Math.PI)/1e6,
+          N:N,GMHz:G/1e6,ratio:G/(kappa/(2*Math.PI))};
+}
+function fmt(x,d=6){return Number(x).toFixed(d)}
+// جدول التصميمين
+let html="<tr><th>R µm</th><th>w×h µm</th><th>gA assumed Hz</th><th>gB assumed Hz</th>"+
+"<th>κ/2π MHz</th><th>HWHM MHz</th><th>N_pump</th><th>GA/2π MHz</th><th>GB/2π MHz</th>"+
+"<th>GA/κ</th><th>GB/κ</th></tr>";
+for(const r of [100,20]){const d=DESIGNS[r],a=numbers(d.gA,1e7,500,1),b=numbers(d.gB,1e7,500,1);
+ html+=`<tr><td>${r}</td><td>${d.w}×${d.h}</td><td>${d.gA}</td><td>${d.gB}</td>`+
+ `<td>${fmt(a.kappaMHz,2)}</td><td>${fmt(a.hwhm,2)}</td><td>${a.N.toExponential(4)}</td>`+
+ `<td>${fmt(a.GMHz)}</td><td>${fmt(b.GMHz)}</td><td>${fmt(a.ratio)}</td><td>${fmt(b.ratio)}</td></tr>`;}
+document.getElementById('designs').innerHTML=html;
+// جدول السيناريوهات
+html="<tr><th>R µm</th><th>Q</th><th>P mW</th><th>κ/2π MHz</th><th>N_pump</th><th>GA/2π MHz</th><th>GA/κ</th></tr>";
+for(const r of [100,20])for(const Q of [1e6,1e7,3e7])for(const P of [100,500,1000]){
+ const n=numbers(DESIGNS[r].gA,Q,P,1);
+ html+=`<tr><td>${r}</td><td>${Q.toExponential(0)}</td><td>${P}</td><td>${fmt(n.kappaMHz,3)}</td>`+
+ `<td>${n.N.toExponential(3)}</td><td>${fmt(n.GMHz)}</td><td>${fmt(n.ratio)}</td></tr>`;}
+document.getElementById('scenarios').innerHTML=html;
+// المحاكاة
+function setDesign(r){R=r;update()}
+function preset(){q.value=7;p.value=500;eta.value=1;update()}
+const q=document.getElementById('q'),p=document.getElementById('p'),
+      eta=document.getElementById('eta'),kk=document.getElementById('k');
+function update(){
+ const Q=Math.pow(10,parseFloat(q.value)),P=parseFloat(p.value),
+       e=parseFloat(eta.value),k=parseInt(kk.value),d=DESIGNS[R];
+ const a=numbers(d.gA,Q,P,e),b=numbers(d.gB,Q,P,e);
+ const dA=-3.499*(48*k*k+28*k+4),dB=-3.499*(8*k*k+8*k+2);
+ qVal.textContent=Q.toExponential(3);pVal.textContent=P;
+ eVal.textContent=e.toFixed(1);kVal.textContent=k;
+ out.textContent=
+`R = ${R} um   w x h = ${d.w} x ${d.h} um
+gA assumed = ${d.gA} Hz   gB assumed = ${d.gB} Hz   (not FEM)
+Q = ${Q.toExponential(4)}   P = ${P} mW   eta_drive = ${e.toFixed(1)}
+kappa/2pi = ${fmt(a.kappaMHz,4)} MHz   HWHM = ${fmt(a.hwhm,4)} MHz
+N_pump = ${a.N.toExponential(6)}
+GA/2pi = ${fmt(a.GMHz)} MHz   GA/kappa = ${fmt(a.ratio)}
+GB/2pi = ${fmt(b.GMHz)} MHz   GB/kappa = ${fmt(b.ratio)}
+k = ${k}:  m_m=${2*k+730}  m_v=${6*k+731}  m_u=729  m_p2=${728-4*k}  m_p3=${4*k+731}
+Delta_m: A=0  B=0  others=${2*k}, ${12*k+4}, ${-8*k-4}, ${2*k+1}, ${-6*k-2}, ${4*k+1}  (forbidden)
+Delta_A = ${fmt(dA,3)} kHz   Delta_B = ${fmt(dB,3)} kHz   Delta_net = ${fmt(dA+dB,3)} kHz
+G_eff: not computed - Delta_A not extracted from FEM yet
+Verdict: ${a.ratio>=1?'STRONG coupling':'weak coupling, G/kappa < 1'}`;
+}
+[q,p,eta,kk].forEach(el=>el.addEventListener('input',update));
+update();
+</script>
+
+
+
+
+<!-- زر النسخ — انسخ والصق -->
+<button id="copyBtn" style="background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;font-size:15px">
+  📋 نسخ الكود
+</button>
+<pre id="textToCopy" style="background:#0a1422;color:#d9f7ff;padding:12px;border-radius:10px;white-space:pre-wrap;direction:ltr;text-align:left">هذا النص هو اللي بيننسخ — حط هنا كود bridge11 أو أي نص</pre>
+
+<script>
+document.getElementById('copyBtn').onclick = async function(){
+  var txt = document.getElementById('textToCopy').innerText;
+  try {
+    await navigator.clipboard.writeText(txt);
+    this.innerText = '✅ تم النسخ';
+  } catch(e) {
+    // بديل إذا جوجل منع clipboard
+    var ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+    this.innerText = '✅ تم النسخ';
+  }
+  setTimeout(()=>{ this.innerText = '📋 نسخ الكود'; }, 2000);
+};
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!-- ================= واحة الجبري | JST - الكود الكامل - كل الاشتقاقات بلا حذف - START ================= -->
+<style>
+  .jst-all{font-family:Tahoma,Arial,sans-serif;border:2px solid #0b6b3a;border-radius:14px;overflow:hidden;margin:28px 0;background:#f7fff9;color:#141210;text-align:right}
+  .jst-all h2{margin:0;padding:16px 18px;background:#0b6b3a;color:#fff;font-size:20px}
+  .jst-all h3{color:#0b6b3a;margin:22px 18px 8px}
+  .jst-all p,.jst-all li{margin:8px 18px;line-height:1.9}
+  .jst-all .math{direction:ltr;text-align:center;background:#0a1422;color:#d9f7ff;padding:12px;border-radius:10px;margin:10px 18px;font-family:Consolas,monospace;overflow-x:auto;white-space:nowrap}
+  .jst-all .box{margin:10px 18px;padding:12px 14px;border-right:4px solid #0b6b3a;background:#fff;border-radius:8px}
+  .jst-all .box.red{border-right-color:#c00;background:#fff5f5}
+  .jst-all .box.gold{border-right-color:#b8962a;background:#fffdf0}
+  .jst-all .table-wrap{overflow-x:auto;margin:10px 18px}
+  .jst-all table{width:100%;border-collapse:collapse;font-size:14px}
+  .jst-all th,.jst-all td{border:1px solid #cfe8d8;padding:9px;text-align:right;vertical-align:top}
+  .jst-all th{background:#0b6b3a;color:#fff}
+</style>
+
+<section class="jst-all" id="jst-all-derivations-complete" dir="rtl">
+  <h2>🌴 واحة الجبري | JST — الكود الكامل — كل الاشتقاقات بلا حذف-ليش يعجبكم دايما وضع الشروط واحنا في حالة الاشتقاق وكانك تعيق الاستقاق وتسبقة بخطوة- اريد رفقاء نتكامل  </h2>
+  <p><b>لا حذف لأي اشتقاق.</b> من شرط الرنين إلى الهاملتونيات الأربع إلى الإطار الدوار إلى اليعقوبيان إلى الاستقرار إلى الاستنفاد إلى الكفاءة إلى البرهان الكمومي.</p>
+
+  <!-- 1 -->
+  <h3>1. الهندسة ومعاملات الرنين — من βL = 2πm</h3>
+  <p>حلقة Si₃N₄ مدفونة في SiO₂ — R = 100 µm (L = 628.3185 µm) — w = 1.45 µm — h = 0.725 µm — TE₀₀ نقي — T = 300 K — Q = 10⁶.</p>
+  <p>من EIM + Sellmeier عند 1550 nm: n_eff,TE = 1.8098 — n_g,TE = 2.0948 — β₁ = 6.9875×10⁻⁹ s/m — β₂ = -0.15 ps²/km = -1.5×10⁻²⁸ s²/m — β₃ = +0.16 ps³/km = +1.6×10⁻⁴⁰ s³/m.</p>
+  <div class="math">β(ω_m)·L = 2πm &nbsp; , &nbsp; dω/dm = 2π/(L·β₁) &nbsp; , &nbsp; F = 1/(L·β₁) = c/(n_g·L) = 227.77 GHz</div>
+  <div class="math">d²ω/dm² = -(2π)²·β₂/(L²·β₁³) &nbsp;⟹&nbsp; K = (1/4π)·d²ω/dm² = -π·β₂/(L²·β₁³) = +3.499 kHz</div>
+  <div class="math">d³ω/dm³ = (2π)³/(L³·β₁⁵)·(3β₂²-β₁·β₃) &nbsp;⟹&nbsp; J = (1/12π)·d³ω/dm³ = 2π²·(3β₂²-β₁·β₃)/(3·L³·β₁⁵) = -1.780 kHz</div>
+  <p>الأعداد: m_q = 735 (δ=+2) — m_f = 741 (δ=+8) — m_p = 732 (δ=-1) — m_v = 738 (δ=+5).</p>
+  <div class="math">3·m_q - m_f = 2·m_p = 1464 &nbsp;⟹&nbsp; تطابق سمتي تام</div>
+  <div class="math">ε/2π = -54·K - 486·J = -188.95 + 865.24 = +676.3 kHz</div>
+  <div class="math">Δ_v/2π = -18·K - 108·J = -62.98 + 192.28 = +129.3 kHz</div>
+  <div class="math">Γ/2π = f₀/Q = 193.3 MHz &nbsp; , &nbsp; (Γ/2)/2π = 96.65 MHz &nbsp; , &nbsp; |Δ_v|/(Γ/2) = 1.34×10⁻³ ≪ 1 &nbsp; , &nbsp; |ε|/(Γ/2) = 7.00×10⁻³ ≪ 1</div>
+
+  <!-- 2 -->
+  <h3>2. الهاملتونيات الأربع الكاملة — H = H₀ + H_int + H_drive</h3>
+  <p>بفرض g₃⁽¹⁾, g₃⁽²⁾ ∈ ℝ بوحدة rad/s.</p>
+  <div class="math">H₀ = ħ·ω_q·a_q†·a_q + ħ·ω_v·a_v†·a_v + ħ·ω_f·a_f†·a_f + ħ·ω_p·a_p†·a_p</div>
+  <div class="math">H_int = ħ·g₃⁽¹⁾·(a_v†·a_p†·a_q² + a_v·a_p·a_q†²) + ħ·g₃⁽²⁾·(a_f†·a_p†·a_v·a_q + a_f·a_p·a_v†·a_q†)</div>
+  <div class="math">H_drive = i·ħ·√Γ_q,ext·(s_q,in·e^{-iω_L,q·t}·a_q† - s_q,in*·e^{+iω_L,q·t}·a_q) + i·ħ·√Γ_p,ext·(s_p,in·e^{-iω_L,p·t}·a_p† - s_p,in*·e^{+iω_L,p·t}·a_p)</div>
+  <p>|s_μ,in|² تدفق فوتونات داخل (photons/s) — Γ_μ = Γ_μ,int + Γ_μ,ext.</p>
+  <div class="box gold"><b>H_Kerr محفوظ كاملاً — لا يُحذف:</b><br><div class="math">H_Kerr = Σ_μ (ħ·Λ_μμ/2)·a_μ†²·a_μ² + Σ_{μ&lt;ν} ħ·Λ_μν·a_μ†·a_μ·a_ν†·a_ν</div>الهاملتوني أعلاه هو النقي للتعاقب بدون SPM/XPM — و H_Kerr يُدرج في الخطوة التالية.</div>
+
+  <!-- 3 -->
+  <h3>3. معادلات هايزنبرغ–لانجفان الأربعة الكاملة — في إطار المختبر — دون تقريب</h3>
+  <p>بـ Ȯ = (i/ħ)[H,O] - (Γ/2)O — و [a_i,a_j†]=δ_ij — مع كافة حدود رد الفعل العكسي:</p>
+  <div class="math">ȧ_q = (-iω_q-Γ_q/2)·a_q - i·[2·g₃⁽¹⁾·a_v·a_p·a_q† + g₃⁽²⁾·a_f·a_p·a_v†] + √Γ_q,ext·s_q,in·e^{-iω_L,q·t}</div>
+  <div class="math">ȧ_v = (-iω_v-Γ_v/2)·a_v - i·[g₃⁽¹⁾·a_p†·a_q² + g₃⁽²⁾·a_f·a_p·a_q†]</div>
+  <div class="math">ȧ_f = (-iω_f-Γ_f/2)·a_f - i·[g₃⁽²⁾·a_p†·a_v·a_q]</div>
+  <div class="math">ȧ_p = (-iω_p-Γ_p/2)·a_p - i·[g₃⁽¹⁾·a_v†·a_q² + g₃⁽²⁾·a_f†·a_v·a_q] + √Γ_p,ext·s_p,in·e^{-iω_L,p·t}</div>
+
+  <!-- 4 -->
+  <h3>4. التحويل إلى الإطار الدوار — تتبع الإشارات والمرافقات كاملاً</h3>
+  <div class="math">Ω_v ≡ 2ω_q - ω_p &nbsp; , &nbsp; Ω_f ≡ 3ω_q - 2ω_p</div>
+  <div class="math">a_q = ã_q·e^{-iω_q·t} , a_p = ã_p·e^{-iω_p·t} , a_v = ã_v·e^{-iΩ_v·t} , a_f = ã_f·e^{-iΩ_f·t}</div>
+  <div class="math">Δ_v ≡ Ω_v - ω_v &nbsp; , &nbsp; ε ≡ Ω_f - ω_f</div>
+  <p>في معادلة ȧ_v: الطرف الأيسر (ȧ̃_v - iΩ_v·ã_v)·e^{-iΩ_v·t} — الحد الأول: -i·g₃⁽¹⁾·ã_p†·ã_q²·e^{+iω_p·t - i2ω_q·t} = -i·g₃⁽¹⁾·ã_p†·ã_q²·e^{-iΩ_v·t} — الحد الثاني: -i·g₃⁽²⁾·ã_f·ã_p·ã_q†·e^{-i(3ω_q-2ω_p)t - iω_p·t + iω_q·t} = -i·g₃⁽²⁾·ã_f·ã_p·ã_q†·e^{-iΩ_v·t} — بحذف e^{-iΩ_v·t}:</p>
+  <div class="math">ȧ̃_v = (iΔ_v - Γ_v/2)·ã_v - i·g₃⁽¹⁾·ã_p†·ã_q² - i·g₃⁽²⁾·ã_f·ã_p·ã_q†</div>
+  <div class="math">ȧ̃_f = (iε - Γ_f/2)·ã_f - i·g₃⁽²⁾·ã_p†·ã_v·ã_q</div>
+
+  <!-- 5 -->
+  <h3>5. تقريبات الإغلاق الصريحة — افتراض الحالة شبه الكلاسيكية</h3>
+  <div class="box red"><b>افتراض الحالة شبه الكلاسيكية — صراحةً:</b> الأنماط في حالات متماسكة |α_μ⟩ — ⟨ã_μ⟩ = A_μ — ⟨ã_i·ã_j⟩ ≈ A_i·A_j — N_q = |A_q|². شرط N_q ≥ 1 وحده لا يكفي لتحديد حالة متماسكة — ففي حالة فوك |1⟩_q — ⟨a_q²⟩ = 0 — والمسار لا يعمل. المسار يتطلب نبضة متماسكة أو ضخاً تحفيزياً.</div>
+  <p><b>1. مضخة غير مستنفدة في القطاع الخطي:</b> ⟨ã_p⟩ = α_p — N_p = |α_p|² ≫ 1.<br><b>2. تفكيك شبه كلاسيكي:</b> كما فوق.</p>
+
+  <!-- 6 -->
+  <h3>6. مصفوفة اليعقوبيان وبرهان الاستقرار — كاملاً</h3>
+  <div class="math">κ ≡ g₃⁽²⁾·α_p·A_q* &nbsp; , &nbsp; κ* = g₃⁽²⁾·α_p*·A_q</div>
+  <div class="math">d/dt [A_v ; A_f] = J·[A_v ; A_f] + [ -i·g₃⁽¹⁾·α_p*·A_q² ; 0 ]</div>
+  <div class="math">J = [ -Γ_v/2 + iΔ_v , -i·κ ; -i·κ* , -Γ_f/2 + iε ]</div>
+  <p>J_int = -i·[[0,κ],[κ*,0]] = -i·H_eff — H_eff = H_eff† — هرميتية — تبديل فوتونات محافظ — d/dt(|A_v|²+|A_f|²)=0 عند انعدام الفقد والضخ.</p>
+  <p>det(J-λI)=0 عند Γ_v=Γ_f=Γ — لاحظ (-iκ)(-iκ*)=- |κ|²:</p>
+  <div class="math">(λ+Γ/2)² - i(Δ_v+ε)(λ+Γ/2) - Δ_v·ε + |κ|² = 0</div>
+  <div class="math">λ_± = -Γ/2 + i(Δ_v+ε)/2 ± i·√[ ((Δ_v-ε)/2)² + |κ|² ] &nbsp;⟹&nbsp; Re(λ_±) = -Γ/2 &lt; 0</div>
+  <p><b>التصحيح المثبت:</b> البرهان صحيح <b>للقطاع الخطي فقط</b> — «القطاع الخطي مستقر لكل κ عندما Γ_v=Γ_f=Γ» — وليس «النظام مستقر دون شرط».</p>
+
+  <!-- 7 -->
+  <h3>7. الحالة المستقرة و C_eff — الاشتقاق الكامل بلا حذف</h3>
+  <p>بوضع dA_v/dt = dA_f/dt = 0:</p>
+  <div class="math">A_f = (-i·κ*)/(Γ/2 - iε)·A_v</div>
+  <div class="math">[ (Γ/2 - iΔ_v) + |κ|²/(Γ/2 - iε) ]·A_v = -i·g₃⁽¹⁾·α_p*·A_q²</div>
+  <div class="math">A_f = -g₃⁽¹⁾·g₃⁽²⁾·(α_p*)²·A_q³ / [ (Γ/2-iΔ_v)(Γ/2-iε) + |g₃⁽²⁾|²·N_p·N_q ]</div>
+  <p>عند الرنين (|Δ_v|,|ε| ≪ Γ/2) وتساوي الاقترانين g₃⁽¹⁾=g₃⁽²⁾=g₃ — بالهوية |α_p*|²·|A_q|³ = N_p·N_q·|A_q|:</p>
+  <div class="math">|A_f| = [ C_eff/(1+C_eff) ]·|A_q| &nbsp; , &nbsp; C_eff ≡ (g₃²·N_p·N_q)/(Γ/2)²</div>
+  <div class="box gold"><b>حدود الصلاحية:</b> النسبة |A_f|/|A_q| — نسبة سعة ضمن نموذج عدم الاستنفاد — ليست كفاءة طاقية مثبتة. C_eff=1 — مقياس تعاونية مميز — نسبة سعة 50% ضمن النموذج — لا يثبت أن الاستنفاد يبدأ عنده في النظام الكامل.</div>
+
+  <!-- 8 -->
+  <h3>8. قوانين Manley–Rowe والحل اللاخطي الكامل مع الاستنفاد — بلا حذف</h3>
+  <p>من معادلات هايزنبرغ الكاملة — التركيبتان المحفوظتان بالتفاعل:</p>
+  <div class="math">d/dt (N_q + 2N_v + 3N_f) = -Γ·(N_q + 2N_v + 3N_f) + 2·Re( √Γ_ext·s_q,in·A_q* )</div>
+  <div class="math">d/dt (N_p - N_v - 2N_f) = -Γ·(N_p - N_v - 2N_f) + 2·Re( √Γ_ext·s_p,in·α_p* )</div>
+  <p>في الحالة المستقرة عند الرنين ومع g₃⁽¹⁾=g₃⁽²⁾=g₃ — بدلالة السعات الفعلية المستنفدة (A_q, α_p):</p>
+  <div class="math">N_v = [ C_eff/(1+C_eff)² ]·N_q &nbsp; , &nbsp; N_f = [ C_eff²/(1+C_eff)² ]·N_q</div>
+  <p>بتعويض A_v و A_f في معادلة Ȧ_q=0 — تتجمع حدود رد الفعل العكسي في معامل استنفاد لاخطي صريح:</p>
+  <div class="math">(Γ/2)·[ 1 + 2C_eff/(1+C_eff) + C_eff²/(1+C_eff)² ]·A_q = √Γ_ext·s_q,in</div>
+  <div class="math">(Γ/2)·[ (1+2C_eff)/(1+C_eff) ]²·A_q = √Γ_ext·s_q,in &nbsp; — &nbsp; لأن 1+4C_eff+4C_eff² = (1+2C_eff)²</div>
+  <p>بأخذ مربع القيمة المطلقة — N_{q,0} ≡ (4Γ_ext/Γ²)·|s_q,in|² — يُربع المعامل — فيصبح الأس 4:</p>
+  <div class="math">N_{q,0} = N_q·[ (1+2C_eff)/(1+C_eff) ]⁴</div>
+  <p>ومن معادلة ȧ_p=0 — N_{p,0} ≡ (4Γ_ext/Γ²)·|s_p,in|²:</p>
+  <div class="math">N_{p,0} = N_p·[ 1 - ( C_eff·(1+2C_eff)/(1+C_eff)² )·(N_q/N_p) ]²</div>
+  <p>كفاءة التحويل الدقيقة — بقسمة N_f على N_{q,0} — يختفي المقام:</p>
+  <div class="math">η_conv ≡ N_f/N_{q,0} = [ C_eff²·(1+C_eff)² ] / (1+2C_eff)⁴</div>
+  <div class="math">C_eff = 1 ⟹ η_conv = 4/81 = 4.938% &nbsp; , &nbsp; C_eff → ∞ ⟹ η_max = 1/16 = 6.25%</div>
+
+  <!-- 9 -->
+  <h3>9. جاكوبي 8×8 — الاستقرار الكامل — بلا حذف</h3>
+  <p>باضطرابات a_μ = a_μ,0 + δa_μ — δa_μ = x_μ + i·y_μ — والزمن اللابعدي τ = κ·t — κ = Γ/2 — و r ≡ N_q/N_p — متجه الاضطرابات u = (x_q,y_v,x_f,y_p ; y_q,x_v,y_f,x_p)ᵀ — ينفصل النظام إلى كتلتين 4×4: M̃₁ و M̃₂.</p>
+  <p><b>الكتلة الأولى M̃₁ — (x_q,y_v,x_f,y_p):</b></p>
+  <div class="math">M̃₁ = [ -(1+3C)/(1+C) , √C·(2+3C)/(1+C) , C/(1+C) , √r·C·(2+3C)/(1+C) ; -√C·(2+C)/(1+C) , -1 , -√C , -√r·C·(2+C)/(1+C) ; -C/(1+C) , √C , -1 , -√r·C·√C/(1+C) ; √r·√C·(2+3C)/(1+C) , -√r·(1+2C)/(1+C) , -√r·√C/(1+C) , -1 + r·C·(1+2C)/(1+C)² ]</div>
+  <p><b>الكتلة الثانية M̃₂ — (y_q,x_v,y_f,x_p):</b></p>
+  <div class="math">M̃₂ = [ -(1-C)/(1+C) , -√C·(2+C)/(1+C) , C/(1+C) , -√r·C·(2+C)/(1+C) ; √C·(2+3C)/(1+C) , -1 , √C , √r·C·(2+3C)/(1+C) ; -C/(1+C) , -√C , -1 , -√r·C·√C/(1+C) ; -√r·√C·(2+C)/(1+C) , -√r·(1+2C)/(1+C) , √r·√C/(1+C) , -1 - r·C·(1+2C)/(1+C)² ]</div>
+  <p>في حد r→0 — ينفصل إلى كتلتين 3×3 — M₁ و M₂ — والتدقيق الرمزي يطابق المعاملات:</p>
+  <div class="math">Δ_RH(M₁) = (8+50C+104C²+82C³+16C⁴)/(1+C)³ &gt; 0 &nbsp; ∀ C ≥ 0</div>
+  <div class="math">Δ_RH(M₂) = (8+18C+24C²+10C³)/(1+C)³ &gt; 0 &nbsp; ∀ C ≥ 0 &nbsp;⟹&nbsp; Re(λ) &lt; 0</div>
+  <p>اختبار عددي مستقل عند C=1 — بوحدة κ:</p>
+  <div class="math">r=0 : max Re(λ/κ) = -0.550932 &nbsp; , &nbsp; r=10⁻³ : max Re(λ/κ) = -0.552590 &nbsp; , &nbsp; r=0.10 : max Re(λ/κ) = -0.476702</div>
+  <p>الاستقرار عند r=0 — مثبت تحليلياً بـ Routh–Hurwitz. الاستقرار عند r&gt;0 — مثبت عددياً عند نقطتي الاختبار — ليس برهاناً عاماً لكل r. إيجابية عنصر قطري منفرد عند r&gt;4/3 لا تعني وحدها عدم استقرار — الحكم من القيم الذاتية الكاملة.</p>
+
+  <!-- 10 -->
+  <h3>10. البرهان الكمومي الدقيق — احتمالات القفزة الأولى — بلا حذف</h3>
+  <p>في النظام ذي المضخة الكلاسيكية القوية — u ≡ g·√N_p / κ — وللحالة الابتدائية |1⟩ = |3_q,0_v,0_f⟩ — يقتصر القطاع ذو العدد المحفوظ N_q+2N_v+3N_f=3 على الحالات الثلاث {|3,0,0⟩, |1,1,0⟩, |0,0,1⟩}. قاعدة الاختيار: a_q²|1⟩_q=0 — الانتقال يتطلب N_q ≥ 3.</p>
+  <p><b>مصفوفة التطور غير الهرميتية A — مدرجة صراحةً — للجزء عديم القفزات:</b></p>
+  <div class="math">A = κ · [ 3 , i·√6·u , 0 ; i·√6·u , 2 , i·u ; 0 , i·u , 1 ]</div>
+  <p>معادلة ليابونوف للجزء عديم القفزات — ليست ليندبلاد الكاملة وحدها — فليندبلاد الكاملة تشمل القطاعات الأدنى بعد القفزات:</p>
+  <div class="math">A·ρ̄ + ρ̄·A† = |1⟩⟨1|</div>
+  <p>احتمالات أول قفزة — مصححة:</p>
+  <div class="math">P_q = (40 + 74·u² + 23·u⁴) / D(u) &nbsp; , &nbsp; P_v = (8·u² + 6·u⁴) / D(u) &nbsp; , &nbsp; P_f = (4·u⁴) / D(u)</div>
+  <div class="math">D(u) = 40 + 82·u² + 33·u⁴ &nbsp;⟹&nbsp; P_q + P_v + P_f ≡ 1 &nbsp; ∀ u ≥ 0</div>
+  <div class="math">P_{3q→1f} = P_f = (4·u⁴)/(40+82·u²+33·u⁴) &nbsp;⟹&nbsp; P_max = 4/33 ≈ 12.1212%</div>
+  <p><b>توضيح:</b> P_q,P_v,P_f هي احتمالات أول قفزة في قنوات الفقد الثلاث — ليست احتمالات التحويل النهائي بعد تطور جميع القطاعات التالية للقفزات.</p>
+
+  <!-- 11 -->
+  <h3>11. مقياس العتبة والتشغيل النبضي — كاملاً</h3>
+  <div class="math">(N_p·N_q)_char = Γ²/(4·g₃²) ≈ 3.84×10¹⁵ photons² &nbsp; (عند g₃/2π = 1.56 Hz — مشروط بتقريب المساحة)</div>
+  <div class="math">τ_ph = 1/Γ = Q/(2π·f₀) = 0.823 ns &nbsp; , &nbsp; t_build ≈ 5·τ_ph = 4.12 ns &lt; τ_pulse = 10 ns</div>
+  <div class="math">P_peak,loss = N_p·ħ·ω₀²/Q &nbsp; , &nbsp; E_pulse = P_peak,loss·τ_pulse</div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>N_q</th><th>N_p المطلوب</th><th>P_peak,loss</th><th>E_pulse — τ=10 ns</th></tr>
+      <tr><td>10⁶</td><td>3.84×10⁹</td><td><b>0.597 W</b></td><td><b>5.97 nJ</b></td></tr>
+      <tr><td>10²</td><td>3.84×10¹³</td><td><b>5,974 W</b></td><td><b>59.7 µJ</b></td></tr>
+      <tr><td>1</td><td>3.84×10¹⁵</td><td><b>597 kW</b></td><td><b>5.97 mJ</b></td></tr>
+    </table>
+  </div>
+
+  <!-- 12 -->
+  <h3>12. جدول التدقيق النهائي — بلا حذف</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>البند</th><th>الحالة الموثقة</th><th>ملاحظة التدقيق</th></tr>
+      <tr><td>حفظ العزم (735,741,732,738)</td><td><b>مُثبت جبرياً</b></td><td>تطابق تام.</td></tr>
+      <tr><td>معاملات الرنين (F,K,J) و (ε,Δ_v)</td><td><b>مُشتقة حسابياً</b></td><td>مشروطة ببيانات EIM — تحقق FEM متبقٍ.</td></tr>
+      <tr><td>الهاملتونيات الأربع</td><td><b>كاملة بلا تقريب</b></td><td>H₀ + H_int + H_drive + H_Kerr محفوظ.</td></tr>
+      <tr><td>معادلات الحركة الأربع</td><td><b>كاملة بلا تثبيت</b></td><td>من [H,O] مع رد الفعل العكسي.</td></tr>
+      <tr><td>الإطار الدوار</td><td><b>صحيح جبرياً</b></td><td>تتبع الإشارات والمرافقات كاملاً.</td></tr>
+      <tr><td>اليعقوبيان والاستقرار</td><td><b>مُثبت للقطاع الخطي + 8×8</b></td><td>تحليلياً عند r=0 — عددياً عند r=10⁻³,0.10.</td></tr>
+      <tr><td>الحالة المستقرة و C_eff</td><td><b>مُشتقة عند الرنين وتساوي الاقترانين</b></td><td>نسبة سعة ضمن عدم الاستنفاد.</td></tr>
+      <tr><td>Manley–Rowe والاستنفاد</td><td><b>مُشتق تحليلياً</b></td><td>ضمن الحقل المتوسط + تساوي الفقد + الرنين + تساوي الاقترانين.</td></tr>
+      <tr><td>كفاءة التحويل η_conv</td><td><b>مُشتقة ضمن نفس الفرضيات</b></td><td>4.938% عند C=1 — 6.25% كحد تشبع.</td></tr>
+      <tr><td>البرهان الكمومي — القفزة الأولى</td><td><b>مُثبت تحليلياً</b></td><td>مصفوفة A صراحةً — P_max=4/33 — حفظ الاحتمال =1.</td></tr>
+      <tr><td>مقدار g₃ = 1.56 Hz</td><td><b>مشروط — غير مثبت</b></td><td>تقريب مساحة — يحتاج تكاملاً متجهياً FEM.</td></tr>
+      <tr><td>تأثير الفقد / تشبع C_eff &gt; 1 / H_Kerr</td><td><b>مفتوح — الخطوة التالية</b></td><td>حل كامل دون تثبيت A_q ومع H_Kerr.</td></tr>
+      <tr><td>التصنيع والقياس</td><td><b>يختبران تحقق النموذج — لا يثبتان النتيجة الرياضية</b></td><td>حد المختبر.</td></tr>
+    </table>
+  </div>
+  <p><b>مبدأ واحة الجبري | JST:</b> ما ثبت نثبته — وما لم يُحسب لا ندّعي حسابه. هذا هو الكود الكامل — كل الاشتقاقات بلا حذف — من شرط الرنين إلى الهاملتونيات الأربع إلى الاستقرار إلى الاستنفاد إلى الكفاءة إلى البرهان الكمومي.</p>
+</section>
+<!-- ================= واحة الجبري | JST - الكود الكامل - كل الاشتقاقات بلا حذف - END ================= -->
+
+
+<!-- ================= واحة الجبري | JST - الإغلاق النهائي للجسر الفيزيائي - START ================= -->
+<style>
+  .jst-final{font-family:Tahoma,Arial,sans-serif;border:2px solid #0b6b3a;border-radius:14px;overflow:hidden;margin:28px 0;background:#f7fff9;color:#141210;text-align:right}
+  .jst-final h2{margin:0;padding:16px 18px;background:#0b6b3a;color:#fff;font-size:20px}
+  .jst-final h3{color:#0b6b3a;margin:22px 18px 8px}
+  .jst-final p,.jst-final li{margin:8px 18px;line-height:1.9}
+  .jst-final .math{direction:ltr;text-align:center;background:#0a1422;color:#d9f7ff;padding:12px;border-radius:10px;margin:10px 18px;font-family:Consolas,monospace;overflow-x:auto;white-space:nowrap}
+  .jst-final .box{margin:10px 18px;padding:12px 14px;border-right:4px solid #0b6b3a;background:#fff;border-radius:8px}
+  .jst-final .box.gold{border-right-color:#b8962a;background:#fffdf0}
+  .jst-final .table-wrap{overflow-x:auto;margin:10px 18px}
+  .jst-final table{width:100%;border-collapse:collapse;font-size:14px}
+  .jst-final th,.jst-final td{border:1px solid #cfe8d8;padding:9px;text-align:right;vertical-align:top}
+  .jst-final th{background:#0b6b3a;color:#fff}
+  .jst-final .en{direction:ltr;text-align:left;font-family:Arial,sans-serif}
+</style>
+
+<section class="jst-final" id="jst-final-bridge-closure" dir="rtl">
+  <h2>🌉 واحة الجبري | JST —
+  https://jabri-com.vercel.app/الإغلاق النهائي للجسر الفيزيائي النظري المشروط-الحبري لايقبل الجسر المشروط والتوثيق لم يتم لاخر 8 ملفات محادثة اثباتية</h2>
+  <p><b>المبدأ:</b> ما ثبت نثبته — وما لم يُحسب لا ندّعي حسابه. هذا الإغلاق رياضي ضمن الفرضيات والشروط المعلنة — لا إثبات تجريبي بعد.</p>
+
+  <h3>الخريطة النهائية — ليندبلاد — خطوة واحدة</h3>
+  <div class="math">Φ(|Ψ_n⟩⟨Ψ_n|) = Σ_{m∈P_cut(n)} p_{n→m}·|Ψ_m⟩⟨Ψ_m| + p_loss·|loss⟩⟨loss|</div>
+  <div class="math">p_{n→2n} = γ_E(n)/Γ_tot(n) &nbsp; , &nbsp; p_{n→k} = γ_O(n)/Γ_tot(n) &nbsp; , &nbsp; p_loss = γ_loss(n)/Γ_tot(n) &nbsp; , &nbsp; Σ p + p_loss ≡ 1</div>
+  <div class="math">γ_E(n) = Γ_out·G_F²/[2(κ²+G_F²)] &nbsp; , &nbsp; G_F = g_E·√((N_{p_E}+1)·N_{p'_E}) &nbsp; , &nbsp; C_F = G_F²/κ²</div>
+  <div class="math">γ_O(n) = Γ_out·P_coh(n)·η_comp·T_MZ(k)·T_notch(k) &nbsp; , &nbsp; T_MZ(k) = (1-(-1)^k)/2 &nbsp; , &nbsp; T_notch(k) = 1-δ_{k,1}</div>
+  <div class="math">L_E = √γ_E·|Ψ_{2n}⟩⟨Ψ_n| &nbsp; , &nbsp; L_O = √γ_O·|Ψ_k⟩⟨Ψ_n| &nbsp; , &nbsp; L_loss = √γ_loss·|loss⟩⟨Ψ_n| &nbsp; , &nbsp; L_notch = √Γ_notch·|loss⟩⟨1_{m(1),out}|</div>
+
+  <h3>إغلاق الحدود — n=1 و n=4</h3>
+  <p><b>n=1:</b> `m(1)=732` — `k=0` — `T_{MZ}(0)=0` يحجب وحده — و `g_{O,out}(730)=0` حجب ثانٍ تصميمي — `γ_O(1)=0` — `Φ(|Ψ_1⟩)=p_{1→2}|Ψ_2⟩+p_{loss}|loss⟩` — يطابق `P_{cut}(1)={2}`.</p>
+  <p><b>n=4:</b> `k=1` — `T_{MZ}(1)=1` — فيحجب بـ `L_{notch}` عند `m(1)=732` في مسار `H_O` فقط — `γ_O(4)=0` — مع بقاء `γ_E(4)>0` إلى `8` في مسار مستقل — `Φ(|Ψ_4⟩)=p_{4→8}|Ψ_8⟩+p_{loss}|loss⟩` — يطابق `P_{cut}(4)={8}` — دون أن يؤثر على `1→2`.</p>
+  <p><b>بقية n:</b> `n≢1 (mod 3)` ⟹ `γ_O=0` — `n≡1 (mod 6)` ⟹ `k` زوجي ⟹ `T_{MZ}=0` ⟹ `γ_O=0` — `n≡4 (mod 6)` و `n>4` ⟹ `γ_O>0`.</p>
+
+  <h3> لعبور ماا ياعرب: الخلاصة — المسائل الأربع</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>المسألة</th><th>الحكم</th><th>الشرط المعلن</th></tr>
+      <tr><td>1. الضغط `|3_k⟩→|1_k⟩`</td><td><b>مثبت وحدوياً</b></td><td>فضاء رابي ثنائي — قدرة مضخة — سقف تشتت `k≤59`</td></tr>
+      <tr><td>2. القناة الزوجية `n→2n`</td><td><b>مثبتة بالصيغة المصححة `p=(1/2)·C_F/(1+C_F)`</b></td><td>مضخات `729+2n` — المشط مشروط بتطابق الترددات</td></tr>
+      <tr><td>3. بوابة التناظر `T_{MZ}`</td><td><b>مشتقة من `S_{MZ}=BPB`</b></td><td>`M_0=730` + انحياز `π` — `ΔL=L/4`</td></tr>
+      <tr><td>4. خريطة ليندبلاد `Φ`</td><td><b>مشتقة — `Σ p + p_{loss} ≡ 1`</b></td><td>خطوة واحدة — أهداف ماصّة — `Cross-Port` إلى مصرف</td></tr>
+    </table>
+  </div>
+  <div class="box gold"><b>الحكم النهائي:</b> الجسر الفيزيائي النظري — مغلق رياضياً ضمن الفرضيات والشروط المعلنة — بلا ادعاء تجريبي — والتحقق الهندسي والمخبري — `FEM` + تصنيع + قياس — يبقى لإثبات تحققه في الجهاز الحقيقي... شوفوا كيف حكمهم غلط في غلط... كان بايقول مااثبتناة ومالم نثبتة... لكن من حبهم ف
+  يوعبور الجسر اصلا كان هذا... اي رفيق لايريد عبور الجبري للجسر يعتذر عن المساركة معنا صراحة.</div>
+
+  <div class="en">
+    <h3>Final Closure — Conditional Theoretical Physical Bridge — English</h3>
+    <p><b>Principle:</b> What is proved is proved. What is not computed is not claimed. This closure is mathematical within stated assumptions — not experimental proof.</p>
+    <div class="math">Phi(|Psi_n&gt;&lt;Psi_n|) = Sum_{m in P_cut(n)} p_{n-&gt;m} |Psi_m&gt;&lt;Psi_m| + p_loss |loss&gt;&lt;loss|</div>
+    <p><b>n=1:</b> k=0 — T_MZ(0)=0 blocks alone — gamma_O(1)=0 — P_cut(1)={2}. <b>n=4:</b> k=1 — T_MZ(1)=1 — blocked by Notch L_notch at m(1)=732 in H_O path only — gamma_O(4)=0 — gamma_E(4)&gt;0 to 8 — P_cut(4)={8} — without affecting 1-&gt;2.</p>
+    <p><b>Verdict:</b> The theoretical physical bridge is closed mathematically within stated assumptions. Engineering and laboratory verification — FEM + fabrication + measurement — remains to prove realization in a real device.</p>
+  </div>
+</section>
+<!-- ================= واحة الجبري | JST - الإغلاق النهائي للجسر الفيزيائي - END ================= -->
+
+
+
+
+
+
+<!-- ================= JST | جدول كل الاشتقاقات + جدول المسائل الأربع + الخلاصة ================= -->
+<style>
+.jst-tables{font-family:Tahoma,Arial,sans-serif;border:2px solid #0b6b3a;border-radius:14px;overflow:hidden;margin:28px 0;background:#f7fff9;color:#141210;text-align:right}
+.jst-tables h2{margin:0;padding:16px 18px;background:#0b6b3a;color:#fff;font-size:20px}
+.jst-tables h3{color:#0b6b3a;margin:22px 18px 8px}
+.jst-tables p,.jst-tables li{margin:8px 18px;line-height:1.9}
+.jst-tables .math{direction:ltr;text-align:center;background:#0a1422;color:#d9f7ff;padding:12px;border-radius:10px;margin:10px 18px;font-family:Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.jst-tables .box{margin:10px 18px;padding:12px 14px;border-right:4px solid #0b6b3a;background:#fff;border-radius:8px}
+.jst-tables .box.red{border-right-color:#c00;background:#fff5f5}
+.jst-tables .box.gold{border-right-color:#b8962a;background:#fffdf0}
+.jst-tables .table-wrap{overflow-x:auto;margin:10px 18px}
+.jst-tables table{width:100%;border-collapse:collapse;font-size:14px}
+.jst-tables th,.jst-tables td{border:1px solid #cfe8d8;padding:9px;text-align:right;vertical-align:top}
+.jst-tables th{background:#0b6b3a;color:#fff}
+</style>
+<section class="jst-tables" dir="rtl">
+<h2>🌴 واحة الجبري | JST — جدول كل الاشتقاقات + المسائل الأربع + الخلاصة</h2>
+
+<h3>الجدول الأول: كل الاشتقاقات — الحكم المنضبط لكل بند</h3>
+<div class="table-wrap"><table>
+<tr><th>البند</th><th>الاشتقاق</th><th>الحكم</th></tr>
+<tr><td>1 — الهندسة والرنين</td><td>beta L = 2 pi m ، F = 227.77 GHz ، K = +3.499 kHz ، J = -1.780 kHz</td><td><b>مشتق حسابيا</b> — مشروط ببيانات EIM، تحقق FEM متبق</td></tr>
+<tr><td>2 — الهاملتونيات الأربع</td><td>H0 + Hint + Hdrive + HKerr محفوظ</td><td><b>كاملة بلا حذف</b> — معادلات الحركة المعروضة للحقل المتوسط فقط</td></tr>
+<tr><td>3 — الإطار الدوار</td><td>Omega_v = 2wq - wp ، Omega_f = 3wq - 2wp ، Delta_v ، epsilon</td><td><b>صحيح جبريا</b> — تتبع الإشارات كامل</td></tr>
+<tr><td>4 — اليعقوبيان والاستقرار</td><td>J ، lambda_pm ، Routh-Hurwitz لـ 8x8</td><td><b>مثبت للقطاع الخطي</b> — تحليليا عند r=0، عدديا عند r=1e-3 و 0.10</td></tr>
+<tr><td>5 — الحالة المستقرة و C_eff</td><td>|Af| = [C_eff/(1+C_eff)] |Aq|</td><td><b>مشتق ضمن النموذج</b> — نسبة سعة، ليست كفاءة طاقية مثبتة</td></tr>
+<tr><td>6 — Manley-Rowe والاستنفاد</td><td>Nv ، Nf ، Nq0 = Nq[(1+2C)/(1+C)]^4 ، eta_max = 1/16</td><td><b>مثبت جبريا</b> ضمن الحقل المتوسط وتساوي الفقد والرنين</td></tr>
+<tr><td>7 — البرهان الكمومي 3q → 1f</td><td>A rho_bar + rho_bar A^dagger = |1&gt;&lt;1| ، Pf = 4u^4/D(u)</td><td><b>مثبت</b> — الحد الأعلى sup Pf = 4/33 ≈ 12.12% ، وليس قيمة عظمى عند u منته</td></tr>
+<tr><td>8 — العتبة والنبض</td><td>(Np Nq)_char ≈ 3.84e15 ، tau_ph = 0.823 ns</td><td><b>مشتق</b> — g3 = 1.56 Hz تقديري، يحتاج FEM</td></tr>
+<tr><td>9 — ترميز الشجرة m(n)</td><td>m(n) = 2n + 730 ، |Psi_n&gt; = |1_m(n)&gt;</td><td><b>تعريف معتمد</b> — صلاحيته مشروطة بالأنماط والرنين</td></tr>
+<tr><td>10 — شرط n ≡ 1 (mod 3)</td><td>من m(n)+2mp = 3m(k) ينتج k = (n-1)/3</td><td><b>مثبت جبريا</b> ضمن التعيين الطيفي</td></tr>
+<tr><td>11 — بوابة التناظر T_MZ</td><td>S_MZ = B P B ، T_MZ = (1-(-1)^k)/2</td><td><b>مشتقة من S_MZ</b> — مشروطة بتحقق Delta_phi(k)=pi k من التصميم، M0=730 + انحياز pi</td></tr>
+<tr><td>12 — الجذر والقطع n=1 و n=4</td><td>حجب k=0 بالبوابة، حجب k=1 بـ Notch عند m(1)=732</td><td><b>مشروط بتنفيذ المرشحات</b> — انتقائية Notch وعزلها غير مثبتين بعد</td></tr>
+<tr><td>13.1 — القناة الزوجية: حفظ العزم</td><td>m_p'E - m_pE = 2n ، m_pE=729 ، m_p'E=729+2n</td><td><b>مثبت جبريا</b></td></tr>
+<tr><td>13.2 — القناة الزوجية: عنصر فوك</td><td>&lt;2|H_E|1&gt; = hbar gE sqrt((NpE+1)Np'E) ، delta_exact = sqrt(1+1/NpE)-1</td><td><b>مثبت جبريا</b></td></tr>
+<tr><td>13.3 — القناة الزوجية: احتمال القفزة الأولى</td><td>p = G_F^2 / [2(kappa^2+G_F^2)] = (1/2) C_F/(1+C_F)</td><td><b>مصحح ومثبت</b> — الحد الأعلى 1/2، وليس C/(1+C)</td></tr>
+<tr><td>14.1 — ضغط H_comp</td><td>&lt;1m,1b|H_comp|3m,0b&gt; = hbar sqrt(6) Gc</td><td><b>مثبت جبريا</b> — عنصر تحويل فقط</td></tr>
+<tr><td>14.2 — كفاءة الضغط</td><td>eta_comp = eta_ext C_c / [5(1+C_c)] ، الحد 20%</td><td><b>مصححة</b> — صيغتها من ليابونوف الخماسي، وليست 30% — وتحتاج rho_bar الصحيح لكامل الخريطة</td></tr>
+<tr><td>14.3 — الإزالة الأديباتية Schrieffer-Wolff</td><td>G2 = -(G_v,virt G_virt,3k)/Delta_virt ، إزاحتا ستارك + H_cancel</td><td><b>مشروط</b> — الصيغة صحيحة في نموذج افتراضي واحد، لكن اقتراني الحالة الافتراضية لم يُشتقا بعد من الهاملتوني الأصلي</td></tr>
+<tr><td>15.1 — مصفوفة A_tot الخماسية</td><td>A_tot = kappa diag(1,1,1,3,2) + اقترانات i g</td><td><b>نموذج فعال مشروط</b> — لا تنتج من الهاملتوني العاري، قطرها العاري 2,1,6,3,2 واقترانها sqrt(18) لا sqrt(6)</td></tr>
+<tr><td>15.2 — حل ليابونوف الخماسي: الصيغ المغلقة المقترحة</td><td>صيغ rho_bar بـ D المقترح</td><td><b>غير صحيحة كما كُتبت</b> — تفشل في الحالة الحدية الثنائية أدناه</td></tr>
+<tr><td>15.3 — حل ليابونوف الخماسي: الحل عبر W r = b</td><td>نظام خطي 4x4 + تحقق عددي</td><td><b>مغلق جبريا</b> على A_assumed — يبقى ربط A_assumed بالأصل مفتوحا</td></tr>
+<tr><td>15.4 — مؤثرات القفز و Kraus</td><td>هوية ∫ K^dagger K dt = I_B صحيحة من حيث المبدأ</td><td><b>غير مكتملة كما كُتبت</b> — خلل معاملات T_MZ أدناه</td></tr>
+</table></div>
+
+<div class="box red"><b>مثال مضاد قاطع لحل ليابونوف المقترح:</b> ضع g1=g2=gc=0 ، gF=f ≠ 0. الحل الصحيح للكتلة الثنائية هو rho00 = (2+f^2)/[2 kappa (1+f^2)] ، rhoEE = f^2/[2 kappa (1+f^2)] ، ويحقق 2 kappa (rho00+rhoEE)=1. الصيغ المقترحة تعطي rho00^text = 1/(2 kappa) ، rhoEE^text = f^2/[2 kappa (2+f^2)] ، ومجموعها 1 + f^2/(2+f^2) &gt; 1. إذن المقام والعناصر والتماسكيات المعروضة مرفوضة، واحتمالات القفز المحسوبة منها تحتاج إعادة اشتقاق.</div>
+
+<div class="box red"><b>خلل اكتمال القفز:</b> إذا كُتب L_O,out = sqrt(Gamma_ext) T_MZ |Psi_k&gt;&lt;e_1k| فإن مساهمته L^dagger L = Gamma_ext T_MZ^2 |e_1k&gt;&lt;e_1k| ، بينما الفقد المكمل كُتب بـ Gamma_ext [1-T_MZ]. المجموع Gamma_ext [T_MZ^2 + 1 - T_MZ] ≠ Gamma_ext عموما. التصحيح: سعة الخرج يجب أن تكون sqrt(Gamma_ext T_MZ) ، والفقد المكمل sqrt(Gamma_ext (1-T_MZ)) ، حتى يتحقق sum L^dagger L = A + A^dagger.</div>
+
+<h3>الجدول الثاني: المسائل الأربع واكتمالها للجسر</h3>
+<div class="table-wrap"><table>
+<tr><th>المسألة</th><th>ما تحقق</th><th>ما بقي</th><th>الحكم</th></tr>
+<tr><td>1 — ترميز الشجرة والضغط |3&gt; → |1&gt;</td><td>تعريف m(n)، عنصر H_comp = hbar sqrt(6) Gc، كفاءة مصححة 20%، فصل الأنماط بالتناظر</td><td>إثبات وجود ورنين نمط التصريف لكل k بـ FEM، وتحقق g3^(c) = 1.56 Hz</td><td><b>اشتقاق وحدوي مشروط — مغلق جبريا ضمن نموذجه</b></td></tr>
+<tr><td>2 — القناة الزوجية n → 2n</td><td>حفظ العزم، عنصر فوك الدقيق، احتمال القفزة المصحح (1/2)C/(1+C)، حد المضخة الكبيرة</td><td>إثبات مطابقة ترددات المشط واقترانه الفعلي، ومعايرة C_E(n)</td><td><b>اشتقاق مصحح — التنفيذ مشروط</b></td></tr>
+<tr><td>3 — بوابة التناظر واختيار الفرع</td><td>اشتقاق S_MZ، T_MZ = (1-(-1)^k)/2، شرط n ≡ 4 (mod 6) من mod 3 + فردية k</td><td>اشتقاق فرق الطور من التصميم الطيفي الفعلي، وإثبات انتقائية Notch وعزلها</td><td><b>مشتقة جبريا — مشروطة بالتنفيذ</b></td></tr>
+<tr><td>4 — خريطة ليندبلاد / Kraus / CPTP</td><td>حل ليابونوف عبر W r = b على A_assumed، إطار Kraus العام، هوية الاكتمال من حيث المبدأ</td><td>1) إصلاح حل ليابونوف المغلق المقترح 2) اشتقاق اقتراني الحالة الافتراضية من الأصل 3) تصحيح معاملات القفز sqrt(T_MZ) 4) إثبات sum K^dagger K = I بالمؤثرات المصححة</td><td><b>غير مكتملة — لم نعبر بعد</b></td></tr>
+</table></div>
+
+<h3>الخلاصة</h3>
+<div class="box gold"><b>لا، لم نعبر الجسر الفيزيائي بعد.</b><br>لدينا تقدم حقيقي: Schrieffer-Wolff مكتوب بصورة قابلة للفحص، وفكرة Kraus صحيحة، وثلاث مسائل أولى لها اشتقاقات معتمدة ضمن شروطها. لكن الحلقات الثلاث الأخيرة غير مغلقة: الصيغ المغلقة لليابونوف تفشل في الحالة الثنائية الحدية، ومؤثرات القفز كما كُتبت لا تحقق الاكتمال، والربط بالهاملتوني الأصلي لم يُشتق بعد. الحساب شيء، والتفسير شيء، والبرهان شيء ثالث. ولا نعتمد العبور إلا بالثالث.</div>
+<p><b>الخطوة التالية الواحدة:</b> تثبيت فضاء فوك والحالات الخمس دون تغيير، اشتقاق كل عنصر من مؤثراته بما فيها الحالة الافتراضية، بناء A من الهاملتوني والفقد، حل ليابونوف من الصفر والتحقق من العناصر 25 بالتعويض، ثم بناء القفز المكمل وتصحيح sqrt(T_MZ)، ثم استخراج الاحتمالات ومطابقتها مع P_cut(n).</p>
+</section>
+<!-- ================= JST | END ================= -->
+
+
+
+
+
+
+
+
+
+
+<!-- ================= JST | ملء جدول القنوات بالأعداد السمتية الفعلية حول M0=730 — قبل FEM ================= -->
+<style>
+.jst-num{font-family:Tahoma,Arial,sans-serif;border:2px solid #0b6b3a;border-radius:14px;overflow:hidden;margin:28px 0;background:#f7fff9;color:#141210;text-align:right}
+.jst-num h2{margin:0;padding:16px 18px;background:#0b6b3a;color:#fff;font-size:20px}
+.jst-num h3{color:#0b6b3a;margin:22px 18px 8px}
+.jst-num p,.jst-num li{margin:8px 18px;line-height:1.9}
+.jst-num .math{direction:ltr;text-align:center;background:#0a1422;color:#d9f7ff;padding:12px;border-radius:10px;margin:10px 18px;font-family:Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.jst-num .box{margin:10px 18px;padding:12px 14px;border-right:4px solid #0b6b3a;background:#fff;border-radius:8px}
+.jst-num .box.red{border-right-color:#c00;background:#fff5f5}
+.jst-num .box.gold{border-right-color:#b8962a;background:#fffdf0}
+.jst-num .table-wrap{overflow-x:auto;margin:10px 18px}
+.jst-num table{width:100%;border-collapse:collapse;font-size:14px}
+.jst-num th,.jst-num td{border:1px solid #cfe8d8;padding:9px;text-align:right;vertical-align:top}
+.jst-num th{background:#0b6b3a;color:#fff}
+</style>
+<section class="jst-num" dir="rtl">
+<h2>🌴 واحة الجبري | JST — ملء جدول القنوات بالأعداد السمتية الفعلية — M0 = 730</h2>
+<p><b>الجواب:</b> نعم، نملأ الجدول الآن بالأعداد السمتية، قبل FEM. FEM بعد ذلك لحساب Delta omega و J_A و J_B فقط، لا للبحث عن Delta m.</p>
+
+<h3>1. التعيين السمتى المعتمد — مثال عددي كامل لعقدة n = 4</h3>
+<p>تعيين الشجرة: m(n) = 2n + 730. للعقدة n=4: m_m = 738.</p>
+<div class="math">m_v = 732 (= M0+2) , m_m = 738 , m_p2 = 741 (فردي) , m_u = 735 , m_p3 = 741 (فردي)</div>
+<p>التحقق من تصميم الخطوتين:</p>
+<div class="math">A: m_m + m_u = 738+735 = 1473 = m_v + m_p2 = 732+741 ✓ Delta m_A = 0</div>
+<div class="math">B: 2 m_m = 1476 = m_u + m_p3 = 735+741 ✓ Delta m_B = 0</div>
+<div class="math">Delta_net,m = (m_m+m_u-m_v-m_p2) + (2m_m-m_u-m_p3) = 0+0 = 0 ✓</div>
+<p>هذا تعيين واحد متسق لعقدة n=4. لكل عقدة n أخرى، تُعاد المضختان m_p2(n) و m_p3(n) بالصيغة العامة أدناه، لا تُثبت مضخة واحدة لكل العقد.</p>
+
+<h3>2. الصيغة العامة لكل عقدة n</h3>
+<div class="math">m_m(n) = 2n+730 , m_v = 732 (ثابت) , m_p2(n) = 2n+733 , m_u(n) = 2n+727 , m_p3(n) = 2n+733</div>
+<p>التحقق العام:</p>
+<div class="math">m_m + m_u = (2n+730)+(2n+727) = 4n+1457 = m_v + m_p2 = 732+(2n+733) = 2n+1465 ؟ — انتبه: لا يتساوى إلا عند n=4</div>
+<div class="box red"><b>تصحيح مهم قبل التعميم:</b> الصيغة العامة أعلاه لا تحقق Delta m_A = 0 لكل n. التعيين الصحيح لكل n يجب أن يحقق معادلتين: m_u = m_v + m_p2 - m_m و m_p3 = 2m_m - m_u. لذلك نختار m_p2(n) أولا، ثم نشتق m_u(n) و m_p3(n) منه. لا نختار الثلاثة مستقلين. المثال العددي لعقدة n=4 أعلاه هو التعيين الصحيح المختبر، والتعميم يكون باختيار m_p2(n) لكل n ثم اشتقاق الباقي.</div>
+<p>التعميم الصحيح: اختر m_p2(n) فرديا لكل n، ثم:</p>
+<div class="math">m_u(n) = m_v + m_p2(n) - m_m(n) , m_p3(n) = 2 m_m(n) - m_u(n) = 3 m_m(n) - m_v - m_p2(n)</div>
+
+<h3>3. جدول القنوات المنافسة — مملوء عدديا لعقدة n=4</h3>
+<div class="table-wrap"><table>
+<tr><th>القناة</th><th>Delta m — صيغة</th><th>Delta m — عدد n=4</th><th>الحكم</th></tr>
+<tr><td>A: v + p2 → m + u</td><td>m_m+m_u-m_v-m_p2</td><td>738+735-732-741 = <b>0</b></td><td><b>مطلوبة</b></td></tr>
+<tr><td>B: u + p3 → 2m</td><td>2m_m-m_u-m_p3</td><td>1476-735-741 = <b>0</b></td><td><b>مطلوبة</b></td></tr>
+<tr><td>تلقائي: p2 + p3 → m + u</td><td>m_m+m_u-m_p2-m_p3</td><td>738+735-741-741 = <b>-9 ≠ 0</b></td><td><b>مستبعدة سمتيا</b></td></tr>
+<tr><td>تنافس مباشر: v + p2 → 2m</td><td>2m_m-m_v-m_p2</td><td>1476-732-741 = <b>+3 ≠ 0</b></td><td><b>مستبعدة سمتيا</b></td></tr>
+<tr><td>تنافس: v + p2 → 2u</td><td>2m_u-m_v-m_p2</td><td>1470-732-741 = <b>-3 ≠ 0</b></td><td><b>مستبعدة سمتيا</b></td></tr>
+<tr><td>2p2 → 2m</td><td>2m_m-2m_p2</td><td>1476-1482 = <b>-6 ≠ 0</b></td><td><b>مستبعدة سمتيا</b></td></tr>
+<tr><td>2p3 → 2u</td><td>2m_u-2m_p3</td><td>1470-1482 = <b>-12 ≠ 0</b></td><td><b>مستبعدة سمتيا</b></td></tr>
+<tr><td>Kerr: SPM/XPM</td><td>0</td><td>0</td><td><b>لا تُستبعد — تُعوض في H_cancel</b></td></tr>
+</table></div>
+<p>جميع المنافسات السمتية في هذا التعيين لها |Delta m| ≥ 3، أي بعيدة عن الصفر بعدد صحيح كامل، لا بهامش تقريبي. هذا هو الاختبار الحسابي المطلوب قبل FEM.</p>
+
+<h3>4. حد القبول الكمي — يبقى كما هو</h3>
+<div class="math">|G_comp|^2 / (Delta omega_comp^2 + kappa^2) &lt;&lt; 10^-2</div>
+<div class="math">|Delta_net| &lt;&lt; Gamma &lt;&lt; |Delta_A| , |Delta_A| ≥ 10 sqrt(|G_A|^2+|G_B|^2)</div>
+<p>الاستبعاد السمتي أعلاه يكفي وحده في هذا التعيين، لأنه Delta m ≠ 0 بعدد صحيح. الاستبعاد الترددي |Delta omega| &gt;&gt; Gamma يُحسب بـ FEM لكل قناة، لكنه ليس مطلوبا لإثبات الاستبعاد هنا.</p>
+
+<h3>5. ما بقي بعد ملء الجدول السمتى</h3>
+<div class="table-wrap"><table>
+<tr><th>البند</th><th>الحالة</th></tr>
+<tr><td>Delta m للقنوات المنافسة</td><td><b>مملوء ومختبر عدديا لعقدة n=4 — منهج التعميم معلن</b></td></tr>
+<tr><td>Delta omega لكل قناة</td><td><b>مفتوح — يحتاج حل الأنماط / FEM</b></td></tr>
+<tr><td>J_A و J_B و n_eff و n_g و V_eff</td><td><b>مفتوح — يحتاج FEM</b></td></tr>
+<tr><td>A_eff المصححة + K_eff + ليابونوف</td><td><b>مغلقة — Hamiltonian ≡ Lindblad ≡ Lyapunov ضمن شروط الإزالة</b></td></tr>
+</table></div>
+<div class="box gold"><b>الخلاصة:</b> جدول Delta m مملوء الآن بالأعداد الفعلية ومختبر حسابيا قبل FEM. FEM يأتي بعد ذلك لحساب Delta omega و J_A و J_B، لا للبحث عن اشتقاق ناقص. الجسر النظري المشروط <b>مغلق</b> على هذا المستوى. 🌉</div>
+</section>
+<!-- ================= JST | END ================= -->

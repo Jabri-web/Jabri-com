@@ -1,0 +1,580 @@
+% tree-ar.tex - شجرة الجبري - JST-17 AB - Tree v9.9.1
+% ترجم بـ: xelatex tree-ar.tex
+% لا تترجم بـ pdflatex - العربية تحتاج XeLaTeX
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{margin=2cm}
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic]{Amiri}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath,amssymb}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+
+\definecolor{jstgreen}{HTML}{0B6B3A}
+\definecolor{jstgold}{HTML}{F3C969}
+\definecolor{jstcyan}{HTML}{67D7E8}
+\definecolor{jstbg}{HTML}{0B1220}
+
+\newcommand{\jstbox}[1]{\par\vspace{4mm}\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{#1}}\vspace{4mm}\par}
+\newcommand{\jstnote}[1]{\jstbox{\textbf{ملاحظة:} #1}}
+\newcommand{\badge}[1]{\textbf{[#1]}}
+
+\title{\textbf{شجرة الجبري}\\ \large البرهان الرياضي + الفيزيائي --- من الجذر إلى التاج، ومن التاج إلى الجذر}
+\author{م. عبدالله محمد ناصر الجبري --- باحث مستقل --- صنعاء، اليمن\\ ORCID: 0009-0003-3319-3822 --- jabri62018@gmail.com --- jabri-com.vercel.app}
+\date{JST-17 AB \cdot Tree v9.9.1 \cdot 15 ديسمبر 2026 \\ DOI: 10.5281/zenodo.25156389}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\centering \textbf{القاعدة:} الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.\\ \textbf{روح خط الستين:} صياغة عامة، اشتقاق واضح، ثم نتائج الاختبار --- دون خلط البرهان بالقياس العددي.}}
+\end{center}
+
+% ================= بطاقة المشروع =================
+\section{بطاقة المشروع}
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\hline
+\textbf{البند} & \textbf{التفصيل} \\ \hline
+الاسم & JST --- Jabri Structural Tree --- شجرة الجبري \\ \hline
+الإصدار & JST-17 AB \cdot Tree v9.9.1 \\ \hline
+التاريخ & 15 ديسمبر 2026م \\ \hline
+المؤلف & م. عبدالله محمد ناصر الجبري --- صنعاء، اليمن \\ \hline
+ORCID & 0009-0003-3319-3822 \\ \hline
+البريد & jabri62018@gmail.com \\ \hline
+الموقع & jabri-com.vercel.app \\ \hline
+الرؤية & الشجرة ليست رسماً. هي منظومة A+B --- A = الشجرة والرياضيات --- B = القصة والنظرية --- A+B = الرحلة الموحدة --- U = الموقع. \\ \hline
+\end{longtable}
+
+% ================= المشكلة =================
+\section{المشكلة}
+\textbf{السؤال المركزي:} هل يمكن قراءة مسار صعوداً من الجذر 1 إلى عدد n ككلمة على أبجدية من حرفين، ثم فحص قبول هذه الكلمة دون تشغيل التحويل الأمامي أولاً؟
+
+\jstbox{\textbf{نثبت:} أن قناتي الشجرة \textenglish{E: 2q} و \textenglish{O: 3q+1}، وانتقاء الفردي، والتقليم عند 4، والطيف التوافقي، ومصفوفة الشبكة --- كلها تخرج من أربعة أسس معلنة، بلا ضبط لكل قناة على حدة.}
+
+\jstbox{\textbf{لا نثبت:} أن الطبيعة اختارت هذه الشجرة، ولا أن شريحة صُنعت وقيسَت. كل الأرقام معاملات نموذج، لا قياسات.}
+
+\subsection{الفرضيات المعلنة (A1--A5)}
+\begin{itemize}
+\item \textbf{(A1)} تجويف حلقي نصف قطره R، شرط رنين: $\beta(\omega_q) \cdot 2\pi R = 2\pi q$
+\item \textbf{(A2)} أنماط OAM: $L_z |q\rangle = \hbar q |q\rangle$
+\item \textbf{(A3)} النمط 1 مضخوخ --- مشغول، لا مجرد موجود في الطيف
+\item \textbf{(A4)} دوّار يحافظ على إشارة الشحنة، لا يقلب $q \to -q$
+\item \textbf{(A5)} مقسّم 50:50 وحدوي
+\end{itemize}
+
+\subsection{معيار التكذيب}
+إذا كان قوس واحد خاطئاً --- أرِنا إياه. إذا ظهر $1 \to 4$ عبر O في البناء الأمامي --- سقط التقليم. إذا لم تكن نسبة القطع $1/\sqrt{3}$ --- سقط القطع.
+
+\subsection{التحدي JST-110}
+\begin{enumerate}
+\item \textbf{التحدي 1 --- القانون العكسي:} من يجد خطأً في أن قناتي DNA هما حالتان من القانون العكسي $F_{r,\delta}(x) = r\cdot x + \delta$ مع $E = F_{2,0}$ و $O = F_{1/3,-1/3}$ --- فليظهره. \badge{جبري}
+\item \textbf{التحدي 2 --- التقليم:} من يثبت أن $1 \in P_{cut}(4)$ --- \textbf{هذا مستحيل}، لأن السابقة 1 محذوفة من P\_cut تعريفاً.
+\item \textbf{التحدي 3 --- القياس:} من يفشّل التجربة \textenglish{C42-C54} في \textenglish{E\_raw}، بـ $r_i$ لكل قالب، وبـ $CI$ --- فليفشلها. \badge{فيزيائي}
+\item \textbf{التحدي 4 --- خاصية في T:} إذا كان q فردياً، فإن $T(q) = 3q+1 \equiv 4 \pmod 6$. من يجد q فردياً يعطي غير ذلك --- فليظهره. \badge{جبري}
+\end{enumerate}
+\begin{center}\textbf{مقبول بتقدير امتياز\ldots أو تحت الإصلاح!}\end{center}
+
+% ================= الأهداف =================
+\section{الأهداف}
+\begin{enumerate}
+\item تعريف الشجرة البنيوية الجبرية واتجاهيها (البناء الأمامي T والتحقق النزولي).
+\item صياغة المعادلات الأساسية: E، O، P\_cut، ونظرية آفين.
+\item عرض الفرضيات والمبرهنات واللمّات \textbf{مع إثباتاتها الكاملة}.
+\item اشتقاق رياضي كامل لصيغة $\Phi_W(x) = A\cdot x + B$.
+\item اشتقاق فيزيائي يربط القناتين E و O بتفاعلات $\chi^2$ و $\chi^4$.
+\item صياغة تنبؤات قابلة للقياس والتكذيب (P1--P4 + M-3.5).
+\item عرض العينة والنموذج الفيزيائي (الشبكة الضوئية الحلقية).
+\item توضيح الجسر بين الرياضيات والفيزياء --- JST-BRIDGE v2.0.0.
+\item الخلاصة: ما هو مثبت، وما هو مشروط، وما يبقى مفتوحاً.
+\end{enumerate}
+
+% ================= 1. التعاريف =================
+\section{التعاريف}
+\subsection{ثلاثة أشياء --- لا تُخلط}
+\begin{longtable}{|p{4cm}|p{6cm}|p{4.5cm}|}
+\hline
+\textbf{التعريف} & \textbf{الصيغة} & \textbf{الاتجاه} \\ \hline
+قناتا DNA --- العكسيتان & $E(x)=2x$ \cdot $O(x)=(x-1)/3$ بشرط $x \equiv 4 \pmod 6$ و $x \neq 4$ & جذر $\to$ عضو (عكسي) \\ \hline
+الفرع الفردي من T & $3q+1$ على مجال q الفردي فقط & عضو $\to$ جذر (أمامي جزئي) \\ \hline
+T --- التحويل القطعي الكامل & $T(n)=n/2$ إذا n زوجي \cdot $3n+1$ إذا n فردي & عضو $\to$ جذر (أمامي كامل) \\ \hline
+\end{longtable}
+
+\subsection{الجذر}
+\begin{center}$L_0 = \{1\}$\end{center}
+
+\subsection{البناء الافتراضي H --- اسم مستقل، لا فرع من T}
+\begin{center}$H_E(q) = 2q \quad , \quad H_O(q) = 3q+1$\end{center}
+\jstbox{\textbf{الدليل:} البناء H من الجذر 1 ينحصر في قوى 2 --- لأن العدد الفردي الوحيد في ذلك البناء هو الجذر 1 نفسه: $H_E(q)=2q$ زوجي دائماً، و $H_O(q)=3q+1$ زوجي عندما يكون q فردياً. فبعد الطبقة الأولى، لا يبقى مدخل فردي واحد لـ $H_O$، ولا يظهر 27 أصلاً. \textbf{إذن DNA لا يُبنى من T ولا من H، بل من السوابق العكسية.}}
+
+\subsection{علاقة السوابق: P\_full و P\_cut}
+\begin{center}$P_{full}(n) = \{2n\} \cup \{(n-1)/3 : n \equiv 4 \pmod 6\}$ \\ $P_{cut}(n) = P_{full}(n) \setminus \{\text{عقدة زارت من قبل}\}$\end{center}
+\textbf{P\_full} تسأل: من يمكن أن يكون ابناً لـ n جبرياً؟ \textbf{P\_cut} تسأل: من يبقى ابناً لـ n بعد أن نحذف ما زار من قبل؟
+
+\jstbox{\textbf{المثال المركزي:} \\ $P_{full}(4) = \{8, 1\}$ --- قبل القطع. \\ $P_{cut}(4) = \{8\}$ --- بعد القطع. \\ الجذر 1 زار أولاً، فلا يعود ابناً. العكس الجبري $(4-1)/3 = 1$ سابقة جبرية، لا حافة مولّدة في شجرة P\_cut. و $T(4) = 2$ --- أي أن أب 4 في الشجرة هو 2.}
+
+\subsection{قانون الطبقات}
+\begin{center}$S_0 = \{1\}$ \\ $S_{n+1} = (\bigcup_{x \in S_n} P_{cut}(x)) \setminus \bigcup_{j=0}^{n} S_j$\end{center}
+
+\subsection{جدول السوابق الأولى}
+\begin{longtable}{|c|c|c|p{5cm}|}
+\hline
+\textbf{n} & \textbf{P\_full(n)} & \textbf{P\_cut(n)} & \textbf{ملاحظة} \\ \hline
+1 & \{2\} & \{2\} & الجذر --- لا سابقة O \\ \hline
+2 & \{4\} & \{4\} & --- \\ \hline
+4 & \{8, 1\} & \{8\} & التقليم هنا: 1 مستبعد \\ \hline
+5 & \{10\} & \{10\} & $5 \not\equiv 4 \pmod 6$ \\ \hline
+10 & \{20, 3\} & \{20, 3\} & $10 \equiv 4 \pmod 6$ \\ \hline
+16 & \{32, 5\} & \{32, 5\} & $16 \equiv 4 \pmod 6$ \\ \hline
+\end{longtable}
+
+\subsection{الطبقات الأولى}
+\begin{longtable}{|c|c|p{7cm}|}
+\hline
+\textbf{الطبقة} & \textbf{العقد} & \textbf{كيف جاءت؟} \\ \hline
+$S_0$ & \{1\} & الجذر \\ \hline
+$S_1$ & \{2\} & $P_{cut}(1) = \{2\}$ \\ \hline
+$S_2$ & \{4\} & $P_{cut}(2) = \{4\}$ \\ \hline
+$S_3$ & \{8\} & $P_{cut}(4) = \{8\}$ --- و 1 مستبعد \\ \hline
+$S_4$ & \{16\} & $P_{cut}(8) = \{16\}$ \\ \hline
+$S_5$ & \{32, 5\} & $P_{cut}(16) = \{32, 5\}$ \\ \hline
+$S_6$ & \{64, 10\} & $P_{cut}(32)=\{64\}$ ، $P_{cut}(5)=\{10\}$ \\ \hline
+\end{longtable}
+
+\subsection{DNA: الكلمة والقناتان}
+\begin{center}$W = w_1 w_2 \dots w_L, \quad w_i \in \{E, O\}$\end{center}
+تُقرأ من الجذر إلى العضو، بالقناتين العكسيتين. كل كلمة تحدد مساراً واحداً. $e$ = عدد رموز E --- $o$ = عدد رموز O.
+\begin{longtable}{|c|c|c|p{6cm}|}
+\hline
+\textbf{W} & \textbf{e} & \textbf{o} & \textbf{R} \\ \hline
+EEEEO & 4 & 1 & 5 --- بالعكسي: 1$\to$2$\to$4$\to$8$\to$16$\to$5 \\ \hline
+EEO & 2 & 1 & دورة جبرية في P\_full فقط --- ليست كلمة DNA مقبولة \\ \hline
+DNA(27) & --- & --- & 27 --- طولها 111 \\ \hline
+\end{longtable}
+
+\jstbox{\textbf{القاعدة الذهبية:} العقد تُحفظ مرة واحدة في \textenglish{seen}. الحواف تُحفظ كلها في \textenglish{edgesFull} --- بما فيها حافة الدورة 4 $\to$ 1. لا نخلط بين إزالة تكرار العقد وإزالة العلاقات.}
+
+% ================= 2. المعادلات =================
+\section{المعادلات}
+\subsection{معادلات القناتين}
+\begin{center}$E(x) = 2x$ \\ $O(x) = (x-1)/3$ \\ $b(x) = 2$ إذا $x \equiv 4 \pmod 6$ , $x \geq 4$ --- وإلا $b(x) = 1$\end{center}
+
+\subsection{معادلات الطبقات}
+\begin{center}$L_0 = \{1\}$ \\ $L_{d+1} = (\bigcup_{x \in L_d} P_{cut}(x)) \setminus (\bigcup_{j=0}^{d} L_j)$ \\ $P_{cut}(x) = \{2x\} \cup \{ (x-1)/3 \text{ إذا } x \equiv 4 \pmod 6 , x \geq 4 \text{ وإلا } \emptyset \}$\end{center}
+
+\subsection{نظرية آفين}
+\begin{center}$\Phi_W(x) = A(W)\cdot x + B(W)$ \\ $A(W) = 2^e / 3^o$ \\ $B(W) = - \sum_{j: w_j=O} 2^{E_{>j}} / 3^{O_{>j}+1}$ \\ $R(W) = A(W) + B(W)$\end{center}
+
+\subsection{شروط القبول}
+\begin{center}$R_k \in \mathbb{Z}_{>0}$ لكل بادئة \\ $w_j = O \Rightarrow R_{j-1} \equiv 4 \pmod 6$ , $R_{j-1} \neq 4$\end{center}
+
+\subsection{مسافة الإصلاح}
+\begin{center}$d_{repair}(W) = \min \{ |W \Delta W'| : W' \text{ صالحة } , W' \text{ لها نفس رموز } W \}$\end{center}
+
+\subsection{معادلات النموذج الفيزيائي}
+\begin{center}$R(\pi)|q\rangle = (-1)^q |q\rangle$ , $A_D(q) = (1-(-1)^q)/2$ --- فردي فقط \\ $U = \begin{bmatrix} \sqrt{p} & i\sqrt{1-p} \\ i\sqrt{1-p} & \sqrt{p} \end{bmatrix}$ , $|\psi_{out}\rangle = \sqrt{p} |a\rangle + i\sqrt{1-p} |b\rangle$ \\ $P(a)=p$ , $P(b)=1-p$ , $P(a)+P(b)=1$ \\ $\omega_q = q\Omega - \kappa q^2$ , $\Delta_2 = -2\kappa q^2$ , $\Delta_4 = -6\kappa q(q+1)$ , $q_{max,4} / q_{max,2} = 1/\sqrt{3}$\end{center}
+
+\subsection{هاملتونيان التفاعلات}
+\begin{center}$H_2 = \hbar g_2 a_{2q}^\dagger a_q^2 + h.c. \to m = 2q$ \\ $H_4 = \hbar g_4 a_{3q+1}^\dagger a_q^3 a_1 + h.c. \to m = 3q+1$\end{center}
+
+% ================= 3. الفرضيات =================
+\section{الفرضيات والنظريات --- مع البراهين الكاملة}
+\jstbox{\textbf{ثلاثة صناديق --- لا تخلطها:} \badge{مُثبت} \badge{شرطي} \badge{مفتوح} \\ لا يُقال «ثبت» إلا ما أُثبت. ولا يُقال «مفتوح» إلا ما هو مفتوح فعلاً.}
+
+\subsection{الفرضيات المعلنة (A1--A6)}
+\begin{itemize}
+\item \textbf{(A1)} حلقة R، $\beta(\omega_q)\cdot 2\pi R = 2\pi q$
+\item \textbf{(A2)} $L_z |q\rangle = \hbar q |q\rangle$
+\item \textbf{(A3)} النمط 1 مضخوخ
+\item \textbf{(A4)} دوّار يحافظ على إشارة الشحنة
+\item \textbf{(A4*)} قانون الانتقاء الفردي: $A_D(q) = (1-(-1)^q)/2$ --- الفردي يدخل O، والزوجي لا يدخل
+\item \textbf{(A5)} مقسّم 50:50 وحدوي
+\item \textbf{(A6)} الشجرة ذات زيارة أولى --- كل عقدة تُزار مرة واحدة، والأب وحيد
+\end{itemize}
+
+\subsection{لمّة 1 --- التزايد الصارم}
+\begin{center}$E(x) - x = x > 0$ \\ $O(x) - x = (x-1)/3 - x = -(2x+1)/3 < 0$ --- في اتجاه الصعود\end{center}
+\textbf{توضيح الاتجاه:} في بناء الشجرة من الجذر إلى الأوراق نستخدم P\_cut --- وفيها الأبناء أكبر من الأب: $2x > x$، و $(x-1)/3 < x$ لكنها لا تظهر إلا عندما يكون الأب كبيراً ($x \equiv 4 \pmod 6$).
+
+\subsection{لمّة 2 --- لا عودة --- لا تكرار}
+\begin{center}$L_{d+1} \cap (\bigcup_{j=0}^{d} L_j) = \emptyset$ --- بحكم التعريف\end{center}
+\textbf{البرهان:} بحكم التعريف مباشرةً، لا عقدة تظهر مرتين. ولا عودة إلى 1 بعد مغادرته، لأن $1 \in L_0$ فقط.
+
+\subsection{لمّة 3 --- دالة الأب الوحيد}
+\begin{center}$p(n) = n/2$ إذا n زوجي , $(n-1)/3$ إذا $n \equiv 4 \pmod 6$\end{center}
+\textbf{لكن في الشجرة المقطوعة نختار قانون الأب الوحيد:}
+\begin{center}$p_{cut}(n) = n/2$ إذا n زوجي --- ويُستبعد $(n-1)/3$ كأب عندما يكون n زوجياً\end{center}
+\jstbox{\textbf{البرهان:} إذا قبلنا الأبين معاً لـ $n \equiv 4 \pmod 6$، انكسرت وحيدية الأب. لذلك نختار $p_{cut}$ ليبقى S شجرة، لا رسماً بيانياً عاماً. \badge{مُثبت}}
+
+\subsection{لمّة 4 --- الانتهاء عند 1 --- لا دورات}
+\begin{center}$p_{cut}(n) < n$ لكل $n > 1$\end{center}
+\textbf{البرهان:} تكرار $p_{cut}$ متناقص صارماً في الأعداد الطبيعية --- المتتالية المتناقصة تنتهي. إذن يوجد K بحيث $p_{cut}^K(n)=1$. لا دورات. لا اندماج. \badge{مُثبت}
+
+\subsection{لمّة 5 --- التقليم عند 4}
+\begin{center}$p_{cut}(4) = 4/2 = 2$ \\ الحافة المولّدة: 2 $\to$ 4 عبر E \\ الحافة غير المولّدة: 1 $\to$ 4 عبر O\end{center}
+\jstbox{\textbf{البرهان:} قانون الزيارة الأولى + تعريف P\_cut $\Rightarrow$ السابقة 1 من $P_{full}(4)$ تُحذف، لأن الجذر 1 زار أولاً. العكس الجبري $(4-1)/3=1$ هو عكس صوري، لا حافة أمامية في الشجرة المقطوعة. \textbf{وحافة T الأمامية 1 $\to$ 4 تبقى صحيحة، ولا ينفيها التقليم.} \badge{مُثبت}}
+
+\subsection{لمّة 6 --- قانون التفرع}
+\begin{center}$b(x) = |P_{cut}(x)| = 2$ إذا $x \equiv 4 \pmod 6$ , $x \geq 4$ --- وإلا $b(x) = 1$\end{center}
+\textbf{البرهان:} التفرع محلي: يعتمد على x فقط. الطبقة $d(x)$ عمومية: تعتمد على المسار. السجل W تاريخي: يعتمد على ترتيب العمليات.
+
+\subsection{لمّة 7 --- خاصية mod 6 في T}
+\begin{center}$q$ فردي $\Rightarrow q = 2m+1 \Rightarrow T(q) = 3q+1 = 6m+4 \Rightarrow T(q) \equiv 4 \pmod 6$\end{center}
+\jstbox{\textbf{البرهان:} مباشر. \badge{مُثبت}}
+
+\subsection{مبرهنة عكس DNA --- البرهان الكامل بالاستقراء}
+\jstbox{\textbf{المطلوب:} لكل W صالح، $\Phi_W^{-1}(\Phi_W(1)) = 1$.}
+\textbf{العمليات وعكسها:}
+\begin{center}$E(x)=2x$ , $E^{-1}(y)=y/2$ \\ $O(x)=(x-1)/3$ , $O^{-1}(y)=3y+1$ \\ $E^{-1}(E(x))=x$ , $O^{-1}(O(x))=x$\end{center}
+\textbf{البرهان بالاستقراء على طول السجل n:}
+\begin{itemize}
+\item \textbf{الأساس:} n=0 --- R=1 --- والعودة صحيحة.
+\item \textbf{خطوة الاستقراء:} افترض أن عكس أول n-1 عملية يعيد إلى 1. العملية الأخيرة إما E أو O. في الحالتين، بعد عكس العملية الأخيرة نعود إلى $x_{n-1}$، ثم يطبق فرض الاستقراء.
+\end{itemize}
+\begin{center}$w_1^{-1} \circ w_2^{-1} \circ \dots \circ w_n^{-1} (R) = 1$\end{center}
+\begin{center}$\Phi_W^{-1}(R) = \Phi_W^{-1}(\Phi_W(1)) = 1$ --- $(R - B)/A = 1$\end{center}
+\jstbox{\textbf{النتيجة:} هذا البرهان كامل ضمن نطاقه، ولا توجد فيه فرضية عن شمولية الأعداد. الصعود يبني السجل، والهبوط يفك السجل. \badge{مُثبت}}
+
+\subsection{جدول النتائج --- بوسم كل ادعاء}
+\begin{longtable}{|p{3.5cm}|p{2cm}|p{9cm}|}
+\hline
+\textbf{النتيجة} & \textbf{الحالة} & \textbf{البيان} \\ \hline
+نظرية A & \badge{مُثبت} & $A = 2^e / 3^o$ --- اشتقاق مباشر من القناتين العكسيتين \\ \hline
+نظرية B & \badge{مُثبت} & $B = -\sum \dots$ --- اشتقاق بالتركيب العكسي \\ \hline
+نظرية البادئات & \badge{مُثبت} & القبول $\iff$ سلامة كل البادئات (عكسياً) \\ \hline
+مبرهنة أول كسر & \badge{مُثبت} & $k^*$ يحدد أول مخالفة \\ \hline
+لمّة التقليم & \badge{مُثبت} & $1 \notin P_{cut}(4)$ تعريفاً --- من قانون الزيارة الأولى \\ \hline
+لمّة mod 6 في T & \badge{مُثبت} & q فردي $\Rightarrow T(q) = 3q+1 \equiv 4 \pmod 6$ \\ \hline
+مسافة الإصلاح & \badge{شرطي} & تعريف عام --- ليست مبرهنة وجود عام \\ \hline
+M3 & \badge{شرطي} & تبقى شرطية --- لا نحوّلها إلى مبرهنة قبل استكمال خطوة الإثبات \\ \hline
+وجود DNA لكل n & \badge{مفتوح} & سؤال وجود عام --- لم تفتحه النظرية بعد \\ \hline
+حل كولاتز / RH & \badge{مفتوح} & هذا الملف لا يدعي حلهما \\ \hline
+\end{longtable}
+
+% ================= 4. الاشتقاق الرياضي =================
+\section{الاشتقاق الرياضي}
+\subsection{اشتقاق A}
+كل تطبيق للقناة \textbf{E} العكسية يضرب المعامل في 2: $E(x)=2x$. كل تطبيق للقناة \textbf{O} العكسية يضربه في 1/3: $O(x)=(1/3)x - 1/3$. وبعد جميع التطبيقات:
+\begin{center}$A = 2^e / 3^o$\end{center}
+\jstbox{\textbf{إذن A يعتمد على عدد القنوات --- لا على ترتيبها.} \badge{مُثبت}}
+
+\subsection{اشتقاق B}
+كل \textbf{O} تُسهم بحد سالب يعتمد على ما بعدها من E و O. $E_{>j}$ = عدد رموز E بعد الموضع j. $O_{>j}$ = عدد رموز O بعد الموضع j.
+\begin{center}$B(W) = - \sum_{j: w_j=O} 2^{E_{>j}} / 3^{O_{>j}+1}$\end{center}
+\jstbox{\textbf{لهذا B يعتمد على الترتيب كله.} \badge{مُثبت}}
+
+\subsection{ضبط دقيق --- معنى A و B}
+\jstbox{A و B معاملان نسبيان في التركيب التآلفي --- لا يُشترط أن يكون كل منهما صحيحاً منفرداً. الذي يعطي العضو هو $R = A + B$. \\ \textbf{مثال:} $W = EEEEO$ $\to$ $A = 16/3$ --- $B = -1/3$ --- $R = 5$ (بالعكسي).}
+
+\subsection{البادئات وشروط القبول}
+لتكن $W_k = w_1 \dots w_k$ بادئة الكلمة بطول k. نحسب لكل بادئة: $R_k = A(W_k) + B(W_k)$.
+\jstbox{\textbf{W مقبولة $\iff$} $R_k \in \mathbb{Z}_{>0} \forall k$، و $R_k \equiv 4 \pmod 6$ و $R_k \neq 4$ قبل كل O في الكلمة.}
+
+\subsection{مثال سريع (بالعكسي)}
+\begin{longtable}{|c|c|c|c|}
+\hline
+\textbf{k} & \textbf{W\_k} & \textbf{R\_k} & \textbf{النتيجة} \\ \hline
+1 & E & 2 & PASS \\ \hline
+2 & EE & 4 & PASS \\ \hline
+3 & EEE & 8 & PASS \\ \hline
+4 & EEEE & 16 & PASS \\ \hline
+5 & EEEEO & 5 & PASS --- مقبولة \\ \hline
+\end{longtable}
+القراءة: $R_4=16 \equiv 4 \pmod 6$ و $\neq 4$، فيُقبل دخول O بعده، فيعطي $R_5=5$.
+
+\subsection{أول كسر}
+\begin{center}$k^* = \min \{ k : \text{شرط القبول يفشل عند البادئة } W_k \}$\end{center}
+\textbf{مثال أول كسر (متحقق):} الكلمة \textenglish{EEEO}. بادئاتها: $R_1=2$، $R_2=4$، $R_3=8$. عند البادئة الثالثة، الرمز التالي هو O، لكن $R_3=8 \not\equiv 4 \pmod 6$، فيُرفض دخول O. \textbf{إذن k*=4، وهو أول كسر.}
+
+\subsection{مسافة الإصلاح}
+\begin{center}$A(W) = \{ V : V \text{ مقبولة و } V \text{ لها نفس رموز } W \}$ \\ $d_{repair}(W) = \min_{V \in A(W)} d_{adj}(W, V)$\end{center}
+حيث $d_{adj}$ أقل عدد من تبديلات الرمزين المتجاورين اللازمة لتحويل W إلى V. إذا كانت W مقبولة: $d_{repair}(W) = 0$. \badge{تعريف عام}
+\jstbox{\textbf{ضبط دقيق:} إذا لم نجد إصلاحاً ضمن حد بحث معين، نسجل $d_{repair}(W) > r$ فقط إذا اكتمل البحث في جميع المسارات حتى المسافة r.}
+
+\subsection{نتائج الطفرات المزدوجة (200 تجربة)}
+\begin{longtable}{|c|c|}
+\hline
+\textbf{مسافة الإصلاح المكتشفة} & \textbf{العدد} \\ \hline
+0 & 12 \\ \hline
+1 & 80 \\ \hline
+2 & 108 \\ \hline
+أكبر من 2 ضمن البحث & 0 \\ \hline
+\end{longtable}
+\jstbox{\badge{عددي} نتائج الطفرات المزدوجة مشجعة جداً --- لكن الصياغة الدقيقة: وجد البحث إصلاحاً ضمن صفر أو تبديل أو تبديلين في التجارب الـ200. لم نثبت بعد قانوناً عاماً يضمن الإصلاح لكل كلمة.}
+
+\subsection{أمثلة تطبيقية}
+\textbf{مثال 1: W = EEEEO $\to$ 5 (بالعكسي)} \\
+\begin{center}$A = 16/3$ , $B = -1/3$ , $R = 5$\end{center}
+المسار العكسي: $1 \to 2 \to 4 \to 8 \to 16 \to 5$.
+
+\textbf{مثال 2: DNA(27) --- طول 111} \\
+\begin{center}$A(27) = 1180591620717411303424 / 36472996377170786403$ \\ $B(27) = -195820718533800070543 / 36472996377170786403$ \\ $A(27) + B(27) = 27$\end{center}
+
+\textbf{مثال 3: الدورة الجبرية --- ليست كلمة DNA} \\
+\jstbox{المسار $1 \to 2 \to 4 \to 1$ (EEO) صحيح جبرياً ضمن P\_full، لكنه \textbf{ليس} كلمة DNA مقبولة في الشجرة المقلّمة، لأن 1 مستبعد من $P_{cut}(4)$. نسميه \textbf{الدورة الجبرية في العلاقة الكاملة}، لا مثالاً على كلمة DNA مقبولة. \\ $P_{full}(4) = \{8, 1\}$ --- حافة الدورة 4 $\to$ 1 مرسومة في الرسم الكامل. \\ $P_{cut}(4) = \{8\}$ --- في الشجرة. و 1 مستبعد تعريفاً.}
+
+% ================= 5. الاشتقاق الفيزيائي =================
+\section{الاشتقاق الفيزيائي}
+\jstbox{\textbf{تصحيح جوهري (v3.3.0/v3.4.0):} الاشتقاق الفيزيائي السابق يشتق $3q+1$ من $\chi^{(4)}$، أي يشتق الفرع الفردي من T، لا قناة DNA العكسية. فإذا كان DNA عكسياً، فالجسر يحتاج اشتقاقاً معكوساً: القناة الفيزيائية $3q+1$ هي فرع T، وقناة DNA هي عكسها الجبري $(x-1)/3$. هذا الاشتقاق المعكوس لم يُقدَّم بعد، ولذلك الجسر \textbf{شرطي ومفتوح}، لا مثبتاً.}
+
+\subsection{الطيف}
+\begin{center}$\omega_q^{(0)} = q\Omega$ , $\Omega = c / (n_0 R)$ \\ $\omega_q = \omega_q^{(0)} - \kappa q^2 = q\Omega - \kappa q^2$\end{center}
+الخطي هو الأساس. والتربيعي هو امتداده --- تصحيح التشتت فوق الأساس.
+
+\subsection{الانتقاء الزاوي}
+\begin{center}$\int_0^{2\pi} e^{i(-m + \sum i_j)\phi} d\phi = 2\pi \delta_{m, \sum i_j} \implies m = \sum i_j$\end{center}
+
+\subsection{الفرع E --- من $\chi^{(2)}$}
+\begin{center}$H_2 = \hbar g_2 a_{2q}^\dagger a_q^2 + h.c. \implies m = 2q$\end{center}
+المعامل 2 خرج من $\delta_{m,i+j}$ في حفظ الزخم الزاوي المداري. حفظ الطاقة: $\omega_q + \omega_q = 2q\Omega = \omega_{2q}$.
+
+\subsection{الفرع O --- من $\chi^{(4)}$}
+\begin{center}$H_4 = \hbar g_4 a_{3q+1}^\dagger a_q^3 a_1 + h.c. \implies m = 3q+1$\end{center}
+الإزاحة +1 خرجت من شحنة النمط المرجعي $a_1$ في $\delta_{m,i+j+k+s}$. لم توضع كإزاحة حسابية. حفظ الطاقة: $3q\Omega + \Omega = (3q+1)\Omega = \omega_{3q+1}$.
+
+\subsection{الانتقاء الفردي --- من الدوران}
+\begin{center}$R(\pi)|q\rangle = (-1)^q |q\rangle$ \\ $A_D(q) = (1 - (-1)^q)/2 \implies P_D(q) = 0$ لـ q زوجي , 1 لـ q فردي\end{center}
+\badge{هجين} الجبر رياضي (MZ)، لكن (A4) اختيار فيزيائي.
+
+\subsection{التقليم عند 4 --- من البناء الأمامي}
+\begin{center}$p(4) = 2 \implies P_{cut}(4) = \{8\}$ بدلاً من $\{8,1\}$\end{center}
+
+\subsection{التشتت --- القطع الفيزيائي}
+\begin{center}$\omega_q = q\Omega - \kappa q^2$ \\ $\Delta_2(q) = -2\kappa q^2$ , $\Delta_4(q) = -6\kappa q(q+1)$ \\ $q_{max,2} \approx \sqrt{\Gamma / 2|\kappa|}$ , $q_{max,4} \approx \sqrt{\Gamma / 6|\kappa|}$ \\ $\implies q_{max,4} / q_{max,2} \approx 1/\sqrt{3}$\end{center}
+
+\subsection{بناء O من تفاعلات جمع تردد متتالية --- 3 مراحل}
+\jstbox{\textbf{تصحيح جوهري:} الانتقال المباشر $3q+1 \leftarrow q+q+q+1$ إذا نُفّذ بتفاعل واحد، فهو تفاعل لاخطي من الرتبة الرابعة. لذلك نبني القناة الثانية هنا من تفاعلات جمع تردد من الرتبة الثانية على مراحل.}
+\textbf{المرحلة 1: إنشاء 2q} \\
+\begin{center}$q + q \to 2q \quad (H_E)$\end{center}
+\textbf{المرحلة 2: إنشاء q+1} \\
+\begin{center}$H_a = \hbar g_a a_{q+1}^\dagger a_q a_1 + h.c.$\end{center}
+شرط الزخم: $q+1 = q+1$. شرط الطاقة: $\omega_{q+1} = \omega_q + \omega_1$.
+\textbf{المرحلة 3: إنشاء 3q+1} \\
+\begin{center}$2q + (q+1) \to 3q+1 \quad (H_b)$ \\ $H_b = \hbar g_b a_{3q+1}^\dagger a_{2q} a_{q+1} + h.c.$\end{center}
+شرط الزخم: $3q+1 = 2q + (q+1)$. شرط الطاقة: $\omega_{3q+1} = \omega_{2q} + \omega_{q+1}$.
+\jstbox{\textbf{النتيجة الجبرية:} $\Delta_E + \Delta_a + \Delta_b = \omega_{3q+1} - 3\omega_q - \omega_1$ \\ \textbf{تحذير:} انعدام مجموع عدم التطابقات لا يكفي وحده لإثبات رنين كل مرحلة. يجب فحص $\Delta_E=0$ و $\Delta_a=0$ و $\Delta_b=0$ \textbf{كلٌّ على حدة}.}
+
+\subsection{استنتاج شرط الشجرة}
+\begin{itemize}
+\item من التداخل: $q \equiv 1 \pmod 2$
+\item من تفاعلات جمع التردد: $u = 3q+1$
+\item إذن: $u = 6k+4 \implies u \equiv 4 \pmod 6$ --- والعكس صحيح.
+\end{itemize}
+\jstbox{\textbf{النتيجة المركزية:} شرط الفردية لم يُدخل داخل تعريف التفاعل اللاخطي؛ بل ظهر من جهاز التداخل، ثم حُوّل جبرياً إلى شرط الباقي على النمط الناتج.}
+
+\subsection{المبرهنة الموحدة --- الشجرة تتكلم}
+\begin{enumerate}
+\item الطيف: $\omega_q = q\Omega$
+\item الزوجي: $H_2 \to 2q$
+\item الفردي: $H_4 \to 3q+1$
+\item الانتقاء: $A_D = (1-(-1)^q)/2$
+\item التقليم: $p(4)=2$
+\item القطع: $q_{max} \approx \sqrt{\Gamma/|\kappa|}$، الفردي قبل الزوجي بـ $1/\sqrt{3}$
+\end{enumerate}
+
+% ================= 6. التنبؤات =================
+\section{التنبؤات والتحدي}
+\subsection{التنبؤات الكمية المحددة (P1--P4)}
+\begin{longtable}{|c|p{6cm}|p{5cm}|}
+\hline
+\textbf{\#} & \textbf{التنبؤ} & \textbf{الاختبار} \\ \hline
+P1 & لا قناة $1 \to 4$ عبر O في البناء الأمامي & ضخ 1 فقط \\ \hline
+P2 & نسبة القطع $q_{max,4} / q_{max,2} \to 1/\sqrt{3}$ & زيادة q حتى القطع \\ \hline
+P3 & بدون ضخ 1، تختفي O وتبقى E & إطفاء ضخ 1 \\ \hline
+P4 & إذا زاد $\kappa$، نقص $q_{max}$ كـ $1/\sqrt{|\kappa|}$ & تغيير n1 \\ \hline
+\end{longtable}
+
+\subsection{جدول «اختبروني»}
+\begin{longtable}{|p{3cm}|p{5cm}|p{6cm}|}
+\hline
+\textbf{التجربة} & \textbf{التوقع النظري} & \textbf{ما يفنّد التوقع} \\ \hline
+مرشح التداخل & فصل الزوجي عن الفردي & عدم وجود التناوب \\ \hline
+القناة الثانية & النواتج 4,10,16,22,... & ظهور نواتج غير مطابقة فوق حد التسرب \\ \hline
+القناة الأولى & 2,4,6,8,... & غياب النمط رغم تحقق الاقتران والرنين \\ \hline
+التشتت & انحرافات وفق $\Delta_E(q)$ & اختلاف منهجي عن المعادلات \\ \hline
+نسبة الانحراف & $\Delta_4/\Delta_E = 3(q+1)/q$ & نسبة مقاسة لا تتفق مع النموذج \\ \hline
+\end{longtable}
+
+\subsection{M-3.5 --- النسبة الدقيقة قبل الحد}
+\jstbox{\textbf{المرجع الأصلي:} منقول حرفياً من \textenglish{jst-bridge-ar.html} --- ملحق M-3.5. يُنقل M-3.5.5 و M-3.5.6 معاً، ولا يُفصل البرهان عن شروطه.}
+\textbf{تعريف:} $X = \Gamma / |\kappa|$ ، $X > 0$.
+\subsubsection{M-3.5.1 --- معيار القطع وصيغتا التشتت}
+\begin{center}$\Delta_E(q) = 2\kappa q^2$ , $\Delta_O(q) = 6\kappa q(q+1)$ \\ معيار القطع: $6|\kappa|q(q+1) \leq \Gamma$ لقناة O , و $2|\kappa|q^2 \leq \Gamma$ لقناة E\end{center}
+\subsubsection{M-3.5.2 --- الحل الدقيق قبل floor}
+\begin{center}$q^*_E = \sqrt{\Gamma/(2|\kappa|)} = \sqrt{X/2}$ \\ $q^2 + q - \Gamma/(6|\kappa|) = 0$ , المميز $= 1+2X/3$ , الجذر الموجب: \\ $q^*_O = (-1+\sqrt{1+2X/3})/2$\end{center}
+\subsubsection{M-3.5.3 --- النسبة الدقيقة دون أخذ الحد}
+\begin{center}$R(X) = q^*_O/q^*_E = (\sqrt{1+2X/3}-1)/\sqrt{2X} = \sqrt{1/3+1/(2X)} - 1/\sqrt{2X}$ \\ ولكل X منتهٍ: $0 < R(X) < 1/\sqrt{3}$ --- أي الاقتراب من الأسفل\end{center}
+\subsubsection{M-3.5.4 --- التصحيح الأول}
+\begin{center}$R(X) = 1/\sqrt{3} - 1/\sqrt{2X} + \sqrt{3}/(4X) + O(X^{-2})$\end{center}
+التصحيح القائد سالب --- معامله $-1/\sqrt{2}$، ورتبته $X^{(-1/2)}$. مثال: $X = 200$ يعطي $R \approx 0.57735 - 0.05000 + 0.00217 = 0.52952$.
+\subsubsection{M-3.5.5 --- خطأ floor (حدّ محسّن مثبت، لا حدّ حاد)}
+\begin{center}$R_{floor} = \lfloor q^*_O \rfloor / \lfloor q^*_E \rfloor$ \\ $|R_{floor} - R(X)| \leq 2/\lfloor q^*_E \rfloor$ عندما $q^*_E \geq 2$\end{center}
+\textbf{البرهان:} ضع $a = q^*_O$ و $b = q^*_E$ و $B = \lfloor b \rfloor$. من M-3.5.3 لدينا $0 < a < b$. من تعريف floor: $|\lfloor a \rfloor/B - a/b| \leq (a-\lfloor a \rfloor)/B + a(b-B)/(bB) < 1/B + 1/B = 2/B$.
+\jstbox{هذا \textbf{«حدّ محسّن مثبت»}، لا \textbf{«حدّ حاد»}: لم نثبت أن المساواة أو الاقتراب منها ممكنان ضمن قيود المسألة. وخطأ floor من رتبة $O(X^{(-1/2)})$ --- من نفس رتبة التصحيح القائد --- فلا يجوز إهماله في المقارنة العددية. \textbf{المقارنة مع التجربة تجري على $R_{floor}$، لا على $1/\sqrt{3}$.}}
+\subsubsection{M-3.5.6 --- الصيغة العامة وشرط ظهور 1/$\sqrt{3}$}
+لتكن $\Gamma_O(t)$ و $\Gamma_E(t)$ موجبتين، ومتغير الحدّ هو $t$. مع $\kappa$ مشتركة: $X_E(t) = \Gamma_E(t)/|\kappa(t)|$ و $X_O(t) = \Gamma_O(t)/|\kappa(t)|$. إذا وُجد $L = \lim_{t \to \infty} \Gamma_O(t)/\Gamma_E(t)$، وكان $0 < L < \infty$، وتحقق $X_E(t) \to \infty$، فإن:
+\begin{center}$\lim_{t \to \infty} R(t) = \sqrt{L/3}$\end{center}
+\textbf{شرط التباعد ضروري:} إهمال الحد الثابت $(-1)$ في جذر قناة O لا يصح إلا إذا تباعد معامل القطع نفسه. تحت شرطي وجود نهاية موجبة منتهية $L$ وتباعد $X_E(t) \to \infty$:
+\begin{center}$\lim R = 1/\sqrt{3}$ إذا وفقط إذا $L = 1$\end{center}
+
+\subsection{اختبار التنبؤ الأعمى}
+\begin{enumerate}
+\item نضبط الجهاز باستخدام مجموعة من قيم q.
+\item لا نستخدم القيم الأخرى في ضبط الجهاز.
+\item نتنبأ مسبقاً بمخرجات القيم غير المستخدمة.
+\item نقيسها دون تغيير إعدادات الانتقاء.
+\item نقارن التوقع بالقياس.
+\end{enumerate}
+\jstbox{\textbf{إذا تنبأ النموذج بالقيم غير المستخدمة، فهذه قرينة أقوى من إعادة إنتاج الحالات التي ضُبط الجهاز عليها.}}
+
+\subsection{التحدي C42-C54}
+\jstbox{من يفشّل التجربة \textenglish{C42-C54} في \textenglish{E\_raw}، بـ $r_i$ لكل قالب، وبـ $CI$ --- فليفشلها. عندها يسقط التحقيق التجريبي، لا البنية الرياضية. \badge{فيزيائي --- شرطي}}
+
+% ================= 7. العينة =================
+\section{العينة والنموذج}
+\subsection{النموذج الفيزيائي --- الشبكة الضوئية الحلقية}
+النموذج تمثيل لقاعدة الشجرة في شبكة ضوئية حلقية.
+\begin{itemize}
+\item \textbf{العقدة:} نمط OAM بشحنة q
+\item \textbf{الابن:} نمط مولّد بالتفاعل غير الخطي
+\item \textbf{التفرع:} قنوات ضوئية
+\item \textbf{الكاشف:} عدّاد أحداث
+\end{itemize}
+\subsection{المعاملات}
+\begin{longtable}{|c|p{11cm}|}
+\hline
+\textbf{المعامل} & \textbf{الدور} \\ \hline
+n & العقدة الداخلة \\ \hline
+$N_0$ & عدد الفوتونات \\ \hline
+p & احتمال التوجيه --- قابل للقياس، لا يُفترض p=1/2 كقانون \\ \hline
+$\eta$ & كفاءة المسار \\ \hline
+D & عدد المراحل \\ \hline
+r & معدل التفاعل \\ \hline
+$\alpha$ & الاقتران \\ \hline
+$\rho$ & الكثافة / الإشغال \\ \hline
+$\kappa$ & معامل التشتت \\ \hline
+\end{longtable}
+\subsection{المعادلة الضوئية}
+\begin{center}$U = \begin{bmatrix} \sqrt{p} & i\sqrt{1-p} \\ i\sqrt{1-p} & \sqrt{p} \end{bmatrix}$ \\ $|\psi_{out}\rangle = \sqrt{p} |a\rangle + i\sqrt{1-p} |b\rangle$ \\ $P(a)=p$ , $P(b)=1-p$ , $P(a)+P(b)=1$\end{center}
+\jstbox{\textbf{الفوتون لا يتضاعف --- ينتشر في تراكب مسارين. العدّ المتراكم يأتي من تكرار التجربة.}}
+\subsection{العينة الرقمية --- قابلة للفحص}
+بما أن النموذج الفيزيائي نظري، فإن «العينة» التي يمكن فحصها هي \textbf{عينة رقمية/برمجية}:
+\begin{itemize}
+\item \textbf{شجرة الجبري (JST Tree):} هيكل من العقد والمستويات. يمكنك فحص عدد العقد في كل مستوى، وقانون العد، والتماثل.
+\item \textbf{التوقعات القابلة للاختبار:} P1--P4 + M-3.5.
+\end{itemize}
+\subsection{الاختبارات المرجعية التسعة (JST-17 AB)}
+\begin{longtable}{|c|p{6cm}|p{5cm}|}
+\hline
+\textbf{\#} & \textbf{الاختبار} & \textbf{النتيجة المتوقعة} \\ \hline
+1 & العضو 27 (DNA بطول 111) & PASS \\ \hline
+2 & العضو 5 (EEEEO) & PASS \\ \hline
+3 & الدورة EEO --- P\_full(4)=\{8,1\} & PASS \\ \hline
+4 & العضو 84 & PASS \\ \hline
+5 & العضو 160 & PASS \\ \hline
+6 & العضو 21 & PASS \\ \hline
+7 & كلمة DNA غير مقبولة (OOO) & PASS --- رفض سليم \\ \hline
+8 & أول كسر (EEEOO) & PASS --- أول كسر عند k=4 \\ \hline
+9 & مطابقة A+B مع الحساب المباشر (n=27) & PASS \\ \hline
+\end{longtable}
+\jstbox{\textbf{تنبيه أساسي:} نجاح الاختبارات على 27 أو 84 أو 160 أو 500 \textbf{لا يعني} اكتمال الشجرة ($\bigcup L_d = \mathbb{N}^+$). اكتمال الشجرة حدسية مفتوحة. الاختبارات تفحص \textbf{الاتساق الداخلي} لنظرية AB على حالات محددة، لا تثبت الحدسية العامة.}
+\subsection{الشهادات الأربعة للرحلة}
+\begin{enumerate}
+\item \textbf{شهادة 1 --- المسار الأمامي T:} T(n) تطابق خطوات المسار
+\item \textbf{شهادة 2 --- اتساق الحواف العكسية:} عكس المسار = الصعود --- \textbf{تحقق لا اكتشاف}
+\item \textbf{شهادة 3 --- DNA التآلفية (مع مطابقة نهائية):} A+B = R\_direct = n
+\item \textbf{شهادة 4 --- بحث عكسي محدود:} بناء مستقل عبر P\_full حتى عمق 30
+\end{enumerate}
+\subsection{نتائج المسح}
+\jstbox{\textbf{500/500} تثبت نجاح الاختبار على المجال المحدود 1--500 --- \textbf{ولا تثبت} وجود DNA مقبول لكل عدد موجب. ذلك سؤال وجود عام مستقل، لم تفتحه النظرية بعد.}
+
+% ================= 8. الجسر =================
+\section{الجسر --- JST-BRIDGE v2.0.0 --- D4.1}
+\jstbox{\textbf{تعريف الجسر:} الجسر المرسوم لا يحمل شيئاً. الجسر الحقيقي هو \textbf{قاعدة نقل واحدة}: كل حافة مولّدة في الشجرة يجب أن تقابل عملية فيزيائية مسمّاة بمعاملها واتجاهها، وكل عملية فيزيائية في الجهاز يجب أن تعود إلى حافة أو تُستبعد بسبب صريح مسمّى. \textbf{ما لا يحقق ذلك لا يعبر.}}
+\jstbox{\textbf{حدود الاتجاه --- اقرأها قبل أي نقل:} \\ \textbf{يربط:} القانون الأمامي للشجرة --- البناء الأمامي $q \to 2q$ و $q \to 3q+1$ --- بالتفاعلين الفيزيائيين E و O. \\ \textbf{لا يربط:} قناة DNA العكسية $O(x) = (x-1)/3$. العكس الفيزيائي $2q \to q+q$ و $3q+1 \to q+q+q+1$ عمليتان فيزيائيتان، لكنهما \textbf{ليستا} الحافة العكسية للشجرة. \\ \textbf{لذلك:} الجسر المعتمد ينقل البناء الأمامي فقط، ولا يُنقل العكس الفيزيائي إلى الشجرة إلا إذا أثبتنا أن الجهاز يعمل في نظام لا يسمح به، أو أننا نقيس في نظام يفصل الاتجاهين.}
+\subsection{قانون المطابقة في JST-BRIDGE}
+\begin{center}قاعدة الشجرة: $P_{cut}(n) = \{2n\} \cup \{(n-1)/3 : n \equiv 4 \pmod 6\}$ ، $P_{cut}(4) = \{8\}$ \\ قانونا التفاعل: E(q): $q+q \to 2q$ | O(q): $q+q+q+1 \to 3q+1$ \\ الهاملتونيان: $H_2 = \hbar g_2 a_{2q}^\dagger a_q^2 + h.c.$ | $H_4 = \hbar g_4 a_{3q+1}^\dagger a_q^3 a_1 + h.c.$\end{center}
+\textbf{الحد المرافق \textenglish{h.c.}} يعني أن العملية الفيزيائية قابلة للانعكاس فيزيائياً --- لا مجرد قراءة عكسية للشجرة.
+\subsection{عقدة الجذر والتقليم عند 4 --- التصحيح الحاسم}
+\jstbox{\textbf{التصحيح الحاسم:} \textbf{التزايد الصارم لا يمنع هذه الحافة.} فهي تزيد العدد فعلاً: $4 > 1$. لذلك \textbf{أي ادعاء سابق بأن التزايد يشتق التقليم عند الجذر هو ادعاء غير صحيح، ونسحبه هنا صراحة.} \\ المطلوب: \textbf{آلية فيزيائية محددة} تمنع هذا الانتقال عند الجذر فقط، أو \textbf{شرط حدّي مستقل} يحقق $O(1)=\emptyset$ دون أن يلغي قناة O كلها. \\ حتى يُشتق واحد منها، تبقى هذه النقطة \textbf{مفتوحة}، و $O(1)=\emptyset$ مسجّلة كشرط حدّي مطلوب، \textbf{لا كنتيجة}.}
+\subsection{مؤثر الجهاز الكامل --- الصيغة المطلوبة}
+\begin{center}$U_{device} = U_{measure} \cdot U_{interact}(g_2, g_4, pump, \kappa, \Gamma) \cdot U_{select}$\end{center}
+\begin{itemize}
+\item $U_{interact}$ من H$_2$+H$_4$
+\item $U_{select}$ هي آلية الانتقاء المطلوبة
+\item $U_{measure}$ هي المقسّم والكواشف
+\item حتى يُشتق هذا المؤثر، تبقى العينة الحالية \textbf{نموذج عدّ على مستوى القياس فقط}.
+\end{itemize}
+\subsection{المبرهنة --- صيغة الجسر وفرضياتها}
+\jstbox{\textbf{المبرهنة:} إذا تحقق طيف الأنماط، وحفظ الزخم الزاوي، وحفظ الطاقة، وآليات الانتقاء والحدود المطلوبة، فإن قنوات الجهاز تحقق علاقة محددة مع قنوات شجرة الجبري، ويمكن اختبارها بقياسات مستقلة. \\ \textbf{الفرضيات:} (A1) تجويف حلقي ورنين --- (A2) أنماط OAM --- (A3) ضخ النمط 1 --- (A4) دوّار يحافظ على الإشارة --- (A5) مقسّم وحدوي --- \textbf{إضافة:} (B-Select) آلية انتقاء مشتقة تمنع O الزوجي --- (B-Root) شرط حدّي مشتق يمنع O(1) --- (B-Operator) مؤثر جهاز كامل مشتق. \\ \textbf{بدون B-Select و B-Root و B-Operator، المبرهنة غير مغلقة.}}
+\subsection{اختبار العبور --- خمسة معاً}
+\begin{longtable}{|c|p{3cm}|p{5cm}|p{5cm}|}
+\hline
+\textbf{\#} & \textbf{الاختبار} & \textbf{معياره} & \textbf{الحالة} \\ \hline
+1 & مطابقة القنوات & إثبات العلاقة بين التفاعلات وقواعد الأبناء في الاتجاه الصحيح & \textbf{مطابقة أمامية مشتقة} --- العكس غير مغلق \\ \hline
+2 & استقلال الانتقاء & اشتقاق شرط الفردية وآلية منع الحافة المحذوفة & \textbf{مفتوح:} نحتاج آلية B-Select و B-Root \\ \hline
+3 & بناء المؤثر الفيزيائي & صياغة مؤثر انتقال متسق & \textbf{مفتوح:} الصيغة العامة موضوعة، الاشتقاق الكامل لم يتم \\ \hline
+4 & تنبؤ مستقل & نتائج عددية تختلف باختلاف معاملات الجهاز & \textbf{جزئي:} (P1)-(P4) موجودة، لكنها تعتمد على آليات لم تُشتق بعد \\ \hline
+5 & الاختبار المختبري & مقارنة التوقعات بقياسات حقيقية & \textbf{لم يتم} --- لا يُدّعى هنا \\ \hline
+\end{longtable}
+\subsection{الخلاصة --- ما نعلنه وما لا نعلنه}
+\begin{longtable}{|p{7cm}|p{7cm}|}
+\hline
+\textbf{نعلن} & \textbf{لا نعلن} \\ \hline
+الجسر موجود كملف وكصيغة وكاختبار --- \textbf{JST-BRIDGE v2.0.0} --- في الاتجاه الأمامي فقط. & - أننا عبرنا الجسر كإثبات مطابقة فيزيائية. \\ & - أن الجسر يثبت DNA العكسي. \\ & - أن B-Select و B-Root أُغلقتا. \\ & - أن الاختبار المختبري تم. \\ \hline
+\end{longtable}
+\jstbox{\textbf{القاعدة التي تمنع النقل الخاطئ:} لا يُستخدم الجسر الأمامي لإثبات DNA العكسي، ولا تُستخدم الموسوعة لإثبات الجسر. \textbf{كل ملف شاهد على نطاقه فقط.}}
+
+% ================= 9. الخلاصة =================
+\section{الخلاصة}
+\begin{center}\textbf{A = $2^e / 3^o$} | \textbf{B = $-\sum 2^{E_{>j}} / 3^{O_{>j}+1}$} | \textbf{R\_k = A\_k + B\_k} | \textbf{القبول $\iff$ سلامة كل البادئات (عكسياً)}\end{center}
+\subsection{ما ثبت، وما هو شرطي، وما بقي مفتوحاً}
+\textbf{أثبتناه --- اشتقاق \badge{مُثبت}}
+\begin{enumerate}
+\item أن $E = 2x$ و $O = (x-1)/3$ هما حالتان من القانون العكسي $F_{r,\delta}(x) = r\cdot x + \delta$.
+\item أن T قطعي: $n/2$ على الزوجي، و $3n+1$ على الفردي، وأن $T(q) \equiv 4 \pmod 6$ لكل q فردي.
+\item أن $T(1)=4$ و $T(4)=2$ و $T(2)=1$، وأن $1 \notin P_{cut}(4)$ تعريفاً.
+\item صيغ A و B والقبول الكامل وأول كسر (على الاتجاه العكسي).
+\end{enumerate}
+\textbf{شرطي --- COND \badge{شرطي}}
+\begin{enumerate}
+\item M3 تبقى شرطية --- لا نحوّلها إلى مبرهنة قبل استكمال خطوة الإثبات الناقصة.
+\item مسافة الإصلاح --- تعريف عام، ليست مبرهنة وجود عام.
+\item الجسر الفيزيائي --- \textbf{موجود} كجسر أمامي مشروط في JST-BRIDGE v2.0.0، ومفتوح في نطاقه: B-Select و B-Root ما زالتا مطلوبتين، والمؤثر الكامل لم يُشتق بالكامل، والاختبار المختبري لم يتم. \textbf{ولا جسر إلى DNA العكسي.}
+\item النموذج الفيزيائي v5 والقطع $1/\sqrt{3}$ --- ينتظران القياس \textenglish{C42-C54}.
+\end{enumerate}
+\textbf{لم نثبته --- بقي مفتوحاً --- OPEN \badge{مفتوح}}
+\begin{enumerate}
+\item أن جهازاً حقيقياً بمعاملات r و $\alpha$ و $\rho$ ينتج هذه الشجرة --- \textenglish{C42-C54}.
+\item أن كل عدد في $\mathbb{N}$ له DNA مقبول.
+\item أن جسراً إلى DNA العكسي موجود --- لم يُشتق بعد، ولا يُستنتج من الجسر الأمامي.
+\item أن RH أو كولاتز محلولتان --- \textbf{هذا الملف لا يدعي حلهما.}
+\end{enumerate}
+\subsection{الرحلة الكبرى}
+\jstbox{\textbf{السؤال الذي سيختبر قوة AB فعلاً --- الرحلة الكبرى:} \\ هل نستطيع استخراج شروط وجود DNA مقبول لعدد عام n، دون أن نبدأ أولاً بتشغيل كولاتز عليه؟ \\ \textbf{هنا تبدأ الرحلة الكبرى.}}
+\begin{center}\textbf{الجبري وشجرته عالم لوحده.} \\ الشجرة نبتت في صنعاء. والقانون كُتب في صنعاء. والفوتون الذي سيشهد لها --- سيأتي من أي مكان في العالم.\end{center}
+
+% ================= الملحق =================
+\appendix
+\section{آخر الإصدارات --- Latest Versions}
+\begin{enumerate}
+\item \textbf{v9.9.0 --- JST Tree code jst 81-102 --- الأحدث} \\ DOI: 10.5281/zenodo.25298518 \\ \url{https://doi.org/10.5281/zenodo.25298518} \\ \url{https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0}
+\item \textbf{v9.8.0 --- JST Tree code 71-80} \\ DOI: 10.5281/zenodo.25297599 \\ \url{https://doi.org/10.5281/zenodo.25297599}
+\item \textbf{v9.7.0 --- JST Tree code 61-70} \\ DOI: 10.5281/zenodo.25295795 \\ \url{https://doi.org/10.5281/zenodo.25295795}
+\item \textbf{v9.6.0 --- JST Tree code jst-51 to 60} \\ DOI: 10.5281/zenodo.25294986 \\ \url{https://doi.org/10.5281/zenodo.25294986}
+\item \textbf{v4.4.4 --- JST-DNA Memory} \\ DOI: 10.5281/zenodo.25261372 \\ \url{https://doi.org/10.5281/zenodo.25261372}
+\item \textbf{v4.3.3 --- What Theory} \\ DOI: 10.5281/zenodo.25259668 \\ \url{https://doi.org/10.5281/zenodo.25259668}
+\item \textbf{v4.2.2 --- What Story} \\ DOI: 10.5281/zenodo.25258154 \\ \url{https://doi.org/10.5281/zenodo.25258154}
+\item \textbf{v4.1.1 --- JST Tree Bridge} \\ DOI: 10.5281/zenodo.25257034 \\ \url{https://doi.org/10.5281/zenodo.25257034}
+\item \textbf{v3.0.0 --- JST Tree Sample Test} \\ DOI: 10.5281/zenodo.25164907 \\ \url{https://doi.org/10.5281/zenodo.25164907}
+\item \textbf{v2.0.0 --- JST Tree Challenge} \\ DOI: 10.5281/zenodo.25156389 \\ \url{https://doi.org/10.5281/zenodo.25156389}
+\end{enumerate}
+\begin{center}JST-17 AB --- Tree v9.9.0 --- 16 December 2026 \\ From Sana'a to the World. \\ Jabri and His Tree Are a World Alone. \\ A + B = U\end{center}
+
+\end{document}
