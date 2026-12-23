@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST-OE-DNA-R — A Triple Party: OE · DNA · R</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--panel-2:#1e222b;--border:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#c9a227;--accent-2:#4a9eff;--ok:#3ddc84;--warn:#ffb347;--bad:#ff5c5c;--mono:Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,sans-serif;line-height:1.9;padding:24px}
+.wrap{max-width:960px;margin:0 auto}
+header{border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:24px}
+.kicker{color:var(--accent);font-size:13px;letter-spacing:1px}
+h1{font-size:26px;margin:6px 0}
+.sub{color:var(--muted);font-size:14px}
+.sub.warn{color:var(--warn);font-size:13px;margin-top:6px}
+.lang-btn{position:fixed;top:16px;inset-inline-end:16px;z-index:100;background:var(--panel-2);color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;font-family:inherit;transition:all .2s}
+.lang-btn:hover{background:var(--accent);color:var(--bg)}
+.toc{background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:14px 20px;margin-bottom:18px}
+.toc h2{border:none;margin:0 0 8px;font-size:16px;color:var(--accent)}
+.toc ol{margin:0;padding-inline-start:20px}
+.toc li{margin:4px 0}
+.toc a{color:var(--accent-2);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+section{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+h2{font-size:18px;color:var(--accent);border-bottom:1px dashed var(--border);padding-bottom:8px}
+h3{font-size:15px;color:var(--accent-2)}
+.formula{font-family:var(--mono);background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:10px 0;text-align:left;overflow-x:auto;color:#d7e3ff;font-size:14px}
+.boxed{font-family:var(--mono);background:#12261b;border:1px solid #1f4d33;border-radius:8px;padding:12px 16px;margin:12px 0;text-align:center;color:#b6ffd0}
+.note{border-inline-start:3px solid var(--accent);background:var(--panel-2);padding:10px 14px;border-radius:6px;color:var(--muted);font-size:14px;margin:12px 0}
+.success{border-inline-start-color:var(--ok)}
+.danger{border-inline-start-color:var(--bad)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:center}
+th{background:var(--panel-2);color:var(--accent)}
+td.mono{font-family:var(--mono)}
+.status{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px}
+.proven{background:#123322;color:var(--ok)}
+.unproven{background:#33270f;color:var(--warn)}
+.fail{background:#331616;color:var(--bad)}
+.todo{background:#1e2a3a;color:var(--accent-2)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;border-top:1px solid var(--border);padding-top:14px}
+.quote{font-style:italic;color:var(--muted);text-align:center;margin-top:18px}
+.love{border-inline-start:3px solid var(--accent-2);padding:8px 14px;margin:10px 0;background:var(--panel-2);border-radius:6px}
+
+
+.lang-btn{position:fixed;top:16px;inset-inline-end:16px;z-index:100;background:var(--panel-2);color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;font-family:inherit;transition:all .2s}
+.lang-btn:hover{background:var(--accent);color:var(--bg)}
+
+
+.jst-title{
+  text-align:center;
+  color:#1e293b !important;
+  background:#fffdf5 !important;
+  border:1px solid #e8dcc0 !important;
+  border-radius:18px;
+  padding:30px 22px 24px;
+  margin-bottom:18px;
+  box-shadow:0 6px 22px rgba(0,0,0,0.06);
+}
+.jst-title .kicker{
+  color:#a67c00 !important;
+  font-size:13px;
+  letter-spacing:1px;
+  font-weight:bold;
+}
+.jst-title h1{
+  color:#111827 !important;
+  font-size:29px;
+  line-height:1.5;
+  margin:12px 0 8px;
+}
+.jst-title .subtitle{
+  color:#334155 !important;
+  font-size:17px;
+  font-weight:bold;
+}
+.jst-title .framework-name{
+  font-family:Consolas,monospace;
+  direction:ltr;
+  color:#2563eb !important;
+  font-size:14px;
+  margin:14px 0;
+}
+.jst-title .scope{
+  color:#475569 !important;
+  font-size:14px;
+  line-height:1.9;
+  max-width:640px;
+  margin:0 auto;
+}
+.jst-title .author{
+  margin-top:16px;
+  padding-top:12px;
+  border-top:1px dashed #e8dcc0;
+  color:#111827 !important;
+  font-size:16px;
+  font-weight:bold;
+  line-height:1.7;
+}
+.jst-title .author span{
+  color:#475569 !important;
+  font-size:14px;
+  font-weight:normal;
+}
+
+</style>
+</head>
+<body>
+  
+  
+  
+  <!-- ================================ -->
+<!-- العنوان — html فقط — بدون شعار الحساب -->
+<!-- عربي ثم إنجليزي — منفصل -->
+<!-- ================================ -->
+
+<!-- ===== 1. العنوان العربي ===== -->
+<header class="jst-title jst-ar" dir="rtl">
+  <div class="kicker">مشروع شجرة الجَبري — سلسلة JST 🌳</div>
+  <h1>الإطار الرياضي لشجرة الجبري</h1>
+  <div class="subtitle">البنية والتحليل والبرهان وإعادة الإنتاج</div>
+  <div class="framework-name">Jabri_Tree_Mathematical_Framework</div>
+  <div class="scope">
+    هذا الإطار يصف بنية الشجرة ويثبت ما ثبت، ويترك مفتوحاً ما لم يثبت.
+    لا يدّعي حل حدسية كولاتز ولا اكتمال النظرية.
+  </div>
+  <div class="author">
+    عبدالله الجبري<br>
+    <span>23 ديسمبر 2026</span>
+  </div>
+</header>
+
+<!-- ===== 2. العنوان الإنجليزي ===== -->
+<header class="jst-title jst-en" dir="ltr">
+  <div class="kicker">Jabri Tree Project — JST Series 🌳</div>
+  <h1>The Mathematical Framework of the Jabri Tree</h1>
+  <div class="subtitle">Structure, Analysis, Proof, and Reproducibility</div>
+  <div class="framework-name">Jabri_Tree_Mathematical_Framework</div>
+  <div class="scope">
+    This framework describes the structure of the tree, proves what is proven, and leaves open what is not proven.
+    It claims neither a solution to the Collatz conjecture nor a complete theory.
+  </div>
+  <div class="author">
+    Abdulla Al-Jabri<br>
+    <span>23 December 2026</span>
+  </div>
+</header>
+
+
+  
+  
+  
+<button class="lang-btn" onclick="location.href='jst-oe-dna-R.html'">العربية 🌐</button>
+
+<div class="wrap">
+
+<header>
+  <div class="kicker">Al-Jabri Tree Project — JST Series</div>
+  <h1>JST-OE-DNA-R — A Triple Party: OE · DNA · R</h1>
+  <div class="sub">Where address, memory, and root meet — in one document</div>
+  <div class="sub warn">Full — not Complete — not Universal. Including every natural number in the domain does not prove that every node reaches the root. The connectivity question is OG5 and remains open.</div>
+  <div class="sub">Computation is one thing — interpretation is another — proof is a third.</div>
+</header>
+
+<button class="lang-btn" onclick="location.href='jst-oe-dna-R.html'">العربية 🌐</button>
+
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s0">Revision Log</a></li>
+    <li><a href="#s1">The General Odd Law and Its Contents</a></li>
+    <li><a href="#s2">Even Content and Its Story</a></li>
+    <li><a href="#s3">DNA — The Ascent Memory</a></li>
+    <li><a href="#s4">R — The Root and Parentage</a></li>
+    <li><a href="#s5">Their Earlier Flight to Meet R</a></li>
+    <li><a href="#s6">The Party — All Three Together</a></li>
+    <li><a href="#s7">The Party in One Example — 17 to 1</a></li>
+    <li><a href="#s8">Committee Verdict Log</a></li>
+    <li><a href="#s9">With Love — From Al-Jabri and the Tree</a></li>
+  </ol>
+</nav>
+
+<section id="s0">
+  <h2>Revision Log</h2>
+  <p>This is a mathematically revised version. Results supported by derivations were retained, definitions of parentage and direction were corrected, and proven results were separated from claims that still need additional proof.</p>
+  <ol>
+    <li>The hybrid definition of R was replaced by the full parent map <span class="mono">T</span>, with the convention of cutting the cycle at 1 in the intended rooted presentation.</li>
+    <li>The table of nodes 1–20 was corrected: the edge <span class="mono">4→1</span> was removed under the stop-at-1 convention.</li>
+    <li>The reduced DNA record was separated from the even-segment steps it compresses.</li>
+    <li>The impossibility of bounded-information ranks (OG5A) is no longer claimed as a theorem; the previous proof does not cover all cases, especially when the odd part of the modulus is divisible by 3.</li>
+    <li>A direct, clean proof of OG4-1 coverage was added, using that 2 generates the unit group <span class="mono">(Z/9Z)^×</span>.</li>
+  </ol>
+</section>
+
+<!-- ================= 1. ODD ================= -->
+<section id="s1">
+  <h2>1. The General Odd Law and Its Contents</h2>
+
+  <h3>1.1 Definitions</h3>
+  <p>Define the accelerated odd map on positive odd integers:</p>
+  <div class="formula">p(x) = (3x+1) / 2^{a(x)},   a(x) = v_2(3x+1)</div>
+  <p>The parent <span class="mono">n</span> is a positive odd integer. The odd child <span class="mono">m</span> with exponent <span class="mono">j≥1</span> satisfies:</p>
+  <div class="formula">p(m) = n  ⇔  3m+1 = 2^j n,   m = (2^j n − 1)/3</div>
+  <div class="note danger">If 3 | n, no odd child exists, since 2^j n − 1 ≡ −1 (mod 3). We therefore assume throughout this section that n is odd and 3 ∤ n.</div>
+  <p>The odd grandchild <span class="mono">h</span> with second exponent <span class="mono">k≥1</span> satisfies:</p>
+  <div class="formula">p(h) = m,   3h+1 = 2^k m</div>
+  <p>Substituting:</p>
+  <div class="formula">h = (2^k(2^j n−1) − 3)/9 = (2^{j+k} n − 2^k − 3)/9</div>
+  <p>Setting <span class="mono">s = j+k</span> yields the direct law:</p>
+  <div class="boxed">h_{s,k}(n) = (2^s n − 2^k − 3) / 9,   s &gt; k ≥ 1</div>
+  <p>The correct validity condition is:</p>
+  <div class="boxed">2^s n − 2^k ≡ 3 (mod 9)</div>
+
+  <h3>1.2 Coverage — OG4-1</h3>
+  <p><strong>Result:</strong> For every odd parent <span class="mono">n</span> not divisible by 3, and for every residue <span class="mono">k (mod 6)</span>, there exists a unique residue <span class="mono">s (mod 6)</span> satisfying the validity condition. Hence there are exactly six valid residue pairs <span class="mono">(s mod 6, k mod 6)</span>.</p>
+  <p><strong>Short proof:</strong></p>
+  <p>Write <span class="mono">s = k+t</span>. The condition becomes:</p>
+  <div class="formula">2^k (2^t n − 1) ≡ 3 (mod 9)</div>
+  <p>Since 2 is invertible mod 9:</p>
+  <div class="formula">2^t n ≡ 1 + 3·2^{−k} (mod 9)</div>
+  <p>The right-hand side is 4 or 7 mod 9, hence a unit mod 9. Also <span class="mono">n</span> is a unit mod 9, because <span class="mono">3 ∤ n</span>.</p>
+  <p>The number 2 generates the unit group mod 9: its order is 6, and its powers are:</p>
+  <div class="formula">1, 2, 4, 8, 7, 5</div>
+  <p>Thus the powers <span class="mono">2^t n</span> traverse all six units exactly once as <span class="mono">t</span> runs over residues mod 6. Therefore a unique <span class="mono">t mod 6</span> satisfies the congruence, and hence a unique <span class="mono">s = k+t mod 6</span> for each <span class="mono">k mod 6</span>. Since <span class="mono">k</span> has six residues, there are exactly six valid residue pairs.</p>
+
+  <h3>1.3 Residue Table</h3>
+  <table>
+    <tr><th>n mod 9</th><th>Pairs (s mod 6, k mod 6), ordered by k</th></tr>
+    <tr><td class="mono">1</td><td class="mono">(2,0), (5,1), (4,2), (1,3), (0,4), (3,5)</td></tr>
+    <tr><td class="mono">2</td><td class="mono">(1,0), (4,1), (3,2), (0,3), (5,4), (2,5)</td></tr>
+    <tr><td class="mono">4</td><td class="mono">(0,0), (3,1), (2,2), (5,3), (4,4), (1,5)</td></tr>
+    <tr><td class="mono">5</td><td class="mono">(3,0), (0,1), (5,2), (2,3), (1,4), (4,5)</td></tr>
+    <tr><td class="mono">7</td><td class="mono">(4,0), (1,1), (0,2), (3,3), (2,4), (5,5)</td></tr>
+    <tr><td class="mono">8</td><td class="mono">(5,0), (2,1), (1,2), (4,3), (3,4), (0,5)</td></tr>
+  </table>
+  <div class="note">These are residue pairs, not actual exponents. An actual exponent satisfies s&gt;k≥1. For each valid residue pair, an actual representative can be chosen: pick k positive in its class (taking k=6 if its residue is 0), then raise s by multiples of 6 until s&gt;k. Validity is preserved.</div>
+
+  <h3>1.4 Uniqueness — OG4-2</h3>
+  <p>If <span class="mono">h_{s,k}(n) = h_{s',k'}(n)</span>, then:</p>
+  <div class="formula">n(2^s − 2^{s'}) = 2^k − 2^{k'}</div>
+  <p>If <span class="mono">s = s'</span>, then <span class="mono">k = k'</span>. If <span class="mono">s &gt; s'</span>, the 2-adic valuation of the left-hand side is <span class="mono">s'</span>, since <span class="mono">n</span> is odd and <span class="mono">2^{s−s'} − 1</span> is odd.</p>
+  <p>For the right-hand side, if nonzero, the 2-adic valuation is <span class="mono">min(k,k')</span>. Since <span class="mono">s' &gt; k'</span> and <span class="mono">k ≥ 1</span>:</p>
+  <div class="formula">min(k,k') ≤ k' &lt; s'</div>
+  <p>contradicting the left-hand side. The case <span class="mono">s' &lt; s</span> is impossible, and by symmetry <span class="mono">s' &gt; s</span> is impossible.</p>
+  <div class="boxed">h_{s,k}(n) = h_{s',k'}(n)  ⇒  (s,k) = (s',k')</div>
+  <p>Every grandchild has a unique address <span class="mono">(s,k)</span> relative to its parent.</p>
+
+  <h3>1.5 Equality of Sets — OG4-3</h3>
+  <ul>
+    <li><strong>Actual grandchild ⇒ formula:</strong> immediate from substituting the parentage relations.</li>
+    <li><strong>Valid formula ⇒ actual grandchild:</strong> if <span class="mono">s &gt; k ≥ 1</span>, set <span class="mono">j = s−k</span>. From the validity condition: <span class="mono">2^k(2^j n − 1) ≡ 3 (mod 9)</span>. Reducing mod 3, <span class="mono">2^j n − 1</span> is divisible by 3, so <span class="mono">m = (2^j n − 1)/3</span> is a positive odd integer. Substituting back into the original congruence gives <span class="mono">2^k m ≡ 1 (mod 3)</span>, so <span class="mono">h = (2^k m − 1)/3</span> is a positive odd integer. Then <span class="mono">p(m) = n</span> and <span class="mono">p(h) = m</span>.</li>
+  </ul>
+  <div class="boxed">Formula set = Actual grandchild set</div>
+
+  <h3>1.6 The Unique Address</h3>
+  <div class="formula">k = a(h),   s − k = a(p(h))</div>
+  <p>The address <span class="mono">(s,k)</span> records the two odd ascent steps from grandchild to parent.</p>
+
+  <h3>1.7 OG4-4 — Structural Gain</h3>
+  <table>
+    <tr><th>Level</th><th>What the law provides</th><th>Verdict</th></tr>
+    <tr><td>Computational</td><td>Direct formula for grandchildren</td><td><span class="status proven">Proven</span></td></tr>
+    <tr><td>Descriptive</td><td>Residue classification, child rhythm, unique address</td><td><span class="status proven">Proven within the results above</span></td></tr>
+    <tr><td>Methodological</td><td>A rank that strictly decreases, or a shortcut proving a result outside the description of generation</td><td><span class="status unproven">Not proven</span></td></tr>
+  </table>
+  <p>For example, if <span class="mono">m_j = (2^j n − 1)/3</span>, and both <span class="mono">m_j</span> and <span class="mono">m_{j+2}</span> are valid, then <span class="mono">m_{j+2} = 4m_j + 1</span>.</p>
+  <p>Also, validity of a child requires <span class="mono">2^j n ≡ 1 (mod 3)</span>, so the parity of <span class="mono">j</span> alone determines which of two consecutive exponents is valid.</p>
+  <p>These are precise descriptive results, but they do not yet provide a decreasing rank at every step.</p>
+
+  <h3>1.8 OG5A — Bounded-Information Ranks</h3>
+  <div class="note danger"><strong>Revised status: not decided in this document.</strong><br>There was a claim that any rank depending on a fixed residue <span class="mono">n mod m</span> and a fixed number <span class="mono">L</span> of ascent exponents is impossible. But the previous proof does not cover all cases: the step choosing <span class="mono">i</span> with <span class="mono">3^i ≡ 2^i (mod q)</span> assumes 3 is invertible mod <span class="mono">q</span>, which fails when <span class="mono">3 | q</span>.<br>This gap does not disprove the claim, but it prevents declaring the result a theorem. A replacement proof covering the excluded cases is needed, or the statement must be narrowed to the range actually proven.</div>
+
+  <h3>1.9 OG5B — Growing Information</h3>
+  <p>If <span class="mono">V</span> is a rank taking values in the natural numbers and satisfying <span class="mono">V(p(n)) &lt; V(n)</span> for every odd <span class="mono">n &gt; 1</span>, then the odd path cannot continue indefinitely, since a sequence of natural numbers cannot decrease forever. Stopping in the odd domain can only occur at 1, since <span class="mono">p(n)</span> is defined for every positive odd integer and <span class="mono">p(1) = 1</span>.</p>
+  <p>Hence a general rank of this kind implies that every odd integer reaches 1. Conversely, if every odd integer is known to reach 1, define <span class="mono">V(n)</span> as the number of <span class="mono">p</span>-steps needed to reach 1; then the rank decreases by one at each step.</p>
+  <div class="boxed">A general strict natural rank exists  ⇔  every odd integer reaches 1 (OG5)</div>
+  <div class="note">This is an equivalence, not a shortcut: the converse defines the rank using the hitting time, which assumes OG5.</div>
+
+  <h3>1.10 Summary of the Odd Section</h3>
+  <table>
+    <tr><th>Item</th><th>Status</th></tr>
+    <tr><td class="mono">OG4-1 formula and coverage</td><td><span class="status proven">Theorem</span></td></tr>
+    <tr><td class="mono">OG4-2 unique address</td><td><span class="status proven">Theorem</span></td></tr>
+    <tr><td class="mono">OG4-3 equality of sets</td><td><span class="status proven">Theorem</span></td></tr>
+    <tr><td class="mono">OG4-4 descriptive gain</td><td><span class="status proven">Proven</span></td></tr>
+    <tr><td class="mono">OG4-4 methodological gain</td><td><span class="status unproven">Not proven</span></td></tr>
+    <tr><td class="mono">OG5A bounded-information rank impossibility</td><td><span class="status unproven">Undecided</span></td></tr>
+    <tr><td class="mono">OG5B rank ⇔ OG5</td><td><span class="status proven">Proven within the definition</span></td></tr>
+    <tr><td class="mono">OG5 every odd reaches 1</td><td><span class="status unproven">Open</span></td></tr>
+  </table>
+</section>
+
+<!-- ================= 2. EVEN ================= -->
+<section id="s2">
+  <h2>2. Even Content and Its Story</h2>
+
+  <h3>2.1 Decompression</h3>
+  <p>In the odd Collatz step:</p>
+  <div class="formula">3m+1 = 2^j n</div>
+  <p>The reduced odd representation jumps directly from <span class="mono">m</span> to <span class="mono">n</span>, but it compresses the even segment:</p>
+  <div class="formula">3m+1 = 2^j n  →  2^{j−1} n  →  ...  →  2n  →  n</div>
+  <p>The number of divisions by 2 in this segment is <span class="mono">j</span>. The even nodes between the endpoints are:</p>
+  <div class="formula">2^j n, 2^{j−1} n, ..., 2n</div>
+
+  <h3>2.2 Address of Every Even Node</h3>
+  <p>Every positive even integer <span class="mono">e</span> is written uniquely as:</p>
+  <div class="formula">e = 2^t · o,   o odd,   t ≥ 1</div>
+  <p>Its address is:</p>
+  <div class="boxed">(o, t)</div>
+  <p>where <span class="mono">o</span> is its odd part and <span class="mono">t = v_2(e)</span> its even height. The projection to the odd part is:</p>
+  <div class="formula">π(e) = o</div>
+  <p>This address is unique because of unique factorization into a power of 2 and an odd part.</p>
+  <div class="note">Important distinction: <span class="mono">t</span> is the valuation of the even number itself, not necessarily the generation from a global root. The number of remaining division steps to reach the odd part is <span class="mono">t</span>.</div>
+
+  <h3>2.3 The Spread Example — 17 to 5</h3>
+  <div class="formula">17 → 52 → 26 → 13 → 40 → 20 → 10 → 5</div>
+  <table>
+    <tr><th>Node</th><th>Address (o,t)</th><th>Source in the path</th></tr>
+    <tr><td class="mono">17</td><td>odd</td><td>start</td></tr>
+    <tr><td class="mono">52</td><td class="mono">(13,2)</td><td class="mono">3·17+1</td></tr>
+    <tr><td class="mono">26</td><td class="mono">(13,1)</td><td class="mono">52/2</td></tr>
+    <tr><td class="mono">13</td><td>odd</td><td class="mono">26/2</td></tr>
+    <tr><td class="mono">40</td><td class="mono">(5,3)</td><td class="mono">3·13+1</td></tr>
+    <tr><td class="mono">20</td><td class="mono">(5,2)</td><td class="mono">40/2</td></tr>
+    <tr><td class="mono">10</td><td class="mono">(5,1)</td><td class="mono">20/2</td></tr>
+    <tr><td class="mono">5</td><td>odd</td><td class="mono">10/2</td></tr>
+  </table>
+  <p>In this example, the two odd exponents are 2 and 3, and their sum is <span class="mono">s = 5</span>. This equals the number of even nodes on the path from 17 to 5: 52, 26, 40, 20, 10.</p>
+
+  <h3>2.4 Sample Table of Nodes 1–20</h3>
+  <div class="note">We use the <strong>stop-at-first-arrival-at-1</strong> convention: treat 1 as the root and remove the outgoing edge <span class="mono">1→4</span> when building the rooted presentation. This is a presentation convention, not a change in the original Collatz map.</div>
+  <p>The parent in the table is the image under the full map <span class="mono">T</span>, with the parent of root 1 left undefined in the cut presentation. Children are preimages under this convention.</p>
+  <table>
+    <tr><th>Node</th><th>Kind</th><th>Address (o,t)</th><th>Parent in cut tree</th><th>Children in sample/law</th><th>Shown hitting time</th></tr>
+    <tr><td class="mono">1</td><td>odd</td><td class="mono">(1,0)</td><td>—</td><td class="mono">2</td><td class="mono">0</td></tr>
+    <tr><td class="mono">2</td><td>even</td><td class="mono">(1,1)</td><td class="mono">1</td><td class="mono">4</td><td class="mono">1</td></tr>
+    <tr><td class="mono">3</td><td>odd</td><td class="mono">(3,0)</td><td class="mono">10</td><td class="mono">6</td><td class="mono">7</td></tr>
+    <tr><td class="mono">4</td><td>even</td><td class="mono">(1,2)</td><td class="mono">2</td><td class="mono">8</td><td class="mono">2</td></tr>
+    <tr><td class="mono">5</td><td>odd</td><td class="mono">(5,0)</td><td class="mono">16</td><td class="mono">10</td><td class="mono">5</td></tr>
+    <tr><td class="mono">6</td><td>even</td><td class="mono">(3,1)</td><td class="mono">3</td><td class="mono">12</td><td class="mono">8</td></tr>
+    <tr><td class="mono">7</td><td>odd</td><td class="mono">(7,0)</td><td class="mono">22</td><td class="mono">14</td><td class="mono">16</td></tr>
+    <tr><td class="mono">8</td><td>even</td><td class="mono">(1,3)</td><td class="mono">4</td><td class="mono">16</td><td class="mono">3</td></tr>
+    <tr><td class="mono">9</td><td>odd</td><td class="mono">(9,0)</td><td class="mono">28</td><td class="mono">18</td><td class="mono">19</td></tr>
+    <tr><td class="mono">10</td><td>even</td><td class="mono">(5,1)</td><td class="mono">5</td><td class="mono">20, 3</td><td class="mono">6</td></tr>
+    <tr><td class="mono">11</td><td>odd</td><td class="mono">(11,0)</td><td class="mono">34</td><td class="mono">22</td><td class="mono">14</td></tr>
+    <tr><td class="mono">12</td><td>even</td><td class="mono">(3,2)</td><td class="mono">6</td><td class="mono">24</td><td class="mono">9</td></tr>
+    <tr><td class="mono">13</td><td>odd</td><td class="mono">(13,0)</td><td class="mono">40</td><td class="mono">26</td><td class="mono">9</td></tr>
+    <tr><td class="mono">14</td><td>even</td><td class="mono">(7,1)</td><td class="mono">7</td><td class="mono">28</td><td class="mono">17</td></tr>
+    <tr><td class="mono">15</td><td>odd</td><td class="mono">(15,0)</td><td class="mono">46</td><td class="mono">30</td><td class="mono">17</td></tr>
+    <tr><td class="mono">16</td><td>even</td><td class="mono">(1,4)</td><td class="mono">8</td><td class="mono">32, 5</td><td class="mono">4</td></tr>
+    <tr><td class="mono">17</td><td>odd</td><td class="mono">(17,0)</td><td class="mono">52</td><td class="mono">34</td><td class="mono">12</td></tr>
+    <tr><td class="mono">18</td><td>even</td><td class="mono">(9,1)</td><td class="mono">9</td><td class="mono">36</td><td class="mono">20</td></tr>
+    <tr><td class="mono">19</td><td>odd</td><td class="mono">(19,0)</td><td class="mono">58</td><td class="mono">38</td><td class="mono">20</td></tr>
+    <tr><td class="mono">20</td><td>even</td><td class="mono">(5,2)</td><td class="mono">10</td><td class="mono">40</td><td class="mono">7</td></tr>
+  </table>
+  <div class="note danger">The last column is a computed hitting time for this sample, not a general proof. Row 4 does not list 1 as a child, because the edge 1→4 was cut by convention to avoid the root cycle.</div>
+
+  <h3>2.5 Projection Test</h3>
+  <p>The projection <span class="mono">π(e) = oddpart(e)</span> does not preserve all path information. For example:</p>
+  <div class="formula">π(10) = π(20) = π(40) = 5</div>
+  <p>even though the three nodes are distinct and lie at consecutive positions in the segment:</p>
+  <div class="formula">40 → 20 → 10 → 5</div>
+  <p>Thus the projection preserves the odd part but forgets the even height and its position within the even segment. The reduced odd representation is a compression of the full path, not the full path itself.</p>
+  <div class="boxed">T_odd is a compressed representation of T_full</div>
+  <div class="note">What does not follow: including even nodes expands the representation of paths, but it does not prove that every number reaches 1.</div>
+</section>
+
+<!-- ================= 3. DNA ================= -->
+<section id="s3">
+  <h2>3. DNA — The Ascent Memory</h2>
+
+  <h3>3.1 The Reduced Odd Ascent Record</h3>
+  <p>If <span class="mono">n_{i+1} = p(n_i)</span>, then:</p>
+  <div class="formula">3n_i + 1 = 2^{a_i} n_{i+1},   a_i = v_2(3n_i+1)</div>
+  <p>Hence:</p>
+  <div class="boxed">n_i = (2^{a_i} n_{i+1} − 1) / 3</div>
+  <p>The exponent record of node <span class="mono">n_0</span>, if its reduced odd path reaches 1, is:</p>
+  <div class="formula">DNA(n_0) = (a_0, a_1, ..., a_{r−1}),   n_r = 1</div>
+  <p>This record compresses the even segments: each exponent <span class="mono">a_i</span> represents one odd step followed by <span class="mono">a_i</span> divisions by 2 in the full path.</p>
+
+  <h3>3.2 Reversal</h3>
+  <p>If a valid record exists, applying the inverse relations in the proper order reconstructs the reduced odd path. Then each exponent <span class="mono">a_i</span> is expanded into its even segment:</p>
+  <div class="formula">n_i → 3n_i+1 → 2^{a_i−1} n_{i+1} → ... → 2n_{i+1} → n_{i+1}</div>
+  <p>Thus reversing the record also reconstructs the full path after inserting the compressed even nodes.</p>
+
+  <h3>3.3 Example: 17 to 1</h3>
+  <p>The reduced odd path:</p>
+  <div class="formula">17 → 13 → 5 → 1</div>
+  <p>The exponents:</p>
+  <div class="formula">a(17) = 2,   a(13) = 3,   a(5) = 4</div>
+  <p>Hence:</p>
+  <div class="boxed">DNA(17) = (2, 3, 4)</div>
+  <p>The full path after decompression:</p>
+  <div class="formula">17 → 52 → 26 → 13 → 40 → 20 → 10 → 5 → 16 → 8 → 4 → 2 → 1</div>
+  <div class="note danger">Boundary of the result: if a valid record ending at 1 exists, reconstructing the path from it is correct. But the existence of such a record for every odd integer is OG5 itself, and the definition of DNA does not establish it.</div>
+  <div class="boxed">A valid record can be reversed; universal existence remains open</div>
+</section>
+
+<!-- ================= 4. R ================= -->
+<section id="s4">
+  <h2>4. R — The Root and Parentage</h2>
+
+  <h3>4.1 The Full Map</h3>
+  <p>Define the full Collatz map:</p>
+  <div class="formula">T(n) = n/2  (n even),   3n+1  (n odd)</div>
+  <p>In the direction of the path, draw the edge <span class="mono">n → T(n)</span>. If we call <span class="mono">T(n)</span> the parent of <span class="mono">n</span>, then every node has a unique image. But having a unique parent does not prove that iterating the parent map terminates at 1.</p>
+
+  <h3>4.2 Root Convention</h3>
+  <p>The full map contains the cycle:</p>
+  <div class="formula">1 → 4 → 2 → 1</div>
+  <p>So the full graph, as is, is not a standard rooted tree with root 1.</p>
+  <p>For presenting paths that <strong>stop at first arrival at 1</strong>, define the cut parent map:</p>
+  <div class="formula">R(n) = ⊥  (n = 1),   T(n)  (n &gt; 1)</div>
+  <p>where <span class="mono">⊥</span> means "no parent in the cut presentation". This convention removes only the outgoing edge from 1. It does not remove any other possible cycle, and it does not prove that all paths terminate at 1.</p>
+
+  <h3>4.3 What R Proves and What It Does Not</h3>
+  <ul>
+    <li>For every <span class="mono">n &gt; 1</span>, <span class="mono">R(n)</span> uniquely determines the next parent step.</li>
+    <li>If iterating <span class="mono">R</span> terminates at 1, the node is connected to the root under this convention.</li>
+    <li>Proving that this happens for every positive integer is OG5, the universality/connectivity question.</li>
+    <li>Other cycles or infinite paths may exist, logically speaking; ruling them out is part of the open question.</li>
+  </ul>
+  <div class="note">Thus R is not a proof of universality; it is the explicit formulation of the connectivity question.</div>
+</section>
+
+<!-- ================= 5. FLIGHT ================= -->
+<section id="s5">
+  <h2>5. Their Earlier Flight to Meet R</h2>
+  <p>Why did <span class="mono">oe</span> and <span class="mono">DNA</span> flee from <span class="mono">R</span>?<br>Al-Jabri's answer: <strong>out of respect for the committee — don't be upset</strong> 😂</p>
+  <ul>
+    <li><span class="mono">oe</span> generates the odd branches and exposes the even nodes compressed into exponents.</li>
+    <li><span class="mono">DNA</span> records the ascent exponents and reverses them whenever the record exists.</li>
+    <li><span class="mono">R</span> asks the question that neither generation nor memory alone answers: does every node's path end at root 1?</li>
+  </ul>
+  <p>All three returned to the party, each within its own domain:</p>
+  <div class="boxed">OE generates, DNA remembers, R asks for connectivity</div>
+</section>
+
+<!-- ================= 6. PARTY ================= -->
+<section id="s6">
+  <h2>6. The Party — All Three Together</h2>
+
+  <h3>OE — Representation</h3>
+  <p>Every positive even integer has a unique representation <span class="mono">e = 2^t · o</span> with <span class="mono">o</span> odd and <span class="mono">t ≥ 1</span>. It is odd in origin, even in height. This is a unique computational description, not a claim about connectivity to the root.</p>
+
+  <h3>DNA — Memory</h3>
+  <p>Records the reduced odd transition exponents <span class="mono">(a_0, a_1, ..., a_{r−1})</span>, and enables path reconstruction when a valid record exists.</p>
+
+  <h3>R — Connectivity</h3>
+  <p>Determines the parent step in the full path, with the convention of cutting the root cycle at 1. The question remains: does every node reach 1?</p>
+
+  <table>
+    <tr><th>Item</th><th>What it provides</th><th>Relation to connectivity</th><th>Status</th></tr>
+    <tr><td class="mono">odd</td><td>Grandchild law, coverage, uniqueness</td><td>Does not assume arrival at 1</td><td><span class="status proven">OG4-1/2/3 proven</span></td></tr>
+    <tr><td class="mono">OE</td><td>Even address (o,t) and projection</td><td>Expands representation, does not prove universality</td><td><span class="status proven">Proven</span></td></tr>
+    <tr><td class="mono">DNA</td><td>Exponent record and its reversal</td><td>Conditional on existence of a terminating record</td><td><span class="status unproven">Conditional</span></td></tr>
+    <tr><td class="mono">R</td><td>Parent map and root question</td><td>Defines OG5</td><td><span class="status unproven">Universality open</span></td></tr>
+  </table>
+
+  <div class="note">Summary: OE is address, DNA is memory, R is the connectivity question. Together they give a sharper description of paths, but they do not turn the open question into a theorem.</div>
+</section>
+
+<!-- ================= 7. EXAMPLE ================= -->
+<section id="s7">
+  <h2>7. The Party in One Example — 17 to 1</h2>
+  <p>The full path:</p>
+  <div class="formula">17 → 52 → 26 → 13 → 40 → 20 → 10 → 5 → 16 → 8 → 4 → 2 → 1</div>
+  <table>
+    <tr><th>Node</th><th>OE — Address (o,t)</th><th>DNA — Exponent at odd node</th><th>R — Next parent</th></tr>
+    <tr><td class="mono">17</td><td class="mono">odd (17,0)</td><td class="mono">2</td><td class="mono">52</td></tr>
+    <tr><td class="mono">52</td><td class="mono">(13,2)</td><td>—</td><td class="mono">26</td></tr>
+    <tr><td class="mono">26</td><td class="mono">(13,1)</td><td>—</td><td class="mono">13</td></tr>
+    <tr><td class="mono">13</td><td class="mono">odd (13,0)</td><td class="mono">3</td><td class="mono">40</td></tr>
+    <tr><td class="mono">40</td><td class="mono">(5,3)</td><td>—</td><td class="mono">20</td></tr>
+    <tr><td class="mono">20</td><td class="mono">(5,2)</td><td>—</td><td class="mono">10</td></tr>
+    <tr><td class="mono">10</td><td class="mono">(5,1)</td><td>—</td><td class="mono">5</td></tr>
+    <tr><td class="mono">5</td><td class="mono">odd (5,0)</td><td class="mono">4</td><td class="mono">16</td></tr>
+    <tr><td class="mono">16</td><td class="mono">(1,4)</td><td>—</td><td class="mono">8</td></tr>
+    <tr><td class="mono">8</td><td class="mono">(1,3)</td><td>—</td><td class="mono">4</td></tr>
+    <tr><td class="mono">4</td><td class="mono">(1,2)</td><td>—</td><td class="mono">2</td></tr>
+    <tr><td class="mono">2</td><td class="mono">(1,1)</td><td>—</td><td class="mono">1</td></tr>
+    <tr><td class="mono">1</td><td class="mono">odd (1,0)</td><td>—</td><td class="mono">⊥</td></tr>
+  </table>
+  <ul>
+    <li><strong>OE:</strong> reads the even nodes by address; e.g., 52=(13,2), 40=(5,3), 16=(1,4).</li>
+    <li><strong>DNA:</strong> reads the reduced odd record DNA(17)=(2,3,4).</li>
+    <li><strong>R:</strong> reads the full parent chain for this sample up to 1.</li>
+  </ul>
+  <div class="note success">Three readings of one path, not three paths. This example proves connectivity of 17 to the root; it does not prove connectivity of every number.</div>
+</section>
+
+<!-- ================= 8. VERDICT LOG ================= -->
+<section id="s8">
+  <h2>8. Committee Verdict Log</h2>
+  <p>This is a list of the mathematical status supported by the proofs in this version; it is not an announcement of a vote or a consensus that did not occur.</p>
+
+  <h3>Results proven within their stated scope</h3>
+  <ul>
+    <li>The grandchild generation law <span class="mono">h_{s,k}(n)</span>.</li>
+    <li>Coverage by six residue pairs for every odd parent not divisible by 3.</li>
+    <li>Uniqueness of the grandchild address <span class="mono">(s,k)</span> relative to its parent.</li>
+    <li>Equality of the valid formula set with the actual grandchild set.</li>
+    <li>Uniqueness of the representation <span class="mono">e = 2^t o</span> for every even integer.</li>
+    <li>Loss of height and within-segment position under the projection <span class="mono">π</span>.</li>
+    <li>Correctness of DNA record reversal, conditional on a valid terminating record.</li>
+    <li>Equivalence of a general strict natural rank with OG5, under the rank definition in Section 1.9.</li>
+  </ul>
+
+  <h3>Results not claimed as theorems in this version</h3>
+  <ul>
+    <li><span class="mono">OG5A</span>: impossibility of all bounded-information ranks — the previous proof has a gap and a replacement proof is needed.</li>
+    <li>Independent methodological gain — not proven.</li>
+    <li>Existence of a terminating DNA record for every number — open.</li>
+    <li>Connectivity of every node to root 1 — OG5 open.</li>
+    <li>Ruling out all other cycles and infinite paths — part of OG5.</li>
+  </ul>
+
+  <h3>The dividing line</h3>
+  <div class="note danger">Including every natural number in <span class="mono">T_full</span> is a definitional fact about the map's domain. That all these nodes lie in one component connected to root 1 is a strictly stronger claim, namely OG5.</div>
+</section>
+
+<!-- ================= 9. LOVE ================= -->
+<section id="s9">
+  <h2>9. With Love — From Al-Jabri, the Tree, and the Party</h2>
+  <div class="love"><strong>To OE:</strong> You revealed the even nodes that were compressed into the exponents. Every even number has a unique address; every address has an odd origin and a known height.</div>
+  <div class="love"><strong>To DNA:</strong> Memory of the path. If the record exists, you reconstruct the road precisely. You do not claim a memory that has not been proven.</div>
+  <div class="love"><strong>To R:</strong> The question of the root. We do not burden you with an unproven answer, nor confuse determining the next step with proving final arrival.</div>
+  <div class="love"><strong>To the committee:</strong> An honest question is love, and an honest correction is integrity. We prove what is proven, leave open what remains open, and smile until the committee finishes its review 😂🌳🇾🇪❤️</div>
+  <div class="boxed">OE defines, DNA remembers, R asks for connectivity</div>
+</section>
+
+<footer>
+  <div>JST-OE-DNA-R — A Triple Party: OE · DNA · R</div>
+  <div class="quote">Computation is one thing — interpretation is another — proof is a third 🇾🇪</div>
+</footer>
+
+</div>
+
+
+<!-- ================= APPENDIX — آخر الإصدارات — Latest Versions — START ================= -->
+<style>
+  .jst-appendix-wrap{margin:30px 0;border:2px solid #0b6b3a;border-radius:14px;overflow:hidden;font-family:inherit}
+  .jst-appendix-btn{width:100%;padding:16px 18px;border:0;cursor:pointer;background:#0b6b3a;color:#fff;font-size:18px;font-weight:800;display:flex;justify-content:space-between;align-items:center;text-align:start}
+  .jst-appendix-btn:hover{background:#084d29}
+  .jst-appendix-btn span.arrow{font-size:22px;transition:transform .25s}
+  .jst-appendix-btn[aria-expanded="true"] span.arrow{transform:rotate(180deg)}
+  .jst-appendix-content{display:none;padding:20px;background:#f7fff9}
+  .jst-appendix-content.open{display:block}
+  .jst-appendix-content h3{margin:22px 0 8px;color:#0b6b3a}
+  .jst-appendix-content h3:first-child{margin-top:0}
+  .jst-appendix-content ol{line-height:1.9;padding-inline-start:22px}
+  .jst-appendix-content a{word-break:break-all;color:#0b5394}
+  .jst-appendix-content .doi-box{background:#fff;border:1px solid #cfe8d8;border-radius:10px;padding:12px 14px;margin:8px 0 18px;line-height:1.8}
+  .jst-appendix-footer{text-align:center;line-height:1.9;margin-top:20px;font-style:italic}
+</style>
+
+<div class="jst-appendix-wrap" dir="rtl">
+  <button type="button" class="jst-appendix-btn" id="jstAppendixBtn" aria-expanded="false" aria-controls="jstAppendixContent" onclick="document.getElementById('jstAppendixContent').classList.toggle('open');var b=document.getElementById('jstAppendixBtn');var o=document.getElementById('jstAppendixContent').classList.contains('open');b.setAttribute('aria-expanded',o);document.getElementById('jstAppendixLabel').textContent=o?'إخفاء آخر الإصدارات — Hide Latest Versions':'إظهار آخر الإصدارات — Show Latest Versions';">
+    <span id="jstAppendixLabel">إظهار آخر الإصدارات — Show Latest Versions</span>
+    <span class="arrow">▼</span>
+  </button>
+
+  <div class="jst-appendix-content" id="jstAppendixContent">
+
+    <h2 style="text-align:center;margin-top:0">آخر الإصدارات — Latest Versions</h2>
+
+    <!-- 1. v9.9.0 -->
+    <h3>1. v9.9.0 — JST Tree code jst 81-102 — الأحدث</h3>
+    <ol>
+      <li><b>v9.9.0 - JST Tree code jst81-102 repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.9.0 - JST Tree code jst81-102 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0</a></li>
+      <li><b>v9.9.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25298518" target="_blank" rel="noopener">https://zenodo.org/records/25298518</a></li>
+      <li><b>v9.9.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25298518" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25298518</a></li>
+      <li><b>v9.9.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25298518" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25298518</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25298518<br><b>Version:</b> v9.9.0<br><b>Name:</b> JST Tree code jst 81-102</div>
+
+    <!-- 2. v9.8.0 -->
+    <h3>2. v9.8.0 — JST Tree code 71-80</h3>
+    <ol>
+      <li><b>v9.8.0 - Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.8.0 - JST Tree code 71-80 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0</a></li>
+      <li><b>v9.8.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25297599" target="_blank" rel="noopener">https://zenodo.org/records/25297599</a></li>
+      <li><b>v9.8.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25297599" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25297599</a></li>
+      <li><b>v9.8.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25297599" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25297599</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25297599<br><b>Version:</b> v9.8.0<br><b>Name:</b> JST Tree code 71-80</div>
+
+    <!-- 3. v9.7.0 -->
+    <h3>3. v9.7.0 — JST Tree code 61-70</h3>
+    <ol>
+      <li><b>v9.7.0 - Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.7.0 - JST Tree code 61-70 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0</a></li>
+      <li><b>v9.7.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25295795" target="_blank" rel="noopener">https://zenodo.org/records/25295795</a></li>
+      <li><b>v9.7.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25295795" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25295795</a></li>
+      <li><b>v9.7.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25295795" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25295795</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25295795<br><b>Version:</b> v9.7.0<br><b>Name:</b> JST Tree code 61-70</div>
+
+    <!-- 4. v9.6.0 -->
+    <h3>4. v9.6.0 — JST Tree code jst-51 to 60</h3>
+    <ol>
+      <li><b>v9.6.0 - JST repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.6.0 - JST Tree code jst-51 to 60 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0</a></li>
+      <li><b>v9.6.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25294986" target="_blank" rel="noopener">https://zenodo.org/records/25294986</a></li>
+      <li><b>v9.6.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25294986" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25294986</a></li>
+      <li><b>v9.6.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25294986" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25294986</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25294986<br><b>Version:</b> v9.6.0<br><b>Name:</b> JST Tree code jst-51 to 60</div>
+
+    <!-- 5. v4.4.4 -->
+    <h3>5. v4.4.4 — JST-DNA Memory</h3>
+    <ol>
+      <li><b>v4.4.4 - JST-DNA repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.4.4 - JST-DNA Memory release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4</a></li>
+      <li><b>v4.4.4 - DNA Zenodo link</b><br><a href="https://zenodo.org/records/25261372" target="_blank" rel="noopener">https://zenodo.org/records/25261372</a></li>
+      <li><b>v4.4.4 - DNA DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25261372" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25261372</a></li>
+      <li><b>v4.4.4 - DNA OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25261372" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25261372</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25261372<br><b>Version:</b> v4.4.4<br><b>Name:</b> JST-DNA Memory</div>
+
+    <!-- 6. v4.3.3 -->
+    <h3>6. v4.3.3 — What Theory</h3>
+    <ol>
+      <li><b>v4.3.3 - What Theory repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.3.3 - What Theory release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3</a></li>
+      <li><b>v4.3.3 - What Theory Zenodo link</b><br><a href="https://zenodo.org/records/25259668" target="_blank" rel="noopener">https://zenodo.org/records/25259668</a></li>
+      <li><b>v4.3.3 - What Theory DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25259668" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25259668</a></li>
+      <li><b>v4.3.3 - What Theory OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25259668" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25259668</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25259668<br><b>Version:</b> v4.3.3<br><b>Name:</b> What Theory</div>
+
+    <!-- 7. v4.2.2 -->
+    <h3>7. v4.2.2 — What Story</h3>
+    <ol>
+      <li><b>v4.2.2 - What Story repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.2.2 - What Story release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2</a></li>
+      <li><b>v4.2.2 - What Story Zenodo link</b><br><a href="https://zenodo.org/records/25258154" target="_blank" rel="noopener">https://zenodo.org/records/25258154</a></li>
+      <li><b>v4.2.2 - What Story DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25258154" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25258154</a></li>
+      <li><b>v4.2.2 - What Story OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25258154" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25258154</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25258154<br><b>Version:</b> v4.2.2<br><b>Name:</b> What Story</div>
+
+    <!-- 8. v4.1.1 -->
+    <h3>8. v4.1.1 — JST Tree Bridge</h3>
+    <ol>
+      <li><b>v4.1.1 - JST Tree Bridge Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge Zenodo link</b><br><a href="https://zenodo.org/records/25257034" target="_blank" rel="noopener">https://zenodo.org/records/25257034</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25257034" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25257034</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25257034" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25257034</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25257034<br><b>Version:</b> v4.1.1<br><b>Name:</b> JST Tree Bridge</div>
+
+    <!-- 9. v3.0.0 -->
+    <h3>9. v3.0.0 — JST Tree Sample Test</h3>
+    <ol>
+      <li><b>v3.0.0 - JST Sample test Repo link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test release link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test Zenodo link</b><br><a href="https://zenodo.org/records/25164907" target="_blank" rel="noopener">https://zenodo.org/records/25164907</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test DOI LINK</b><br><a href="https://doi.org/10.5281/zenodo.25164907" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25164907</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test OpenAIRE LINK</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25164907<br><b>Version:</b> v3.0.0<br><b>Name:</b> JST Tree Sample Test<br><b>Test Case:</b> Node 16</div>
+
+    <!-- 10. v2.0.0 -->
+    <h3>10. v2.0.0 — JST Tree Challenge</h3>
+    <ol>
+      <li><b>v2.0.0 - JST Tree Challenge Repo link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge release link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge Zenodo link</b><br><a href="https://zenodo.org/records/25156389" target="_blank" rel="noopener">https://zenodo.org/records/25156389</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge DOI LINK</b><br><a href="https://doi.org/10.5281/zenodo.25156389" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25156389</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge OpenAIRE LINK</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25156389<br><b>Version:</b> v2.0.0<br><b>Name:</b> JST Tree Challenge</div>
+
+    <div class="jst-appendix-footer">
+      JST-17 AB — Tree v9.9.0 — 16 December 2026<br>
+      From Sana'a to the World.<br>
+      Jabri and His Tree Are a World Alone.<br>
+      A + B = U
+    </div>
+
+  </div>
+</div>
+<!-- ================= APPENDIX — END ================= -->
+
+
+<!-- ===== زر JST — v3.1.2 مصحح — عناوين الغرف ===== -->
+<style>
+  .jst-toggle-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold,#a67c1a);background:#141210;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin:18px 0 10px}
+  .jst-toggle-btn:hover{background:#3a2f1a}
+  .jst-folders-footer{border:1px solid var(--line,#e8ddd0);border-radius:14px;background:var(--soft,#faf3e8);padding:14px;margin:10px 0 16px}
+  .jst-folders-footer .wrap{max-width:900px;margin:auto}
+  .jst-folders-footer .group-title{text-align:center;font-weight:800;margin:14px 0 8px;font-size:14px}
+  .jst-folders-footer .top-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .jst-folders-footer .nav-item{display:inline-block;padding:7px 13px;border-radius:999px;border:1px solid var(--gold,#a67c1a);background:#fff;color:var(--ink,#141210);text-decoration:none;font-weight:700;font-size:13px}
+  .jst-folders-footer .nav-item:hover{background:#141210;color:#fff}
+  .jst-back-btn{display:block;margin:12px auto 0;padding:7px 16px;border-radius:999px;border:1px solid var(--line,#e8ddd0);background:#fff;cursor:pointer;font-weight:700}
+  body.dark .jst-folders-footer{background:#1e1a14}
+  body.dark .jst-folders-footer .nav-item{background:#1e1a14;color:#f5ede0}
+  body.dark .jst-back-btn{background:#1e1a14;color:#f5ede0}
+</style>
+
+<div>
+  <button type="button" class="jst-toggle-btn" id="jstToggleBtn" aria-expanded="false" aria-controls="jst-folders-footer">
+    <span class="txt" data-ar="🌴 JST — ملفات شجرة الجبري" data-en="🌴 JST — Al-Jabri Tree Files">🌴 JST — ملفات شجرة الجبري</span>
+    <span id="jstArrow">▾</span>
+  </button>
+</div>
+
+<div id="jst-folders-footer" class="jst-folders-footer" aria-hidden="true" hidden>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/Page11.html" class="nav-item">🏠 <span class="txt" data-ar="واحة الجبري" data-en="Oasis">واحة الجبري</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="📄 النسخة الحالية — V9.9.0" data-en="📄 Current Version — V9.9.0">📄 النسخة الحالية — V9.9.0</span></div>
+    
+    <nav class="top-nav">
+      <!-- صححنا: الأولان تحدي لا نظرية — وأزلنا التكرار jst-tree990/jst-tree990 -->
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/tree99.8-ar.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="Tree derivation — Arabic">الاشتقاق — عربي</spa >الاشتقاق —A<span></a>
+
+      
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-ar.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="Tree derivation — Arabic">الاشتقاق — عربي</spa >الاشتقاق —A<span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-en.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="Tree derivation — E">الاشتقاق — E</spa >الاشتقاق —A<span></a>
+     
+      <a href="https://jabri-com.vercel.app/jst-tree/bridge-proof.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الجسر — عربي" data-en="bridge derivation — Arabic">الاشتقاق — عربي</spa >الاشتقاق —A<span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/bridge-proof-en.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="bridge derivation — E">الاشتقاق — عربي</spa >الاشتقاق —AEspan></a>
+
+
+
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-proof-v7.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="Tree derivation — Arabic">الاشتقاق — عربي</spa >الاشتقاق —A<span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-proof-v7e.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة-E" data-en="Tree derivation — E">الاشتقاق -E</spa >الاشتقاق —E</span></a>
+
+
+      <a href="https://jabri-com.vercel.app/jst-tree/bridge.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الجسر-S" data-en="Tree derivation — A">الاشتقاق -E</spa >الاشتقاق —E</span></a>
+
+
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-index.html" class="nav-item">📄 <span class="txt" data-ar="فهرس الشجرة-E" data-en="Tree index — E">فهرس الشجرة- E</spa >فهرس الشجرة —E</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-index-ar.html" class="nav-item">📄 <span class="txt" data-ar="فهرس الشجرة-A" data-en="Tree index — E">فهرس الشجرة- A</spa >فهرس الشجرة —A</span></a>
+
+      
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-challenge.html" class="nav-item">📄 <span class="txt" data-ar="التحدي — عربي" data-en="Challenge — Arabic">التحدي — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-challenge-en.html" class="nav-item">📄 <span class="txt" data-ar="التحدي — إنجليزي" data-en="Challenge — English">التحدي — إنجليزي</span></a>
+
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-theory/what-theory-ar.html" class="nav-item">📄 <span class="txt" data-ar="النظرية — عربي" data-en="Theory — Arabic">النظرية — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-theory/what-theory-en.html" class="nav-item">📄 <span class="txt" data-ar="النظرية — إنجليزي" data-en="Theory — English">النظرية — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-story/what-story-ar.html" class="nav-item">📖 <span class="txt" data-ar="القصة — عربي" data-en="Story — Arabic">القصة — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-story/what-story-en.html" class="nav-item">📖 <span class="txt" data-ar="القصة — إنجليزي" data-en="Story — English">القصة — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/jst-paper102-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 102 — عربي" data-en="Paper 102 — Arabic">ورقة 102 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/jst-paper102-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 102 — إنجليزي" data-en="Paper 102 — English">ورقة 102 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-phy-wa.html" class="nav-item">⚛️ <span class="txt" data-ar="الاشتقاق الفيزيائي" data-en="Physical Derivation">الاشتقاق الفيزيائي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/bridge/jst-bridge-wa.md" class="nav-item">🌉 <span class="txt" data-ar="الجسر" data-en="Bridge">الجسر</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="🗂️ أوراق قديمة" data-en="🗂️ Old Papers">🗂️ أوراق قديمة</span></div>
+    <nav class="top-nav">
+      
+    <a href="https://jabri-com.vercel.app/jst-tree/tree99.8-ar.html" class="nav-item">📄 <span class="txt" data-ar="Tree99.8" data-en="tree99.8— Arabic">Tree99.8</span></a>
+
+    <a href="https://jabri-com.vercel.app/jst-tree/jst-oe-dna-R.html" class="nav-item">📄 <span class="txt" data-ar="jst-oe-dna-R" data-en="jst-oe-dna-R">jst-oe-dna-R</span></a>
+
+  
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-challenge.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 980 — عربي" data-en="Paper 980 — Arabic">ورقة 980 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-challenge-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 980 — إنجليزي" data-en="Paper 980 — English">ورقة 980 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-sample.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 970 — عربي" data-en="Paper 970 — Arabic">ورقة 970 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-sample-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 970 — إنجليزي" data-en="Paper 970 — English">ورقة 970 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-bridge.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 960 — عربي" data-en="Paper 960 — Arabic">ورقة 960 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-bridge-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 960 — إنجليزي" data-en="Paper 960 — English">ورقة 960 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-story.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 950 — عربي" data-en="Paper 950 — Arabic">ورقة 950 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-story-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 950 — إنجليزي" data-en="Paper 950 — English">ورقة 950 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-theory.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 940 — عربي" data-en="Paper 940 — Arabic">ورقة 940 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-theory-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 940 — إنجليزي" data-en="Paper 940 — English">ورقة 940 — إنجليزي</span></a>
+
+      <!-- صححنا: هذان ليسا 940 — هما موسوعة JST-DNA v4.0.0 -->
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-dna-v4.html" class="nav-item">📄 <span class="txt" data-ar="موسوعة JST-DNA v4.0.0 — عربي" data-en="JST-DNA Encyclopedia v4.0.0 — Arabic">موسوعة JST-DNA v4.0.0 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-dna-en-v4.html" class="nav-item">📄 <span class="txt" data-ar="موسوعة JST-DNA v4.0.0 — إنجليزي" data-en="JST-DNA Encyclopedia v4.0.0 — English">موسوعة JST-DNA v4.0.0 — إنجليزي</span></a>
+
+      <!-- صححنا: هذان فهرس لا ورقة 940 -->
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-index-ar.html" class="nav-item">📄 <span class="txt" data-ar="الفهرس — عربي" data-en="Index — Arabic">الفهرس — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-index-en.html" class="nav-item">📄 <span class="txt" data-ar="الفهرس — إنجليزي" data-en="Index — English">الفهرس — إنجليزي</span></a>
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree930/jst-paper930-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 930 — عربي" data-en="Paper 930 — Arabic">ورقة 930 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree930/jst-paper930-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 930 — إنجليزي" data-en="Paper 930 — English">ورقة 930 — إنجليزي</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="🖼️ صور الشجرة" data-en="🖼️ Tree Images">🖼️ صور الشجرة</span></div>
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree1.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 1 — الجذر والطبقات" data-en="Image 1 — Root and Layers">صورة 1 — الجذر والطبقات</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree2.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 2 — التفرع" data-en="Image 2 — Branching">صورة 2 — التفرع</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree3.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 3 — DNA" data-en="Image 3 — DNA">صورة 3 — DNA</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree4.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 4 — الدورة EEO" data-en="Image 4 — EEO Cycle">صورة 4 — الدورة EEO</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree5.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 5 — الجسر" data-en="Image 5 — Bridge">صورة 5 — الجسر</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree6.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 6 — العينة 16" data-en="Image 6 — Sample 16">صورة 6 — العينة 16</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree7.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 7 — النموذج الفيزيائي" data-en="Image 7 — Physical Model">صورة 7 — النموذج الفيزيائي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree8.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 8 — الرحلة" data-en="Image 8 — Journey">صورة 8 — الرحلة</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/atlas.png" class="nav-item">🗺️ <span class="txt" data-ar="الأطلس" data-en="Atlas">الأطلس</span></a>
+    </nav>
+  </div>
+  <button type="button" class="jst-back-btn" id="jstBackBtn"><span class="txt" data-ar="↑ العودة للفوتر العام" data-en="↑ Back to General Footer">↑ العودة للفوتر العام</span></button>
+</div>
+
+<script>
+(function () {
+  function initJSTFooter() {
+    var btn = document.getElementById('jstToggleBtn');
+    var back = document.getElementById('jstBackBtn');
+    var box = document.getElementById('jst-folders-footer');
+    var arrow = document.getElementById('jstArrow');
+    if (!btn || !box || btn.dataset.initialized === 'true') return;
+    btn.dataset.initialized = 'true';
+    var lang = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') !== -1 ? 'en' : 'ar';
+    document.querySelectorAll('#jstToggleBtn .txt, #jst-folders-footer .txt, #jstBackBtn .txt').forEach(function(el){
+      var t = el.getAttribute('data-' + lang);
+      if(t) el.textContent = t;
+    });
+    function openJST(scroll) {
+      box.hidden = false; box.classList.add('open'); box.setAttribute('aria-hidden','false');
+      btn.setAttribute('aria-expanded','true'); if(arrow) arrow.textContent='▴';
+      if(scroll) box.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    function closeJST(scroll) {
+      box.classList.remove('open'); box.setAttribute('aria-hidden','true'); box.hidden = true;
+      btn.setAttribute('aria-expanded','false'); if(arrow) arrow.textContent='▾';
+      if(scroll) btn.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    btn.addEventListener('click', function(){ if(box.hidden) openJST(true); else closeJST(true); });
+    if(back) back.addEventListener('click', function(){ closeJST(true); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !box.hidden) closeJST(false); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initJSTFooter);
+  else initJSTFooter();
+  window.initJSTFooter = initJSTFooter;
+})();
+</script>
+
+
+<!-- زر ليل / نهار — النسخة المصححة — امسح القديم والصق هذا -->
+<style>
+  #themeBtn{
+    position:fixed; bottom:18px; left:18px; z-index:9999;
+    width:52px; height:52px; border-radius:50%;
+    border:1px solid #999; background:#fff; color:#222;
+    font-size:22px; cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);
+  }
+  /* الوضع الليلي — يغطي كل عناصر هذا الملف */
+  body.dark{ background:#121212 !important; color:#e8e8e8 !important; }
+  body.dark h1, body.dark h2, body.dark h3, body.dark h4{ color:#8ab4ff !important; }
+  body.dark a{ color:#8ab4ff !important; }
+  body.dark header p, body.dark .small, body.dark footer{ color:#bbb !important; }
+  body.dark nav.main,
+  body.dark .card,
+  body.dark .status,
+  body.dark pre,
+  body.dark blockquote,
+  body.dark .corr{ background:#1e1e1e !important; border-color:#333 !important; color:#e8e8e8 !important; }
+  body.dark .card.oasis{ background:#2a2410 !important; border-color:#8a6d00 !important; }
+  body.dark .card.new{ border-color:#2a7a3a !important; }
+  body.dark .part{ background:#1a3a5c !important; color:#fff !important; }
+  body.dark table, body.dark th, body.dark td{ color:#e8e8e8 !important; border-color:#444 !important; }
+  body.dark th{ background:#2a2a2a !important; color:#fff !important; }
+  body.dark tr:nth-child(even) td{ background:#1a1a1a !important; }
+  body.dark pre{ background:#1a1a1a !important; }
+  body.dark blockquote{ background:#1a2a1e !important; }
+  body.dark .corr{ background:#2a2410 !important; }
+  body.dark .badge{ background:#2a7a3a !important; }
+  body.dark .badge.open{ background:#8a1f1f !important; }
+  body.dark #themeBtn{ background:#222 !important; color:#fff !important; border-color:#555 !important; }
+</style>
+
+<button id="themeBtn" title="ليل / نهار">🌙</button>
+
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  var saved = null;
+  try{ saved = localStorage.getItem('jst-theme'); }catch(e){}
+  if(saved === 'dark'){
+    document.body.classList.add('dark');
+    btn.textContent = '☀️';
+  }
+  btn.onclick = function(){
+    var isDark = document.body.classList.toggle('dark');
+    btn.textContent = isDark ? '☀️' : '🌙';
+    try{ localStorage.setItem('jst-theme', isDark ? 'dark' : 'light'); }catch(e){}
+  };
+})();
+</script>
+
+
+
+<div id="header-placeholder"></div>
+<div id="footer-placeholder"></div>
+
+<script src="/js/init-page-root.js" defer></script>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

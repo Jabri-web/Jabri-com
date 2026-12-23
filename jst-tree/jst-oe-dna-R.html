@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST-OE-DNA-R — حفلة ثلاثية: OE · DNA · R</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--panel-2:#1e222b;--border:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#c9a227;--accent-2:#4a9eff;--ok:#3ddc84;--warn:#ffb347;--bad:#ff5c5c;--mono:Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,sans-serif;line-height:1.9;padding:24px}
+.wrap{max-width:960px;margin:0 auto}
+header{border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:24px}
+.kicker{color:var(--accent);font-size:13px;letter-spacing:1px}
+h1{font-size:26px;margin:6px 0}
+.sub{color:var(--muted);font-size:14px}
+.sub.warn{color:var(--warn);font-size:13px;margin-top:6px}
+.toc{background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:14px 20px;margin-bottom:18px}
+.toc h2{border:none;margin:0 0 8px;font-size:16px;color:var(--accent)}
+.toc ol{margin:0;padding-inline-start:20px}
+.toc li{margin:4px 0}
+.toc a{color:var(--accent-2);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+section{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+h2{font-size:18px;color:var(--accent);border-bottom:1px dashed var(--border);padding-bottom:8px}
+h3{font-size:15px;color:var(--accent-2)}
+.formula{font-family:var(--mono);background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:10px 0;direction:ltr;text-align:left;overflow-x:auto;color:#d7e3ff;font-size:14px}
+.boxed{font-family:var(--mono);background:#12261b;border:1px solid #1f4d33;border-radius:8px;padding:12px 16px;margin:12px 0;direction:ltr;text-align:center;color:#b6ffd0}
+.note{border-inline-start:3px solid var(--accent);background:var(--panel-2);padding:10px 14px;border-radius:6px;color:var(--muted);font-size:14px;margin:12px 0}
+.success{border-inline-start-color:var(--ok)}
+.danger{border-inline-start-color:var(--bad)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:center}
+th{background:var(--panel-2);color:var(--accent)}
+td.mono{font-family:var(--mono);direction:ltr}
+.status{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px}
+.proven{background:#123322;color:var(--ok)}
+.unproven{background:#33270f;color:var(--warn)}
+.fail{background:#331616;color:var(--bad)}
+.todo{background:#1e2a3a;color:var(--accent-2)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;border-top:1px solid var(--border);padding-top:14px}
+.quote{font-style:italic;color:var(--muted);text-align:center;margin-top:18px}
+.love{border-inline-start:3px solid var(--accent-2);padding:8px 14px;margin:10px 0;background:var(--panel-2);border-radius:6px}
+
+
+
+.lang-btn{position:fixed;top:16px;inset-inline-end:16px;z-index:100;background:var(--panel-2);color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;font-family:inherit;transition:all .2s}
+.lang-btn:hover{background:var(--accent);color:var(--bg)}
+
+
+
+
+.jst-title{
+  text-align:center;
+  color:#1e293b !important;
+  background:#fffdf5 !important;
+  border:1px solid #e8dcc0 !important;
+  border-radius:18px;
+  padding:30px 22px 24px;
+  margin-bottom:18px;
+  box-shadow:0 6px 22px rgba(0,0,0,0.06);
+}
+.jst-title .kicker{
+  color:#a67c00 !important;
+  font-size:13px;
+  letter-spacing:1px;
+  font-weight:bold;
+}
+.jst-title h1{
+  color:#111827 !important;
+  font-size:29px;
+  line-height:1.5;
+  margin:12px 0 8px;
+}
+.jst-title .subtitle{
+  color:#334155 !important;
+  font-size:17px;
+  font-weight:bold;
+}
+.jst-title .framework-name{
+  font-family:Consolas,monospace;
+  direction:ltr;
+  color:#2563eb !important;
+  font-size:14px;
+  margin:14px 0;
+}
+.jst-title .scope{
+  color:#475569 !important;
+  font-size:14px;
+  line-height:1.9;
+  max-width:640px;
+  margin:0 auto;
+}
+.jst-title .author{
+  margin-top:16px;
+  padding-top:12px;
+  border-top:1px dashed #e8dcc0;
+  color:#111827 !important;
+  font-size:16px;
+  font-weight:bold;
+  line-height:1.7;
+}
+.jst-title .author span{
+  color:#475569 !important;
+  font-size:14px;
+  font-weight:normal;
+}
+</style>
+
+</head>
+<body>
+  
+  
+  <!-- ================================ -->
+<!-- العنوان — html فقط — بدون شعار الحساب -->
+<!-- عربي ثم إنجليزي — منفصل -->
+<!-- ================================ -->
+
+<!-- ===== 1. العنوان العربي ===== -->
+<header class="jst-title jst-ar" dir="rtl">
+  <div class="kicker">مشروع شجرة الجَبري — سلسلة JST 🌳</div>
+  <h1>الإطار الرياضي لشجرة الجبري</h1>
+  <div class="subtitle">البنية والتحليل والبرهان وإعادة الإنتاج</div>
+  <div class="framework-name">Jabri_Tree_Mathematical_Framework</div>
+  <div class="scope">
+    هذا الإطار يصف بنية الشجرة ويثبت ما ثبت، ويترك مفتوحاً ما لم يثبت.
+    لا يدّعي حل حدسية كولاتز ولا اكتمال النظرية.
+  </div>
+  <div class="author">
+    عبدالله الجبري<br>
+    <span>23 ديسمبر 2026</span>
+  </div>
+</header>
+
+<!-- ===== 2. العنوان الإنجليزي ===== -->
+<header class="jst-title jst-en" dir="ltr">
+  <div class="kicker">Jabri Tree Project — JST Series 🌳</div>
+  <h1>The Mathematical Framework of the Jabri Tree</h1>
+  <div class="subtitle">Structure, Analysis, Proof, and Reproducibility</div>
+  <div class="framework-name">Jabri_Tree_Mathematical_Framework</div>
+  <div class="scope">
+    This framework describes the structure of the tree, proves what is proven, and leaves open what is not proven.
+    It claims neither a solution to the Collatz conjecture nor a complete theory.
+  </div>
+  <div class="author">
+    Abdulla Al-Jabri<br>
+    <span>23 December 2026</span>
+  </div>
+</header>
+
+  
+  
+<div class="wrap">
+
+<header>
+  <div class="kicker">مشروع شجرة الجَبري — سلسلة JST</div>
+  <h1>JST-OE-DNA-R — حفلة ثلاثية: OE · DNA · R</h1>
+  <div class="sub">حيث يلتقي العنوان، والذاكرة، والجذر — في وثيقة واحدة</div>
+  <div class="sub warn">Full — لا Complete — لا Universal. إدراج كل الأعداد الطبيعية عقداً لا يثبت اتصال كل عقدة بالجذر. سؤال الاتصال هو OG5 وما زال مفتوحاً.</div>
+  <div class="sub">الحساب شيء — والتفسير شيء آخر — والبرهان شيء ثالث</div>
+</header>
+
+<button class="lang-btn" onclick="location.href='jst-oe-dna-R-en.html'">English 🌐</button>
+
+<nav class="toc">
+  <h2>الفهرس</h2>
+  <ol>
+    <li><a href="#s0">سجل النسخة</a></li>
+    <li><a href="#s1">القانون العام لـ odd ومحتوياته</a></li>
+    <li><a href="#s2">محتوى even وقصته</a></li>
+    <li><a href="#s3">DNA — ذاكرة الصعود</a></li>
+    <li><a href="#s4">R — الجذر وعلاقة الأبوة</a></li>
+    <li><a href="#s5">هروبهما السابق لمقابلة R</a></li>
+    <li><a href="#s6">الحفلة — ثلاثتهم معاً</a></li>
+    <li><a href="#s7">الحفلة في مثال واحد — 17 إلى 1</a></li>
+    <li><a href="#s8">سجل أحكام اللجنة</a></li>
+    <li><a href="#s9">حباً — من الجبري ومن الشجرة</a></li>
+  </ol>
+</nav>
+
+<section id="s0">
+  <h2>سجل النسخة</h2>
+  <p>هذه نسخة مراجعة رياضياً. أُبقيت النتائج التي تسندها الاشتقاقات، وصُححت تعريفات الأبوة والاتجاه، وفُصلت النتائج المبرهنة عن الادعاءات التي تحتاج برهاناً إضافياً.</p>
+  <ol>
+    <li>استُبدل تعريف R الهجين بتابع الأبوة الكامل <span class="mono">T</span>، مع اصطلاح قطع الدورة عند 1 في الرسم الجذري المقصود.</li>
+    <li>صُحح جدول العقد من 1 إلى 20: حُذفت الحافة <span class="mono">4→1</span> عند اعتماد اصطلاح التوقف عند 1.</li>
+    <li>فُصل سجل DNA المختزل عن خطوات الزوجيات التي يضغطها.</li>
+    <li>لم تعد استحالة الرتب محدودة المعلومات OG5A معلنة كمبرهنة؛ البرهان السابق لا يغطي جميع الحالات، وخصوصاً عندما يكون الجزء الفردي من معامل الت合同 قابلاً للقسمة على 3.</li>
+    <li>أُضيف برهان مباشر وواضح لتغطية OG4-1 باستخدام أن 2 مولّد لوحدات <span class="mono">(Z/9Z)^×</span>.</li>
+  </ol>
+</section>
+
+<!-- ================= 1. ODD ================= -->
+<section id="s1">
+  <h2>1. القانون العام لـ odd ومحتوياته</h2>
+
+  <h3>1.1 التعريفات</h3>
+  <p>نعرّف التحويل الفردي المختزل على الأعداد الفردية الموجبة:</p>
+  <div class="formula">p(x) = (3x+1) / 2^{a(x)},   a(x) = v_2(3x+1)</div>
+  <p>الأم <span class="mono">n</span> فردية موجبة. والابن الفردي <span class="mono">m</span> ذو الأس <span class="mono">j≥1</span> يحقق:</p>
+  <div class="formula">p(m) = n  ⇔  3m+1 = 2^j n,   m = (2^j n − 1)/3</div>
+  <div class="note danger">إذا كان 3 | n، فلا يوجد ابن فردي؛ لأن 2^j n − 1 ≡ −1 (mod 3). لذلك نفترض في هذا القسم أن n فردي و 3 ∤ n.</div>
+  <p>الحفيد الفردي <span class="mono">h</span> ذو الأس الثاني <span class="mono">k≥1</span> يحقق:</p>
+  <div class="formula">p(h) = m,   3h+1 = 2^k m</div>
+  <p>بالتعويض:</p>
+  <div class="formula">h = (2^k(2^j n−1) − 3)/9 = (2^{j+k} n − 2^k − 3)/9</div>
+  <p>بوضع <span class="mono">s = j+k</span>، نحصل على القانون المباشر:</p>
+  <div class="boxed">h_{s,k}(n) = (2^s n − 2^k − 3) / 9,   s &gt; k ≥ 1</div>
+  <p>وشرط الصحة الصحيح هو:</p>
+  <div class="boxed">2^s n − 2^k ≡ 3 (mod 9)</div>
+
+  <h3>1.2 التغطية — OG4-1</h3>
+  <p><strong>النتيجة:</strong> لكل أم فردية <span class="mono">n</span> لا تقبل القسمة على 3، ولكل باقٍ <span class="mono">k (mod 6)</span>، يوجد باقٍ وحيد <span class="mono">s (mod 6)</span> يحقق شرط الصلاحية. لذلك توجد بالضبط ستة أزواج بواقٍ صالحة <span class="mono">(s mod 6, k mod 6)</span>.</p>
+  <p><strong>البرهان المختصر:</strong></p>
+  <p>نكتب <span class="mono">s = k+t</span>. يصبح الشرط:</p>
+  <div class="formula">2^k (2^t n − 1) ≡ 3 (mod 9)</div>
+  <p>وبما أن 2 قابل للعكس بترديد 9:</p>
+  <div class="formula">2^t n ≡ 1 + 3·2^{−k} (mod 9)</div>
+  <p>الطرف الأيمن يساوي 4 أو 7 بترديد 9، فهو وحدة modulo 9. كما أن <span class="mono">n</span> وحدة modulo 9، لأن <span class="mono">3 ∤ n</span>.</p>
+  <p>والعدد 2 مولّد لمجموعة الوحدات modulo 9، إذ إن رتبته 6 وتعداد قواه هو:</p>
+  <div class="formula">1, 2, 4, 8, 7, 5</div>
+  <p>إذن قوى <span class="mono">2^t n</span> تجتاز الوحدات الست كلها مرة واحدة عندما يجري <span class="mono">t</span> على البواقي modulo 6. لذلك يوجد <span class="mono">t mod 6</span> وحيد يحقق التطابق، ومن ثم يوجد <span class="mono">s = k+t mod 6</span> وحيد لكل <span class="mono">k mod 6</span>. وبما أن <span class="mono">k</span> له ستة بواقٍ، فعدد أزواج البواقي الصالحة ستة بالضبط.</p>
+
+  <h3>1.3 جدول البواقي</h3>
+  <table>
+    <tr><th>n mod 9</th><th>أزواج (s mod 6, k mod 6)، مرتبة بحسب k</th></tr>
+    <tr><td class="mono">1</td><td class="mono">(2,0), (5,1), (4,2), (1,3), (0,4), (3,5)</td></tr>
+    <tr><td class="mono">2</td><td class="mono">(1,0), (4,1), (3,2), (0,3), (5,4), (2,5)</td></tr>
+    <tr><td class="mono">4</td><td class="mono">(0,0), (3,1), (2,2), (5,3), (4,4), (1,5)</td></tr>
+    <tr><td class="mono">5</td><td class="mono">(3,0), (0,1), (5,2), (2,3), (1,4), (4,5)</td></tr>
+    <tr><td class="mono">7</td><td class="mono">(4,0), (1,1), (0,2), (3,3), (2,4), (5,5)</td></tr>
+    <tr><td class="mono">8</td><td class="mono">(5,0), (2,1), (1,2), (4,3), (3,4), (0,5)</td></tr>
+  </table>
+  <div class="note">هذه أزواج بواقٍ وليست الأسس الفعلية. الأس الفعلي يحقق s&gt;k≥1. لكل زوج بواقٍ صالح يمكن اختيار ممثل فعلي: نختار k موجباً في فئته (ونأخذ k=6 إذا كان باقيه صفراً)، ثم نرفع s بإضافة مضاعفات 6 حتى يصبح s&gt;k. وتبقى الصلاحية محفوظة.</div>
+
+  <h3>1.4 الفرادة — OG4-2</h3>
+  <p>إذا <span class="mono">h_{s,k}(n) = h_{s',k'}(n)</span>، فإن:</p>
+  <div class="formula">n(2^s − 2^{s'}) = 2^k − 2^{k'}</div>
+  <p>إذا كان <span class="mono">s = s'</span>، لزم <span class="mono">k = k'</span>. وإذا افترضنا <span class="mono">s &gt; s'</span>، فإن تقييم الطرف الأيسر ثنائياً هو <span class="mono">s'</span>، لأن <span class="mono">n</span> فردي و <span class="mono">2^{s−s'} − 1</span> فردي.</p>
+  <p>أما الطرف الأيمن، فإذا لم يكن صفراً، فتقييمه الثنائي هو <span class="mono">min(k,k')</span>. وبما أن <span class="mono">s' &gt; k'</span> و <span class="mono">k ≥ 1</span>، فإن:</p>
+  <div class="formula">min(k,k') ≤ k' &lt; s'</div>
+  <p>وهذا يناقض تقييم الطرف الأيسر. والحالة <span class="mono">s' &lt; s</span> مستحيلة، وبالتناظر لا يمكن <span class="mono">s' &gt; s</span>.</p>
+  <div class="boxed">h_{s,k}(n) = h_{s',k'}(n)  ⇒  (s,k) = (s',k')</div>
+  <p>كل حفيد له عنوان وحيد <span class="mono">(s,k)</span> بالنسبة إلى أمه.</p>
+
+  <h3>1.5 مساواة المجموعتين — OG4-3</h3>
+  <ul>
+    <li><strong>حفيد فعلي ⇒ صيغة:</strong> ينتج مباشرة من التعويض في علاقتي الأبوة.</li>
+    <li><strong>صيغة صالحة ⇒ حفيد فعلي:</strong> إذا كان <span class="mono">s &gt; k ≥ 1</span>، نضع <span class="mono">j = s−k</span>. من شرط الصلاحية: <span class="mono">2^k(2^j n − 1) ≡ 3 (mod 9)</span>. وبالاختزال modulo 3، يكون <span class="mono">2^j n − 1</span> قابلاً للقسمة على 3، ومن ثم <span class="mono">m = (2^j n − 1)/3</span> عدد صحيح موجب وفردي. وبعد التعويض في التطابق الأصلي، ينتج <span class="mono">2^k m ≡ 1 (mod 3)</span>، ولذلك <span class="mono">h = (2^k m − 1)/3</span> عدد صحيح موجب وفردي. وعندئذ <span class="mono">p(m) = n</span> و <span class="mono">p(h) = m</span>.</li>
+  </ul>
+  <div class="boxed">Formula set = Actual grandchild set</div>
+
+  <h3>1.6 العنوان الفريد</h3>
+  <div class="formula">k = a(h),   s − k = a(p(h))</div>
+  <p>العنوان <span class="mono">(s,k)</span> يسجل خطوتي الصعود الفردي من الحفيد إلى الأم.</p>
+
+  <h3>1.7 OG4-4 — المكسب البنيوي</h3>
+  <table>
+    <tr><th>المستوى</th><th>ما يعطيه القانون</th><th>الحكم</th></tr>
+    <tr><td>حسابي</td><td>حساب الأحفاد بصيغة مباشرة</td><td><span class="status proven">مبرهن</span></td></tr>
+    <tr><td>وصفي</td><td>تصنيف البواقي، وإيقاع الأبناء، وفرادة العنوان</td><td><span class="status proven">مبرهن ضمن النتائج أعلاه</span></td></tr>
+    <tr><td>منهجي مستقل</td><td>رتبة تنخفض حتماً أو اختصار يثبت نتيجة خارج إعادة وصف التوليد</td><td><span class="status unproven">غير مثبت</span></td></tr>
+  </table>
+  <p>من أمثلة الإيقاع: إذا كان <span class="mono">m_j = (2^j n − 1)/3</span>، وكان كل من <span class="mono">m_j</span> و <span class="mono">m_{j+2}</span> صالحاً، فإن <span class="mono">m_{j+2} = 4m_j + 1</span>.</p>
+  <p>كما أن صلاحية الابن تتطلب <span class="mono">2^j n ≡ 1 (mod 3)</span>، ولذلك تحدد زوجية <span class="mono">j</span> أي الأسين المتتاليين صالح.</p>
+  <p>هذه نتائج وصفية دقيقة، لكنها لا تعطي حتى الآن رتبة متناقصة على كل انتقال.</p>
+
+  <h3>1.8 OG5A — الرتب محدودة المعلومات</h3>
+  <div class="note danger"><strong>الحالة المصححة: غير محسوم بهذا الملف.</strong><br>كان هناك ادعاء بأن كل رتبة تعتمد على باقي ثابت <span class="mono">n mod m</span> وعدد ثابت <span class="mono">L</span> من أسس الصعود مستحيلة. لكن البرهان السابق لا يغطي جميع الحالات: خطوة اختيار <span class="mono">i</span> بحيث <span class="mono">3^i ≡ 2^i (mod q)</span> تفترض أن 3 قابل للعكس modulo <span class="mono">q</span>، وهذا لا يصح إذا كان <span class="mono">3 | q</span>.<br>هذا الخلل لا يثبت خطأ الادعاء، لكنه يمنع إعلان النتيجة مبرهنة. يلزم برهان بديل يغطي الحالات المستثناة، أو تضييق صياغة النتيجة إلى النطاق الذي يثبت فعلاً.</div>
+
+  <h3>1.9 OG5B — المعلومة المتنامية</h3>
+  <p>إذا كانت <span class="mono">V</span> رتبة تأخذ قيماً في الأعداد الطبيعية وتحقق <span class="mono">V(p(n)) &lt; V(n)</span> لكل <span class="mono">n &gt; 1</span> فردي، فلا يمكن استمرار المسار الفردي إلى ما لا نهاية؛ لأن سلسلة من الأعداد الطبيعية لا يمكن أن تنخفض بلا نهاية. والوقوف في المجال الفردي لا يكون إلا عند 1، لأن <span class="mono">p(n)</span> معرف لكل فردي موجب، و <span class="mono">p(1) = 1</span>.</p>
+  <p>إذن وجود رتبة عامة من هذا النوع يستلزم وصول كل فردي إلى 1. وبالعكس، إذا ثبت وصول كل فردي إلى 1، أمكن تعريف <span class="mono">V(n)</span> بأنه عدد خطوات <span class="mono">p</span> اللازمة للوصول إلى 1، وعندها تنخفض الرتبة بواحد في كل خطوة.</p>
+  <div class="boxed">وجود رتبة طبيعية صارمة عامة  ⇔  وصول كل فردي إلى 1 (OG5)</div>
+  <div class="note">هذا تكافؤ، لا اختصار للبرهان؛ لأن الاتجاه العكسي يعرّف الرتبة باستخدام زمن الوصول الذي يفترض OG5.</div>
+
+  <h3>1.10 خلاصة قسم odd</h3>
+  <table>
+    <tr><th>البند</th><th>الحالة</th></tr>
+    <tr><td class="mono">OG4-1 الصيغة والتغطية</td><td><span class="status proven">مبرهنة</span></td></tr>
+    <tr><td class="mono">OG4-2 فرادة العنوان</td><td><span class="status proven">مبرهنة</span></td></tr>
+    <tr><td class="mono">OG4-3 مساواة المجموعتين</td><td><span class="status proven">مبرهنة</span></td></tr>
+    <tr><td class="mono">OG4-4 المكسب الوصفي</td><td><span class="status proven">مبرهن</span></td></tr>
+    <tr><td class="mono">OG4-4 المكسب المنهجي المستقل</td><td><span class="status unproven">غير مثبت</span></td></tr>
+    <tr><td class="mono">OG5A استحالة الرتب محدودة المعلومات</td><td><span class="status unproven">غير محسومة</span></td></tr>
+    <tr><td class="mono">OG5B تكافؤ الرتبة مع OG5</td><td><span class="status proven">مبرهن ضمن التعريف</span></td></tr>
+    <tr><td class="mono">OG5 وصول كل فردي إلى 1</td><td><span class="status unproven">مفتوح</span></td></tr>
+  </table>
+</section>
+
+<!-- ================= 2. EVEN ================= -->
+<section id="s2">
+  <h2>2. محتوى even وقصته</h2>
+
+  <h3>2.1 فك الضغط</h3>
+  <p>في خطوة كولاتز الفردية:</p>
+  <div class="formula">3m+1 = 2^j n</div>
+  <p>التمثيل الفردي المختزل يقفز مباشرة من <span class="mono">m</span> إلى <span class="mono">n</span>، لكنه يضغط المقطع الزوجي:</p>
+  <div class="formula">3m+1 = 2^j n  →  2^{j−1} n  →  ...  →  2n  →  n</div>
+  <p>عدد القسَمات على 2 في هذا المقطع هو <span class="mono">j</span>. والعقد الزوجية الواقعة بين الطرفين هي:</p>
+  <div class="formula">2^j n, 2^{j−1} n, ..., 2n</div>
+
+  <h3>2.2 عنوان كل عقدة زوجية</h3>
+  <p>كل عدد زوجي موجب <span class="mono">e</span> يكتب بصورة وحيدة:</p>
+  <div class="formula">e = 2^t · o,   o فردي,   t ≥ 1</div>
+  <p>وعنوانه:</p>
+  <div class="boxed">(o, t)</div>
+  <p>حيث <span class="mono">o</span> جزؤه الفردي و <span class="mono">t = v_2(e)</span> ارتفاعه الزوجي. والإسقاط إلى الجزء الفردي هو:</p>
+  <div class="formula">π(e) = o</div>
+  <p>هذا العنوان فريد بسبب فرادة التحليل إلى قوة للعدد 2 وجزء فردي.</p>
+  <div class="note">التمييز المهم: <span class="mono">t</span> هو تقييم العدد الزوجي نفسه، وليس بالضرورة عدد الأجيال من جذر عالمي. أما عدد خطوات القسمة المتبقية للوصول إلى الجزء الفردي فهو <span class="mono">t</span>.</div>
+
+  <h3>2.3 المثال المنثور — من 17 إلى 5</h3>
+  <div class="formula">17 → 52 → 26 → 13 → 40 → 20 → 10 → 5</div>
+  <table>
+    <tr><th>العقدة</th><th>العنوان (o,t)</th><th>مصدرها في المسار</th></tr>
+    <tr><td class="mono">17</td><td>فردية</td><td>نقطة البداية</td></tr>
+    <tr><td class="mono">52</td><td class="mono">(13,2)</td><td class="mono">3·17+1</td></tr>
+    <tr><td class="mono">26</td><td class="mono">(13,1)</td><td class="mono">52/2</td></tr>
+    <tr><td class="mono">13</td><td>فردية</td><td class="mono">26/2</td></tr>
+    <tr><td class="mono">40</td><td class="mono">(5,3)</td><td class="mono">3·13+1</td></tr>
+    <tr><td class="mono">20</td><td class="mono">(5,2)</td><td class="mono">40/2</td></tr>
+    <tr><td class="mono">10</td><td class="mono">(5,1)</td><td class="mono">20/2</td></tr>
+    <tr><td class="mono">5</td><td>فردية</td><td class="mono">10/2</td></tr>
+  </table>
+  <p>في هذا المثال، الأسّان الفرديان هما 2 و3، ومجموعهما <span class="mono">s = 5</span>. وهذا يساوي عدد العقد الزوجية التي يمر بها المسار من 17 إلى 5، وهي: 52, 26, 40, 20, 10.</p>
+
+  <h3>2.4 جدول عينة العقد من 1 إلى 20</h3>
+  <div class="note">نستخدم هنا اصطلاح <strong>التوقف عند أول وصول إلى 1</strong>: نعامل 1 بوصفه الجذر ونحذف الحافة الخارجة منه <span class="mono">1→4</span> عند بناء الرسم الجذري. هذا اصطلاح للرسم، لا تغيير في تعريف تحويل كولاتز الأصلي.</div>
+  <p>الأب في الجدول هو صورة العقدة في التحويل الكامل <span class="mono">T</span>، مع جعل أب الجذر 1 غير معرّف في الرسم المقطوع. والأبناء هم السوابق ضمن هذا الاصطلاح.</p>
+  <table>
+    <tr><th>العقدة</th><th>الصنف</th><th>العنوان (o,t)</th><th>الأب في الرسم المقطوع</th><th>الأبناء ضمن العينة/القانون</th><th>زمن الوصول المعروض</th></tr>
+    <tr><td class="mono">1</td><td>فردية</td><td class="mono">(1,0)</td><td>—</td><td class="mono">2</td><td class="mono">0</td></tr>
+    <tr><td class="mono">2</td><td>زوجية</td><td class="mono">(1,1)</td><td class="mono">1</td><td class="mono">4</td><td class="mono">1</td></tr>
+    <tr><td class="mono">3</td><td>فردية</td><td class="mono">(3,0)</td><td class="mono">10</td><td class="mono">6</td><td class="mono">7</td></tr>
+    <tr><td class="mono">4</td><td>زوجية</td><td class="mono">(1,2)</td><td class="mono">2</td><td class="mono">8</td><td class="mono">2</td></tr>
+    <tr><td class="mono">5</td><td>فردية</td><td class="mono">(5,0)</td><td class="mono">16</td><td class="mono">10</td><td class="mono">5</td></tr>
+    <tr><td class="mono">6</td><td>زوجية</td><td class="mono">(3,1)</td><td class="mono">3</td><td class="mono">12</td><td class="mono">8</td></tr>
+    <tr><td class="mono">7</td><td>فردية</td><td class="mono">(7,0)</td><td class="mono">22</td><td class="mono">14</td><td class="mono">16</td></tr>
+    <tr><td class="mono">8</td><td>زوجية</td><td class="mono">(1,3)</td><td class="mono">4</td><td class="mono">16</td><td class="mono">3</td></tr>
+    <tr><td class="mono">9</td><td>فردية</td><td class="mono">(9,0)</td><td class="mono">28</td><td class="mono">18</td><td class="mono">19</td></tr>
+    <tr><td class="mono">10</td><td>زوجية</td><td class="mono">(5,1)</td><td class="mono">5</td><td class="mono">20, 3</td><td class="mono">6</td></tr>
+    <tr><td class="mono">11</td><td>فردية</td><td class="mono">(11,0)</td><td class="mono">34</td><td class="mono">22</td><td class="mono">14</td></tr>
+    <tr><td class="mono">12</td><td>زوجية</td><td class="mono">(3,2)</td><td class="mono">6</td><td class="mono">24</td><td class="mono">9</td></tr>
+    <tr><td class="mono">13</td><td>فردية</td><td class="mono">(13,0)</td><td class="mono">40</td><td class="mono">26</td><td class="mono">9</td></tr>
+    <tr><td class="mono">14</td><td>زوجية</td><td class="mono">(7,1)</td><td class="mono">7</td><td class="mono">28</td><td class="mono">17</td></tr>
+    <tr><td class="mono">15</td><td>فردية</td><td class="mono">(15,0)</td><td class="mono">46</td><td class="mono">30</td><td class="mono">17</td></tr>
+    <tr><td class="mono">16</td><td>زوجية</td><td class="mono">(1,4)</td><td class="mono">8</td><td class="mono">32, 5</td><td class="mono">4</td></tr>
+    <tr><td class="mono">17</td><td>فردية</td><td class="mono">(17,0)</td><td class="mono">52</td><td class="mono">34</td><td class="mono">12</td></tr>
+    <tr><td class="mono">18</td><td>زوجية</td><td class="mono">(9,1)</td><td class="mono">9</td><td class="mono">36</td><td class="mono">20</td></tr>
+    <tr><td class="mono">19</td><td>فردية</td><td class="mono">(19,0)</td><td class="mono">58</td><td class="mono">38</td><td class="mono">20</td></tr>
+    <tr><td class="mono">20</td><td>زوجية</td><td class="mono">(5,2)</td><td class="mono">10</td><td class="mono">40</td><td class="mono">7</td></tr>
+  </table>
+  <div class="note danger">العمود الأخير هو زمن وصول محسوب لهذه العينة، وليس برهاناً عاماً. كما أن صف 4 لا يسجل 1 ابناً له؛ لأن الحافة 1→4 قُطعت اصطلاحياً لتجنب دورة الجذر.</div>
+
+  <h3>2.5 اختبار الإسقاط</h3>
+  <p>الإسقاط <span class="mono">π(e) = oddpart(e)</span> لا يحفظ كل معلومات المسار. مثلاً:</p>
+  <div class="formula">π(10) = π(20) = π(40) = 5</div>
+  <p>مع أن العقد الثلاث مختلفة، وتقع في مواضع متتابعة في المقطع:</p>
+  <div class="formula">40 → 20 → 10 → 5</div>
+  <p>إذن الإسقاط يحتفظ بالأصل الفردي، لكنه ينسى ارتفاع العقدة الزوجية وموضعها داخل المقطع الزوجي. لذلك فالتمثيل الفردي المختزل هو ضغط للمسار الكامل، وليس المسار الكامل نفسه.</p>
+  <div class="boxed">T_odd is a compressed representation of T_full</div>
+  <div class="note">ما لا ينتج عن ذلك: إدراج الزوجيات يوسّع تمثيل المسارات، لكنه لا يثبت أن كل عدد يصل إلى 1.</div>
+</section>
+
+<!-- ================= 3. DNA ================= -->
+<section id="s3">
+  <h2>3. DNA — ذاكرة الصعود</h2>
+
+  <h3>3.1 سجل الصعود الفردي المختزل</h3>
+  <p>إذا كان <span class="mono">n_{i+1} = p(n_i)</span>، فإن:</p>
+  <div class="formula">3n_i + 1 = 2^{a_i} n_{i+1},   a_i = v_2(3n_i+1)</div>
+  <p>ومن ثم:</p>
+  <div class="boxed">n_i = (2^{a_i} n_{i+1} − 1) / 3</div>
+  <p>سجل الأسس للعقدة <span class="mono">n_0</span>، إذا وصل مسارها الفردي المختزل إلى 1، هو:</p>
+  <div class="formula">DNA(n_0) = (a_0, a_1, ..., a_{r−1}),   n_r = 1</div>
+  <p>هذا السجل يضغط المقاطع الزوجية؛ فكل أس <span class="mono">a_i</span> يمثل خطوة فردية يتبعها <span class="mono">a_i</span> قسَمات على 2 في المسار الكامل.</p>
+
+  <h3>3.2 العكس</h3>
+  <p>إذا كان سجل صالح موجوداً، فإن تطبيق العلاقات العكسية بالترتيب المناسب يعيد بناء المسار الفردي المختزل. ثم نفك كل أس <span class="mono">a_i</span> إلى المقطع الزوجي:</p>
+  <div class="formula">n_i → 3n_i+1 → 2^{a_i−1} n_{i+1} → ... → 2n_{i+1} → n_{i+1}</div>
+  <p>إذن عكس السجل يعيد المسار الكامل أيضاً بعد إدراج العقد الزوجية المضغوطة.</p>
+
+  <h3>3.3 المثال: 17 إلى 1</h3>
+  <p>المسار الفردي المختزل:</p>
+  <div class="formula">17 → 13 → 5 → 1</div>
+  <p>والأسس:</p>
+  <div class="formula">a(17) = 2,   a(13) = 3,   a(5) = 4</div>
+  <p>إذن:</p>
+  <div class="boxed">DNA(17) = (2, 3, 4)</div>
+  <p>والمسار الكامل بعد فك الضغط:</p>
+  <div class="formula">17 → 52 → 26 → 13 → 40 → 20 → 10 → 5 → 16 → 8 → 4 → 2 → 1</div>
+  <div class="note danger">حدّ النتيجة: إذا وجد سجل صالح ينتهي عند 1، فإن إعادة بناء المسار منه صحيحة. أما وجود هذا السجل لكل عدد فردي فهو OG5 نفسه، ولا يثبته تعريف DNA.</div>
+  <div class="boxed">A valid record can be reversed; universal existence remains open</div>
+</section>
+
+<!-- ================= 4. R ================= -->
+<section id="s4">
+  <h2>4. R — الجذر وعلاقة الأبوة</h2>
+
+  <h3>4.1 التحويل الكامل</h3>
+  <p>نعرف تحويل كولاتز الكامل:</p>
+  <div class="formula">T(n) = n/2  (n زوجي),   3n+1  (n فردي)</div>
+  <p>في اتجاه المسار، نرسم الحافة <span class="mono">n → T(n)</span>. وعليه، إذا سمّينا <span class="mono">T(n)</span> أباً للعقدة <span class="mono">n</span>، فإن لكل عقدة صورة واحدة محددة. لكن وجود أب محدد لا يثبت أن تكرار أخذ الأب ينتهي عند 1.</p>
+
+  <h3>4.2 اصطلاح الجذر</h3>
+  <p>في التحويل الكامل الأصلي توجد الدورة:</p>
+  <div class="formula">1 → 4 → 2 → 1</div>
+  <p>لذلك لا يكون الرسم الكامل، كما هو، شجرة جذرية قياسية جذرها 1.</p>
+  <p>لأغراض عرض المسارات التي <strong>تتوقف عند أول وصول إلى 1</strong>، نعرّف تابع الأبوة المقطوع:</p>
+  <div class="formula">R(n) = ⊥  (n = 1),   T(n)  (n &gt; 1)</div>
+  <p>حيث <span class="mono">⊥</span> تعني «لا أب في الرسم المقطوع». هذا الاصطلاح يزيل الحافة الخارجة من 1 فقط. ولا يحذف أي دورة أخرى محتملة، ولا يثبت أن جميع المسارات تنتهي عند 1.</p>
+
+  <h3>4.3 ما الذي يثبته R وما الذي لا يثبته؟</h3>
+  <ul>
+    <li>لكل <span class="mono">n &gt; 1</span>، يحدد <span class="mono">R(n)</span> خطوة الأبوة التالية تحديداً وحيداً.</li>
+    <li>إذا انتهى تكرار <span class="mono">R</span> عند 1، فالعقدة متصلة بالجذر وفق هذا الاصطلاح.</li>
+    <li>إثبات أن هذا يحدث لكل عدد طبيعي موجب هو سؤال OG5، أي مسألة الشمول/الاتصال.</li>
+    <li>قد توجد، من حيث المنطق وحده، دورات أخرى أو مسارات لا نهائية؛ واستبعادها جزء من السؤال المفتوح.</li>
+  </ul>
+  <div class="note">إذن R ليس برهان الشمول؛ إنه الصياغة الصريحة لسؤال الاتصال.</div>
+</section>
+
+<!-- ================= 5. الهروب ================= -->
+<section id="s5">
+  <h2>5. هروبهما السابق لمقابلة R</h2>
+  <p>ليش هرب <span class="mono">oe</span> و <span class="mono">DNA</span> من <span class="mono">R</span>؟<br>رد الجبري: <strong>تقديراً للجنة، لا تزعل</strong> 😂</p>
+  <ul>
+    <li><span class="mono">oe</span> يولّد الفروع الفردية ويكشف العقد الزوجية المضغوطة في الأسس.</li>
+    <li><span class="mono">DNA</span> يسجل أسس الصعود ويعكسها متى كان السجل موجوداً.</li>
+    <li><span class="mono">R</span> يسأل السؤال الذي لا يجيب عنه التوليد ولا الذاكرة وحدهما: هل ينتهي مسار كل عقدة عند الجذر 1؟</li>
+  </ul>
+  <p>عاد الثلاثة إلى الحفلة، لكن كل واحد بقي ضمن اختصاصه:</p>
+  <div class="boxed">OE generates, DNA remembers, R asks for connectivity</div>
+</section>
+
+<!-- ================= 6. الحفلة ================= -->
+<section id="s6">
+  <h2>6. الحفلة — ثلاثتهم معاً</h2>
+
+  <h3>OE — التمثيل</h3>
+  <p>كل عدد زوجي موجب يملك تحليلاً وحيداً <span class="mono">e = 2^t · o</span> مع <span class="mono">o</span> فردي و <span class="mono">t ≥ 1</span>. فهو فردي في أصله، وزوجي في ارتفاعه. هذا وصف حسابي فريد، لا حكم على اتصاله بالجذر.</p>
+
+  <h3>DNA — الذاكرة</h3>
+  <p>يسجل أسس الانتقال الفردي المختزل <span class="mono">(a_0, a_1, ..., a_{r−1})</span>، ويتيح إعادة بناء المسار إذا كان السجل صالحاً وموجوداً.</p>
+
+  <h3>R — الاتصال</h3>
+  <p>يحدد خطوة الأبوة في المسار الكامل، مع اصطلاح قطع دورة الجذر عند 1. ويبقى السؤال: هل تصل كل عقدة إلى 1؟</p>
+
+  <table>
+    <tr><th>العنصر</th><th>ما يقدمه</th><th>علاقته بالاتصال</th><th>الحالة</th></tr>
+    <tr><td class="mono">odd</td><td>قانون الحفيد والتغطية والفرادة</td><td>لا يفترض الوصول إلى 1</td><td><span class="status proven">OG4-1/2/3 مبرهنة</span></td></tr>
+    <tr><td class="mono">OE</td><td>عنوان الزوجي (o,t) والإسقاط</td><td>يوسع التمثيل ولا يثبت الشمول</td><td><span class="status proven">مبرهن</span></td></tr>
+    <tr><td class="mono">DNA</td><td>سجل الأسس وعكسه</td><td>مشروط بوجود سجل منتهٍ</td><td><span class="status unproven">شرطي</span></td></tr>
+    <tr><td class="mono">R</td><td>تابع الأبوة وسؤال الجذر</td><td>يحدد OG5</td><td><span class="status unproven">الشمول مفتوح</span></td></tr>
+  </table>
+
+  <div class="note">الخلاصة: OE عنوان، وDNA ذاكرة، وR سؤال الاتصال. اجتماعها يعطي وصفاً أدق للمسارات، لكنه لا يحوّل السؤال المفتوح إلى مبرهنة.</div>
+</section>
+
+<!-- ================= 7. المثال ================= -->
+<section id="s7">
+  <h2>7. الحفلة في مثال واحد — 17 إلى 1</h2>
+  <p>المسار الكامل:</p>
+  <div class="formula">17 → 52 → 26 → 13 → 40 → 20 → 10 → 5 → 16 → 8 → 4 → 2 → 1</div>
+  <table>
+    <tr><th>العقدة</th><th>OE — العنوان (o,t)</th><th>DNA — الأس عند العقدة الفردية</th><th>R — الأب التالي</th></tr>
+    <tr><td class="mono">17</td><td class="mono">فردي (17,0)</td><td class="mono">2</td><td class="mono">52</td></tr>
+    <tr><td class="mono">52</td><td class="mono">(13,2)</td><td>—</td><td class="mono">26</td></tr>
+    <tr><td class="mono">26</td><td class="mono">(13,1)</td><td>—</td><td class="mono">13</td></tr>
+    <tr><td class="mono">13</td><td class="mono">فردي (13,0)</td><td class="mono">3</td><td class="mono">40</td></tr>
+    <tr><td class="mono">40</td><td class="mono">(5,3)</td><td>—</td><td class="mono">20</td></tr>
+    <tr><td class="mono">20</td><td class="mono">(5,2)</td><td>—</td><td class="mono">10</td></tr>
+    <tr><td class="mono">10</td><td class="mono">(5,1)</td><td>—</td><td class="mono">5</td></tr>
+    <tr><td class="mono">5</td><td class="mono">فردي (5,0)</td><td class="mono">4</td><td class="mono">16</td></tr>
+    <tr><td class="mono">16</td><td class="mono">(1,4)</td><td>—</td><td class="mono">8</td></tr>
+    <tr><td class="mono">8</td><td class="mono">(1,3)</td><td>—</td><td class="mono">4</td></tr>
+    <tr><td class="mono">4</td><td class="mono">(1,2)</td><td>—</td><td class="mono">2</td></tr>
+    <tr><td class="mono">2</td><td class="mono">(1,1)</td><td>—</td><td class="mono">1</td></tr>
+    <tr><td class="mono">1</td><td class="mono">فردي (1,0)</td><td>—</td><td class="mono">⊥</td></tr>
+  </table>
+  <ul>
+    <li><strong>OE:</strong> يقرأ العقد الزوجية بعناوينها؛ مثلاً 52=(13,2)، و40=(5,3)، و16=(1,4).</li>
+    <li><strong>DNA:</strong> يقرأ السجل الفردي المختزل DNA(17)=(2,3,4).</li>
+    <li><strong>R:</strong> يقرأ سلسلة الأبوة الكاملة لهذه العينة حتى 1.</li>
+  </ul>
+  <div class="note success">ثلاث قراءات لمسار واحد، لا ثلاثة مسارات. وهذا المثال يثبت اتصال 17 بالجذر، ولا يثبت اتصال كل عدد.</div>
+</section>
+
+<!-- ================= 8. سجل اللجنة ================= -->
+<section id="s8">
+  <h2>8. سجل أحكام اللجنة</h2>
+  <p>هذه قائمة بالحالة الرياضية التي تسندها البراهين المعروضة في هذه النسخة؛ وليست إعلاناً عن تصويت أو إجماع لم يحدث.</p>
+
+  <h3>نتائج مبرهنة في نطاقها المحدد</h3>
+  <ul>
+    <li>قانون توليد الحفيد <span class="mono">h_{s,k}(n)</span>.</li>
+    <li>التغطية بستة أزواج بواقٍ لكل أم فردية لا تقبل القسمة على 3.</li>
+    <li>فرادة عنوان الحفيد <span class="mono">(s,k)</span> بالنسبة إلى أمه.</li>
+    <li>مساواة مجموعة الصيغ الصالحة بمجموعة الأحفاد الفعلية.</li>
+    <li>فرادة كتابة كل زوجي <span class="mono">e = 2^t o</span>.</li>
+    <li>فقدان الإسقاط <span class="mono">π</span> لمعلومات الارتفاع والموضع داخل المقطع الزوجي.</li>
+    <li>صحة عكس سجل DNA بشرط وجود سجل صالح منتهٍ.</li>
+    <li>تكافؤ وجود رتبة طبيعية صارمة عامة مع OG5، وفق تعريف الرتبة في القسم 1.9.</li>
+  </ul>
+
+  <h3>نتائج لا تعلن مبرهنة في هذه النسخة</h3>
+  <ul>
+    <li><span class="mono">OG5A</span>: استحالة جميع الرتب محدودة المعلومات — البرهان السابق فيه فجوة، والنتيجة تحتاج برهاناً بديلاً.</li>
+    <li>المكسب المنهجي المستقل — غير مثبت.</li>
+    <li>وجود سجل DNA منتهٍ عند 1 لكل عدد — مفتوح.</li>
+    <li>اتصال كل عقدة بالجذر 1 — OG5 مفتوح.</li>
+    <li>استبعاد كل الدورات الأخرى والمسارات اللانهائية — داخل سؤال OG5.</li>
+  </ul>
+
+  <h3>الحد الفاصل</h3>
+  <div class="note danger">إدراج كل الأعداد الطبيعية عقداً في <span class="mono">T_full</span> حقيقة تعريفية عن مجال التحويل. أما أن تكون هذه العقد كلها في مكوّن واحد متصل بالجذر 1، فهذه دعوى أقوى، وهي OG5.</div>
+</section>
+
+<!-- ================= 9. حباً ================= -->
+<section id="s9">
+  <h2>9. حباً — من الجبري، ومن الشجرة، ومن الحفلة</h2>
+  <div class="love"><strong>حباً لـ OE:</strong> يا من أظهرت العقد الزوجية التي كانت مضغوطة في الأسس. لكل زوجي عنوان وحيد، ولكل عنوان أصل فردي وارتفاع معلوم.</div>
+  <div class="love"><strong>حباً لـ DNA:</strong> يا ذاكرة المسار. إذا وُجد السجل، أعدت بناء الطريق بدقة. لا تدّعي وجود ذاكرة لم تثبت بعد.</div>
+  <div class="love"><strong>حباً لـ R:</strong> يا سؤال الجذر. لا نحملك جواباً لم يثبت، ولا نخلط بين تحديد الخطوة التالية وإثبات الوصول النهائي.</div>
+  <div class="love"><strong>حباً للجنة:</strong> السؤال الصادق حب، والتصحيح الصادق أمانة. نثبت ما ثبت، ونترك مفتوحاً ما بقي مفتوحاً، ونبتسم حتى تنتهي اللجنة من التدقيق 😂🌳🇾🇪❤️</div>
+  <div class="boxed">OE يعرّف، DNA يتذكر، وR يسأل عن الاتصال</div>
+</section>
+
+<footer>
+  <div>JST-OE-DNA-R — حفلة ثلاثية: OE · DNA · R</div>
+  <div class="quote">الحساب شيء — والتفسير شيء آخر — والبرهان شيء ثالث 🇾🇪</div>
+</footer>
+
+</div>
+
+
+<!-- ================= APPENDIX — آخر الإصدارات — Latest Versions — START ================= -->
+<style>
+  .jst-appendix-wrap{margin:30px 0;border:2px solid #0b6b3a;border-radius:14px;overflow:hidden;font-family:inherit}
+  .jst-appendix-btn{width:100%;padding:16px 18px;border:0;cursor:pointer;background:#0b6b3a;color:#fff;font-size:18px;font-weight:800;display:flex;justify-content:space-between;align-items:center;text-align:start}
+  .jst-appendix-btn:hover{background:#084d29}
+  .jst-appendix-btn span.arrow{font-size:22px;transition:transform .25s}
+  .jst-appendix-btn[aria-expanded="true"] span.arrow{transform:rotate(180deg)}
+  .jst-appendix-content{display:none;padding:20px;background:#f7fff9}
+  .jst-appendix-content.open{display:block}
+  .jst-appendix-content h3{margin:22px 0 8px;color:#0b6b3a}
+  .jst-appendix-content h3:first-child{margin-top:0}
+  .jst-appendix-content ol{line-height:1.9;padding-inline-start:22px}
+  .jst-appendix-content a{word-break:break-all;color:#0b5394}
+  .jst-appendix-content .doi-box{background:#fff;border:1px solid #cfe8d8;border-radius:10px;padding:12px 14px;margin:8px 0 18px;line-height:1.8}
+  .jst-appendix-footer{text-align:center;line-height:1.9;margin-top:20px;font-style:italic}
+</style>
+
+<div class="jst-appendix-wrap" dir="rtl">
+  <button type="button" class="jst-appendix-btn" id="jstAppendixBtn" aria-expanded="false" aria-controls="jstAppendixContent" onclick="document.getElementById('jstAppendixContent').classList.toggle('open');var b=document.getElementById('jstAppendixBtn');var o=document.getElementById('jstAppendixContent').classList.contains('open');b.setAttribute('aria-expanded',o);document.getElementById('jstAppendixLabel').textContent=o?'إخفاء آخر الإصدارات — Hide Latest Versions':'إظهار آخر الإصدارات — Show Latest Versions';">
+    <span id="jstAppendixLabel">إظهار آخر الإصدارات — Show Latest Versions</span>
+    <span class="arrow">▼</span>
+  </button>
+
+  <div class="jst-appendix-content" id="jstAppendixContent">
+
+    <h2 style="text-align:center;margin-top:0">آخر الإصدارات — Latest Versions</h2>
+
+    <!-- 1. v9.9.0 -->
+    <h3>1. v9.9.0 — JST Tree code jst 81-102 — الأحدث</h3>
+    <ol>
+      <li><b>v9.9.0 - JST Tree code jst81-102 repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.9.0 - JST Tree code jst81-102 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0</a></li>
+      <li><b>v9.9.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25298518" target="_blank" rel="noopener">https://zenodo.org/records/25298518</a></li>
+      <li><b>v9.9.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25298518" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25298518</a></li>
+      <li><b>v9.9.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25298518" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25298518</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25298518<br><b>Version:</b> v9.9.0<br><b>Name:</b> JST Tree code jst 81-102</div>
+
+    <!-- 2. v9.8.0 -->
+    <h3>2. v9.8.0 — JST Tree code 71-80</h3>
+    <ol>
+      <li><b>v9.8.0 - Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.8.0 - JST Tree code 71-80 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0</a></li>
+      <li><b>v9.8.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25297599" target="_blank" rel="noopener">https://zenodo.org/records/25297599</a></li>
+      <li><b>v9.8.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25297599" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25297599</a></li>
+      <li><b>v9.8.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25297599" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25297599</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25297599<br><b>Version:</b> v9.8.0<br><b>Name:</b> JST Tree code 71-80</div>
+
+    <!-- 3. v9.7.0 -->
+    <h3>3. v9.7.0 — JST Tree code 61-70</h3>
+    <ol>
+      <li><b>v9.7.0 - Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.7.0 - JST Tree code 61-70 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0</a></li>
+      <li><b>v9.7.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25295795" target="_blank" rel="noopener">https://zenodo.org/records/25295795</a></li>
+      <li><b>v9.7.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25295795" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25295795</a></li>
+      <li><b>v9.7.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25295795" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25295795</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25295795<br><b>Version:</b> v9.7.0<br><b>Name:</b> JST Tree code 61-70</div>
+
+    <!-- 4. v9.6.0 -->
+    <h3>4. v9.6.0 — JST Tree code jst-51 to 60</h3>
+    <ol>
+      <li><b>v9.6.0 - JST repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.6.0 - JST Tree code jst-51 to 60 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0</a></li>
+      <li><b>v9.6.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25294986" target="_blank" rel="noopener">https://zenodo.org/records/25294986</a></li>
+      <li><b>v9.6.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25294986" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25294986</a></li>
+      <li><b>v9.6.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25294986" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25294986</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25294986<br><b>Version:</b> v9.6.0<br><b>Name:</b> JST Tree code jst-51 to 60</div>
+
+    <!-- 5. v4.4.4 -->
+    <h3>5. v4.4.4 — JST-DNA Memory</h3>
+    <ol>
+      <li><b>v4.4.4 - JST-DNA repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.4.4 - JST-DNA Memory release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4</a></li>
+      <li><b>v4.4.4 - DNA Zenodo link</b><br><a href="https://zenodo.org/records/25261372" target="_blank" rel="noopener">https://zenodo.org/records/25261372</a></li>
+      <li><b>v4.4.4 - DNA DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25261372" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25261372</a></li>
+      <li><b>v4.4.4 - DNA OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25261372" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25261372</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25261372<br><b>Version:</b> v4.4.4<br><b>Name:</b> JST-DNA Memory</div>
+
+    <!-- 6. v4.3.3 -->
+    <h3>6. v4.3.3 — What Theory</h3>
+    <ol>
+      <li><b>v4.3.3 - What Theory repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.3.3 - What Theory release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3</a></li>
+      <li><b>v4.3.3 - What Theory Zenodo link</b><br><a href="https://zenodo.org/records/25259668" target="_blank" rel="noopener">https://zenodo.org/records/25259668</a></li>
+      <li><b>v4.3.3 - What Theory DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25259668" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25259668</a></li>
+      <li><b>v4.3.3 - What Theory OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25259668" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25259668</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25259668<br><b>Version:</b> v4.3.3<br><b>Name:</b> What Theory</div>
+
+    <!-- 7. v4.2.2 -->
+    <h3>7. v4.2.2 — What Story</h3>
+    <ol>
+      <li><b>v4.2.2 - What Story repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.2.2 - What Story release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2</a></li>
+      <li><b>v4.2.2 - What Story Zenodo link</b><br><a href="https://zenodo.org/records/25258154" target="_blank" rel="noopener">https://zenodo.org/records/25258154</a></li>
+      <li><b>v4.2.2 - What Story DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25258154" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25258154</a></li>
+      <li><b>v4.2.2 - What Story OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25258154" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25258154</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25258154<br><b>Version:</b> v4.2.2<br><b>Name:</b> What Story</div>
+
+    <!-- 8. v4.1.1 -->
+    <h3>8. v4.1.1 — JST Tree Bridge</h3>
+    <ol>
+      <li><b>v4.1.1 - JST Tree Bridge Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge Zenodo link</b><br><a href="https://zenodo.org/records/25257034" target="_blank" rel="noopener">https://zenodo.org/records/25257034</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25257034" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25257034</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25257034" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25257034</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25257034<br><b>Version:</b> v4.1.1<br><b>Name:</b> JST Tree Bridge</div>
+
+    <!-- 9. v3.0.0 -->
+    <h3>9. v3.0.0 — JST Tree Sample Test</h3>
+    <ol>
+      <li><b>v3.0.0 - JST Sample test Repo link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test release link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test Zenodo link</b><br><a href="https://zenodo.org/records/25164907" target="_blank" rel="noopener">https://zenodo.org/records/25164907</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test DOI LINK</b><br><a href="https://doi.org/10.5281/zenodo.25164907" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25164907</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test OpenAIRE LINK</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25164907<br><b>Version:</b> v3.0.0<br><b>Name:</b> JST Tree Sample Test<br><b>Test Case:</b> Node 16</div>
+
+    <!-- 10. v2.0.0 -->
+    <h3>10. v2.0.0 — JST Tree Challenge</h3>
+    <ol>
+      <li><b>v2.0.0 - JST Tree Challenge Repo link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge release link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge Zenodo link</b><br><a href="https://zenodo.org/records/25156389" target="_blank" rel="noopener">https://zenodo.org/records/25156389</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge DOI LINK</b><br><a href="https://doi.org/10.5281/zenodo.25156389" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25156389</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge OpenAIRE LINK</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25156389<br><b>Version:</b> v2.0.0<br><b>Name:</b> JST Tree Challenge</div>
+
+    <div class="jst-appendix-footer">
+      JST-17 AB — Tree v9.9.0 — 16 December 2026<br>
+      From Sana'a to the World.<br>
+      Jabri and His Tree Are a World Alone.<br>
+      A + B = U
+    </div>
+
+  </div>
+</div>
+<!-- ================= APPENDIX — END ================= -->
+
+
+<!-- ===== زر JST — v3.1.2 مصحح — عناوين الغرف ===== -->
+<style>
+  .jst-toggle-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold,#a67c1a);background:#141210;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin:18px 0 10px}
+  .jst-toggle-btn:hover{background:#3a2f1a}
+  .jst-folders-footer{border:1px solid var(--line,#e8ddd0);border-radius:14px;background:var(--soft,#faf3e8);padding:14px;margin:10px 0 16px}
+  .jst-folders-footer .wrap{max-width:900px;margin:auto}
+  .jst-folders-footer .group-title{text-align:center;font-weight:800;margin:14px 0 8px;font-size:14px}
+  .jst-folders-footer .top-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .jst-folders-footer .nav-item{display:inline-block;padding:7px 13px;border-radius:999px;border:1px solid var(--gold,#a67c1a);background:#fff;color:var(--ink,#141210);text-decoration:none;font-weight:700;font-size:13px}
+  .jst-folders-footer .nav-item:hover{background:#141210;color:#fff}
+  .jst-back-btn{display:block;margin:12px auto 0;padding:7px 16px;border-radius:999px;border:1px solid var(--line,#e8ddd0);background:#fff;cursor:pointer;font-weight:700}
+  body.dark .jst-folders-footer{background:#1e1a14}
+  body.dark .jst-folders-footer .nav-item{background:#1e1a14;color:#f5ede0}
+  body.dark .jst-back-btn{background:#1e1a14;color:#f5ede0}
+</style>
+
+<div>
+  <button type="button" class="jst-toggle-btn" id="jstToggleBtn" aria-expanded="false" aria-controls="jst-folders-footer">
+    <span class="txt" data-ar="🌴 JST — ملفات شجرة الجبري" data-en="🌴 JST — Al-Jabri Tree Files">🌴 JST — ملفات شجرة الجبري</span>
+    <span id="jstArrow">▾</span>
+  </button>
+</div>
+
+<div id="jst-folders-footer" class="jst-folders-footer" aria-hidden="true" hidden>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/Page11.html" class="nav-item">🏠 <span class="txt" data-ar="واحة الجبري" data-en="Oasis">واحة الجبري</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="📄 النسخة الحالية — V9.9.0" data-en="📄 Current Version — V9.9.0">📄 النسخة الحالية — V9.9.0</span></div>
+    
+    <nav class="top-nav">
+      <!-- صححنا: الأولان تحدي لا نظرية — وأزلنا التكرار jst-tree990/jst-tree990 -->
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/tree99.8-ar.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="Tree derivation — Arabic">الاشتقاق — عربي</spa >الاشتقاق —A<span></a>
+
+      
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-ar.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="Tree derivation — Arabic">الاشتقاق — عربي</spa >الاشتقاق —A<span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-en.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="Tree derivation — E">الاشتقاق — E</spa >الاشتقاق —A<span></a>
+     
+      <a href="https://jabri-com.vercel.app/jst-tree/bridge-proof.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الجسر — عربي" data-en="bridge derivation — Arabic">الاشتقاق — عربي</spa >الاشتقاق —A<span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/bridge-proof-en.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="bridge derivation — E">الاشتقاق — عربي</spa >الاشتقاق —AEspan></a>
+
+
+
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-proof-v7.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="Tree derivation — Arabic">الاشتقاق — عربي</spa >الاشتقاق —A<span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-proof-v7e.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة-E" data-en="Tree derivation — E">الاشتقاق -E</spa >الاشتقاق —E</span></a>
+
+
+      <a href="https://jabri-com.vercel.app/jst-tree/bridge.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الجسر-S" data-en="Tree derivation — A">الاشتقاق -E</spa >الاشتقاق —E</span></a>
+
+
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-index.html" class="nav-item">📄 <span class="txt" data-ar="فهرس الشجرة-E" data-en="Tree index — E">فهرس الشجرة- E</spa >فهرس الشجرة —E</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-index-ar.html" class="nav-item">📄 <span class="txt" data-ar="فهرس الشجرة-A" data-en="Tree index — E">فهرس الشجرة- A</spa >فهرس الشجرة —A</span></a>
+
+      
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-challenge.html" class="nav-item">📄 <span class="txt" data-ar="التحدي — عربي" data-en="Challenge — Arabic">التحدي — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-challenge-en.html" class="nav-item">📄 <span class="txt" data-ar="التحدي — إنجليزي" data-en="Challenge — English">التحدي — إنجليزي</span></a>
+
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-theory/what-theory-ar.html" class="nav-item">📄 <span class="txt" data-ar="النظرية — عربي" data-en="Theory — Arabic">النظرية — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-theory/what-theory-en.html" class="nav-item">📄 <span class="txt" data-ar="النظرية — إنجليزي" data-en="Theory — English">النظرية — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-story/what-story-ar.html" class="nav-item">📖 <span class="txt" data-ar="القصة — عربي" data-en="Story — Arabic">القصة — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-story/what-story-en.html" class="nav-item">📖 <span class="txt" data-ar="القصة — إنجليزي" data-en="Story — English">القصة — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/jst-paper102-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 102 — عربي" data-en="Paper 102 — Arabic">ورقة 102 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/jst-paper102-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 102 — إنجليزي" data-en="Paper 102 — English">ورقة 102 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-phy-wa.html" class="nav-item">⚛️ <span class="txt" data-ar="الاشتقاق الفيزيائي" data-en="Physical Derivation">الاشتقاق الفيزيائي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/bridge/jst-bridge-wa.md" class="nav-item">🌉 <span class="txt" data-ar="الجسر" data-en="Bridge">الجسر</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="🗂️ أوراق قديمة" data-en="🗂️ Old Papers">🗂️ أوراق قديمة</span></div>
+    <nav class="top-nav">
+      
+    <a href="https://jabri-com.vercel.app/jst-tree/tree99.8-ar.html" class="nav-item">📄 <span class="txt" data-ar="Tree99.8" data-en="tree99.8— Arabic">Tree99.8</span></a>
+
+    <a href="https://jabri-com.vercel.app/jst-tree/jst-oe-dna-R.html" class="nav-item">📄 <span class="txt" data-ar="jst-oe-dna-R" data-en="jst-oe-dna-R">jst-oe-dna-R</span></a>
+
+  
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-challenge.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 980 — عربي" data-en="Paper 980 — Arabic">ورقة 980 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-challenge-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 980 — إنجليزي" data-en="Paper 980 — English">ورقة 980 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-sample.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 970 — عربي" data-en="Paper 970 — Arabic">ورقة 970 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-sample-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 970 — إنجليزي" data-en="Paper 970 — English">ورقة 970 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-bridge.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 960 — عربي" data-en="Paper 960 — Arabic">ورقة 960 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-bridge-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 960 — إنجليزي" data-en="Paper 960 — English">ورقة 960 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-story.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 950 — عربي" data-en="Paper 950 — Arabic">ورقة 950 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-story-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 950 — إنجليزي" data-en="Paper 950 — English">ورقة 950 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-theory.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 940 — عربي" data-en="Paper 940 — Arabic">ورقة 940 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-theory-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 940 — إنجليزي" data-en="Paper 940 — English">ورقة 940 — إنجليزي</span></a>
+
+      <!-- صححنا: هذان ليسا 940 — هما موسوعة JST-DNA v4.0.0 -->
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-dna-v4.html" class="nav-item">📄 <span class="txt" data-ar="موسوعة JST-DNA v4.0.0 — عربي" data-en="JST-DNA Encyclopedia v4.0.0 — Arabic">موسوعة JST-DNA v4.0.0 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-dna-en-v4.html" class="nav-item">📄 <span class="txt" data-ar="موسوعة JST-DNA v4.0.0 — إنجليزي" data-en="JST-DNA Encyclopedia v4.0.0 — English">موسوعة JST-DNA v4.0.0 — إنجليزي</span></a>
+
+      <!-- صححنا: هذان فهرس لا ورقة 940 -->
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-index-ar.html" class="nav-item">📄 <span class="txt" data-ar="الفهرس — عربي" data-en="Index — Arabic">الفهرس — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-index-en.html" class="nav-item">📄 <span class="txt" data-ar="الفهرس — إنجليزي" data-en="Index — English">الفهرس — إنجليزي</span></a>
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree930/jst-paper930-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 930 — عربي" data-en="Paper 930 — Arabic">ورقة 930 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree930/jst-paper930-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 930 — إنجليزي" data-en="Paper 930 — English">ورقة 930 — إنجليزي</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="🖼️ صور الشجرة" data-en="🖼️ Tree Images">🖼️ صور الشجرة</span></div>
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree1.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 1 — الجذر والطبقات" data-en="Image 1 — Root and Layers">صورة 1 — الجذر والطبقات</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree2.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 2 — التفرع" data-en="Image 2 — Branching">صورة 2 — التفرع</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree3.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 3 — DNA" data-en="Image 3 — DNA">صورة 3 — DNA</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree4.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 4 — الدورة EEO" data-en="Image 4 — EEO Cycle">صورة 4 — الدورة EEO</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree5.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 5 — الجسر" data-en="Image 5 — Bridge">صورة 5 — الجسر</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree6.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 6 — العينة 16" data-en="Image 6 — Sample 16">صورة 6 — العينة 16</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree7.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 7 — النموذج الفيزيائي" data-en="Image 7 — Physical Model">صورة 7 — النموذج الفيزيائي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree8.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 8 — الرحلة" data-en="Image 8 — Journey">صورة 8 — الرحلة</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/atlas.png" class="nav-item">🗺️ <span class="txt" data-ar="الأطلس" data-en="Atlas">الأطلس</span></a>
+    </nav>
+  </div>
+  <button type="button" class="jst-back-btn" id="jstBackBtn"><span class="txt" data-ar="↑ العودة للفوتر العام" data-en="↑ Back to General Footer">↑ العودة للفوتر العام</span></button>
+</div>
+
+<script>
+(function () {
+  function initJSTFooter() {
+    var btn = document.getElementById('jstToggleBtn');
+    var back = document.getElementById('jstBackBtn');
+    var box = document.getElementById('jst-folders-footer');
+    var arrow = document.getElementById('jstArrow');
+    if (!btn || !box || btn.dataset.initialized === 'true') return;
+    btn.dataset.initialized = 'true';
+    var lang = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') !== -1 ? 'en' : 'ar';
+    document.querySelectorAll('#jstToggleBtn .txt, #jst-folders-footer .txt, #jstBackBtn .txt').forEach(function(el){
+      var t = el.getAttribute('data-' + lang);
+      if(t) el.textContent = t;
+    });
+    function openJST(scroll) {
+      box.hidden = false; box.classList.add('open'); box.setAttribute('aria-hidden','false');
+      btn.setAttribute('aria-expanded','true'); if(arrow) arrow.textContent='▴';
+      if(scroll) box.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    function closeJST(scroll) {
+      box.classList.remove('open'); box.setAttribute('aria-hidden','true'); box.hidden = true;
+      btn.setAttribute('aria-expanded','false'); if(arrow) arrow.textContent='▾';
+      if(scroll) btn.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    btn.addEventListener('click', function(){ if(box.hidden) openJST(true); else closeJST(true); });
+    if(back) back.addEventListener('click', function(){ closeJST(true); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !box.hidden) closeJST(false); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initJSTFooter);
+  else initJSTFooter();
+  window.initJSTFooter = initJSTFooter;
+})();
+</script>
+
+
+<!-- زر ليل / نهار — النسخة المصححة — امسح القديم والصق هذا -->
+<style>
+  #themeBtn{
+    position:fixed; bottom:18px; left:18px; z-index:9999;
+    width:52px; height:52px; border-radius:50%;
+    border:1px solid #999; background:#fff; color:#222;
+    font-size:22px; cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);
+  }
+  /* الوضع الليلي — يغطي كل عناصر هذا الملف */
+  body.dark{ background:#121212 !important; color:#e8e8e8 !important; }
+  body.dark h1, body.dark h2, body.dark h3, body.dark h4{ color:#8ab4ff !important; }
+  body.dark a{ color:#8ab4ff !important; }
+  body.dark header p, body.dark .small, body.dark footer{ color:#bbb !important; }
+  body.dark nav.main,
+  body.dark .card,
+  body.dark .status,
+  body.dark pre,
+  body.dark blockquote,
+  body.dark .corr{ background:#1e1e1e !important; border-color:#333 !important; color:#e8e8e8 !important; }
+  body.dark .card.oasis{ background:#2a2410 !important; border-color:#8a6d00 !important; }
+  body.dark .card.new{ border-color:#2a7a3a !important; }
+  body.dark .part{ background:#1a3a5c !important; color:#fff !important; }
+  body.dark table, body.dark th, body.dark td{ color:#e8e8e8 !important; border-color:#444 !important; }
+  body.dark th{ background:#2a2a2a !important; color:#fff !important; }
+  body.dark tr:nth-child(even) td{ background:#1a1a1a !important; }
+  body.dark pre{ background:#1a1a1a !important; }
+  body.dark blockquote{ background:#1a2a1e !important; }
+  body.dark .corr{ background:#2a2410 !important; }
+  body.dark .badge{ background:#2a7a3a !important; }
+  body.dark .badge.open{ background:#8a1f1f !important; }
+  body.dark #themeBtn{ background:#222 !important; color:#fff !important; border-color:#555 !important; }
+</style>
+
+<button id="themeBtn" title="ليل / نهار">🌙</button>
+
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  var saved = null;
+  try{ saved = localStorage.getItem('jst-theme'); }catch(e){}
+  if(saved === 'dark'){
+    document.body.classList.add('dark');
+    btn.textContent = '☀️';
+  }
+  btn.onclick = function(){
+    var isDark = document.body.classList.toggle('dark');
+    btn.textContent = isDark ? '☀️' : '🌙';
+    try{ localStorage.setItem('jst-theme', isDark ? 'dark' : 'light'); }catch(e){}
+  };
+})();
+</script>
+
+
+
+<div id="header-placeholder"></div>
+<div id="footer-placeholder"></div>
+
+<script src="/js/init-page-root.js" defer></script>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

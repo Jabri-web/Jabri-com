@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Jabri Structural Tree Journey — tree99-en</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f7f5ef;color:#1c2420;line-height:1.9;font-size:17px}
+header{position:sticky;top:0;background:#0b6b3a;color:#fff;padding:8px 14px;display:flex;justify-content:space-between;gap:10px;font-size:13px;z-index:9}
+header span{direction:ltr}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 30px}
+.title{text-align:center;background:#fff;border:1px solid #d9e2da;border-top:5px solid #0b6b3a;border-radius:14px;padding:26px 16px;margin:14px 0}
+.title h1{margin:0 0 12px;font-size:30px;line-height:1.5;color:#0b4d2a}
+.author{font-weight:bold}
+.meta{font-size:14px;color:#444;direction:ltr}
+.meta a{color:#0b6b3a}
+section{background:#fff;border:1px solid #e0e6e0;border-radius:14px;padding:20px 18px;margin:16px 0}
+h2{color:#0b6b3a;border-bottom:2px solid #dcebe1;padding-bottom:6px;font-size:23px}
+h3{color:#14532d;font-size:19px;margin-top:22px}
+h4{color:#0b6b3a;margin:16px 0 6px}
+.eq{direction:ltr;text-align:center;background:#f2f7f3;border:1px solid #dcebe1;border-radius:10px;padding:12px 8px;margin:12px 0;font-family:Georgia,serif;font-size:17px;overflow-x:auto;white-space:nowrap}
+.step{background:#f7faf7;border-left:4px solid #0b6b3a;border-radius:8px;padding:12px 14px;margin:12px 0}
+.warn{background:#fff5f5;border-left:4px solid #b00020;border-radius:8px;padding:12px 14px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th{background:#0b6b3a;color:#fff;padding:8px;text-align:left}
+td{border-bottom:1px solid #e3e8e3;padding:8px;vertical-align:top}
+tr:nth-child(even) td{background:#f7faf7}
+.g{color:#0b6b3a;font-weight:bold}.r{color:#b00020;font-weight:bold}
+.cap{text-align:center;font-size:14px;color:#555}
+.en{direction:ltr;text-align:left}
+.toc a{color:#0b6b3a;text-decoration:none}
+.toc li{margin:6px 0}
+pre{direction:ltr;text-align:left;background:#14201a;color:#d7f0df;border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.6}
+.rel{border-bottom:1px solid #e3e8e3;padding:10px 0}
+.rel a{color:#0b6b3a;word-break:break-all;font-size:14px}
+figure{margin:18px 0;text-align:center}
+figure img{max-width:100%;border-radius:12px;border:1px solid #d9e2da}
+.miss{display:none;border:1px dashed #9db8a6;border-radius:12px;padding:26px;color:#567;background:#f2f7f3}
+figcaption{font-size:14px;color:#555;margin-top:6px}
+footer{background:#0b4d2a;color:#fff;text-align:center;padding:18px 12px;font-size:14px}
+footer a{color:#bfe6cf}
+sub,sup{font-size:70%}
+@media(max-width:600px){body{font-size:16px}.title h1{font-size:24px}header{font-size:11px}.eq{font-size:15px}}
+</style>
+</head>
+<body>
+<header><span>Eng. Abdulla Al-Jabri | JST</span><span>jabri-v930-en.tex — OE v9.3.0</span></header>
+<div class="wrap">
+
+<div class="title">
+<h1>The Jabri Structural Tree Journey<br>From Its Root to Its Bridge to Physics and Back</h1>
+<div class="author">Eng. Abdulla Mohammed Nasser Al-Jabri</div>
+<div>Independent Researcher — Sana'a, Republic of Yemen</div>
+<div class="meta">ORCID: 0009-0003-3319-3822<br>Email: jabri62018@gmail.com<br>Website: <a href="https://jabri-com.vercel.app">jabri-com.vercel.app</a><br>
+4 December 2026 — OE v9.3.0 — Frozen draft<br>
+v9.2.0: DOI 10.5281/zenodo.24833659 | v9.3.0: DOI 10.5281/zenodo.24843146</div>
+</div>
+
+
+<div class="lang-switch"><a href="tree99.8-ar.html" class="active">🇾🇪🇦 عربي</a><a href="tree99.8-en.html">🇬🇧 English</a></div>
+
+<header><span>Eng. Abdulla Al-Jabri | JST</span><span>jabri-v930-ar.tex — OE v9.3.0</span></header>
+<div class="wrap">
+
+
+<section>
+<h2>Abstract</h2>
+<p>This paper is not only a bridge, nor only a tree. It is a complete structural journey that starts from one root: the question of azimuthal selectivity, branches into two tables, builds a nonlinear coupling bridge, reaches measurable physics, and returns to the root with an honest verdict.</p>
+<p>At the root, we prove azimuthal selectivity is closed mathematically for k ≥ 3 with smallest forbidden |Δm| = 6, after enumerating all competing χ<sup>(3)</sup> channels inside the five-mode set. At the bridge, we correct four problems: the √2 ambiguity in g<sub>B</sub>, the Δ<sub>r</sub> link, open Schrieffer-Wolff elimination, and the Lindblad-Lyapunov form without an undeclared injection term.</p>
+<p>In physics, we reach an honest number at the adopted design R = 20 μm, Q = 10<sup>7</sup>, P = 500 mW: G<sub>A</sub>/κ = 0.092 from test fields. We return to the root with the verdict: the bridge is corrected mathematically, not yet closed numerically, requiring a factor ~11 increase in g, with one missing file: FEM n<sub>eff</sub>(m).</p>
+<p><b>Keywords:</b> Jabri Structural Tree, JST, Si<sub>3</sub>N<sub>4</sub>, χ<sup>(3)</sup>, azimuthal selectivity, coupling bridge, Lindblad</p>
+</section>
+
+<section class="toc"><h2>Contents</h2><ol>
+<li><a href="#s1">The Root: The Structural Question</a></li>
+<li><a href="#defs">Full Symbol Definitions</a></li>
+<li><a href="#deriv">Full Derivations</a></li>
+<li><a href="#s2">First Branch: Azimuthal Selectivity</a></li>
+<li><a href="#s3">Second Branch: The Bridge</a></li>
+<li><a href="#s4">Physics: From Bridge to Measurement</a></li>
+<li><a href="#s5">The Return: To the Root with an Honest Verdict</a></li>
+<li><a href="#s6">Conclusion and References</a></li>
+<li><a href="#links">Appendix: Latest Releases</a></li>
+<li><a href="#imgs">Appendix: JST Tree Figures</a></li>
+</ol></section>
+
+<section id="s1"><h2>1. The Root: The Structural Question</h2>
+<h3>Why a tree?</h3>
+<p>The tree is not decoration. Every branch is a derivation, every leaf is a number, and every root is one question: does mathematics forbid the competing channels, or let them steal the bridge?</p>
+<h3>The question</h3>
+<p>In a Si<sub>3</sub>N<sub>4</sub> ring resonator, can a χ<sup>(3)</sup> coupling bridge be built between azimuthal modes such that only two channels remain allowed, and every competing channel dies?</p>
+<h3>Symbols and definitions — short version</h3>
+<table><tr><th>Symbol</th><th>Definition</th><th>Unit</th></tr>
+<tr><td>m<sub>0</sub></td><td>Reference azimuthal number of the pump mode</td><td>dimensionless</td></tr>
+<tr><td>k</td><td>Structural offset parameter, k ≥ 3</td><td>dimensionless</td></tr>
+<tr><td>u, m, v, p<sub>2</sub>, p<sub>3</sub></td><td>The five modes</td><td>dimensionless</td></tr>
+<tr><td>Δm</td><td>Azimuthal number mismatch</td><td>dimensionless</td></tr>
+<tr><td>Δ<sub>A</sub>, Δ<sub>B</sub></td><td>Frequency mismatch of the two allowed channels</td><td>rad/s</td></tr>
+<tr><td>Δ<sub>r</sub></td><td>Detuning of the intermediate mode r</td><td>rad/s</td></tr>
+<tr><td>κ</td><td>Amplitude decay, κ = ω/(2Q)</td><td>rad/s</td></tr>
+<tr><td>g<sub>A</sub>, g<sub>B</sub></td><td>Single-photon coupling</td><td>rad/s</td></tr>
+<tr><td>G<sub>A</sub>, G<sub>B</sub></td><td>Pump-enhanced coupling</td><td>rad/s</td></tr>
+<tr><td>K</td><td>D<sub>2</sub>/(4π)</td><td>Hz</td></tr>
+<tr><td>N<sub>pump</sub></td><td>Intracavity pump photon number</td><td>dimensionless</td></tr></table>
+<p class="cap">Full detail for every symbol in the next section — <a href="#defs">Full Symbol Definitions</a>.</p></section>
+
+<!-- ================= Full Symbol Definitions ================= -->
+<section id="defs"><h2>2. Full Symbol Definitions</h2>
+<p>Every symbol in this paper is defined here once, and not redefined afterwards. If you meet a symbol in any equation, its reference is this section.</p>
+
+<h3>A. Modes and azimuthal numbers</h3>
+<table><tr><th>Symbol</th><th>Full definition</th><th>Unit</th></tr>
+<tr><td>m<sub>0</sub></td><td>Reference azimuthal number. The centre of the five-mode set. All five modes are built from it by displacements that depend on k. Reference value 733 at R = 100 μm, adopted provisional value 147 at R = 20 μm from scaling 733×20/100. The final value is fixed by FEM.</td><td>dimensionless</td></tr>
+<tr><td>k</td><td>Structural displacement coefficient. Integer, paper condition k ≥ 3. It sets the spacing of the modes, and therefore all forbidden Δm values. Value used for all numbers: k = 3.</td><td>dimensionless</td></tr>
+<tr><td>u</td><td>Signal mode. Azimuthal number m<sub>u</sub> = m<sub>0</sub>−4. The mode the energy should reach.</td><td>dimensionless</td></tr>
+<tr><td>m</td><td>Mediator mode. Azimuthal number m<sub>m</sub> = m<sub>0</sub>+2k−3. It appears twice in the second channel, and this is where the √2 factor comes from.</td><td>dimensionless</td></tr>
+<tr><td>v</td><td>Upper pump mode. Azimuthal number m<sub>v</sub> = m<sub>0</sub>+6k−2.</td><td>dimensionless</td></tr>
+<tr><td>p<sub>2</sub>, p<sub>3</sub></td><td>Pump modes. m<sub>p2</sub> = m<sub>0</sub>−4k−5 and m<sub>p3</sub> = m<sub>0</sub>+4k−2. They are the energy source the bridge pumps.</td><td>dimensionless</td></tr>
+<tr><td>r</td><td>Virtual intermediate mode in Schrieffer-Wolff elimination. It does not survive in the final model; it is eliminated adiabatically and leaves its trace in γ and G<sub>2</sub>.</td><td>dimensionless</td></tr>
+<tr><td>3k</td><td>Shorthand label for the state the bridge couples to after elimination. Not an independent physical mode, but an effective state in the eliminated model.</td><td>dimensionless</td></tr>
+</table>
+
+<h3>B. Selectivity and dispersion</h3>
+<table><tr><th>Symbol</th><th>Full definition</th><th>Unit</th></tr>
+<tr><td>Δm</td><td>Azimuthal mismatch in a χ<sup>(3)</sup> channel: Δm = (m<sub>c</sub>+m<sub>d</sub>) − (m<sub>a</sub>+m<sub>b</sub>). A channel is azimuthally allowed only if Δm = 0.</td><td>dimensionless</td></tr>
+<tr><td>Δ<sub>A</sub>, Δ<sub>B</sub></td><td>Frequency mismatch of the two allowed channels. Δ<sub>A</sub> for v+p<sub>2</sub>→m+u, Δ<sub>B</sub> for u+p<sub>3</sub>→2m. Computed from dispersion, not chosen freely.</td><td>rad/s</td></tr>
+<tr><td>Δ<sub>net</sub></td><td>Total mismatch: Δ<sub>net</sub> = Δ<sub>A</sub>+Δ<sub>B</sub>.</td><td>rad/s</td></tr>
+<tr><td>Δ<sub>r</sub></td><td>Detuning of intermediate mode r from resonance. An operating degree of freedom, linked to Δ<sub>A</sub>, Δ<sub>B</sub> via δ<sub>p2</sub>, δ<sub>p3</sub>. Not an invented number, and it carries a declared elimination constraint.</td><td>rad/s</td></tr>
+<tr><td>δ<sub>p2</sub>, δ<sub>p3</sub></td><td>Effective pump detunings: δ<sub>p2</sub> = Δ<sub>A</sub>−Δ<sub>r</sub> and δ<sub>p3</sub> = Δ<sub>B</sub>+Δ<sub>r</sub>.</td><td>rad/s</td></tr>
+<tr><td>D<sub>1</sub>, D<sub>2</sub></td><td>Dispersion coefficients: D<sub>1</sub> is the frequency slope (angular FSR), D<sub>2</sub> is the second-order dispersion curvature in ω(μ) = ω<sub>0</sub>+D<sub>1</sub>μ+(D<sub>2</sub>/2)μ<sup>2</sup>.</td><td>rad/s</td></tr>
+<tr><td>K</td><td>Reduced dispersion coefficient: K = D<sub>2</sub>/(4π). All Δ<sub>A</sub>, Δ<sub>B</sub> values are proportional to it. Still unknown — comes from FEM.</td><td>Hz</td></tr>
+<tr><td>ω<sub>μ</sub></td><td>Angular frequency of mode μ. Computed from ω<sub>m</sub> = mc/[R·n<sub>eff</sub>(m)].</td><td>rad/s</td></tr>
+</table>
+
+<h3>C. Coupling and decay</h3>
+<table><tr><th>Symbol</th><th>Full definition</th><th>Unit</th></tr>
+<tr><td>κ</td><td>Mode amplitude decay. Definition: κ = ω/(2Q). Energy decay is 2κ. Confusing them doubles every result wrongly by a factor 2.</td><td>rad/s</td></tr>
+<tr><td>κ<sub>r</sub></td><td>Amplitude decay of intermediate mode r: κ<sub>r</sub> = Γ<sub>rad</sub>+Γ<sub>ext</sub>. Enters the elimination denominator 𝒟.</td><td>rad/s</td></tr>
+<tr><td>κ<sub>ext</sub></td><td>External coupling decay. At critical coupling: κ<sub>ext</sub> = κ/2.</td><td>rad/s</td></tr>
+<tr><td>κ<sub>μ</sub></td><td>Amplitude decay of mode μ in the effective Lindblad jump operator.</td><td>rad/s</td></tr>
+<tr><td>g<sub>A</sub>, g<sub>B</sub></td><td>Single-photon coupling of the two channels. Depends only on spatial overlap, not on pump power. Common factor 3/8. Current values from test fields, not FEM.</td><td>rad/s</td></tr>
+<tr><td>G<sub>A</sub>, G<sub>B</sub></td><td>Pump-enhanced coupling: G = g·√N<sub>pump</sub>. This is the number compared with κ in the final verdict.</td><td>rad/s</td></tr>
+<tr><td>G<sub>2</sub></td><td>Second-order effective coupling after eliminating r: √6·G<sub>2</sub> = −Δ<sub>r</sub>G<sub>A</sub>*G<sub>B</sub>*/𝒟. Not computed numerically before true K, Δ<sub>r</sub>, κ<sub>r</sub>.</td><td>rad/s</td></tr>
+<tr><td>G<sub>eff</sub></td><td>Total effective coupling after elimination. Numerically missing for the same reason.</td><td>rad/s</td></tr>
+<tr><td>γ<sub>v</sub>, γ<sub>3</sub>, γ<sub>v3</sub></td><td>Elimination-induced loss rates: γ<sub>v</sub> = κ<sub>r</sub>|G<sub>A</sub>|<sup>2</sup>/𝒟, γ<sub>3</sub> = κ<sub>r</sub>|G<sub>B</sub>|<sup>2</sup>/𝒟, γ<sub>v3</sub> = κ<sub>r</sub>G<sub>A</sub>*G<sub>B</sub>*/𝒟.</td><td>rad/s</td></tr>
+<tr><td>𝒟</td><td>Elimination denominator: 𝒟 = Δ<sub>r</sub><sup>2</sup>+κ<sub>r</sub><sup>2</sup> = |Δ<sub>r</sub>+iκ<sub>r</sub>|<sup>2</sup>.</td><td>(rad/s)<sup>2</sup></td></tr>
+<tr><td>η</td><td>Elimination margin: η = |Δ<sub>r</sub>+iκ<sub>r</sub>|/|G<sub>A</sub>|. Reliable at η ≥ 10, marginal at 3 ≤ η &lt; 10, failed at η &lt; 3.</td><td>dimensionless</td></tr>
+</table>
+
+<h3>D. Material, geometry and fields</h3>
+<table><tr><th>Symbol</th><th>Full definition</th><th>Unit</th></tr>
+<tr><td>χ<sup>(3)</sup></td><td>Third-order nonlinear susceptibility. It allows the two-photon to two-photon process. For an isotropic material: χ<sup>(3)</sup><sub>xxxx</sub> = (4/3)ε<sub>0</sub>cn<sub>0</sub><sup>2</sup>n<sub>2</sub>.</td><td>m<sup>2</sup>/V<sup>2</sup></td></tr>
+<tr><td>n<sub>2</sub></td><td>Nonlinear refractive index of Si<sub>3</sub>N<sub>4</sub>: 2.4×10<sup>−19</sup> m<sup>2</sup>/W.</td><td>m<sup>2</sup>/W</td></tr>
+<tr><td>n<sub>0</sub></td><td>Linear refractive index of Si<sub>3</sub>N<sub>4</sub> around the operating wavelength.</td><td>dimensionless</td></tr>
+<tr><td>n<sub>eff</sub>(m)</td><td>Effective index of the mode with azimuthal number m. The single missing file of the whole paper. From it come the final m<sub>0</sub>, K, Δ<sub>A</sub>, Δ<sub>B</sub>.</td><td>dimensionless</td></tr>
+<tr><td>n<sub>g</sub></td><td>Group index. Enters mode normalisation in the FEM protocol.</td><td>dimensionless</td></tr>
+<tr><td>ℐ<sub>A</sub>, ℐ<sub>B</sub></td><td>Spatial overlap integrals of the two channels over the core: ℐ<sub>A</sub> = ∫χ<sup>(3)</sup>e<sub>m</sub>*e<sub>u</sub>*e<sub>v</sub>e<sub>p2</sub> / ε<sub>0</sub> and ℐ<sub>B</sub> = ∫χ<sup>(3)</sup>(e<sub>m</sub>*)<sup>2</sup>e<sub>u</sub>e<sub>p3</sub> / ε<sub>0</sub>.</td><td>m<sup>−3</sup></td></tr>
+<tr><td>e<sub>μ</sub></td><td>Normalised mode: e<sub>μ</sub> = ẽ<sub>μ</sub>e<sup>im<sub>μ</sub>φ</sup> with ∫ε<sub>r</sub>|e<sub>μ</sub>|<sup>2</sup>d<sup>3</sup>r = 1.</td><td>m<sup>−3/2</sup></td></tr>
+<tr><td>R, w, h</td><td>Resonator geometry: radius R = 20 μm adopted, width w = 0.80 μm, height h = 0.40 μm.</td><td>μm</td></tr>
+<tr><td>Q</td><td>Quality factor. Adopted design Q = 10<sup>7</sup>.</td><td>dimensionless</td></tr>
+<tr><td>P</td><td>Input pump power. Adopted design P = 500 mW.</td><td>W</td></tr>
+<tr><td>N<sub>pump</sub></td><td>Intracavity pump photon number at critical coupling and resonance: N<sub>p</sub> = P/(ħωκ). Value: 6.43×10<sup>10</sup>.</td><td>dimensionless</td></tr>
+<tr><td>a<sub>μ</sub>, a<sub>μ</sub><sup>†</sup></td><td>Annihilation and creation operators of mode μ. They satisfy a<sub>m</sub><sup>†</sup>|1<sub>m</sub>⟩ = √2|2<sub>m</sub>⟩ — the origin of the √2 factor.</td><td>dimensionless</td></tr>
+<tr><td>L<sub>μ,eff</sub>, A<sub>eff</sub>, ρ̄</td><td>Effective jump operator, effective evolution generator, and steady-state density matrix in the Lindblad-Lyapunov form.</td><td>rad/s</td></tr>
+</table>
+</section>
+
+<!-- ================= Full Derivations ================= -->
+<section id="deriv"><h2>3. Full Derivations</h2>
+<p>This section is the heart of the paper. Every equation here has steps; it is not a ready-made result. If one step falls, the result falls with it — that is what it means for the tree to be structural.</p>
+
+<h3>Derivation 1: From the Hamiltonian to g<sub>A</sub> and g<sub>B</sub> — resolving √2</h3>
+<div class="step"><b>Step 1 — Starting point.</b> Third-order nonlinear Hamiltonian in an isotropic medium, for the dominant x polarisation:</div>
+<div class="eq">H<sub>NL</sub> = −(ε<sub>0</sub>/4) ∫ χ<sup>(3)</sup><sub>xxxx</sub> E<sub>x</sub><sup>4</sup> d<sup>3</sup>r</div>
+<div class="step"><b>Step 2 — Field quantisation.</b> Each mode μ contributes a creation and annihilation factor:</div>
+<div class="eq">E<sub>x</sub> = Σ<sub>μ</sub> √(ħω<sub>μ</sub>/2ε<sub>0</sub>) [ e<sub>μ</sub>a<sub>μ</sub> + e<sub>μ</sub>*a<sub>μ</sub><sup>†</sup> ]</div>
+<div class="step"><b>Step 3 — Fourth power.</b> Inserting the quantisation into E<sub>x</sub><sup>4</sup> gives terms of the form a<sup>†</sup>a<sup>†</sup>aa. The coefficient of one term before summing over permutations is 1/4 from H<sub>NL</sub> times 1/4 from four factors √(1/2).</div>
+<div class="step"><b>Step 4 — Counting permutations.</b> The number of distinct permutations for a term with four different modes is 4! = 24, and for a term with one mode repeated twice is 4!/2! = 12. After keeping only approximately energy-conserving terms (rotating-wave approximation) and summing over permutations, the common prefactor for both channels collapses to:</div>
+<div class="eq">(1/4)·(1/4)·6 = 3/8</div>
+<p>where 6 is the number of permutations remaining after the rotating-wave approximation for a two-photon to two-photon channel. Hence the 3/8 prefactor is not a choice; it is a result of the sum.</p>
+<div class="step"><b>Step 5 — First channel.</b> Apply this to v+p<sub>2</sub>→m+u, with four different modes:</div>
+<div class="eq">g<sub>A</sub> = −[3ħ√(ω<sub>m</sub>ω<sub>u</sub>ω<sub>v</sub>ω<sub>p2</sub>)/8] ε<sub>0</sub>ℐ<sub>A</sub></div>
+<div class="eq">ℐ<sub>A</sub> = ∫<sub>core</sub> χ<sup>(3)</sup><sub>xxxx</sub> e<sub>m</sub>* e<sub>u</sub>* e<sub>v</sub> e<sub>p2</sub> d<sup>3</sup>r / ε<sub>0</sub></div>
+<div class="step"><b>Step 6 — Second channel.</b> Apply this to u+p<sub>3</sub>→2m, where mode m is repeated in the output:</div>
+<div class="eq">g<sub>B</sub> = −[3ħω<sub>m</sub>√(ω<sub>u</sub>ω<sub>p3</sub>)/8] ε<sub>0</sub>ℐ<sub>B</sub></div>
+<div class="eq">ℐ<sub>B</sub> = ∫<sub>core</sub> χ<sup>(3)</sup><sub>xxxx</sub> (e<sub>m</sub>*)<sup>2</sup> e<sub>u</sub> e<sub>p3</sub> d<sup>3</sup>r / ε<sub>0</sub></div>
+<div class="step"><b>Step 7 — Resolving √2.</b> The two integrals are fully symmetrised with a common 3/8 prefactor. The only difference: repetition of m makes the Fock-state matrix element carry a bosonic counting factor, because a<sub>m</sub><sup>†</sup>|1<sub>m</sub>⟩ = √2 |2<sub>m</sub>⟩:</div>
+<div class="eq">⟨2<sub>m</sub>| H/ħ |u, p<sub>3</sub>⟩ = √2 g<sub>B</sub></div>
+<div class="warn"><b>Honest conclusion:</b> √2 belongs to the state, not to the coupling, and does not enter g<sub>B</sub> itself. This resolves the ambiguity by derivation, not by convention.</div>
+
+<h3>Derivation 2: From dispersion to Δ<sub>A</sub>, Δ<sub>B</sub> and K</h3>
+<div class="step"><b>Step 1 — Dispersion expansion.</b> Around m<sub>0</sub>:</div>
+<div class="eq">ω(μ) = ω<sub>0</sub> + D<sub>1</sub>μ + (D<sub>2</sub>/2)μ<sup>2</sup>, &nbsp; K ≡ D<sub>2</sub>/(4π) Hz</div>
+<div class="step"><b>Step 2 — Definition of mismatch.</b> For each channel, mismatch is output frequencies minus input frequencies. Inserting the generalised azimuthal assignment m<sub>u</sub>, m<sub>m</sub>, m<sub>v</sub>, m<sub>p2</sub>, m<sub>p3</sub> into ω(μ), the D<sub>1</sub> terms partly cancel, and only D<sub>2</sub> terms remain — because D<sub>1</sub> is linear and respects azimuthal conservation, while D<sub>2</sub> is quadratic and breaks it by an amount depending on squared displacements.</div>
+<div class="step"><b>Step 3 — General result.</b></div>
+<div class="eq">Δ<sub>A</sub>/2π = −K(48k<sup>2</sup>+28k+4), &nbsp; Δ<sub>B</sub>/2π = −K(8k<sup>2</sup>+8k+2)</div>
+<div class="eq">Δ<sub>net</sub>/2π = −K(56k<sup>2</sup>+36k+6)</div>
+<div class="step"><b>Step 4 — At k = 3.</b></div>
+<div class="eq">Δ<sub>A</sub>/2π = −520K, &nbsp; Δ<sub>B</sub>/2π = −98K, &nbsp; Δ<sub>net</sub>/2π = −618K</div>
+<div class="warn"><b>Why this matters:</b> Everything after this depends on K. Without K from FEM, Δ<sub>A</sub>, Δ<sub>B</sub> are only relative numbers, and Δ<sub>r</sub> and G<sub>eff</sub> cannot be computed numerically. This is the declared missing item.</div>
+
+<h3>Derivation 3: Linking Δ<sub>r</sub> — why it is not free</h3>
+<div class="step"><b>Step 1 — Defining the two detunings.</b></div>
+<div class="eq">δ<sub>p2</sub> = Δ<sub>A</sub>−Δ<sub>r</sub>, &nbsp; δ<sub>p3</sub> = Δ<sub>B</sub>+Δ<sub>r</sub></div>
+<div class="step"><b>Step 2 — Adding.</b> Adding the two equations cancels Δ<sub>r</sub> itself:</div>
+<div class="eq">δ<sub>p2</sub>+δ<sub>p3</sub> = Δ<sub>net</sub></div>
+<p>Hence Δ<sub>r</sub> is one operating degree of freedom that moves energy between the channels without changing the sum. But it is not free without constraint: its constraint is in the next derivation.</p>
+
+<h3>Derivation 4: Open Schrieffer-Wolff elimination — step by step</h3>
+<div class="step"><b>Step 1 — Intermediate-mode equation.</b></div>
+<div class="eq">ċ<sub>r</sub> = −(κ<sub>r</sub>+iΔ<sub>r</sub>)c<sub>r</sub> − i(G<sub>A</sub>c<sub>v</sub> + G<sub>B</sub>*c<sub>3k</sub>), &nbsp; 𝒟 = Δ<sub>r</sub><sup>2</sup>+κ<sub>r</sub><sup>2</sup></div>
+<div class="step"><b>Step 2 — Adiabatic elimination.</b> If mode r is fast-decaying / far-detuned compared with the coupling, i.e. |Δ<sub>r</sub>+iκ<sub>r</sub>| ≫ |G<sub>A</sub>|, |G<sub>B</sub>|, we set ċ<sub>r</sub> ≈ 0 and solve for c<sub>r</sub>:</div>
+<div class="eq">c<sub>r</sub> ≈ −i(G<sub>A</sub>c<sub>v</sub> + G<sub>B</sub>*c<sub>3k</sub>) / (κ<sub>r</sub>+iΔ<sub>r</sub>)</div>
+<div class="step"><b>Step 3 — Substitution.</b> Inserting c<sub>r</sub> into the equations for c<sub>v</sub>, c<sub>3k</sub> produces four effective terms:</div>
+<div class="eq">γ<sub>v</sub>=κ<sub>r</sub>|G<sub>A</sub>|<sup>2</sup>/𝒟, &nbsp; γ<sub>3</sub>=κ<sub>r</sub>|G<sub>B</sub>|<sup>2</sup>/𝒟, &nbsp; γ<sub>v3</sub>=κ<sub>r</sub>G<sub>A</sub>*G<sub>B</sub>*/𝒟</div>
+<div class="eq">√6 G<sub>2</sub> = −Δ<sub>r</sub>G<sub>A</sub>*G<sub>B</sub>*/𝒟</div>
+<p>The real part of the denominator gives the loss γ, the imaginary part gives the effective coupling G<sub>2</sub>. This is why the elimination is called “open”: because κ<sub>r</sub> is not zero, elimination produces real loss, not only closed coupling.</p>
+<div class="step"><b>Step 4 — Testing the condition with numbers.</b> At the adopted design |G<sub>A</sub>|/2π = 0.894 MHz. Define η = |Δ<sub>r</sub>+iκ<sub>r</sub>|/|G<sub>A</sub>|. Elimination is reliable at η ≥ 10, so it requires:</div>
+<div class="eq">√(Δ<sub>r</sub><sup>2</sup>+κ<sub>r</sub><sup>2</sup>)/2π ≥ 8.94 MHz &nbsp; (η ≥ 10)</div>
+<div class="warn"><b>Declared falsification condition:</b> If FEM gives a K that makes the available |Δ<sub>r</sub>| smaller than this bound with small κ<sub>r</sub>, elimination fails at this design, and G<sub>eff</sub> computed with it fails with it.</div>
+
+<h3>Derivation 5: Lindblad and Lyapunov — why the injection term was removed</h3>
+<div class="step"><b>Step 1 — Effective jump operator.</b> After elimination, loss through r becomes an effective jump:</div>
+<div class="eq">L<sub>μ,eff</sub> = −[√(2κ<sub>μ</sub>)/(κ<sub>r</sub>+iΔ<sub>r</sub>)] |loss<sub>r,μ</sub>⟩ (G<sub>A</sub>⟨e<sub>v</sub>| + G<sub>B</sub>*⟨e<sub>3k</sub>|)</div>
+<div class="step"><b>Step 2 — Steady-state equation.</b> The steady state ρ̄ satisfies ℒρ̄ = 0, i.e.:</div>
+<div class="eq">ℒρ̄ = 0 ⟺ A<sub>eff</sub>ρ̄ + ρ̄A<sub>eff</sub><sup>†</sup> = Σ<sub>α</sub> L<sub>α,eff</sub> ρ̄ L<sub>α,eff</sub><sup>†</sup></div>
+<div class="step"><b>Step 3 — The correction.</b> In an older form there was a term |e<sub>0</sub>⟩⟨e<sub>0</sub>| on the right-hand side, as if it created photons from nothing. This term was removed: it holds only with a declared injection source (pump, heat, or external drive) entering A<sub>eff</sub> explicitly. Without it, the equation does not preserve probability.</div>
+
+<h3>Derivation 6: From P and Q to G<sub>A</sub>/κ — the honest number</h3>
+<div class="step"><b>Step 1 — κ from Q.</b> Definition: κ = ω/(2Q) amplitude, 2κ energy. At Q = 10<sup>7</sup>: κ/2π = 9.66 MHz.</div>
+<div class="step"><b>Step 2 — Pump photon number.</b> At critical coupling κ<sub>ext</sub> = κ/2 and resonance: N<sub>p</sub> = P/(ħωκ). At P = 500 mW: N<sub>pump</sub> = 6.43×10<sup>10</sup>.</div>
+<div class="step"><b>Step 3 — Enhanced coupling.</b> G<sub>A</sub> = g<sub>A</sub>·√N<sub>pump</sub>. With g<sub>A</sub>/2π = 3.524 Hz from test fields: G<sub>A</sub>/2π = 0.894 MHz.</div>
+<div class="step"><b>Step 4 — The decisive ratio.</b></div>
+<div class="eq">G<sub>A</sub>/κ = 0.894 / 9.66 = 0.092 ≪ 1</div>
+<div class="warn"><b>Verdict:</b> To cross the threshold G/κ ~ 1 we need at least a factor ~11 increase in g, or higher Q, or higher P, or smaller R. This is not a failure — it is the declared bound that draws the next road.</div>
+</section>
+
+<section id="s2"><h2>4. First Branch: Table One — Azimuthal Selectivity</h2>
+<h3>Generalized azimuthal assignment</h3>
+<div class="eq">m<sub>u</sub>=m<sub>0</sub>−4, &nbsp; m<sub>m</sub>=m<sub>0</sub>+2k−3, &nbsp; m<sub>v</sub>=m<sub>0</sub>+6k−2, &nbsp; m<sub>p2</sub>=m<sub>0</sub>−4k−5, &nbsp; m<sub>p3</sub>=m<sub>0</sub>+4k−2</div>
+<p>Reference design R = 100 μm, m<sub>0</sub> = 733. Adopted design R = 20 μm, w = 0.80 μm, h = 0.40 μm, m<sub>0</sub> = 147 temporarily from scaling 733×20/100, to be fixed finally from FEM n<sub>eff</sub>(m).</p>
+<h3>Channel enumeration</h3>
+<p>A χ<sup>(3)</sup> channel inside the five-mode set is a + b → c + d with Δm = (m<sub>c</sub>+m<sub>d</sub>) − (m<sub>a</sub>+m<sub>b</sub>) = 0. Pairs with repetition from 5 modes: C(5+2−1, 2) = 15. Raw total 15×15 = 225 combinations. After excluding the trivial channel, a channel and its reverse, and channels touching neither u nor m, only eight channels touching the bridge remain.</p>
+<h3>Result</h3>
+<table><tr><th>Channel</th><th>Δm</th><th>Verdict at k=3</th></tr>
+<tr><td>v + p<sub>2</sub> → m + u</td><td>0</td><td class="g">Allowed</td></tr>
+<tr><td>u + p<sub>3</sub> → 2m</td><td>0</td><td class="g">Allowed</td></tr>
+<tr><td>p<sub>2</sub> + p<sub>3</sub> → m + u</td><td>2k</td><td class="r">Forbidden — 6</td></tr>
+<tr><td>2p<sub>2</sub> → 2m</td><td>12k+4</td><td class="r">Forbidden — 40</td></tr>
+<tr><td>2p<sub>3</sub> → 2u</td><td>−8k−4</td><td class="r">Forbidden — 28</td></tr>
+<tr><td>v + p<sub>2</sub> → 2m</td><td>2k+1</td><td class="r">Forbidden — 7</td></tr>
+<tr><td>v + p<sub>3</sub> → 2m</td><td>−6k−2</td><td class="r">Forbidden — 20</td></tr>
+<tr><td>p<sub>2</sub> + p<sub>3</sub> → 2m</td><td>4k+1</td><td class="r">Forbidden — 13</td></tr></table>
+<p class="cap">The root is closed: for k ≥ 3 the smallest forbidden |Δm| = 6.</p></section>
+
+<section id="s3"><h2>5. Second Branch: The Bridge — Table Two Corrected</h2>
+<h3>Derivation of g<sub>A</sub> and g<sub>B</sub> — short version (full detail in Derivations)</h3>
+<div class="eq">H<sub>NL</sub> = −(ε<sub>0</sub>/4) ∫ χ<sup>(3)</sup><sub>xxxx</sub> E<sub>x</sub><sup>4</sup> d<sup>3</sup>r</div>
+<div class="eq">E<sub>x</sub> = Σ<sub>μ</sub> √(ħω<sub>μ</sub>/2ε<sub>0</sub>) [ e<sub>μ</sub>a<sub>μ</sub> + e<sub>μ</sub>*a<sub>μ</sub><sup>†</sup> ]</div>
+<p>After the rotating-wave approximation and summation over permutations: (1/4)·(1/4)·6 = 3/8.</p>
+<div class="eq">g<sub>A</sub> = −[3ħ√(ω<sub>m</sub>ω<sub>u</sub>ω<sub>v</sub>ω<sub>p2</sub>)/8] ε<sub>0</sub>ℐ<sub>A</sub></div>
+<div class="eq">g<sub>B</sub> = −[3ħω<sub>m</sub>√(ω<sub>u</sub>ω<sub>p3</sub>)/8] ε<sub>0</sub>ℐ<sub>B</sub></div>
+<div class="eq">⟨2<sub>m</sub>| H/ħ |u, p<sub>3</sub>⟩ = √2 g<sub>B</sub></div>
+<p>√2 belongs to the state, not to the coupling. Full detail: <a href="#deriv">Derivation 1</a>.</p>
+<h3>The Δ<sub>r</sub> link</h3>
+<div class="eq">δ<sub>p2</sub> = Δ<sub>A</sub>−Δ<sub>r</sub>, &nbsp; δ<sub>p3</sub> = Δ<sub>B</sub>+Δ<sub>r</sub>, &nbsp; δ<sub>p2</sub>+δ<sub>p3</sub> = Δ<sub>net</sub></div>
+<h3>Open Schrieffer-Wolff elimination</h3>
+<div class="eq">ċ<sub>r</sub> = −(κ<sub>r</sub>+iΔ<sub>r</sub>)c<sub>r</sub> − i(G<sub>A</sub>c<sub>v</sub> + G<sub>B</sub>*c<sub>3k</sub>), &nbsp; 𝒟 = Δ<sub>r</sub><sup>2</sup>+κ<sub>r</sub><sup>2</sup></div>
+<div class="eq">γ<sub>v</sub>=κ<sub>r</sub>|G<sub>A</sub>|<sup>2</sup>/𝒟, &nbsp; γ<sub>3</sub>=κ<sub>r</sub>|G<sub>B</sub>|<sup>2</sup>/𝒟, &nbsp; γ<sub>v3</sub>=κ<sub>r</sub>G<sub>A</sub>*G<sub>B</sub>*/𝒟</div>
+<div class="eq">√6 G<sub>2</sub> = −Δ<sub>r</sub>G<sub>A</sub>*G<sub>B</sub>*/𝒟</div>
+<p>Under the condition |Δ<sub>r</sub>+iκ<sub>r</sub>| ≫ |G<sub>A</sub>|, |G<sub>B</sub>|. At the adopted design |G<sub>A</sub>|/2π = 0.894 MHz, requiring √(Δ<sub>r</sub><sup>2</sup>+κ<sub>r</sub><sup>2</sup>)/2π ≥ 8.94 MHz at η ≥ 10. This is the declared falsification condition.</p>
+<h3>Dispersion and K</h3>
+<div class="eq">Δ<sub>A</sub>/2π = −K(48k<sup>2</sup>+28k+4), &nbsp; Δ<sub>B</sub>/2π = −K(8k<sup>2</sup>+8k+2)</div>
+<div class="eq">Δ<sub>net</sub>/2π = −K(56k<sup>2</sup>+36k+6)</div>
+<p>At k = 3: Δ<sub>A</sub>/2π = −520K, Δ<sub>B</sub>/2π = −98K, Δ<sub>net</sub>/2π = −618K.</p>
+<h3>Lindblad and Lyapunov — corrected</h3>
+<div class="eq">L<sub>μ,eff</sub> = −[√(2κ<sub>μ</sub>)/(κ<sub>r</sub>+iΔ<sub>r</sub>)] |loss<sub>r,μ</sub>⟩ (G<sub>A</sub>⟨e<sub>v</sub>| + G<sub>B</sub>*⟨e<sub>3k</sub>|)</div>
+<div class="eq">ℒρ̄ = 0 ⟺ A<sub>eff</sub>ρ̄ + ρ̄A<sub>eff</sub><sup>†</sup> = Σ<sub>α</sub> L<sub>α,eff</sub> ρ̄ L<sub>α,eff</sub><sup>†</sup></div>
+<p>The term |e<sub>0</sub>⟩⟨e<sub>0</sub>| is removed.</p></section>
+
+<section id="s4"><h2>6. Physics: From Bridge to Measurement</h2>
+<h3>FEM protocol</h3>
+<table><tr><th>Step</th><th>Input</th><th>Output</th></tr>
+<tr><td>1. Mode</td><td>∇×(μ<sub>r</sub><sup>−1</sup>∇×E<sub>m</sub>) − (ω<sub>m</sub>/c)<sup>2</sup>ε<sub>r</sub>E<sub>m</sub> = 0</td><td>E<sub>μ</sub>, n<sub>eff</sub>, n<sub>g</sub></td></tr>
+<tr><td>2. Normalization</td><td>ẽ<sub>μ</sub> = E<sub>μ</sub>/√(2π∬ε<sub>0</sub>n<sub>eff</sub>n<sub>g</sub>|E<sub>μ</sub>|<sup>2</sup>)</td><td>e<sub>μ</sub></td></tr>
+<tr><td>3. Material</td><td>χ<sup>(3)</sup><sub>xxxx</sub> = (4/3)ε<sub>0</sub>cn<sub>0</sub><sup>2</sup>n<sub>2</sub>, n<sub>2</sub>=2.4×10<sup>−19</sup> m<sup>2</sup>/W</td><td>χ<sup>(3)</sup><sub>ijkl</sub></td></tr>
+<tr><td>4-5. Coupling</td><td>g<sub>A</sub>, g<sub>B</sub> by core integration with factor 3/8</td><td>g<sub>A</sub>, g<sub>B</sub> from FEM</td></tr>
+<tr><td>6. Dispersion</td><td>ω<sub>m</sub> = mc/[R n<sub>eff</sub>(m)]</td><td>D<sub>1</sub>, D<sub>2</sub>, K, Δ<sub>A</sub>, Δ<sub>B</sub></td></tr></table>
+<p class="cap">FEM protocol — one output closes every gap.</p>
+<h3>Honest numerical results</h3>
+<ul>
+<li>κ = ω/(2Q) amplitude; energy decay 2κ. At critical coupling κ<sub>ext</sub> = κ/2: N<sub>p</sub> = P/(ħωκ).</li>
+<li>R = 20 μm, Q = 10<sup>7</sup>, P = 500 mW:</li>
+</ul>
+<div class="eq">g<sub>A</sub>/2π = 3.524 Hz, &nbsp; N<sub>pump</sub> = 6.43×10<sup>10</sup>, &nbsp; κ/2π = 9.66 MHz</div>
+<div class="eq">G<sub>A</sub>/2π = 0.894 MHz, &nbsp; G<sub>A</sub>/κ = 0.092</div>
+<p>g<sub>A</sub>, g<sub>B</sub> are from test fields, not FEM. G<sub>eff</sub> is not computed before the true K, Δ<sub>r</sub>, and κ<sub>r</sub>.</p></section>
+
+<section id="s5"><h2>7. The Return: To the Root with an Honest Verdict</h2>
+<p>The journey began at a root asking: does mathematics forbid the competing channels? Answer: yes, closed.<br>
+It passed the bridge asking: is the derivation corrected? Answer: yes, after four corrections.<br>
+It reached physics asking: have we crossed? Answer: not yet, G<sub>A</sub>/κ = 0.092 ≪ 1.</p>
+<h3>What is proved, what is computed, what is missing</h3>
+<table><tr><th>Status</th><th>Items</th></tr>
+<tr><td class="g">Proved mathematically</td><td>Enumeration of the eight channels and closure of selectivity at k≥3; derivation of g<sub>A</sub>,g<sub>B</sub> with factor 3/8 and resolution of √2; the Δ<sub>r</sub> link; Schrieffer-Wolff forms with their condition; Lindblad-Lyapunov without an injection term</td></tr>
+<tr><td><b>Computed from test fields</b></td><td>g<sub>A</sub>/2π=3.524 Hz; N<sub>pump</sub>=6.43×10<sup>10</sup>; G<sub>A</sub>/κ=0.092; elimination bound ≥8.94 MHz at η≥10</td></tr>
+<tr><td class="r">Declared missing</td><td>n<sub>eff</sub>(m) from FEM; final m<sub>0</sub>, K, Δ<sub>A</sub>, Δ<sub>B</sub>; true κ<sub>r</sub>; g<sub>A</sub>,g<sub>B</sub> from FEM; G<sub>eff</sub> numerically</td></tr></table>
+<p class="cap">No item moves from one row to another without new evidence.</p></section>
+
+<section id="s6"><h2>8. Conclusion</h2>
+<p>The Jabri Structural Tree journey is structurally complete: from its root, to its bridge, to physics, and back. <b>Final verdict: the bridge is corrected, and not yet closed numerically — G<sub>A</sub>/κ = 0.092.</b></p>
+<h3>References</h3>
+<ol>
+<li>G. P. Agrawal, <i>Nonlinear Fiber Optics</i>, 6th ed., Academic Press, 2019.</li>
+<li>R. W. Boyd, <i>Nonlinear Optics</i>, 4th ed., Academic Press, 2020.</li>
+<li>T. J. Kippenberg et al., Dissipative Kerr solitons in optical microresonators, <i>Science</i> 361, eaan8083 (2018).</li>
+<li>J. R. Schrieffer, P. A. Wolff, <i>Phys. Rev.</i> 149, 491 (1966).</li>
+<li>G. Lindblad, <i>Commun. Math. Phys.</i> 48, 119 (1976).</li>
+</ol>
+<h3>Appendix: Numerical verification code</h3>
+<pre># kappa = omega/(2*Q), Np = P/(hbar*omega*kappa)
+# GA = 3.524*sqrt(Np), GA/2pi = 0.894 MHz, GA/kappa = 0.092
+# SW bound &gt;= 8.94 MHz (eta&gt;=10)
+# G_eff: not computed - K and Delta_r not yet extracted</pre>
+</section>
+
+<section id="links"><h2>Appendix: Latest Releases — Links Only</h2>
+<p style="text-align:center">JST-17 AB — Tree v9.9.0 — 16 December 2026<br>From Sana'a to the World.</p>
+<div id="rels"></div>
+</section>
+
+<section id="imgs"><h2>Appendix: JST Tree Figures — 1 to 10</h2>
+<div id="figs"></div>
+</section>
+
+</div>
+<footer>
+<div>jabri-com.vercel.app &nbsp;|&nbsp; DOI: 10.5281/zenodo.24843146</div>
+<div>From Sana'a to the World — Eng. Abdulla Mohammed Nasser Al-Jabri</div>
+</footer>
+
+<script>
+var rels=[
+["1. v9.9.0 — Latest","10.5281/zenodo.25298518","https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0","https://zenodo.org/records/25298518"],
+["2. v9.8.0","10.5281/zenodo.25297599","https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0","https://zenodo.org/records/25297599"],
+["3. v9.7.0","10.5281/zenodo.25295795","https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0","https://zenodo.org/records/25295795"],
+["4. v9.6.0","10.5281/zenodo.25294986","https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0","https://zenodo.org/records/25294986"],
+["5. v4.4.4 — JST-DNA Memory","10.5281/zenodo.25261372","https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4","https://zenodo.org/records/25261372"],
+["6. v4.3.3 — What Theory","10.5281/zenodo.25259668","https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3","https://zenodo.org/records/25259668"],
+["7. v4.2.2 — What Story","10.5281/zenodo.25258154","https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2","https://zenodo.org/records/25258154"],
+["8. v4.1.1 — JST Tree Bridge","10.5281/zenodo.25257034","https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1","https://zenodo.org/records/25257034"],
+["9. v3.0.0 — JST Tree Sample Test","10.5281/zenodo.25164907","https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0","https://zenodo.org/records/25164907"],
+["10. v2.0.0 — JST Tree Challenge","10.5281/zenodo.25156389","https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0","https://zenodo.org/records/25156389"]
+];
+var h="";
+for(var i=0;i<rels.length;i++){var r=rels[i];
+h+='<div class="rel"><b>'+r[0]+'</b><br>DOI: '+r[1]+'<br>Release: <a href="'+r[2]+'">'+r[2]+'</a><br>Zenodo: <a href="'+r[3]+'">'+r[3]+'</a></div>';}
+document.getElementById("rels").innerHTML=h;
+var f="";
+for(var n=1;n<=10;n++){
+f+='<figure><img src="jst-tree'+n+'.png" alt="JST Tree — Figure '+n+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">'
++'<div class="miss"><b>Figure '+n+' missing</b><br>Place file jst-tree'+n+'.png beside this file</div>'
++'<figcaption>JST Tree — Figure '+n+'</figcaption></figure>';}
+document.getElementById("figs").innerHTML=f;
+</script>
+
+
+<!-- ================= APPENDIX — آخر الإصدارات — Latest Versions — START ================= -->
+<style>
+  .jst-appendix-wrap{margin:30px 0;border:2px solid #0b6b3a;border-radius:14px;overflow:hidden;font-family:inherit}
+  .jst-appendix-btn{width:100%;padding:16px 18px;border:0;cursor:pointer;background:#0b6b3a;color:#fff;font-size:18px;font-weight:800;display:flex;justify-content:space-between;align-items:center;text-align:start}
+  .jst-appendix-btn:hover{background:#084d29}
+  .jst-appendix-btn span.arrow{font-size:22px;transition:transform .25s}
+  .jst-appendix-btn[aria-expanded="true"] span.arrow{transform:rotate(180deg)}
+  .jst-appendix-content{display:none;padding:20px;background:#f7fff9}
+  .jst-appendix-content.open{display:block}
+  .jst-appendix-content h3{margin:22px 0 8px;color:#0b6b3a}
+  .jst-appendix-content h3:first-child{margin-top:0}
+  .jst-appendix-content ol{line-height:1.9;padding-inline-start:22px}
+  .jst-appendix-content a{word-break:break-all;color:#0b5394}
+  .jst-appendix-content .doi-box{background:#fff;border:1px solid #cfe8d8;border-radius:10px;padding:12px 14px;margin:8px 0 18px;line-height:1.8}
+  .jst-appendix-footer{text-align:center;line-height:1.9;margin-top:20px;font-style:italic}
+</style>
+
+<div class="jst-appendix-wrap" dir="rtl">
+  <button type="button" class="jst-appendix-btn" id="jstAppendixBtn" aria-expanded="false" aria-controls="jstAppendixContent" onclick="document.getElementById('jstAppendixContent').classList.toggle('open');var b=document.getElementById('jstAppendixBtn');var o=document.getElementById('jstAppendixContent').classList.contains('open');b.setAttribute('aria-expanded',o);document.getElementById('jstAppendixLabel').textContent=o?'إخفاء آخر الإصدارات — Hide Latest Versions':'إظهار آخر الإصدارات — Show Latest Versions';">
+    <span id="jstAppendixLabel">إظهار آخر الإصدارات — Show Latest Versions</span>
+    <span class="arrow">▼</span>
+  </button>
+
+  <div class="jst-appendix-content" id="jstAppendixContent">
+
+    <h2 style="text-align:center;margin-top:0">آخر الإصدارات — Latest Versions</h2>
+
+    <!-- 1. v9.9.0 -->
+    <h3>1. v9.9.0 — JST Tree code jst 81-102 — الأحدث</h3>
+    <ol>
+      <li><b>v9.9.0 - JST Tree code jst81-102 repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.9.0 - JST Tree code jst81-102 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0</a></li>
+      <li><b>v9.9.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25298518" target="_blank" rel="noopener">https://zenodo.org/records/25298518</a></li>
+      <li><b>v9.9.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25298518" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25298518</a></li>
+      <li><b>v9.9.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25298518" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25298518</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25298518<br><b>Version:</b> v9.9.0<br><b>Name:</b> JST Tree code jst 81-102</div>
+
+    <!-- 2. v9.8.0 -->
+    <h3>2. v9.8.0 — JST Tree code 71-80</h3>
+    <ol>
+      <li><b>v9.8.0 - Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.8.0 - JST Tree code 71-80 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0</a></li>
+      <li><b>v9.8.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25297599" target="_blank" rel="noopener">https://zenodo.org/records/25297599</a></li>
+      <li><b>v9.8.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25297599" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25297599</a></li>
+      <li><b>v9.8.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25297599" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25297599</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25297599<br><b>Version:</b> v9.8.0<br><b>Name:</b> JST Tree code 71-80</div>
+
+    <!-- 3. v9.7.0 -->
+    <h3>3. v9.7.0 — JST Tree code 61-70</h3>
+    <ol>
+      <li><b>v9.7.0 - Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.7.0 - JST Tree code 61-70 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0</a></li>
+      <li><b>v9.7.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25295795" target="_blank" rel="noopener">https://zenodo.org/records/25295795</a></li>
+      <li><b>v9.7.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25295795" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25295795</a></li>
+      <li><b>v9.7.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25295795" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25295795</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25295795<br><b>Version:</b> v9.7.0<br><b>Name:</b> JST Tree code 61-70</div>
+
+    <!-- 4. v9.6.0 -->
+    <h3>4. v9.6.0 — JST Tree code jst-51 to 60</h3>
+    <ol>
+      <li><b>v9.6.0 - JST repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v9.6.0 - JST Tree code jst-51 to 60 release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0</a></li>
+      <li><b>v9.6.0 - Zenodo link</b><br><a href="https://zenodo.org/records/25294986" target="_blank" rel="noopener">https://zenodo.org/records/25294986</a></li>
+      <li><b>v9.6.0 - DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25294986" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25294986</a></li>
+      <li><b>v9.6.0 - OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25294986" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25294986</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25294986<br><b>Version:</b> v9.6.0<br><b>Name:</b> JST Tree code jst-51 to 60</div>
+
+    <!-- 5. v4.4.4 -->
+    <h3>5. v4.4.4 — JST-DNA Memory</h3>
+    <ol>
+      <li><b>v4.4.4 - JST-DNA repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.4.4 - JST-DNA Memory release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4</a></li>
+      <li><b>v4.4.4 - DNA Zenodo link</b><br><a href="https://zenodo.org/records/25261372" target="_blank" rel="noopener">https://zenodo.org/records/25261372</a></li>
+      <li><b>v4.4.4 - DNA DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25261372" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25261372</a></li>
+      <li><b>v4.4.4 - DNA OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25261372" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25261372</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25261372<br><b>Version:</b> v4.4.4<br><b>Name:</b> JST-DNA Memory</div>
+
+    <!-- 6. v4.3.3 -->
+    <h3>6. v4.3.3 — What Theory</h3>
+    <ol>
+      <li><b>v4.3.3 - What Theory repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.3.3 - What Theory release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3</a></li>
+      <li><b>v4.3.3 - What Theory Zenodo link</b><br><a href="https://zenodo.org/records/25259668" target="_blank" rel="noopener">https://zenodo.org/records/25259668</a></li>
+      <li><b>v4.3.3 - What Theory DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25259668" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25259668</a></li>
+      <li><b>v4.3.3 - What Theory OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25259668" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25259668</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25259668<br><b>Version:</b> v4.3.3<br><b>Name:</b> What Theory</div>
+
+    <!-- 7. v4.2.2 -->
+    <h3>7. v4.2.2 — What Story</h3>
+    <ol>
+      <li><b>v4.2.2 - What Story repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.2.2 - What Story release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2</a></li>
+      <li><b>v4.2.2 - What Story Zenodo link</b><br><a href="https://zenodo.org/records/25258154" target="_blank" rel="noopener">https://zenodo.org/records/25258154</a></li>
+      <li><b>v4.2.2 - What Story DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25258154" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25258154</a></li>
+      <li><b>v4.2.2 - What Story OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25258154" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25258154</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25258154<br><b>Version:</b> v4.2.2<br><b>Name:</b> What Story</div>
+
+    <!-- 8. v4.1.1 -->
+    <h3>8. v4.1.1 — JST Tree Bridge</h3>
+    <ol>
+      <li><b>v4.1.1 - JST Tree Bridge Repo link</b><br><a href="https://github.com/Jabri-web/jabri.com" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge release link</b><br><a href="https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1" target="_blank" rel="noopener">https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge Zenodo link</b><br><a href="https://zenodo.org/records/25257034" target="_blank" rel="noopener">https://zenodo.org/records/25257034</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge DOI link</b><br><a href="https://doi.org/10.5281/zenodo.25257034" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25257034</a></li>
+      <li><b>v4.1.1 - JST Tree Bridge OpenAIRE link</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25257034" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25257034</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25257034<br><b>Version:</b> v4.1.1<br><b>Name:</b> JST Tree Bridge</div>
+
+    <!-- 9. v3.0.0 -->
+    <h3>9. v3.0.0 — JST Tree Sample Test</h3>
+    <ol>
+      <li><b>v3.0.0 - JST Sample test Repo link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test release link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test Zenodo link</b><br><a href="https://zenodo.org/records/25164907" target="_blank" rel="noopener">https://zenodo.org/records/25164907</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test DOI LINK</b><br><a href="https://doi.org/10.5281/zenodo.25164907" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25164907</a></li>
+      <li><b>v3.0.0 - JST Tree Sample Test OpenAIRE LINK</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25164907<br><b>Version:</b> v3.0.0<br><b>Name:</b> JST Tree Sample Test<br><b>Test Case:</b> Node 16</div>
+
+    <!-- 10. v2.0.0 -->
+    <h3>10. v2.0.0 — JST Tree Challenge</h3>
+    <ol>
+      <li><b>v2.0.0 - JST Tree Challenge Repo link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge release link</b><br><a href="https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0" target="_blank" rel="noopener">https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge Zenodo link</b><br><a href="https://zenodo.org/records/25156389" target="_blank" rel="noopener">https://zenodo.org/records/25156389</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge DOI LINK</b><br><a href="https://doi.org/10.5281/zenodo.25156389" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25156389</a></li>
+      <li><b>v2.0.0 - JST Tree Challenge OpenAIRE LINK</b><br><a href="https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389" target="_blank" rel="noopener">https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389</a></li>
+    </ol>
+    <div class="doi-box"><b>DOI:</b> 10.5281/zenodo.25156389<br><b>Version:</b> v2.0.0<br><b>Name:</b> JST Tree Challenge</div>
+
+    <div class="jst-appendix-footer">
+      JST-17 AB — Tree v9.9.0 — 16 December 2026<br>
+      From Sana'a to the World.<br>
+      Jabri and His Tree Are a World Alone.<br>
+      A + B = U
+    </div>
+
+  </div>
+</div>
+<!-- ================= APPENDIX — END ================= -->
+
+
+<!-- ===== زر JST — v3.1.2 مصحح — عناوين الغرف ===== -->
+<style>
+  .jst-toggle-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold,#a67c1a);background:#141210;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin:18px 0 10px}
+  .jst-toggle-btn:hover{background:#3a2f1a}
+  .jst-folders-footer{border:1px solid var(--line,#e8ddd0);border-radius:14px;background:var(--soft,#faf3e8);padding:14px;margin:10px 0 16px}
+  .jst-folders-footer .wrap{max-width:900px;margin:auto}
+  .jst-folders-footer .group-title{text-align:center;font-weight:800;margin:14px 0 8px;font-size:14px}
+  .jst-folders-footer .top-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .jst-folders-footer .nav-item{display:inline-block;padding:7px 13px;border-radius:999px;border:1px solid var(--gold,#a67c1a);background:#fff;color:var(--ink,#141210);text-decoration:none;font-weight:700;font-size:13px}
+  .jst-folders-footer .nav-item:hover{background:#141210;color:#fff}
+  .jst-back-btn{display:block;margin:12px auto 0;padding:7px 16px;border-radius:999px;border:1px solid var(--line,#e8ddd0);background:#fff;cursor:pointer;font-weight:700}
+  body.dark .jst-folders-footer{background:#1e1a14}
+  body.dark .jst-folders-footer .nav-item{background:#1e1a14;color:#f5ede0}
+  body.dark .jst-back-btn{background:#1e1a14;color:#f5ede0}
+</style>
+
+<div>
+  <button type="button" class="jst-toggle-btn" id="jstToggleBtn" aria-expanded="false" aria-controls="jst-folders-footer">
+    <span class="txt" data-ar="🌴 JST — ملفات شجرة الجبري" data-en="🌴 JST — Al-Jabri Tree Files">🌴 JST — ملفات شجرة الجبري</span>
+    <span id="jstArrow">▾</span>
+  </button>
+</div>
+
+<div id="jst-folders-footer" class="jst-folders-footer" aria-hidden="true" hidden>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/Page11.html" class="nav-item">🏠 <span class="txt" data-ar="واحة الجبري" data-en="Oasis">واحة الجبري</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="📄 النسخة الحالية — V9.9.0" data-en="📄 Current Version — V9.9.0">📄 النسخة الحالية — V9.9.0</span></div>
+    
+    <nav class="top-nav">
+      <!-- صححنا: الأولان تحدي لا نظرية — وأزلنا التكرار jst-tree990/jst-tree990 -->
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/tree99.8-ar.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="Tree derivation — Arabic">الاشتقاق — عربي</spa >الاشتقاق —A<span></a>
+
+      
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-ar.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="Tree derivation — Arabic">الاشتقاق — عربي</spa >الاشتقاق —A<span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-en.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="Tree derivation — E">الاشتقاق — E</spa >الاشتقاق —A<span></a>
+     
+      <a href="https://jabri-com.vercel.app/jst-tree/bridge-proof.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الجسر — عربي" data-en="bridge derivation — Arabic">الاشتقاق — عربي</spa >الاشتقاق —A<span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/bridge-proof-en.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="bridge derivation — E">الاشتقاق — عربي</spa >الاشتقاق —AEspan></a>
+
+
+
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-proof-v7.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة — عربي" data-en="Tree derivation — Arabic">الاشتقاق — عربي</spa >الاشتقاق —A<span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-proof-v7e.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الشجرة-E" data-en="Tree derivation — E">الاشتقاق -E</spa >الاشتقاق —E</span></a>
+
+
+      <a href="https://jabri-com.vercel.app/jst-tree/bridge.html" class="nav-item">📄 <span class="txt" data-ar="اشتقاق الجسر-S" data-en="Tree derivation — A">الاشتقاق -E</spa >الاشتقاق —E</span></a>
+
+
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-index.html" class="nav-item">📄 <span class="txt" data-ar="فهرس الشجرة-E" data-en="Tree index — E">فهرس الشجرة- E</spa >فهرس الشجرة —E</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/tree-index-ar.html" class="nav-item">📄 <span class="txt" data-ar="فهرس الشجرة-A" data-en="Tree index — E">فهرس الشجرة- A</spa >فهرس الشجرة —A</span></a>
+
+      
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-challenge.html" class="nav-item">📄 <span class="txt" data-ar="التحدي — عربي" data-en="Challenge — Arabic">التحدي — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-challenge-en.html" class="nav-item">📄 <span class="txt" data-ar="التحدي — إنجليزي" data-en="Challenge — English">التحدي — إنجليزي</span></a>
+
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-theory/what-theory-ar.html" class="nav-item">📄 <span class="txt" data-ar="النظرية — عربي" data-en="Theory — Arabic">النظرية — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-theory/what-theory-en.html" class="nav-item">📄 <span class="txt" data-ar="النظرية — إنجليزي" data-en="Theory — English">النظرية — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-story/what-story-ar.html" class="nav-item">📖 <span class="txt" data-ar="القصة — عربي" data-en="Story — Arabic">القصة — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/what-story/what-story-en.html" class="nav-item">📖 <span class="txt" data-ar="القصة — إنجليزي" data-en="Story — English">القصة — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/jst-paper102-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 102 — عربي" data-en="Paper 102 — Arabic">ورقة 102 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/jst-paper102-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 102 — إنجليزي" data-en="Paper 102 — English">ورقة 102 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/physics/jst-phy-wa.html" class="nav-item">⚛️ <span class="txt" data-ar="الاشتقاق الفيزيائي" data-en="Physical Derivation">الاشتقاق الفيزيائي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree990/bridge/jst-bridge-wa.md" class="nav-item">🌉 <span class="txt" data-ar="الجسر" data-en="Bridge">الجسر</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="🗂️ أوراق قديمة" data-en="🗂️ Old Papers">🗂️ أوراق قديمة</span></div>
+    <nav class="top-nav">
+      
+    <a href="https://jabri-com.vercel.app/jst-tree/tree99.8-ar.html" class="nav-item">📄 <span class="txt" data-ar="Tree99.8" data-en="tree99.8— Arabic">Tree99.8</span></a>
+
+    <a href="https://jabri-com.vercel.app/jst-tree/jst-oe-dna-R.html" class="nav-item">📄 <span class="txt" data-ar="jst-oe-dna-R" data-en="jst-oe-dna-R">jst-oe-dna-R</span></a>
+
+  
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-challenge.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 980 — عربي" data-en="Paper 980 — Arabic">ورقة 980 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-challenge-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 980 — إنجليزي" data-en="Paper 980 — English">ورقة 980 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-sample.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 970 — عربي" data-en="Paper 970 — Arabic">ورقة 970 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-sample-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 970 — إنجليزي" data-en="Paper 970 — English">ورقة 970 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-bridge.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 960 — عربي" data-en="Paper 960 — Arabic">ورقة 960 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-bridge-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 960 — إنجليزي" data-en="Paper 960 — English">ورقة 960 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-story.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 950 — عربي" data-en="Paper 950 — Arabic">ورقة 950 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-story-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 950 — إنجليزي" data-en="Paper 950 — English">ورقة 950 — إنجليزي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-theory.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 940 — عربي" data-en="Paper 940 — Arabic">ورقة 940 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/what-theory-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 940 — إنجليزي" data-en="Paper 940 — English">ورقة 940 — إنجليزي</span></a>
+
+      <!-- صححنا: هذان ليسا 940 — هما موسوعة JST-DNA v4.0.0 -->
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-dna-v4.html" class="nav-item">📄 <span class="txt" data-ar="موسوعة JST-DNA v4.0.0 — عربي" data-en="JST-DNA Encyclopedia v4.0.0 — Arabic">موسوعة JST-DNA v4.0.0 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/dna/jst-dna-en-v4.html" class="nav-item">📄 <span class="txt" data-ar="موسوعة JST-DNA v4.0.0 — إنجليزي" data-en="JST-DNA Encyclopedia v4.0.0 — English">موسوعة JST-DNA v4.0.0 — إنجليزي</span></a>
+
+      <!-- صححنا: هذان فهرس لا ورقة 940 -->
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-index-ar.html" class="nav-item">📄 <span class="txt" data-ar="الفهرس — عربي" data-en="Index — Arabic">الفهرس — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-index-en.html" class="nav-item">📄 <span class="txt" data-ar="الفهرس — إنجليزي" data-en="Index — English">الفهرس — إنجليزي</span></a>
+      
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree930/jst-paper930-ar.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 930 — عربي" data-en="Paper 930 — Arabic">ورقة 930 — عربي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/jst-tree930/jst-paper930-en.html" class="nav-item">📄 <span class="txt" data-ar="ورقة 930 — إنجليزي" data-en="Paper 930 — English">ورقة 930 — إنجليزي</span></a>
+    </nav>
+
+    <div class="group-title"><span class="txt" data-ar="🖼️ صور الشجرة" data-en="🖼️ Tree Images">🖼️ صور الشجرة</span></div>
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree1.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 1 — الجذر والطبقات" data-en="Image 1 — Root and Layers">صورة 1 — الجذر والطبقات</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree2.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 2 — التفرع" data-en="Image 2 — Branching">صورة 2 — التفرع</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree3.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 3 — DNA" data-en="Image 3 — DNA">صورة 3 — DNA</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree4.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 4 — الدورة EEO" data-en="Image 4 — EEO Cycle">صورة 4 — الدورة EEO</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree5.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 5 — الجسر" data-en="Image 5 — Bridge">صورة 5 — الجسر</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree6.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 6 — العينة 16" data-en="Image 6 — Sample 16">صورة 6 — العينة 16</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree7.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 7 — النموذج الفيزيائي" data-en="Image 7 — Physical Model">صورة 7 — النموذج الفيزيائي</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/jst-tree8.png" class="nav-item">🖼️ <span class="txt" data-ar="صورة 8 — الرحلة" data-en="Image 8 — Journey">صورة 8 — الرحلة</span></a>
+      <a href="https://jabri-com.vercel.app/jst-tree/image/atlas.png" class="nav-item">🗺️ <span class="txt" data-ar="الأطلس" data-en="Atlas">الأطلس</span></a>
+    </nav>
+  </div>
+  <button type="button" class="jst-back-btn" id="jstBackBtn"><span class="txt" data-ar="↑ العودة للفوتر العام" data-en="↑ Back to General Footer">↑ العودة للفوتر العام</span></button>
+</div>
+
+<script>
+(function () {
+  function initJSTFooter() {
+    var btn = document.getElementById('jstToggleBtn');
+    var back = document.getElementById('jstBackBtn');
+    var box = document.getElementById('jst-folders-footer');
+    var arrow = document.getElementById('jstArrow');
+    if (!btn || !box || btn.dataset.initialized === 'true') return;
+    btn.dataset.initialized = 'true';
+    var lang = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') !== -1 ? 'en' : 'ar';
+    document.querySelectorAll('#jstToggleBtn .txt, #jst-folders-footer .txt, #jstBackBtn .txt').forEach(function(el){
+      var t = el.getAttribute('data-' + lang);
+      if(t) el.textContent = t;
+    });
+    function openJST(scroll) {
+      box.hidden = false; box.classList.add('open'); box.setAttribute('aria-hidden','false');
+      btn.setAttribute('aria-expanded','true'); if(arrow) arrow.textContent='▴';
+      if(scroll) box.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    function closeJST(scroll) {
+      box.classList.remove('open'); box.setAttribute('aria-hidden','true'); box.hidden = true;
+      btn.setAttribute('aria-expanded','false'); if(arrow) arrow.textContent='▾';
+      if(scroll) btn.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    btn.addEventListener('click', function(){ if(box.hidden) openJST(true); else closeJST(true); });
+    if(back) back.addEventListener('click', function(){ closeJST(true); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !box.hidden) closeJST(false); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initJSTFooter);
+  else initJSTFooter();
+  window.initJSTFooter = initJSTFooter;
+})();
+</script>
+
+
+<!-- زر ليل / نهار — النسخة المصححة — امسح القديم والصق هذا -->
+<style>
+  #themeBtn{
+    position:fixed; bottom:18px; left:18px; z-index:9999;
+    width:52px; height:52px; border-radius:50%;
+    border:1px solid #999; background:#fff; color:#222;
+    font-size:22px; cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);
+  }
+  /* الوضع الليلي — يغطي كل عناصر هذا الملف */
+  body.dark{ background:#121212 !important; color:#e8e8e8 !important; }
+  body.dark h1, body.dark h2, body.dark h3, body.dark h4{ color:#8ab4ff !important; }
+  body.dark a{ color:#8ab4ff !important; }
+  body.dark header p, body.dark .small, body.dark footer{ color:#bbb !important; }
+  body.dark nav.main,
+  body.dark .card,
+  body.dark .status,
+  body.dark pre,
+  body.dark blockquote,
+  body.dark .corr{ background:#1e1e1e !important; border-color:#333 !important; color:#e8e8e8 !important; }
+  body.dark .card.oasis{ background:#2a2410 !important; border-color:#8a6d00 !important; }
+  body.dark .card.new{ border-color:#2a7a3a !important; }
+  body.dark .part{ background:#1a3a5c !important; color:#fff !important; }
+  body.dark table, body.dark th, body.dark td{ color:#e8e8e8 !important; border-color:#444 !important; }
+  body.dark th{ background:#2a2a2a !important; color:#fff !important; }
+  body.dark tr:nth-child(even) td{ background:#1a1a1a !important; }
+  body.dark pre{ background:#1a1a1a !important; }
+  body.dark blockquote{ background:#1a2a1e !important; }
+  body.dark .corr{ background:#2a2410 !important; }
+  body.dark .badge{ background:#2a7a3a !important; }
+  body.dark .badge.open{ background:#8a1f1f !important; }
+  body.dark #themeBtn{ background:#222 !important; color:#fff !important; border-color:#555 !important; }
+</style>
+
+<button id="themeBtn" title="ليل / نهار">🌙</button>
+
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  var saved = null;
+  try{ saved = localStorage.getItem('jst-theme'); }catch(e){}
+  if(saved === 'dark'){
+    document.body.classList.add('dark');
+    btn.textContent = '☀️';
+  }
+  btn.onclick = function(){
+    var isDark = document.body.classList.toggle('dark');
+    btn.textContent = isDark ? '☀️' : '🌙';
+    try{ localStorage.setItem('jst-theme', isDark ? 'dark' : 'light'); }catch(e){}
+  };
+})();
+</script>
+
+
+
+<div id="header-placeholder"></div>
+<div id="footer-placeholder"></div>
+
+<script src="/js/init-page-root.js" defer></script>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
