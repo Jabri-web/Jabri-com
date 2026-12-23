@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST-ODD-GEN-04 — قانون التوليد العام</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--panel-2:#1e222b;--border:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#c9a227;--accent-2:#4a9eff;--ok:#3ddc84;--warn:#ffb347;--bad:#ff5c5c;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,sans-serif;line-height:1.9;padding:24px}
+.wrap{max-width:960px;margin:0 auto}header{border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:24px}
+.kicker{color:var(--accent);font-size:13px}h1{font-size:26px;margin:6px 0}.sub{color:var(--muted);font-size:14px}
+section{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+h2{font-size:18px;color:var(--accent);border-bottom:1px dashed var(--border);padding-bottom:8px}h3{font-size:15px;color:var(--accent-2)}
+.formula{font-family:var(--mono);background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:10px 0;direction:ltr;text-align:left;overflow-x:auto;color:#d7e3ff;font-size:14px}
+.boxed{font-family:var(--mono);background:#12261b;border:1px solid #1f4d33;border-radius:8px;padding:12px 16px;margin:12px 0;direction:ltr;text-align:center;color:#b6ffd0}
+.note{border-inline-start:3px solid var(--accent);background:var(--panel-2);padding:10px 14px;border-radius:6px;color:var(--muted);font-size:14px;margin:12px 0}
+.success{border-inline-start-color:var(--ok)}.danger{border-inline-start-color:var(--bad)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--border);padding:8px 10px;text-align:center}
+th{background:var(--panel-2);color:var(--accent)}td.mono{font-family:var(--mono);direction:ltr}
+.status{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px}
+.proven{background:#123322;color:var(--ok)}.unproven{background:#33270f;color:var(--warn)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;border-top:1px solid var(--border);padding-top:14px}
+</style></head><body><div class="wrap">
+<header><div class="kicker">مشروع شجرة الجَبري — سلسلة JST</div>
+<h1>JST-ODD-GEN-04 — قانون التوليد العام-الفردي</h1>
+<div class="sub">كل قانون في هذا الملف مشتق ومبرهن داخله — لا نتيجة بلا طريقها</div></header>
+
+<section><h2>1. التعريفات والمشكلة</h2>
+<p>الأم n فردي موجب. الابن الفردي بأس j≥1 هو m بحيث p(m)=n، أي 3m+1=2^j n. والحفيد h بأس k≥1 بحيث p(h)=m. المشكلة: وصف جميع الأحفاد بصيغة مباشرة، مع شروط الوجود والفرادة.</p>
+<div class="formula">p(x) = (3x+1)/2^{a(x)},   a(x) = v_2(3x+1)
+m = (2^j n - 1)/3,   h = (2^k m - 1)/3,   j,k &gt;= 1</div>
+<div class="note danger">إن كان n مضاعفاً لـ3 فلا ابن أصلاً: 2^j n−1 ≡ −1 (mod 3) لا يقبل القسمة على 3. لذا نفرض n لا يقبل القسمة على 3 في كل ما يلي.</div>
+</section>
+
+<section><h2>2. اشتقاق الصيغة المباشرة — OG4-1</h2>
+<p>نعوّض m في h:</p>
+<div class="formula">h = (2^k (2^j n - 1)/3 - 1)/3
+  = (2^{j+k} n - 2^k - 3)/9</div>
+<p>بوضع s=j+k نحصل على القانون:</p>
+<div class="boxed">h_{s,k}(n) = (2^s n - 2^k - 3)/9,   s &gt; k &gt;= 1</div>
+<p>وشرط كون البسط قابلاً للقسمة على 9 هو:</p>
+<div class="formula">2^s n - 2^k = 3 (mod 9)</div>
+</section>
+
+<section><h2>3. برهان التغطية — ستة أزواج بواقٍ بالضبط</h2>
+<p>رتبة 2 بترديد 9 هي 6، لذا الشرط يعتمد على s,k بترديد 6 فقط. نكتب s=k+t:</p>
+<div class="formula">2^k (2^t n - 1) = 3 (mod 9)</div>
+<p><strong>الخطوة 1:</strong> الطرف الأيمن يقبل القسمة على 3 ولا يقبل على 9، و2^k لا يقبل القسمة على 3، إذن 2^t n−1 يقبل القسمة على 3 ولا يقبل على 9، وخصوصاً 2^t n ≡ 1 (mod 3). هذا يحدد زوجية t وحيدة بحسب n بترديد 3، لأن 2 ≡ −1 (mod 3).</p>
+<p><strong>الخطوة 2:</strong> ثبّت k بترديد 6. عندما يجري t على الأصناف الثلاثة ذات الزوجية المطلوبة، تأخذ 2^t n بترديد 9 ثلاث قيم مختلفة كلها ≡1 (mod 3)، أي {1,4,7} بترتيب ما، لأن ضرب عدد لا يقبل القسمة على 3 في قوى 2 ذات زوجية ثابتة يبدّل هذه الأصناف. إذن 2^t n−1 تأخذ {0,3,6} كلها.</p>
+<p><strong>الخطوة 3:</strong> القيمة المطلوبة هي 3·(2^k)⁻¹ بترديد 9، وهي أحد {3,6} لأنها تقبل القسمة على 3 ولا تقبل على 9. إذن يوجد t وحيد بترديد 6 يحققها.</p>
+<div class="boxed">For each k mod 6 exactly one t mod 6 works: 6 residue pairs</div>
+<div class="note danger">هذه بواقٍ لا أسس فعلية: الزوج الفعلي يجب أن يحقق s&gt;k≥1، ويُبنى برفع البواقي بإضافة مضاعفات 6.</div>
+</section>
+
+<section><h2>3ب. تدقيق التغطية المستقل — OG4-1</h2>
+<h3>أ. الوجود: ستة أصناف بالضبط</h3>
+<p>برهان البند 3 يعطي لكل k بترديد 6 قيمة وحيدة t=s−k بترديد 6، إذن ستة أزواج بواقٍ (s mod 6, k mod 6) بالضبط، لا أقل ولا أكثر. والجدول العام بحسب باقي الأم بترديد 9، والأم فردية لا تقبل القسمة على 3 فباقيها أحد ستة:</p>
+<table><tr><th>n mod 9</th><th>أزواج (s mod 6, k mod 6) مرتبة بحسب k</th></tr>
+<tr><td class="mono">1</td><td class="mono">(2,0) (5,1) (4,2) (1,3) (0,4) (3,5)</td></tr>
+<tr><td class="mono">2</td><td class="mono">(1,0) (4,1) (3,2) (0,3) (5,4) (2,5)</td></tr>
+<tr><td class="mono">4</td><td class="mono">(0,0) (3,1) (2,2) (5,3) (4,4) (1,5)</td></tr>
+<tr><td class="mono">5</td><td class="mono">(3,0) (0,1) (5,2) (2,3) (1,4) (4,5)</td></tr>
+<tr><td class="mono">7</td><td class="mono">(4,0) (1,1) (0,2) (3,3) (2,4) (5,5)</td></tr>
+<tr><td class="mono">8</td><td class="mono">(5,0) (2,1) (1,2) (4,3) (3,4) (0,5)</td></tr>
+</table>
+<p>الجدول تدقيق حسابي للبرهان لا بديل عنه: كل سطر فيه ستة أزواج، وk يجري على الأصناف الستة كلها مرة واحدة.</p>
+<h3>ب. الاكتمال: لا زوج خارج الأصناف الستة</h3>
+<p>ليكن (s,k) فعلياً صالحاً. الشرط بترديد 9 يعتمد على الباقيين فقط لدورية قوى 2 بفترة 6، فيحقق (s mod 6, k mod 6) التطابق نفسه. وبوحدانية t لكل k في برهان الوجود، يلزم أن يكون هذا الزوج هو الصنف الوحيد المقابل لـk mod 6. إذن كل زوج صالح يقع في أحد الأصناف الستة، ولا صنف سابع.</p>
+<h3>ج. قابلية التحقيق: ممثل فعلي لكل صنف</h3>
+<p>ليكن (σ,κ) صنف باقٍ صالحاً. اختر k=κ إن κ≥1 وk=6 إن κ=0، فيكون k≥1 وk≡κ (mod 6). ثم اختر s=σ+6u بأصغر u≥0 يجعل s&gt;k، وهو موجود لأن σ+6u يكبر بلا حد. عندئذ s≡σ وk≡κ بترديد 6 فيبقى التطابق قائماً، وs&gt;k≥1. إذن لكل صنف ممثل فعلي، بل ممثلات لا نهائية برفع u.</p>
+<div class="boxed">Existence + Completeness + Realizability: OG4-1 coverage closed</div>
+<div class="note danger">فصل واجب: الأصناف الستة تتغير بتغير n mod 9 كما في الجدول، فلا صنف صالح لكل أم؛ والممثلات الستة الأولى ليست جميع الأزواج، فالرفع بمضاعفات 6 يعطي الباقي كله.</div>
+</section>
+
+<section><h2>4. برهان فرادة التمثيل — OG4-2</h2>
+<div class="formula">h_{s,k}(n) = h_{s',k'}(n)
+=&gt; n(2^s - 2^{s'}) = 2^k - 2^{k'}</div>
+<p>إن s=s′ فالطرف الأيسر صفر فيلزم k=k′. وإن s&gt;s′ فالتقييم الثنائي للأيسر هو s′ لأن n فردي و2^{s−s′}−1 فردي. أما الأيمن فإما صفر إن k=k′، وهو مستحيل لأن الأيسر غير صفر، أو تقييمه min(k,k′)≤k′&lt;s′، تناقض مع s′. وبالتناظر يستحيل s′&gt;s.</p>
+<div class="boxed">h_{s,k}(n) = h_{s',k'}(n)  =&gt;  (s,k) = (s',k')</div>
+</section>
+
+<section><h2>5. برهان مساواة المجموعتين — OG4-3</h2>
+<h3>حفيد فعلي ⇒ صيغة</h3>
+<p>هذا هو اشتقاق البند 2 نفسه، وشرط mod 9 ينتج من كون h صحيحاً.</p>
+<h3>صيغة صالحة ⇒ حفيد فعلي</h3>
+<p>ليكن s&gt;k≥1 و2^s n−2^k≡3 (mod 9)، وضع j=s−k≥1. عندئذ 2^k(2^j n−1)≡3 (mod 9).</p>
+<ul>
+<li><strong>المرحلة الأولى:</strong> بترديد 3 يلزم 2^j n≡1 (mod 3)، إذن m=(2^j n−1)/3 صحيح. وهو موجب لأن 2^j n≥2، وفردي لأن 3m=2^j n−1 فردي و3 فردي.</li>
+<li><strong>المرحلة الثانية:</strong> بقسمة التطابق الأصلي على 3: من 2^k·3m≡3 (mod 9) يلزم 2^k m≡1 (mod 3)، إذن h=(2^k m−1)/3 صحيح، موجب لأن 2^k m≥2، وفردي لأن 3h=2^k m−1 فردي.</li>
+<li><strong>التحقق:</strong> 3m+1=2^j n و3h+1=2^k m، أي p(m)=n وp(h)=m، فـh حفيد فعلي، وقيمته هي الصيغة بالتعويض العكسي في البند 2.</li>
+</ul>
+<div class="boxed">Formula set = Actual grandchild set</div>
+</section>
+
+<section><h2>6. أمثلة محققة — n = 5</h2>
+<p>أزواج البواقي الستة من البند 3 هي (0,1),(1,4),(2,3),(3,0),(4,5),(5,2)، وبعضها خارج المجال الفعلي. برفعها بمضاعفات 6 حتى s&gt;k≥1:</p>
+<table><tr><th>(s,k)</th><th>الحساب</th><th>الحفيد</th><th>التحقق صعوداً</th></tr>
+<tr><td class="mono">(5,2)</td><td class="mono">(32·5−4−3)/9</td><td class="mono">17</td><td class="mono">17→13→5</td></tr>
+<tr><td class="mono">(6,1)</td><td class="mono">(64·5−2−3)/9</td><td class="mono">35</td><td class="mono">35→53→5</td></tr>
+<tr><td class="mono">(7,4)</td><td class="mono">(128·5−16−3)/9</td><td class="mono">69</td><td class="mono">69→13→5</td></tr>
+<tr><td class="mono">(8,3)</td><td class="mono">(256·5−8−3)/9</td><td class="mono">141</td><td class="mono">141→53→5</td></tr>
+<tr><td class="mono">(9,6)</td><td class="mono">(512·5−64−3)/9</td><td class="mono">277</td><td class="mono">277→13→5</td></tr>
+<tr><td class="mono">(10,5)</td><td class="mono">(1024·5−32−3)/9</td><td class="mono">565</td><td class="mono">565→53→5</td></tr></table>
+</section>
+
+<section><h2>7. OG4-4 — المكسب البنيوي: وصفي مبرهن، منهجي غير مثبت</h2>
+<table><tr><th>المستوى</th><th>ما يعطيه القانون</th><th>الحكم</th></tr>
+<tr><td>1 — حساب</td><td>يحسب الأحفاد بصيغة مباشرة</td><td><span class="status proven">مبرهن</span></td></tr>
+<tr><td>2 — وصف</td><td>يصف ترتيب الأحفاد وأجيالهم وإيقاعهم</td><td><span class="status proven">مبرهن</span></td></tr>
+<tr><td>3 — بنيوي مستقل</td><td>خاصية جديدة تختصر حساباً أو تثبت مبرهنة خارج سيراكيوز</td><td><span class="status unproven">غير مثبت</span></td></tr></table>
+<p><strong>معيار الحكم:</strong> المكسب يبدأ حين يتنبأ القانون بشيء لم يدخل في اشتقاقه. الإيقاع والتغطية والفرادة تنبأت بترتيب وتصنيف وعنوان لم تُفترض، فالبنية الوصفية للشجرة مبرهنة. والاختصار الحسابي والرتبة المتناقصة لم يُثبتا، فالمكسب المنهجي غير مثبت، وهو حتى يثبت العكس إعادة وصف منظمة لسيراكيوز. والثغرة محددة: لا قانون بعد يختصر الجيل الوسيط، ولا رتبة تنخفض حتماً.</p>
+<p>معيار الفصل: المكسب الوصفي معلومة ترتيب أو تصنيف لا يعطيها حجم العدد وحده. والمكسب المنهجي أداة تعمل: رتبة تنخفض عند كل p(n)، أو اختصار حسابي مبرهن. لا ندمجهما.</p>
+<h3>البنية الوصفية — ببراهينها</h3>
+<ul>
+<li><strong>إيقاع الأبناء:</strong> إن كان m_j=(2^j n−1)/3 ابناً صالحاً فـm_{j+2}=(4·2^j n−1)/3=4m_j+1 بالتعويض المباشر، فالأبناء الصالحون سلسلة هندسية الإيقاع لا مجرد أعداد كبيرة.</li>
+<li><strong>نصف الأسس عقيم:</strong> صلاحية الابن تشترط 2^j n≡1 (mod 3)، وبما أن 2≡−1 (mod 3) فزوجية j وحدها تقرر، فمن كل أسين متتاليين واحد صالح وواحد عقيم، تنبؤ بترتيب لم يُفترض.</li>
+<li><strong>التصنيف الدوري:</strong> التغطية بستة أصناف (s mod 6, k mod 6) مبرهنة في البند 3ب، تتغير بتغير n mod 9.</li>
+<li><strong>العنوان الوحيد:</strong> فرادة (s,k) من الأم نفسها مبرهنة في البند 4، والعنوان هو سجل الأسس صعوداً: k=a(h) وs−k=a(p(h)) بتعريف الحفيد.</li>
+</ul>
+<h3>المكسب المنهجي المستقل — لم يُبنَ بعد</h3>
+<p>لا يعطي القانون حتى الآن رتبة تنخفض عند كل انتقال، ولا اختصاراً حسابياً مبرهناً يتجاوز توليد الأحفاد أنفسهم. والعنوان (s,k) يصف خطوتين صعوداً وصفاً تاماً، لكنه لا يتنبأ بمعلومة ثالثة خارج تعريفه تصلح لبناء رتبة.</p>
+<div class="boxed">OG4-4: descriptive gain proven, methodological gain not proven</div>
+</section>
+
+<section><h2>8. OG5A — استحالة الرتب محدودة المعلومات</h2>
+<p>المعيار المطلوب من أي رتبة: V(p(n)) أصغر من V(n) لكل فردي n أكبر من 1، بتعريف مستقل عن افتراض الوصول إلى الجذر.</p>
+<ul>
+<li><strong>الأس وحده:</strong> a(7)=a(11)=1 و7→11، فأي V=f(a(n)) تعطي V(11)=V(7)، مستحيل.</li>
+<li><strong>الباقي والأس:</strong> لأي m خذ n=8m−1، فـ3n+1=2(12m−1) والعامل فردي، إذن a(n)=1 وp(n)=12m−1 وبالمثل a(p(n))=1، وn≡p(n)≡−1 (mod m). حلقة ذاتية في الحالات تلزم F(m−1,1) أصغر من نفسها.</li>
+<li><strong>سجل أسس محدود الطول L مع باقٍ:</strong> عرّف x_i=3^i·2^{t-i}-1. ما دام i أصغر من t فإن 3x_i+1=2(3^{i+1}2^{t-i-1}-1) والعامل داخل القوس فردي، إذن p(x_i)=x_{i+1} وa(x_i)=1. اكتب m=2^r·q مع q فردي، واختر i موجباً بحيث 3^i≡2^i (mod q)، ممكناً من رتبة العنصر 3·2⁻¹ في وحدات q، ثم t كبيراً بحيث t-i≥r وt-i≥L+1. عندئذ x_i≡x_0 (mod m): التطابق بترديد q من اختيار i، وبترديد 2^r لأن الحدين يقبلان القسمة عليه. وأول L أسس بعد كل منهما آحاد، فالحالتان الموسعتان متطابقتان مع أن x_i بعد i خطوة موجبة من x_0، فيلزم V(x_i) أصغر من V(x_0) بمدخلات واحدة، تناقض.</li>
+</ul>
+<div class="boxed">No rank from bounded information: any fixed m, any fixed L</div>
+</section>
+
+<section><h2>9. OG5B — المعلومة المتنامية: تكافؤ لا اختصار</h2>
+<p>برهان OG5A لا ينفي هذا الصنف لأن L كان ثابتاً: إن نما L مع n، كعدد بتاته، فشاهد الحلقة الذاتية بطول ثابت لا يضمن حلقة بطول L(n).</p>
+<table><tr><th>نوع L(n)</th><th>الحكم</th></tr>
+<tr><td>زمن الوصول إلى 1</td><td><span class="status unproven">مرفوض — دائري، يفترض الوصول</span></td></tr>
+<tr><td>عدد بتات n أو أي دالة محسوبة من n وحده</td><td><span class="status proven">مقبول للاختبار — لم يُستبعد ولم يُبنَ بعد</span></td></tr></table>
+<p><strong>معيار القبول:</strong> V(n)=F(n mod m, a_0,...,a_{L(n)-1}) مع L(n) محسوبة من n وحده دون افتراض الوصول، وV(p(n)) أصغر من V(n) لكل n أكبر من 1 ببرهان عام. الثغرة محددة: بناء صريح لـF مع L(n) متنامٍ، أو برهان استحالة جديد لا ينقل برهان L الثابت آلياً.</p>
+<p>سؤال OG5B: هل تتيح معلومة تنمو مع n بناء رتبة؟ الجواب المضبوط برهان تكافؤ:</p>
+<ul>
+<li><strong>رتبة طبيعية ⇒ شمول:</strong> إن وجدت V بقيم طبيعية تنخفض صارماً عند كل p(n) لما أمكن نزول لا نهائي، فكل مسار يقف، والوقوف لا يكون إلا عند 1 لأن p معرفة لكل فردي أكبر من 1. إذن كل فردي يصل إلى 1.</li>
+<li><strong>شمول ⇒ رتبة:</strong> إن وصل كل فردي إلى 1 فالمسافة إلى الجذر بعدد خطوات p رتبة تنخفض بواحد كل خطوة، لكن تعريفها يفترض الشمول نفسه.</li>
+</ul>
+<p>إذن وجود رتبة عامة يكافئ OG5 نفسه، والمعلومة المتنامية لا تفتح باباً جانبياً: إما رتبة تُبنى بلا افتراض الوصول فتثبت الشمول، أو لا رتبة. والحجم وحده لا يكفي لأن a(n)=1 يعطي p(n) أكبر من n، كما في 7→11.</p>
+<p><strong>السجل المتنامي قد يرمّز العدد نفسه:</strong> من أول L أسس مجموعها S يعطي تكرار علاقة الأب 3^L·n=2^S·x_L+C حيث C محدد من السجل، فيحدد السجل n بترديد 2^S لأن 3 قابل للعكس بترديده، وبما أن كل a_i≥1 فإن S≥L، فباختيار L بعدد بتات n يحدد السجل n وحيداً. المعلومة المتنامية إذن قد تكون ترميزاً آخر للعدد لا اختصاراً، وإن حُسب بها زمن الوصول استوردت الشمول بدل حله.</p>
+<div class="boxed">General rank exists &lt;=&gt; OG5 universality</div>
+</section>
+
+<section><h2>10. الخاتمة — ما أثبته القانون وما بقي مفتوحاً</h2>
+<table><tr><th>البند</th><th>الحالة</th></tr>
+<tr><td class="mono">OG4-1 الصيغة والتغطية</td><td><span class="status proven">مبرهنة — البنود 2 و3 و3ب</span></td></tr>
+<tr><td class="mono">OG4-2 الفرادة</td><td><span class="status proven">مبرهنة — البند 4</span></td></tr>
+<tr><td class="mono">OG4-3 مساواة المجموعتين</td><td><span class="status proven">مبرهنة — البند 5</span></td></tr>
+<tr><td class="mono">OG4-4 المكسب البنيوي</td><td><span class="status proven">وصفي مبرهن — منهجي غير مثبت</span></td></tr>
+<tr><td class="mono">OG5A رتبة محدودة المعلومات</td><td><span class="status proven">مستحيلة — مبرهنة</span></td></tr>
+<tr><td class="mono">OG5B رتبة متنامية المعلومات</td><td><span class="status unproven">تكافئ OG5 — لا اختصار</span></td></tr>
+<tr><td class="mono">OG5 الشمول</td><td><span class="status unproven">مفتوح</span></td></tr></table>
+<ul><li>لا يستنتج هذا الملف حدسية كولاتز.</li>
+<li>الفرادة من الأم نفسها؛ وعدم التداخل بين الأمهات من فرادة الأب p.</li>
+<li>المفتوح بلا هروب: المكسب المنهجي المستقل، ورتب OG5B المتنامية، وشمول OG5، واستبعاد الدورات الأخرى والمسارات اللانهائية.</li></ul>
+</section>
+
+<section><h2>11. هيكل العنوان الفريد والطبقات المولّدة للشجرة</h2>
+<p>مبرهنة بنيوية واحدة تجمع OG4-1 إلى OG4-3: كل حفيد له عنوان وحيد (s,k) بالنسبة إلى أمه، والأصناف الستة تغطي كل العناوين، وكل عنوان صالح يتحقق حفيداً فعلياً.</p>
+<table><tr><th>الطبقة</th><th>سؤال الشجرة</th><th>نتيجة الملف</th></tr>
+<tr><td>التوليد</td><td>من هم الأبناء والأحفاد؟</td><td>قانون مباشر — مبرهن</td></tr>
+<tr><td>العنوان</td><td>هل لكل مسار عنوان وحيد؟</td><td>فرادة — مبرهنة</td></tr>
+<tr><td>البنية</td><td>كيف تتوزع الفروع والأجيال؟</td><td>التغطية والإيقاع — مبرهنة</td></tr>
+<tr><td>الشمول</td><td>هل كل عقدة تصل إلى الجذر؟</td><td>OG5 — مفتوح</td></tr></table>
+<p>إثبات الطبقات الثلاث الأولى لا يستلزم الرابعة، لكنه يعطي وصفاً صارماً لجزء من الشجرة دون افتراض الشمول.</p>
+</section>
+
+<footer><div>JST-ODD-GEN-04 — OG4-1 إلى OG4-4 وOG5A مبرهنة داخل الملف، OG5 مفتوح</div>
+<div>الحساب شيء — والتفسير شيء آخر — والبرهان شيء ثالث 🇾🇪</div></footer>
+</div></body></html>

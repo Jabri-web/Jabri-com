@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST-FULL-01 — إحضار الزوجيات</title><style>
+:root{--bg:#0f1115;--panel:#171a21;--panel-2:#1e222b;--border:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#c9a227;--accent-2:#4a9eff;--ok:#3ddc84;--warn:#ffb347;--bad:#ff5c5c;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,sans-serif;line-height:1.9;padding:24px}
+.wrap{max-width:960px;margin:0 auto}header{border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:24px}
+.kicker{color:var(--accent);font-size:13px}h1{font-size:26px;margin:6px 0}.sub{color:var(--muted);font-size:14px}
+section{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+h2{font-size:18px;color:var(--accent);border-bottom:1px dashed var(--border);padding-bottom:8px}h3{font-size:15px;color:var(--accent-2)}
+.formula{font-family:var(--mono);background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:10px 0;direction:ltr;text-align:left;overflow-x:auto;color:#d7e3ff;font-size:14px}
+.boxed{font-family:var(--mono);background:#12261b;border:1px solid #1f4d33;border-radius:8px;padding:12px 16px;margin:12px 0;direction:ltr;text-align:center;color:#b6ffd0}
+.note{border-inline-start:3px solid var(--accent);background:var(--panel-2);padding:10px 14px;border-radius:6px;color:var(--muted);font-size:14px;margin:12px 0}
+.success{border-inline-start-color:var(--ok)}.danger{border-inline-start-color:var(--bad)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--border);padding:8px 10px;text-align:center}
+th{background:var(--panel-2);color:var(--accent)}td.mono{font-family:var(--mono);direction:ltr}
+.status{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px}
+.proven{background:#123322;color:var(--ok)}.unproven{background:#33270f;color:var(--warn)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;border-top:1px solid var(--border);padding-top:14px}
+</style></head><body><div class="wrap">
+<header><div class="kicker">مشروع شجرة الجَبري — سلسلة JST</div>
+<h1>JST-FULL-01 — توسيع العقد الزوجية في الشجرة</h1>
+<div class="sub">Full Tree — Even Nodes Expansion</div>
+<div class="sub">إحضار الزوجيات وعناوينها وأجيالها وفحص الإسقاط. Full يصف إدراج الزوجيات في التمثيل، لا اكتمال الشجرة ولا شمولها، وحتى بعد إدراج كل الأعداد الطبيعية عقداً يبقى اتصال كل عقدة بالجذر مسألة أخرى</div></header>
+
+<section><h2>1. فك الضغط — الأس سلسلة عقد</h2>
+<p>كنا نكتب 3m+1=2^j·n ونقفز. والأس j هو j عقد زوجية: 2^j·n ثم 2^{j-1}·n حتى 2n ثم n. كل سطر عقدة لها اسم وعنوان وجيل.</p>
+<div class="formula">3m+1 = 2^j n -&gt; 2^(j-1) n -&gt; ... -&gt; 2n -&gt; n</div>
+</section>
+
+<section><h2>2. عنوان العقدة الزوجية</h2>
+<p>كل زوجي يكتب وحيداً e=2^t·o مع o فردي وt≥1، فعنوانه (o, t): أصله الفردي o وارتفاعه الزوجي t. والإسقاط π(e)=o يعيد الجزء الفردي.</p>
+<div class="boxed">Odd tree = projection of T_full, not the tree itself</div>
+</section>
+
+<section><h2>3. المثال المنثور — من 17 إلى 5</h2>
+<table><tr><th>العقدة</th><th>العنوان (o, t)</th><th>من أين جاءت</th></tr>
+<tr><td class="mono">17</td><td>فردي</td><td>الحفيد</td></tr>
+<tr><td class="mono">52</td><td class="mono">(13, 2)</td><td class="mono">3·17+1</td></tr>
+<tr><td class="mono">26</td><td class="mono">(13, 1)</td><td class="mono">52/2</td></tr>
+<tr><td class="mono">13</td><td>فردي</td><td class="mono">26/2</td></tr>
+<tr><td class="mono">40</td><td class="mono">(5, 3)</td><td class="mono">3·13+1</td></tr>
+<tr><td class="mono">20</td><td class="mono">(5, 2)</td><td class="mono">40/2</td></tr>
+<tr><td class="mono">10</td><td class="mono">(5, 1)</td><td class="mono">20/2</td></tr>
+<tr><td class="mono">5</td><td>فردي</td><td class="mono">10/2</td></tr></table>
+<div class="formula">17 -&gt; 52 -&gt; 26 -&gt; 13 -&gt; 40 -&gt; 20 -&gt; 10 -&gt; 5</div>
+<p>s=j+k=5 عقد زوجية منثورة، لا مضغوطة في حرفين.</p>
+<p><strong>اتجاه الجيل مثبّت من الجذر:</strong> إن تجذرت الشجرة عند 5 فأجيالها 5 في 0، و10 في 1، و20 في 2، و40 في 3، و13 في 4. الترقيم العكسي من 13 إلى الأم قياس آخر لا جيل الشجرة.</p>
+</section>
+
+<section><h2>4. جدول العقد الكاملة من 1 إلى 20</h2>
+<p>الجيل من الجذر 1 إلى الخارج، وهو عدد خطوات الوصول الكاملة لهذه العينة. الأبناء هم كل السابقات: 2n دائماً، و(n-1)/3 إن n≡4 (mod 6). وعدد العقد الزوجية في مسار ما هو مجموع الأسس، لا عدد الخطوات كله.</p>
+<table><tr><th>العقدة</th><th>الصنف</th><th>العنوان (o, t)</th><th>الأصل o</th><th>الارتفاع t</th><th>الأب</th><th>الأبناء</th><th>الجيل</th></tr>
+<tr><td class="mono">1</td><td>فردية</td><td class="mono">(1, 0)</td><td class="mono">1</td><td class="mono">0</td><td class="mono">—</td><td class="mono">2</td><td class="mono">0</td></tr>
+<tr><td class="mono">2</td><td>زوجية</td><td class="mono">(1, 1)</td><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td><td class="mono">4</td><td class="mono">1</td></tr>
+<tr><td class="mono">3</td><td>فردية</td><td class="mono">(3, 0)</td><td class="mono">3</td><td class="mono">0</td><td class="mono">10</td><td class="mono">6</td><td class="mono">7</td></tr>
+<tr><td class="mono">4</td><td>زوجية</td><td class="mono">(1, 2)</td><td class="mono">1</td><td class="mono">2</td><td class="mono">2</td><td class="mono">8, 1</td><td class="mono">2</td></tr>
+<tr><td class="mono">5</td><td>فردية</td><td class="mono">(5, 0)</td><td class="mono">5</td><td class="mono">0</td><td class="mono">16</td><td class="mono">10</td><td class="mono">5</td></tr>
+<tr><td class="mono">6</td><td>زوجية</td><td class="mono">(3, 1)</td><td class="mono">3</td><td class="mono">1</td><td class="mono">3</td><td class="mono">12</td><td class="mono">8</td></tr>
+<tr><td class="mono">7</td><td>فردية</td><td class="mono">(7, 0)</td><td class="mono">7</td><td class="mono">0</td><td class="mono">22</td><td class="mono">14</td><td class="mono">16</td></tr>
+<tr><td class="mono">8</td><td>زوجية</td><td class="mono">(1, 3)</td><td class="mono">1</td><td class="mono">3</td><td class="mono">4</td><td class="mono">16</td><td class="mono">3</td></tr>
+<tr><td class="mono">9</td><td>فردية</td><td class="mono">(9, 0)</td><td class="mono">9</td><td class="mono">0</td><td class="mono">28</td><td class="mono">18</td><td class="mono">19</td></tr>
+<tr><td class="mono">10</td><td>زوجية</td><td class="mono">(5, 1)</td><td class="mono">5</td><td class="mono">1</td><td class="mono">5</td><td class="mono">20, 3</td><td class="mono">6</td></tr>
+<tr><td class="mono">11</td><td>فردية</td><td class="mono">(11, 0)</td><td class="mono">11</td><td class="mono">0</td><td class="mono">34</td><td class="mono">22</td><td class="mono">14</td></tr>
+<tr><td class="mono">12</td><td>زوجية</td><td class="mono">(3, 2)</td><td class="mono">3</td><td class="mono">2</td><td class="mono">6</td><td class="mono">24</td><td class="mono">9</td></tr>
+<tr><td class="mono">13</td><td>فردية</td><td class="mono">(13, 0)</td><td class="mono">13</td><td class="mono">0</td><td class="mono">40</td><td class="mono">26</td><td class="mono">9</td></tr>
+<tr><td class="mono">14</td><td>زوجية</td><td class="mono">(7, 1)</td><td class="mono">7</td><td class="mono">1</td><td class="mono">7</td><td class="mono">28</td><td class="mono">17</td></tr>
+<tr><td class="mono">15</td><td>فردية</td><td class="mono">(15, 0)</td><td class="mono">15</td><td class="mono">0</td><td class="mono">46</td><td class="mono">30</td><td class="mono">17</td></tr>
+<tr><td class="mono">16</td><td>زوجية</td><td class="mono">(1, 4)</td><td class="mono">1</td><td class="mono">4</td><td class="mono">8</td><td class="mono">32, 5</td><td class="mono">4</td></tr>
+<tr><td class="mono">17</td><td>فردية</td><td class="mono">(17, 0)</td><td class="mono">17</td><td class="mono">0</td><td class="mono">52</td><td class="mono">34</td><td class="mono">12</td></tr>
+<tr><td class="mono">18</td><td>زوجية</td><td class="mono">(9, 1)</td><td class="mono">9</td><td class="mono">1</td><td class="mono">9</td><td class="mono">36</td><td class="mono">20</td></tr>
+<tr><td class="mono">19</td><td>فردية</td><td class="mono">(19, 0)</td><td class="mono">19</td><td class="mono">0</td><td class="mono">58</td><td class="mono">38</td><td class="mono">20</td></tr>
+<tr><td class="mono">20</td><td>زوجية</td><td class="mono">(5, 2)</td><td class="mono">5</td><td class="mono">2</td><td class="mono">10</td><td class="mono">40</td><td class="mono">7</td></tr>
+</table>
+<p>جدول حسابي لعينة محدودة، لا برهان شمول.</p>
+</section>
+
+<section><h2>5. الحكم أمام اللجنة</h2>
+<ul><li>الزوجيات لم تكن غائبة، كانت مضغوطة، والآن منثورة بعناوينها.</li>
+<li>الشجرة الفردية إسقاط، والشجرة الكاملة T_full عقدها كل الأعداد الطبيعية.</li>
+<li>لا شمول قبل حضور الطرفين، الفردي والزوجي، معاً.</li></ul>
+<div class="note danger">فبأي حق تطالب اللجنة بالشمول وهي تحاكم الإسقاط لا الشجرة؟</div>
+</section>
+
+<section><h2>6. اختبار الإسقاط — هل يحفظ الأبوة والجيل؟</h2>
+<p>لا. الإسقاط π(e)=oddpart(e) يطوي سلسلة زوجية كاملة في أصلها: π(10)=π(20)=π(40)=5، مع أن أجيالها من جذر 5 هي 1 و2 و3 وأبوة كل منها للتي قبلها. فالإسقاط يفقد الارتفاع t وعلاقات الأبوة بين الزوجيات وفرق الأجيال، ويستعيد الأصل الفردي وحده.</p>
+<div class="boxed">T_full != T_odd : projection loses height, parentage, generation</div>
+<p>إذن الزوجيات كانت مضغوطة فعلاً، والإسقاط لم يستعد كل المعلومات. والجبري وشجرته عالم لوحدها، لا ملحق بكولاتز.</p>
+</section>
+
+<section><h2>7. كيف تتصل العقدة بالجذر — ذاكرة الصعود</h2>
+<p>أمانة للجنة: العقدة لا تمشي إلى الجذر بأرجل، بل تقرأ ذاكرتها، سجل صعودها DNA، وتعكسه فتنزل.</p>
+<ul>
+<li><strong>سجل الصعود:</strong> من الجذر 1 إلى العقدة سلسلة خطوات كاملة، فردية وزوجية، أو مضغوطة في سجل الأسس (a_0, a_1, ...) مع عناوين (o, t) للعقد الزوجية بينها.</li>
+<li><strong>العكس هو النزول:</strong> قراءة السجل معكوساً تعطي المسار عقداً عقداً إلى 1، بلا بحث وبلا اختيار، لأن لكل عقدة أباً وحيداً.</li>
+<li><strong>المثال:</strong> ذاكرة 17 صعوداً من 5 هي الأسان k=2 ثم j=3، وعكسها نزولاً 17 ثم 52 ثم 26 ثم 13 ثم 40 ثم 20 ثم 10 ثم 5.</li>
+</ul>
+<div class="formula">ascent record reversed = descent to root 1</div>
+<div class="note danger">حدّ دقيق لا نخفيه عن اللجنة: إن وُجد سجل صعود من الجذر إلى العقدة فالنزول بعكسه مبرهن وفوري. أما وجود هذا السجل لكل عقدة فهو سؤال الاتصال نفسه، OG5، ولا يثبته مجرد تسمية الذاكرة.</div>
+</section>
+
+<footer><div>JST-FULL-01 — الزوجيات حاضرة بعناوينها وأجيالها</div>
+<div>الحساب شيء — والتفسير شيء آخر — والبرهان شيء ثالث 🇾🇪</div></footer>
+</div></body></html>

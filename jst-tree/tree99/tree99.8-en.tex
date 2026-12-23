@@ -1,0 +1,978 @@
+% !TEX program = xelatex
+% ============================================================
+% tree99.8-en-fixed.tex — JST-17 AB — Tree v9.9.0
+% The Jabri Structural Tree Journey
+% From Its Root to Its Bridge to Physics and Back
+% — And We Are Still in the Gap
+% Eng. Abdulla Mohammed Nasser Al-Jabri
+% 4 December 2026 — OE v9.3.0 — Frozen draft
+% v9.2.0: DOI 10.5281/zenodo.24833659
+% v9.3.0: DOI 10.5281/zenodo.24843146
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+% ===== الحزم الأساسية =====
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setotherlanguage{arabic}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% ===== الألوان =====
+\definecolor{navy}{HTML}{0F2A44}
+\definecolor{steel}{HTML}{5B6B7A}
+\definecolor{gold}{HTML}{C9A227}
+\definecolor{light}{HTML}{F7F3E6}
+\definecolor{jstgreen}{HTML}{0B6B3A}
+\definecolor{jstred}{HTML}{B00020}
+
+% ===== اختصارات رياضية =====
+\newcommand{\GA}{G_A}
+\newcommand{\GB}{G_B}
+\newcommand{\gA}{g_A}
+\newcommand{\gB}{g_B}
+\newcommand{\DA}{\Delta_A}
+\newcommand{\DB}{\Delta_B}
+\newcommand{\Dr}{\Delta_r}
+\newcommand{\Dnet}{\Delta_{\mathrm{net}}}
+
+% ===== الهيدر والفوتر =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Eng. Abdulla Al-Jabri}
+\fancyhead[R]{JST-17 AB — Tree v9.9.0}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ===== العنوان =====
+\title{\textbf{The Jabri Structural Tree Journey}\\
+From Its Root to Its Bridge to Physics and Back\\
+And We Are Still in the Gap}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri\\
+Independent Researcher --- Sana'a, Republic of Yemen\\
+ORCID: 0009-0003-3319-3822\\
+Email: jabri62018@gmail.com\\
+Website: \href{https://jabri-com.vercel.app}{jabri-com.vercel.app}}
+\date{4 December 2026 --- OE v9.3.0 --- Frozen draft\\
+v9.2.0: DOI 10.5281/zenodo.24833659 $|$ v9.3.0: DOI 10.5281/zenodo.24843146}
+
+\begin{document}
+
+% ============================================================
+% الصفحة الأولى — العنوان + المقدمة — بلغتين
+% ============================================================
+
+\begin{tcolorbox}[colback=light,colframe=gold,boxrule=1pt,arc=4mm,left=12pt,right=12pt,top=10pt,bottom=10pt]
+
+% English Title
+\begin{center}
+{\small\bfseries\color{steel} JST-17 \hfill INTEGRATED PHOTONICS \hfill Si$_3$N$_4$}\\[6pt]
+{\Huge\bfseries\color{navy} The Photonic Crossing\\[3pt]
+Theory, Dispersion \& Nonlinear Coupling\par}
+\vspace{4pt}
+{\small\color{steel} Integrated Photonic Dispersion, Nonlinear Coupling \& Physical Bridge Analysis\par}
+\end{center}
+
+\vspace{2pt}
+{\color{gold}\rule{\textwidth}{0.8pt}}
+\vspace{6pt}
+
+% Arabic Title
+\begin{center}
+{\LARGE\bfseries\color{navy} \textarabic{العبور الفوتوني}\par}
+\vspace{4pt}
+{\large\bfseries\color{navy} \textarabic{تحليل التشتت والاقتران غير الخطي والجسر الفيزيائي}\par}
+\vspace{2pt}
+{\large\color{steel} \textarabic{في الأنظمة الفوتونية المتكاملة}\par}
+\end{center}
+
+\vspace{6pt}
+{\color{gold}\rule{\textwidth}{0.8pt}}
+\vspace{6pt}
+
+% Author — bilingual
+\begin{center}
+{\large\bfseries Abdulla Al-Jabri \quad | \quad \textarabic{عبد الله الجبري}}\\[4pt]
+{\small\color{steel} Sanaa, Yemen \quad $\cdot$ \quad December 2026 \quad $\cdot$ \quad \textarabic{صنعاء، اليمن — ديسمبر 2026}}\par}
+\end{center}
+
+\end{tcolorbox}
+
+\vspace{8pt}
+
+% ---------- المقدمة ----------
+\begin{tcolorbox}[colback=white,colframe=navy,boxrule=1pt,arc=4mm,left=12pt,right=12pt,top=10pt,bottom=10pt]
+
+% --- المقدمة بالعربي ---
+\begin{otherlanguage}{arabic}
+{\large\bfseries\color{navy} المقدمة --- رحلتنا\par}
+\vspace{4pt}
+رحلتنا بدأت من جذر واحد: سؤال هل يمكن لشكل واحد من الضوء
+أن يحمل شكلين من الحقيقة في آن واحد، بلا ضجيج وبلا خسارة.
+
+دخلنا باب الفيزياء، ولم نخرج منه بعد.
+عبرنا التشتت الخام، ولم نعبر الفجوة كلها.
+عند $R=20~\mu\mathrm{m}$ بقيت الفجوة $+461.9$~MHz\textsuperscript{*}\،
+وعند $R=215.86~\mu\mathrm{m}$ تحقق العبور الخام داخل العتبة،
+وبقي السؤال: هل نعود؟
+
+نعم، نعود إلى الجذر.
+ليس هروبا، بل منهجا: كل رحلة عظيمة تنتهي حيث بدأت،
+لكن بعيون جديدة.
+
+عدنا بالمصمت، لا بالشق،
+وبـ \textenglish{Schrieffer--Wolff}، لا بالوهم،
+وكل رقم له مصدر، وكل ادعاء له شرط صلاحية.
+\end{otherlanguage}
+
+\vspace{6pt}
+{\color{gold}\rule{\textwidth}{0.8pt}}
+\vspace{6pt}
+
+% --- Introduction in English ---
+{\large\bfseries\color{navy} Introduction --- Our Journey\par}
+\vspace{4pt}
+Our journey began from a single root: one question,
+can a single shape of light carry two shapes of truth at once,
+with no noise and no loss?
+
+We entered the door of physics, and we have not left it yet.
+We crossed raw dispersion, and we did not cross the whole gap.
+At $R=20~\mu\mathrm{m}$ the gap remained $+461.9$~MHz\textsuperscript{*},
+at $R=215.86~\mu\mathrm{m}$ the raw crossing was achieved within threshold,
+and the question remained: do we return?
+
+Yes, we return to the root.
+Not as escape, but as method: every great journey ends where it began,
+but with new eyes.
+
+We returned with the solid core, not the slot,
+and with Schrieffer--Wolff, not with illusion,
+and every number has a source, and every claim has a validity condition.
+
+\end{tcolorbox}
+
+\vspace{4pt}
+{\footnotesize\textsuperscript{*} Value as supplied in the user table, status \texttt{AWAITING\_SEAL}. Sealed in \texttt{bridge.csv} + \texttt{results.json} by the Final Seal cell. \textarabic{القيمة كما وردت في جدول المستخدم، وحالتها بانتظار الختم.}}
+
+% ============================================================
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+This paper is not only a bridge, nor only a tree. It is a complete structural journey that starts from one root: the question of azimuthal selectivity, branches into two tables, builds a nonlinear coupling bridge, reaches measurable physics, and returns to the root with an honest verdict.
+
+At the root, we prove azimuthal selectivity is closed mathematically for $k \geq 3$ with smallest forbidden $|\Delta m| = 6$, after enumerating all competing $\chi^{(3)}$ channels inside the five-mode set. At the bridge, we correct four problems: the $\sqrt{2}$ ambiguity in $g_B$, the $\Delta_r$ link, open Schrieffer-Wolff elimination, and the Lindblad-Lyapunov form without an undeclared injection term.
+
+In physics, we reach an honest number at the adopted design $R = 20\ \mu\mathrm{m}$, $Q = 10^7$, $P = 500\ \mathrm{mW}$: $G_A/\kappa = 0.092$ from test fields. We return to the root with the verdict: the bridge is corrected mathematically, not yet closed numerically, requiring a factor $\sim 11$ increase in $g$, with one missing file: FEM $n_{\mathrm{eff}}(m)$.
+
+\textbf{Keywords:} Jabri Structural Tree, JST, Si$_3$N$_4$, $\chi^{(3)}$, azimuthal selectivity, coupling bridge, Lindblad.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{The Journey --- From the Tree to the Bridge to Physics to the Gap}
+
+\subsection{From the Tree}
+We started from a tree. Not a tree of wood. A tree of ideas.
+
+One root. One question. A branch splitting into a branch. Every branch a gate. Every gate a number. Every number a story.
+
+We were looking for a shape. One shape of light carrying two shapes of truth at once, with no noise and no loss.
+
+The tree told us: go. Do not stop at the root. Climb. Try. Measure. Fail. Return.
+
+So we climbed.
+
+\subsection{To the Bridge}
+The bridge was a dream. A bridge between two shapes. Between two modes. Between two frequencies. Between two worlds.
+
+We said: if we build the bridge, we cross. If we cross, we arrive.
+
+We drew the bridge on paper: a ring. A ring waveguide. Light going round and round, until it meets itself.
+
+The bridge was not stone. It was a condition: $\Delta A = \Delta B = 0$. If the condition holds, the crossing holds.
+
+So the chase began.
+
+\subsection{To Physics}
+We entered the door of physics. A heavy door. A beautiful door. A terrifying door.
+
+Inside: Maxwell. Inside Maxwell: modes. Inside modes: frequencies. Inside frequencies: differences. Inside differences: a gap.
+
+We were not playing with numbers. We were asking physics a real question: will you allow us to hold both advantages in one design?
+
+Physics did not answer quickly. It answered with numbers. Number after number. Gate after gate.
+
+\subsection{Then the Dive into the Gap}
+At $R = 20\ \mu\mathrm{m}$ we found the gap: $\Delta B = +461.91\ \mathrm{MHz}$.
+
+We did not run from it. We dived into it.
+
+We dived into $+461.9\ \mathrm{MHz}$. We swam in it. We measured it from every side. We tried the air-slot to break it. We tried the large ring to bypass it. We tried Schrieffer-Wolff to understand it.
+
+And the gap is still there. Not closed. Not fled. And we have not left it.
+
+\textbf{And we are still inside it. And that is all.}
+
+This is not defeat. This is research. Research is not always crossing. Research is knowing where you stand, why you stand there, how far you are from crossing, and what you need to cross.
+
+Now we know: we are $+461.9\ \mathrm{MHz}$ away from crossing in the small ring. And we know the road. And we know the price. And we know the limits.
+
+And that is the real bridge: to know the gap by its name and its number and its gate.
+
+\begin{center}
+\emph{We entered the door of physics... or do we die?}\\
+\emph{We did not die --- and we have not crossed.}\\
+\emph{The bridge does not flee.}\\
+\emph{Physics did not kill us.}\\
+\emph{The return from physics to the root.}\\
+\emph{Increase us in love, increase us... O most beautiful companions, increase us.}
+\end{center}
+
+% ============================================================
+\section{The Root: The Structural Question}
+
+\subsection{Why a tree?}
+The tree is not decoration. Every branch is a derivation, every leaf is a number, and every root is one question: does mathematics forbid the competing channels, or let them steal the bridge?
+
+\subsection{The question}
+In a Si$_3$N$_4$ ring resonator, can a $\chi^{(3)}$ coupling bridge be built between azimuthal modes such that only two channels remain allowed, and every competing channel dies?
+
+% ============================================================
+\section{Full Symbol Definitions}
+\label{sec:defs}
+Every symbol in this paper is defined here once, and not redefined afterwards. If you meet a symbol in any equation, its reference is this section.
+
+\subsection{A. Modes and azimuthal numbers}
+\begin{longtable}{|p{2.2cm}|p{10.5cm}|p{2.0cm}|}
+\hline
+\textbf{Symbol} & \textbf{Full definition} & \textbf{Unit} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Symbol} & \textbf{Full definition} & \textbf{Unit} \\
+\hline
+\endhead
+$m_0$ & Reference azimuthal number. The centre of the five-mode set. All five modes are built from it by displacements that depend on $k$. Reference value $733$ at $R=100\ \mu\mathrm{m}$, adopted provisional value $147$ at $R=20\ \mu\mathrm{m}$ from scaling $733 \times 20/100$. The final value is fixed by FEM. & dimensionless \\
+\hline
+$k$ & Structural displacement coefficient. Integer, paper condition $k \geq 3$. It sets the spacing of the modes, and therefore all forbidden $\Delta m$ values. Value used for all numbers: $k=3$. & dimensionless \\
+\hline
+$u$ & Signal mode. Azimuthal number $m_u = m_0 - 4$. The mode the energy should reach. & dimensionless \\
+\hline
+$m$ & Mediator mode. Azimuthal number $m_m = m_0 + 2k - 3$. It appears twice in the second channel, and this is where the $\sqrt{2}$ factor comes from. & dimensionless \\
+\hline
+$v$ & Upper pump mode. Azimuthal number $m_v = m_0 + 6k - 2$. & dimensionless \\
+\hline
+$p_2, p_3$ & Pump modes. $m_{p2} = m_0 - 4k - 5$ and $m_{p3} = m_0 + 4k - 2$. They are the energy source the bridge pumps. & dimensionless \\
+\hline
+$r$ & Virtual intermediate mode in Schrieffer-Wolff elimination. It does not survive in the final model; it is eliminated adiabatically and leaves its trace in $\gamma$ and $G_2$. & dimensionless \\
+\hline
+$3k$ & Shorthand label for the state the bridge couples to after elimination. Not an independent physical mode, but an effective state in the eliminated model. & dimensionless \\
+\hline
+\end{longtable}
+
+\subsection{B. Selectivity and dispersion}
+\begin{longtable}{|p{2.2cm}|p{10.5cm}|p{2.0cm}|}
+\hline
+\textbf{Symbol} & \textbf{Full definition} & \textbf{Unit} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Symbol} & \textbf{Full definition} & \textbf{Unit} \\
+\hline
+\endhead
+$\Delta m$ & Azimuthal mismatch in a $\chi^{(3)}$ channel: $\Delta m = (m_c + m_d) - (m_a + m_b)$. A channel is azimuthally allowed only if $\Delta m = 0$. & dimensionless \\
+\hline
+$\DA, \DB$ & Frequency mismatch of the two allowed channels. $\DA$ for $v+p_2 \to m+u$, $\DB$ for $u+p_3 \to 2m$. Computed from dispersion, not chosen freely. & rad/s \\
+\hline
+$\Dnet$ & Total mismatch: $\Dnet = \DA + \DB$. & rad/s \\
+\hline
+$\Dr$ & Detuning of intermediate mode $r$ from resonance. An operating degree of freedom, linked to $\DA, \DB$ via $\delta_{p2}, \delta_{p3}$. Not an invented number, and it carries a declared elimination constraint. & rad/s \\
+\hline
+$\delta_{p2}, \delta_{p3}$ & Effective pump detunings: $\delta_{p2} = \DA - \Dr$ and $\delta_{p3} = \DB + \Dr$. & rad/s \\
+\hline
+$D_1, D_2$ & Dispersion coefficients: $D_1$ is the frequency slope (angular FSR), $D_2$ is the second-order dispersion curvature in $\omega(\mu) = \omega_0 + D_1 \mu + (D_2/2) \mu^2$. & rad/s \\
+\hline
+$K$ & Reduced dispersion coefficient: $K = D_2/(4\pi)$. All $\DA, \DB$ values are proportional to it. Still unknown --- comes from FEM. & Hz \\
+\hline
+$\omega_\mu$ & Angular frequency of mode $\mu$. Computed from $\omega_m = m c / [R \cdot n_{\mathrm{eff}}(m)]$. & rad/s \\
+\hline
+\end{longtable}
+
+\subsection{C. Coupling and decay}
+\begin{longtable}{|p{2.2cm}|p{10.5cm}|p{2.0cm}|}
+\hline
+\textbf{Symbol} & \textbf{Full definition} & \textbf{Unit} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Symbol} & \textbf{Full definition} & \textbf{Unit} \\
+\hline
+\endhead
+$\kappa$ & Mode amplitude decay. Definition: $\kappa = \omega/(2Q)$. Energy decay is $2\kappa$. Confusing them doubles every result wrongly by a factor 2. & rad/s \\
+\hline
+$\kappa_r$ & Amplitude decay of intermediate mode $r$: $\kappa_r = \Gamma_{\mathrm{rad}} + \Gamma_{\mathrm{ext}}$. Enters the elimination denominator $\mathcal{D}$. & rad/s \\
+\hline
+$\kappa_{\mathrm{ext}}$ & External coupling decay. At critical coupling: $\kappa_{\mathrm{ext}} = \kappa/2$. & rad/s \\
+\hline
+$\kappa_\mu$ & Amplitude decay of mode $\mu$ in the effective Lindblad jump operator. & rad/s \\
+\hline
+$\gA, \gB$ & Single-photon coupling of the two channels. Depends only on spatial overlap, not on pump power. Common factor $3/8$. Current values from test fields, not FEM. & rad/s \\
+\hline
+$\GA, \GB$ & Pump-enhanced coupling: $G = g \cdot \sqrt{N_{\mathrm{pump}}}$. This is the number compared with $\kappa$ in the final verdict. & rad/s \\
+\hline
+$G_2$ & Second-order effective coupling after eliminating $r$: $\sqrt{6} \cdot G_2 = -\Dr \GA^* \GB^* / \mathcal{D}$. Not computed numerically before true $K$, $\Dr$, $\kappa_r$. & rad/s \\
+\hline
+$G_{\mathrm{eff}}$ & Total effective coupling after elimination. Numerically missing for the same reason. & rad/s \\
+\hline
+$\gamma_v, \gamma_3, \gamma_{v3}$ & Elimination-induced loss rates: $\gamma_v = \kappa_r |\GA|^2 / \mathcal{D}$, $\gamma_3 = \kappa_r |\GB|^2 / \mathcal{D}$, $\gamma_{v3} = \kappa_r \GA^* \GB^* / \mathcal{D}$. & rad/s \\
+\hline
+$\mathcal{D}$ & Elimination denominator: $\mathcal{D} = \Dr^2 + \kappa_r^2 = |\Dr + i\kappa_r|^2$. & (rad/s)$^2$ \\
+\hline
+$\eta$ & Elimination margin: $\eta = |\Dr + i\kappa_r| / |\GA|$. Reliable at $\eta \geq 10$, marginal at $3 \leq \eta < 10$, failed at $\eta < 3$. & dimensionless \\
+\hline
+\end{longtable}
+
+\subsection{D. Material, geometry and fields}
+\begin{longtable}{|p{2.2cm}|p{10.5cm}|p{2.0cm}|}
+\hline
+\textbf{Symbol} & \textbf{Full definition} & \textbf{Unit} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Symbol} & \textbf{Full definition} & \textbf{Unit} \\
+\hline
+\endhead
+$\chi^{(3)}$ & Third-order nonlinear susceptibility. It allows the two-photon to two-photon process. For an isotropic material: $\chi^{(3)}_{xxxx} = (4/3) \varepsilon_0 c n_0^2 n_2$. & m$^2$/V$^2$ \\
+\hline
+$n_2$ & Nonlinear refractive index of Si$_3$N$_4$: $2.4 \times 10^{-19}\ \mathrm{m}^2/\mathrm{W}$. & m$^2$/W \\
+\hline
+$n_0$ & Linear refractive index of Si$_3$N$_4$ around the operating wavelength. & dimensionless \\
+\hline
+$n_{\mathrm{eff}}(m)$ & Effective index of the mode with azimuthal number $m$. The single missing file of the whole paper. From it come the final $m_0$, $K$, $\DA$, $\DB$. & dimensionless \\
+\hline
+$n_g$ & Group index. Enters mode normalisation in the FEM protocol. & dimensionless \\
+\hline
+$\mathcal{I}_A, \mathcal{I}_B$ & Spatial overlap integrals of the two channels over the core: $\mathcal{I}_A = \int \chi^{(3)} e_m^* e_u^* e_v e_{p2} / \varepsilon_0$ and $\mathcal{I}_B = \int \chi^{(3)} (e_m^*)^2 e_u e_{p3} / \varepsilon_0$. & m$^{-3}$ \\
+\hline
+$e_\mu$ & Normalised mode: $e_\mu = \tilde{e}_\mu e^{i m_\mu \phi}$ with $\int \varepsilon_r |e_\mu|^2 d^3r = 1$. & m$^{-3/2}$ \\
+\hline
+$R, w, h$ & Resonator geometry: radius $R=20\ \mu\mathrm{m}$ adopted, width $w=0.80\ \mu\mathrm{m}$, height $h=0.40\ \mu\mathrm{m}$. & $\mu$m \\
+\hline
+$Q$ & Quality factor. Adopted design $Q=10^7$. & dimensionless \\
+\hline
+$P$ & Input pump power. Adopted design $P=500\ \mathrm{mW}$. & W \\
+\hline
+$N_{\mathrm{pump}}$ & Intracavity pump photon number at critical coupling and resonance: $N_p = P / (\hbar \omega \kappa)$. Value: $6.43 \times 10^{10}$. & dimensionless \\
+\hline
+$a_\mu, a_\mu^\dagger$ & Annihilation and creation operators of mode $\mu$. They satisfy $a_m^\dagger |1_m\rangle = \sqrt{2} |2_m\rangle$ --- the origin of the $\sqrt{2}$ factor. & dimensionless \\
+\hline
+$L_{\mu,\mathrm{eff}}, A_{\mathrm{eff}}, \bar{\rho}$ & Effective jump operator, effective evolution generator, and steady-state density matrix in the Lindblad-Lyapunov form. & rad/s \\
+\hline
+\end{longtable}
+
+\subsection{E. Gap definitions --- from MPB gates, added, not replacing above}
+\begin{itemize}
+\item $\DA, \DB$ in MPB gates: $\DA = f(m) + f(u) - f(v) - f(p_2)$ and $\DB = 2f(m) - f(u) - f(p_3)$ --- same definition, but here $f$ is from MPB, not from the $D_1, D_2$ expansion.
+\item \textbf{Structural gap:} the remaining value $\DB = +461.91\ \mathrm{MHz}$ in the small ring $R = 20\ \mu\mathrm{m}$, solid cross-section, from Gate 6.
+\item $s$: air-slot width nm. From probe\_s4: $s \in [30, 50]$ --- $\DB \approx 460$ however we change $s$.
+\item $V_{\mathrm{eff}}$: effective mode volume. $g \propto 1/V_{\mathrm{eff}} \propto 1/R$.
+\item Crossing condition: $G / \kappa \geq 1$ as used in the gates.
+\item Result of tree99.8: $\GA / \kappa = 0.092$ at $R=20, Q=10^7, P=500\ \mathrm{mW}$, from test fields.
+\item Result of MPB gates: $g/2\pi = 3.5\text{--}7\ \mathrm{Hz}$ for small, $0.658\ \mathrm{Hz}$ for large, $Q \approx 1.8 \times 10^8$ for large.
+\end{itemize}
+
+% ============================================================
+\section{Full Derivations}
+This section is the heart of the paper. Every equation here has steps; it is not a ready-made result. If one step falls, the result falls with it --- that is what it means for the tree to be structural.
+
+\subsection{Derivation 1: From the Hamiltonian to $g_A$ and $g_B$ --- resolving $\sqrt{2}$}
+\textbf{Step 1 --- Starting point.} Third-order nonlinear Hamiltonian in an isotropic medium, for the dominant $x$ polarisation:
+\begin{equation}
+H_{\mathrm{NL}} = -\frac{\varepsilon_0}{4} \int \chi^{(3)}_{xxxx} E_x^4 \, d^3r
+\end{equation}
+\textbf{Step 2 --- Field quantisation.}
+\begin{equation}
+E_x = \sum_\mu \sqrt{\frac{\hbar \omega_\mu}{2\varepsilon_0}} \left[ e_\mu a_\mu + e_\mu^* a_\mu^\dagger \right]
+\end{equation}
+\textbf{Step 3 --- Fourth power.} Inserting the quantisation into $E_x^4$ gives terms of the form $a^\dagger a^\dagger a a$. The coefficient of one term before summing over permutations is $1/4$ from $H_{\mathrm{NL}}$ times $1/4$ from four factors $\sqrt{1/2}$.
+
+\textbf{Step 4 --- Counting permutations.} The number of distinct permutations for a term with four different modes is $4! = 24$, and for a term with one mode repeated twice is $4!/2! = 12$. After keeping only approximately energy-conserving terms (rotating-wave approximation) and summing over permutations, the common prefactor for both channels collapses to:
+\begin{equation}
+\frac{1}{4} \cdot \frac{1}{4} \cdot 6 = \frac{3}{8}
+\end{equation}
+where $6$ is the number of permutations remaining after the rotating-wave approximation for a two-photon to two-photon channel. Hence the $3/8$ prefactor is not a choice; it is a result of the sum.
+
+\textbf{Step 5 --- First channel.} Apply this to $v+p_2 \to m+u$, with four different modes:
+\begin{equation}
+\gA = -\left[ \frac{3 \hbar \sqrt{\omega_m \omega_u \omega_v \omega_{p2}}}{8} \right] \varepsilon_0 \mathcal{I}_A
+\end{equation}
+\begin{equation}
+\mathcal{I}_A = \int_{\mathrm{core}} \chi^{(3)}_{xxxx} e_m^* e_u^* e_v e_{p2} \, d^3r / \varepsilon_0
+\end{equation}
+
+\textbf{Step 6 --- Second channel.} Apply this to $u+p_3 \to 2m$, where mode $m$ is repeated in the output:
+\begin{equation}
+\gB = -\left[ \frac{3 \hbar \omega_m \sqrt{\omega_u \omega_{p3}}}{8} \right] \varepsilon_0 \mathcal{I}_B
+\end{equation}
+\begin{equation}
+\mathcal{I}_B = \int_{\mathrm{core}} \chi^{(3)}_{xxxx} (e_m^*)^2 e_u e_{p3} \, d^3r / \varepsilon_0
+\end{equation}
+
+\textbf{Step 7 --- Resolving $\sqrt{2}$.}
+\begin{equation}
+\langle 2_m | H/\hbar | u, p_3 \rangle = \sqrt{2}\, \gB
+\end{equation}
+\textbf{Conclusion:} $\sqrt{2}$ belongs to the state, not to the coupling, and does not enter $\gB$ itself. This resolves the ambiguity by derivation, not by convention.
+
+\subsection{Derivation 2: From dispersion to $\DA$, $\DB$ and $K$}
+\textbf{Step 1 --- Dispersion expansion.} Around $m_0$:
+\begin{equation}
+\omega(\mu) = \omega_0 + D_1 \mu + \frac{D_2}{2} \mu^2, \quad K \equiv D_2 / (4\pi)\ \mathrm{Hz}
+\end{equation}
+\textbf{Step 2 --- Definition of mismatch.} Inserting the generalised azimuthal assignment in $\omega(\mu)$, the $D_1$ terms partly cancel, and only $D_2$ terms remain --- because $D_1$ is linear and respects azimuthal conservation, while $D_2$ is quadratic and breaks it by an amount depending on squared displacements.
+
+\textbf{Step 3 --- General result.}
+\begin{equation}
+\DA / 2\pi = -K(48k^2 + 28k + 4), \quad \DB / 2\pi = -K(8k^2 + 8k + 2)
+\end{equation}
+\begin{equation}
+\Dnet / 2\pi = -K(56k^2 + 36k + 6)
+\end{equation}
+\textbf{Step 4 --- At $k=3$.}
+\begin{equation}
+\DA / 2\pi = -520 K, \quad \DB / 2\pi = -98 K, \quad \Dnet / 2\pi = -618 K
+\end{equation}
+\textbf{Why this matters:} everything after this depends on $K$. Without $K$ from FEM, $\DA, \DB$ are only relative numbers, and $\Dr$ and $G_{\mathrm{eff}}$ cannot be computed numerically. This is the declared missing item.
+
+\textbf{Numerical results from MPB gates:} small: $\DA = -96.96\ \mathrm{MHz}, \DB = +461.91\ \mathrm{MHz}$. large: $\DA = -0.18\ \mathrm{MHz}, \DB = +0.40\ \mathrm{MHz}$.
+
+\subsection{Derivation 3: Linking $\Dr$ --- why it is not free}
+\begin{equation}
+\delta_{p2} = \DA - \Dr, \quad \delta_{p3} = \DB + \Dr
+\end{equation}
+\begin{equation}
+\delta_{p2} + \delta_{p3} = \Dnet
+\end{equation}
+Hence $\Dr$ is one operating degree of freedom that moves energy between the channels without changing the sum. But it is not free without constraint: its constraint is in the next derivation.
+
+\subsection{Derivation 4: Open Schrieffer-Wolff elimination --- step by step}
+\textbf{Step 1 --- Intermediate-mode equation.}
+\begin{equation}
+\dot{c}_r = -(\kappa_r + i\Dr) c_r - i(\GA c_v + \GB^* c_{3k}), \quad \mathcal{D} = \Dr^2 + \kappa_r^2
+\end{equation}
+\textbf{Step 2 --- Adiabatic elimination.} If $|\Dr + i\kappa_r| \gg |\GA|, |\GB|$, we set $\dot{c}_r \approx 0$ and solve for $c_r$:
+\begin{equation}
+c_r \approx \frac{-i(\GA c_v + \GB^* c_{3k})}{\kappa_r + i\Dr}
+\end{equation}
+\textbf{Step 3 --- Substitution.} Inserting $c_r$ into the equations for $c_v, c_{3k}$ produces four effective terms:
+\begin{equation}
+\gamma_v = \kappa_r |\GA|^2 / \mathcal{D}, \quad \gamma_3 = \kappa_r |\GB|^2 / \mathcal{D}, \quad \gamma_{v3} = \kappa_r \GA^* \GB^* / \mathcal{D}
+\end{equation}
+\begin{equation}
+\sqrt{6}\, G_2 = -\Dr \GA^* \GB^* / \mathcal{D}
+\end{equation}
+The real part of the denominator gives the loss $\gamma$, the imaginary part gives the effective coupling $G_2$. This is why the elimination is called ``open'': because $\kappa_r$ is not zero, elimination produces real loss, not only closed coupling.
+
+\textbf{Step 4 --- Testing the condition with numbers.} At the adopted design $|\GA|/2\pi = 0.894\ \mathrm{MHz}$. Define $\eta = |\Dr + i\kappa_r| / |\GA|$. Elimination is reliable at $\eta \geq 10$, so it requires:
+\begin{equation}
+\sqrt{\Dr^2 + \kappa_r^2} / 2\pi \geq 8.94\ \mathrm{MHz} \quad (\eta \geq 10)
+\end{equation}
+\textbf{Declared falsification condition:} if FEM gives a $K$ that makes the available $|\Dr|$ smaller than this bound with small $\kappa_r$, elimination fails at this design, and $G_{\mathrm{eff}}$ computed with it fails with it.
+
+\textbf{Gap note:} removing a first-order coupling term gives second-order shifts under $|V|/|\Delta| \ll 1$. If the gap $\sim 462\ \mathrm{MHz}$ is larger than the linewidth / coupling, the practical effect concentrates in tuning pump frequencies and AC-Stark shifts more than in ``cancelling'' the gap. Schrieffer-Wolff changes effective pump and operating conditions only; it does not close the gap physically as a bare resonance condition.
+
+\subsection{Derivation 5: Lindblad and Lyapunov --- why the injection term was removed}
+\textbf{Step 1 --- Effective jump operator.}
+\begin{equation}
+L_{\mu,\mathrm{eff}} = -\left[ \frac{\sqrt{2\kappa_\mu}}{\kappa_r + i\Dr} \right] |\mathrm{loss}_{r,\mu}\rangle (\GA \langle e_v| + \GB^* \langle e_{3k}|)
+\end{equation}
+\textbf{Step 2 --- Steady-state equation.} The steady state $\bar{\rho}$ satisfies $\mathcal{L}\bar{\rho} = 0$, i.e.:
+\begin{equation}
+\mathcal{L}\bar{\rho} = 0 \iff A_{\mathrm{eff}} \bar{\rho} + \bar{\rho} A_{\mathrm{eff}}^\dagger = \sum_\alpha L_{\alpha,\mathrm{eff}} \bar{\rho} L_{\alpha,\mathrm{eff}}^\dagger
+\end{equation}
+\textbf{Step 3 --- The correction.} In an older form there was a term $|e_0\rangle\langle e_0|$ on the right-hand side, as if it created photons from nothing. This term was removed: it holds only with a declared injection source (pump, heat, or external drive) entering $A_{\mathrm{eff}}$ explicitly. Without it, the equation does not preserve probability.
+
+\subsection{Derivation 6: From $P$ and $Q$ to $\GA/\kappa$ --- the honest number}
+\textbf{Step 1 --- $\kappa$ from $Q$.} Definition: $\kappa = \omega/(2Q)$ amplitude, $2\kappa$ energy. At $Q=10^7$: $\kappa/2\pi = 9.66\ \mathrm{MHz}$.
+
+\textbf{Step 2 --- Pump photon number.} At critical coupling $\kappa_{\mathrm{ext}} = \kappa/2$ and resonance: $N_p = P / (\hbar \omega \kappa)$. At $P=500\ \mathrm{mW}$: $N_{\mathrm{pump}} = 6.43 \times 10^{10}$.
+
+\textbf{Step 3 --- Enhanced coupling.} $\GA = \gA \cdot \sqrt{N_{\mathrm{pump}}}$. With $\gA/2\pi = 3.524\ \mathrm{Hz}$ from test fields: $\GA/2\pi = 0.894\ \mathrm{MHz}$.
+
+\textbf{Step 4 --- The decisive ratio.}
+\begin{equation}
+\GA / \kappa = 0.894 / 9.66 = 0.092 \ll 1
+\end{equation}
+\textbf{Verdict:} to cross the threshold $G/\kappa \sim 1$ we need at least a factor $\sim 11$ increase in $g$, or higher $Q$, or higher $P$, or smaller $R$. This is not a failure --- it is the declared bound that draws the next road.
+
+\subsection{Derivation 7: Coupling coefficient $g$ from the fields}
+\textbf{Full tensor contraction:}
+\begin{equation}
+g = \frac{\omega}{4} \cdot \frac{\int \chi^{(3)} E_A E_B E_C E_D \, dA}{\left( \int |E|^2 \, dA \right)^2}
+\end{equation}
+\textbf{Simplification} (assuming constant $\chi^{(3)}$):
+\begin{equation}
+g \propto \frac{1}{A_{\mathrm{eff}}} \propto \frac{1}{V_{\mathrm{eff}}}, \quad V_{\mathrm{eff}} \propto R \cdot h \cdot w
+\end{equation}
+\begin{equation}
+g \propto \frac{1}{R \cdot h \cdot w}
+\end{equation}
+\textbf{Geometric first estimate:} $R_{\mathrm{large}} / R_{\mathrm{small}} = 215.86 / 20 \approx 10.8$.
+
+\textbf{Ratio from reported values:} $5.3\text{--}10.6$.
+
+The full physical ratio needs field normalisation, effective volume from actual fields, and mode-overlap integration.
+
+\subsection{Derivation 8: Required $Q$}
+\textbf{Scaling equation as used in the gates:}
+\begin{equation}
+\frac{G}{\kappa} \propto \frac{Q^{3/2} \sqrt{P}}{V_{\mathrm{eff}}}
+\end{equation}
+\textbf{For crossing} ($G/\kappa \geq 1$):
+\begin{equation}
+Q \geq \left( \frac{V_{\mathrm{eff}}}{P^{1/2}} \right)^{2/3}
+\end{equation}
+\textbf{Substitution} (large ring, $P=0.5\ \mathrm{W}$):
+\begin{equation}
+Q \approx 1.8 \times 10^8
+\end{equation}
+
+% ============================================================
+\section{First Branch: Table One --- Azimuthal Selectivity}
+\subsection{Generalized azimuthal assignment}
+\begin{equation}
+m_u = m_0 - 4, \quad m_m = m_0 + 2k - 3, \quad m_v = m_0 + 6k - 2, \quad m_{p2} = m_0 - 4k - 5, \quad m_{p3} = m_0 + 4k - 2
+\end{equation}
+Reference design $R = 100\ \mu\mathrm{m}$ and $m_0 = 733$. Adopted design $R = 20\ \mu\mathrm{m}$, $w = 0.80\ \mu\mathrm{m}$, $h = 0.40\ \mu\mathrm{m}$, $m_0 = 147$ temporarily from scaling $733 \times 20/100$, to be fixed finally from $n_{\mathrm{eff}}(m)$ in FEM.
+
+\subsection{Channel enumeration}
+A $\chi^{(3)}$ channel inside the five-mode set is $a + b \to c + d$ with $\Delta m = (m_c + m_d) - (m_a + m_b) = 0$. Pairs with repetition from 5 modes: $C(5+2-1, 2) = 15$. Raw total $15 \times 15 = 225$ combinations. After excluding the trivial channel, a channel and its reverse, and channels touching neither $u$ nor $m$, only eight channels touching the bridge remain.
+
+\subsection{Result}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Channel} & $\Delta m$ & \textbf{Verdict at $k=3$} \\
+\hline
+$v + p_2 \to m + u$ & 0 & Allowed \\
+$u + p_3 \to 2m$ & 0 & Allowed \\
+$p_2 + p_3 \to m + u$ & $2k$ & Forbidden --- 6 \\
+$2p_2 \to 2m$ & $12k+4$ & Forbidden --- 40 \\
+$2p_3 \to 2u$ & $-8k-4$ & Forbidden --- 28 \\
+$v + p_2 \to 2m$ & $2k+1$ & Forbidden --- 7 \\
+$v + p_3 \to 2m$ & $-6k-2$ & Forbidden --- 20 \\
+$p_2 + p_3 \to 2m$ & $4k+1$ & Forbidden --- 13 \\
+\hline
+\end{tabular}
+\end{center}
+The root is closed: for $k \geq 3$ the smallest forbidden $|\Delta m| = 6$.
+
+% ============================================================
+\section{Second Branch: The Bridge --- Table Two Corrected}
+\subsection{Derivation of $g_A$ and $g_B$ --- short version}
+Full detail in Derivation 1. Result: $\gA, \gB$ with factor $3/8$, and $\langle 2_m | H/\hbar | u, p_3 \rangle = \sqrt{2}\, \gB$.
+
+\subsection{The $\Dr$ link}
+\begin{equation}
+\delta_{p2} = \DA - \Dr, \quad \delta_{p3} = \DB + \Dr, \quad \delta_{p2} + \delta_{p3} = \Dnet
+\end{equation}
+
+\subsection{Open Schrieffer-Wolff elimination}
+\begin{equation}
+\dot{c}_r = -(\kappa_r + i\Dr) c_r - i(\GA c_v + \GB^* c_{3k}), \quad \mathcal{D} = \Dr^2 + \kappa_r^2
+\end{equation}
+\begin{equation}
+\gamma_v = \kappa_r |\GA|^2 / \mathcal{D}, \quad \gamma_3 = \kappa_r |\GB|^2 / \mathcal{D}, \quad \gamma_{v3} = \kappa_r \GA^* \GB^* / \mathcal{D}
+\end{equation}
+\begin{equation}
+\sqrt{6}\, G_2 = -\Dr \GA^* \GB^* / \mathcal{D}
+\end{equation}
+Under the condition $|\Dr + i\kappa_r| \gg |\GA|, |\GB|$. At the adopted design $|\GA|/2\pi = 0.894\ \mathrm{MHz}$, requiring $\sqrt{\Dr^2 + \kappa_r^2}/2\pi \geq 8.94\ \mathrm{MHz}$ at $\eta \geq 10$. This is the declared falsification condition.
+
+\subsection{Dispersion and $K$}
+\begin{equation}
+\DA/2\pi = -K(48k^2+28k+4), \quad \DB/2\pi = -K(8k^2+8k+2)
+\end{equation}
+\begin{equation}
+\Dnet/2\pi = -K(56k^2+36k+6)
+\end{equation}
+At $k = 3$: $\DA/2\pi = -520K$, $\DB/2\pi = -98K$, $\Dnet/2\pi = -618K$.
+
+\subsection{Lindblad and Lyapunov --- corrected}
+\begin{equation}
+L_{\mu,\mathrm{eff}} = -\left[ \frac{\sqrt{2\kappa_\mu}}{\kappa_r + i\Dr} \right] |\mathrm{loss}_{r,\mu}\rangle (\GA \langle e_v| + \GB^* \langle e_{3k}|)
+\end{equation}
+\begin{equation}
+\mathcal{L}\bar{\rho} = 0 \iff A_{\mathrm{eff}} \bar{\rho} + \bar{\rho} A_{\mathrm{eff}}^\dagger = \sum_\alpha L_{\alpha,\mathrm{eff}} \bar{\rho} L_{\alpha,\mathrm{eff}}^\dagger
+\end{equation}
+The term $|e_0\rangle\langle e_0|$ is removed.
+
+% ============================================================
+\section{Physics: From Bridge to Measurement}
+\subsection{FEM protocol}
+\begin{center}
+\begin{tabular}{|p{2.5cm}|p{5.5cm}|p{4.5cm}|}
+\hline
+\textbf{Step} & \textbf{Input} & \textbf{Output} \\
+\hline
+1. Mode & $\nabla \times (\mu_r^{-1} \nabla \times E_m) - (\omega_m/c)^2 \varepsilon_r E_m = 0$ & $E_\mu, n_{\mathrm{eff}}, n_g$ \\
+2. Normalisation & $\tilde{e}_\mu = E_\mu / \sqrt{2\pi \iint \varepsilon_0 n_{\mathrm{eff}} n_g |E_\mu|^2}$ & $e_\mu$ \\
+3. Material & $\chi^{(3)}_{xxxx} = (4/3) \varepsilon_0 c n_0^2 n_2$, $n_2 = 2.4 \times 10^{-19}\ \mathrm{m}^2/\mathrm{W}$ & $\chi^{(3)}_{ijkl}$ \\
+4-5. Coupling & $\gA, \gB$ by core integration with factor $3/8$ & $\gA, \gB$ from FEM \\
+6. Dispersion & $\omega_m = m c / [R n_{\mathrm{eff}}(m)]$ & $D_1, D_2, K, \DA, \DB$ \\
+\hline
+\end{tabular}
+\end{center}
+FEM protocol --- one output closes every gap.
+
+\subsection{Methodology and Gates --- MPB}
+\textbf{Solver:} MPB (MIT Photonic Bands) --- Maxwell solver. Resolution: $res=32$ for search, $res=48$ for verification. mesh\_size: 7. tolerance: $10^{-9}$.
+
+\textbf{Tools:} Python 3 + Meep/MPB. SciPy --- least\_squares (TRF). Pixi --- environment management.
+
+\begin{center}
+\begin{tabular}{|c|c|c|p{6.0cm}|}
+\hline
+\textbf{Gate} & \textbf{Variables} & \textbf{Range} & \textbf{Result as it came out} \\
+\hline
+6 & $(h, w, R)$ & $R \in [20, 400]$ & $R=216$: $\DA=-0.18, \DB=+0.40$ \\
+8C & $(h, w, s)$ & $s \in [40, 140]$ & Triple wall: $s=140, w=1.55$ \\
+8D & $(h, w, s)$ & $s \in [140, 147]$ & $\DA \approx 0$, $\DB \approx +875$ \\
+probe\_s4 & $(h, w, s)$ & $s \in [30, 50]$ & Air-slot: $\DB \approx 460$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Honest numerical results}
+\begin{itemize}
+\item $\kappa = \omega/(2Q)$ amplitude, energy decay $2\kappa$. At critical coupling $\kappa_{\mathrm{ext}} = \kappa/2$: $N_p = P/(\hbar \omega \kappa)$.
+\item $R = 20\ \mu\mathrm{m}, Q = 10^7, P = 500\ \mathrm{mW}$:
+\end{itemize}
+\begin{equation}
+\gA / 2\pi = 3.524\ \mathrm{Hz}, \quad N_{\mathrm{pump}} = 6.43 \times 10^{10}, \quad \kappa/2\pi = 9.66\ \mathrm{MHz}
+\end{equation}
+\begin{equation}
+\GA / 2\pi = 0.894\ \mathrm{MHz}, \quad \GA / \kappa = 0.092
+\end{equation}
+$\gA, \gB$ from test fields, not FEM. $G_{\mathrm{eff}}$ is not computed before true $K$, $\Dr$, and $\kappa_r$.
+
+\subsection{Small Design ($R=20\ \mu\mathrm{m}$) --- From Gate 6}
+\textbf{Solid cross-section:}
+\begin{equation}
+h^* = 0.7682\ \mu\mathrm{m}, \quad w^* = 0.7305\ \mu\mathrm{m}
+\end{equation}
+\begin{equation}
+\DA = -96.9\ \mathrm{MHz}, \quad \DB = +461.9\ \mathrm{MHz}, \quad g/2\pi \approx 3.5\text{--}7\ \mathrm{Hz}
+\end{equation}
+
+\textbf{Air-slot} (rejected within measured geometries):
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$s$ (nm) & $w$ ($\mu$m) & $\DA$ & $\DB$ & $\DB$ at $\DA=0$ \\
+\hline
+50 & 1.950 & +3,218 & +1,027 & $\sim 460$ \\
+40 & 2.020 & +6,620 & +1,626 & $\sim 460$ \\
+30 & 2.100 & +9,078 & +2,024 & $\sim 425$ \\
+\hline
+\end{tabular}
+\end{center}
+\textbf{Conclusion as from probe\_s4:} symmetric slot does not break the $\DB \approx 460\ \mathrm{MHz}$ gap within measured geometries.
+
+\subsection{Large Design ($R=215.86\ \mu\mathrm{m}$) --- From Gate 6}
+\begin{equation}
+h^* = 0.7672\ \mu\mathrm{m}, \quad w^* = 0.7237\ \mu\mathrm{m}, \quad m_{\mathrm{ref}} = 1943
+\end{equation}
+\begin{equation}
+\DA = -0.18\ \mathrm{MHz}, \quad \DB = +0.40\ \mathrm{MHz}, \quad g/2\pi = 0.658\ \mathrm{Hz}
+\end{equation}
+\begin{equation}
+Q_{\mathrm{required}} \approx 1.8 \times 10^8 \quad (P = 0.5\ \mathrm{W})
+\end{equation}
+
+\subsection{Final Comparison}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Property} & \textbf{Small} & \textbf{Large} & \textbf{Slot} \\
+\hline
+$R$ ($\mu$m) & 20 & 215.86 & 20 \\
+$h^*$ ($\mu$m) & 0.7682 & 0.7672 & --- \\
+$w^*$ ($\mu$m) & 0.7305 & 0.7237 & $\sim 2.0$ \\
+$\DA$ (MHz) & $-96.9$ & $-0.18$ & $\sim 0$ \\
+$\DB$ (MHz) & $+461.9$ & $+0.40$ & $\sim 460$ \\
+$g/2\pi$ (Hz) & 3.5--7 & 0.658 & $\sim 1$--2 \\
+Required $Q$ & Low & $1.8 \times 10^8$ & Low \\
+\textbf{Verdict} & Recommended & Theoretical & Rejected \\
+\hline
+\end{tabular}
+\end{center}
+
+% ============================================================
+\section{Discussion}
+\subsection{Why did the air-slot fail?}
+\textbf{As from probe\_s4:}
+\begin{enumerate}
+\item \textbf{Structural gap:} $\DB \approx 460\ \mathrm{MHz}$ --- immovable within measured geometries
+\item \textbf{Doubled area:} $w \approx 2.0\ \mu\mathrm{m}$ --- reduces $g$ to about one third
+\item \textbf{Surface losses:} increases scattering
+\end{enumerate}
+\textbf{Conclusion:} symmetric slot offers no advantage within measured geometries.
+
+\subsection{Why is $R=216$ very close theoretically?}
+\textbf{Advantage:} $\DA = -0.18$, $\DB = +0.40$ --- very close to matching within gate threshold.
+
+\textbf{Cost:} $g/2\pi = 0.658\ \mathrm{Hz}$ --- about 10$\times$ lower.
+
+\textbf{Problem:} $Q \approx 1.8 \times 10^8$ --- experimentally challenging.
+
+\subsection{Why is $R=20$ the engineering choice?}
+\textbf{Advantage:} $g/2\pi = 3.5\text{--}7\ \mathrm{Hz}$ --- high coupling.
+
+\textbf{Cost:} $\DB = +461.9\ \mathrm{MHz}$ --- gap.
+
+\textbf{Proposed solution:} Schrieffer-Wolff --- gap management via pump frequency tuning, with its validity conditions.
+
+% ============================================================
+\section{Dive into the Gap --- Still Inside}
+Here we stopped. Here we dived. Here we still are.
+
+The gap is not a number on paper. The gap is the place where we live now.
+\begin{equation}
+\text{Gap} = +461.91\ \mathrm{MHz}, \quad \text{Place} = \text{small ring, solid cross-section}, \quad \text{Time} = \text{now, and we are still inside}
+\end{equation}
+
+What does it mean to be inside the gap?
+
+It means you know crossing is close, but it is not here. It means you hear the bridge, but you have not walked on it yet. It means you see the other shore, but the water between you and it is still deep.
+
+We did not leave the gap because we did not lie to it. We did not say it closed when it did not close. We did not say we crossed when we did not cross. We stayed in it, honestly, with open eyes, open papers, open gates.
+
+And the dive taught us three things:
+
+\textbf{1. The gap has a shape.} It is not emptiness. It has structure. It has $\DA$ and it has $\DB$. It has $h$ and it has $w$. It has $s$ and it has $R$. Every time we changed $w$, the gap changed. Every time we changed $s$, the gap changed. The gap responds. The gap is alive.
+
+\textbf{2. The gap has a price.} If you want to close it with the large ring, you pay $Q$. If you want to break it with the slot, you pay $g$. If you want to manage it with Schrieffer-Wolff, you pay validity conditions. Nothing is free in physics. Every crossing has a price. And now we know the price.
+
+\textbf{3. The gap has a door.} Its door is not in the paper. Its door is in the fields. In the vector fields. In the overlaps. In the normalisation. In the full-precision frequency table. When we open that door, we will know whether we will cross or stay.
+
+\textbf{And we are still inside it. And that is all.}
+
+We do not hurry to leave. We do not fake the crossing. We stay in the gap until physics says its last word.
+
+And from inside the gap, we say to you: increase us in love, increase us. O most beautiful companions, increase us. Because a companion in the gap is more precious than a companion on the bridge.
+
+\subsection{Checkpoints before any new MPB run}
+\begin{itemize}
+\item Mode tracking at orders $167, 173, 180, 187, 200$ to confirm no mode swapping or avoided crossings.
+\item Review field normalisation in the $g/2\pi$ calculation and compare $\kappa$ (intrinsic and extrinsic) so the crossing condition is not mixed with pump definitions.
+\item Check sensitivity of $\DA, \DB$ to change of $n(x)$ and radial approximation versus true conformal mapping.
+\end{itemize}
+
+% ============================================================
+\section{The Return: To the Root with an Honest Verdict}
+The journey began at a root asking: does mathematics forbid the competing channels? Answer: yes, closed.\\
+It passed the bridge asking: is the derivation corrected? Answer: yes, after four corrections.\\
+It reached physics asking: have we crossed? Answer: not yet, $\GA/\kappa = 0.092 \ll 1$.
+
+\subsection{What is proved, what is computed, what is missing}
+\begin{center}
+\begin{tabular}{|p{3.2cm}|p{11.5cm}|}
+\hline
+\textbf{Status} & \textbf{Items} \\
+\hline
+Proved mathematically & Enumeration of the eight channels and closure of selectivity at $k \geq 3$; derivation of $\gA, \gB$ with factor $3/8$ and resolution of $\sqrt{2}$; the $\Dr$ link; Schrieffer-Wolff forms with their condition; Lindblad-Lyapunov without an injection term \\
+\hline
+Computed from test fields & $\gA/2\pi = 3.524\ \mathrm{Hz}$; $N_{\mathrm{pump}} = 6.43 \times 10^{10}$; $\GA/\kappa = 0.092$; elimination bound $\geq 8.94\ \mathrm{MHz}$ at $\eta \geq 10$; MPB gates: $\DB = +461.91$ for small, $\DB = +0.40$ for large \\
+\hline
+Declared missing & $n_{\mathrm{eff}}(m)$ from FEM; final $m_0$, $K$, $\DA$, $\DB$; true $\kappa_r$; $\gA, \gB$ from FEM; $G_{\mathrm{eff}}$ numerically \\
+\hline
+\end{tabular}
+\end{center}
+No item moves from one row to another without new evidence.
+
+\subsection{Conclusion}
+The Jabri Structural Tree journey is structurally complete: from its root, to its bridge, to physics, and back. \textbf{Final verdict: the bridge is corrected, and not yet closed numerically --- $\GA/\kappa = 0.092$.}
+
+\subsection{Methodological Limitations --- All Our Work Is Open}
+\begin{center}
+\begin{tabular}{|p{5cm}|p{9.5cm}|}
+\hline
+\textbf{Limitation} & \textbf{Impact} \\
+\hline
+Linear extrapolation & $\DB$ at $\DA=0$ values extrapolated \\
+$s$ and $w$ together & Effects not fully separated \\
+$g$ from contraction & Needs verification from actual fields \\
+$Q$ from scaling & Needs experimental verification \\
+Rounded frequencies & Full reproduction from full-precision frequency table \\
+\hline
+\end{tabular}
+\end{center}
+We hide nothing. Every limit is written. Every number with its gate. Every gate with its file.
+
+% ============================================================
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{agrawal} G. P. Agrawal, \textit{Nonlinear Fiber Optics}, 6th ed., Academic Press, 2019.
+\bibitem{boyd} R. W. Boyd, \textit{Nonlinear Optics}, 4th ed., Academic Press, 2020.
+\bibitem{kippenberg} T. J. Kippenberg et al., Dissipative Kerr solitons in optical microresonators, \textit{Science} 361, eaan8083 (2018).
+\bibitem{sw} J. R. Schrieffer, P. A. Wolff, \textit{Phys. Rev.} 149, 491 (1966).
+\bibitem{lindblad} G. Lindblad, \textit{Commun. Math. Phys.} 48, 119 (1976).
+\bibitem{mpb} MIT Photonic Bands, \url{https://mpb.readthedocs.io/}
+\bibitem{meep} Meep --- MIT Electromagnetic Equation Propagation.
+\end{thebibliography}
+
+% ============================================================
+\appendix
+\section{Versions Appendix --- Latest Releases}
+\label{app:versions}
+
+\begin{center}
+\small
+\begin{longtable}{|c|p{3.2cm}|p{2.6cm}|p{5.5cm}|}
+\hline
+\textbf{\#} & \textbf{Version} & \textbf{DOI} & \textbf{Links} \\
+\hline
+\endfirsthead
+\hline
+\textbf{\#} & \textbf{Version} & \textbf{DOI} & \textbf{Links} \\
+\hline
+\endhead
+\hline
+\endfoot
+1 & v9.9.0 --- JST Tree code jst 81-102 --- Latest &
+10.5281/zenodo.25298518 &
+\href{https://github.com/Jabri-web/jabri.com}{Repo} ---
+\href{https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0}{Release} ---
+\href{https://zenodo.org/records/25298518}{Zenodo} ---
+\href{https://doi.org/10.5281/zenodo.25298518}{DOI} ---
+\href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25298518}{OpenAIRE} \\
+\hline
+2 & v9.8.0 --- JST Tree code 71-80 &
+10.5281/zenodo.25297599 &
+\href{https://github.com/Jabri-web/jabri.com}{Repo} ---
+\href{https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0}{Release} ---
+\href{https://zenodo.org/records/25297599}{Zenodo} ---
+\href{https://doi.org/10.5281/zenodo.25297599}{DOI} ---
+\href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25297599}{OpenAIRE} \\
+\hline
+3 & v9.7.0 --- JST Tree code 61-70 &
+10.5281/zenodo.25295795 &
+\href{https://github.com/Jabri-web/jabri.com}{Repo} ---
+\href{https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0}{Release} ---
+\href{https://zenodo.org/records/25295795}{Zenodo} ---
+\href{https://doi.org/10.5281/zenodo.25295795}{DOI} ---
+\href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25295795}{OpenAIRE} \\
+\hline
+4 & v9.6.0 --- JST Tree code jst-51 to 60 &
+10.5281/zenodo.25294986 &
+\href{https://github.com/Jabri-web/jabri.com}{Repo} ---
+\href{https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0}{Release} ---
+\href{https://zenodo.org/records/25294986}{Zenodo} ---
+\href{https://doi.org/10.5281/zenodo.25294986}{DOI} ---
+\href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25294986}{OpenAIRE} \\
+\hline
+5 & v4.4.4 --- JST-DNA Memory &
+10.5281/zenodo.25261372 &
+\href{https://github.com/Jabri-web/jabri.com}{Repo} ---
+\href{https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4}{Release} ---
+\href{https://zenodo.org/records/25261372}{Zenodo} ---
+\href{https://doi.org/10.5281/zenodo.25261372}{DOI} ---
+\href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25261372}{OpenAIRE} \\
+\hline
+6 & v4.3.3 --- What Theory &
+10.5281/zenodo.25259668 &
+\href{https://github.com/Jabri-web/jabri.com}{Repo} ---
+\href{https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3}{Release} ---
+\href{https://zenodo.org/records/25259668}{Zenodo} ---
+\href{https://doi.org/10.5281/zenodo.25259668}{DOI} ---
+\href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25259668}{OpenAIRE} \\
+\hline
+7 & v4.2.2 --- What Story &
+10.5281/zenodo.25258154 &
+\href{https://github.com/Jabri-web/jabri.com}{Repo} ---
+\href{https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2}{Release} ---
+\href{https://zenodo.org/records/25258154}{Zenodo} ---
+\href{https://doi.org/10.5281/zenodo.25258154}{DOI} ---
+\href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25258154}{OpenAIRE} \\
+\hline
+8 & v4.1.1 --- JST Tree Bridge &
+10.5281/zenodo.25257034 &
+\href{https://github.com/Jabri-web/jabri.com}{Repo} ---
+\href{https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1}{Release} ---
+\href{https://zenodo.org/records/25257034}{Zenodo} ---
+\href{https://doi.org/10.5281/zenodo.25257034}{DOI} ---
+\href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25257034}{OpenAIRE} \\
+\hline
+9 & v3.0.0 --- JST Tree Sample Test --- Node 16 &
+10.5281/zenodo.25164907 &
+\href{https://github.com/Jabri-web/Jabri_Checkout}{Repo} ---
+\href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0}{Release} ---
+\href{https://zenodo.org/records/25164907}{Zenodo} ---
+\href{https://doi.org/10.5281/zenodo.25164907}{DOI} ---
+\href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25164907}{OpenAIRE} \\
+\hline
+10 & v2.0.0 --- JST Tree Challenge &
+10.5281/zenodo.25156389 &
+\href{https://github.com/Jabri-web/Jabri_Checkout}{Repo} ---
+\href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0}{Release} ---
+\href{https://zenodo.org/records/25156389}{Zenodo} ---
+\href{https://doi.org/10.5281/zenodo.25156389}{DOI} ---
+\href{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.25156389}{OpenAIRE} \\
+\hline
+\end{longtable}
+\end{center}
+
+\begin{center}
+\emph{JST-17 AB --- Tree v9.9.0 --- 16 December 2026}\\
+\emph{From Sana'a to the World.}\\
+\emph{Jabri and His Tree Are a World Alone.}\\
+\emph{A + B = U}
+\end{center}
+
+% ============================================================
+% Figures Appendix — JST-17 AB — Tree v9.9.1
+% ============================================================
+\section{Figures Appendix --- JST Tree}
+\label{app:figures}
+
+\newcommand{\jstfigure}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{jst-tree#1.png}
+    \caption{#2}
+    \label{fig:jst-tree#1}
+    #3
+  \end{figure}
+  \clearpage
+}
+
+\jstfigure{1}{Figure 1 — Ring design and basic structure}{}
+\jstfigure{2}{Figure 2 — Eight channels — $\Delta_m$ enumeration}{}
+\jstfigure{3}{Figure 3 — $3/8$ prefactor — Bridge derivation}{}
+\jstfigure{4}{Figure 4 — $\Delta_r$ link and dispersion $K$}{}
+\jstfigure{5}{Figure 5 — Schrieffer–Wolff adiabatic bound}{}
+\jstfigure{6}{Figure 6 — Lindblad–Lyapunov — steady state}{}
+\jstfigure{7}{Figure 7 — Physics: $\kappa/2\pi$, $N_{\mathrm{pump}}$, lifting factor}{}
+\jstfigure{8}{Figure 8 — Bridge4 numbers — both designs, both channels}{}
+\jstfigure{9}{Figure 9 — Verdict summary — proven / computed / missing}{}
+\jstfigure{10}{Figure 10 — Final seal — complete reproduction}{}
+
+\end{document}

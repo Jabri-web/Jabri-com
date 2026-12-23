@@ -1,0 +1,589 @@
+% !TEX program = pdflatex
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={JST-OE-DNA-R — A Triple Party: OE · DNA · R},
+  pdfauthor={Eng. Abdulla Al-Jabri}
+}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+% ===== Author data =====
+\newcommand{\authorname}{Eng. Abdulla Al-Jabri}
+\newcommand{\authorfull}{Eng. Abdulla Mohammed Nasser Al-Jabri}
+\newcommand{\authorrole}{Independent Researcher}
+\newcommand{\authorplace}{Sana'a — Republic of Yemen}
+\newcommand{\authororcid}{0009-0003-3319-3822}
+\newcommand{\authoremail}{jabri62018@gmail.com}
+\newcommand{\authorweb}{jabri-com.vercel.app}
+\newcommand{\reffile}{jabri-v930-ar.tex — OE v9.3.0 — Frozen draft, 4 December 2026}
+\newcommand{\doiv92}{10.5281/zenodo.24833659}
+\newcommand{\doiv93}{10.5281/zenodo.24843146}
+
+% ===== Header & Footer =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\authorname}
+\fancyhead[R]{JST-OE-DNA-R}
+\fancyfoot[C]{\thepage}
+\fancyfoot[L]{\small ORCID: \authororcid}
+\fancyfoot[R]{\small DOI: \doiv93}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ===== Title =====
+\title{\textbf{JST-OE-DNA-R — A Triple Party: OE · DNA · R}\\[4pt]
+\large Where address, memory, and root meet — in one document}
+\author{\authorfull\\[2pt]
+\small \authorrole\ — \authorplace\\[2pt]
+\small ORCID: \authororcid\\[2pt]
+\small Email: \authoremail\\[2pt]
+\small Website: \authorweb}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\noindent\textbf{Author:} \authorfull\ — \authorrole\ — \authorplace\\
+\noindent\textbf{ORCID:} \authororcid\ — \textbf{Email:} \authoremail\ — \textbf{Website:} \authorweb\\
+\noindent\textbf{Reference:} \reffile\\
+\noindent\textbf{DOI v9.2.0:} \doiv92\ — \textbf{DOI v9.3.0:} \doiv93
+
+\vspace{6pt}
+\noindent\textbf{Full — not Complete — not Universal.} Including every natural number in the domain does not prove that every node reaches the root. The connectivity question is OG5 and remains open.\\[4pt]
+\noindent\textit{Computation is one thing — interpretation is another — proof is a third.}
+
+\vspace{6pt}
+\noindent\textbf{Language switch:} \href{jst-oe-dna-R-ar.pdf}{Arabic version 🌐}
+
+\tableofcontents
+\newpage
+
+% ================= Revision Log =================
+\section{Revision Log}
+This is a mathematically revised version. Results supported by derivations were retained, definitions of parentage and direction were corrected, and proven results were separated from claims that still need additional proof.
+
+\begin{enumerate}
+\item The hybrid definition of R was replaced by the full parent map \(T\), with the convention of cutting the cycle at 1 in the intended rooted presentation.
+\item The table of nodes 1--20 was corrected: the edge \(4\to1\) was removed under the stop-at-1 convention.
+\item The reduced DNA record was separated from the even-segment steps it compresses.
+\item The impossibility of bounded-information ranks (OG5A) is no longer claimed as a theorem; the previous proof does not cover all cases, especially when the odd part of the modulus is divisible by 3.
+\item A direct, clean proof of OG4-1 coverage was added, using that 2 generates the unit group \((\mathbb{Z}/9\mathbb{Z})^\times\).
+\end{enumerate}
+
+% ================= 1. ODD =================
+\section{The General Odd Law and Its Contents}
+
+\subsection{Definitions}
+Define the accelerated odd map on positive odd integers:
+\[
+p(x)=\frac{3x+1}{2^{a(x)}},\qquad a(x)=v_2(3x+1).
+\]
+The parent \(n\) is a positive odd integer. The odd child \(m\) with exponent \(j\ge1\) satisfies:
+\[
+p(m)=n \iff 3m+1=2^j n,\qquad m=\frac{2^j n-1}{3}.
+\]
+If \(3\mid n\), no odd child exists, since \(2^j n-1\equiv-1\pmod3\). We therefore assume throughout this section that \(n\) is odd and \(3\nmid n\).
+
+The odd grandchild \(h\) with second exponent \(k\ge1\) satisfies:
+\[
+p(h)=m,\qquad 3h+1=2^k m.
+\]
+Substituting:
+\[
+h=\frac{2^k(2^j n-1)-3}{9}=\frac{2^{j+k}n-2^k-3}{9}.
+\]
+Setting \(s=j+k\) yields the direct law:
+\[
+\boxed{h_{s,k}(n)=\frac{2^s n-2^k-3}{9},\qquad s>k\ge1.}
+\]
+The correct validity condition is:
+\[
+\boxed{2^s n-2^k\equiv3\pmod9.}
+\]
+
+\subsection{Coverage — OG4-1}
+\textbf{Result:} For every odd parent \(n\) not divisible by 3, and for every residue \(k\pmod6\), there exists a unique residue \(s\pmod6\) satisfying the validity condition. Hence there are exactly six valid residue pairs \((s\bmod6,k\bmod6)\).
+
+\textbf{Short proof:} Write \(s=k+t\). The condition becomes:
+\[
+2^k(2^t n-1)\equiv3\pmod9.
+\]
+Since 2 is invertible mod 9:
+\[
+2^t n\equiv1+3\cdot2^{-k}\pmod9.
+\]
+The right-hand side is 4 or 7 mod 9, hence a unit mod 9. Also \(n\) is a unit mod 9, because \(3\nmid n\).
+
+The number 2 generates the unit group mod 9: its order is 6, and its powers are:
+\[
+1,2,4,8,7,5.
+\]
+Thus the powers \(2^t n\) traverse all six units exactly once as \(t\) runs over residues mod 6. Therefore a unique \(t\bmod6\) satisfies the congruence, and hence a unique \(s=k+t\bmod6\) for each \(k\bmod6\). Since \(k\) has six residues, there are exactly six valid residue pairs.
+
+\subsection{Residue Table}
+\begin{center}
+\begin{tabular}{c|l}
+\toprule
+\(n\bmod9\) & Pairs \((s\bmod6,k\bmod6)\), ordered by \(k\) \\
+\midrule
+1 & (2,0), (5,1), (4,2), (1,3), (0,4), (3,5) \\
+2 & (1,0), (4,1), (3,2), (0,3), (5,4), (2,5) \\
+4 & (0,0), (3,1), (2,2), (5,3), (4,4), (1,5) \\
+5 & (3,0), (0,1), (5,2), (2,3), (1,4), (4,5) \\
+7 & (4,0), (1,1), (0,2), (3,3), (2,4), (5,5) \\
+8 & (5,0), (2,1), (1,2), (4,3), (3,4), (0,5) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Note:} These are residue pairs, not actual exponents. An actual exponent satisfies \(s>k\ge1\). For each valid residue pair, an actual representative can be chosen: pick \(k\) positive in its class (taking \(k=6\) if its residue is 0), then raise \(s\) by multiples of 6 until \(s>k\). Validity is preserved.
+
+\subsection{Uniqueness — OG4-2}
+If \(h_{s,k}(n)=h_{s',k'}(n)\), then:
+\[
+n(2^s-2^{s'})=2^k-2^{k'}.
+\]
+If \(s=s'\), then \(k=k'\). If \(s>s'\), the 2-adic valuation of the left-hand side is \(s'\), since \(n\) is odd and \(2^{s-s'}-1\) is odd.
+
+For the right-hand side, if nonzero, the 2-adic valuation is \(\min(k,k')\). Since \(s'>k'\) and \(k\ge1\):
+\[
+\min(k,k')\le k'<s',
+\]
+contradicting the left-hand side. The case \(s'<s\) is impossible, and by symmetry \(s'>s\) is impossible.
+
+Hence:
+\[
+\boxed{h_{s,k}(n)=h_{s',k'}(n)\Longrightarrow (s,k)=(s',k').}
+\]
+Every grandchild has a unique address \((s,k)\) relative to its parent.
+
+\subsection{Equality of Sets — OG4-3}
+\begin{itemize}
+\item \textbf{Actual grandchild \(\Rightarrow\) formula:} immediate from substituting the parentage relations.
+\item \textbf{Valid formula \(\Rightarrow\) actual grandchild:} if \(s>k\ge1\), set \(j=s-k\). From the validity condition:
+\[
+2^k(2^j n-1)\equiv3\pmod9.
+\]
+Reducing mod 3, \(2^j n-1\) is divisible by 3, so:
+\[
+m=\frac{2^j n-1}{3}
+\]
+is a positive odd integer. Substituting back into the original congruence gives \(2^k m\equiv1\pmod3\), so:
+\[
+h=\frac{2^k m-1}{3}
+\]
+is a positive odd integer. Then \(p(m)=n\) and \(p(h)=m\).
+\end{itemize}
+Thus the set of values given by the formula is exactly the set of actual grandchildren.
+
+\subsection{The Unique Address}
+From the definitions of the exponents:
+\[
+\boxed{k=a(h),\qquad s-k=a(p(h)).}
+\]
+The address \((s,k)\) records the two odd ascent steps from grandchild to parent.
+
+\subsection{OG4-4 — Structural Gain}
+\begin{center}
+\begin{tabular}{l|l|l}
+\toprule
+Level & What the law provides & Verdict \\
+\midrule
+Computational & Direct formula for grandchildren & Proven \\
+Descriptive & Residue classification, child rhythm, unique address & Proven within the results above \\
+Methodological & A rank that strictly decreases, or a shortcut proving a result outside the description of generation & Not proven \\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, if:
+\[
+m_j=\frac{2^j n-1}{3},
+\]
+and both \(m_j\) and \(m_{j+2}\) are valid, then:
+\[
+m_{j+2}=4m_j+1.
+\]
+Also, validity of a child requires \(2^j n\equiv1\pmod3\), so the parity of \(j\) alone determines which of two consecutive exponents is valid.
+
+These are precise descriptive results, but they do not yet provide a decreasing rank at every step.
+
+\subsection{OG5A — Bounded-Information Ranks}
+\textbf{Revised status: not decided in this document.}
+
+There was a claim that any rank depending on a fixed residue \(n\bmod m\) and a fixed number \(L\) of ascent exponents is impossible. But the previous proof does not cover all cases: the step choosing \(i\) with \(3^i\equiv2^i\pmod q\) assumes 3 is invertible mod \(q\), which fails when \(3\mid q\).
+
+This gap does not disprove the claim, but it prevents declaring the result a theorem. A replacement proof covering the excluded cases is needed, or the statement must be narrowed to the range actually proven.
+
+\subsection{OG5B — Growing Information}
+If \(V\) is a rank taking values in the natural numbers and satisfying:
+\[
+V(p(n))<V(n)\qquad(n>1,\ n\text{ odd}),
+\]
+then the odd path cannot continue indefinitely, since a sequence of natural numbers cannot decrease forever. Stopping in the odd domain can only occur at 1, since \(p(n)\) is defined for every positive odd integer and \(p(1)=1\).
+
+Hence a general rank of this kind implies that every odd integer reaches 1.
+
+Conversely, if every odd integer is known to reach 1, define \(V(n)\) as the number of \(p\)-steps needed to reach 1; then the rank decreases by one at each step.
+
+Thus, within this definition:
+\[
+\boxed{\text{A general strict natural rank exists}\Longleftrightarrow\text{every odd integer reaches 1 (OG5).}}
+\]
+This is an equivalence, not a shortcut: the converse defines the rank using the hitting time, which assumes OG5.
+
+\subsection{Summary of the Odd Section}
+\begin{itemize}
+\item OG4-1: formula and coverage — theorem.
+\item OG4-2: unique address — theorem.
+\item OG4-3: equality of sets — theorem.
+\item OG4-4: descriptive gain — proven; methodological gain — not proven.
+\item OG5A: bounded-information rank impossibility — undecided in this version.
+\item OG5B: general strict natural rank \(\Leftrightarrow\) OG5 — proven within the stated definition.
+\item OG5: every odd integer reaches 1 — open.
+\end{itemize}
+
+% ================= 2. EVEN =================
+\section{Even Content and Its Story}
+
+\subsection{Decompression}
+In the odd Collatz step:
+\[
+3m+1=2^j n.
+\]
+The reduced odd representation jumps directly from \(m\) to \(n\), but it compresses the even segment:
+\[
+3m+1=2^j n\to 2^{j-1}n\to\cdots\to2n\to n.
+\]
+The number of divisions by 2 in this segment is \(j\). The even nodes between the endpoints are:
+\[
+2^j n,\ 2^{j-1}n,\ldots,2n.
+\]
+
+\subsection{Address of Every Even Node}
+Every positive even integer \(e\) is written uniquely as:
+\[
+e=2^t o,\qquad o\text{ odd},\quad t\ge1.
+\]
+Its address is:
+\[
+\boxed{(o,t)}
+\]
+where \(o\) is its odd part and \(t=v_2(e)\) its even height. The projection to the odd part is:
+\[
+\pi(e)=o.
+\]
+This address is unique because of unique factorization into a power of 2 and an odd part.
+
+\textbf{Important distinction:} \(t\) is the valuation of the even number itself, not necessarily the generation from a global root. The number of remaining division steps to reach the odd part is \(t\).
+
+\subsection{The Spread Example — 17 to 5}
+\[
+17\to52\to26\to13\to40\to20\to10\to5.
+\]
+\begin{center}
+\begin{tabular}{c|c|l}
+\toprule
+Node & Address \((o,t)\) & Source in the path \\
+\midrule
+17 & odd & start \\
+52 & (13,2) & \(3\cdot17+1\) \\
+26 & (13,1) & \(52/2\) \\
+13 & odd & \(26/2\) \\
+40 & (5,3) & \(3\cdot13+1\) \\
+20 & (5,2) & \(40/2\) \\
+10 & (5,1) & \(20/2\) \\
+5 & odd & \(10/2\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+In this example, the two odd exponents are \(2\) and \(3\), and their sum is \(s=5\). This equals the number of even nodes on the path from 17 to 5: \(52,26,40,20,10\).
+
+\subsection{Sample Table of Nodes 1--20}
+We use the \textbf{stop-at-first-arrival-at-1} convention: treat 1 as the root and remove the outgoing edge \(1\to4\) when building the rooted presentation. This is a presentation convention, not a change in the original Collatz map.
+
+The parent in the table is the image under the full map \(T\), with the parent of root 1 left undefined in the cut presentation. Children are preimages under this convention.
+
+\begin{center}
+\small
+\begin{tabular}{c|c|c|c|c|c}
+\toprule
+Node & Kind & Address \((o,t)\) & Parent in cut tree & Children in sample/law & Shown hitting time \\
+\midrule
+1 & odd & (1,0) & --- & 2 & 0 \\
+2 & even & (1,1) & 1 & 4 & 1 \\
+3 & odd & (3,0) & 10 & 6 & 7 \\
+4 & even & (1,2) & 2 & 8 & 2 \\
+5 & odd & (5,0) & 16 & 10 & 5 \\
+6 & even & (3,1) & 3 & 12 & 8 \\
+7 & odd & (7,0) & 22 & 14 & 16 \\
+8 & even & (1,3) & 4 & 16 & 3 \\
+9 & odd & (9,0) & 28 & 18 & 19 \\
+10 & even & (5,1) & 5 & 20, 3 & 6 \\
+11 & odd & (11,0) & 34 & 22 & 14 \\
+12 & even & (3,2) & 6 & 24 & 9 \\
+13 & odd & (13,0) & 40 & 26 & 9 \\
+14 & even & (7,1) & 7 & 28 & 17 \\
+15 & odd & (15,0) & 46 & 30 & 17 \\
+16 & even & (1,4) & 8 & 32, 5 & 4 \\
+17 & odd & (17,0) & 52 & 34 & 12 \\
+18 & even & (9,1) & 9 & 36 & 20 \\
+19 & odd & (19,0) & 58 & 38 & 20 \\
+20 & even & (5,2) & 10 & 40 & 7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Note:} The last column is a computed hitting time for this sample, not a general proof. Row 4 does not list 1 as a child, because the edge \(1\to4\) was cut by convention to avoid the root cycle.
+
+\subsection{Projection Test}
+The projection:
+\[
+\pi(e)=\operatorname{oddpart}(e)
+\]
+does not preserve all path information. For example:
+\[
+\pi(10)=\pi(20)=\pi(40)=5,
+\]
+even though the three nodes are distinct and lie at consecutive positions in the segment:
+\[
+40\to20\to10\to5.
+\]
+Thus the projection preserves the odd part but forgets the even height and its position within the even segment. The reduced odd representation is a compression of the full path, not the full path itself.
+\[
+T_{\rm odd}\text{ is a compressed representation of }T_{\rm full}.
+\]
+\textbf{What does not follow:} including even nodes expands the representation of paths, but it does not prove that every number reaches 1.
+
+% ================= 3. DNA =================
+\section{DNA — The Ascent Memory}
+
+\subsection{The Reduced Odd Ascent Record}
+If:
+\[
+n_{i+1}=p(n_i),
+\]
+then:
+\[
+3n_i+1=2^{a_i}n_{i+1},\qquad a_i=v_2(3n_i+1).
+\]
+Hence:
+\[
+\boxed{n_i=\frac{2^{a_i}n_{i+1}-1}{3}.}
+\]
+The exponent record of node \(n_0\), if its reduced odd path reaches 1, is:
+\[
+DNA(n_0)=(a_0,a_1,\ldots,a_{r-1}),\qquad n_r=1.
+\]
+This record compresses the even segments: each exponent \(a_i\) represents one odd step followed by \(a_i\) divisions by 2 in the full path.
+
+\subsection{Reversal}
+If a valid record exists, applying the inverse relations in the proper order reconstructs the reduced odd path. Then each exponent \(a_i\) is expanded into its even segment:
+\[
+n_i\to 3n_i+1\to 2^{a_i-1}n_{i+1}\to\cdots\to2n_{i+1}\to n_{i+1}.
+\]
+Thus reversing the record also reconstructs the full path after inserting the compressed even nodes.
+
+\subsection{Example: 17 to 1}
+The reduced odd path:
+\[
+17\to13\to5\to1.
+\]
+The exponents:
+\[
+a(17)=2,\qquad a(13)=3,\qquad a(5)=4.
+\]
+Hence:
+\[
+DNA(17)=(2,3,4).
+\]
+The full path after decompression:
+\[
+17\to52\to26\to13\to40\to20\to10\to5\to16\to8\to4\to2\to1.
+\]
+\textbf{Boundary of the result:} if a valid record ending at 1 exists, reconstructing the path from it is correct. But the existence of such a record for every odd integer is OG5 itself, and the definition of DNA does not establish it.
+\[
+\text{A valid record can be reversed; universal existence remains open.}
+\]
+
+% ================= 4. R =================
+\section{R — The Root and Parentage}
+
+\subsection{The Full Map}
+Define the full Collatz map:
+\[
+T(n)=\begin{cases} n/2,& n\text{ even},\\ 3n+1,& n\text{ odd}.\end{cases}
+\]
+In the direction of the path, draw the edge:
+\[
+n\longrightarrow T(n).
+\]
+If we call \(T(n)\) the parent of \(n\), then every node has a unique image. But having a unique parent does not prove that iterating the parent map terminates at 1.
+
+\subsection{Root Convention}
+The full map contains the cycle:
+\[
+1\to4\to2\to1.
+\]
+So the full graph, as is, is not a standard rooted tree with root 1.
+
+For presenting paths that \textbf{stop at first arrival at 1}, define the cut parent map:
+\[
+R(n)=\begin{cases}\bot,& n=1,\\ T(n),& n>1.\end{cases}
+\]
+where \(\bot\) means ``no parent in the cut presentation''. This convention removes only the outgoing edge from 1. It does not remove any other possible cycle, and it does not prove that all paths terminate at 1.
+
+\subsection{What R Proves and What It Does Not}
+\begin{itemize}
+\item For every \(n>1\), \(R(n)\) uniquely determines the next parent step.
+\item If iterating \(R\) terminates at 1, the node is connected to the root under this convention.
+\item Proving that this happens for every positive integer is OG5, the universality/connectivity question.
+\item Other cycles or infinite paths may exist, logically speaking; ruling them out is part of the open question.
+\end{itemize}
+Thus R is not a proof of universality; it is the explicit formulation of the connectivity question.
+
+% ================= 5. FLIGHT =================
+\section{Their Earlier Flight to Meet R}
+Why did \texttt{oe} and \texttt{DNA} flee from \texttt{R}?\\
+Al-Jabri's answer: \textbf{out of respect for the committee — don't be upset} 😂
+\begin{itemize}
+\item \texttt{oe} generates the odd branches and exposes the even nodes compressed into exponents.
+\item \texttt{DNA} records the ascent exponents and reverses them whenever the record exists.
+\item \texttt{R} asks the question that neither generation nor memory alone answers: does every node's path end at root 1?
+\end{itemize}
+All three returned to the party, each within its own domain:
+\[
+\boxed{\text{OE generates, DNA remembers, R asks for connectivity.}}
+\]
+
+% ================= 6. PARTY =================
+\section{The Party — All Three Together}
+
+\subsection{OE — Representation}
+Every positive even integer has a unique representation:
+\[
+e=2^t o,\qquad o\text{ odd},\ t\ge1.
+\]
+It is odd in origin, even in height. This is a unique computational description, not a claim about connectivity to the root.
+
+\subsection{DNA — Memory}
+Records the reduced odd transition exponents:
+\[
+(a_0,a_1,\ldots,a_{r-1}),
+\]
+and enables path reconstruction when a valid record exists.
+
+\subsection{R — Connectivity}
+Determines the parent step in the full path, with the convention of cutting the root cycle at 1. The question remains: does every node reach 1?
+
+\begin{center}
+\begin{tabular}{l|l|l|l}
+\toprule
+Item & What it provides & Relation to connectivity & Status \\
+\midrule
+odd & Grandchild law, coverage, uniqueness & Does not assume arrival at 1 & OG4-1/2/3 proven \\
+OE & Even address \((o,t)\) and projection & Expands representation, does not prove universality & Proven \\
+DNA & Exponent record and its reversal & Conditional on existence of a terminating record & Conditional \\
+R & Parent map and root question & Defines OG5 & Universality open \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Summary:} OE is address, DNA is memory, R is the connectivity question. Together they give a sharper description of paths, but they do not turn the open question into a theorem.
+
+% ================= 7. EXAMPLE =================
+\section{The Party in One Example — 17 to 1}
+The full path:
+\[
+17\to52\to26\to13\to40\to20\to10\to5\to16\to8\to4\to2\to1.
+\]
+\begin{center}
+\small
+\begin{tabular}{c|c|c|c}
+\toprule
+Node & OE — Address \((o,t)\) & DNA — Exponent at odd node & R — Next parent \\
+\midrule
+17 & odd (17,0) & 2 & 52 \\
+52 & (13,2) & --- & 26 \\
+26 & (13,1) & --- & 13 \\
+13 & odd (13,0) & 3 & 40 \\
+40 & (5,3) & --- & 20 \\
+20 & (5,2) & --- & 10 \\
+10 & (5,1) & --- & 5 \\
+5 & odd (5,0) & 4 & 16 \\
+16 & (1,4) & --- & 8 \\
+8 & (1,3) & --- & 4 \\
+4 & (1,2) & --- & 2 \\
+2 & (1,1) & --- & 1 \\
+1 & odd (1,0) & --- & \(\bot\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item \textbf{OE:} reads the even nodes by address; e.g., \(52=(13,2)\), \(40=(5,3)\), \(16=(1,4)\).
+\item \textbf{DNA:} reads the reduced odd record \(DNA(17)=(2,3,4)\).
+\item \textbf{R:} reads the full parent chain for this sample up to 1.
+\end{itemize}
+Three readings of one path, not three paths. This example proves connectivity of 17 to the root; it does not prove connectivity of every number.
+
+% ================= 8. VERDICT LOG =================
+\section{Committee Verdict Log}
+This is a list of the mathematical status supported by the proofs in this version; it is not an announcement of a vote or a consensus that did not occur.
+
+\subsection{Results proven within their stated scope}
+\begin{itemize}
+\item The grandchild generation law \(h_{s,k}(n)\).
+\item Coverage by six residue pairs for every odd parent not divisible by 3.
+\item Uniqueness of the grandchild address \((s,k)\) relative to its parent.
+\item Equality of the valid formula set with the actual grandchild set.
+\item Uniqueness of the representation \(e=2^t o\) for every even integer.
+\item Loss of height and within-segment position under the projection \(\pi\).
+\item Correctness of DNA record reversal, conditional on a valid terminating record.
+\item Equivalence of a general strict natural rank with OG5, under the rank definition in Section 1.9.
+\end{itemize}
+
+\subsection{Results not claimed as theorems in this version}
+\begin{itemize}
+\item OG5A: impossibility of all bounded-information ranks — the previous proof has a gap and a replacement proof is needed.
+\item Independent methodological gain — not proven.
+\item Existence of a terminating DNA record for every number — open.
+\item Connectivity of every node to root 1 — OG5 open.
+\item Ruling out all other cycles and infinite paths — part of OG5.
+\end{itemize}
+
+\subsection{The dividing line}
+Including every natural number in \(T_{\rm full}\) is a definitional fact about the map's domain. That all these nodes lie in one component connected to root 1 is a strictly stronger claim, namely OG5.
+
+% ================= 9. LOVE =================
+\section{With Love — From Al-Jabri, the Tree, and the Party}
+\begin{itemize}
+\item \textbf{To OE:} You revealed the even nodes that were compressed into the exponents. Every even number has a unique address; every address has an odd origin and a known height.
+\item \textbf{To DNA:} Memory of the path. If the record exists, you reconstruct the road precisely. You do not claim a memory that has not been proven.
+\item \textbf{To R:} The question of the root. We do not burden you with an unproven answer, nor confuse determining the next step with proving final arrival.
+\item \textbf{To the committee:} An honest question is love, and an honest correction is integrity. We prove what is proven, leave open what remains open, and smile until the committee finishes its review 😂🌳🇾🇪❤️
+\end{itemize}
+\[
+\boxed{\text{OE defines, DNA remembers, R asks for connectivity.}}
+\]
+
+% ================= Footer =================
+\vfill
+\noindent\rule{\textwidth}{0.4pt}\\
+\noindent\textit{Computation is one thing — interpretation is another — proof is a third.}\\
+\noindent\small \authorname\ — \authorplace\ — ORCID: \authororcid\\
+\noindent\small Reference: \reffile\\
+\noindent\small DOI v9.2.0: \doiv92\ ; DOI v9.3.0: \doiv93
+
+\end{document}

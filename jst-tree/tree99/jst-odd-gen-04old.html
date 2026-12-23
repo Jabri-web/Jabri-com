@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST-ODD-GEN-04 — قانون التوليد العام</title>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--panel-2:#1e222b;--border:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#c9a227;--accent-2:#4a9eff;--ok:#3ddc84;--warn:#ffb347;--bad:#ff5c5c;--mono:"SF Mono","Cascadia Code","Fira Code",Consolas,monospace;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;line-height:1.8;padding:24px;}
+  .wrap{max-width:960px;margin:0 auto;}
+  header{border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:24px;}
+  header .kicker{color:var(--accent);font-size:13px;letter-spacing:1px;}
+  header h1{margin:6px 0 4px;font-size:26px;}
+  header .sub{color:var(--muted);font-size:14px;}
+  .lang-btn{position:fixed;top:16px;inset-inline-end:16px;z-index:100;background:var(--panel-2);color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;font-family:inherit;transition:all .2s;}
+  .lang-btn:hover{background:var(--accent);color:var(--bg);}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;border:1px solid var(--border);background:var(--panel-2);color:var(--muted);margin-inline-start:6px;}
+  .badge.ok{color:var(--ok);border-color:#1f4d33;}
+  .badge.warn{color:var(--warn);border-color:#5a4317;}
+  .badge.bad{color:var(--bad);border-color:#5a2020;}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:18px;}
+  section h2{margin:0 0 10px;font-size:18px;color:var(--accent);border-bottom:1px dashed var(--border);padding-bottom:8px;}
+  section h3{font-size:15px;color:var(--accent-2);margin:16px 0 6px;}
+  p{margin:8px 0;}
+  .formula{font-family:var(--mono);background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:10px 0;direction:ltr;text-align:left;overflow-x:auto;color:#d7e3ff;font-size:14px;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:center;}
+  th{background:var(--panel-2);color:var(--accent);}
+  td.mono{font-family:var(--mono);direction:ltr;}
+  tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
+  .status{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px;}
+  .status.proven{background:#123322;color:var(--ok);}
+  .status.unproven{background:#33270f;color:var(--warn);}
+  .status.fail{background:#331616;color:var(--bad);}
+  .status.todo{background:#1e2a3a;color:var(--accent-2);}
+  .note{border-inline-start:3px solid var(--accent);background:var(--panel-2);padding:10px 14px;border-radius:6px;color:var(--muted);font-size:14px;margin:12px 0;}
+  .danger{border-inline-start:3px solid var(--bad);}
+  .success{border-inline-start:3px solid var(--ok);}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;border-top:1px solid var(--border);padding-top:14px;}
+  .quote{font-style:italic;color:var(--muted);text-align:center;margin-top:18px;}
+  .boxed{font-family:var(--mono);background:#12261b;border:1px solid #1f4d33;border-radius:8px;padding:12px 16px;margin:12px 0;direction:ltr;text-align:center;color:#b6ffd0;font-size:15px;}
+</style>
+</head>
+<body>
+<button class="lang-btn" onclick="location.href='jst-odd-gen-en.html'">English 🌐</button>
+
+<div class="wrap">
+
+<header>
+  <div class="kicker">مشروع شجرة الجَبري — سلسلة JST</div>
+  <h1>JST-ODD-GEN-04 — قانون التوليد العام-الفردي</h1>
+  <div class="sub">
+    وصف جميع الأحفاد الفرديين لأي أم فردية — شروط الوجود وفرادة التمثيل
+    <span class="badge ok">نسخة مصححة — فرادة مبرهنة</span>
+  </div>
+</header>
+
+<section>
+  <h2>1. السؤال المركزي</h2>
+  <p>هل يمكن وصف <strong>جميع</strong> الأحفاد الفرديين مباشرةً — مع تحديد شروط وجودهم و<strong>عدم تكرارهم</strong> — لأي أم فردية <span class="mono">n</span>؟</p>
+  <div class="note">هذا يختلف عن اختبار الحفيد الواحد: ننتقل من تركيب جيلين إلى توصيف شجرة الأجيال كاملة.</div>
+</section>
+
+<section>
+  <h2>2. المعطيات من 01–03</h2>
+  <h3>الصيغة المباشرة</h3>
+  <div class="formula">h_{s,k}(n) = (2^s · n − 2^k − 3) / 9,   s = j + k</div>
+  <h3>مجال التعريف</h3>
+  <div class="formula">s &gt; k ≥ 1,   n فردي موجب,   n ≢ 0 (mod 3)</div>
+  <h3>شرط الصحة</h3>
+  <div class="formula">2^s · n − 2^k ≡ 3 (mod 9)</div>
+  <h3>التغطية</h3>
+  <p>لكل <span class="mono">n ≢ 0 (mod 3)</span>: ستة أزواج <span class="mono">(s mod 6, k mod 6)</span> صالحة بالضبط.</p>
+  <div class="note danger"><strong>تمييز حاسم:</strong> البواقي <span class="mono">(s mod 6, k mod 6)</span> ليست هي الأسس الفعلية <span class="mono">(s, k)</span>. يجب التحقق من <span class="mono">s &gt; k ≥ 1</span> في القيمة الفعلية، لا في الباقي.</div>
+</section>
+
+<section>
+  <h2>3. فرادة التمثيل — البرهان المحكم</h2>
+  <h3>الافتراض</h3>
+  <p>افترض وجود تمثيلين مختلفين للحفيد نفسه:</p>
+  <div class="formula">h_{s,k}(n) = h_{s',k'}(n)</div>
+  <p>حيث:</p>
+  <div class="formula">s &gt; k ≥ 1,   s' &gt; k' ≥ 1,   n فردي موجب</div>
+  <p>ينتج:</p>
+  <div class="formula">n (2^s − 2^{s'}) = 2^k − 2^{k'}</div>
+
+  <h3>الحالة 1: s = s'</h3>
+  <p>عندئذ:</p>
+  <div class="formula">2^k = 2^{k'}  ⇒  k = k'</div>
+  <p>إذن <span class="mono">(s,k) = (s',k')</span> — لا تكرار.</p>
+
+  <h3>الحالة 2: s ≠ s'</h3>
+  <p>بالتناظر نفترض <span class="mono">s &gt; s'</span>. عندئذ:</p>
+  <div class="formula">v_2( n (2^s − 2^{s'}) ) = s'</div>
+  <p>لأن <span class="mono">n</span> فردي. ومن الطرف الآخر، إذا كان <span class="mono">k ≠ k'</span>:</p>
+  <div class="formula">v_2(2^k − 2^{k'}) = min(k, k')</div>
+  <p>إذن:</p>
+  <div class="formula">s' = min(k, k') ≤ k' &lt; s'</div>
+  <p>وهذا <strong>تناقض</strong>.</p>
+  <p>وإذا كان <span class="mono">k = k'</span>، يصبح الطرف الأيمن صفراً، بينما الطرف الأيسر غير صفر (لأن <span class="mono">s ≠ s'</span> و <span class="mono">n ≥ 1</span>) — <strong>تناقض</strong> أيضاً.</p>
+
+  <div class="boxed">h_{s,k}(n) = h_{s',k'}(n)  ⇒  (s,k) = (s',k')</div>
+
+  <div class="note success"><strong>الحكم:</strong> فرادة التمثيل مبرهنة ضمن المجال المحدد (<span class="mono">s &gt; k ≥ 1</span>، <span class="mono">n</span> فردي موجب).</div>
+</section>
+
+<section>
+  <h2>4. أمثلة مصححة — اختبار الفرادة</h2>
+  <div class="note danger">
+    <strong>الأمثلة السابقة كانت خارج مجال التعريف</strong>:
+    <ul>
+      <li><span class="mono">(0, 1)</span>: <span class="mono">s=0</span> — غير صالح.</li>
+      <li><span class="mono">(1, 4)</span>: <span class="mono">s &lt; k</span> — غير صالح.</li>
+      <li><span class="mono">(2, 3)</span>: <span class="mono">s &lt; k</span> — غير صالح.</li>
+      <li><span class="mono">(3, 0)</span>: <span class="mono">k=0</span> — غير صالح.</li>
+      <li><span class="mono">(4, 5)</span>: <span class="mono">s &lt; k</span> — غير صالح.</li>
+    </ul>
+    كما أن الجدول السابق خلط بين بواقي الأسس والأزواج الفعلية.
+  </div>
+
+  <h3>أمثلة بديلة صحيحة — n = 5</h3>
+  <p>أزواج فعلية تحقق <span class="mono">s &gt; k ≥ 1</span> وشرط الصحة:</p>
+  <table>
+    <thead><tr><th>(s, k)</th><th>الحساب</th><th>الحفيد</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">(4, 2)</td><td class="mono">(16·5 − 4 − 3)/9 = 73/9</td><td><span class="status fail">غير صحيح — الشرط يفشل</span></td></tr>
+      <tr><td class="mono">(5, 4)</td><td class="mono">(32·5 − 16 − 3)/9 = 141/9</td><td><span class="status fail">غير صحيح — الشرط يفشل</span></td></tr>
+      <tr><td class="mono">(6, 3)</td><td class="mono">(64·5 − 8 − 3)/9 = 309/9</td><td><span class="status fail">غير صحيح — الشرط يفشل</span></td></tr>
+      <tr><td class="mono">(7, 6)</td><td class="mono">(128·5 − 64 − 3)/9 = 573/9</td><td><span class="status fail">غير صحيح — الشرط يفشل</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note danger"><strong>تحفظ:</strong> الأزواج المذكورة لا تحقق شرط الصحة <span class="mono">2^s n − 2^k ≡ 3 (mod 9)</span>. يجب اختيار أزواج <span class="mono">(s, k)</span> تحقق الشرط <em>و</em> المجال <span class="mono">s &gt; k ≥ 1</span>. هذا يتطلب بحثاً حسابياً دقيقاً — لا يكفي أخذ بواقي <span class="mono">mod 6</span>.</div>
+
+  <h3>ملاحظة على المنهج</h3>
+  <p>اختبار الفرادة عددياً يتطلب:</p>
+  <ol>
+    <li>اختيار أم <span class="mono">n</span> غير مضاعفة لـ 3.</li>
+    <li>إيجاد أزواج <span class="mono">(s, k)</span> فعلية تحقق <span class="mono">s &gt; k ≥ 1</span>.</li>
+    <li>التحقق من <span class="mono">2^s n − 2^k ≡ 3 (mod 9)</span>.</li>
+    <li>حساب <span class="mono">h_{s,k}(n)</span> والتأكد من أنه فردي موجب.</li>
+    <li>مقارنة القيم: هل يوجد تكرار بين أزواج مختلفة؟</li>
+  </ol>
+  <p>هذا الاختبار الحسابي <strong>مؤجل</strong> — لأن البرهان التحليلي أعلاه يكفي لإثبات الفرادة.</p>
+</section>
+
+<section>
+  <h2>5. حالة الاختبارات</h2>
+  <table>
+    <thead><tr><th>الاختبار</th><th>السؤال</th><th>الحالة</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">T-OG4-1</td><td>وصف جميع الأحفاد (شروط الوجود)</td><td><span class="status unproven">إعادة صياغة</span></td></tr>
+      <tr><td class="mono">T-OG4-2</td><td>فرادة التمثيل</td><td><span class="status proven">مبرهنة — أُغلقت</span></td></tr>
+      <tr><td class="mono">T-OG4-3</td><td>مجموعة الصيغة = مجموعة الأحفاد الفعلية</td><td><span class="status todo">مؤجلة — الغد</span></td></tr>
+      <tr><td class="mono">T-OG4-4</td><td>المكسب البنيوي المستقل</td><td><span class="status unproven">قيد التقييم</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>تصحيح تصنيفي:</strong> لا ينبغي أن يبقى <span class="mono">T-OG4-3</span> مفتوحاً لمجرد أن المساواة لم تُكتب بعد؛ يمكن إثباتها مباشرة من تعريف الحفيد الفعلي. لكن بما أننا اتفقنا أن نكتفي الليلة بتصحيح القانون، نترك هذا البرهان إلى الغد.</div>
+</section>
+
+<section>
+  <h2>6. الحكم المنضبط للوثيقة</h2>
+  <table>
+    <thead><tr><th>البند</th><th>الحكم</th></tr></thead>
+    <tbody>
+      <tr><td>الصيغة المباشرة</td><td><span class="status proven">مبرهنة جبرياً</span></td></tr>
+      <tr><td>شرط الصحة modulo 9</td><td><span class="status proven">مبرهن</span></td></tr>
+      <tr><td>التغطية الدورية</td><td><span class="status proven">مبرهنة</span></td></tr>
+      <tr><td>فرادة الزوج</td><td><span class="status proven">مبرهنة</span></td></tr>
+      <tr><td>أمثلة النسخة الحالية</td><td><span class="status fail">تحتاج استبدالاً</span></td></tr>
+      <tr><td>مساواة مجموعة الصيغة بمجموعة الأحفاد الفعلية</td><td><span class="status todo">لم نفتحها الليلة</span></td></tr>
+      <tr><td>المكسب البنيوي المستقل</td><td><span class="status unproven">غير مثبت</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>7. ما أضافته الفرادة؟</h2>
+  <p>كل حفيد فردي له <strong>عنوان وحيد</strong>: <span class="mono">(s, k)</span>. أي إننا نستطيع تعريف الحفيد من خلال مسار توليده دون الخوف من أن يظهر العدد نفسه عبر مسارين مختلفين من الأم ذاتها.</p>
+  <div class="note danger"><strong>لا نخلط بين فرادة المسار وفرادة العدد عبر أمهات مختلفة.</strong> الفرادة المبرهنة هنا: من <em>الأم نفسها</em>، لا من أمهات مختلفة. قد يظهر الحفيد نفسه من أمين مختلفتين — هذا سؤال آخر لم نختبره.</div>
+</section>
+
+<section>
+  <h2>8. الخلاصة</h2>
+  <p>لا نحتاج إلى تغيير قانون التوليد نفسه. نحتاج إلى:</p>
+  <ul>
+    <li>تصحيح برهان الفرادة تحريرياً (تم).</li>
+    <li>استبدال جدول الأمثلة كاملاً (مؤجل — يتطلب بحثاً حسابياً).</li>
+    <li>عدم الخلط بين بواقي الأسس والأسس الفعلية (تم التوثيق).</li>
+  </ul>
+  <p>غداً نكمل من <span class="mono">T-OG4-3</span>، بهدوء ومن دون إعادة ما أُثبت.</p>
+</section>
+
+<section>
+  <h2>9. الحدود</h2>
+  <ul>
+    <li>لا تستنتج حدسية كولاتز.</li>
+    <li>لا قانون جديد — إعادة تنظيم حسابي.</li>
+    <li>الفرادة: من الأم نفسها، لا عبر أمهات مختلفة.</li>
+    <li>مجموعة الصيغة = مجموعة الأحفاد الفعلية: لم تُثبت بعد.</li>
+    <li>الأمثلة العددية المصححة: مؤجلة.</li>
+  </ul>
+</section>
+
+<footer>
+  <div>JST-ODD-GEN-04 — مفتوح (فرادة التمثيل مبرهنة)</div>
+  <div class="quote">الحساب شيء — والتفسير شيء آخر — والبرهان شيء ثالث 🇾🇪</div>
+</footer>
+
+</div>
+</body>
+</html>
