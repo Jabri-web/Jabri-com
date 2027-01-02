@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="robots" content="noindex, nofollow">
+<title>📕 قارئ PDF الشجرة | واحة الجبري</title>
+<style>
+:root{--bg:#0a0a0f;--card:#161b22;--item:#0d1117;--bd:#30363d;--txt:#e6edf3;--dim:#8b949e;--gold:#ffd700;--green:#7ee787;--red:#ff7b72;--cyan:#6ae3ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,Tahoma,sans-serif;padding:20px;line-height:1.7;min-height:100vh}
+.container{max-width:1000px;margin:0 auto}
+.header{text-align:center;padding:26px 20px;background:linear-gradient(135deg,#3d0a0a,#9f1e1e);border:2px solid var(--red);border-radius:20px;margin-bottom:20px}
+.header h1{color:#fff;font-size:1.8rem;margin-bottom:6px}
+.header p{color:#ffb3ab}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:16px}
+button,select,input{font-family:inherit;font-size:14px;border-radius:30px;padding:12px 22px}
+button{border:none;font-weight:700;cursor:pointer;transition:.3s}
+button:hover{transform:scale(1.05)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-primary{background:linear-gradient(135deg,#ff6b6b,#e85555);color:#fff}
+.btn-gold{background:linear-gradient(135deg,#ffd700,#f0a500);color:#0a0a0f}
+.btn-cyan{background:linear-gradient(135deg,#6ae3ff,#4dd4ff);color:#0a0a0f}
+select,input{background:var(--card);color:var(--txt);border:2px solid var(--bd);outline:none}
+input{direction:ltr;text-align:left;font-family:monospace;min-width:200px}
+#searchInput{flex:1;min-width:220px;direction:rtl;text-align:right;font-family:inherit}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:14px;text-align:center}
+.stat .num{font-size:1.7rem;font-weight:900;display:block}
+.stat .lbl{font-size:.8rem;color:var(--dim)}
+.stat.pdf{border-color:var(--red)}.stat.pdf .num{color:var(--red)}
+.stat.folders{border-color:var(--gold)}.stat.folders .num{color:var(--gold)}
+.stat.pages{border-color:var(--cyan)}.stat.pages .num{color:var(--cyan)}
+.stat.links{border-color:var(--green)}.stat.links .num{color:var(--green)}
+.box{background:var(--item);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:18px}
+.box h2{color:var(--gold);font-size:1.1rem;margin-bottom:10px}
+.folder{margin:16px 0 6px;color:var(--gold);font-weight:900;direction:ltr;text-align:left;word-break:break-all}
+.folder span{color:var(--dim);font-weight:400}
+.file{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #1a1a2e;font-family:monospace;font-size:13px}
+.file:last-child{border-bottom:none}
+.file .name{flex:1;word-break:break-all;color:#ffb3ab;direction:ltr;text-align:left;cursor:pointer}
+.file .name:hover{text-decoration:underline}
+.file .size{color:var(--dim);font-size:11px;white-space:nowrap}
+.mini{background:transparent;border:1px solid var(--cyan);color:var(--cyan);border-radius:20px;padding:4px 14px;font-size:12px;cursor:pointer;font-family:inherit;font-weight:700}
+.mini:hover{background:var(--cyan);color:#0a0a0f;transform:none}
+.mini.open{border-color:var(--gold);color:var(--gold)}
+.mini.open:hover{background:var(--gold);color:#0a0a0f}
+.empty{text-align:center;color:#666;padding:20px;font-style:italic}
+.note{background:#1a1a2e;border-right:3px solid var(--red);padding:12px 16px;border-radius:8px;margin-bottom:18px;font-size:.9rem;color:var(--dim)}
+.note strong{color:var(--red)}
+.page-text{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px;font-size:14px;line-height:2;word-break:break-word}
+.page-text h3{color:var(--cyan);font-size:.95rem;margin-bottom:8px}
+.link-item{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #1a1a2e;font-family:monospace;font-size:12.5px}
+.link-item:last-child{border-bottom:none}
+.link-item .pg{background:rgba(106,227,255,.12);color:var(--cyan);padding:2px 8px;border-radius:6px;font-size:11px;white-space:nowrap}
+.link-item a{color:var(--green);word-break:break-all;direction:ltr;text-align:left;flex:1}
+.result{padding:14px;border-radius:10px;font-size:14px;margin-bottom:14px}
+.result.ok{background:rgba(46,160,67,.1);border:1px solid rgba(46,160,67,.4);color:var(--green)}
+.result.bad{background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.4);color:var(--red)}
+.result.loading{background:rgba(255,215,0,.06);border:1px solid rgba(255,215,0,.3);color:var(--gold)}
+.footer{text-align:center;color:var(--dim);font-size:13px;margin-top:26px;padding-top:18px;border-top:1px solid var(--bd)}
+@media(max-width:700px){body{padding:12px}.header h1{font-size:1.35rem}button,select,input{padding:10px 16px;font-size:13px}input{min-width:150px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📕 قارئ PDF الشجرة</h1>
+    <p>🛰️ واحة الجبري — Heaven Al-Jabri</p>
+    <p style="color:var(--dim);font-size:.9rem">به شبكة يكوّن u-tree-pdf.txt، مابش شبكة يقرأه — ويقرأ داخل PDF ويعطي النتيجة</p>
+  </div>
+
+  <div class="note">💡 <strong>أول ما يدخل يشيّك الشبكة:</strong> وجدها دخل كالعادة وكوّن القائمة بمجلداتها وحفظها، ما وجدها قرأ <span dir="ltr">u-tree-pdf.txt</span> واشتغل.</div>
+
+  <div class="controls">
+    <input type="text" id="repo" value="Jabri-web/jabri.com" dir="ltr" title="المستودع">
+    <button class="btn-primary" id="searchBtn">🔍 ابحث عن PDF</button>
+    <button class="btn-gold" id="saveListBtn" disabled>💾 u-tree-pdf.txt</button>
+    <button class="btn-gold" id="exportBtn" disabled>⬇️ تصدير القائمة</button>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="🔎 صفِّ القائمة باسم ملف أو مجلد...">
+  </div>
+
+  <div class="controls">
+    <input type="text" id="manualPath" placeholder="path/to/file.pdf" dir="ltr" style="flex:1">
+    <button class="btn-cyan" id="manualBtn">📖 اقرأ مسارًا مباشرة</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat pdf"><span class="num" id="statPdf">0</span><span class="lbl">📕 ملف PDF</span></div>
+    <div class="stat folders"><span class="num" id="statFolders">0</span><span class="lbl">📁 مجلد</span></div>
+    <div class="stat pages"><span class="num" id="statPages">—</span><span class="lbl">📄 صفحة (آخر قراءة)</span></div>
+    <div class="stat links"><span class="num" id="statLinks">—</span><span class="lbl">🔗 رابط مضمّن</span></div>
+  </div>
+
+  <div class="box" id="resultBox" style="display:none">
+    <h2>📖 نتيجة القراءة</h2>
+    <div id="resultBody"></div>
+  </div>
+
+  <div class="box">
+    <h2>📕 كل PDF — كل مجلد باسمه وملفاته</h2>
+    <div id="pdfList"><div class="empty">⏳ يشيّك الشبكة...</div></div>
+  </div>
+
+  <div class="footer">
+    <p>آخر بحث: <span id="lastSearch" style="color:var(--green);font-weight:700">—</span></p>
+    <p style="margin-top:8px">© 2026 م/ عبدالله محمد ناصر الجبري — من صنعاء إلى العالم 🇾🇪</p>
+  </div>
+</div>
+
+<script>
+'use strict';
+var allPdfs = [];
+var lastRead = null;
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function fmtSize(b){ if(!b) return ''; if(b<1024) return b+' B'; if(b<1048576) return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(2)+' MB'; }
+function siteUrl(path){ return '/' + path.split('/').map(encodeURIComponent).join('/'); }
+function rawUrl(path){
+  var repo = document.getElementById('repo').value.trim();
+  return 'https://raw.githubusercontent.com/' + repo + '/HEAD/' + path.split('/').map(encodeURIComponent).join('/');
+}
+
+/* ═══ u-tree-pdf.txt : به شبكة يكوّنه، مابش يقرأه ═══ */
+var LIST_KEY = 'jabri_u_tree_pdf_v1';
+
+function listToText(){
+  var repo = document.getElementById('repo').value.trim();
+  return '# u-tree-pdf.txt — قارئ PDF الشجرة\n' +
+         '# repo: ' + repo + '\n' +
+         '# saved: ' + new Date().toISOString() + '\n' +
+         '# pdf: ' + allPdfs.length + '\n' +
+         '# folder/file.pdf<TAB>size\n' +
+         allPdfs.map(function(it){
+           return it.path + '\t' + (it.size || 0);
+         }).join('\n') + '\n';
+}
+function textToList(t){
+  var out = [], seen = {};
+  String(t).split(/\r?\n/).forEach(function(line){
+    line = line.trim();
+    if(!line || line.charAt(0) === '#') return;
+    var p = line.split('\t');
+    var it = { path: p[0].trim(), size: +p[1] || 0 };
+    if(!/\.pdf$/i.test(it.path)) return;
+    if(!seen[it.path]){ seen[it.path] = 1; out.push(it); }
+  });
+  return out.sort(function(a,b){ return a.path < b.path ? -1 : 1; });
+}
+function saveList(){
+  try{ localStorage.setItem(LIST_KEY, listToText()); }catch(e){}
+}
+function readSavedList(){
+  try{
+    var t = localStorage.getItem(LIST_KEY);
+    return t ? textToList(t) : [];
+  }catch(e){ return []; }
+}
+function useList(items, source){
+  allPdfs = items;
+  document.getElementById('statPdf').textContent = allPdfs.length;
+  document.getElementById('statFolders').textContent =
+    Object.keys(groupByFolder(allPdfs)).length;
+  document.getElementById('exportBtn').disabled = !allPdfs.length;
+  document.getElementById('saveListBtn').disabled = !allPdfs.length;
+  document.getElementById('lastSearch').textContent =
+    source + ' — ' + new Date().toLocaleString('ar-EG');
+  renderList();
+}
+
+/* مابش شبكة: يقرأ الملف الجاهز */
+async function searchOffline(reason){
+  try{
+    var r = await fetch('u-tree-pdf.txt', { cache: 'force-cache' });
+    if(!r.ok) throw new Error(r.status);
+    var items = textToList(await r.text());
+    if(!items.length) throw new Error('empty');
+    allPdfs = items; saveList();
+    useList(items, '📄 u-tree-pdf.txt');
+  }catch(e){
+    var saved = readSavedList();
+    if(saved.length) useList(saved, '💾 ذاكرة الهاتف');
+    else{
+      useList([], '📴 ' + reason);
+      document.getElementById('pdfList').innerHTML =
+        '<div class="empty">📴 ' + esc(reason) +
+        ' — والملف u-tree-pdf.txt ما تكوّن بعد، افتح مرة واحدة بالشبكة</div>';
+    }
+  }
+}
+
+/* به شبكة: يدخل كالعادة ويكوّن الملف */
+async function searchOnline(){
+  var repo = document.getElementById('repo').value.trim();
+  var res = await fetch('https://api.github.com/repos/' + repo +
+                        '/git/trees/HEAD?recursive=1');
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+  var data = await res.json();
+  if(data.truncated) alert('⚠️ القائمة مقطوعة: المستودع أكبر من حد GitHub');
+  var items = data.tree
+    .filter(function(f){
+      return f.type === 'blob' && f.path.toLowerCase().endsWith('.pdf');
+    })
+    .map(function(f){ return { path: f.path, size: f.size || 0 }; })
+    .sort(function(a,b){ return a.path < b.path ? -1 : 1; });
+  if(!items.length) throw new Error('empty');
+  allPdfs = items;
+  saveList();
+  useList(items, '✅ API + تكوّن u-tree-pdf.txt');
+}
+
+/* البوّابة: أول ما يشيّك الشبكة */
+async function searchPdfs(){
+  var btn = document.getElementById('searchBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ يشيّك الشبكة...';
+  try{
+    if(navigator.onLine) await searchOnline();
+    else await searchOffline('مابش شبكة');
+  }catch(e){
+    await searchOffline('الشبكة ما ردّت: ' + e.message);
+  }
+  btn.disabled = false;
+  btn.textContent = '🔍 ابحث عن PDF';
+}
+
+function groupByFolder(items){
+  var groups = {};
+  items.forEach(function(it){
+    var i = it.path.lastIndexOf('/');
+    var folder = i === -1 ? '📁 الروت (root)' : '📁 ' + it.path.slice(0, i);
+    (groups[folder] = groups[folder] || []).push(it);
+  });
+  return groups;
+}
+
+function renderList(){
+  var q = document.getElementById('searchInput').value.trim().toLowerCase();
+  var items = q ? allPdfs.filter(function(it){ return it.path.toLowerCase().indexOf(q) !== -1; }) : allPdfs;
+  var box = document.getElementById('pdfList');
+  if(!items.length){
+    box.innerHTML = '<div class="empty">' + (allPdfs.length ? 'لا نتائج لهذا البحث' : 'لا ملفات PDF') + '</div>';
+    return;
+  }
+  var groups = groupByFolder(items);
+  box.innerHTML = Object.keys(groups).sort().map(function(folder){
+    return '<div class="folder">' + esc(folder) + ' <span>(' + groups[folder].length + ')</span></div>' +
+      groups[folder].map(function(it){
+        var name = it.path.split('/').pop();
+        return '<div class="file">' +
+          '<span class="name" data-read="' + esc(it.path) + '">📕 ' + esc(name) + '</span>' +
+          '<span class="size">' + fmtSize(it.size) + '</span>' +
+          '<button class="mini" data-read="' + esc(it.path) + '">📖 اقرأ</button>' +
+          '<a class="mini open" href="' + esc(siteUrl(it.path)) + '" target="_blank" rel="noopener" style="text-decoration:none">▶ افتح</a>' +
+        '</div>';
+      }).join('');
+  }).join('');
+}
+
+/* ═══ القراءة: PDF.js يستخرج النص والروابط ═══ */
+function loadPdfJs(){
+  return new Promise(function(resolve, reject){
+    if(window.pdfjsLib) return resolve(window.pdfjsLib);
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = function(){
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      resolve(window.pdfjsLib);
+    };
+    s.onerror = function(){ reject(new Error('تعذّر تحميل مكتبة PDF.js (يلزم شبكة)')); };
+    document.head.appendChild(s);
+  });
+}
+
+async function readPdf(path){
+  var box = document.getElementById('resultBox');
+  var body = document.getElementById('resultBody');
+  box.style.display = 'block';
+  body.innerHTML = '<div class="result loading">⏳ جارٍ قراءة <span dir="ltr">' + esc(path) + '</span> ...</div>';
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  try{
+    var lib = await loadPdfJs();
+    var pdf = null, lastErr = null;
+    var urls = [siteUrl(path), rawUrl(path)];
+    for(var u = 0; u < urls.length && !pdf; u++){
+      try{ pdf = await lib.getDocument(urls[u]).promise; }
+      catch(e){ lastErr = e; }
+    }
+    if(!pdf) throw lastErr || new Error('تعذّرت القراءة');
+
+    var pages = [], links = [], words = 0;
+    for(var i = 1; i <= pdf.numPages; i++){
+      var page = await pdf.getPage(i);
+      var tc = await page.getTextContent();
+      var text = tc.items.map(function(it){ return it.str; }).join(' ').replace(/\s+/g, ' ').trim();
+      pages.push(text);
+      words += text ? text.split(' ').length : 0;
+      var ann = await page.getAnnotations();
+      ann.forEach(function(a){ if(a.url) links.push({ page: i, url: a.url }); });
+    }
+    var meta = {};
+    try{ meta = (await pdf.getMetadata()).info || {}; }catch(e){}
+    lastRead = { path: path, numPages: pdf.numPages, pages: pages, links: links, words: words, meta: meta };
+    renderResult();
+  }catch(e){
+    body.innerHTML = '<div class="result bad">❌ فشلت القراءة: ' + esc(e.message || e) + '</div>';
+  }
+}
+
+function renderResult(){
+  var r = lastRead;
+  document.getElementById('statPages').textContent = r.numPages;
+  document.getElementById('statLinks').textContent = r.links.length;
+  var html = '<div class="result ok">✅ <span dir="ltr">' + esc(r.path) + '</span></div>';
+  html += '<div class="stats" style="margin-bottom:14px">' +
+    '<div class="stat pages"><span class="num">' + r.numPages + '</span><span class="lbl">📄 صفحة</span></div>' +
+    '<div class="stat links"><span class="num">' + r.links.length + '</span><span class="lbl">🔗 رابط مضمّن</span></div>' +
+    '<div class="stat folders"><span class="num">' + r.words + '</span><span class="lbl">📝 كلمة مستخرجة</span></div>' +
+  '</div>';
+  if(r.meta && (r.meta.Title || r.meta.Author)){
+    html += '<div class="note">' +
+      (r.meta.Title ? '<div>📄 <strong>العنوان:</strong> ' + esc(r.meta.Title) + '</div>' : '') +
+      (r.meta.Author ? '<div>✍️ <strong>المؤلف:</strong> ' + esc(r.meta.Author) + '</div>' : '') +
+    '</div>';
+  }
+  if(r.links.length){
+    html += '<h2 style="color:var(--green);font-size:1rem;margin:14px 0 8px">🔗 الروابط المضمّنة</h2>';
+    html += r.links.map(function(l){
+      return '<div class="link-item"><span class="pg">p.' + l.page + '</span>' +
+        '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.url) + '</a></div>';
+    }).join('');
+  }
+  html += '<h2 style="color:var(--cyan);font-size:1rem;margin:16px 0 8px">📄 نص الصفحات</h2>';
+  html += r.pages.map(function(t, i){
+    return '<div class="page-text"><h3>صفحة ' + (i + 1) + '</h3>' +
+      (t ? esc(t.slice(0, 4000)) + (t.length > 4000 ? ' …' : '') : '<span style="color:var(--dim)">(لا نص مستخرج — قد تكون صورة)</span>') +
+    '</div>';
+  }).join('');
+  html += '<div style="text-align:center;margin-top:14px">' +
+    '<button class="btn-gold" id="exportReadBtn">⬇️ تصدير نتيجة القراءة</button></div>';
+  document.getElementById('resultBody').innerHTML = html;
+  document.getElementById('exportReadBtn').addEventListener('click', exportRead);
+}
+
+function download(name, text){
+  var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+}
+
+function exportList(){
+  var repo = document.getElementById('repo').value.trim();
+  var report = '═══════════════════════════════════════════\n';
+  report += '📕 كل PDF في الشجرة — من الروت لآخر مجلد\n';
+  report += '📦 المستودع: ' + repo + '\n';
+  report += '📅 ' + new Date().toLocaleString('ar-EG') + '\n';
+  report += '📕 الملفات: ' + allPdfs.length + ' | 📁 المجلدات: ' + Object.keys(groupByFolder(allPdfs)).length + '\n';
+  report += '═══════════════════════════════════════════\n';
+  var groups = groupByFolder(allPdfs);
+  Object.keys(groups).sort().forEach(function(folder){
+    report += '\n' + folder + ' (' + groups[folder].length + ')\n';
+    groups[folder].forEach(function(it){
+      report += '   ' + it.path.split('/').pop() + (it.size ? '  [' + fmtSize(it.size) + ']' : '') + '\n';
+    });
+  });
+  report += '\n© 2026 م/ عبدالله محمد ناصر الجبري 🇾🇪\n';
+  download('tree-pdf-list-' + new Date().toISOString().slice(0,10) + '.txt', report);
+}
+
+function exportRead(){
+  var r = lastRead;
+  if(!r) return;
+  var report = '📕 نتيجة قراءة PDF\n';
+  report += '📄 الملف: ' + r.path + '\n';
+  report += '📅 ' + new Date().toLocaleString('ar-EG') + '\n';
+  report += '📄 الصفحات: ' + r.numPages + ' | 🔗 الروابط: ' + r.links.length + ' | 📝 الكلمات: ' + r.words + '\n';
+  if(r.meta && r.meta.Title) report += 'العنوان: ' + r.meta.Title + '\n';
+  if(r.meta && r.meta.Author) report += 'المؤلف: ' + r.meta.Author + '\n';
+  if(r.links.length){
+    report += '\n🔗 الروابط المضمّنة:\n';
+    r.links.forEach(function(l){ report += '   [p.' + l.page + '] ' + l.url + '\n'; });
+  }
+  r.pages.forEach(function(t, i){
+    report += '\n───── صفحة ' + (i + 1) + ' ─────\n' + t + '\n';
+  });
+  report += '\n© 2026 م/ عبدالله محمد ناصر الجبري 🇾🇪\n';
+  download(r.path.split('/').pop().replace(/\.pdf$/i, '') + '-read.txt', report);
+}
+
+/* ═══ الأحداث ═══ */
+document.getElementById('searchBtn').addEventListener('click', searchPdfs);
+document.getElementById('exportBtn').addEventListener('click', exportList);
+document.getElementById('saveListBtn').addEventListener('click', function(){
+  download('u-tree-pdf.txt', listToText());
+});
+document.getElementById('searchInput').addEventListener('input', renderList);
+document.getElementById('pdfList').addEventListener('click', function(e){
+  var el = e.target.closest('[data-read]');
+  if(el) readPdf(el.getAttribute('data-read'));
+});
+document.getElementById('manualBtn').addEventListener('click', function(){
+  var p = document.getElementById('manualPath').value.trim().replace(/^\/+/, '');
+  if(p) readPdf(p);
+});
+document.getElementById('manualPath').addEventListener('keydown', function(e){
+  if(e.key === 'Enter') document.getElementById('manualBtn').click();
+});
+window.addEventListener('online', function(){ searchPdfs(); });
+
+/* يبدأ وحده: يشيّك الشبكة أولًا، وإن جاء بـ ?file= يقرأه مباشرة */
+searchPdfs().then(function(){
+  var f = new URLSearchParams(location.search).get('file');
+  if(f){
+    document.getElementById('manualPath').value = f;
+    readPdf(f.replace(/^\/+/, ''));
+  }
+});
+</script>
+</body>
+</html>

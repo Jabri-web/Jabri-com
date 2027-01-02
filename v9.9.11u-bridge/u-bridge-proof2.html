@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The U-Bridge Proof — JST Tree v9.9.10</title>
+<style>
+body{font-family:Georgia,serif;max-width:860px;margin:0 auto;padding:24px 20px 40px;line-height:1.65;color:#111;background:#fff}
+header,footer{text-align:center;color:#444;font-size:14px}
+h1{text-align:center;font-size:27px;margin:18px 0 4px}
+.sub{text-align:center;font-style:italic;color:#555}
+h2{font-size:20px;margin-top:34px;border-bottom:1px solid #ccc;padding-bottom:5px}
+.ar{direction:rtl;text-align:right;color:#555;font-size:15px}
+.box{background:#f7f7f7;border-left:4px solid #b8860b;padding:12px 16px;margin:16px 0}
+.open{border-left-color:#999}
+table{border-collapse:collapse;width:100%;margin:14px 0}
+th,td{border:1px solid #ccc;padding:7px;text-align:center}
+th{background:#f2f2f2}
+.m{text-align:center;font-size:17px;margin:14px 0}
+button{float:right;padding:6px 12px;cursor:pointer}
+body.dark{background:#0a0c12;color:#f3efe4}
+body.dark .box{background:#141824}body.dark th{background:#1c2233}
+body.dark .ar,body.dark header,body.dark footer,body.dark .sub{color:#b8b2a3}
+</style></head><body>
+<button onclick="document.body.classList.toggle('dark')">🌙 ليل / نهار</button>
+<header>Eng. Abdulla Al-Jabri · JST Tree · v9.9.10</header>
+<h1>The U-Bridge Proof</h1>
+<p class="sub">The 26-Sector Double Bridge: what is proved, and what remains open</p>
+<p class="ar">برهان الجسر: ما ثبت، وما بقي مفتوحاً.</p>
+
+
+
+<a href="adic-analysis.html">📜adic-analysis</a>
+<a href="approx-method.html.html">📜 approx-method</a>
+<a href="arch-component.html">📜 arch-component</a>
+<a href="frame1-jst.html">📜 frame1-jst</a>
+<a href="generating-function.html">📜 generating-function</a>
+<a href="growth-constant.html">📜growth-constant</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="master-v1.1.html">📜 master-v1.1</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="min-closure-proof.html">📜 min-closure-proof</a>
+<a href="minimal-closure.html">📜 minimal-closure</a>
+<a href="osc-analysis.html">📜 osc-analysis</a>
+<a href="u-bridge-ar.html">📜 u-bridge-ar</a>
+<a href="u-bridge-en.html">📜 u-bridge-en</a>
+<a href="u-bridge-final-en.html.html">📜 u-bridge-final-en</a>
+<a href="u-bridge-proof.html">📜 u-bridge-proof</a>
+<a href="u-bridge-proof2.html">📜 u-bridge-proof2</a>
+
+
+
+<h2>Closure</h2>
+<div class="box"><b>Closed.</b> The double-bridge structure on Z<sub>26</sub>; the distinction between crossing (oddness) and generation (coprimality); the uniqueness of k = 7 under 2k ≡ 1 (mod 13) with k odd; the word map with two distinct shifts.</div>
+<div class="box open"><b>Open.</b> Deriving the transfer matrix of the admissible words W, and with it the polynomial 2λ² − 5λ − 1 and the origin of 26 and 7 from the tree rules themselves.</div>
+<p class="ar">المغلق: بنية الجسر ووحدانية 7. المفتوح: مصدر العددين من قواعد الشجرة.</p>
+
+<h2>1. The Double Bridge</h2>
+<p>Let f(k) = k + 7 (mod 26), B<sub>0</sub> the even sectors, B<sub>1</sub> the odd sectors.</p>
+<p class="m">f(B<sub>0</sub>) = B<sub>1</sub>,&nbsp; f(B<sub>1</sub>) = B<sub>0</sub>,&nbsp; f²(k) = k + 14</p>
+<p><b>Proof.</b> 7 is odd, so f flips parity and swaps the bridges. Hence f² preserves each bridge. On each bridge the step 14 has order 13, since gcd(14, 26) = 2, so each bridge is a single 13-cycle. Alternating between them, f visits 13 + 13 = 26 sectors before returning, since gcd(7, 26) = 1. ∎</p>
+<p class="ar">الخطوة تبدّل الجسرين، والخطوتان تحفظان كل جسر: دورتان 13+13.</p>
+
+<h2>2. The Word Map</h2>
+<p>For an admissible word w over {a, b}, with |w|<sub>a</sub>, |w|<sub>b</sub> the letter counts, define</p>
+<p class="m">φ(w) ≡ k<sub>1</sub>|w|<sub>a</sub> + k<sub>2</sub>|w|<sub>b</sub> (mod 26)</p>
+<p>Then φ(wa) = φ(w) + k<sub>1</sub> and φ(wb) = φ(w) + k<sub>2</sub>. If k<sub>1</sub>, k<sub>2</sub> are odd, every step flips parity: every tree step crosses the bridge. If also k<sub>1</sub> ≠ k<sub>2</sub>, the two branches land in different sectors, so the map does not fold the branches. A single shift k<sub>1</sub> = k<sub>2</sub> would depend on depth alone and fold each level into one sector.</p>
+<p class="ar">إزاحتان مختلفتان فرديتان: عبور في كل خطوة، وتمييز بين الفرعين.</p>
+
+<h2>3. Two Regimes, Not One</h2>
+<table><tr><th>Regime</th><th>Condition</th><th>Example</th><th>Two steps a then b</th></tr>
+<tr><td>I. Advance</td><td>k<sub>1</sub> + k<sub>2</sub> ≡ 14</td><td>(5, 9)</td><td>+14, the f² step</td></tr>
+<tr><td>II. Reflection</td><td>k<sub>1</sub> + k<sub>2</sub> ≡ 0</td><td>(7, 19)</td><td>0, return</td></tr></table>
+<p>The regimes are distinct and must not be mixed: (7, 19) satisfies reflection, not advance; (5, 9) satisfies advance. Crossing needs oddness only. Generation of the full 26-cycle needs gcd(k, 26) = 1; for instance 13 crosses the bridge yet closes in the 2-cycle 0 ↔ 13, and 9 crosses without generating.</p>
+<p class="ar">نظام التقدم غير نظام الانعكاس، والعبور غير التوليد.</p>
+
+<h2>4. Uniqueness of 7</h2>
+<p><b>Theorem.</b> The unique k in Z<sub>26</sub> with 2k ≡ 1 (mod 13) and k odd is k = 7.</p>
+<p><b>Proof.</b> 2k ≡ 1 (mod 13) gives k ≡ 7 (mod 13), since 2·7 = 14 ≡ 1. Hence k ∈ {7, 20} in Z<sub>26</sub>. Of these only 7 is odd. ∎</p>
+<p>Two steps of size 7 in Z<sub>26</sub> equal one basic step +1 in Z<sub>13</sub>: 14 ≡ 1 (mod 13). Likewise 19 is the unique odd solution of 2k ≡ −1 (mod 13).</p>
+<p class="ar">خطوتان بـ7 تساويان خطوة أساسية واحدة في 13.</p>
+
+<h2>5. Worked Crossing, Regime II</h2>
+<table><tr><th>Step</th><th>Word</th><th>φ(w)</th><th>Bridge</th></tr>
+<tr><td>0</td><td>ε</td><td>0</td><td>even</td></tr>
+<tr><td>1</td><td>a</td><td>7</td><td>odd</td></tr>
+<tr><td>2</td><td>ab</td><td>0</td><td>even</td></tr>
+<tr><td>3</td><td>aba</td><td>7</td><td>odd</td></tr>
+<tr><td>4</td><td>abaa</td><td>14</td><td>even</td></tr></table>
+<p>Parity alternates at every step. Since a + b ≡ 0, the word abaa is congruent to aa, landing at 14 ≡ 1 (mod 13).</p>
+<p class="ar">الضفة تتبدل كل خطوة، والنهاية إزاحة أساسية واحدة.</p>
+
+<h2>6. Limits</h2>
+<p>Injectivity cannot hold globally: Z<sub>26</sub> is finite while admissible words grow without bound, so collisions are forced eventually. The condition |W<sub>n</sub>| ≤ 26 is necessary, not sufficient, for injectivity at level n, and |W<sub>n</sub>| is not 2<sup>n</sup>, since the tree rules restrict the words.</p>
+<p class="ar">التباين الكامل مستحيل، والتصادم حتمي في العمق.</p>
+
+<div class="box">Computation is one thing, interpretation another, proof a third. The bridge structure is proved. The origin of 26 and 7 in the tree rules remains open.</div>
+<p class="ar">الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.</p>
+
+<h2>13. Why 21? The Committee Verdict</h2>
+<p>Exact identity: |L<sub>d+1</sub>| = |L<sub>d</sub>| + #{x in L<sub>d</sub> : x ≡ 4 (mod 6)}, up to O-children already seen. At depth 59 the fraction of such x is 0.263784, exactly ρ<sub>60</sub> − 1.</p>
+<p>The mean-field model assumes this fraction equals (1/3)|L<sub>d−1</sub>|/|L<sub>d</sub>|, giving N<sub>d</sub> ≈ N<sub>d−1</sub> + (1/3)N<sub>d−2</sub>, hence 3λ² − 3λ − 1 = 0 and λ = (3+√21)/6. The 21 is 9 + 12 from the quadratic formula, nothing more.</p>
+<div class="box"><b>Verdict: cross as a model, forbidden as a proof.</b> اعبروا كنموذج، ممنوع كبرهان. The delay step and equidistribution are assumed, not proved; the 2.1×10<sup>−5</sup> gap at depth 60 is numerical evidence, and its digits 21 are coincidence.</div>
+<p class="ar">الـ21 من القانون العام: 9+12. والفارق 21 ميكرو صدفة عددية.</p>
+<h2>14. Committee Verdict on Growth</h2>
+<p>Exact identity for d ≥ 4: ρ<sub>d</sub> = 1 + p<sub>d−1</sub>, where p is the fraction of x ≡ 4 (mod 6). The only exception is the root cycle 1 → 2 → 4 → 1, removed by definition. Data: p<sub>59</sub> = 0.263784, ρ<sub>60</sub> = 1.263784.</p>
+<p>Residues are not uniform: even residues total ≈ 0.79, odd ≈ 0.21. The delayed coefficient c<sub>d</sub> ≈ 0.333 is p × ρ, not P(O).</p>
+<div class="box open"><b>Open lemma.</b> p = 1/(3λ) is assumed, not proved; the argument is circular. Equivalently, since K<sub>d</sub> counts y ≡ 2 (mod 3) in the previous layer, one must prove that fraction tends to 1/3. Until then λ = (3+√21)/6 is a self-consistency conjecture.</div>
+<p class="ar">اعبروا بالهوية والبيانات، بحذر بالنموذج، وممنوع ادعاء البرهان.</p>
+<h2>15. The Five-Frame Bridge</h2>
+<p>Correction recorded: α<sub>d</sub> = (N<sub>d</sub> − N<sub>d−1</sub>)/N<sub>d−2</sub> = p<sub>d−1</sub>ρ<sub>d−1</sub> is an exact identity, not an approximation. Its convergence to 1/3 is unproved.</p>
+<p><b>Frame 1 — Tree:</b> definition, E and O channels, root cycle cut.<br>
+<b>Frame 2 — Residue Memory:</b> residue transitions, frequencies, memory needed for branching.<br>
+<b>Frame 3 — Bridge Concept:</b> the exact mathematical quantity crossing between banks, with no assumed identification of meanings.<br>
+<b>Frame 4 — Physics:</b> physical model, coupling parameters, interference, numerical measurements.<br>
+<b>Frame 5 — Return to Tree:</b> bring the physical quantity or constraint back and test whether it yields a checkable mathematical result.</p>
+<div class="box open"><b>Crossing condition.</b> Similar numbers in two frames do not suffice. The transfer map, its domain of validity, and its return test must be specified. First task: one mathematical definition of what crosses from tree to physics, and what returns.</div>
+<p class="ar">نعبر الجسر خماسي الإطارات، لا نقفز فوقه.</p>
+<h2>16. Frame 1 and the Bridge Map</h2>
+<p><b>Non-collision is provable, not only observed.</b> Every constructed node reaches 1 by its construction path, and the forward Collatz map is deterministic: 2x maps to x, and y = (x−1)/3 maps to 3y+1 = x. Hence a child at depth d+1 has forward orbit to 1 of length exactly d+1 and cannot have appeared earlier. The sole exception is O(4) = 1, the root cycle. Therefore N<sub>d</sub> = N<sub>d−1</sub> + K<sub>d−1</sub> holds for all d ≥ 4, unconditionally.</p>
+<p class="ar">عدم التصادم مبرهن بالحتمية الأمامية، لا مشاهدة حتى 60 فقط.</p>
+<p><b>Bridge map.</b> Φ: (v<sub>d</sub>, p<sub>d</sub>) ↦ g, where v<sub>d</sub> in Δ<sup>5</sup> is the residue-frequency vector, p<sub>d</sub> the branching fraction, and g a physical parameter. What crosses is (v<sub>d</sub>, p<sub>d</sub>), not 26, 21, or 13.8. What returns is a physical constraint translated into a checkable prediction on L<sub>d</sub>, such as convergence of p<sub>d</sub> or stabilization of v<sub>d</sub>.</p>
+<div class="box open"><b>Return test.</b> If the physical constraint yields no prediction verified on actual layers, the bridge was jumped, not crossed.</div>
+
+
+
+
+<!-- Appendix: U-Bridge Gallery -->
+<h2 id="appC">Appendix C. U-Bridge Plates</h2>
+<p>Plates 1–15 of the U-Bridge series. Click any plate to view it full size.</p>
+
+<div class="bridge-gallery" id="bridgeGallery"></div>
+
+<div class="bridge-lightbox" id="bridgeLightbox" onclick="this.classList.remove('show')">
+  <img id="bridgeLightboxImg" alt="">
+  <div id="bridgeLightboxCap"></div>
+</div>
+
+<style>
+  .bridge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .bridge-gallery figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fdf6e3;
+    cursor: pointer;
+  }
+  .bridge-gallery img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .bridge-gallery figcaption {
+    padding: 8px 12px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-align: center;
+    color: #8b0000;
+  }
+  .bridge-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    text-align: center;
+    padding: 30px 16px;
+    cursor: zoom-out;
+  }
+  .bridge-lightbox.show { display: block; }
+  .bridge-lightbox img {
+    max-width: 96%;
+    max-height: 88vh;
+    border: 3px solid #b8860b;
+    border-radius: 6px;
+  }
+  #bridgeLightboxCap {
+    color: #f4e8c1;
+    font-family: sans-serif;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  (function () {
+    const gallery = document.getElementById('bridgeGallery');
+    for (let i = 1; i <= 15; i++) {
+      const src = '/image/u-bridge' + i + '.png';
+      const fig = document.createElement('figure');
+      fig.innerHTML =
+        '<img src="' + src + '" alt="U-Bridge Plate ' + i + '" loading="lazy">' +
+        '<figcaption>Plate ' + i + ' — u-bridge' + i + '.png</figcaption>';
+      fig.onclick = function () {
+        document.getElementById('bridgeLightboxImg').src = src;
+        document.getElementById('bridgeLightboxCap').textContent =
+          'U-Bridge Plate ' + i + ' / 15';
+        document.getElementById('bridgeLightbox').classList.add('show');
+      };
+      gallery.appendChild(fig);
+    }
+  })();
+</script>
+
+
+
+
+
+<footer>Eng. Abdulla Mohammed Nasser Al-Jabri · Independent Researcher · Sana'a, Yemen · December 31, 2026<br>JST Tree — v9.9.10 — The 26-Sector Double Bridge</footer>
+</body></html>

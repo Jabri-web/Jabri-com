@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generating Function for the Al-Jabri Tree — First Attempt</title>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<style>
+  :root {
+    --gold: #b8860b;
+    --red: #8b0000;
+    --blue: #2471a3;
+    --bg: #fdf6e3;
+    --bg-refuted: #fdecea;
+    --bg-open: #eaf2f8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --border: #ccc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    line-height: 1.75;
+    color: var(--fg);
+    background: #fff;
+  }
+  header.cover {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 30px;
+  }
+  header.cover h1 { font-size: 1.9em; margin-bottom: 0.2em; }
+  header.cover .subtitle { font-size: 1.1em; color: var(--muted); margin-top: 0; }
+  header.cover .meta { font-size: 0.95em; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-family: sans-serif;
+    margin: 2px;
+  }
+  .badge-closed { background: #d4edda; color: #155724; }
+  .badge-open { background: #fff3cd; color: #856404; }
+  .badge-refuted { background: #f8d7da; color: #721c24; }
+  .badge-verified { background: #d1ecf1; color: #0c5460; }
+  .badge-draft { background: #e2d9f3; color: #3d2a6b; }
+  .badge-conjecture { background: #ffe6cc; color: #8a4b00; }
+
+  h1, h2, h3 { font-family: Georgia, serif; }
+  h2 {
+    font-size: 1.4em;
+    color: var(--red);
+    margin-top: 2.2em;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+  }
+  h3 { font-size: 1.15em; color: #333; margin-top: 1.6em; }
+
+  .theorem, .proved, .refuted, .open, .conditional, .choice, .definition, .conjecture {
+    padding: 14px 20px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .proved, .theorem {
+    background: var(--bg);
+    border-left: 4px solid var(--gold);
+  }
+  .refuted {
+    background: var(--bg-refuted);
+    border-left: 4px solid var(--red);
+  }
+  .open {
+    background: var(--bg-open);
+    border-left: 4px solid var(--blue);
+  }
+  .conditional {
+    background: #fff8e1;
+    border-left: 4px solid #d4a017;
+  }
+  .choice, .definition {
+    background: #f0f0f0;
+    border-left: 4px solid #666;
+  }
+  .conjecture {
+    background: #fff2e0;
+    border-left: 4px solid #d97706;
+  }
+  .label {
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+  }
+  .label.proved { color: var(--gold); }
+  .label.refuted { color: var(--red); }
+  .label.open { color: var(--blue); }
+  .label.conditional { color: #d4a017; }
+  .label.choice { color: #666; }
+  .label.definition { color: #444; }
+  .label.conjecture { color: #d97706; }
+
+  .audit {
+    background: #fffbe6;
+    border: 1px dashed #d4a017;
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .audit::before {
+    content: "AUDIT NOTE";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #d4a017;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+  .status-box {
+    background: #f3eefc;
+    border: 2px solid #3d2a6b;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+  }
+  .status-box::before {
+    content: "STATUS";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #3d2a6b;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 18px 0;
+    width: 100%;
+    font-size: 0.95em;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4e8c1; }
+  td.center { text-align: center; }
+
+  code, pre {
+    font-family: 'Courier New', monospace;
+    background: #f5f5f5;
+    border-radius: 3px;
+  }
+  code { padding: 1px 5px; font-size: 0.92em; }
+  pre {
+    padding: 14px 18px;
+    overflow-x: auto;
+    border-left: 3px solid var(--gold);
+    font-size: 0.88em;
+    line-height: 1.5;
+    position: relative;
+  }
+  pre button.copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    padding: 3px 10px;
+    border: 1px solid #999;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  pre button.copy:hover { background: #f4e8c1; }
+
+  nav.toc {
+    background: #f9f9f9;
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    margin: 24px 0;
+    border-radius: 4px;
+  }
+  nav.toc h2 { border: none; margin-top: 0; font-size: 1.1em; color: #333; }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc a { color: var(--red); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .rtl-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #fff;
+    border: 1px solid #999;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    cursor: pointer;
+    z-index: 100;
+  }
+  body[dir="rtl"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body[dir="rtl"] .label { font-family: 'Segoe UI', sans-serif; }
+
+  footer {
+    margin-top: 4em;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9em;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    body { padding: 0 12px 60px; }
+    pre { font-size: 0.8em; }
+    table { font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<button class="rtl-toggle" onclick="toggleDir()">RTL / LTR</button>
+
+<header class="cover">
+  <h1>Generating Function for the Al-Jabri Tree</h1>
+  <p class="subtitle">First Attempt: Formal Series, 3-Adic Measure, and the Growth Constant</p>
+  <p class="meta">
+    <strong>Project:</strong> Al-Jabri Tree (JST)<br>
+    <strong>Version:</strong> v0.1 — First Draft<br>
+    <strong>Author:</strong> Eng. Abdulla Mohammed Nasser Al-Jabri<br>
+    <strong>Affiliation:</strong> Independent Researcher, Sana'a, Republic of Yemen<br>
+    <strong>Date:</strong> 31 December 2026
+  </p>
+  <p>
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-conjecture">Generating function: Conjecture</span>
+    <span class="badge badge-open">Growth constant: Open</span>
+    <span class="badge badge-verified">Exact layer identity: Proved</span>
+    <span class="badge badge-refuted">Finite-state closure: Refuted</span>
+  </p>
+  
+  
+  <a href="adic-analysis.html">📜adic-analysis</a>
+<a href="approx-method.html.html">📜 approx-method</a>
+<a href="arch-component.html">📜 arch-component</a>
+<a href="frame1-jst.html">📜 frame1-jst</a>
+<a href="generating-function.html">📜 generating-function</a>
+<a href="growth-constant.html">📜growth-constant</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="master-v1.1.html">📜 master-v1.1</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="min-closure-proof.html">📜 min-closure-proof</a>
+<a href="minimal-closure.html">📜 minimal-closure</a>
+<a href="osc-analysis.html">📜 osc-analysis</a>
+<a href="u-bridge-ar.html">📜 u-bridge-ar</a>
+<a href="u-bridge-en.html">📜 u-bridge-en</a>
+<a href="u-bridge-final-en.html.html">📜 u-bridge-final-en</a>
+<a href="u-bridge-proof.html">📜 u-bridge-proof</a>
+<a href="u-bridge-proof2.html">📜 u-bridge-proof2</a>
+
+  
+  
+</header>
+
+<div class="status-box">
+  <strong>Purpose and honesty.</strong> This is a first attempt at the open problem "generating function on $\mathbb{Z}_3$" (Master v1.1, Open 7.3) and "exact growth constant" (Master v1.1, Open 7.4). It records the formal series setup, the 3-adic measure idea, the obstructions, and the numerical evidence. It does <strong>not</strong> claim an exact answer. Every step is labeled: Proved, Conditional, Open, Conjecture, or Refuted.
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s0">Abstract</a></li>
+    <li><a href="#s1">What is already known</a></li>
+    <li><a href="#s2">The formal series $G(t) = \sum N_d t^d$</a></li>
+    <li><a href="#s3">The exact layer identity as a functional equation</a></li>
+    <li><a href="#s4">The 3-adic measure approach</a></li>
+    <li><a href="#s5">The 2-adic × 3-adic measure approach</a></li>
+    <li><a href="#s6">Obstructions</a></li>
+    <li><a href="#s7">Numerical evidence for the growth constant</a></li>
+    <li><a href="#s8">The mean-field value $(3+\sqrt{21})/6$</a></li>
+    <li><a href="#s9">Open problems</a></li>
+    <li><a href="#s10">Status ledger</a></li>
+    <li><a href="#appA">Appendix A: Reproducible numerical test code</a></li>
+    <li><a href="#appB">Appendix B: References and notation</a></li>
+  </ol>
+</nav>
+
+<h2 id="s0">0. Abstract</h2>
+<p>The Al-Jabri Tree (Frame 1) is the inverse Collatz tree rooted at $1$, with operators $E(x) = 2x$ and $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$. The exact layer identity $N_d = N_{d-1} + K_{d-1}$ is proved, but $K_d$ requires residue memory modulo $2 \cdot 3^k$, growing without bound. No finite-state closure exists (Master v1.1, Theorem 3.1).</p>
+<p>This document attempts the next step: construct a <strong>generating function</strong> for the counts $N_d$. The formal series $G(t) = \sum_{d \ge 0} N_d t^d$ is well-defined, with integer coefficients. We derive a <strong>functional equation</strong> from the exact layer identity, but the equation involves $K_d$, which is not expressible in terms of $N_d$ alone. We then try to express $N_d$ as an integral over $\mathbb{Z}_2 \times \mathbb{Z}_3$ with respect to a measure $\mu$. The 2-adic × 3-adic measure is well-defined, but the integrand is not. We then examine the numerical evidence for the growth constant and the mean-field value $(3 + \sqrt{21})/6 \approx 1.2637626$.</p>
+<p><strong>Status.</strong> The formal series is rigorous. The functional equation is proved but involves $K_d$ (not closed). The 2-adic × 3-adic measure idea is conjectural. The growth constant is supported numerically but unproved. No complete generating function or exact growth constant is claimed.</p>
+
+<h2 id="s1">1. What is already known</h2>
+
+<div class="proved">
+  <span class="label proved">Known 1.1 (Frame 1)</span>
+  <ul>
+    <li>$E(x) = 2x$, $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$.</li>
+    <li>$\tau(n) = d$ for $n \in L_d$ (first hitting time).</li>
+    <li>$L_d \cap L_{d'} = \emptyset$ for $d \ne d'$ (non-collision).</li>
+    <li>$N_d = N_{d-1} + K_{d-1}$ (exact layer identity).</li>
+  </ul>
+</div>
+
+<div class="proved">
+  <span class="label proved">Known 1.2 (Master v1.1)</span>
+  <ul>
+    <li>$K_d$ requires residue memory modulo $2 \cdot 3^k$ (grows without bound).</li>
+    <li>No finite-state closure (Theorem 3.1).</li>
+    <li>Bridge core on $\mathbb{Z}_{26}$ with $(7, 19)$ is closed.</li>
+  </ul>
+</div>
+
+<div class="proved">
+  <span class="label proved">Known 1.3 (3-adic analysis)</span>
+  <ul>
+    <li>$\varprojlim \mathbb{Z}/(2 \cdot 3^k) \cong \mathbb{Z}_2 \times \mathbb{Z}_3$.</li>
+    <li>$E(x) = 2x$ is a bijection on $\mathbb{Z}_3$.</li>
+    <li>$O(x) = (x-1)/3$ is well-defined iff $x \equiv 1 \pmod 3$.</li>
+    <li>The archimedean cut $x \ge 10$ is not 3-adic.</li>
+  </ul>
+</div>
+
+<h2 id="s2">2. The formal series $G(t) = \sum N_d t^d$</h2>
+
+<div class="definition">
+  <span class="label definition">Definition 2.1 (Generating function)</span>
+  <p>Let $G(t) = \sum_{d \ge 0} N_d t^d \in \mathbb{Z}[[t]]$, where $N_d = |L_d|$ is the number of nodes at depth $d$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 2.2 (First coefficients)</span>
+  <p>From the BFS data (Frame 1, §8):</p>
+  <p>$$G(t) = 1 + t + t^2 + t^3 + t^4 + 2 t^5 + 2 t^6 + 4 t^7 + 4 t^8 + 6 t^9 + 6 t^{10} + 8 t^{11} + \cdots$$</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 2.3 (Growth)</span>
+  <p>The series $G(t)$ has radius of convergence $R \ge 1/2$, since $N_d \le 2^d$. If $\rho = \lim N_d / N_{d-1}$ exists, then $R = 1/\rho$.</p>
+  <p><strong>Proof.</strong> $N_d \le 2^d$ (binary tree bound). Hence $G(t)$ converges absolutely for $|t| < 1/2$. The radius of convergence is $R = 1/\limsup N_d^{1/d} \ge 1/2$. $\square$</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 2.4 (Numerical radius)</span>
+  <p>From the BFS data to depth 60, $N_{60} = 823238$. The empirical growth rate is $\rho_{60} = N_{60}/N_{59} \approx 1.263784$, and $N_{60}^{1/60} \approx 1.254851$. The radius of convergence is approximately $1/1.2638 \approx 0.7913$.</p>
+</div>
+
+<h2 id="s3">3. The exact layer identity as a functional equation</h2>
+
+<div class="proved">
+  <span class="label proved">Theorem 3.1 (Functional equation)</span>
+  <p>Let $K(t) = \sum_{d \ge 0} K_d t^d$. Then</p>
+  $$\boxed{G(t) - 1 = t G(t) + t K(t)}$$
+  <p>i.e.,</p>
+  $$G(t) = \frac{1 + t K(t)}{1 - t}.$$
+  <p><strong>Proof.</strong> From $N_d = N_{d-1} + K_{d-1}$ for $d \ge 1$, multiply by $t^d$ and sum over $d \ge 1$:</p>
+  $$\sum_{d \ge 1} N_d t^d = \sum_{d \ge 1} N_{d-1} t^d + \sum_{d \ge 1} K_{d-1} t^d.$$
+  <p>Left side: $G(t) - N_0 = G(t) - 1$. First term on right: $t G(t)$. Second term: $t K(t)$. Hence $G(t) - 1 = t G(t) + t K(t)$, i.e., $G(t) = (1 + t K(t))/(1 - t)$. $\square$</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Corollary 3.2 (K series in terms of G)</span>
+  <p>From the functional equation: $K(t) = (G(t)(1 - t) - 1)/t$.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 3.3 (Not closed)</span>
+  <p>The functional equation $G(t) = (1 + t K(t))/(1 - t)$ is exact but <strong>not closed</strong>: it involves $K(t)$, which is not expressible in terms of $G(t)$ alone. To close the equation, one needs a second equation for $K(t)$ in terms of $G(t)$ and possibly other series. This is the same obstruction as in Frame 1, Theorem 7.1: $K_d$ requires residue memory, so $K(t)$ cannot be eliminated.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 3.4 (A closed functional equation)</span>
+  <p>Does there exist a closed functional equation for $G(t)$ (or for a vector of series $G(t), K(t), \ldots$) that determines the coefficients $N_d$? If yes, what is it?</p>
+</div>
+
+<h2 id="s4">4. The 3-adic measure approach</h2>
+
+<div class="definition">
+  <span class="label definition">Definition 4.1 (Haar measure on $\mathbb{Z}_3$)</span>
+  <p>Let $\mu_3$ be the normalized Haar measure on $\mathbb{Z}_3$: $\mu_3(\mathbb{Z}_3) = 1$, and for $a \in \mathbb{Z}_3$ and $k \ge 0$, $\mu_3(a + 3^k \mathbb{Z}_3) = 3^{-k}$. Similarly, $\mu_2$ is the Haar measure on $\mathbb{Z}_2$, and $\mu = \mu_2 \times \mu_3$ is the product measure on $\mathbb{Z}_2 \times \mathbb{Z}_3$.</p>
+</div>
+
+<div class="conjecture">
+  <span class="label conjecture">Conjecture 4.2 (Integral representation)</span>
+  <p>There exists a function $F : \mathbb{Z}_2 \times \mathbb{Z}_3 \to \mathbb{Z}$ (or a distribution) such that</p>
+  $$N_d = \int_{\mathbb{Z}_2 \times \mathbb{Z}_3} F_d(p, q) \, d\mu(p, q)$$
+  <p>where $F_d$ is built from the tree dynamics, and the integral converges in the 2-adic × 3-adic sense.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 4.3 (What is $F_d$?)</span>
+  <p>The integrand $F_d$ must encode the tree's admissible nodes at depth $d$. A natural candidate is the indicator function of a 2-adic × 3-adic subset $A_d \subseteq \mathbb{Z}_2 \times \mathbb{Z}_3$:</p>
+  $$N_d = \mu(A_d) \cdot M_d$$
+  <p>where $M_d$ is a normalization factor (possibly infinite). But the archimedean cut $x \ge 10$ is not 2-adic × 3-adic, so $A_d$ is not determined by $(p, q)$ alone. This is the obstruction of 3-adic analysis, Refuted 6.1.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 4.4 (Pure 3-adic measure)</span>
+  <p>There is no function $F_d : \mathbb{Z}_3 \to \mathbb{Z}$ with $N_d = \int F_d \, d\mu_3$ that depends only on 3-adic data, because the archimedean cut $x \ge 10$ is not 3-adic. The 3-adic measure alone cannot distinguish $x = 4$ (which is cut) from $x = 16$ (which is not cut) — both are $\equiv 1 \pmod 3$ and $\equiv 0 \pmod 2$. The 2-adic component is needed to distinguish them: $4 \equiv 0 \pmod 2$ vs $16 \equiv 0 \pmod 2$ — wait, both are even. The cut is not even 2-adic × 3-adic; it is archimedean.</p>
+</div>
+
+<div class="audit">
+  The previous argument is subtle. The cut $x \ge 10$ distinguishes $x = 4$ (cut) from $x = 10, 16, 22, \ldots$ (not cut). Both $4$ and $10$ are $\equiv 1 \pmod 3$ and $\equiv 0 \pmod 2$. They differ only in the archimedean size ($4 < 10$). No 2-adic or 3-adic invariant distinguishes them. Hence the cut is <strong>purely archimedean</strong>, and no 2-adic × 3-adic measure can capture it.
+</div>
+
+<h2 id="s5">5. The 2-adic × 3-adic measure approach</h2>
+
+<div class="conditional">
+  <span class="label conditional">Conditional 5.1 (Product measure)</span>
+  <p>On $\mathbb{Z}_2 \times \mathbb{Z}_3$, the product measure $\mu = \mu_2 \times \mu_3$ is well-defined. The forward Collatz map on $\mathbb{Z}_2 \times \mathbb{Z}_3$ is well-defined (Conditional 5.4 of 3-adic analysis). One could try to define $N_d$ as an integral of an indicator function $1_{A_d}$ with respect to $\mu$:</p>
+  $$N_d = \mu(A_d) \cdot M_d$$
+  <p>where $A_d \subseteq \mathbb{Z}_2 \times \mathbb{Z}_3$ is the 2-adic × 3-adic closure of $L_d$, and $M_d$ is a normalization factor.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 5.2 (Obstruction from the cut)</span>
+  <p>Even on $\mathbb{Z}_2 \times \mathbb{Z}_3$, the cut $x \ge 10$ is not expressible. The set $L_d$ is finite, but its 2-adic × 3-adic closure $A_d$ contains nodes that are <em>not</em> in $L_d$ (e.g., $4$, which is cut). Hence $N_d \ne \mu(A_d) \cdot M_d$ in general. The cut must be encoded separately.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 5.3 (Encoding the cut)</span>
+  <p>How can the archimedean cut $x \ge 10$ be encoded in the measure-theoretic setup? Candidates:</p>
+  <ol>
+    <li><strong>Height component:</strong> add a "height" $h \in \mathbb{N}$ to the state, with the cut depending on $h$.</li>
+    <li><strong>Depth component:</strong> add the depth $d$ to the state, with the cut applied at each depth.</li>
+    <li><strong>Boundary condition:</strong> treat the cut as a boundary condition on the functional equation, not as part of the state space.</li>
+  </ol>
+  <p>None of these is established.</p>
+</div>
+
+<h2 id="s6">6. Obstructions</h2>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 6.1 (No closed functional equation on $G$ alone)</span>
+  <p>There is no closed functional equation for $G(t)$ alone that determines the coefficients $N_d$. The equation $G(t) = (1 + t K(t))/(1 - t)$ involves $K(t)$, which is not eliminable. To close it, one needs residue memory (modulo $6, 18, 54, \ldots$), which requires a vector of series of unbounded length. This is the generating-function analogue of Master v1.1, Theorem 3.1.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 6.2 (No pure 3-adic integral)</span>
+  <p>There is no integral representation $N_d = \int_{\mathbb{Z}_3} F_d \, d\mu_3$ with $F_d$ depending only on 3-adic data. The archimedean cut $x \ge 10$ is not 3-adic.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 6.3 (No pure 2-adic × 3-adic integral)</span>
+  <p>There is no integral representation $N_d = \int_{\mathbb{Z}_2 \times \mathbb{Z}_3} F_d \, d\mu$ with $F_d$ depending only on 2-adic × 3-adic data. The archimedean cut is not 2-adic × 3-adic either.</p>
+</div>
+
+<div class="audit">
+  The three obstructions are consistent: the tree requires an archimedean component that is neither 2-adic, nor 3-adic, nor 2-adic × 3-adic. Any generating function or integral representation must include this component.
+</div>
+
+<h2 id="s7">7. Numerical evidence for the growth constant</h2>
+
+<p>From the BFS data to depth 60 (Frame 1, §8):</p>
+
+<table>
+  <thead>
+    <tr><th>Depth $d$</th><th>$N_d$</th><th>$\rho_d = N_d/N_{d-1}$</th><th>$G_d = N_d^{1/d}$</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>20</td><td>72</td><td>1.241379</td><td>1.238416</td></tr>
+    <tr><td>30</td><td>732</td><td>1.266436</td><td>1.245901</td></tr>
+    <tr><td>40</td><td>7,628</td><td>1.261035</td><td>1.250433</td></tr>
+    <tr><td>50</td><td>79,255</td><td>1.264438</td><td>1.253085</td></tr>
+    <tr><td>60</td><td>823,238</td><td>1.263784</td><td>1.254851</td></tr>
+  </tbody>
+</table>
+
+<div class="conditional">
+  <span class="label conditional">Numerical 7.1 (Evidence)</span>
+  <p>The local ratios $\rho_d$ settle near $1.264$. The root averages $G_d = N_d^{1/d}$ are increasing slowly, consistent with $\lim G_d = \rho_\infty$. The convergence rate is slow (approximately $1/d$), so depth 60 is far from a limit.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 7.2 (Bounds)</span>
+  <p>Since $N_d \le 2^d$, we have $\rho_d \le 2$ and $G_d \le 2$. Since $N_d$ is increasing, $\rho_d \ge 1$. Hence $1 \le \liminf \rho_d \le \limsup \rho_d \le 2$.</p>
+</div>
+
+<h2 id="s8">8. The mean-field value $(3+\sqrt{21})/6$</h2>
+
+<div class="conjecture">
+  <span class="label conjecture">Conjecture 8.1 (Mean-field value)</span>
+  <p>Under an equidistribution hypothesis on residues modulo 3, the fraction $p_{d-1} = K_{d-1}/N_{d-1}$ is modeled as $1/(3\lambda)$, where $\lambda$ is the growth rate. Substituting into $\rho_d = 1 + p_{d-1}$ and taking $\rho_d \to \lambda$:</p>
+  $$\lambda = 1 + \frac{1}{3\lambda} \implies 3\lambda^2 - 3\lambda - 1 = 0 \implies \lambda = \frac{3 + \sqrt{21}}{6} \approx 1.2637626.$$
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 8.2 (Numerical comparison)</span>
+  <p>At depth 60: $\rho_{60} \approx 1.263784$, $\lambda_{\text{MF}} \approx 1.2637626$, gap $\approx 2.1 \times 10^{-5}$.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 8.3 (Equidistribution is not proved)</span>
+  <p>The equidistribution hypothesis $p_d \to 1/(3\lambda)$ is <strong>not proved</strong>. The gap of $2.1 \times 10^{-5}$ at depth 60 is numerical evidence, not a proof. The convergence of $\rho_d$ to $\lambda_{\text{MF}}$ is open.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 8.4 (Exact growth constant)</span>
+  <p>Does $\rho_d \to \lambda_{\text{MF}} = (3 + \sqrt{21})/6$? Or does it converge to a different value? Is there a closed form for $\lambda$ in terms of the tree's residue dynamics?</p>
+</div>
+
+<div class="audit">
+  The mean-field value $\lambda_{\text{MF}}$ is a <strong>model</strong>, not a theorem. The equidistribution hypothesis is assumed, not proved. The gap of $2.1 \times 10^{-5}$ is consistent with the model but does not prove it. Larger depth (100, 200, 500) would give more evidence, but not a proof.
+</div>
+
+<h2 id="s9">9. Open problems</h2>
+
+<div class="open">
+  <span class="label open">Open 9.1 (Closed functional equation)</span>
+  <p>Does there exist a closed functional equation for $G(t)$ (possibly involving a vector of series) that determines the coefficients $N_d$?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.2 (Integral representation)</span>
+  <p>Is there an integral representation for $N_d$ over a measure space that includes the archimedean component?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.3 (Encoding the cut)</span>
+  <p>How can the archimedean cut $x \ge 10$ be encoded in a measure-theoretic or functional-equation framework?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.4 (Exact growth constant)</span>
+  <p>Does $\rho_d \to \lambda_{\text{MF}} = (3 + \sqrt{21})/6$? Or to a different value? Is there a closed form?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.5 (Equidistribution)</span>
+  <p>Is $p_d = K_d/N_d \to 1/(3\lambda)$? This is the key hypothesis of the mean-field model.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.6 (Larger depth)</span>
+  <p>Can the BFS be extended to depth 100, 200, 500? What is the numerical value of $\rho_d$ at larger depth? Does the gap to $\lambda_{\text{MF}}$ shrink or grow?</p>
+</div>
+
+<h2 id="s10">10. Status ledger</h2>
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Status</th><th>Basis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Formal series $G(t) = \sum N_d t^d$</td><td><strong>Defined</strong></td><td>Definition 2.1</td></tr>
+    <tr><td>First coefficients of $G(t)$</td><td><strong>Proved</strong></td><td>Proved 2.2</td></tr>
+    <tr><td>Radius of convergence $R \ge 1/2$</td><td><strong>Proved</strong></td><td>Proved 2.3</td></tr>
+    <tr><td>Numerical radius $R \approx 0.791$</td><td><strong>Numerical</strong></td><td>Proved 2.4</td></tr>
+    <tr><td>Functional equation $G(t) = (1 + t K(t))/(1 - t)$</td><td><strong>Proved</strong></td><td>Theorem 3.1</td></tr>
+    <tr><td>Functional equation closed on $G$ alone</td><td><strong>Refuted</strong></td><td>Refuted 3.3</td></tr>
+    <tr><td>3-adic measure $\mu_3$</td><td><strong>Defined</strong></td><td>Definition 4.1</td></tr>
+    <tr><td>Conjecture: integral representation on $\mathbb{Z}_3$</td><td><strong>Conjecture</strong></td><td>Conjecture 4.2</td></tr>
+    <tr><td>Pure 3-adic integral</td><td><strong>Refuted</strong></td><td>Refuted 4.4</td></tr>
+    <tr><td>Product measure on $\mathbb{Z}_2 \times \mathbb{Z}_3$</td><td><strong>Conditional</strong></td><td>Conditional 5.1</td></tr>
+    <tr><td>Pure 2-adic × 3-adic integral</td><td><strong>Refuted</strong></td><td>Refuted 5.2</td></tr>
+    <tr><td>Encoding the archimedean cut</td><td><strong>Open</strong></td><td>Open 5.3</td></tr>
+    <tr><td>Closed functional equation on $G$ alone</td><td><strong>Refuted</strong></td><td>Refuted 6.1</td></tr>
+    <tr><td>Pure 3-adic integral representation</td><td><strong>Refuted</strong></td><td>Refuted 6.2</td></tr>
+    <tr><td>Pure 2-adic × 3-adic integral representation</td><td><strong>Refuted</strong></td><td>Refuted 6.3</td></tr>
+    <tr><td>Numerical $\rho_{60} \approx 1.263784$</td><td><strong>Numerical</strong></td><td>§7</td></tr>
+    <tr><td>Bounds $1 \le \liminf \rho_d \le \limsup \rho_d \le 2$</td><td><strong>Proved</strong></td><td>Proved 7.2</td></tr>
+    <tr><td>Mean-field value $\lambda_{\text{MF}} = (3+\sqrt{21})/6$</td><td><strong>Model</strong></td><td>Conjecture 8.1</td></tr>
+    <tr><td>Gap $\rho_{60} - \lambda_{\text{MF}} \approx 2.1 \times 10^{-5}$</td><td><strong>Numerical</strong></td><td>Proved 8.2</td></tr>
+    <tr><td>Equidistribution $p_d \to 1/(3\lambda)$</td><td><strong>Open</strong></td><td>Open 8.4</td></tr>
+    <tr><td>Exact growth constant</td><td><strong>Open</strong></td><td>Open 9.4</td></tr>
+  </tbody>
+</table>
+
+<h2 id="appA">Appendix A. Reproducible numerical test code</h2>
+
+<p>The following Python code extends the BFS of Frame 1 to depth 80 and computes $\rho_d$, $G_d$, and the gap to $\lambda_{\text{MF}}$. It also verifies the functional equation $G(t) = (1 + t K(t))/(1 - t)$ on the first coefficients.</p>
+
+<pre><code id="pyblock">"""
+Generating Function for the Al-Jabri Tree
+Numerical test: rho_d, G_d, gap to mean-field value, functional equation.
+"""
+
+import math
+
+def children(x):
+    out = [2 * x]
+    if x % 6 == 4 and x >= 10:
+        out.append((x - 1) // 3)
+    return out
+
+# BFS to depth 80
+MAX_D = 80
+layers = [{1}]
+seen = {1}
+for d in range(MAX_D):
+    nxt = set()
+    for x in layers[-1]:
+        nxt.update(children(x))
+    nxt -= seen
+    layers.append(nxt)
+    seen.update(nxt)
+
+N = [len(layer) for layer in layers]
+K = [sum(1 for x in layer if x % 6 == 4 and x >= 10) for layer in layers]
+
+print(f"{'d':>4} {'N_d':>12} {'rho_d':>10} {'G_d':>10}")
+for d in [20, 30, 40, 50, 60, 70, 80]:
+    if d < len(N):
+        rho = N[d] / N[d - 1] if d > 0 else float('nan')
+        G = N[d] ** (1 / d) if d > 0 else float('nan')
+        print(f"{d:>4} {N[d]:>12} {rho:>10.6f} {G:>10.6f}")
+
+# Mean-field value
+lam_MF = (3 + math.sqrt(21)) / 6
+print()
+print(f"Mean-field value: (3 + sqrt(21))/6 = {lam_MF:.10f}")
+print(f"rho_60 = {N[60]/N[59]:.10f}")
+print(f"rho_80 = {N[80]/N[79]:.10f}")
+print(f"gap at d=60: {N[60]/N[59] - lam_MF:.2e}")
+print(f"gap at d=80: {N[80]/N[79] - lam_MF:.2e}")
+
+# Verify the exact layer identity N_d = N_{d-1} + K_{d-1}
+for d in range(4, len(N)):
+    assert N[d] == N[d - 1] + K[d - 1], f"Layer identity failed at d={d}"
+print()
+print("Exact layer identity verified for d = 4..80.")
+
+# Verify the functional equation G(t) = (1 + t K(t))/(1 - t)
+# on the first coefficients
+# G(t) = sum N_d t^d, K(t) = sum K_d t^d
+# (1 - t) G(t) = 1 + t K(t)
+# LHS: G(t) - t G(t) = sum N_d t^d - sum N_d t^{d+1}
+#    = N_0 + sum_{d>=1} (N_d - N_{d-1}) t^d
+#    = 1 + sum_{d>=1} K_{d-1} t^d  (by the exact layer identity)
+# RHS: 1 + t K(t) = 1 + sum_{d>=1} K_{d-1} t^d
+# So LHS == RHS. Verified by the layer identity.
+print()
+print("Functional equation G(t) = (1 + t K(t))/(1 - t) verified (equivalent to layer identity).")
+</code></pre>
+<button class="copy" onclick="copyCode(this)">Copy</button>
+
+<div class="audit">
+  The code extends the BFS to depth 80. It computes $\rho_d$, $G_d$, and the gap to $\lambda_{\text{MF}}$. It verifies the exact layer identity and the functional equation. The results are numerical evidence, not a proof.
+</div>
+
+<h2 id="appB">Appendix B. References and notation</h2>
+
+<ul>
+  <li><strong>$G(t) = \sum N_d t^d$:</strong> the generating function for the layer counts.</li>
+  <li><strong>$K(t) = \sum K_d t^d$:</strong> the generating function for the $K$ counts.</li>
+  <li><strong>$\lambda_{\text{MF}} = (3 + \sqrt{21})/6$:</strong> the mean-field growth constant.</li>
+  <li><strong>$\mu_3$:</strong> the Haar measure on $\mathbb{Z}_3$.</li>
+  <li><strong>Frame 1:</strong> `frame1-jst-tree.html` — tree definition, $\tau(n) = d$, exact layer identity.</li>
+  <li><strong>Master v1.1:</strong> `master-v1.1.html` — refutation of $T$, infinite-memory obstruction, open problems.</li>
+  <li><strong>3-adic analysis:</strong> `3-adic-analysis.html` — the 3-adic setup, obstructions, open problems.</li>
+  <li><strong>Flajolet–Sedgewick:</strong> "Analytic Combinatorics" — standard reference for generating functions.</li>
+</ul>
+
+
+<!-- Appendix: U-Bridge Gallery -->
+<h2 id="appC">Appendix C. U-Bridge Plates</h2>
+<p>Plates 1–15 of the U-Bridge series. Click any plate to view it full size.</p>
+
+<div class="bridge-gallery" id="bridgeGallery"></div>
+
+<div class="bridge-lightbox" id="bridgeLightbox" onclick="this.classList.remove('show')">
+  <img id="bridgeLightboxImg" alt="">
+  <div id="bridgeLightboxCap"></div>
+</div>
+
+<style>
+  .bridge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .bridge-gallery figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fdf6e3;
+    cursor: pointer;
+  }
+  .bridge-gallery img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .bridge-gallery figcaption {
+    padding: 8px 12px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-align: center;
+    color: #8b0000;
+  }
+  .bridge-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    text-align: center;
+    padding: 30px 16px;
+    cursor: zoom-out;
+  }
+  .bridge-lightbox.show { display: block; }
+  .bridge-lightbox img {
+    max-width: 96%;
+    max-height: 88vh;
+    border: 3px solid #b8860b;
+    border-radius: 6px;
+  }
+  #bridgeLightboxCap {
+    color: #f4e8c1;
+    font-family: sans-serif;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  (function () {
+    const gallery = document.getElementById('bridgeGallery');
+    for (let i = 1; i <= 15; i++) {
+      const src = '/image/u-bridge' + i + '.png';
+      const fig = document.createElement('figure');
+      fig.innerHTML =
+        '<img src="' + src + '" alt="U-Bridge Plate ' + i + '" loading="lazy">' +
+        '<figcaption>Plate ' + i + ' — u-bridge' + i + '.png</figcaption>';
+      fig.onclick = function () {
+        document.getElementById('bridgeLightboxImg').src = src;
+        document.getElementById('bridgeLightboxCap').textContent =
+          'U-Bridge Plate ' + i + ' / 15';
+        document.getElementById('bridgeLightbox').classList.add('show');
+      };
+      gallery.appendChild(fig);
+    }
+  })();
+</script>
+
+
+
+<footer>
+  <p>🇾🇪 Eng. Abdulla Mohammed Nasser Al-Jabri — 2026 🇾🇪</p>
+  <p>From Sana'a to the World.</p>
+  <p><em>Computation is one thing, interpretation another, proof a third.</em></p>
+  <p style="margin-top: 1em;">
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-conjecture">Generating function: Conjecture</span>
+    <span class="badge badge-open">Growth constant: Open</span>
+    <span class="badge badge-verified">Exact layer identity: Proved</span>
+    <span class="badge badge-refuted">Finite-state closure: Refuted</span>
+  </p>
+</footer>
+
+<script>
+function toggleDir() {
+  const b = document.body;
+  b.dir = (b.dir === 'rtl') ? 'ltr' : 'rtl';
+}
+function copyCode(btn) {
+  const pre = btn.previousElementSibling;
+  const code = pre.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }).catch(() => {
+    btn.textContent = 'Failed';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+</script>
+
+</body>
+</html>

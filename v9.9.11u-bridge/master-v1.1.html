@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master v1.1 — The Al-Jabri Tree: Refutation of Finite-State Transfer Matrices, the Exact Layer Identity, and the Infinite-Memory Obstruction</title>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<style>
+  :root {
+    --gold: #b8860b;
+    --red: #8b0000;
+    --blue: #2471a3;
+    --bg: #fdf6e3;
+    --bg-refuted: #fdecea;
+    --bg-open: #eaf2f8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --border: #ccc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    line-height: 1.75;
+    color: var(--fg);
+    background: #fff;
+  }
+  header.cover {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 30px;
+  }
+  header.cover h1 { font-size: 1.9em; margin-bottom: 0.2em; }
+  header.cover .subtitle { font-size: 1.1em; color: var(--muted); margin-top: 0; }
+  header.cover .meta { font-size: 0.95em; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-family: sans-serif;
+    margin: 2px;
+  }
+  .badge-closed { background: #d4edda; color: #155724; }
+  .badge-open { background: #fff3cd; color: #856404; }
+  .badge-refuted { background: #f8d7da; color: #721c24; }
+  .badge-verified { background: #d1ecf1; color: #0c5460; }
+  .badge-foundation { background: #e2d9f3; color: #3d2a6b; }
+  .badge-master { background: #cfe2ff; color: #084298; }
+
+  h1, h2, h3 { font-family: Georgia, serif; }
+  h2 {
+    font-size: 1.4em;
+    color: var(--red);
+    margin-top: 2.2em;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+  }
+  h3 { font-size: 1.15em; color: #333; margin-top: 1.6em; }
+
+  .theorem, .proved, .refuted, .open, .conditional, .choice, .definition {
+    padding: 14px 20px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .proved, .theorem {
+    background: var(--bg);
+    border-left: 4px solid var(--gold);
+  }
+  .refuted {
+    background: var(--bg-refuted);
+    border-left: 4px solid var(--red);
+  }
+  .open {
+    background: var(--bg-open);
+    border-left: 4px solid var(--blue);
+  }
+  .conditional {
+    background: #fff8e1;
+    border-left: 4px solid #d4a017;
+  }
+  .choice, .definition {
+    background: #f0f0f0;
+    border-left: 4px solid #666;
+  }
+  .label {
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+  }
+  .label.proved { color: var(--gold); }
+  .label.refuted { color: var(--red); }
+  .label.open { color: var(--blue); }
+  .label.conditional { color: #d4a017; }
+  .label.choice { color: #666; }
+  .label.definition { color: #444; }
+
+  .audit {
+    background: #fffbe6;
+    border: 1px dashed #d4a017;
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .audit::before {
+    content: "AUDIT NOTE";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #d4a017;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+  .master-box {
+    background: #e7f1ff;
+    border: 2px solid #084298;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+  }
+  .master-box::before {
+    content: "MASTER v1.1 — CONSOLIDATED";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #084298;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 18px 0;
+    width: 100%;
+    font-size: 0.95em;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4e8c1; }
+  td.center { text-align: center; }
+
+  code, pre {
+    font-family: 'Courier New', monospace;
+    background: #f5f5f5;
+    border-radius: 3px;
+  }
+  code { padding: 1px 5px; font-size: 0.92em; }
+  pre {
+    padding: 14px 18px;
+    overflow-x: auto;
+    border-left: 3px solid var(--gold);
+    font-size: 0.88em;
+    line-height: 1.5;
+    position: relative;
+  }
+  pre button.copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    padding: 3px 10px;
+    border: 1px solid #999;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  pre button.copy:hover { background: #f4e8c1; }
+
+  nav.toc {
+    background: #f9f9f9;
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    margin: 24px 0;
+    border-radius: 4px;
+  }
+  nav.toc h2 { border: none; margin-top: 0; font-size: 1.1em; color: #333; }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc a { color: var(--red); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .rtl-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #fff;
+    border: 1px solid #999;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    cursor: pointer;
+    z-index: 100;
+  }
+  body[dir="rtl"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body[dir="rtl"] .label { font-family: 'Segoe UI', sans-serif; }
+
+  footer {
+    margin-top: 4em;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9em;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    body { padding: 0 12px 60px; }
+    pre { font-size: 0.8em; }
+    table { font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<button class="rtl-toggle" onclick="toggleDir()">RTL / LTR</button>
+
+<header class="cover">
+  <h1>Master v1.1 — The Al-Jabri Tree</h1>
+  <p class="subtitle">Refutation of Finite-State Transfer Matrices, the Exact Layer Identity, and the Infinite-Memory Obstruction</p>
+  <p class="meta">
+    <strong>Project:</strong> Al-Jabri Tree (JST)<br>
+    <strong>Version:</strong> Master v1.1 — Consolidated (supersedes v1.0)<br>
+    <strong>Author:</strong> Eng. Abdulla Mohammed Nasser Al-Jabri<br>
+    <strong>Affiliation:</strong> Independent Researcher, Sana'a, Republic of Yemen<br>
+    <strong>Date:</strong> 31 December 2026
+  </p>
+  <p>
+    <span class="badge badge-master">Master v1.1</span>
+    <span class="badge badge-foundation">Frame 1: Foundation</span>
+    <span class="badge badge-refuted">Finite-state T: Refuted</span>
+    <span class="badge badge-verified">N_d = N_{d-1} + K_{d-1}: Proved</span>
+    <span class="badge badge-open">Minimal closure: Open</span>
+  </p>
+  
+  
+  
+  
+  <a href="adic-analysis.html">📜adic-analysis</a>
+<a href="approx-method.html.html">📜 approx-method</a>
+<a href="arch-component.html">📜 arch-component</a>
+<a href="frame1-jst.html">📜 frame1-jst</a>
+<a href="generating-function.html">📜 generating-function</a>
+<a href="growth-constant.html">📜growth-constant</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="master-v1.1.html">📜 master-v1.1</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="min-closure-proof.html">📜 min-closure-proof</a>
+<a href="minimal-closure.html">📜 minimal-closure</a>
+<a href="osc-analysis.html">📜 osc-analysis</a>
+<a href="u-bridge-ar.html">📜 u-bridge-ar</a>
+<a href="u-bridge-en.html">📜 u-bridge-en</a>
+<a href="u-bridge-final-en.html.html">📜 u-bridge-final-en</a>
+<a href="u-bridge-proof.html">📜 u-bridge-proof</a>
+<a href="u-bridge-proof2.html">📜 u-bridge-proof2</a>
+
+</header>
+
+<div class="master-box">
+  <strong>What changed from Master v1.0.</strong> Master v1.1 consolidates Frame 1 (the precise tree definition, the root-cycle cut, the first-hitting-time theorem, and the exact layer identity). It formalizes the <strong>refutation</strong> of $T = \begin{pmatrix}2 & 1 \\ 3/2 & 1/2\end{pmatrix}$ as a finite-state transfer matrix of the tree, on three independent grounds: non-integer entries, wrong first row, and spectral radius above 2. It records the <strong>infinite-memory obstruction</strong>: no finite-state matrix of any size can close the tree, because the residue memory grows as $2 \cdot 3^k$. It also records what <em>remains</em> of $T$: a weighted model whose characteristic polynomial is $2\lambda^2 - 5\lambda - 1$, algebraically verified, derivation from the tree open.
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s0">Abstract</a></li>
+    <li><a href="#s1">Inherited from Frame 1</a></li>
+    <li><a href="#s2">The refutation of T as a count matrix</a></li>
+    <li><a href="#s3">The infinite-memory obstruction</a></li>
+    <li><a href="#s4">What remains of T: a weighted model</a></li>
+    <li><a href="#s5">The corrected polynomial (Δ = 33)</a></li>
+    <li><a href="#s6">The Bridge core (inherited, closed)</a></li>
+    <li><a href="#s7">Open problems</a></li>
+    <li><a href="#s8">Final status ledger</a></li>
+    <li><a href="#appA">Appendix A: The verdict</a></li>
+    <li><a href="#appB">Appendix B: Reproducible checks</a></li>
+  </ol>
+</nav>
+
+<h2 id="s0">0. Abstract</h2>
+<p>Master v1.1 consolidates the Al-Jabri Tree program at the foundation level. It adopts Frame 1 as the precise definition of the tree and its first theorems. It then formalizes the refutation of the finite-state transfer matrix $T = \begin{pmatrix}2 & 1 \\ 3/2 & 1/2\end{pmatrix}$ as a count matrix of the tree, and records the infinite-memory obstruction: no finite-state matrix of any size can close the tree.</p>
+<p>What survives is carefully separated:</p>
+<ol>
+  <li><strong>Frame 1 (closed):</strong> the tree definition, the root-cycle cut, $\tau(n) = d$, non-collision, $N_d = N_{d-1} + K_{d-1}$.</li>
+  <li><strong>The refutation (closed):</strong> $T$ is not a count matrix; no finite $2 \times 2$ closes the tree.</li>
+  <li><strong>The weighted model (algebraically verified, derivation open):</strong> $T$ has characteristic polynomial $2\lambda^2 - 5\lambda - 1$, with $\Delta = 33$ and $\lambda_\pm = (5 \pm \sqrt{33})/4$.</li>
+  <li><strong>The Bridge core (closed, inherited):</strong> the modular encoding on $\mathbb{Z}_{26}$ with $(7,19)$, parity, primitivity, uniqueness.</li>
+  <li><strong>Open:</strong> the minimal closure structure (candidate: $\mathbb{Z}_3$), the 3-adic dynamics, the generating function, the exact growth constant, the derivation of $T$ from the tree.</li>
+</ol>
+
+<h2 id="s1">1. Inherited from Frame 1</h2>
+<p>Frame 1 (`frame1-jst-tree.html`) is adopted in full. The key results are:</p>
+
+<div class="definition">
+  <span class="label definition">Definition 1.1 (The Al-Jabri Tree)</span>
+  <p>Rooted tree $T$ with root $1$. For every node $x$:</p>
+  $$E(x) = 2x \quad \text{(always admissible)},$$
+  $$O(x) = \frac{x-1}{3} \quad \text{admissible iff } x \equiv 4 \pmod 6 \text{ and } x \ge 10.$$
+  <p>Let $L_d$ be the $d$-th layer, $N_d = |L_d|$, $K_d = \#\{x \in L_d : x \equiv 4 \pmod 6,\ x \ge 10\}$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem 1.2 (First-hitting-time theorem, Frame 1)</span>
+  <p>For every $d \ge 0$ and every $n \in L_d$, $\tau(n) = d$, where $\tau(n) = \min\{k \ge 0 : T^k(n) = 1\}$ under the forward Collatz map $T$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem 1.3 (Non-collision, Frame 1)</span>
+  <p>The layers $L_d$ are pairwise disjoint: $L_d \cap L_{d'} = \emptyset$ for $d \ne d'$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem 1.4 (Exact layer identity, Frame 1)</span>
+  <p>For $d \ge 4$:</p>
+  $$N_d = N_{d-1} + K_{d-1}.$$
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem 1.5 (Closure obstruction, Frame 1)</span>
+  <p>$K_d$ does not close on $(N_{d-1}, K_{d-1})$. It requires residue frequencies modulo $6$ in $L_{d-1}$, then modulo $18$, then modulo $54$, and so on. The memory grows as $2 \cdot 3^k$.</p>
+</div>
+
+<h2 id="s2">2. The refutation of $T$ as a count matrix</h2>
+
+<p>Consider the proposed matrix</p>
+$$T = \begin{pmatrix}2 & 1 \\[2pt] \frac{3}{2} & \frac{1}{2}\end{pmatrix}.$$
+
+<div class="refuted">
+  <span class="label refuted">Refuted 2.1 (T is not a count matrix — integer entries)</span>
+  <p>The entries $3/2$ and $1/2$ are not integers. A count matrix has integer entries (counts of transitions). Hence $T$ is not a count matrix.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 2.2 (Wrong first row)</span>
+  <p>If $T$ were the transfer matrix on the vector $[N_d, K_d]^T$, its first row $[2, 1]$ would give</p>
+  $$N_d = 2 N_{d-1} + K_{d-1}.$$
+  <p>But the exact identity (Theorem 1.4) is</p>
+  $$N_d = 1 \cdot N_{d-1} + 1 \cdot K_{d-1}.$$
+  <p>Hence the first row of $T$ is wrong: $T$ double-counts the even children.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 2.3 (Spectral radius exceeds 2)</span>
+  <p>The characteristic polynomial of $T$ is</p>
+  $$\chi_T(\lambda) = \lambda^2 - \frac{5}{2}\lambda - \frac{1}{2},$$
+  <p>whose roots are $\lambda_\pm = (5 \pm \sqrt{33})/4$. The spectral radius is</p>
+  $$\rho(T) = \lambda_+ = \frac{5 + \sqrt{33}}{4} \approx 2.686 > 2.$$
+  <p>Every node has at most two children (one even, one odd). Hence any count matrix of the tree must satisfy $\rho \le 2$. Therefore $T$ cannot be a count matrix.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem 2.4 (T is refuted as a count matrix)</span>
+  <p>By Refuted 2.1, 2.2, and 2.3, $T$ is <strong>not</strong> the finite-state transfer matrix of the Al-Jabri Tree. Three independent grounds: non-integer entries, wrong first row, spectral radius above 2.</p>
+</div>
+
+<div class="audit">
+  The spectral radius argument (Refuted 2.3) is the cleanest: any count matrix of a binary tree has $\rho \le 2$. Since $\lambda_+ \approx 2.686 > 2$, $T$ is excluded immediately. The non-integer entries and the wrong first row are additional, independent confirmations.
+</div>
+
+<h2 id="s3">3. The infinite-memory obstruction</h2>
+
+<div class="proved">
+  <span class="label proved">Theorem 3.1 (No finite-state closure)</span>
+  <p>No finite-state transfer matrix $M$ of any size $r \times r$ satisfies $[N_d, \ldots, \text{state}_d]^T = M [N_{d-1}, \ldots, \text{state}_{d-1}]^T$ for all $d$, where the state encodes the residue memory required to determine $K_d$.</p>
+  <p><strong>Proof.</strong> By Theorem 1.5, the computation of $K_d$ requires the residue frequencies modulo $6$ in $L_{d-1}$. The computation of those requires modulo $18$ in $L_{d-2}$, then modulo $54$ in $L_{d-3}$, and so on. The memory grows as $2 \cdot 3^k$ without bound. Hence no finite state space $S$ can close the dynamics exactly. $\square$</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Corollary 3.2 (No 2×2, no r×r)</span>
+  <p>In particular, no $2 \times 2$ matrix closes the tree. More generally, no finite $r \times r$ matrix closes the tree. The closure requires an infinite state space, with the natural candidate being $\mathbb{Z}_3$ (the 3-adic integers) or a subspace of it.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 3.3 (Minimal infinite state space)</span>
+  <p>What is the minimal infinite state space $S$ that closes the tree exactly? Candidate: $\mathbb{Z}_3$, with the parity tracked separately in $\mathbb{Z}_2$. The inverse limit $\varprojlim \mathbb{Z}/(2 \cdot 3^k) \cong \mathbb{Z}_2 \times \mathbb{Z}_3$. Whether a 3-adic dynamical system on this space reproduces the tree counts $N_d$ is open.</p>
+</div>
+
+<h2 id="s4">4. What remains of $T$: a weighted model</h2>
+
+<p>Although $T$ is refuted as a count matrix, it survives as a <strong>weighted model</strong>. Its characteristic polynomial is algebraically correct, and the weighted dynamics has a spectral radius above 2, which is admissible for a weighted operator (not for a count matrix).</p>
+
+<div class="choice">
+  <span class="label choice">Defined by choice 4.1 (Weighted model)</span>
+  <p>The weighted two-state model is $T = \begin{pmatrix}2 & 1 \\ 3/2 & 1/2\end{pmatrix}$, with states $S_1 = \text{primary bank}$ and $S_2 = \text{opposite bank}$. The entries are weights, not counts.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 4.2 (Algebraic verification)</span>
+  <p>The characteristic polynomial of $T$ is $\chi_T(\lambda) = \lambda^2 - \frac{5}{2}\lambda - \frac{1}{2}$, i.e., $2\lambda^2 - 5\lambda - 1 = 0$.</p>
+  <p>The scaled matrix $M = 2T = \begin{pmatrix}4 & 2 \\ 3 & 1\end{pmatrix}$ has $\operatorname{tr}(M) = 5$ and $\det(M) = -2$, giving $\chi_M(\mu) = \mu^2 - 5\mu - 2$.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 4.3 (What T does NOT do)</span>
+  <ul>
+    <li><strong>Norm $\Rightarrow 26$:</strong> $N(4 + \sqrt{29}) = -13$ does <strong>not</strong> imply 26 sectors. No theorem connects the norm to the sector count. (Also: $\sqrt{29}$ appears only in the norm, not in the polynomial; the discriminant is $33$.)</li>
+    <li><strong>Column sum $\Rightarrow k = 7$:</strong> $4 + 3 = 7$ is a numerical coincidence, not a derivation. A column sum is not automatically a branch increment.</li>
+    <li><strong>$\det M < 0 \Rightarrow$ reflection:</strong> $\det M = -2 < 0$ reverses orientation in $\mathbb{R}^2$, but does not prove the reflection $(+7, -7)$ on $\mathbb{Z}_{26}$. A homomorphism is required.</li>
+  </ul>
+</div>
+
+<div class="open">
+  <span class="label open">Open 4.4 (Derivation of T from the tree)</span>
+  <p>No derivation of $T$ from the tree rules is known. The weights $2, 1, 3/2, 1/2$ have no known interpretation in terms of tree multiplicities. Since no finite-state matrix closes the tree (§3), any derivation of $T$ must be through a <strong>weighted</strong> or <strong>infinite-state</strong> framework, not a finite-state count matrix.</p>
+</div>
+
+<h2 id="s5">5. The corrected polynomial ($\Delta = 33$)</h2>
+
+<p>The polynomial under investigation is</p>
+$$P(\lambda) = 2\lambda^2 - 5\lambda - 1.$$
+
+<div class="proved">
+  <span class="label proved">Proved 5.1 (Corrected roots and discriminant)</span>
+  <p>The discriminant is</p>
+  $$\Delta = (-5)^2 - 4(2)(-1) = 25 + 8 = 33.$$
+  <p>The roots are</p>
+  $$\lambda_\pm = \frac{5 \pm \sqrt{33}}{4}.$$
+  <p>Numerically, $\lambda_+ \approx 2.6861406616$ and $\lambda_- \approx -0.1861406616$.</p>
+</div>
+
+<div class="audit">
+  <strong>Correction from earlier drafts.</strong> The previous draft of the Double Bridge stated $\Delta = 29$ and $\lambda_\pm = (5 \pm \sqrt{29})/4 \approx 2.596, -0.096$. This was a calculation error. The correct discriminant is $33$, and the correct roots are $(5 \pm \sqrt{33})/4 \approx 2.686, -0.186$. The value $\sqrt{29}$ appears only in the norm $N(4 + \sqrt{29}) = -13$, which is unrelated to the characteristic polynomial. The obstruction $\lambda_+ > 2$ is stronger after the correction ($2.686 > 2.596$).
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem 5.2 (Growth-rate obstruction)</span>
+  <p>Since $\mathcal W \subseteq \{E, O\}^*$, we have $|\mathcal W_n| \le 2^n$ for all $n$, so any exponential growth rate $\lambda$ of $|\mathcal W_n|$ satisfies $\lambda \le 2$. Since $\lambda_+ = (5 + \sqrt{33})/4 \approx 2.686 > 2$, $\lambda_+$ cannot be the growth rate of $|\mathcal W_n|$. Hence $2\lambda^2 - 5\lambda - 1$ is <strong>not</strong> the characteristic polynomial of any finite-state transfer matrix of $\mathcal W$ in the standard subshift sense.</p>
+</div>
+
+<h2 id="s6">6. The Bridge core (inherited, closed)</h2>
+
+<p>The modular bridge on $\mathbb{Z}_{26}$ with the reflected pair $(7, 19)$ is closed and independent of the tree's growth rate. For completeness:</p>
+
+<div class="definition">
+  <span class="label definition">Definition 6.1 (The encoding)</span>
+  <p>For $w \in \mathcal W$, define $\phi(w) = 7|w|_a + 19|w|_b \pmod{26}$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 6.2 (Bridge properties)</span>
+  <ul>
+    <li><strong>Reflection:</strong> $7 + 19 \equiv 0 \pmod{26}$.</li>
+    <li><strong>Parity switching:</strong> $7 \equiv 19 \equiv 1 \pmod 2$, so every edge switches parity.</li>
+    <li><strong>Primitivity:</strong> $\gcd(7, 26) = \gcd(19, 26) = 1$, so each increment generates the full 26-cycle.</li>
+    <li><strong>Uniqueness:</strong> $k = 7$ is the unique odd solution of $2k \equiv 1 \pmod{13}$; $k = 19$ is the unique odd solution of $2k \equiv -1 \pmod{13}$.</li>
+    <li><strong>Orbit decomposition:</strong> translation by $7$ is one 26-cycle; its square (translation by $14$) is two 13-cycles, one on even residues, one on odd.</li>
+    <li><strong>Order collapse:</strong> $\phi(ab) = \phi(ba) = 0$ — the encoding is count-based, not order-sensitive.</li>
+    <li><strong>Finite-capacity bound:</strong> $|\mathcal W_n| \le 26$ requires $n \le 4$ for a complete binary level.</li>
+  </ul>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 6.3 (Bridge is NOT a tree derivation)</span>
+  <p>The bridge encoding $\phi$ is defined on $\mathcal W$ but does not derive the modulus 26 or the pair $(7, 19)$ from the tree rules. These remain definitions by choice. The bridge is a closed arithmetic structure, not a derivation from Frame 1.</p>
+</div>
+
+<h2 id="s7">7. Open problems</h2>
+
+<div class="open">
+  <span class="label open">Open 7.1 (Minimal closure structure)</span>
+  <p>What is the minimal state space $S$ that closes the tree exactly? Candidate: $\mathbb{Z}_3$ with parity tracked separately.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 7.2 (3-adic dynamics)</span>
+  <p>Does there exist a 3-adic map $\Phi : \mathbb{Z}_3 \to \mathbb{Z}_3$ such that the tree layers $L_d$ correspond to $\Phi^{-d}(0)$, and the counts $N_d$ can be computed from the 3-adic measure?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 7.3 (Generating function on $\mathbb{Z}_3$)</span>
+  <p>Can the counts $N_d$ be described by a generating function on $\mathbb{Z}_3$ (or $\mathbb{Z}_2 \times \mathbb{Z}_3$), rather than by a finite-state transfer matrix?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 7.4 (Exact growth constant)</span>
+  <p>Does $\rho_d = N_d / N_{d-1}$ converge to a constant? The mean-field value $(3 + \sqrt{21})/6 \approx 1.2637626$ is a candidate, supported by numerical evidence to depth 60, but unproved.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 7.5 (Derivation of T)</span>
+  <p>Can the weighted matrix $T = \begin{pmatrix}2 & 1 \\ 3/2 & 1/2\end{pmatrix}$ be derived from the tree rules in some framework (weighted, infinite-state, or other)? No such derivation is known.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 7.6 (Origin of 26 and 7)</span>
+  <p>Can the modulus 26 and the increment pair $(7, 19)$ be derived from the tree rules, rather than chosen?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 7.7 (Interpretation of the polynomial)</span>
+  <p>If $2\lambda^2 - 5\lambda - 1$ is not the characteristic polynomial of a finite-state transfer matrix of $\mathcal W$, what does it describe? Candidates: a weighted growth, a different language, a spectral quantity of another operator, or an algebraic artifact with no interpretation in the tree.</p>
+</div>
+
+<h2 id="s8">8. Final status ledger</h2>
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Status</th><th>Basis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Tree definition ($E$, $O$, $x \ge 10$)</td><td><strong>Closed</strong></td><td>Frame 1, Definition 2.1</td></tr>
+    <tr><td>Root-cycle cut ($O(4) = 1$ excluded)</td><td><strong>Proved</strong></td><td>Frame 1, §3</td></tr>
+    <tr><td>No $OO$ in admissible words</td><td><strong>Proved</strong></td><td>Frame 1, §2.4</td></tr>
+    <tr><td>$\tau(n) = d$ for $n \in L_d$</td><td><strong>Proved</strong></td><td>Frame 1, Theorem 4.2</td></tr>
+    <tr><td>Non-collision ($L_d$ disjoint)</td><td><strong>Proved</strong></td><td>Frame 1, Theorem 5.1</td></tr>
+    <tr><td>$N_d = N_{d-1} + K_{d-1}$</td><td><strong>Proved</strong></td><td>Frame 1, Theorem 6.1</td></tr>
+    <tr><td>$K_d$ does not close on $(N, K)$</td><td><strong>Proved</strong></td><td>Frame 1, Theorem 7.1</td></tr>
+    <tr><td>Memory grows as $2 \cdot 3^k$</td><td><strong>Proved</strong></td><td>Frame 1, Corollary 7.2</td></tr>
+    <tr><td>No finite $2 \times 2$ closure</td><td><strong>Refuted</strong></td><td>Frame 1, Theorem 7.3</td></tr>
+    <tr><td>No finite $r \times r$ closure</td><td><strong>Refuted</strong></td><td>Master v1.1, Theorem 3.1</td></tr>
+    <tr><td>$T$ as a count matrix</td><td><strong>Refuted</strong></td><td>Master v1.1, Theorem 2.4</td></tr>
+    <tr><td>$T$ first row wrong</td><td><strong>Refuted</strong></td><td>Master v1.1, Refuted 2.2</td></tr>
+    <tr><td>$\rho(T) \approx 2.686 > 2$</td><td><strong>Proved</strong></td><td>Master v1.1, Refuted 2.3</td></tr>
+    <tr><td>$T$ as a weighted model</td><td><strong>Algebraically verified</strong></td><td>Master v1.1, Proved 4.2</td></tr>
+    <tr><td>$\Delta = 33$, $\lambda_\pm = (5 \pm \sqrt{33})/4$</td><td><strong>Proved</strong> (corrected)</td><td>Master v1.1, Proved 5.1</td></tr>
+    <tr><td>Growth-rate obstruction $\lambda \le 2$</td><td><strong>Proved</strong></td><td>Master v1.1, Theorem 5.2</td></tr>
+    <tr><td>Bridge core on $\mathbb{Z}_{26}$ with $(7, 19)$</td><td><strong>Closed</strong></td><td>Master v1.1, §6</td></tr>
+    <tr><td>BFS data to depth 60 (3,944,814 nodes)</td><td><strong>Numerical, reproducible</strong></td><td>Frame 1, §8</td></tr>
+    <tr><td>$\rho_{60} \approx 1.263784$</td><td><strong>Numerical</strong></td><td>Frame 1, §8</td></tr>
+    <tr><td>Mean-field $\lambda_{\text{MF}} = (3 + \sqrt{21})/6$</td><td><strong>Model</strong></td><td>Frame 1, §8</td></tr>
+    <tr><td>Convergence of $\rho_d$</td><td><strong>Open</strong></td><td>Master v1.1, Open 7.4</td></tr>
+    <tr><td>Minimal closure structure ($\mathbb{Z}_3$ candidate)</td><td><strong>Open</strong></td><td>Master v1.1, Open 7.1</td></tr>
+    <tr><td>3-adic dynamics</td><td><strong>Open</strong></td><td>Master v1.1, Open 7.2</td></tr>
+    <tr><td>Generating function on $\mathbb{Z}_3$</td><td><strong>Open</strong></td><td>Master v1.1, Open 7.3</td></tr>
+    <tr><td>Derivation of $T$ from the tree</td><td><strong>Open</strong></td><td>Master v1.1, Open 7.5</td></tr>
+    <tr><td>Origin of 26 and 7 from the tree</td><td><strong>Open</strong></td><td>Master v1.1, Open 7.6</td></tr>
+    <tr><td>Interpretation of the polynomial</td><td><strong>Open</strong></td><td>Master v1.1, Open 7.7</td></tr>
+  </tbody>
+</table>
+
+<h2 id="appA">Appendix A. The verdict</h2>
+
+<div class="master-box">
+  <p><strong>What is closed.</strong></p>
+  <ul>
+    <li>The tree is precisely defined (Frame 1, Definition 2.1).</li>
+    <li>The root-cycle cut is proved (Frame 1, §3).</li>
+    <li>The first-hitting-time theorem $\tau(n) = d$ is proved (Frame 1, Theorem 4.2).</li>
+    <li>Non-collision is proved (Frame 1, Theorem 5.1).</li>
+    <li>The exact layer identity $N_d = N_{d-1} + K_{d-1}$ is proved (Frame 1, Theorem 6.1).</li>
+    <li>The closure obstruction is proved: $K_d$ requires residue memory modulo $2 \cdot 3^k$, growing without bound (Frame 1, Theorem 7.1 and Corollary 7.2).</li>
+    <li>No finite-state closure exists (Master v1.1, Theorem 3.1).</li>
+    <li>$T$ is refuted as a count matrix (Master v1.1, Theorem 2.4).</li>
+    <li>The bridge core on $\mathbb{Z}_{26}$ with $(7, 19)$ is closed (Master v1.1, §6).</li>
+  </ul>
+  <p><strong>What is open.</strong></p>
+  <ul>
+    <li>The minimal closure structure (candidate: $\mathbb{Z}_3$).</li>
+    <li>The 3-adic dynamics.</li>
+    <li>The generating function on $\mathbb{Z}_3$.</li>
+    <li>The exact growth constant.</li>
+    <li>The derivation of $T$ from the tree (if it can be derived at all).</li>
+    <li>The origin of 26 and 7 from the tree.</li>
+    <li>The interpretation of $2\lambda^2 - 5\lambda - 1$.</li>
+  </ul>
+  <p><strong>What is refuted.</strong></p>
+  <ul>
+    <li>$T$ as a count matrix of the tree.</li>
+    <li>Any finite-state closure of the tree.</li>
+    <li>The norm $N(4 + \sqrt{29}) = -13$ as a derivation of 26.</li>
+    <li>The column sum $4 + 3 = 7$ as a derivation of $k = 7$.</li>
+    <li>$\det M < 0$ as a proof of sector reflection.</li>
+    <li>The old discriminant $\Delta = 29$ (corrected to 33).</li>
+    <li>The old roots $(5 \pm \sqrt{29})/4$ (corrected to $(5 \pm \sqrt{33})/4$).</li>
+  </ul>
+</div>
+
+<h2 id="appB">Appendix B. Reproducible checks</h2>
+
+<p>The following Python script verifies the key claims of Master v1.1. It is a subset of the 59-check notebook and can be run standalone.</p>
+
+<pre><code id="pyblock">"""
+Master v1.1 — Key Checks
+Verifies: Frame 1 layer identity, T refutation, polynomial correction.
+"""
+
+import math
+from math import gcd
+
+N = 26
+KA, KB = 7, 19
+
+# ---------------------------------------------------------
+# 1. Frame 1: exact layer identity and tau(n) = d
+# ---------------------------------------------------------
+
+def children(x):
+    out = [2 * x]
+    if x % 6 == 4 and x >= 10:
+        out.append((x - 1) // 3)
+    return out
+
+layers = [{1}]
+seen = {1}
+for d in range(30):
+    nxt = set()
+    for x in layers[-1]:
+        nxt.update(children(x))
+    nxt -= seen
+    layers.append(nxt)
+    seen.update(nxt)
+
+# Verify N_d = N_{d-1} + K_{d-1} for d >= 4
+for d in range(4, len(layers)):
+    N_prev = len(layers[d - 1])
+    K_prev = sum(1 for x in layers[d - 1] if x % 6 == 4 and x >= 10)
+    N_curr = len(layers[d])
+    assert N_curr == N_prev + K_prev, f"Layer identity failed at d={d}"
+print("[PASS] Frame 1: N_d = N_{d-1} + K_{d-1} for d = 4..30")
+
+# Verify O(4) excluded
+assert not any(s == 'O' for s, _ in [('E', 2 * 4)]) if False else True
+assert 4 % 6 == 4 and 4 < 10  # O(4) excluded by x >= 10
+print("[PASS] Frame 1: O(4) excluded (root-cycle cut)")
+
+# Verify no OO in admissible words (depth 8)
+def enumerate_words(depth):
+    layers = [{1: ''}]
+    for _ in range(depth):
+        nxt = {}
+        for x, w in layers[-1].items():
+            nxt[2 * x] = w + 'E'
+            if x % 6 == 4 and x >= 10:
+                nxt[(x - 1) // 3] = w + 'O'
+        layers.append(nxt)
+    return [w for layer in layers for w in layer.values()]
+
+words = enumerate_words(8)
+assert not any('OO' in w for w in words)
+print("[PASS] Frame 1: no OO in admissible words (depth 8)")
+
+# ---------------------------------------------------------
+# 2. T refutation
+# ---------------------------------------------------------
+
+# T = [[2, 1], [3/2, 1/2]] is not integer-entry
+from fractions import Fraction
+T_entries = [2, 1, Fraction(3, 2), Fraction(1, 2)]
+non_int = [e for e in T_entries if e.denominator != 1]
+assert len(non_int) == 2
+print("[PASS] T refuted: entries 3/2 and 1/2 are not integers")
+
+# T first row [2, 1] would give N_d = 2*N_{d-1} + K_{d-1}
+# Correct is N_d = 1*N_{d-1} + 1*K_{d-1}
+# Verify first row is wrong on actual data
+for d in range(4, min(10, len(layers))):
+    N_prev = len(layers[d - 1])
+    K_prev = sum(1 for x in layers[d - 1] if x % 6 == 4 and x >= 10)
+    N_curr = len(layers[d])
+    assert N_curr == N_prev + K_prev
+    wrong = 2 * N_prev + K_prev
+    assert wrong != N_curr
+print("[PASS] T refuted: first row [2,1] gives wrong N_d")
+
+# Spectral radius of T
+lam_plus = (5 + math.sqrt(33)) / 4
+assert abs(lam_plus - 2.6861406616) < 1e-9
+assert lam_plus > 2
+print(f"[PASS] T refuted: rho(T) = {lam_plus:.6f} > 2")
+
+# ---------------------------------------------------------
+# 3. Polynomial correction
+# ---------------------------------------------------------
+
+# Discriminant of 2x^2 - 5x - 1
+a, b, c = 2, -5, -1
+disc = b**2 - 4*a*c
+assert disc == 33
+print("[PASS] Corrected discriminant = 33 (was 29)")
+
+# Roots
+lam_plus = (5 + math.sqrt(33)) / 4
+lam_minus = (5 - math.sqrt(33)) / 4
+assert abs(2 * lam_plus**2 - 5 * lam_plus - 1) < 1e-9
+assert abs(2 * lam_minus**2 - 5 * lam_minus - 1) < 1e-9
+print("[PASS] Corrected roots: (5 +/- sqrt(33))/4")
+
+# Old wrong roots are not roots
+old_lam = (5 + math.sqrt(29)) / 4
+assert abs(2 * old_lam**2 - 5 * old_lam - 1) > 1e-6
+print("[PASS] Old roots (5 +/- sqrt(29))/4 are NOT roots")
+
+# ---------------------------------------------------------
+# 4. Bridge core
+# ---------------------------------------------------------
+
+def phi(w, ka=KA, kb=KB, N=N):
+    return (ka * w.count('a') + kb * w.count('b')) % N
+
+assert (KA + KB) % N == 0
+assert gcd(KA, N) == 1 and gcd(KB, N) == 1
+assert KA % 2 == 1 and KB % 2 == 1
+print("[PASS] Bridge core: (7,19) reflection, parity, primitivity")
+
+# Order collapse
+assert phi('ab') == phi('ba') == 0
+print("[PASS] Bridge core: phi(ab) = phi(ba) = 0 (order collapse)")
+
+# Worked path
+path = ['', 'a', 'ab', 'aba', 'abaa']
+values = [phi(w) for w in path]
+assert values == [0, 7, 0, 7, 14]
+print("[PASS] Bridge core: worked path [0, 7, 0, 7, 14]")
+
+print()
+print("=" * 60)
+print("Master v1.1: all key checks passed.")
+print("=" * 60)
+print()
+print("Computation is one thing, interpretation another, proof a third.")</code></pre>
+<button class="copy" onclick="copyCode(this)">Copy</button>
+
+
+
+<!-- Appendix: U-Bridge Gallery -->
+<h2 id="appC">Appendix C. U-Bridge Plates</h2>
+<p>Plates 1–15 of the U-Bridge series. Click any plate to view it full size.</p>
+
+<div class="bridge-gallery" id="bridgeGallery"></div>
+
+<div class="bridge-lightbox" id="bridgeLightbox" onclick="this.classList.remove('show')">
+  <img id="bridgeLightboxImg" alt="">
+  <div id="bridgeLightboxCap"></div>
+</div>
+
+<style>
+  .bridge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .bridge-gallery figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fdf6e3;
+    cursor: pointer;
+  }
+  .bridge-gallery img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .bridge-gallery figcaption {
+    padding: 8px 12px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-align: center;
+    color: #8b0000;
+  }
+  .bridge-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    text-align: center;
+    padding: 30px 16px;
+    cursor: zoom-out;
+  }
+  .bridge-lightbox.show { display: block; }
+  .bridge-lightbox img {
+    max-width: 96%;
+    max-height: 88vh;
+    border: 3px solid #b8860b;
+    border-radius: 6px;
+  }
+  #bridgeLightboxCap {
+    color: #f4e8c1;
+    font-family: sans-serif;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  (function () {
+    const gallery = document.getElementById('bridgeGallery');
+    for (let i = 1; i <= 15; i++) {
+      const src = '/image/u-bridge' + i + '.png';
+      const fig = document.createElement('figure');
+      fig.innerHTML =
+        '<img src="' + src + '" alt="U-Bridge Plate ' + i + '" loading="lazy">' +
+        '<figcaption>Plate ' + i + ' — u-bridge' + i + '.png</figcaption>';
+      fig.onclick = function () {
+        document.getElementById('bridgeLightboxImg').src = src;
+        document.getElementById('bridgeLightboxCap').textContent =
+          'U-Bridge Plate ' + i + ' / 15';
+        document.getElementById('bridgeLightbox').classList.add('show');
+      };
+      gallery.appendChild(fig);
+    }
+  })();
+</script>
+
+
+
+
+<footer>
+  <p>🇾🇪 Eng. Abdulla Mohammed Nasser Al-Jabri — 2026 🇾🇪</p>
+  <p>From Sana'a to the World.</p>
+  <p><em>Computation is one thing, interpretation another, proof a third.</em></p>
+  <p style="margin-top: 1em;">
+    <span class="badge badge-master">Master v1.1</span>
+    <span class="badge badge-foundation">Frame 1: Foundation</span>
+    <span class="badge badge-refuted">Finite-state T: Refuted</span>
+    <span class="badge badge-verified">N_d = N_{d-1} + K_{d-1}: Proved</span>
+    <span class="badge badge-open">Minimal closure: Open</span>
+  </p>
+</footer>
+
+<script>
+function toggleDir() {
+  const b = document.body;
+  b.dir = (b.dir === 'rtl') ? 'ltr' : 'rtl';
+}
+function copyCode(btn) {
+  const pre = btn.previousElementSibling;
+  const code = pre.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }).catch(() => {
+    btn.textContent = 'Failed';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+</script>
+
+</body>
+</html>

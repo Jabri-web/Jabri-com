@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frame 1 — The Al-Jabri Tree: Precise Definition, Root-Cycle Cut, and First-Hitting-Time Theorem</title>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<style>
+  :root {
+    --gold: #b8860b;
+    --red: #8b0000;
+    --blue: #2471a3;
+    --bg: #fdf6e3;
+    --bg-refuted: #fdecea;
+    --bg-open: #eaf2f8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --border: #ccc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    line-height: 1.75;
+    color: var(--fg);
+    background: #fff;
+  }
+  header.cover {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 30px;
+  }
+  header.cover h1 { font-size: 1.9em; margin-bottom: 0.2em; }
+  header.cover .subtitle { font-size: 1.1em; color: var(--muted); margin-top: 0; }
+  header.cover .meta { font-size: 0.95em; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-family: sans-serif;
+    margin: 2px;
+  }
+  .badge-closed { background: #d4edda; color: #155724; }
+  .badge-open { background: #fff3cd; color: #856404; }
+  .badge-refuted { background: #f8d7da; color: #721c24; }
+  .badge-verified { background: #d1ecf1; color: #0c5460; }
+  .badge-foundation { background: #e2d9f3; color: #3d2a6b; }
+
+  h1, h2, h3 { font-family: Georgia, serif; }
+  h2 {
+    font-size: 1.4em;
+    color: var(--red);
+    margin-top: 2.2em;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+  }
+  h3 { font-size: 1.15em; color: #333; margin-top: 1.6em; }
+
+  .theorem, .proved, .refuted, .open, .conditional, .choice, .definition {
+    padding: 14px 20px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .proved, .theorem {
+    background: var(--bg);
+    border-left: 4px solid var(--gold);
+  }
+  .refuted {
+    background: var(--bg-refuted);
+    border-left: 4px solid var(--red);
+  }
+  .open {
+    background: var(--bg-open);
+    border-left: 4px solid var(--blue);
+  }
+  .conditional {
+    background: #fff8e1;
+    border-left: 4px solid #d4a017;
+  }
+  .choice, .definition {
+    background: #f0f0f0;
+    border-left: 4px solid #666;
+  }
+  .label {
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+  }
+  .label.proved { color: var(--gold); }
+  .label.refuted { color: var(--red); }
+  .label.open { color: var(--blue); }
+  .label.conditional { color: #d4a017; }
+  .label.choice { color: #666; }
+  .label.definition { color: #444; }
+
+  .audit {
+    background: #fffbe6;
+    border: 1px dashed #d4a017;
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .audit::before {
+    content: "AUDIT NOTE";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #d4a017;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+  .foundation-box {
+    background: #f3eefc;
+    border: 2px solid #3d2a6b;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+  }
+  .foundation-box::before {
+    content: "FRAME 1 — FOUNDATION";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #3d2a6b;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 18px 0;
+    width: 100%;
+    font-size: 0.95em;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4e8c1; }
+  td.center { text-align: center; }
+
+  code, pre {
+    font-family: 'Courier New', monospace;
+    background: #f5f5f5;
+    border-radius: 3px;
+  }
+  code { padding: 1px 5px; font-size: 0.92em; }
+  pre {
+    padding: 14px 18px;
+    overflow-x: auto;
+    border-left: 3px solid var(--gold);
+    font-size: 0.88em;
+    line-height: 1.5;
+    position: relative;
+  }
+  pre button.copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    padding: 3px 10px;
+    border: 1px solid #999;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  pre button.copy:hover { background: #f4e8c1; }
+
+  nav.toc {
+    background: #f9f9f9;
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    margin: 24px 0;
+    border-radius: 4px;
+  }
+  nav.toc h2 { border: none; margin-top: 0; font-size: 1.1em; color: #333; }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc a { color: var(--red); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .rtl-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #fff;
+    border: 1px solid #999;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    cursor: pointer;
+    z-index: 100;
+  }
+  body[dir="rtl"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body[dir="rtl"] .label { font-family: 'Segoe UI', sans-serif; }
+
+  footer {
+    margin-top: 4em;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9em;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    body { padding: 0 12px 60px; }
+    pre { font-size: 0.8em; }
+    table { font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<button class="rtl-toggle" onclick="toggleDir()">RTL / LTR</button>
+
+<header class="cover">
+  <h1>Frame 1 — The Al-Jabri Tree</h1>
+  <p class="subtitle">Precise Definition, Root-Cycle Cut, and First-Hitting-Time Theorem</p>
+  <p class="meta">
+    <strong>Project:</strong> Al-Jabri Tree (JST)<br>
+    <strong>Version:</strong> v1.0 — Foundation<br>
+    <strong>Author:</strong> Eng. Abdulla Mohammed Nasser Al-Jabri<br>
+    <strong>Affiliation:</strong> Independent Researcher, Sana'a, Republic of Yemen<br>
+    <strong>Date:</strong> 31 December 2026
+  </p>
+  <p>
+    <span class="badge badge-foundation">Foundation: Frame 1</span>
+    <span class="badge badge-closed">Definitions: Closed</span>
+    <span class="badge badge-verified">τ(n) = d: Proved</span>
+    <span class="badge badge-verified">N_d = N_{d-1} + K_{d-1}: Proved</span>
+    <span class="badge badge-open">Minimal closure structure: Open</span>
+  </p>
+</header>
+
+<a href="adic-analysis.html">📜adic-analysis</a>
+<a href="approx-method.html.html">📜 approx-method</a>
+<a href="arch-component.html">📜 arch-component</a>
+<a href="frame1-jst.html">📜 frame1-jst</a>
+<a href="generating-function.html">📜 generating-function</a>
+<a href="growth-constant.html">📜growth-constant</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="master-v1.1.html">📜 master-v1.1</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="min-closure-proof.html">📜 min-closure-proof</a>
+<a href="minimal-closure.html">📜 minimal-closure</a>
+<a href="osc-analysis.html">📜 osc-analysis</a>
+<a href="u-bridge-ar.html">📜 u-bridge-ar</a>
+<a href="u-bridge-en.html">📜 u-bridge-en</a>
+<a href="u-bridge-final-en.html.html">📜 u-bridge-final-en</a>
+<a href="u-bridge-proof.html">📜 u-bridge-proof</a>
+<a href="u-bridge-proof2.html">📜 u-bridge-proof2</a>
+
+
+
+<div class="foundation-box">
+  <strong>Purpose of this document.</strong> This is the foundational frame of the Al-Jabri Tree program. It fixes the tree definition precisely, cuts the root cycle, proves the first-hitting-time theorem $\tau(n) = d$, and establishes the exact layer identity $N_d = N_{d-1} + K_{d-1}$. It also records the open question: what is the minimal structure that closes the tree? All later frames (residue memory, growth, bridge, physics) build on this foundation.
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s0">Abstract</a></li>
+    <li><a href="#s1">The Collatz map and the tree</a></li>
+    <li><a href="#s2">Precise definition of the tree</a></li>
+    <li><a href="#s3">The root-cycle cut</a></li>
+    <li><a href="#s4">First-hitting-time theorem τ(n) = d</a></li>
+    <li><a href="#s5">Non-collision theorem</a></li>
+    <li><a href="#s6">Exact layer identity N_d = N_{d-1} + K_{d-1}</a></li>
+    <li><a href="#s7">The K_d closure obstruction</a></li>
+    <li><a href="#s8">Numerical data: BFS to depth 60</a></li>
+    <li><a href="#s9">The open question: minimal closure structure</a></li>
+    <li><a href="#s10">Status ledger</a></li>
+    <li><a href="#appA">Appendix A: The tree in 3-adic coordinates</a></li>
+    <li><a href="#appB">Appendix B: Reproducible BFS code</a></li>
+  </ol>
+</nav>
+
+<h2 id="s0">0. Abstract</h2>
+<p>The Al-Jabri Tree is the rooted tree $T$ generated from root $1$ by two operators: the doubling map $E(x) = 2x$ (always admissible) and the inverse Collatz map $O(x) = (x-1)/3$ (admissible only when $x \equiv 4 \pmod 6$ and $x \ge 10$). The condition $x \ge 10$ cuts the root cycle $O(4) = 1$ and excludes the degenerate orbit $1 \to 4 \to 1$.</p>
+<p>We prove:</p>
+<ol>
+  <li><strong>First-hitting-time theorem:</strong> every node $n \in L_d$ (the $d$-th layer) satisfies $\tau(n) = d$, where $\tau(n)$ is the first time the forward Collatz map reaches $1$.</li>
+  <li><strong>Non-collision theorem:</strong> the layers $L_d$ are pairwise disjoint, because $\tau$ is single-valued.</li>
+  <li><strong>Exact layer identity:</strong> $N_d = N_{d-1} + K_{d-1}$ for $d \ge 4$, where $N_d = |L_d|$ and $K_d = \#\{x \in L_d : x \equiv 4 \pmod 6,\ x \ge 10\}$.</li>
+  <li><strong>Closure obstruction:</strong> $K_d$ does not close on $(N_{d-1}, K_{d-1})$ alone; it requires residue frequencies modulo $6$, then modulo $18$, then modulo $54$, and so on. The minimal closure structure is <strong>not</strong> a finite $2 \times 2$ matrix.</li>
+</ol>
+<p>Numerical BFS data to depth 60 are recorded (reproducible). The open question is: what is the minimal structure that closes the tree? A candidate is a 3-adic dynamical system.</p>
+
+<h2 id="s1">1. The Collatz map and the tree</h2>
+<p>The forward Collatz map is</p>
+$$T(n) = \begin{cases} n/2 & \text{if } n \text{ even}, \\ 3n+1 & \text{if } n \text{ odd}. \end{cases}$$
+<p>The Al-Jabri Tree is the <strong>inverse</strong> tree of $T$ rooted at $1$: every node $x$ has children $y$ satisfying $T(y) = x$.</p>
+<p>The inverse branches are:</p>
+<ul>
+  <li><strong>Even branch (doubling):</strong> $y = 2x$, always admissible.</li>
+  <li><strong>Odd branch (inverse Collatz):</strong> $y = (x-1)/3$, admissible iff $y$ is an odd positive integer, i.e., iff $x \equiv 4 \pmod 6$.</li>
+</ul>
+
+<h2 id="s2">2. Precise definition of the tree</h2>
+
+<div class="definition">
+  <span class="label definition">Definition 2.1 (The Al-Jabri Tree)</span>
+  <p>Let $T$ be the rooted tree with root $1$. For every node $x \in T$, its children are:</p>
+  $$E(x) = 2x \quad \text{(always admissible)},$$
+  $$O(x) = \frac{x-1}{3} \quad \text{admissible iff } x \equiv 4 \pmod 6 \text{ and } x \ge 10.$$
+  <p>The condition $x \ge 10$ is the <strong>root-cycle cut</strong> (see §3).</p>
+</div>
+
+<div class="definition">
+  <span class="label definition">Definition 2.2 (Layers)</span>
+  <p>The $d$-th layer $L_d$ is the set of nodes at depth $d$ from the root:</p>
+  $$L_0 = \{1\}, \qquad L_d = \{E(x) : x \in L_{d-1}\} \cup \{O(x) : x \in L_{d-1},\ x \equiv 4 \pmod 6,\ x \ge 10\}.$$
+  <p>Let $N_d = |L_d|$ and $K_d = \#\{x \in L_d : x \equiv 4 \pmod 6,\ x \ge 10\}$.</p>
+</div>
+
+<div class="definition">
+  <span class="label definition">Definition 2.3 (Admissible words)</span>
+  <p>Let $\Sigma = \{E, O\}$. A word $w \in \Sigma^*$ is <strong>admissible</strong> iff every prefix applied to $1$ yields a positive integer and every $O$-step satisfies the condition $x \equiv 4 \pmod 6$ and $x \ge 10$. Let $\mathcal W$ be the set of admissible words. The map $w \mapsto w(1)$ is a bijection between $\mathcal W$ and the nodes of $T$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 2.4 (No OO)</span>
+  <p>No admissible word contains $OO$.</p>
+  <p><strong>Proof.</strong> If $x \equiv 4 \pmod 6$, write $x = 6k + 4$; then $O(x) = (6k+3)/3 = 2k+1$, which is odd. An odd number is $\not\equiv 4 \pmod 6$. Hence $O(x)$ never satisfies the admissibility condition for a second $O$-step. $\square$</p>
+</div>
+
+<h2 id="s3">3. The root-cycle cut</h2>
+
+<div class="proved">
+  <span class="label proved">Proved 3.1 (The root cycle)</span>
+  <p>Without the condition $x \ge 10$, the tree contains the 2-cycle $1 \to 4 \to 1$:</p>
+  $$E(1) = 2, \quad E(2) = 4, \quad O(4) = 1.$$
+  <p>This cycle makes the tree non-well-founded: the root $1$ would be its own descendant at depth $3$, and $\tau(1)$ would be ambiguous.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 3.2 (The cut)</span>
+  <p>The condition $x \ge 10$ excludes $O(4) = 1$, cutting the 2-cycle. After the cut, the tree is well-founded: no node is its own descendant.</p>
+</div>
+
+<div class="audit">
+  The cut $x \ge 10$ is equivalent to excluding $x = 4$ (the only $x \equiv 4 \pmod 6$ with $x < 10$ is $x = 4$). This is the minimal cut: $x = 10$ is the smallest value where $O(x) = 3$ is not the root.
+</div>
+
+<h2 id="s4">4. First-hitting-time theorem $\tau(n) = d$</h2>
+
+<div class="definition">
+  <span class="label definition">Definition 4.1 (First hitting time)</span>
+  <p>For $n \in \mathbb{Z}_{>0}$, define the <strong>first hitting time</strong> of $1$ under the forward Collatz map:</p>
+  $$\tau(n) = \min\{k \ge 0 : T^k(n) = 1\},$$
+  <p>with $\tau(1) = 0$. If the forward orbit never reaches $1$, $\tau(n) = \infty$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem 4.2 (First-hitting-time theorem)</span>
+  <p>For every $d \ge 0$ and every $n \in L_d$, $\tau(n) = d$.</p>
+  <p><strong>Proof.</strong> Induct on $d$.</p>
+  <p><em>Base case ($d = 0$).</em> $L_0 = \{1\}$, and $\tau(1) = 0$. ✓</p>
+  <p><em>Inductive step.</em> Suppose $\tau(x) = d-1$ for every $x \in L_{d-1}$. Let $n \in L_d$. Then $n$ is a child of some $x \in L_{d-1}$, i.e., either $n = E(x) = 2x$ or $n = O(x) = (x-1)/3$ with $x \equiv 4 \pmod 6$, $x \ge 10$.</p>
+  <p>In both cases, $T(n) = x$ (since $T(2x) = x$ and $T((x-1)/3) = 3(x-1)/3 + 1 = x$). By induction, $\tau(x) = d-1$. Hence $\tau(n) = 1 + \tau(x) = d$. ✓</p>
+  <p>The condition $x \ge 10$ ensures that $n = O(x)$ is not the root $1$ (which has $\tau(1) = 0$, not $d$), so the induction is well-founded. $\square$</p>
+</div>
+
+<div class="audit">
+  Without the cut $x \ge 10$, the induction fails at $x = 4$: $O(4) = 1$ would be a child of $4$ at depth $3$, but $\tau(1) = 0$, not $3$. The cut is essential for the theorem.
+</div>
+
+<h2 id="s5">5. Non-collision theorem</h2>
+
+<div class="proved">
+  <span class="label proved">Theorem 5.1 (Non-collision)</span>
+  <p>The layers $L_d$ are pairwise disjoint: $L_d \cap L_{d'} = \emptyset$ for $d \ne d'$.</p>
+  <p><strong>Proof.</strong> Suppose $n \in L_d \cap L_{d'}$ with $d < d'$. By Theorem 4.2, $\tau(n) = d$ and $\tau(n) = d'$, contradicting $\tau$ being single-valued. Hence $L_d \cap L_{d'} = \emptyset$. $\square$</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Corollary 5.2 (Exact layer count)</span>
+  <p>The number of nodes at depth $d$ is exactly $N_d = |L_d|$, with no duplicates. The BFS enumeration is exact.</p>
+</div>
+
+<h2 id="s6">6. Exact layer identity $N_d = N_{d-1} + K_{d-1}$</h2>
+
+<div class="proved">
+  <span class="label proved">Theorem 6.1 (Exact layer identity)</span>
+  <p>For $d \ge 4$:</p>
+  $$N_d = N_{d-1} + K_{d-1},$$
+  <p>where $K_{d-1} = \#\{x \in L_{d-1} : x \equiv 4 \pmod 6,\ x \ge 10\}$.</p>
+  <p><strong>Proof.</strong> Each node $x \in L_{d-1}$ produces one even child $E(x) = 2x$ (always admissible). Additionally, each node $x \in L_{d-1}$ with $x \equiv 4 \pmod 6$ and $x \ge 10$ produces one odd child $O(x) = (x-1)/3$. By Theorem 5.1 (non-collision), no child appears in two different layers, and no two distinct parents produce the same child (since $T$ is a function: if $T(y) = T(z) = x$ with $y \ne z$, then $y$ and $z$ are both children of $x$, but $E(x) = 2x$ and $O(x) = (x-1)/3$ are distinct since $2x \ne (x-1)/3$ for $x \ge 1$). Hence</p>
+  $$N_d = \#\{E(x) : x \in L_{d-1}\} + \#\{O(x) : x \in L_{d-1},\ x \equiv 4,\ x \ge 10\} = N_{d-1} + K_{d-1}. \quad \square$$
+</div>
+
+<div class="proved">
+  <span class="label proved">Corollary 6.2 (Growth identity)</span>
+  <p>Define $p_{d-1} = K_{d-1}/N_{d-1}$ and $\rho_d = N_d / N_{d-1}$. Then</p>
+  $$\rho_d = 1 + p_{d-1}.$$
+  <p>This is an exact identity.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Corollary 6.3 (Two-step identity)</span>
+  <p>Define $\alpha_d = (N_d - N_{d-1}) / N_{d-2}$. Then</p>
+  $$\alpha_d = p_{d-1} \rho_{d-1}.$$
+  <p>This is an exact identity. Its convergence to a constant is unproved (see §9).</p>
+</div>
+
+<h2 id="s7">7. The $K_d$ closure obstruction</h2>
+
+<div class="proved">
+  <span class="label proved">Theorem 7.1 ($K_d$ does not close on $(N, K)$)</span>
+  <p>The quantity $K_d$ is not determined by $(N_{d-1}, K_{d-1})$ alone. It requires residue frequencies modulo $6$ in $L_{d-1}$.</p>
+  <p><strong>Proof.</strong> A node $x \in L_d$ satisfies $x \equiv 4 \pmod 6$ iff $x$ is an even child $E(y) = 2y$ of some $y \in L_{d-1}$ with $2y \equiv 4 \pmod 6$, i.e., $y \equiv 2$ or $5 \pmod 6$. (The odd children $O(y)$ are always odd, so $\not\equiv 4 \pmod 6$.) Hence</p>
+  $$K_d = \#\{y \in L_{d-1} : y \equiv 2 \text{ or } 5 \pmod 6\}.$$
+  <p>This depends on the frequencies of residues $2$ and $5$ modulo $6$ in $L_{d-1}$, not on $N_{d-1}$ and $K_{d-1}$ alone. $\square$</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Corollary 7.2 (Memory growth)</span>
+  <p>To compute $K_d$, we need residue frequencies modulo $6$ in $L_{d-1}$. To compute those, we need residue frequencies modulo $18$ in $L_{d-2}$ (since the $O$-step depends on $x \bmod 18$). Then modulo $54$, then modulo $162$, and so on. The memory required grows as $2 \cdot 3^k$.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 7.3 (No finite 2×2 closure)</span>
+  <p>No $2 \times 2$ matrix $M$ satisfies $[N_d, K_d]^T = M [N_{d-1}, K_{d-1}]^T$ for all $d$.</p>
+  <p><strong>Proof.</strong> By Theorem 7.1, $K_d$ depends on residue frequencies modulo $6$ in $L_{d-1}$, which are not encoded in $(N_{d-1}, K_{d-1})$. Hence no $2 \times 2$ matrix on $(N, K)$ can reproduce the evolution. $\square$</p>
+</div>
+
+<div class="audit">
+  This obstruction is the foundation of the negative closure in the Double Bridge documents. The weighted matrix $T = \begin{pmatrix}2 & 1 \\ 3/2 & 1/2\end{pmatrix}$ has $\rho(T) = (5 + \sqrt{33})/4 \approx 2.686 > 2$, which already contradicts the binary tree bound. The obstruction here is deeper: no finite-state matrix of any size can close the tree, because the residue memory grows indefinitely.
+</div>
+
+<h2 id="s8">8. Numerical data: BFS to depth 60</h2>
+
+<div class="conditional">
+  <span class="label conditional">Numerical</span>
+  <p>The following BFS data are exact (reproducible by Appendix B). They are not an asymptotic theorem.</p>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Depth</th><th>$N_d$</th><th>Depth</th><th>$N_d$</th><th>Depth</th><th>$N_d$</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0</td><td>1</td><td>21</td><td>91</td><td>42</td><td>12,190</td></tr>
+    <tr><td>1</td><td>1</td><td>22</td><td>113</td><td>43</td><td>15,409</td></tr>
+    <tr><td>2</td><td>1</td><td>23</td><td>143</td><td>44</td><td>19,452</td></tr>
+    <tr><td>3</td><td>1</td><td>24</td><td>179</td><td>45</td><td>24,561</td></tr>
+    <tr><td>4</td><td>1</td><td>25</td><td>227</td><td>46</td><td>31,025</td></tr>
+    <tr><td>5</td><td>2</td><td>26</td><td>287</td><td>47</td><td>39,229</td></tr>
+    <tr><td>6</td><td>2</td><td>27</td><td>366</td><td>48</td><td>49,580</td></tr>
+    <tr><td>7</td><td>4</td><td>28</td><td>460</td><td>49</td><td>62,680</td></tr>
+    <tr><td>8</td><td>4</td><td>29</td><td>578</td><td>50</td><td>79,255</td></tr>
+    <tr><td>9</td><td>6</td><td>30</td><td>732</td><td>51</td><td>100,144</td></tr>
+    <tr><td>10</td><td>6</td><td>31</td><td>926</td><td>52</td><td>126,542</td></tr>
+    <tr><td>11</td><td>8</td><td>32</td><td>1,174</td><td>53</td><td>159,930</td></tr>
+    <tr><td>12</td><td>10</td><td>33</td><td>1,489</td><td>54</td><td>202,085</td></tr>
+    <tr><td>13</td><td>14</td><td>34</td><td>1,879</td><td>55</td><td>255,455</td></tr>
+    <tr><td>14</td><td>18</td><td>35</td><td>2,365</td><td>56</td><td>322,869</td></tr>
+    <tr><td>15</td><td>24</td><td>36</td><td>2,988</td><td>57</td><td>408,002</td></tr>
+    <tr><td>16</td><td>29</td><td>37</td><td>3,780</td><td>58</td><td>515,542</td></tr>
+    <tr><td>17</td><td>36</td><td>38</td><td>4,788</td><td>59</td><td>651,407</td></tr>
+    <tr><td>18</td><td>44</td><td>39</td><td>6,049</td><td>60</td><td>823,238</td></tr>
+    <tr><td>19</td><td>58</td><td>40</td><td>7,628</td><td></td><td></td></tr>
+    <tr><td>20</td><td>72</td><td>41</td><td>9,635</td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+<p>Total distinct nodes, depths 0–60: <strong>3,944,814</strong>.</p>
+
+<h3>8.1 Local growth ratios and root averages</h3>
+<table>
+  <thead>
+    <tr><th>Depth</th><th>$\rho_d = N_d / N_{d-1}$</th><th>$G_d = N_d^{1/d}$</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>20</td><td>1.241379</td><td>1.238416</td></tr>
+    <tr><td>30</td><td>1.266436</td><td>1.245901</td></tr>
+    <tr><td>40</td><td>1.261035</td><td>1.250433</td></tr>
+    <tr><td>50</td><td>1.264438</td><td>1.253085</td></tr>
+    <tr><td>60</td><td>1.263784</td><td>1.254851</td></tr>
+  </tbody>
+</table>
+
+<div class="conditional">
+  <span class="label conditional">Numerical, conditional</span>
+  <p>The local ratios $\rho_d$ settle near $1.264$. A mean-field model predicts $\lambda_{\text{MF}} = (3 + \sqrt{21})/6 \approx 1.2637626$, with a gap of $\approx 2.1 \times 10^{-5}$ at depth 60. This is <strong>numerical evidence, not a proof</strong>. The convergence of $\rho_d$ to a constant is open.</p>
+</div>
+
+<h2 id="s9">9. The open question: minimal closure structure</h2>
+
+<div class="open">
+  <span class="label open">Open 9.1 (Minimal closure)</span>
+  <p>What is the minimal mathematical structure that closes the tree $T$ exactly? That is, what is the minimal state space $S$ such that there exists a transition map $\delta : S \times \{E, O\} \to S$ and an initial state $s_0 \in S$ with the property that $w \in \mathcal W$ iff $\delta(s_0, w)$ is defined, and such that the counts $N_d$ can be computed from the dynamics on $S$?</p>
+  <p><strong>What is refuted:</strong> $S$ finite (by Theorem 7.1 and Corollary 7.2, since the memory grows as $2 \cdot 3^k$).</p>
+  <p><strong>What is a candidate:</strong> $S = \mathbb{Z}_3$ (the 3-adic integers), or a subspace of it. The residue memory modulo $2 \cdot 3^k$ for all $k$ is the inverse limit $\varprojlim \mathbb{Z}/(2 \cdot 3^k) \cong \mathbb{Z}_2 \times \mathbb{Z}_3$. The $\mathbb{Z}_2$ part is finite (parity), and the $\mathbb{Z}_3$ part is the 3-adic integer. So a candidate state space is $\mathbb{Z}_3$ (with parity tracked separately).</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.2 (3-adic dynamics)</span>
+  <p>Can the tree be described as a 3-adic dynamical system? Specifically, does there exist a 3-adic map $\Phi : \mathbb{Z}_3 \to \mathbb{Z}_3$ such that the tree layers $L_d$ correspond to $\Phi^{-d}(0)$, and the counts $N_d$ can be computed from the 3-adic measure?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.3 (Generating function)</span>
+  <p>Can the counts $N_d$ be described by a generating function on $\mathbb{Z}_3$ (or on $\mathbb{Z}_2 \times \mathbb{Z}_3$), rather than by a finite-state transfer matrix? If so, what is the growth constant?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.4 (Growth constant)</span>
+  <p>Does $\rho_d = N_d / N_{d-1}$ converge to a constant? If so, what is its exact value? The mean-field value $(3 + \sqrt{21})/6 \approx 1.2637626$ is a candidate, supported by numerical evidence to depth 60, but unproved.</p>
+</div>
+
+<h2 id="s10">10. Status ledger</h2>
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Status</th><th>Basis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Definition of $E(x) = 2x$</td><td><strong>Closed</strong></td><td>Definition</td></tr>
+    <tr><td>Definition of $O(x) = (x-1)/3$ with $x \equiv 4 \pmod 6$, $x \ge 10$</td><td><strong>Closed</strong></td><td>Definition</td></tr>
+    <tr><td>Root-cycle cut ($O(4) = 1$ excluded)</td><td><strong>Proved</strong></td><td>§3</td></tr>
+    <tr><td>No $OO$ in admissible words</td><td><strong>Proved</strong></td><td>§2.4</td></tr>
+    <tr><td>$\tau(n) = d$ for $n \in L_d$</td><td><strong>Proved</strong></td><td>§4, Theorem 4.2</td></tr>
+    <tr><td>Non-collision ($L_d \cap L_{d'} = \emptyset$)</td><td><strong>Proved</strong></td><td>§5, Theorem 5.1</td></tr>
+    <tr><td>$N_d = N_{d-1} + K_{d-1}$ for $d \ge 4$</td><td><strong>Proved</strong></td><td>§6, Theorem 6.1</td></tr>
+    <tr><td>$\rho_d = 1 + p_{d-1}$</td><td><strong>Proved</strong></td><td>§6, Corollary 6.2</td></tr>
+    <tr><td>$\alpha_d = p_{d-1} \rho_{d-1}$</td><td><strong>Proved</strong></td><td>§6, Corollary 6.3</td></tr>
+    <tr><td>$K_d$ does not close on $(N, K)$</td><td><strong>Proved</strong></td><td>§7, Theorem 7.1</td></tr>
+    <tr><td>Memory grows as $2 \cdot 3^k$</td><td><strong>Proved</strong></td><td>§7, Corollary 7.2</td></tr>
+    <tr><td>No finite $2 \times 2$ closure</td><td><strong>Refuted</strong></td><td>§7, Theorem 7.3</td></tr>
+    <tr><td>BFS data to depth 60 (3,944,814 nodes)</td><td><strong>Numerical, reproducible</strong></td><td>§8, Appendix B</td></tr>
+    <tr><td>$\rho_{60} \approx 1.263784$</td><td><strong>Numerical</strong></td><td>§8</td></tr>
+    <tr><td>Mean-field model $\lambda_{\text{MF}} = (3 + \sqrt{21})/6$</td><td><strong>Model</strong></td><td>§8</td></tr>
+    <tr><td>Convergence of $\rho_d$</td><td><strong>Open</strong></td><td>§9.4</td></tr>
+    <tr><td>Minimal closure structure</td><td><strong>Open</strong></td><td>§9.1</td></tr>
+    <tr><td>3-adic dynamical description</td><td><strong>Open</strong></td><td>§9.2</td></tr>
+    <tr><td>Generating function on $\mathbb{Z}_3$</td><td><strong>Open</strong></td><td>§9.3</td></tr>
+  </tbody>
+</table>
+
+<h2 id="appA">Appendix A. The tree in 3-adic coordinates</h2>
+
+<div class="open">
+  <span class="label open">Open A.1</span>
+  <p>The following is a candidate sketch, not a proof. It records the 3-adic intuition behind §9.</p>
+</div>
+
+<p>The residue memory required to close the tree is modulo $2 \cdot 3^k$ for all $k$. The inverse limit is</p>
+$$\varprojlim_k \mathbb{Z}/(2 \cdot 3^k) \cong \mathbb{Z}_2 \times \mathbb{Z}_3.$$
+<p>Since the parity (mod 2) is tracked separately and is finite, the infinite part is $\mathbb{Z}_3$. A candidate state space for the tree is $\mathbb{Z}_3$.</p>
+<p>The operators act on $\mathbb{Z}_3$ as follows:</p>
+<ul>
+  <li>$E(x) = 2x$: multiplication by 2, which is a unit in $\mathbb{Z}_3$ (since $\gcd(2, 3) = 1$).</li>
+  <li>$O(x) = (x-1)/3$: division by 3, which is not a unit in $\mathbb{Z}_3$ — this is where the 3-adic valuation enters.</li>
+</ul>
+<p>The admissibility condition $x \equiv 4 \pmod 6$ is equivalent to $x \equiv 1 \pmod 3$ and $x$ even. In 3-adic terms, $x \in 1 + 3\mathbb{Z}_3$ (the residue class $1$ modulo $3$) and $x \in 2\mathbb{Z}_2$ (even). The condition $x \ge 10$ is not a 3-adic condition; it is an archimedean condition that cuts the root cycle.</p>
+
+<div class="open">
+  <span class="label open">Open A.2</span>
+  <p>Whether the tree can be described as $\Phi^{-d}(0)$ for some 3-adic map $\Phi : \mathbb{Z}_3 \to \mathbb{Z}_3$, and whether the counts $N_d$ can be computed from the 3-adic measure, is open.</p>
+</div>
+
+<h2 id="appB">Appendix B. Reproducible BFS code</h2>
+
+<p>The following Python code reproduces the BFS data of §8. It is the exact enumeration of the tree to depth 60.</p>
+
+<pre><code id="pyblock">"""
+Frame 1 — Al-Jabri Tree BFS to depth 60
+Reproducible enumeration of N_d = |L_d|.
+"""
+
+def children(x):
+    out = [2 * x]  # E(x) = 2x, always admissible
+    if x % 6 == 4 and x >= 10:  # O(x) = (x-1)/3, admissible
+        out.append((x - 1) // 3)
+    return out
+
+layers = [{1}]
+seen = {1}
+
+for d in range(60):
+    nxt = set()
+    for x in layers[-1]:
+        nxt.update(children(x))
+    nxt -= seen  # non-collision guaranteed by tau(n) = d
+    layers.append(nxt)
+    seen.update(nxt)
+
+# Print N_d for d = 0..60
+for d, layer in enumerate(layers):
+    print(f"d={d:2d}  N_d={len(layer):7d}")
+
+print()
+print("Total distinct nodes, depths 0-60:", len(seen))
+
+# Verify the exact layer identity N_d = N_{d-1} + K_{d-1}
+print()
+print("Verifying N_d = N_{d-1} + K_{d-1} for d >= 4:")
+for d in range(4, len(layers)):
+    N_prev = len(layers[d - 1])
+    K_prev = sum(1 for x in layers[d - 1] if x % 6 == 4 and x >= 10)
+    N_curr = len(layers[d])
+    assert N_curr == N_prev + K_prev, f"Failed at d={d}"
+print("All layer identities verified for d = 4..60.")
+</code></pre>
+<button class="copy" onclick="copyCode(this)">Copy</button>
+
+<div class="audit">
+  The BFS code is exact. The `nxt -= seen` line removes any node already seen at a previous depth. By Theorem 5.1 (non-collision), this set subtraction is never necessary for valid nodes, but it is a safety measure. The verification loop confirms $N_d = N_{d-1} + K_{d-1}$ for every $d \ge 4$.
+</div>
+
+
+<!-- Appendix: U-Bridge Gallery -->
+<h2 id="appC">Appendix C. U-Bridge Plates</h2>
+<p>Plates 1–15 of the U-Bridge series. Click any plate to view it full size.</p>
+
+<div class="bridge-gallery" id="bridgeGallery"></div>
+
+<div class="bridge-lightbox" id="bridgeLightbox" onclick="this.classList.remove('show')">
+  <img id="bridgeLightboxImg" alt="">
+  <div id="bridgeLightboxCap"></div>
+</div>
+
+<style>
+  .bridge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .bridge-gallery figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fdf6e3;
+    cursor: pointer;
+  }
+  .bridge-gallery img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .bridge-gallery figcaption {
+    padding: 8px 12px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-align: center;
+    color: #8b0000;
+  }
+  .bridge-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    text-align: center;
+    padding: 30px 16px;
+    cursor: zoom-out;
+  }
+  .bridge-lightbox.show { display: block; }
+  .bridge-lightbox img {
+    max-width: 96%;
+    max-height: 88vh;
+    border: 3px solid #b8860b;
+    border-radius: 6px;
+  }
+  #bridgeLightboxCap {
+    color: #f4e8c1;
+    font-family: sans-serif;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  (function () {
+    const gallery = document.getElementById('bridgeGallery');
+    for (let i = 1; i <= 15; i++) {
+      const src = '/image/u-bridge' + i + '.png';
+      const fig = document.createElement('figure');
+      fig.innerHTML =
+        '<img src="' + src + '" alt="U-Bridge Plate ' + i + '" loading="lazy">' +
+        '<figcaption>Plate ' + i + ' — u-bridge' + i + '.png</figcaption>';
+      fig.onclick = function () {
+        document.getElementById('bridgeLightboxImg').src = src;
+        document.getElementById('bridgeLightboxCap').textContent =
+          'U-Bridge Plate ' + i + ' / 15';
+        document.getElementById('bridgeLightbox').classList.add('show');
+      };
+      gallery.appendChild(fig);
+    }
+  })();
+</script>
+
+
+<footer>
+  <p>🇾🇪 Eng. Abdulla Mohammed Nasser Al-Jabri — 2026 🇾🇪</p>
+  <p>From Sana'a to the World.</p>
+  <p><em>Computation is one thing, interpretation another, proof a third.</em></p>
+  <p style="margin-top: 1em;">
+    <span class="badge badge-foundation">Frame 1: Foundation</span>
+    <span class="badge badge-closed">Definitions: Closed</span>
+    <span class="badge badge-verified">τ(n) = d: Proved</span>
+    <span class="badge badge-verified">N_d = N_{d-1} + K_{d-1}: Proved</span>
+    <span class="badge badge-refuted">Finite closure: Refuted</span>
+    <span class="badge badge-open">Minimal closure: Open</span>
+  </p>
+</footer>
+
+<script>
+function toggleDir() {
+  const b = document.body;
+  b.dir = (b.dir === 'rtl') ? 'ltr' : 'rtl';
+}
+function copyCode(btn) {
+  const pre = btn.previousElementSibling;
+  const code = pre.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }).catch(() => {
+    btn.textContent = 'Failed';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+</script>
+
+</body>
+</html>

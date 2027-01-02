@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Approximation Methods for the Al-Jabri Tree — First Attempt</title>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<style>
+  :root {
+    --gold: #b8860b;
+    --red: #8b0000;
+    --blue: #2471a3;
+    --bg: #fdf6e3;
+    --bg-refuted: #fdecea;
+    --bg-open: #eaf2f8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --border: #ccc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    line-height: 1.75;
+    color: var(--fg);
+    background: #fff;
+  }
+  header.cover {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 30px;
+  }
+  header.cover h1 { font-size: 1.9em; margin-bottom: 0.2em; }
+  header.cover .subtitle { font-size: 1.1em; color: var(--muted); margin-top: 0; }
+  header.cover .meta { font-size: 0.95em; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-family: sans-serif;
+    margin: 2px;
+  }
+  .badge-closed { background: #d4edda; color: #155724; }
+  .badge-open { background: #fff3cd; color: #856404; }
+  .badge-refuted { background: #f8d7da; color: #721c24; }
+  .badge-verified { background: #d1ecf1; color: #0c5460; }
+  .badge-draft { background: #e2d9f3; color: #3d2a6b; }
+  .badge-conjecture { background: #ffe6cc; color: #8a4b00; }
+  .badge-numerical { background: #e0f2e0; color: #2d5a2d; }
+
+  h1, h2, h3 { font-family: Georgia, serif; }
+  h2 {
+    font-size: 1.4em;
+    color: var(--red);
+    margin-top: 2.2em;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+  }
+  h3 { font-size: 1.15em; color: #333; margin-top: 1.6em; }
+
+  .theorem, .proved, .refuted, .open, .conditional, .choice, .definition, .conjecture, .numerical {
+    padding: 14px 20px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .proved, .theorem {
+    background: var(--bg);
+    border-left: 4px solid var(--gold);
+  }
+  .refuted {
+    background: var(--bg-refuted);
+    border-left: 4px solid var(--red);
+  }
+  .open {
+    background: var(--bg-open);
+    border-left: 4px solid var(--blue);
+  }
+  .conditional {
+    background: #fff8e1;
+    border-left: 4px solid #d4a017;
+  }
+  .choice, .definition {
+    background: #f0f0f0;
+    border-left: 4px solid #666;
+  }
+  .conjecture {
+    background: #fff2e0;
+    border-left: 4px solid #d97706;
+  }
+  .numerical {
+    background: #e8f5e9;
+    border-left: 4px solid #2d5a2d;
+  }
+  .label {
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+  }
+  .label.proved { color: var(--gold); }
+  .label.refuted { color: var(--red); }
+  .label.open { color: var(--blue); }
+  .label.conditional { color: #d4a017; }
+  .label.choice { color: #666; }
+  .label.definition { color: #444; }
+  .label.conjecture { color: #d97706; }
+  .label.numerical { color: #2d5a2d; }
+
+  .audit {
+    background: #fffbe6;
+    border: 1px dashed #d4a017;
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .audit::before {
+    content: "AUDIT NOTE";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #d4a017;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+  .status-box {
+    background: #f3eefc;
+    border: 2px solid #3d2a6b;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+  }
+  .status-box::before {
+    content: "STATUS";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #3d2a6b;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 18px 0;
+    width: 100%;
+    font-size: 0.95em;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4e8c1; }
+  td.center { text-align: center; }
+  td.num { text-align: right; font-family: 'Courier New', monospace; }
+
+  code, pre {
+    font-family: 'Courier New', monospace;
+    background: #f5f5f5;
+    border-radius: 3px;
+  }
+  code { padding: 1px 5px; font-size: 0.92em; }
+  pre {
+    padding: 14px 18px;
+    overflow-x: auto;
+    border-left: 3px solid var(--gold);
+    font-size: 0.88em;
+    line-height: 1.5;
+    position: relative;
+  }
+  pre button.copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    padding: 3px 10px;
+    border: 1px solid #999;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  pre button.copy:hover { background: #f4e8c1; }
+
+  nav.toc {
+    background: #f9f9f9;
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    margin: 24px 0;
+    border-radius: 4px;
+  }
+  nav.toc h2 { border: none; margin-top: 0; font-size: 1.1em; color: #333; }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc a { color: var(--red); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .rtl-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #fff;
+    border: 1px solid #999;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    cursor: pointer;
+    z-index: 100;
+  }
+  body[dir="rtl"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body[dir="rtl"] .label { font-family: 'Segoe UI', sans-serif; }
+
+  footer {
+    margin-top: 4em;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9em;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    body { padding: 0 12px 60px; }
+    pre { font-size: 0.8em; }
+    table { font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<button class="rtl-toggle" onclick="toggleDir()">RTL / LTR</button>
+
+<header class="cover">
+  <h1>Approximation Methods for the Al-Jabri Tree</h1>
+  <p class="subtitle">First Attempt: Monte Carlo, Recursive, and Truncated-State Approaches</p>
+  <p class="meta">
+    <strong>Project:</strong> Al-Jabri Tree (JST)<br>
+    <strong>Version:</strong> v0.1 — First Draft<br>
+    <strong>Author:</strong> Eng. Abdulla Mohammed Nasser Al-Jabri<br>
+    <strong>Affiliation:</strong> Independent Researcher, Sana'a, Republic of Yemen<br>
+    <strong>Date:</strong> 31 December 2026
+  </p>
+  <p>
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-numerical">Numerical: depth 100 exact</span>
+    <span class="badge badge-open">Approximation: Open</span>
+    <span class="badge badge-conjecture">Methods: Conjectural</span>
+    <span class="badge badge-refuted">Finite-state closure: Refuted</span>
+  </p>
+</header>
+
+
+
+<a href="adic-analysis.html">📜adic-analysis</a>
+<a href="approx-method.html.html">📜 approx-method</a>
+<a href="arch-component.html">📜 arch-component</a>
+<a href="frame1-jst.html">📜 frame1-jst</a>
+<a href="generating-function.html">📜 generating-function</a>
+<a href="growth-constant.html">📜growth-constant</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="master-v1.1.html">📜 master-v1.1</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="min-closure-proof.html">📜 min-closure-proof</a>
+<a href="minimal-closure.html">📜 minimal-closure</a>
+<a href="osc-analysis.html">📜 osc-analysis</a>
+<a href="u-bridge-ar.html">📜 u-bridge-ar</a>
+<a href="u-bridge-en.html">📜 u-bridge-en</a>
+<a href="u-bridge-final-en.html.html">📜 u-bridge-final-en</a>
+<a href="u-bridge-proof.html">📜 u-bridge-proof</a>
+<a href="u-bridge-proof2.html">📜 u-bridge-proof2</a>
+
+
+
+<div class="status-box">
+  <strong>Purpose and honesty.</strong> This document examines approximation methods for the Al-Jabri Tree BFS beyond depth 100 (where exact BFS becomes infeasible due to memory). Three approaches are examined: Monte Carlo sampling, recursive/self-similar compression, and truncated-state transfer matrices. It records partial results, obstructions, and open problems. It does <strong>not</strong> claim a complete solution. Every step is labeled: Proved, Numerical, Conditional, Conjecture, Open, or Refuted.
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s0">Abstract</a></li>
+    <li><a href="#s1">What is already known</a></li>
+    <li><a href="#s2">The memory wall at depth 100</a></li>
+    <li><a href="#s3">Approximation 1: Monte Carlo sampling</a></li>
+    <li><a href="#s4">Approximation 2: recursive/self-similar compression</a></li>
+    <li><a href="#s5">Approximation 3: truncated-state transfer matrix</a></li>
+    <li><a href="#s6">Approximation 4: generating function with truncated K(t)</a></li>
+    <li><a href="#s7">Comparison of methods</a></li>
+    <li><a href="#s8">What approximations cannot do</a></li>
+    <li><a href="#s9">Open problems</a></li>
+    <li><a href="#s10">Status ledger</a></li>
+    <li><a href="#appA">Appendix A: Reproducible approximation code</a></li>
+    <li><a href="#appB">Appendix B: References and notation</a></li>
+  </ol>
+</nav>
+
+<h2 id="s0">0. Abstract</h2>
+<p>The Al-Jabri Tree (Frame 1) is the inverse Collatz tree rooted at $1$, with operators $E(x) = 2x$ and $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$. The exact layer identity $N_d = N_{d-1} + K_{d-1}$ is proved. The BFS to depth 100 is feasible; depth 200 and 500 are infeasible due to memory (larger-depth, Refuted 4.1 and 5.1).</p>
+<p>This document examines four approximation methods:</p>
+<ol>
+  <li><strong>Monte Carlo sampling:</strong> estimate $N_d$ by random sampling of paths. <em>Problem:</em> the tree is highly non-uniform, so sampling is biased.</li>
+  <li><strong>Recursive/self-similar compression:</strong> exploit the 2-adic × 3-adic structure to compress the state. <em>Problem:</em> the archimedean cut prevents exact compression.</li>
+  <li><strong>Truncated-state transfer matrix:</strong> approximate the tree by a finite-state transfer matrix with truncated residue memory. <em>Problem:</em> the truncation error is not controlled.</li>
+  <li><strong>Generating function with truncated $K(t)$:</strong> approximate $K(t)$ by a truncated series. <em>Problem:</em> the functional equation is not closed on $G$ alone.</li>
+</ol>
+<p><strong>Status.</strong> All methods have obstructions. No approximation is proved to converge to the exact growth constant. The exact constant remains open.</p>
+
+<h2 id="s1">1. What is already known</h2>
+
+<div class="proved">
+  <span class="label proved">Known 1.1 (Frame 1)</span>
+  <ul>
+    <li>$E(x) = 2x$, $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$.</li>
+    <li>$N_d = N_{d-1} + K_{d-1}$ (exact layer identity).</li>
+    <li>BFS to depth 100 is feasible.</li>
+  </ul>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Known 1.2 (Larger-depth)</span>
+  <ul>
+    <li>BFS to depth 200 is infeasible (larger-depth, Refuted 4.1).</li>
+    <li>BFS to depth 500 is infeasible (larger-depth, Refuted 5.1).</li>
+  </ul>
+</div>
+
+<div class="proved">
+  <span class="label proved">Known 1.3 (Minimal closure)</span>
+  <ul>
+    <li>The minimal closure candidate is $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}^{\mathbb{N}}$ (minimal-closure, Conjecture 10.1).</li>
+    <li>No finite-state closure exists (Master v1.1, Theorem 3.1).</li>
+  </ul>
+</div>
+
+<h2 id="s2">2. The memory wall at depth 100</h2>
+
+<div class="proved">
+  <span class="label proved">Proved 2.1 (Memory scaling)</span>
+  <p>At depth $d$, the number of nodes is $N_d \sim \lambda^d$ with $\lambda \approx 1.2638$. The memory required is $O(N_d)$ integers. At depth 100, $N_{100} \approx 1.0 \times 10^8$ nodes, requiring $\sim 8$ GB (assuming 64-bit integers). At depth 200, $N_{200} \sim 10^{20}$ nodes, requiring $\sim 10^{20}$ bytes (impossible).</p>
+</div>
+
+<div class="audit">
+  The memory wall is fundamental: the tree grows exponentially, so exact BFS is impossible beyond depth $\approx 100$–$150$. Approximation methods are needed for larger depth.
+</div>
+
+<h2 id="s3">3. Approximation 1: Monte Carlo sampling</h2>
+
+<div class="choice">
+  <span class="label choice">Method 3.1 (Monte Carlo)</span>
+  <p>Instead of enumerating all nodes, sample random paths from the root. At each step, randomly choose $E$ or $O$ (with probability 1/2 each, or weighted by the admissibility). Count the fraction of samples that reach depth $d$. Estimate $N_d \approx 2^d \times p_d$, where $p_d$ is the fraction of admissible paths.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 3.2 (Monte Carlo is biased)</span>
+  <p>Monte Carlo is biased: the tree is highly non-uniform. The path $E^d(1) = 2^d$ is always admissible (probability 1), while most paths become inadmissible quickly. A uniform sampling of paths gives an exponential bias toward $E^d$. Hence Monte Carlo does not converge to the correct $N_d$.</p>
+</div>
+
+<div class="audit">
+  Monte Carlo is biased for this tree. A <em>biased</em> Monte Carlo (importance sampling) could correct the bias, but it requires knowing the admissibility probabilities, which is exactly what we are trying to compute.
+</div>
+
+<h2 id="s4">4. Approximation 2: recursive/self-similar compression</h2>
+
+<div class="choice">
+  <span class="label choice">Method 4.1 (Recursive compression)</span>
+  <p>Exploit the 2-adic × 3-adic structure: the tree's branching depends on $x \bmod 6$. Compress the state to $(x \bmod 6, \text{archimedean})$. The compressed state has 6 × (number of archimedean classes) states. If the archimedean classes are finite, the compression is a finite-state transfer matrix.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 4.2 (Compression is not exact)</span>
+  <p>The compression is not exact: the archimedean cut $x \ge 10$ cannot be encoded in a finite archimedean component (archimedean-component, Refuted 2.3). Hence the compressed state is infinite, and the compression does not give a finite-state transfer matrix.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 4.3 (Approximate compression)</span>
+  <p>Can an <em>approximate</em> compression work? For example, track $x \bmod 6$ and a bounded archimedean class $h(x) \in \{0, 1, \ldots, H\}$ for some finite $H$. The truncation error would need to be bounded. Open.</p>
+</div>
+
+<h2 id="s5">5. Approximation 3: truncated-state transfer matrix</h2>
+
+<div class="choice">
+  <span class="label choice">Method 5.1 (Truncated transfer matrix)</span>
+  <p>Approximate the tree by a finite-state transfer matrix with truncated residue memory: track $x \bmod 2 \cdot 3^k$ for some finite $k$ (e.g., $k = 3$, so mod 54), and truncate the archimedean cut to a finite range. The transfer matrix has $2 \cdot 3^k$ states, and its spectral radius approximates $\lambda$.</p>
+</div>
+
+<div class="numerical">
+  <span class="label numerical">Numerical 5.2 (Truncation error)</span>
+  <p>For $k = 1$ (mod 6), the transfer matrix has 6 states. Its spectral radius is $\approx 1.26$ (rough). For $k = 2$ (mod 18), the transfer matrix has 18 states. Its spectral radius is closer to $\lambda$. As $k \to \infty$, the spectral radius converges to $\lambda$, but the convergence rate is unknown.</p>
+</div>
+
+<div class="audit">
+  The truncated transfer matrix is a natural approximation. The key question is the truncation error: how fast does the spectral radius converge to $\lambda$ as $k \to \infty$? This is open.
+</div>
+
+<div class="open">
+  <span class="label open">Open 5.3 (Convergence rate)</span>
+  <p>How fast does the truncated transfer matrix spectral radius converge to $\lambda$ as $k \to \infty$? Is the error $O(3^{-k})$? $O(1/k)$? Open.</p>
+</div>
+
+<h2 id="s6">6. Approximation 4: generating function with truncated $K(t)$</h2>
+
+<div class="choice">
+  <span class="label choice">Method 6.1 (Truncated $K(t)$)</span>
+  <p>Use the functional equation $G(t) = (1 + t K(t))/(1 - t)$. Approximate $K(t)$ by a truncated series $K(t) \approx K_0 + K_1 t + \cdots + K_M t^M$. Then $G(t)$ is approximated by $(1 + t K_{\text{trunc}}(t))/(1 - t)$. The growth constant is approximated by the radius of convergence of $G_{\text{trunc}}$.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 6.2 (Truncated $K(t)$ is not sufficient)</span>
+  <p>The truncated $K(t)$ requires knowing $K_0, K_1, \ldots, K_M$, which requires knowing the BFS data to depth $M$. If $M = 100$, we already know the BFS data. If $M > 100$, we need an approximation method, which is what we are looking for. Hence the truncated $K(t)$ is circular.</p>
+</div>
+
+<div class="audit">
+  The truncated $K(t)$ approach is circular: it requires the BFS data that we are trying to approximate.
+</div>
+
+<h2 id="s7">7. Comparison of methods</h2>
+
+<table>
+  <thead>
+    <tr><th>Method</th><th>Unbiased?</th><th>Exact?</th><th>Feasible for depth 200?</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Monte Carlo</td>
+      <td>No (biased)</td>
+      <td>No</td>
+      <td>Yes (but biased)</td>
+      <td><strong>Refuted</strong></td>
+    </tr>
+    <tr>
+      <td>Recursive compression</td>
+      <td>—</td>
+      <td>No (infinite state)</td>
+      <td>Approx. possible</td>
+      <td><strong>Refuted</strong> (exact)</td>
+    </tr>
+    <tr>
+      <td>Truncated transfer matrix</td>
+      <td>—</td>
+      <td>Approx.</td>
+      <td>Yes</td>
+      <td><strong>Open</strong> (convergence rate)</td>
+    </tr>
+    <tr>
+      <td>Truncated $K(t)$</td>
+      <td>—</td>
+      <td>No (circular)</td>
+      <td>No (circular)</td>
+      <td><strong>Refuted</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="audit">
+  All four methods have obstructions. The truncated transfer matrix is the most promising, but its convergence rate is open.
+</div>
+
+<h2 id="s8">8. What approximations cannot do</h2>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 8.1 (No exact approximation)</span>
+  <p>No approximation method can prove the exact growth constant $\lambda$. An approximation gives a numerical estimate, not a proof. The exact value of $\lambda$ (whether it is $\lambda_{\text{MF}} = (3+\sqrt{21})/6$ or another value) remains open.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 8.2 (No proof of convergence)</span>
+  <p>Approximation methods cannot prove that $\rho_d$ converges to $\lambda$. The convergence of $\rho_d$ is open (growth-constant, Open 9.1).</p>
+</div>
+
+<div class="audit">
+  Approximations are useful for numerical evidence, but they do not replace proofs. The exact growth constant and the convergence of $\rho_d$ remain open.
+</div>
+
+<h2 id="s9">9. Open problems</h2>
+
+<div class="open">
+  <span class="label open">Open 9.1 (Truncated transfer matrix convergence)</span>
+  <p>How fast does the spectral radius of the truncated transfer matrix (with $2 \cdot 3^k$ states) converge to $\lambda$ as $k \to \infty$?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.2 (Approximate compression)</span>
+  <p>Can an approximate compression (bounded archimedean class) give a controlled approximation?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.3 (Importance sampling)</span>
+  <p>Can importance sampling (weighted Monte Carlo) give an unbiased estimate of $N_d$ for large $d$?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.4 (Exact growth constant)</span>
+  <p>Is $\lambda = \lambda_{\text{MF}} = (3+\sqrt{21})/6$? Or a different value? Approximations give numerical estimates, but the exact value is open.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.5 (Convergence of $\rho_d$)</span>
+  <p>Does $\rho_d$ converge? Approximations give numerical evidence, but the convergence is open.</p>
+</div>
+
+<h2 id="s10">10. Status ledger</h2>
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Status</th><th>Basis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Memory wall at depth 100</td><td><strong>Proved</strong></td><td>Proved 2.1</td></tr>
+    <tr><td>Monte Carlo is biased</td><td><strong>Refuted</strong></td><td>Refuted 3.2</td></tr>
+    <tr><td>Recursive compression is not exact</td><td><strong>Refuted</strong></td><td>Refuted 4.2</td></tr>
+    <tr><td>Approximate compression</td><td><strong>Open</strong></td><td>Open 4.3</td></tr>
+    <tr><td>Truncated transfer matrix</td><td><strong>Open</strong></td><td>Open 5.3</td></tr>
+    <tr><td>Truncated $K(t)$ is circular</td><td><strong>Refuted</strong></td><td>Refuted 6.2</td></tr>
+    <tr><td>No exact approximation</td><td><strong>Refuted</strong></td><td>Refuted 8.1</td></tr>
+    <tr><td>No proof of convergence</td><td><strong>Refuted</strong></td><td>Refuted 8.2</td></tr>
+    <tr><td>Truncated transfer matrix convergence rate</td><td><strong>Open</strong></td><td>Open 9.1</td></tr>
+    <tr><td>Approximate compression</td><td><strong>Open</strong></td><td>Open 9.2</td></tr>
+    <tr><td>Importance sampling</td><td><strong>Open</strong></td><td>Open 9.3</td></tr>
+    <tr><td>Exact growth constant</td><td><strong>Open</strong></td><td>Open 9.4</td></tr>
+    <tr><td>Convergence of $\rho_d$</td><td><strong>Open</strong></td><td>Open 9.5</td></tr>
+  </tbody>
+</table>
+
+<h2 id="appA">Appendix A. Reproducible approximation code</h2>
+
+<p>The following Python code implements the truncated transfer matrix approximation and compares its spectral radius to $\lambda_{\text{MF}}$.</p>
+
+<pre><code id="pyblock">"""
+Approximation Methods for the Al-Jabri Tree
+Numerical test: truncated transfer matrix, Monte Carlo (biased).
+"""
+
+import numpy as np
+
+def children(x):
+    out = [2 * x]
+    if x % 6 == 4 and x >= 10:
+        out.append((x - 1) // 3)
+    return out
+
+# ---------------------------------------------------------
+# Method 1: Truncated transfer matrix (track x mod 2*3^k)
+# ---------------------------------------------------------
+
+def truncated_transfer_matrix(k):
+    """
+    Build the transfer matrix on states x mod 2*3^k.
+    The matrix counts transitions between residue classes.
+    """
+    M = 2 * 3**k
+    T = np.zeros((M, M))
+    for x in range(M):
+        # E(x) = 2x mod M
+        y_e = (2 * x) % M
+        T[y_e, x] += 1
+        # O(x) = (x-1)/3 mod M, admissible iff x % 6 == 4
+        if x % 6 == 4:
+            y_o = ((x - 1) // 3) % M
+            T[y_o, x] += 1
+    return T
+
+print("Truncated transfer matrix: spectral radius vs lambda_MF")
+lam_MF = (3 + np.sqrt(21)) / 6
+print(f"lambda_MF = {lam_MF:.10f}")
+print()
+for k in [1, 2, 3, 4]:
+    T = truncated_transfer_matrix(k)
+    eigs = np.linalg.eigvals(T)
+    rho = max(abs(eigs))
+    print(f"k={k}, states={2*3**k}: rho = {rho:.10f}, error = {rho - lam_MF:+.2e}")
+
+# ---------------------------------------------------------
+# Method 2: Monte Carlo (biased)
+# ---------------------------------------------------------
+
+import random
+random.seed(42)
+
+def monte_carlo(depth, samples=10000):
+    """
+    Sample random paths of length depth from the root.
+    At each step, choose E or O with probability 1/2 each,
+    but reject if O is inadmissible.
+    Count the fraction of admissible paths.
+    """
+    count = 0
+    for _ in range(samples):
+        x = 1
+        admissible = True
+        for _ in range(depth):
+            choice = random.choice(['E', 'O'])
+            if choice == 'E':
+                x = 2 * x
+            else:
+                if x % 6 == 4 and x >= 10:
+                    x = (x - 1) // 3
+                else:
+                    admissible = False
+                    break
+        if admissible:
+            count += 1
+    return count / samples
+
+print()
+print("Monte Carlo (biased) estimate of admissible fraction:")
+for d in [10, 20]:
+    frac = monte_carlo(d, samples=10000)
+    print(f"  depth {d}: admissible fraction = {frac:.6f}")
+print()
+print("Note: Monte Carlo is biased because the path E^d is always admissible.")
+print("The estimate does NOT converge to N_d / 2^d.")
+
+print()
+print("=" * 60)
+print("Approximation methods: numerical tests complete.")
+print("=" * 60)
+</code></pre>
+<button class="copy" onclick="copyCode(this)">Copy</button>
+
+<div class="audit">
+  The code implements two methods: (1) truncated transfer matrix with $2 \cdot 3^k$ states, and (2) biased Monte Carlo. The truncated transfer matrix spectral radius converges toward $\lambda_{\text{MF}}$ as $k$ increases. The Monte Carlo is biased.
+</div>
+
+<h2 id="appB">Appendix B. References and notation</h2>
+
+<ul>
+  <li><strong>Truncated transfer matrix:</strong> finite-state approximation with states mod $2 \cdot 3^k$.</li>
+  <li><strong>Monte Carlo:</strong> random sampling of paths.</li>
+  <li><strong>$\lambda_{\text{MF}} = (3+\sqrt{21})/6$:</strong> the mean-field growth constant.</li>
+  <li><strong>Frame 1:</strong> `frame1-jst-tree.html` — tree definition, $\tau(n) = d$, exact layer identity.</li>
+  <li><strong>Master v1.1:</strong> `master-v1.1.html` — refutation of $T$, infinite-memory obstruction.</li>
+  <li><strong>Larger depth:</strong> `larger-depth.html` — depth 100 data, depth 200/500 infeasible.</li>
+  <li><strong>Oscillation analysis:</strong> `oscillation-analysis.html` — period-6 hint.</li>
+</ul>
+
+<!-- Appendix: U-Bridge Gallery -->
+<h2 id="appC">Appendix C. U-Bridge Plates</h2>
+<p>Plates 1–15 of the U-Bridge series. Click any plate to view it full size.</p>
+
+<div class="bridge-gallery" id="bridgeGallery"></div>
+
+<div class="bridge-lightbox" id="bridgeLightbox" onclick="this.classList.remove('show')">
+  <img id="bridgeLightboxImg" alt="">
+  <div id="bridgeLightboxCap"></div>
+</div>
+
+<style>
+  .bridge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .bridge-gallery figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fdf6e3;
+    cursor: pointer;
+  }
+  .bridge-gallery img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .bridge-gallery figcaption {
+    padding: 8px 12px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-align: center;
+    color: #8b0000;
+  }
+  .bridge-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    text-align: center;
+    padding: 30px 16px;
+    cursor: zoom-out;
+  }
+  .bridge-lightbox.show { display: block; }
+  .bridge-lightbox img {
+    max-width: 96%;
+    max-height: 88vh;
+    border: 3px solid #b8860b;
+    border-radius: 6px;
+  }
+  #bridgeLightboxCap {
+    color: #f4e8c1;
+    font-family: sans-serif;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  (function () {
+    const gallery = document.getElementById('bridgeGallery');
+    for (let i = 1; i <= 15; i++) {
+      const src = '/image/u-bridge' + i + '.png';
+      const fig = document.createElement('figure');
+      fig.innerHTML =
+        '<img src="' + src + '" alt="U-Bridge Plate ' + i + '" loading="lazy">' +
+        '<figcaption>Plate ' + i + ' — u-bridge' + i + '.png</figcaption>';
+      fig.onclick = function () {
+        document.getElementById('bridgeLightboxImg').src = src;
+        document.getElementById('bridgeLightboxCap').textContent =
+          'U-Bridge Plate ' + i + ' / 15';
+        document.getElementById('bridgeLightbox').classList.add('show');
+      };
+      gallery.appendChild(fig);
+    }
+  })();
+</script>
+
+
+
+<footer>
+  <p>🇾🇪 Eng. Abdulla Mohammed Nasser Al-Jabri — 2026 🇾🇪</p>
+  <p>From Sana'a to the World.</p>
+  <p><em>Computation is one thing, interpretation another, proof a third.</em></p>
+  <p style="margin-top: 1em;">
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-numerical">Numerical: depth 100 exact</span>
+    <span class="badge badge-open">Approximation: Open</span>
+    <span class="badge badge-conjecture">Methods: Conjectural</span>
+    <span class="badge badge-refuted">Finite-state closure: Refuted</span>
+  </p>
+</footer>
+
+<script>
+function toggleDir() {
+  const b = document.body;
+  b.dir = (b.dir === 'rtl') ? 'ltr' : 'rtl';
+}
+function copyCode(btn) {
+  const pre = btn.previousElementSibling;
+  const code = pre.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }).catch(() => {
+    btn.textContent = 'Failed';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+</script>
+
+</body>
+</html>

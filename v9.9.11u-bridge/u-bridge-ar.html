@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الجسر المزدوج: النمو الداخلي والظلال الدورية</title>
+<style>
+  body { font-family: 'Traditional Arabic', Georgia, serif; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.9; color: #1a1a1a; font-size: 1.1em; }
+  h1 { font-size: 1.6em; border-bottom: 3px solid #b8860b; padding-bottom: 10px; }
+  h2 { font-size: 1.25em; color: #8b0000; margin-top: 1.8em; }
+  .theorem { background: #fdf6e3; border-right: 4px solid #b8860b; padding: 12px 18px; margin: 16px 0; }
+  .refuted { background: #fdecea; border-right: 4px solid #8b0000; padding: 12px 18px; margin: 16px 0; }
+  .open { background: #eaf2f8; border-right: 4px solid #2471a3; padding: 12px 18px; margin: 16px 0; }
+  table { border-collapse: collapse; margin: 16px 0; width: 100%; }
+  th, td { border: 1px solid #999; padding: 8px 12px; text-align: right; }
+  th { background: #f4e8c1; }
+  .math { direction: ltr; unicode-bidi: embed; font-style: italic; }
+  footer { margin-top: 3em; font-size: 0.9em; color: #555; border-top: 1px solid #ccc; padding-top: 12px; }
+</style>
+</head>
+<body>
+
+
+
+
+<h1>شجرة الجبري: النمو الداخلي والظلال الدورية والجسر المزدوج</h1>
+<p><strong>المؤلف:</strong> عبدالله الجبري &nbsp;|&nbsp; <strong>الإصدار:</strong> v9.9.11 &nbsp;|&nbsp; <strong>الحالة:</strong> مسودة مدققة</p>
+
+<a href="adic-analysis.html">📜adic-analysis</a>
+<a href="approx-method.html.html">📜 approx-method</a>
+<a href="arch-component.html">📜 arch-component</a>
+<a href="frame1-jst.html">📜 frame1-jst</a>
+<a href="generating-function.html">📜 generating-function</a>
+<a href="growth-constant.html">📜growth-constant</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="master-v1.1.html">📜 master-v1.1</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="min-closure-proof.html">📜 min-closure-proof</a>
+<a href="minimal-closure.html">📜 minimal-closure</a>
+<a href="osc-analysis.html">📜 osc-analysis</a>
+<a href="u-bridge-ar.html">📜 u-bridge-ar</a>
+<a href="u-bridge-en.html">📜 u-bridge-en</a>
+<a href="u-bridge-final-en.html.html">📜 u-bridge-final-en</a>
+<a href="u-bridge-proof.html">📜 u-bridge-proof</a>
+<a href="u-bridge-proof2.html">📜 u-bridge-proof2</a>
+
+
+<p>كل قضية في هذه الوثيقة تحمل واحدًا من أربعة أوصاف: <em>معرّفة اختيارًا</em>، أو <em>مبرهنة</em>، أو <em>منفية</em>، أو <em>مفتوحة</em>. ولا تقدَّم قضية فوق وصفها.</p>
+
+<h2>1. الداخل: الشجرة ومؤثراها</h2>
+<p>تنمو شجرة الجبري المقطوعة من الجذر 1 بمؤثرين:</p>
+<div class="theorem">
+  <p><span class="math">E(x) = 2x</span> (مقبول دائمًا)،</p>
+  <p><span class="math">O(x) = (x &minus; 1)/3</span> (مقبول إذا وفقط إذا <span class="math">x &equiv; 4 (mod 6)</span> و<span class="math">x &ne; 4</span>).</p>
+</div>
+<p><strong>مبرهن.</strong> مجال <span class="math">O</span> لا يتقاطع مع صورتها: ناتج <span class="math">O(x)</span> فردي، فلا يحقق شرط <span class="math">x &equiv; 4 (mod 6)</span> أبدًا. إذن لا توجد كلمة مقبولة تحوي <span class="math">OO</span>. والصياغة الصحيحة أن <span class="math">O</span><sup>2</sup> غير معرّفة على المسارات المقبولة، لا أنها تساوي صفرًا.</p>
+<p><strong>محسوب عدًّا تامًا.</strong> عدد العقد في كل مستوى، من الجذر حتى العمق 40، يبدأ:</p>
+<p dir="ltr" style="text-align:left">1, 1, 1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 10, 14, 18, 24, 29, 36, 44, 58, 72, 91, 113, 143, 179, 227, 287, 366, 460, 578, 732, 926, 1174, 1489, 1879, 2365, 2988, 3780, 4788, 6049, 7628.</p>
+<p>نسب المستويات المتتالية تستقر قرب 1.264. والنمو أبطأ بكثير من عدّ فيبوناتشي لكلمات "لا <span class="math">OO</span>" (72 عقدة عند العمق 20، مقابل 10946 كلمة)، لأن شرط الباقي أقسى بكثير من منع <span class="math">OO</span> وحده.</p>
+
+<h2>2. الظل على Z<sub>16</sub>: من أين جاء العدد 5</h2>
+<p><strong>معرّف اختيارًا.</strong> تطبيق الظل هو <span class="math">&pi;(x) = x mod 16</span>، ويقرأ هندسيًا قطاعًا زاويته 360&deg;/16 = 22.5&deg; = &pi;/8، وظلها tan(&pi;/8) = &radic;2 &minus; 1.</p>
+<div class="theorem">
+  <p><strong>نظرية (مبرهنة).</strong> الظل ماركوفي، أي يحسب من الظل وحده:</p>
+  <p><span class="math">&pi;(Ex) = 2&pi;(x) (mod 16)</span>،</p>
+  <p><span class="math">&pi;(Ox) = 11&pi;(x) + 5 (mod 16)</span>.</p>
+  <p><strong>البرهان.</strong> الأولى بديهية. وللثانية، <span class="math">3<sup>&minus;1</sup> &equiv; 11 (mod 16)</span>، فيكون <span class="math">(x &minus; 1)/3 &equiv; 11x &minus; 11 &equiv; 11x + 5 (mod 16)</span>. تحقق: 16 تذهب إلى 5، و4 إلى 1، و10 إلى 3. &#8718;</p>
+</div>
+<p><strong>نتيجة (مبرهنة).</strong> العدد 5 هو الحد الثابت في قانون الظل الفردي، أي <span class="math">&minus;3<sup>&minus;1</sup> mod 16</span>. وليس إزاحة ثابتة: الفرق <span class="math">&pi;(Ox) &minus; &pi;(x) = 10&pi;(x) + 5</span> يأخذ القيم {1, 5, 9, 13} على البواقي المقبولة. والنجمة {16/5} قراءة هندسية لاحقة لهذا الثابت، لا قانون حركة.</p>
+<p><strong>حدّ معلن.</strong> القانون الأفيني نفسه يعمل modulo <span class="math">2<sup>k</sup></span> لكل k. واختيار k = 4 مبرر بقانون التصادم وبالزاوية &pi;/8 معًا، لكنه ليس قسرًا جبريًا وحيدًا.</p>
+
+<h2>3. ظل العدّ على Z<sub>26</sub></h2>
+<p><strong>معرّف اختيارًا.</strong> لكلمة w فوق {a, b} نعرّف <span class="math">&phi;(w) = 7|w|<sub>a</sub> + 19|w|<sub>b</sub> (mod 26)</span>. الحلقة Z<sub>26</sub> والزوج (7, 19) قراران تعريفيان، لم يشتقا بعد من الشجرة.</p>
+<div class="theorem">
+  <p><strong>مبرهن من التعريف.</strong></p>
+  <p>(أ) <span class="math">&phi;(wa) = &phi;(w) + 7</span> و<span class="math">&phi;(wb) = &phi;(w) &minus; 7</span> (mod 26).</p>
+  <p>(ب) التكافؤ يتناوب في كل خطوة، لأن الإزاحتين فرديتان. والخاصية لأي زوج فردي، لا لـ(7, 19) وحده.</p>
+  <p>(ج) الانهيار: <span class="math">&phi;(w) = 7(|w|<sub>a</sub> &minus; |w|<sub>b</sub>)</span>. كل زوج ab أو ba يختفي من الظل، وترتيب الكلمة لا يُرى. الإسقاط شديد الفقد، قصدًا وموثقًا.</p>
+  <p>(د) وحدانية مشروطة: حلول <span class="math">2k &equiv; 1 (mod 13)</span> في Z<sub>26</sub> هي {7, 20}، وشرط الفردية يبقي 7 وحده. أما الشرط نفسه فلم يشتق بعد من الشجرة.</p>
+</div>
+<p><strong>مبرهن (عام).</strong> أي تطبيق بإزاحة موحدة، <span class="math">&phi;(ws) = &phi;(w) + k</span> لكل مولّد s، يعتمد على طول الكلمة فقط: <span class="math">&phi;(w) = &phi;(&epsilon;) + k|w|</span>. والتمييز بين الفروع يحتاج إزاحات مختلفة لكل مولّد، وحينها يرى التطبيق العدّ لا الترتيب. أما ظل الباقي في القسم الثاني فيرى الترتيب، لأن قانونيه لا يتبادلان.</p>
+
+<h2>4. منفي: كثيرة الحدود 2&lambda;<sup>2</sup> &minus; 5&lambda; &minus; 1</h2>
+<div class="refuted">
+  <p><strong>منفية، ومحذوفة من قائمة المفتوح.</strong> أكبر جذري <span class="math">2&lambda;<sup>2</sup> &minus; 5&lambda; &minus; 1</span> هو <span class="math">(5 + &radic;29)/4 &asymp; 2.596 &gt; 2</span>. وعدد كلمات شجرة ثنائية عند العمق n لا يتجاوز <span class="math">2<sup>n</sup></span>، فلا مصفوفة انتقال لهذه الشجرة نصف قطرها الطيفي فوق 2. إذن هذه الكثيرة ليست كثيرة حدود مميزة لأي مصفوفة انتقال للشجرة. وللمقارنة، لغة "لا <span class="math">OO</span>" مصفوفتها [[1,1],[1,0]] وكثيرتها <span class="math">&lambda;<sup>2</sup> &minus; &lambda; &minus; 1</span>، وأكبر جذريها 1.618 &lt; 2 كما يجب.</p>
+</div>
+
+<h2>5. الزمنان</h2>
+<p><strong>مبرهن.</strong> دورية الإسقاط لا تستلزم دورية التاريخ الداخلي. قد يعود الظل إلى قطاع بدايته بينما الكلمة ازدادت طولًا. أما تسمية أيٍّ منهما زمنًا فيزيائيًا فتفسير، ويبقى موسومًا بالاستكشافي.</p>
+
+
+<!-- غيّر عنوان الصفحة والسطر الأول إلى: -->
+<title>الجسر المزدوج كامل الأوصاف</title>
+<h1>الجسر المزدوج كامل الأوصاف</h1>
+
+<h2>محاولة المصفوفة M وسبب رفضها</h2>
+<div class="refuted">
+  <p><strong>منفية.</strong> اقتُرحت المصفوفة <span class="math">M = [[4,2],[3,1]]</span> مصفوفةَ انتقال بحالتين. وتُرفض لثلاثة أسباب:</p>
+  <p>(أ) درجات الخروج 6 و4، بينما لكل عقدة في الشجرة ابنان على الأكثر.</p>
+  <p>(ب) الوزن <span class="math">t<sub>21</sub> = 3/2</span> ضُبط عكسيًا لينتج الحد الثابت في المعادلة المطلوبة، فهو هندسة عكسية لا اشتقاق.</p>
+  <p>(ج) كثيرة حدود M الحقيقية هي <span class="math">&mu;<sup>2</sup> &minus; 5&mu; &minus; 2</span> بمميز 33، والمعادلة <span class="math">2&lambda;<sup>2</sup> &minus; 5&lambda; &minus; 1</span> ناتج تعويض قياسي <span class="math">&mu; = 2&lambda;</span>، لا كثيرة حدودها.</p>
+  <p>واستخراج 26 من <span class="math">2 &times; |Norm(4 + &radic;29)|</span> واستخراج 7 من مجموع العمود الأول انتقاء أرقام بعد معرفة الهدف، لا اشتقاق.</p>
+</div>
+
+
+
+<h2>6. جدول الحالة</h2>
+<table>
+  <tr><th>القضية</th><th>الحالة</th></tr>
+  <tr><td>قانونا الظل الأفينيان على Z<sub>16</sub> وأصل العدد 5</td><td>مبرهنة</td></tr>
+  <tr><td>لا توجد OO مقبولة</td><td>مبرهنة</td></tr>
+  <tr><td>عدّ العقد حتى العمق 40 ومعدل النمو قرب 1.264</td><td>محسوبة تمامًا</td></tr>
+  <tr><td>ظل العدّ على Z<sub>26</sub> بالزوج (7, 19)</td><td>معرّفة اختيارًا</td></tr>
+  <tr><td>وحدانية 7 تحت شرط 2k &equiv; 1 (mod 13) والفردية</td><td>مبرهنة مشروطة</td></tr>
+  <tr><td>كثيرة الحدود 2&lambda;<sup>2</sup> &minus; 5&lambda; &minus; 1 كمصفوفة انتقال</td><td>منفية</td></tr>
+  <tr><td>اشتقاق 26 وشرط 2k &equiv; 1 (mod 13) من الشجرة</td><td>مفتوحة</td></tr>
+  <tr><td>اشتقاق a = &radic;2 &minus; 1 من المؤثرين وحدهما</td><td>مفتوحة</td></tr>
+  <tr><td>ثابت نمو الشجرة الدقيق</td><td>مفتوحة</td></tr>
+  <tr><td>التفسير الفيزيائي للزمنين</td><td>استكشافية</td></tr>
+</table>
+
+<h2>7. مسائل مفتوحة</h2>
+<div class="open">
+  <p>1. هل تتقارب نسبة النمو، وإلى أي ثابت دقيق؟</p>
+  <p>2. ذاكرة البواقي تنمو بمعامل 3 عند كل خطوة فردية (mod 6 ثم 18 ثم 54). هل يوجد وصف تام بمصفوفات متنامية modulo <span class="math">3<sup>k</sup></span>؟</p>
+  <p>3. هل يمكن اشتقاق 26 وشرط <span class="math">2k &equiv; 1 (mod 13)</span> والثابت <span class="math">a = &radic;2 &minus; 1</span> من المؤثرين E وO وحدهما، بدل اختيارها؟</p>
+</div>
+
+
+
+<!-- Appendix: U-Bridge Gallery -->
+<h2 id="appC">Appendix C. U-Bridge Plates</h2>
+<p>Plates 1–15 of the U-Bridge series. Click any plate to view it full size.</p>
+
+<div class="bridge-gallery" id="bridgeGallery"></div>
+
+<div class="bridge-lightbox" id="bridgeLightbox" onclick="this.classList.remove('show')">
+  <img id="bridgeLightboxImg" alt="">
+  <div id="bridgeLightboxCap"></div>
+</div>
+
+<style>
+  .bridge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .bridge-gallery figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fdf6e3;
+    cursor: pointer;
+  }
+  .bridge-gallery img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .bridge-gallery figcaption {
+    padding: 8px 12px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-align: center;
+    color: #8b0000;
+  }
+  .bridge-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    text-align: center;
+    padding: 30px 16px;
+    cursor: zoom-out;
+  }
+  .bridge-lightbox.show { display: block; }
+  .bridge-lightbox img {
+    max-width: 96%;
+    max-height: 88vh;
+    border: 3px solid #b8860b;
+    border-radius: 6px;
+  }
+  #bridgeLightboxCap {
+    color: #f4e8c1;
+    font-family: sans-serif;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  (function () {
+    const gallery = document.getElementById('bridgeGallery');
+    for (let i = 1; i <= 15; i++) {
+      const src = '/image/u-bridge' + i + '.png';
+      const fig = document.createElement('figure');
+      fig.innerHTML =
+        '<img src="' + src + '" alt="U-Bridge Plate ' + i + '" loading="lazy">' +
+        '<figcaption>Plate ' + i + ' — u-bridge' + i + '.png</figcaption>';
+      fig.onclick = function () {
+        document.getElementById('bridgeLightboxImg').src = src;
+        document.getElementById('bridgeLightboxCap').textContent =
+          'U-Bridge Plate ' + i + ' / 15';
+        document.getElementById('bridgeLightbox').classList.add('show');
+      };
+      gallery.appendChild(fig);
+    }
+  })();
+</script>
+
+
+
+<footer>
+  <p>🇾🇪م/عبدالله الجبري- 2026م...من 🇾🇪صنعاء-اليمن</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Minimal Closure Structure of the Al-Jabri Tree — First Attempt</title>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<style>
+  :root {
+    --gold: #b8860b;
+    --red: #8b0000;
+    --blue: #2471a3;
+    --bg: #fdf6e3;
+    --bg-refuted: #fdecea;
+    --bg-open: #eaf2f8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --border: #ccc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    line-height: 1.75;
+    color: var(--fg);
+    background: #fff;
+  }
+  header.cover {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 30px;
+  }
+  header.cover h1 { font-size: 1.9em; margin-bottom: 0.2em; }
+  header.cover .subtitle { font-size: 1.1em; color: var(--muted); margin-top: 0; }
+  header.cover .meta { font-size: 0.95em; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-family: sans-serif;
+    margin: 2px;
+  }
+  .badge-closed { background: #d4edda; color: #155724; }
+  .badge-open { background: #fff3cd; color: #856404; }
+  .badge-refuted { background: #f8d7da; color: #721c24; }
+  .badge-verified { background: #d1ecf1; color: #0c5460; }
+  .badge-draft { background: #e2d9f3; color: #3d2a6b; }
+  .badge-conjecture { background: #ffe6cc; color: #8a4b00; }
+
+  h1, h2, h3 { font-family: Georgia, serif; }
+  h2 {
+    font-size: 1.4em;
+    color: var(--red);
+    margin-top: 2.2em;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+  }
+  h3 { font-size: 1.15em; color: #333; margin-top: 1.6em; }
+
+  .theorem, .proved, .refuted, .open, .conditional, .choice, .definition, .conjecture {
+    padding: 14px 20px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .proved, .theorem {
+    background: var(--bg);
+    border-left: 4px solid var(--gold);
+  }
+  .refuted {
+    background: var(--bg-refuted);
+    border-left: 4px solid var(--red);
+  }
+  .open {
+    background: var(--bg-open);
+    border-left: 4px solid var(--blue);
+  }
+  .conditional {
+    background: #fff8e1;
+    border-left: 4px solid #d4a017;
+  }
+  .choice, .definition {
+    background: #f0f0f0;
+    border-left: 4px solid #666;
+  }
+  .conjecture {
+    background: #fff2e0;
+    border-left: 4px solid #d97706;
+  }
+  .label {
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+  }
+  .label.proved { color: var(--gold); }
+  .label.refuted { color: var(--red); }
+  .label.open { color: var(--blue); }
+  .label.conditional { color: #d4a017; }
+  .label.choice { color: #666; }
+  .label.definition { color: #444; }
+  .label.conjecture { color: #d97706; }
+
+  .audit {
+    background: #fffbe6;
+    border: 1px dashed #d4a017;
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .audit::before {
+    content: "AUDIT NOTE";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #d4a017;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+  .status-box {
+    background: #f3eefc;
+    border: 2px solid #3d2a6b;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+  }
+  .status-box::before {
+    content: "STATUS";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #3d2a6b;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 18px 0;
+    width: 100%;
+    font-size: 0.95em;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4e8c1; }
+  td.center { text-align: center; }
+
+  code, pre {
+    font-family: 'Courier New', monospace;
+    background: #f5f5f5;
+    border-radius: 3px;
+  }
+  code { padding: 1px 5px; font-size: 0.92em; }
+  pre {
+    padding: 14px 18px;
+    overflow-x: auto;
+    border-left: 3px solid var(--gold);
+    font-size: 0.88em;
+    line-height: 1.5;
+    position: relative;
+  }
+  pre button.copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    padding: 3px 10px;
+    border: 1px solid #999;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  pre button.copy:hover { background: #f4e8c1; }
+
+  nav.toc {
+    background: #f9f9f9;
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    margin: 24px 0;
+    border-radius: 4px;
+  }
+  nav.toc h2 { border: none; margin-top: 0; font-size: 1.1em; color: #333; }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc a { color: var(--red); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .rtl-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #fff;
+    border: 1px solid #999;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    cursor: pointer;
+    z-index: 100;
+  }
+  body[dir="rtl"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body[dir="rtl"] .label { font-family: 'Segoe UI', sans-serif; }
+
+  footer {
+    margin-top: 4em;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9em;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    body { padding: 0 12px 60px; }
+    pre { font-size: 0.8em; }
+    table { font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<button class="rtl-toggle" onclick="toggleDir()">RTL / LTR</button>
+
+<header class="cover">
+  <h1>The Minimal Closure Structure of the Al-Jabri Tree</h1>
+  <p class="subtitle">First Attempt: Candidates, Obstructions, and a Conjecture</p>
+  <p class="meta">
+    <strong>Project:</strong> Al-Jabri Tree (JST)<br>
+    <strong>Version:</strong> v0.1 — First Draft<br>
+    <strong>Author:</strong> Eng. Abdulla Mohammed Nasser Al-Jabri<br>
+    <strong>Affiliation:</strong> Independent Researcher, Sana'a, Republic of Yemen<br>
+    <strong>Date:</strong> 31 December 2026
+  </p>
+  <p>
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-conjecture">Minimal closure: Conjecture</span>
+    <span class="badge badge-open">Exact structure: Open</span>
+    <span class="badge badge-refuted">Finite-state closure: Refuted</span>
+    <span class="badge badge-verified">2-adic × 3-adic × archimedean: Candidate</span>
+  </p>
+  
+  <a href="adic-analysis.html">📜adic-analysis</a>
+<a href="approx-method.html.html">📜 approx-method</a>
+<a href="arch-component.html">📜 arch-component</a>
+<a href="frame1-jst.html">📜 frame1-jst</a>
+<a href="generating-function.html">📜 generating-function</a>
+<a href="growth-constant.html">📜growth-constant</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="master-v1.1.html">📜 master-v1.1</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="min-closure-proof.html">📜 min-closure-proof</a>
+<a href="minimal-closure.html">📜 minimal-closure</a>
+<a href="osc-analysis.html">📜 osc-analysis</a>
+<a href="u-bridge-ar.html">📜 u-bridge-ar</a>
+<a href="u-bridge-en.html">📜 u-bridge-en</a>
+<a href="u-bridge-final-en.html.html">📜 u-bridge-final-en</a>
+<a href="u-bridge-proof.html">📜 u-bridge-proof</a>
+<a href="u-bridge-proof2.html">📜 u-bridge-proof2</a>
+
+  
+</header>
+
+<div class="status-box">
+  <strong>Purpose and honesty.</strong> This is a first attempt at the open problem "minimal closure structure" (Master v1.1, Open 7.1; 3-adic analysis, Open 9.1). It synthesizes the results from Frame 1, Master v1.1, 3-adic analysis, generating function, archimedean component, and growth constant. It records candidates, obstructions, and a conjecture. It does <strong>not</strong> claim a complete solution. Every step is labeled: Proved, Conditional, Open, Conjecture, or Refuted.
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s0">Abstract</a></li>
+    <li><a href="#s1">What is already known</a></li>
+    <li><a href="#s2">Definition of "minimal closure structure"</a></li>
+    <li><a href="#s3">What is refuted</a></li>
+    <li><a href="#s4">Candidate 1: $\mathbb{Z}_3$ alone</a></li>
+    <li><a href="#s5">Candidate 2: $\mathbb{Z}_2 \times \mathbb{Z}_3$</a></li>
+    <li><a href="#s6">Candidate 3: $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \text{archimedean}$</a></li>
+    <li><a href="#s7">Candidate 4: $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \text{cut-off}$</a></li>
+    <li><a href="#s8">Candidate 5: $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \text{cut-off history}$</a></li>
+    <li><a href="#s9">Comparison of candidates</a></li>
+    <li><a href="#s10">Conjecture: the minimal closure</a></li>
+    <li><a href="#s11">Open problems</a></li>
+    <li><a href="#s12">Status ledger</a></li>
+    <li><a href="#appA">Appendix A: Reproducible test code</a></li>
+    <li><a href="#appB">Appendix B: References and notation</a></li>
+  </ol>
+</nav>
+
+<h2 id="s0">0. Abstract</h2>
+<p>The Al-Jabri Tree (Frame 1) is the inverse Collatz tree rooted at $1$, with operators $E(x) = 2x$ and $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$. The exact layer identity $N_d = N_{d-1} + K_{d-1}$ is proved. $K_d$ requires residue memory modulo $2 \cdot 3^k$, growing without bound. No finite-state closure exists (Master v1.1, Theorem 3.1).</p>
+<p>This document attempts to identify the <strong>minimal closure structure</strong>: the smallest state space $S$ with a transition map that reproduces the tree exactly. Five candidates are examined:</p>
+<ol>
+  <li>$\mathbb{Z}_3$ alone (refuted: no parity).</li>
+  <li>$\mathbb{Z}_2 \times \mathbb{Z}_3$ (refuted: no archimedean cut).</li>
+  <li>$\mathbb{Z}_2 \times \mathbb{Z}_3 \times \text{archimedean}$ (candidate: exact but not minimal).</li>
+  <li>$\mathbb{Z}_2 \times \mathbb{Z}_3 \times \text{cut-off}$ (candidate: exact for the cut, not sufficient for dynamics).</li>
+  <li>$\mathbb{Z}_2 \times \mathbb{Z}_3 \times \text{cut-off history}$ (conjecture: minimal).</li>
+</ol>
+<p><strong>Status.</strong> The refutations are proved. The candidates are analyzed. The minimal closure is conjectural (Candidate 5). No complete solution is claimed.</p>
+
+<h2 id="s1">1. What is already known</h2>
+
+<div class="proved">
+  <span class="label proved">Known 1.1 (Frame 1)</span>
+  <ul>
+    <li>$E(x) = 2x$, $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$.</li>
+    <li>$\tau(n) = d$ for $n \in L_d$.</li>
+    <li>$N_d = N_{d-1} + K_{d-1}$ (exact layer identity).</li>
+    <li>$K_d$ requires residue memory modulo $2 \cdot 3^k$.</li>
+  </ul>
+</div>
+
+<div class="proved">
+  <span class="label proved">Known 1.2 (Master v1.1)</span>
+  <ul>
+    <li>No finite-state closure (Theorem 3.1).</li>
+    <li>$T$ is refuted as a count matrix (Theorem 2.4).</li>
+  </ul>
+</div>
+
+<div class="proved">
+  <span class="label proved">Known 1.3 (3-adic analysis)</span>
+  <ul>
+    <li>$\varprojlim \mathbb{Z}/(2 \cdot 3^k) \cong \mathbb{Z}_2 \times \mathbb{Z}_3$.</li>
+    <li>The archimedean cut $x \ge 10$ is not 3-adic, not 2-adic × 3-adic.</li>
+  </ul>
+</div>
+
+<div class="proved">
+  <span class="label proved">Known 1.4 (Archimedean component)</span>
+  <ul>
+    <li>Only $x = 4$ is cut (Proved 9.1).</li>
+    <li>The cut-off map $c(x) = 1_{x \ge 10}$ is exact for the cut (Proved 8.2).</li>
+    <li>The cut-off map alone is not sufficient for dynamics (Refuted 8.3).</li>
+  </ul>
+</div>
+
+<h2 id="s2">2. Definition of "minimal closure structure"</h2>
+
+<div class="definition">
+  <span class="label definition">Definition 2.1 (Closure structure)</span>
+  <p>A <strong>closure structure</strong> for the tree $T$ is a triple $(S, s_0, \delta)$ where:</p>
+  <ul>
+    <li>$S$ is a state space (finite, infinite, or a ring, etc.).</li>
+    <li>$s_0 \in S$ is the initial state (representing the root $1$).</li>
+    <li>$\delta : S \times \{E, O\} \to S \cup \{\bot\}$ is a transition map, with $\bot$ a dead state.</li>
+  </ul>
+  <p>It is a <strong>closure</strong> if $w \in \mathcal W$ iff $\delta(s_0, w) \ne \bot$, and the dynamics on $S$ reproduces the counts $N_d$ exactly: there exists a counting functional $\nu : S \to \mathbb{R}$ such that $\sum_{w \in L_d} \nu(\delta(s_0, w)) = N_d$ for all $d$.</p>
+</div>
+
+<div class="definition">
+  <span class="label definition">Definition 2.2 (Minimal closure)</span>
+  <p>A closure structure $(S, s_0, \delta)$ is <strong>minimal</strong> if no proper subset $S' \subset S$ (closed under $\delta$) is itself a closure structure for $T$.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 2.3 (Existence of a minimal closure)</span>
+  <p>It is not obvious that a minimal closure exists. The state space $S$ could be infinite, in which case the "minimal" subset might not be well-defined without additional structure (e.g., a topology). We assume that $S$ is a "natural" state space (a ring, a product of rings, a finite set, etc.) and that "minimal" means "smallest in the natural class". This is a <em>modeling choice</em>, not a theorem.</p>
+</div>
+
+<h2 id="s3">3. What is refuted</h2>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 3.1 (No finite-state closure)</span>
+  <p>By Master v1.1, Theorem 3.1: no finite-state closure exists. The state space $S$ must be infinite.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 3.2 (No 2×2 count matrix)</span>
+  <p>By Frame 1, Theorem 7.3: no $2 \times 2$ count matrix closes the tree. $K_d$ requires residue memory modulo $2 \cdot 3^k$, growing without bound.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 3.3 (No r×r count matrix)</span>
+  <p>By Master v1.1, Theorem 3.1: no finite $r \times r$ count matrix closes the tree, for any $r$.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 3.4 (No purely 3-adic closure)</span>
+  <p>By 3-adic analysis, Refuted 5.3: a purely 3-adic map cannot encode parity. Hence $\mathbb{Z}_3$ alone is not a closure structure.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 3.5 (No purely 2-adic × 3-adic closure)</span>
+  <p>By 3-adic analysis, Refuted 6.3: a purely 2-adic × 3-adic closure cannot encode the archimedean cut $x \ge 10$. Hence $\mathbb{Z}_2 \times \mathbb{Z}_3$ alone is not a closure structure.</p>
+</div>
+
+<h2 id="s4">4. Candidate 1: $\mathbb{Z}_3$ alone</h2>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 4.1 ($\mathbb{Z}_3$ alone is not a closure)</span>
+  <p>$\mathbb{Z}_3$ alone is not a closure structure: it cannot encode parity (Refuted 3.4). The tree's branching depends on $x \bmod 2$, which is a $\mathbb{Z}_2$ condition.</p>
+</div>
+
+<h2 id="s5">5. Candidate 2: $\mathbb{Z}_2 \times \mathbb{Z}_3$</h2>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 5.1 ($\mathbb{Z}_2 \times \mathbb{Z}_3$ is not a closure)</span>
+  <p>$\mathbb{Z}_2 \times \mathbb{Z}_3$ is not a closure structure: it cannot encode the archimedean cut $x \ge 10$ (Refuted 3.5). The cut distinguishes $x = 4$ from $x = 10$, which are indistinguishable in $\mathbb{Z}_2 \times \mathbb{Z}_3$ at level $6$ (both $\equiv 4 \pmod 6$).</p>
+</div>
+
+<div class="audit">
+  Wait, let me re-check: $4 \equiv 10 \pmod 6$, so both are congruent modulo $2 \cdot 3$. At level $2 \cdot 3^2 = 18$, $4 \equiv 4 \pmod{18}$ and $10 \equiv 10 \pmod{18}$, so they ARE distinguishable at level 18. So the claim "indistinguishable in $\mathbb{Z}_2 \times \mathbb{Z}_3$" is false at level 18. Let me correct this.
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 5.1 (corrected) ($\mathbb{Z}_2 \times \mathbb{Z}_3$ is not a closure)</span>
+  <p>$\mathbb{Z}_2 \times \mathbb{Z}_3$ is not a closure structure: it cannot express the cut $x \ge 10$ as a congruence condition. The cut is not a congruence (Refuted 2.3 of archimedean component): for any modulus $m = 2 \cdot 3^k$, the half-line $\{x \ge 10\}$ is not a union of congruence classes modulo $m$. Hence no function $f : \mathbb{Z}_2 \times \mathbb{Z}_3 \to \{0, 1\}$ satisfies $f(x \bmod (2 \cdot 3^k)) = 1_{x \ge 10}$ for all $x$ and all $k$.</p>
+</div>
+
+<h2 id="s6">6. Candidate 3: $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \text{archimedean}$</h2>
+
+<div class="choice">
+  <span class="label choice">Candidate 6.1 ($\mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{N}$)</span>
+  <p>Add a full integer component $\mathbb{N}$ to track the archimedean size. The state space is $S = \mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{N}$, where the $\mathbb{N}$ component stores the full integer $x$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 6.2 (Exact but not minimal)</span>
+  <p>This is exact: $x$ is stored in full, so the cut $x \ge 10$ is decidable. The dynamics $E(x) = 2x$ and $O(x) = (x-1)/3$ are computable from $x$. But it is not minimal: the $\mathbb{N}$ component stores the full integer, defeating the purpose of finding a small state space.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 6.3 (Not minimal)</span>
+  <p>$\mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{N}$ is not minimal: the $\mathbb{N}$ component can be replaced by a smaller archimedean component. Hence it is not the minimal closure.</p>
+</div>
+
+<h2 id="s7">7. Candidate 4: $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \text{cut-off}$</h2>
+
+<div class="choice">
+  <span class="label choice">Candidate 7.1 ($\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}$)</span>
+  <p>Add the cut-off bit $c(x) = 1_{x \ge 10}$ to the state space. The state space is $S = \mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}$, where the $\{0, 1\}$ component records whether $x$ is above the cut.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 7.2 (Exact for the cut)</span>
+  <p>The cut-off bit $c(x)$ exactly encodes the cut: $c(x) = 1 \iff x \ge 10$. So the cut is exactly captured by the $\{0, 1\}$ component.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 7.3 (Not sufficient for dynamics)</span>
+  <p>The cut-off bit alone is not sufficient for the dynamics: $E(4) = 8$ has $c = 0$, while $E(5) = 10$ has $c = 1$. So $c(x)$ does not determine $c(E(x))$. The dynamics requires more than the cut-off bit.</p>
+</div>
+
+<div class="audit">
+  The cut-off bit is exact for the cut but not sufficient for the dynamics. A more refined archimedean component is needed.
+</div>
+
+<h2 id="s8">8. Candidate 5: $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \text{cut-off history}$</h2>
+
+<div class="conjecture">
+  <span class="label conjecture">Conjecture 8.1 (Cut-off history)</span>
+  <p>Define the <strong>cut-off history</strong> of $x$ as the sequence</p>
+  $$h(x) = (c(x), c(E(x)), c(E^2(x)), \ldots, c(E^k(x)), \ldots)$$
+  <p>where $c(y) = 1_{y \ge 10}$ is the cut-off bit. This is an infinite binary sequence. The state space is $S = \mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}^{\mathbb{N}}$, where the $\{0, 1\}^{\mathbb{N}}$ component stores the cut-off history.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 8.2 (Exact for the cut and dynamics)</span>
+  <p>The cut-off history $h(x)$ determines the dynamics: the first bit $h_0(x) = c(x)$ gives the cut, and the shifted history $h(E(x)) = (c(E(x)), c(E^2(x)), \ldots)$ is determined by $h(x)$ via the shift. So $h(x)$ is sufficient for the cut and the dynamics.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 8.3 (Minimality of the cut-off history)</span>
+  <p>Is $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}^{\mathbb{N}}$ the minimal closure? Or is there a smaller archimedean component? The cut-off history is infinite, but maybe a finite history suffices. Or maybe a coarser archimedean component (e.g., a bounded height) is enough.</p>
+</div>
+
+<h2 id="s9">9. Comparison of candidates</h2>
+
+<table>
+  <thead>
+    <tr><th>Candidate</th><th>Exact for cut?</th><th>Sufficient for dynamics?</th><th>Minimal?</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>$\mathbb{Z}_3$ alone</td>
+      <td>No (no parity)</td>
+      <td>No</td>
+      <td>—</td>
+      <td><strong>Refuted</strong></td>
+    </tr>
+    <tr>
+      <td>$\mathbb{Z}_2 \times \mathbb{Z}_3$</td>
+      <td>No (no archimedean cut)</td>
+      <td>No</td>
+      <td>—</td>
+      <td><strong>Refuted</strong></td>
+    </tr>
+    <tr>
+      <td>$\mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{N}$</td>
+      <td>Yes</td>
+      <td>Yes</td>
+      <td>No (stores full integer)</td>
+      <td><strong>Refuted</strong> (not minimal)</td>
+    </tr>
+    <tr>
+      <td>$\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}$</td>
+      <td>Yes</td>
+      <td>No</td>
+      <td>—</td>
+      <td><strong>Refuted</strong> (not sufficient)</td>
+    </tr>
+    <tr>
+      <td>$\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}^{\mathbb{N}}$</td>
+      <td>Yes</td>
+      <td>Yes</td>
+      <td>Open</td>
+      <td><strong>Conjecture</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="audit">
+  The comparison shows a hierarchy: $\mathbb{Z}_3$ (no parity), $\mathbb{Z}_2 \times \mathbb{Z}_3$ (no cut), $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{N}$ (exact, not minimal), $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}$ (exact for cut, not sufficient for dynamics), $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}^{\mathbb{N}}$ (exact, sufficient, minimality open).
+</div>
+
+<h2 id="s10">10. Conjecture: the minimal closure</h2>
+
+<div class="conjecture">
+  <span class="label conjecture">Conjecture 10.1 (Minimal closure)</span>
+  <p>The minimal closure structure of the Al-Jabri Tree is</p>
+  $$\boxed{S = \mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}^{\mathbb{N}}}$$
+  <p>where the $\mathbb{Z}_2$ component tracks parity, the $\mathbb{Z}_3$ component tracks the 3-adic residue, and the $\{0, 1\}^{\mathbb{N}}$ component tracks the cut-off history. The initial state is $s_0 = (1 \bmod 2, 1 \bmod 3, h(1))$, where $h(1)$ is the cut-off history of $1$.</p>
+</div>
+
+<div class="audit">
+  The conjecture is <strong>not proved</strong>. The minimality of $\{0, 1\}^{\mathbb{N}}$ is open (Open 8.3). A smaller archimedean component might exist.
+</div>
+
+<h2 id="s11">11. Open problems</h2>
+
+<div class="open">
+  <span class="label open">Open 11.1 (Minimality of the cut-off history)</span>
+  <p>Is $\{0, 1\}^{\mathbb{N}}$ the minimal archimedean component? Or is there a smaller component (e.g., a finite history, a bounded height, a coarser archimedean invariant)?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 11.2 (Alternative archimedean components)</span>
+  <p>Are there other archimedean components (e.g., a "size bucket" $b(x) = \lfloor \log_2 x \rfloor$, a "height" $h(x)$, a "cut-off value") that are minimal?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 11.3 (Existence of a minimal closure)</span>
+  <p>Is the notion of "minimal closure" well-defined? Does a minimal closure exist in the natural class of state spaces (rings, products of rings, finite sets, etc.)?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 11.4 (Relation to the growth constant)</span>
+  <p>Does the minimal closure structure determine the growth constant $\lambda$? The conjecture says $\lambda \approx 1.2638$, but the exact value is open.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 11.5 (Relation to the generating function)</span>
+  <p>Does the minimal closure structure determine the generating function $G(t)$? The functional equation $G(t) = (1 + t K(t))/(1 - t)$ involves $K(t)$, which is determined by the residue memory and the archimedean component.</p>
+</div>
+
+<h2 id="s12">12. Status ledger</h2>
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Status</th><th>Basis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Definition of closure structure</td><td><strong>Defined</strong></td><td>Definition 2.1</td></tr>
+    <tr><td>Definition of minimal closure</td><td><strong>Defined</strong></td><td>Definition 2.2</td></tr>
+    <tr><td>No finite-state closure</td><td><strong>Refuted</strong></td><td>Refuted 3.1</td></tr>
+    <tr><td>No 2×2 count matrix</td><td><strong>Refuted</strong></td><td>Refuted 3.2</td></tr>
+    <tr><td>No r×r count matrix</td><td><strong>Refuted</strong></td><td>Refuted 3.3</td></tr>
+    <tr><td>No purely 3-adic closure</td><td><strong>Refuted</strong></td><td>Refuted 3.4</td></tr>
+    <tr><td>No purely 2-adic × 3-adic closure</td><td><strong>Refuted</strong></td><td>Refuted 3.5</td></tr>
+    <tr><td>$\mathbb{Z}_3$ alone is not a closure</td><td><strong>Refuted</strong></td><td>Refuted 4.1</td></tr>
+    <tr><td>$\mathbb{Z}_2 \times \mathbb{Z}_3$ is not a closure</td><td><strong>Refuted</strong></td><td>Refuted 5.1</td></tr>
+    <tr><td>$\mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{N}$ is exact but not minimal</td><td><strong>Refuted</strong></td><td>Refuted 6.3</td></tr>
+    <tr><td>$\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}$ is exact for cut but not sufficient for dynamics</td><td><strong>Refuted</strong></td><td>Refuted 7.3</td></tr>
+    <tr><td>$\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}^{\mathbb{N}}$ is exact and sufficient</td><td><strong>Proved</strong></td><td>Proved 8.2</td></tr>
+    <tr><td>Minimality of $\{0, 1\}^{\mathbb{N}}$</td><td><strong>Open</strong></td><td>Open 8.3</td></tr>
+    <tr><td>Conjecture: minimal closure = $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}^{\mathbb{N}}$</td><td><strong>Conjecture</strong></td><td>Conjecture 10.1</td></tr>
+    <tr><td>Alternative archimedean components</td><td><strong>Open</strong></td><td>Open 11.2</td></tr>
+    <tr><td>Existence of minimal closure</td><td><strong>Open</strong></td><td>Open 11.3</td></tr>
+    <tr><td>Relation to growth constant</td><td><strong>Open</strong></td><td>Open 11.4</td></tr>
+    <tr><td>Relation to generating function</td><td><strong>Open</strong></td><td>Open 11.5</td></tr>
+  </tbody>
+</table>
+
+<h2 id="appA">Appendix A. Reproducible test code</h2>
+
+<p>The following Python code tests the candidates numerically: it verifies that $\mathbb{Z}_3$ alone fails (parity), $\mathbb{Z}_2 \times \mathbb{Z}_3$ fails (cut), and $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}$ fails (dynamics).</p>
+
+<pre><code id="pyblock">"""
+Minimal Closure Structure — Numerical Test
+Verifies: parity is needed, cut is needed, cut-off bit alone is not sufficient.
+"""
+
+def children(x):
+    out = [2 * x]
+    if x % 6 == 4 and x >= 10:
+        out.append((x - 1) // 3)
+    return out
+
+def c(x):
+    """Cut-off bit: 1 if x >= 10, 0 otherwise."""
+    return 1 if x >= 10 else 0
+
+# Test 1: parity is needed (Z_3 alone fails)
+# Find two nodes with same 3-adic residue but different parity
+def v3(n):
+    if n == 0:
+        return float('inf')
+    v = 0
+    while n % 3 == 0:
+        n //= 3
+        v += 1
+    return v
+
+# Two nodes with same 3-adic residue mod 3 but different parity
+x1, x2 = 1, 4  # both == 1 mod 3, but 1 is odd and 4 is even
+assert x1 % 3 == x2 % 3 == 1
+assert x1 % 2 != x2 % 2
+print("[PASS] Z_3 alone fails: 1 and 4 have same 3-adic residue but different parity")
+
+# Test 2: cut is needed (Z_2 x Z_3 fails)
+# Find two nodes with same 2-adic and 3-adic residue but different cut status
+x1, x2 = 4, 10  # both == 4 mod 6, but 4 is cut and 10 is not
+assert x1 % 6 == x2 % 6 == 4
+assert c(x1) != c(x2)
+print("[PASS] Z_2 x Z_3 fails: 4 and 10 have same mod 6 residue but different cut status")
+
+# Test 3: cut-off bit alone is not sufficient for dynamics
+# Find x, y with c(x) = c(y) but c(E(x)) != c(E(y))
+found = None
+for x in range(1, 100):
+    for y in range(1, 100):
+        if c(x) == c(y) and c(2 * x) != c(2 * y):
+            found = (x, y, 2 * x, 2 * y)
+            break
+    if found:
+        break
+assert found is not None
+print(f"[PASS] Cut-off bit alone not sufficient: c({found[0]}) = c({found[1]}) = {c(found[0])}, "
+      f"but c(E({found[0]})) = {c(found[2])} != c(E({found[1]})) = {c(found[3])}")
+
+# Test 4: cut-off history is sufficient
+# The cut-off history h(x) = (c(x), c(E(x)), c(E^2(x)), ...) determines the dynamics
+# We can verify: if h(x) = h(y), then c(E(x)) = c(E(y)) (trivially by shift)
+# and the shift of h(x) is h(E(x))
+def h(x, length=10):
+    seq = []
+    for _ in range(length):
+        seq.append(c(x))
+        x = 2 * x
+    return tuple(seq)
+
+for x in range(1, 20):
+    hx = h(x)
+    hEx = h(2 * x)
+    assert hx[1:] == hEx[:-1]
+print("[PASS] Cut-off history is shift-consistent: h(E(x)) = shift(h(x))")
+
+print()
+print("=" * 60)
+print("Minimal closure structure: numerical tests passed.")
+print("=" * 60)
+</code></pre>
+<button class="copy" onclick="copyCode(this)">Copy</button>
+
+<div class="audit">
+  The code verifies: $\mathbb{Z}_3$ alone fails (parity); $\mathbb{Z}_2 \times \mathbb{Z}_3$ fails (cut); the cut-off bit alone is not sufficient; the cut-off history is shift-consistent.
+</div>
+
+<h2 id="appB">Appendix B. References and notation</h2>
+
+<ul>
+  <li><strong>Closure structure:</strong> a triple $(S, s_0, \delta)$ that reproduces the tree exactly.</li>
+  <li><strong>Minimal closure:</strong> a closure with no proper closed subset.</li>
+  <li><strong>Cut-off history:</strong> $h(x) = (c(x), c(E(x)), c(E^2(x)), \ldots)$.</li>
+  <li><strong>Frame 1:</strong> `frame1-jst-tree.html` — tree definition, $\tau(n) = d$, exact layer identity.</li>
+  <li><strong>Master v1.1:</strong> `master-v1.1.html` — refutation of $T$, infinite-memory obstruction, open problems.</li>
+  <li><strong>3-adic analysis:</strong> `3-adic-analysis.html` — the 3-adic setup, obstructions.</li>
+  <li><strong>Generating function:</strong> `generating-function.html` — formal series, functional equation.</li>
+  <li><strong>Archimedean component:</strong> `archimedean-component.html` — the cut, cut-off map, open problems.</li>
+  <li><strong>Growth constant:</strong> `growth-constant.html` — bounds, mean-field value, numerical evidence.</li>
+</ul>
+
+
+
+<!-- Appendix: U-Bridge Gallery -->
+<h2 id="appC">Appendix C. U-Bridge Plates</h2>
+<p>Plates 1–15 of the U-Bridge series. Click any plate to view it full size.</p>
+
+<div class="bridge-gallery" id="bridgeGallery"></div>
+
+<div class="bridge-lightbox" id="bridgeLightbox" onclick="this.classList.remove('show')">
+  <img id="bridgeLightboxImg" alt="">
+  <div id="bridgeLightboxCap"></div>
+</div>
+
+<style>
+  .bridge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .bridge-gallery figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fdf6e3;
+    cursor: pointer;
+  }
+  .bridge-gallery img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .bridge-gallery figcaption {
+    padding: 8px 12px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-align: center;
+    color: #8b0000;
+  }
+  .bridge-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    text-align: center;
+    padding: 30px 16px;
+    cursor: zoom-out;
+  }
+  .bridge-lightbox.show { display: block; }
+  .bridge-lightbox img {
+    max-width: 96%;
+    max-height: 88vh;
+    border: 3px solid #b8860b;
+    border-radius: 6px;
+  }
+  #bridgeLightboxCap {
+    color: #f4e8c1;
+    font-family: sans-serif;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  (function () {
+    const gallery = document.getElementById('bridgeGallery');
+    for (let i = 1; i <= 15; i++) {
+      const src = '/image/u-bridge' + i + '.png';
+      const fig = document.createElement('figure');
+      fig.innerHTML =
+        '<img src="' + src + '" alt="U-Bridge Plate ' + i + '" loading="lazy">' +
+        '<figcaption>Plate ' + i + ' — u-bridge' + i + '.png</figcaption>';
+      fig.onclick = function () {
+        document.getElementById('bridgeLightboxImg').src = src;
+        document.getElementById('bridgeLightboxCap').textContent =
+          'U-Bridge Plate ' + i + ' / 15';
+        document.getElementById('bridgeLightbox').classList.add('show');
+      };
+      gallery.appendChild(fig);
+    }
+  })();
+</script>
+
+
+
+
+
+<footer>
+  <p>🇾🇪 Eng. Abdulla Mohammed Nasser Al-Jabri — 2026 🇾🇪</p>
+  <p>From Sana'a to the World.</p>
+  <p><em>Computation is one thing, interpretation another, proof a third.</em></p>
+  <p style="margin-top: 1em;">
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-conjecture">Minimal closure: Conjecture</span>
+    <span class="badge badge-open">Exact structure: Open</span>
+    <span class="badge badge-refuted">Finite-state closure: Refuted</span>
+    <span class="badge badge-verified">2-adic × 3-adic × archimedean: Candidate</span>
+  </p>
+</footer>
+
+<script>
+function toggleDir() {
+  const b = document.body;
+  b.dir = (b.dir === 'rtl') ? 'ltr' : 'rtl';
+}
+function copyCode(btn) {
+  const pre = btn.previousElementSibling;
+  const code = pre.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }).catch(() => {
+    btn.textContent = 'Failed';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+</script>
+
+</body>
+</html>

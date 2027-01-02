@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<title>📚 مكتبة PDF الشجرة | واحة الجبري</title>
+<style>
+:root{--bg:#0a0a0f;--card:#161b22;--item:#0d1117;--bd:#30363d;--txt:#e6edf3;--dim:#8b949e;--gold:#ffd700;--green:#7ee787;--red:#ff7b72;--cyan:#6ae3ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,Tahoma,sans-serif;padding:20px;line-height:1.7;min-height:100vh}
+.container{max-width:1000px;margin:0 auto}
+.header{text-align:center;padding:26px 20px;background:linear-gradient(135deg,#3d0a0a,#9f1e1e);border:2px solid var(--red);border-radius:20px;margin-bottom:20px}
+.header h1{color:#fff;font-size:1.8rem}.header p{color:#ffb3ab}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:14px}
+button,select,input{font-family:inherit;font-size:14px;border-radius:30px;padding:12px 20px}
+button{border:none;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.b-red{background:linear-gradient(135deg,#ff6b6b,#e85555);color:#fff}
+.b-gold{background:linear-gradient(135deg,#ffd700,#f0a500);color:#0a0a0f}
+.b-cyan{background:linear-gradient(135deg,#6ae3ff,#4dd4ff);color:#0a0a0f}
+.b-green{background:linear-gradient(135deg,#00ff88,#00cc6a);color:#0a0a0f}
+.b-dark{background:var(--card);color:var(--txt);border:2px solid var(--bd)}
+select,input{background:var(--card);color:var(--txt);border:2px solid var(--bd);outline:none}
+input{direction:ltr;text-align:left;font-family:monospace;min-width:170px}
+#q{flex:1;min-width:220px;direction:rtl;text-align:right;font-family:inherit}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:14px;text-align:center}
+.stat .num{font-size:1.6rem;font-weight:900;display:block}.stat .lbl{font-size:.8rem;color:var(--dim)}
+.box{background:var(--item);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:18px}
+.box h2{color:var(--gold);font-size:1.1rem;margin-bottom:10px}
+#status{text-align:center;padding:12px;border-radius:10px;margin-bottom:16px;background:rgba(255,215,0,.06);border:1px solid rgba(255,215,0,.3);color:var(--gold);font-weight:700}
+.repo{margin:18px 0 4px;color:var(--cyan);font-weight:900;direction:ltr;text-align:left;word-break:break-all}
+.folder{margin:12px 0 6px;color:var(--gold);font-weight:700;direction:ltr;text-align:left;word-break:break-all}
+.folder span,.repo span{color:var(--dim);font-weight:400}
+.file{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #1a1a2e;font-family:monospace;font-size:13px}
+.file .name{flex:1;min-width:180px;word-break:break-all;color:#ffb3ab;direction:ltr;text-align:left;cursor:pointer}
+.file .name:hover{text-decoration:underline}
+.file .size{color:var(--dim);font-size:11px;white-space:nowrap}
+.cat{background:rgba(255,215,0,.12);color:var(--gold);padding:2px 10px;border-radius:20px;font-size:11px;font-family:inherit;font-weight:700;white-space:nowrap}
+.read-tag{background:rgba(126,231,135,.12);color:var(--green);padding:2px 10px;border-radius:20px;font-size:11px;font-family:inherit;white-space:nowrap}
+.mini{background:transparent;border:1px solid var(--cyan);color:var(--cyan);border-radius:20px;padding:4px 13px;font-size:12px;cursor:pointer;font-weight:700;text-decoration:none}
+.mini.gold{border-color:var(--gold);color:var(--gold)}
+.mini.green{border-color:var(--green);color:var(--green)}
+.empty{text-align:center;color:#666;padding:20px;font-style:italic}
+.page-text{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px;font-size:14px;line-height:2;word-break:break-word;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start;white-space:pre-wrap}
+.page-text h3{color:var(--cyan);font-size:.95rem;margin-bottom:8px}
+.link-item{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #1a1a2e;font-family:monospace;font-size:12.5px}
+.link-item a{color:var(--green);word-break:break-all;direction:ltr;text-align:left;flex:1}
+.result{padding:14px;border-radius:10px;font-size:14px;margin-bottom:14px}
+.ok{background:rgba(46,160,67,.1);border:1px solid rgba(46,160,67,.4);color:var(--green)}
+.bad{background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.4);color:var(--red)}
+.loading{background:rgba(255,215,0,.06);border:1px solid rgba(255,215,0,.3);color:var(--gold)}
+.footer{text-align:center;color:var(--dim);font-size:13px;margin-top:26px;padding-top:18px;border-top:1px solid var(--bd)}
+@media(max-width:700px){body{padding:12px}.header h1{font-size:1.35rem}button,select,input{padding:10px 15px;font-size:13px}}
+@media print{
+ body{background:#fff;color:#000;padding:0}
+ .controls,#status,.mini,.header p:last-child{display:none!important}
+ .header{background:#fff;border:1px solid #000}.header h1{color:#000}
+ .box,.stat,.page-text{background:#fff;border-color:#999;color:#000}
+ .file .name,.repo,.folder,.box h2,.page-text h3{color:#000}
+ .cat,.read-tag{border:1px solid #999;color:#000;background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="header">
+  <h1>📚 مكتبة PDF الشجرة</h1>
+  <p>🛰️ واحة الجبري — Heaven Al-Jabri</p>
+  <p style="color:var(--dim);font-size:.9rem">يبحث في كل المستودعات عن PDF فقط ← يقرأ ← يصنّف ← يؤرشف ← يطبع ← يشارك ← ينشر</p>
+ </div>
+
+ <div class="controls">
+  <input type="text" id="owner" value="Jabri-web" dir="ltr" title="حساب GitHub">
+  <button class="b-red" id="scanBtn">🔍 1- ابحث في المستودعات</button>
+  <button class="b-cyan" id="readAllBtn" disabled>📖 اقرأ الكل</button>
+ </div>
+ <div class="controls">
+  <input type="text" id="q" placeholder="🔎 صفِّ باسم ملف أو مجلد أو مستودع أو تصنيف...">
+  <select id="catFilter"><option value="">كل التصنيفات</option></select>
+  <select id="repoFilter"><option value="">كل المستودعات</option></select>
+ </div>
+ <div class="controls">
+  <button class="b-gold" id="archiveBtn" disabled>🗄️ 4- أرشف (JSON)</button>
+  <button class="b-dark" id="printBtn">🖨️ 5- اطبع</button>
+  <button class="b-green" id="shareBtn">🔗 6- شارك المكتبة</button>
+  <button class="b-cyan" id="publishBtn" disabled>🚀 7- انشر (صفحة جاهزة)</button>
+ </div>
+
+ <div id="status">⏳ جارٍ البدء من الروت...</div>
+
+ <div class="stats">
+  <div class="stat"><span class="num" id="sRepos" style="color:var(--cyan)">0</span><span class="lbl">📦 مستودع</span></div>
+  <div class="stat"><span class="num" id="sPdf" style="color:var(--red)">0</span><span class="lbl">📕 ملف PDF</span></div>
+  <div class="stat"><span class="num" id="sCats" style="color:var(--gold)">0</span><span class="lbl">🏷️ تصنيف</span></div>
+  <div class="stat"><span class="num" id="sRead" style="color:var(--green)">0</span><span class="lbl">📖 قُرئ محتواه</span></div>
+  <div class="stat"><span class="num" id="sPages" style="color:var(--cyan)">0</span><span class="lbl">📄 صفحة مقروءة</span></div>
+ </div>
+
+ <div class="box" id="resultBox" style="display:none"><h2>📖 نتيجة القراءة</h2><div id="resultBody"></div></div>
+ <div class="box"><h2>📚 المكتبة — مستودع ← مجلد ← ملف مصنّف</h2><div id="list"><div class="empty">جارٍ البحث...</div></div></div>
+
+ <div class="footer">
+  <p>آخر بحث: <span id="lastScan" style="color:var(--green);font-weight:700">—</span></p>
+  <p style="margin-top:8px">© 2026 م/ عبدالله محمد ناصر الجبري — من صنعاء إلى العالم 🇾🇪</p>
+ </div>
+</div>
+
+<script>
+'use strict';
+var all=[], repos=[], lastRead=null;
+var ARCHIVE_KEY='jabri_pdf_library_archive_v1';
+var archive={}; try{archive=JSON.parse(localStorage.getItem(ARCHIVE_KEY)||'{}');}catch(e){archive={};}
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmtSize(b){if(!b)return '';if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB';}
+function rawUrl(it){return 'https://raw.githubusercontent.com/'+it.repo+'/HEAD/'+it.path.split('/').map(encodeURIComponent).join('/');}
+function keyOf(it){return it.repo+'/'+it.path;}
+function status(msg,ok){var el=document.getElementById('status');el.textContent=msg;
+ el.style.color=ok===false?'#ff7b72':(ok?'#7ee787':'#ffd700');}
+
+/* ═══ 3- التصنيف: من الاسم والمسار، ويُحسَّن بعد قراءة المحتوى ═══ */
+var RULES=[
+ ['🌳 شجرة الجبري JST',/jst|jabri[-_ ]?tree|tree|شجرة/i],
+ ['🔢 كولاتز OE',/collatz|odd[-_ ]?even|\boe\b|كولاتز/i],
+ ['ζ Zx',/zx|rieos|riemann|mother[-_ ]?function/i],
+ ['🌉 الجسر الفيزيائي',/bridge|physical|physics|photon|jabri_lab|جسر|فيزياء/i],
+ ['🔢 الأعداد الأولية Prime',/prime|أولي/i],
+ ['🗣️ بليغ Baleegh',/baleegh|baligh|بليغ/i],
+ ['🏆 Nobble',/nobble|nobel/i],
+ ['🧾 Checkout',/checkout/i],
+ ['📐 رياضيات',/math|theorem|proof|lemma|رياضيات|برهان/i],
+ ['📄 سيرة ووثائق',/cv|resume|bio|سيرة/i]
+];
+function classify(text){
+ for(var i=0;i<RULES.length;i++) if(RULES[i][1].test(text)) return RULES[i][0];
+ return '📦 عام';
+}
+
+/* ═══ 1- البحث: كل المستودعات، PDF فقط ═══ */
+async function scan(){
+ var btn=document.getElementById('scanBtn');
+ var owner=document.getElementById('owner').value.trim().split('/')[0];
+ btn.disabled=true; all=[]; repos=[]; var failed=[];
+ try{
+  status('⏳ جارٍ جلب مستودعات '+owner+' ...');
+  var r=await fetch('https://api.github.com/users/'+owner+'/repos?per_page=100&type=owner');
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  repos=(await r.json()).map(function(x){return x.full_name;}).sort();
+  for(var i=0;i<repos.length;i++){
+   status('⏳ '+(i+1)+'/'+repos.length+' — '+repos[i]+' — وجدنا '+all.length+' PDF');
+   try{
+    var res=await fetch('https://api.github.com/repos/'+repos[i]+'/git/trees/HEAD?recursive=1');
+    if(!res.ok){await new Promise(function(r){setTimeout(r,3000);});
+     res=await fetch('https://api.github.com/repos/'+repos[i]+'/git/trees/HEAD?recursive=1');}
+    if(!res.ok){failed.push(repos[i]+' (HTTP '+res.status+')');continue;}
+    var data=await res.json();
+    data.tree.filter(function(f){return f.type==='blob'&&/\.pdf$/i.test(f.path);})
+     .forEach(function(f){
+       var it={repo:repos[i],path:f.path,size:f.size||0};
+       it.cat=classify(it.repo+'/'+it.path);
+       var a=archive[keyOf(it)];
+       if(a){it.read=a;}
+       all.push(it);
+     });
+   }catch(e){failed.push(repos[i]+' ('+e.message+')');}
+  }
+  all.sort(function(a,b){return keyOf(a)<keyOf(b)?-1:1;});
+  status((failed.length?'⚠️ ':'✅ ')+repos.length+' مستودعًا ← '+all.length+' ملف PDF'+
+   (failed.length?' — فشل: '+failed.join('، ')+' — أعد البحث بعد دقائق':' فقط'),!failed.length);
+ }catch(e){
+  status('❌ فشل البحث: '+e.message+' — حد GitHub بلا توكن 60 طلب/ساعة، وكل جولة = 1 + عدد المستودعات',false);
+ }
+ document.getElementById('lastScan').textContent=new Date().toLocaleString('ar-EG');
+ fillFilters(); render();
+ btn.disabled=false;
+}
+
+/* ═══ العرض: مستودع ← مجلد ← ملف ═══ */
+function fillFilters(){
+ var cats={},rf=document.getElementById('repoFilter'),cf=document.getElementById('catFilter');
+ all.forEach(function(it){cats[it.cat]=1;});
+ cf.innerHTML='<option value="">كل التصنيفات</option>'+Object.keys(cats).sort()
+   .map(function(c){return '<option>'+esc(c)+'</option>';}).join('');
+ rf.innerHTML='<option value="">كل المستودعات</option>'+repos
+   .map(function(r){return '<option>'+esc(r)+'</option>';}).join('');
+}
+function visible(){
+ var q=document.getElementById('q').value.trim().toLowerCase();
+ var c=document.getElementById('catFilter').value;
+ var r=document.getElementById('repoFilter').value;
+ return all.filter(function(it){
+  if(c&&it.cat!==c)return false;
+  if(r&&it.repo!==r)return false;
+  if(q&&(keyOf(it)+' '+it.cat).toLowerCase().indexOf(q)===-1)return false;
+  return true;
+ });
+}
+function render(){
+ var items=visible(),box=document.getElementById('list');
+ document.getElementById('sRepos').textContent=repos.length;
+ document.getElementById('sPdf').textContent=all.length;
+ var cats={};all.forEach(function(it){cats[it.cat]=1;});
+ document.getElementById('sCats').textContent=Object.keys(cats).length;
+ var read=all.filter(function(it){return it.read;});
+ document.getElementById('sRead').textContent=read.length;
+ document.getElementById('sPages').textContent=read.reduce(function(s,it){return s+(it.read.pages||0);},0);
+ ['readAllBtn','archiveBtn','publishBtn'].forEach(function(id){
+   document.getElementById(id).disabled=!all.length;});
+ if(!items.length){box.innerHTML='<div class="empty">'+(all.length?'لا نتائج لهذه التصفية':'لا ملفات PDF')+'</div>';return;}
+ var byRepo={};
+ items.forEach(function(it){(byRepo[it.repo]=byRepo[it.repo]||[]).push(it);});
+ box.innerHTML=Object.keys(byRepo).sort().map(function(repo){
+  var byFolder={};
+  byRepo[repo].forEach(function(it){
+   var i=it.path.lastIndexOf('/');
+   var folder=i===-1?'📁 الروت (root)':'📁 '+it.path.slice(0,i);
+   (byFolder[folder]=byFolder[folder]||[]).push(it);
+  });
+  return '<div class="repo">📦 '+esc(repo)+' <span>('+byRepo[repo].length+' PDF)</span></div>'+
+   Object.keys(byFolder).sort().map(function(folder){
+    return '<div class="folder">'+esc(folder)+' <span>('+byFolder[folder].length+')</span></div>'+
+     byFolder[folder].map(function(it){
+      var idx=all.indexOf(it);
+      return '<div class="file">'+
+       '<span class="name" data-read="'+idx+'">📕 '+esc(it.path.split('/').pop())+'</span>'+
+       '<span class="cat">'+esc(it.cat)+'</span>'+
+       (it.read?'<span class="read-tag">📖 '+it.read.pages+' صفحة</span>':'')+
+       '<span class="size">'+fmtSize(it.size)+'</span>'+
+       '<button class="mini" data-read="'+idx+'">📖 اقرأ</button>'+
+       '<a class="mini gold" href="'+esc(rawUrl(it))+'" target="_blank" rel="noopener">▶ افتح</a>'+
+       '<button class="mini green" data-share="'+idx+'">🔗 شارك</button>'+
+      '</div>';
+     }).join('');
+   }).join('');
+ }).join('');
+}
+
+/* ═══ 2- قراءة المحتوى: نص + صفحات + روابط + بيانات ═══ */
+function loadPdfJs(){
+ return new Promise(function(resolve,reject){
+  if(window.pdfjsLib)return resolve(window.pdfjsLib);
+  var s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  s.onload=function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc=
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    resolve(window.pdfjsLib);};
+  s.onerror=function(){reject(new Error('تعذّر تحميل PDF.js (يلزم شبكة)'));};
+  document.head.appendChild(s);
+ });
+}
+async function readOne(it,show){
+ var lib=await loadPdfJs();
+ var pdf=await lib.getDocument(rawUrl(it)).promise;
+ var pages=[],links=[],words=0;
+ for(var i=1;i<=pdf.numPages;i++){
+  var page=await pdf.getPage(i);
+  var tc=await page.getTextContent();
+  var text=tc.items.map(function(x){return x.str;}).join(' ').replace(/\s+/g,' ').trim();
+  pages.push(text); words+=text?text.split(' ').length:0;
+  (await page.getAnnotations()).forEach(function(a){if(a.url)links.push({page:i,url:a.url});});
+ }
+ var meta={}; try{meta=(await pdf.getMetadata()).info||{};}catch(e){}
+ /* التصنيف يُعاد من المحتوى نفسه */
+ it.cat=classify(it.repo+'/'+it.path+' '+(meta.Title||'')+' '+pages.join(' ').slice(0,3000));
+ it.read={pages:pdf.numPages,words:words,links:links.length,
+          title:meta.Title||'',author:meta.Author||'',
+          first:(pages[0]||'').slice(0,500),at:new Date().toISOString()};
+ archive[keyOf(it)]=it.read;
+ try{localStorage.setItem(ARCHIVE_KEY,JSON.stringify(archive));}catch(e){}
+ lastRead={it:it,pages:pages,links:links,words:words,meta:meta};
+ if(show)renderResult();
+ render();
+ return lastRead;
+}
+async function readPdf(idx){
+ var it=all[idx],box=document.getElementById('resultBox'),body=document.getElementById('resultBody');
+ box.style.display='block';
+ body.innerHTML='<div class="result loading">⏳ جارٍ قراءة <span dir="ltr">'+esc(keyOf(it))+'</span> ...</div>';
+ box.scrollIntoView({behavior:'smooth',block:'start'});
+ try{await readOne(it,true);}
+ catch(e){body.innerHTML='<div class="result bad">❌ فشلت القراءة: '+esc(e.message||e)+'</div>';}
+}
+async function readAll(){
+ var btn=document.getElementById('readAllBtn');btn.disabled=true;
+ var todo=all.filter(function(it){return !it.read;});
+ for(var i=0;i<todo.length;i++){
+  status('📖 قراءة '+(i+1)+'/'+todo.length+' — '+todo[i].path);
+  try{await readOne(todo[i],false);}catch(e){}
+ }
+ status('✅ اكتملت قراءة المحتوى وأُرشفت في المتصفح',true);
+ btn.disabled=false;render();
+}
+function renderResult(){
+ var r=lastRead,it=r.it;
+ var html='<div class="controls"><button class="b-dark" id="closeResult">✖ إغلاق النتيجة</button></div>'+
+  '<div class="result ok">✅ <span dir="ltr">'+esc(keyOf(it))+'</span> — '+esc(it.cat)+'</div>';
+ if(r.meta.Title||r.meta.Author)html+='<div class="page-text">'+
+   (r.meta.Title?'<div>📄 <b>العنوان:</b> '+esc(r.meta.Title)+'</div>':'')+
+   (r.meta.Author?'<div>✍️ <b>المؤلف:</b> '+esc(r.meta.Author)+'</div>':'')+'</div>';
+ html+='<p style="margin-bottom:12px">📄 '+r.pages.length+' صفحة | 📝 '+r.words+' كلمة | 🔗 '+r.links.length+' رابط مضمّن</p>';
+ if(r.links.length)html+='<h2>🔗 الروابط المضمّنة</h2>'+r.links.map(function(l){
+   return '<div class="link-item"><span>p.'+l.page+'</span><a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.url)+'</a></div>';}).join('');
+ html+='<details><summary style="cursor:pointer;font-weight:900;margin-top:16px">📄 نص الصفحات ('+r.pages.length+') — اضغط للفتح والطي</summary>'+r.pages.map(function(t,i){
+   return '<div class="page-text"><h3>صفحة '+(i+1)+'</h3>'+
+    (t?esc(t.slice(0,4000))+(t.length>4000?' …':''):'<span style="color:var(--dim)">(لا نص — قد تكون صورة)</span>')+'</div>';}).join('')+'</details>';
+ html+='<div class="controls"><button class="b-gold" id="expRead">⬇️ تصدير القراءة</button>'+
+       '<button class="b-dark" id="printResult">🖨️ اطبع النتيجة</button></div>';
+ document.getElementById('resultBody').innerHTML=html;
+ document.getElementById('closeResult').addEventListener('click',function(){
+  document.getElementById('resultBody').innerHTML='';
+  document.getElementById('list').scrollIntoView({block:'start'});});
+ document.getElementById('printResult').addEventListener('click',function(){
+  var w=window.open('','_blank');
+  var doc='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">'+
+   '<meta name="viewport" content="width=device-width,initial-scale=1"><title>نتيجة القراءة</title>'+
+   '<style>body{font-family:system-ui,Tahoma,sans-serif;padding:20px;line-height:1.8;color:#111}'+
+   'a{color:#0969da;word-break:break-all}.page-text{border:1px solid #ccc;border-radius:10px;padding:12px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}</style></head><body>'+
+   document.getElementById('resultBody').innerHTML.replace(/<div class="controls">[\s\S]*?<\/div>/g,'')+
+   '<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>';
+  if(w){w.document.write(doc);w.document.close();}
+  else download('HTML-PRINT-read-result.html',doc,'text/html;charset=utf-8',this);
+ });
+ document.getElementById('expRead').addEventListener('click',function(){
+  var rep='📕 '+keyOf(it)+'\n🏷️ '+it.cat+'\n📄 '+r.pages.length+' صفحة | 📝 '+r.words+' كلمة\n';
+  r.pages.forEach(function(t,i){rep+='\n───── صفحة '+(i+1)+' ─────\n'+t+'\n';});
+  rep+='\n© 2026 م/ عبدالله محمد ناصر الجبري 🇾🇪\n';
+  download('TXT-READ-'+it.path.split('/').pop().replace(/\.pdf$/i,'')+'.txt',rep,'text/plain;charset=utf-8',this);
+ });
+}
+
+/* ═══ 4- الأرشفة ═══ */
+function download(name,text,type,anchor){
+ var url=URL.createObjectURL(new Blob([text],{type:type}));
+ var a=document.createElement('a');
+ a.href=url;a.download=name;a.textContent='⬇️ اضغط هنا لتنزيل '+name;
+ a.style.cssText='color:#7ee787;font-weight:900;text-decoration:underline;word-break:break-all';
+ if(anchor){anchor.parentNode.insertBefore(a,anchor.nextSibling);
+  a.style.display='block';a.style.margin='10px 0';a.scrollIntoView({block:'center'});}
+ else{var el=document.getElementById('status');el.innerHTML='';el.appendChild(a);}
+ a.click();setTimeout(function(){URL.revokeObjectURL(url);},120000);
+}
+function archiveExport(){
+ var data={library:'مكتبة PDF الشجرة — واحة الجبري',
+  owner:document.getElementById('owner').value.trim(),
+  exportedAt:new Date().toISOString(),repos:repos,totalPdf:all.length,
+  files:all.map(function(it){return {repo:it.repo,path:it.path,size:it.size,
+    category:it.cat,url:rawUrl(it),read:it.read||null};})};
+ download('JSON-ARCHIVE-tree-pdf-library-'+new Date().toISOString().slice(0,10)+'.json',
+   JSON.stringify(data,null,2),'application/json;charset=utf-8');
+}
+
+/* ═══ 6- المشاركة ═══ */
+async function share(title,url,text){
+ if(navigator.share){try{await navigator.share({title:title,url:url,text:text});return;}catch(e){if(e.name==='AbortError')return;}}
+ try{await navigator.clipboard.writeText(url);status('🔗 نُسخ الرابط: '+url,true);}
+ catch(e){prompt('انسخ الرابط:',url);}
+}
+
+/* ═══ 7- النشر: صفحة مكتبة ثابتة جاهزة للرفع ═══ */
+function publish(){
+ var rows=all.map(function(it){
+  return '<tr><td>'+esc(it.cat)+'</td><td dir="ltr">'+esc(it.repo)+'</td>'+
+   '<td dir="ltr"><a href="'+esc(rawUrl(it))+'">'+esc(it.path)+'</a></td>'+
+   '<td>'+fmtSize(it.size)+'</td><td>'+(it.read?it.read.pages+' صفحة':'—')+'</td></tr>';
+ }).join('\n');
+ var page='<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="UTF-8">'+
+  '<meta name="viewport" content="width=device-width,initial-scale=1">'+
+  '<title>📚 مكتبة PDF الشجرة | واحة الجبري</title>'+
+  '<style>body{font-family:system-ui,Tahoma,sans-serif;background:#0a0a0f;color:#e6edf3;padding:20px;line-height:1.7}'+
+  'h1{text-align:center;color:#ffd700}table{width:100%;border-collapse:collapse;font-size:13px}'+
+  'th,td{border:1px solid #30363d;padding:8px;text-align:right;word-break:break-all}th{background:#161b22;color:#ffd700}'+
+  'a{color:#6ae3ff}.footer{text-align:center;color:#8b949e;margin-top:24px}</style></head><body>'+
+  '<h1>📚 مكتبة PDF الشجرة</h1><p style="text-align:center">'+repos.length+' مستودعًا — '+all.length+' ملف PDF — نُشرت '+
+  new Date().toLocaleString('ar-EG')+'</p>'+
+  '<table><tr><th>التصنيف</th><th>المستودع</th><th>الملف</th><th>الحجم</th><th>الصفحات</th></tr>\n'+rows+
+  '\n</table><div class="footer">© 2026 م/ عبدالله محمد ناصر الجبري — من صنعاء إلى العالم 🇾🇪</div></body></html>';
+ download('HTML-LIBRARY-tree-pdf-library.html',page,'text/html;charset=utf-8');
+}
+
+/* ═══ الأحداث ═══ */
+document.getElementById('scanBtn').addEventListener('click',scan);
+document.getElementById('readAllBtn').addEventListener('click',readAll);
+document.getElementById('archiveBtn').addEventListener('click',archiveExport);
+document.getElementById('publishBtn').addEventListener('click',publish);
+document.getElementById('printBtn').addEventListener('click',function(){window.print();});
+document.getElementById('shareBtn').addEventListener('click',function(){
+ share('📚 مكتبة PDF الشجرة | واحة الجبري',location.href,
+   repos.length+' مستودعًا — '+all.length+' ملف PDF مصنّفًا ومؤرشفًا');});
+['q','catFilter','repoFilter'].forEach(function(id){
+ document.getElementById(id).addEventListener('input',render);});
+document.getElementById('list').addEventListener('click',function(e){
+ var s=e.target.closest('[data-share]');
+ if(s){var it=all[+s.getAttribute('data-share')];
+   share('📕 '+it.path.split('/').pop(),rawUrl(it),it.cat+' — '+it.repo);return;}
+ var el=e.target.closest('[data-read]');
+ if(el)readPdf(+el.getAttribute('data-read'));
+});
+scan(); /* يبدأ وحده من الروت، بلا أعذار */
+</script>
+</body>
+</html>

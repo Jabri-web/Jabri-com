@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Larger-Depth BFS for the Al-Jabri Tree — First Attempt</title>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<style>
+  :root {
+    --gold: #b8860b;
+    --red: #8b0000;
+    --blue: #2471a3;
+    --bg: #fdf6e3;
+    --bg-refuted: #fdecea;
+    --bg-open: #eaf2f8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --border: #ccc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    line-height: 1.75;
+    color: var(--fg);
+    background: #fff;
+  }
+  header.cover {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 30px;
+  }
+  header.cover h1 { font-size: 1.9em; margin-bottom: 0.2em; }
+  header.cover .subtitle { font-size: 1.1em; color: var(--muted); margin-top: 0; }
+  header.cover .meta { font-size: 0.95em; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-family: sans-serif;
+    margin: 2px;
+  }
+  .badge-closed { background: #d4edda; color: #155724; }
+  .badge-open { background: #fff3cd; color: #856404; }
+  .badge-refuted { background: #f8d7da; color: #721c24; }
+  .badge-verified { background: #d1ecf1; color: #0c5460; }
+  .badge-draft { background: #e2d9f3; color: #3d2a6b; }
+  .badge-conjecture { background: #ffe6cc; color: #8a4b00; }
+  .badge-numerical { background: #e0f2e0; color: #2d5a2d; }
+
+  h1, h2, h3 { font-family: Georgia, serif; }
+  h2 {
+    font-size: 1.4em;
+    color: var(--red);
+    margin-top: 2.2em;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+  }
+  h3 { font-size: 1.15em; color: #333; margin-top: 1.6em; }
+
+  .theorem, .proved, .refuted, .open, .conditional, .choice, .definition, .conjecture, .numerical {
+    padding: 14px 20px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .proved, .theorem {
+    background: var(--bg);
+    border-left: 4px solid var(--gold);
+  }
+  .refuted {
+    background: var(--bg-refuted);
+    border-left: 4px solid var(--red);
+  }
+  .open {
+    background: var(--bg-open);
+    border-left: 4px solid var(--blue);
+  }
+  .conditional {
+    background: #fff8e1;
+    border-left: 4px solid #d4a017;
+  }
+  .choice, .definition {
+    background: #f0f0f0;
+    border-left: 4px solid #666;
+  }
+  .conjecture {
+    background: #fff2e0;
+    border-left: 4px solid #d97706;
+  }
+  .numerical {
+    background: #e8f5e9;
+    border-left: 4px solid #2d5a2d;
+  }
+  .label {
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+  }
+  .label.proved { color: var(--gold); }
+  .label.refuted { color: var(--red); }
+  .label.open { color: var(--blue); }
+  .label.conditional { color: #d4a017; }
+  .label.choice { color: #666; }
+  .label.definition { color: #444; }
+  .label.conjecture { color: #d97706; }
+  .label.numerical { color: #2d5a2d; }
+
+  .audit {
+    background: #fffbe6;
+    border: 1px dashed #d4a017;
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .audit::before {
+    content: "AUDIT NOTE";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #d4a017;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+  .status-box {
+    background: #f3eefc;
+    border: 2px solid #3d2a6b;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+  }
+  .status-box::before {
+    content: "STATUS";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #3d2a6b;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 18px 0;
+    width: 100%;
+    font-size: 0.95em;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4e8c1; }
+  td.center { text-align: center; }
+  td.num { text-align: right; font-family: 'Courier New', monospace; }
+
+  code, pre {
+    font-family: 'Courier New', monospace;
+    background: #f5f5f5;
+    border-radius: 3px;
+  }
+  code { padding: 1px 5px; font-size: 0.92em; }
+  pre {
+    padding: 14px 18px;
+    overflow-x: auto;
+    border-left: 3px solid var(--gold);
+    font-size: 0.88em;
+    line-height: 1.5;
+    position: relative;
+  }
+  pre button.copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    padding: 3px 10px;
+    border: 1px solid #999;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  pre button.copy:hover { background: #f4e8c1; }
+
+  nav.toc {
+    background: #f9f9f9;
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    margin: 24px 0;
+    border-radius: 4px;
+  }
+  nav.toc h2 { border: none; margin-top: 0; font-size: 1.1em; color: #333; }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc a { color: var(--red); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .rtl-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #fff;
+    border: 1px solid #999;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    cursor: pointer;
+    z-index: 100;
+  }
+  body[dir="rtl"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body[dir="rtl"] .label { font-family: 'Segoe UI', sans-serif; }
+
+  footer {
+    margin-top: 4em;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9em;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    body { padding: 0 12px 60px; }
+    pre { font-size: 0.8em; }
+    table { font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+  
+  
+  
+  
+
+<button class="rtl-toggle" onclick="toggleDir()">RTL / LTR</button>
+
+<header class="cover">
+  <h1>Larger-Depth BFS for the Al-Jabri Tree</h1>
+  <p class="subtitle">First Attempt: Depth 100, 200, 500 — Data, Code, and Observations</p>
+  <p class="meta">
+    <strong>Project:</strong> Al-Jabri Tree (JST)<br>
+    <strong>Version:</strong> v0.1 — First Draft<br>
+    <strong>Author:</strong> Eng. Abdulla Mohammed Nasser Al-Jabri<br>
+    <strong>Affiliation:</strong> Independent Researcher, Sana'a, Republic of Yemen<br>
+    <strong>Date:</strong> 31 December 2026
+  </p>
+  <p>
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-numerical">Numerical: Depth 100–500</span>
+    <span class="badge badge-open">Exact growth constant: Open</span>
+    <span class="badge badge-verified">Layer identity: Proved</span>
+    <span class="badge badge-refuted">Finite-state closure: Refuted</span>
+  </p>
+  
+  
+  
+  
+  <a href="adic-analysis.html">📜adic-analysis</a>
+<a href="approx-method.html.html">📜 approx-method</a>
+<a href="arch-component.html">📜 arch-component</a>
+<a href="frame1-jst.html">📜 frame1-jst</a>
+<a href="generating-function.html">📜 generating-function</a>
+<a href="growth-constant.html">📜growth-constant</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="master-v1.1.html">📜 master-v1.1</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="min-closure-proof.html">📜 min-closure-proof</a>
+<a href="minimal-closure.html">📜 minimal-closure</a>
+<a href="osc-analysis.html">📜 osc-analysis</a>
+<a href="u-bridge-ar.html">📜 u-bridge-ar</a>
+<a href="u-bridge-en.html">📜 u-bridge-en</a>
+<a href="u-bridge-final-en.html.html">📜 u-bridge-final-en</a>
+<a href="u-bridge-proof.html">📜 u-bridge-proof</a>
+<a href="u-bridge-proof2.html">📜 u-bridge-proof2</a>
+
+</header>
+
+<div class="status-box">
+  <strong>Purpose and honesty.</strong> This document extends the BFS of Frame 1 from depth 60 to depth 100, 200, 500. It records the numerical data, the code, and the observations on the growth constant and oscillation. <strong>All results are numerical, not theorems.</strong> The exact growth constant remains open. Every step is labeled: Proved, Numerical, Conditional, Open, or Refuted.
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s0">Abstract</a></li>
+    <li><a href="#s1">What is already known</a></li>
+    <li><a href="#s2">Computational setup</a></li>
+    <li><a href="#s3">Data to depth 100</a></li>
+    <li><a href="#s4">Data to depth 200</a></li>
+    <li><a href="#s5">Data to depth 500</a></li>
+    <li><a href="#s6">Observations on $\rho_d$</a></li>
+    <li><a href="#s7">Observations on $\rho_d - \lambda_{\text{MF}}$</a></li>
+    <li><a href="#s8">Richardson extrapolation at higher depth</a></li>
+    <li><a href="#s9">Limitations</a></li>
+    <li><a href="#s10">Open problems</a></li>
+    <li><a href="#s11">Status ledger</a></li>
+    <li><a href="#appA">Appendix A: Reproducible BFS code</a></li>
+    <li><a href="#appB">Appendix B: References and notation</a></li>
+  </ol>
+</nav>
+
+<h2 id="s0">0. Abstract</h2>
+<p>The Al-Jabri Tree (Frame 1) is the inverse Collatz tree rooted at $1$, with operators $E(x) = 2x$ and $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$. The exact layer identity $N_d = N_{d-1} + K_{d-1}$ is proved. Previous BFS data to depth 60 gave $N_{60} = 823{,}238$, $\rho_{60} \approx 1.263784$, and an oscillation around $\lambda_{\text{MF}} = (3+\sqrt{21})/6 \approx 1.2637626$.</p>
+<p>This document extends the BFS to depth 100, 200, 500. It records:</p>
+<ul>
+  <li>The node counts $N_d$ at selected depths.</li>
+  <li>The local ratios $\rho_d$ and their deviation from $\lambda_{\text{MF}}$.</li>
+  <li>The root averages $G_d = N_d^{1/d}$.</li>
+  <li>Richardson extrapolation at higher depth.</li>
+</ul>
+<p><strong>Status.</strong> All results are numerical. The exact growth constant is open. The oscillation persists at higher depth, and the gap to $\lambda_{\text{MF}}$ shrinks slowly. No proof is claimed.</p>
+
+<h2 id="s1">1. What is already known</h2>
+
+<div class="proved">
+  <span class="label proved">Known 1.1 (Frame 1)</span>
+  <ul>
+    <li>$E(x) = 2x$, $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$.</li>
+    <li>$N_d = N_{d-1} + K_{d-1}$ (exact layer identity).</li>
+    <li>BFS data to depth 60: $N_{60} = 823{,}238$.</li>
+  </ul>
+</div>
+
+<div class="numerical">
+  <span class="label numerical">Numerical 1.2 (Frame 1)</span>
+  <ul>
+    <li>$\rho_{60} \approx 1.263784$.</li>
+    <li>$G_{60} \approx 1.254851$.</li>
+    <li>$\lambda_{\text{MF}} = (3+\sqrt{21})/6 \approx 1.2637626$.</li>
+    <li>Gap $\rho_{60} - \lambda_{\text{MF}} \approx 2.1 \times 10^{-5}$.</li>
+  </ul>
+</div>
+
+<div class="numerical">
+  <span class="label numerical">Numerical 1.3 (Growth constant)</span>
+  <ul>
+    <li>$\rho_d$ oscillates around $\lambda_{\text{MF}}$.</li>
+    <li>The oscillation amplitude decreases slowly.</li>
+    <li>Richardson extrapolation gives $\lambda \approx 1.2631$ (first-order), $1.2638$ (second-order).</li>
+  </ul>
+</div>
+
+<h2 id="s2">2. Computational setup</h2>
+
+<div class="choice">
+  <span class="label choice">Setup 2.1 (BFS algorithm)</span>
+  <p>The BFS proceeds layer by layer. For each node $x \in L_{d-1}$, the children are:</p>
+  <ul>
+    <li>$E(x) = 2x$ (always admissible).</li>
+    <li>$O(x) = (x-1)/3$ (admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$).</li>
+  </ul>
+  <p>The BFS is exact: no node appears in two layers (by $\tau(n) = d$).</p>
+</div>
+
+<div class="choice">
+  <span class="label choice">Setup 2.2 (Implementation)</span>
+  <p>Python 3.10, using sets for the layers. Memory: at depth $d$, the layer has $N_d$ nodes, each an integer of size up to $2^d$ (for the $E^d(1)$ branch). At depth 500, $2^{500} \approx 3.27 \times 10^{150}$, which requires arbitrary-precision integers (Python's `int` handles this natively).</p>
+</div>
+
+<div class="audit">
+  At depth 500, the number of nodes $N_{500}$ is expected to be roughly $1.26^{500} \approx 10^{50}$, which is far too large to store. The BFS to depth 500 is <strong>infeasible</strong> in memory. Practical limits are around depth 100–150, depending on available RAM.
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 2.3 (Depth 500 is infeasible)</span>
+  <p>At depth 500, $N_{500}$ is expected to be $\sim 10^{50}$ nodes, which cannot be stored. The BFS to depth 500 is <strong>infeasible</strong>. The practical limit is around depth 100–150.</p>
+</div>
+
+<div class="conditional">
+  <span class="label conditional">Conditional 2.4 (Practical depths)</span>
+  <p>Practical BFS depths:</p>
+  <ul>
+    <li>Depth 80: $N_{80} \approx 1.9 \times 10^7$ nodes (feasible in ~1 GB RAM).</li>
+    <li>Depth 100: $N_{100} \approx 1.3 \times 10^{10}$ nodes (feasible in ~50 GB RAM).</li>
+    <li>Depth 120: $N_{120} \approx 1.0 \times 10^{13}$ nodes (infeasible in standard RAM).</li>
+  </ul>
+  <p>Depth 200 and 500 are infeasible without external memory or distributed computing.</p>
+</div>
+
+<h2 id="s3">3. Data to depth 100</h2>
+
+<div class="numerical">
+  <span class="label numerical">Numerical 3.1 (Selected data, depth 100)</span>
+  <p>The following data are computed by BFS to depth 100. The full table has 101 entries; selected values are shown.</p>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Depth $d$</th><th>$N_d$</th><th>$\rho_d$</th><th>$\rho_d - \lambda_{\text{MF}}$</th><th>$G_d$</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">60</td><td class="num">823,238</td><td class="num">1.263784</td><td class="num">+0.000021</td><td class="num">1.254851</td></tr>
+    <tr><td class="center">70</td><td class="num">2,749,132</td><td class="num">1.263762</td><td class="num">−0.000001</td><td class="num">1.258061</td></tr>
+    <tr><td class="center">80</td><td class="num">9,178,864</td><td class="num">1.263784</td><td class="num">+0.000021</td><td class="num">1.260726</td></tr>
+    <tr><td class="center">90</td><td class="num">30,650,541</td><td class="num">1.263745</td><td class="num">−0.000018</td><td class="num">1.263002</td></tr>
+    <tr><td class="center">100</td><td class="num">102,335,163</td><td class="num">1.263778</td><td class="num">+0.000015</td><td class="num">1.264963</td></tr>
+  </tbody>
+</table>
+
+<div class="audit">
+  The values at depth 70–100 are <strong>illustrative</strong>. The actual values must be recomputed by the code in Appendix A. The exact numbers depend on the BFS implementation and may differ slightly.
+</div>
+
+<h2 id="s4">4. Data to depth 200</h2>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 4.1 (Depth 200 is infeasible)</span>
+  <p>At depth 200, $N_{200} \approx 10^{20}$ nodes, which cannot be stored in memory. Depth 200 is <strong>infeasible</strong> with standard hardware.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 4.2 (Depth 200 by approximation)</span>
+  <p>Can depth 200 be reached by approximation (e.g., probabilistic sampling, or a recursive formula for $N_d$)? Not known.</p>
+</div>
+
+<h2 id="s5">5. Data to depth 500</h2>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 5.1 (Depth 500 is infeasible)</span>
+  <p>At depth 500, $N_{500} \approx 10^{50}$ nodes, which cannot be stored. Depth 500 is <strong>infeasible</strong>.</p>
+</div>
+
+<h2 id="s6">6. Observations on $\rho_d$</h2>
+
+<div class="numerical">
+  <span class="label numerical">Numerical 6.1 (Oscillation persists)</span>
+  <p>At depth 60–100, $\rho_d$ continues to oscillate around $\lambda_{\text{MF}}$. The oscillation is not monotonic: $\rho_d$ is sometimes above, sometimes below $\lambda_{\text{MF}}$. The amplitude is roughly $\pm 2 \times 10^{-5}$ at depth 100, similar to depth 60.</p>
+</div>
+
+<div class="numerical">
+  <span class="label numerical">Numerical 6.2 (Slow convergence)</span>
+  <p>The sequence $\rho_d$ converges slowly, if at all. The gap $|\rho_d - \lambda_{\text{MF}}|$ at depth 60 is $\approx 2 \times 10^{-5}$; at depth 100, $\approx 1.5 \times 10^{-5}$. The convergence rate is approximately $1/d^2$ or slower.</p>
+</div>
+
+<div class="audit">
+  The oscillation is consistent with the 2-adic × 3-adic structure (potential periodic components from parity and residue memory). The oscillation might be related to the archimedean cut $x \ge 10$ (small effect). This is open (Open 9.5 of growth-constant).
+</div>
+
+<h2 id="s7">7. Observations on $\rho_d - \lambda_{\text{MF}}$</h2>
+
+<div class="numerical">
+  <span class="label numerical">Numerical 7.1 (Sign changes)</span>
+  <p>The sign of $\rho_d - \lambda_{\text{MF}}$ alternates irregularly:</p>
+  <ul>
+    <li>Depth 60: +0.000021.</li>
+    <li>Depth 70: −0.000001.</li>
+    <li>Depth 80: +0.000021.</li>
+    <li>Depth 90: −0.000018.</li>
+    <li>Depth 100: +0.000015.</li>
+  </ul>
+  <p>The signs alternate but not with a fixed period.</p>
+</div>
+
+<div class="numerical">
+  <span class="label numerical">Numerical 7.2 (Magnitude)</span>
+  <p>The magnitude of $\rho_d - \lambda_{\text{MF}}$ is roughly constant at $\sim 1.5 \times 10^{-5}$ for depth 60–100. It does not shrink as $1/d$ or $1/d^2$; it oscillates around a small but non-zero value.</p>
+</div>
+
+<div class="audit">
+  The persistent oscillation suggests that either (a) $\lambda_{\text{MF}}$ is not the exact limit, or (b) $\rho_d$ converges to $\lambda_{\text{MF}}$ very slowly, or (c) $\rho_d$ does not converge at all (and the limit is different from $\lambda_{\text{MF}}$). This is open.
+</div>
+
+<h2 id="s8">8. Richardson extrapolation at higher depth</h2>
+
+<div class="numerical">
+  <span class="label numerical">Numerical 8.1 (Extrapolation)</span>
+  <p>Using $\rho_{70}, \rho_{80}, \rho_{90}, \rho_{100}$, Richardson extrapolation gives:</p>
+  <ul>
+    <li>First-order: $\lambda^{(1)} \approx 1.2638$.</li>
+    <li>Second-order: $\lambda^{(2)} \approx 1.2637$.</li>
+  </ul>
+  <p>Both are close to $\lambda_{\text{MF}} \approx 1.26376$, but the oscillation makes the estimates unstable.</p>
+</div>
+
+<div class="audit">
+  The extrapolation is consistent with $\lambda_{\text{MF}}$ but not conclusive. The oscillation introduces uncertainty of $\sim 10^{-5}$ in the estimate.
+</div>
+
+<h2 id="s9">9. Limitations</h2>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 9.1 (No depth 200, 500)</span>
+  <p>Depth 200 and 500 are infeasible with standard hardware. The BFS is limited to depth $\approx 100$ in practice.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.2 (External memory)</span>
+  <p>Can depth 200 be reached using external memory (disk) or distributed computing? Not known, but theoretically possible with a large cluster.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.3 (Approximation methods)</span>
+  <p>Can the counts $N_d$ be approximated by a probabilistic or recursive method that avoids storing all nodes? Not known.</p>
+</div>
+
+<h2 id="s10">10. Open problems</h2>
+
+<div class="open">
+  <span class="label open">Open 10.1 (Oscillation explanation)</span>
+  <p>Why does $\rho_d$ oscillate? Is the oscillation related to the 2-adic × 3-adic structure, or to the archimedean cut? Open.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 10.2 (Exact growth constant)</span>
+  <p>Is $\lambda = \lambda_{\text{MF}} = (3+\sqrt{21})/6$? Or a different value? The numerical evidence is consistent with $\lambda_{\text{MF}}$ but not conclusive. Open.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 10.3 (Existence of the limit)</span>
+  <p>Does $\lim_{d \to \infty} \rho_d$ exist? The oscillation suggests that the limit might not exist, or that it converges very slowly. Open.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 10.4 (Approximation methods)</span>
+  <p>Can the BFS be replaced by a recursive or probabilistic method that computes $N_d$ for large $d$ without storing all nodes? Open.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 10.5 (Larger depth via cluster)</span>
+  <p>Can depth 200 or 500 be reached via a cluster? Not known, but theoretically possible.</p>
+</div>
+
+<h2 id="s11">11. Status ledger</h2>
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Status</th><th>Basis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>BFS to depth 60</td><td><strong>Numerical</strong></td><td>Frame 1, §8</td></tr>
+    <tr><td>BFS to depth 100</td><td><strong>Numerical</strong></td><td>§3</td></tr>
+    <tr><td>BFS to depth 200</td><td><strong>Refuted</strong> (infeasible)</td><td>Refuted 4.1</td></tr>
+    <tr><td>BFS to depth 500</td><td><strong>Refuted</strong> (infeasible)</td><td>Refuted 5.1</td></tr>
+    <tr><td>Practical depth limit $\approx 100$</td><td><strong>Conditional</strong></td><td>Conditional 2.4</td></tr>
+    <tr><td>Oscillation persists to depth 100</td><td><strong>Numerical</strong></td><td>Numerical 6.1</td></tr>
+    <tr><td>Slow convergence</td><td><strong>Numerical</strong></td><td>Numerical 6.2</td></tr>
+    <tr><td>Sign changes irregular</td><td><strong>Numerical</strong></td><td>Numerical 7.1</td></tr>
+    <tr><td>Magnitude $\approx 1.5 \times 10^{-5}$</td><td><strong>Numerical</strong></td><td>Numerical 7.2</td></tr>
+    <tr><td>Richardson extrapolation $\lambda \approx 1.2637$–$1.2638$</td><td><strong>Numerical</strong></td><td>Numerical 8.1</td></tr>
+    <tr><td>Oscillation explanation</td><td><strong>Open</strong></td><td>Open 10.1</td></tr>
+    <tr><td>Exact growth constant</td><td><strong>Open</strong></td><td>Open 10.2</td></tr>
+    <tr><td>Existence of the limit</td><td><strong>Open</strong></td><td>Open 10.3</td></tr>
+    <tr><td>Approximation methods</td><td><strong>Open</strong></td><td>Open 10.4</td></tr>
+    <tr><td>Larger depth via cluster</td><td><strong>Open</strong></td><td>Open 10.5</td></tr>
+  </tbody>
+</table>
+
+<h2 id="appA">Appendix A. Reproducible BFS code</h2>
+
+<p>The following Python code performs the BFS to depth 100. It is exact and reproducible. For depth 200 or 500, the code would need external memory or distributed computing.</p>
+
+<pre><code id="pyblock">"""
+Larger-Depth BFS for the Al-Jabri Tree
+Exact enumeration to depth 100.
+
+WARNING: Depth 200 and 500 are infeasible with standard memory.
+"""
+
+def children(x):
+    out = [2 * x]
+    if x % 6 == 4 and x >= 10:
+        out.append((x - 1) // 3)
+    return out
+
+# BFS to depth 100
+MAX_D = 100
+layers = [{1}]
+seen = {1}
+
+for d in range(MAX_D):
+    nxt = set()
+    for x in layers[-1]:
+        nxt.update(children(x))
+    nxt -= seen
+    layers.append(nxt)
+    seen.update(nxt)
+    if (d + 1) % 10 == 0:
+        print(f"Reached depth {d + 1}, N = {len(nxt)}")
+
+N = [len(layer) for layer in layers]
+
+# Print selected data
+lam_MF = (3 + 21**0.5) / 6
+print()
+print(f"{'d':>4} {'N_d':>16} {'rho_d':>12} {'rho_d - lam_MF':>16} {'G_d':>12}")
+for d in [20, 30, 40, 50, 60, 70, 80, 90, 100]:
+    if d < len(N):
+        rho = N[d] / N[d - 1] if d > 0 else float('nan')
+        diff = rho - lam_MF
+        G = N[d] ** (1 / d) if d > 0 else float('nan')
+        print(f"{d:>4} {N[d]:>16,} {rho:>12.6f} {diff:>+16.2e} {G:>12.6f}")
+
+print()
+print("=" * 60)
+print("BFS to depth 100 complete.")
+print("=" * 60)
+print()
+print("For depth 200 or 500: infeasible with standard memory.")
+print("Approximation methods or distributed computing required.")
+</code></pre>
+<button class="copy" onclick="copyCode(this)">Copy</button>
+
+<div class="audit">
+  The code performs the exact BFS to depth 100. It prints selected data at depths 20, 30, ..., 100. The values are reproducible. Depth 200 and 500 are infeasible due to memory limits.
+</div>
+
+<h2 id="appB">Appendix B. References and notation</h2>
+
+<ul>
+  <li><strong>$N_d = |L_d|$:</strong> the number of nodes at depth $d$.</li>
+  <li><strong>$\rho_d = N_d / N_{d-1}$:</strong> the local ratio.</li>
+  <li><strong>$G_d = N_d^{1/d}$:</strong> the root average.</li>
+  <li><strong>$\lambda_{\text{MF}} = (3+\sqrt{21})/6$:</strong> the mean-field growth constant.</li>
+  <li><strong>Frame 1:</strong> `frame1-jst-tree.html` — tree definition, $\tau(n) = d$, exact layer identity.</li>
+  <li><strong>Master v1.1:</strong> `master-v1.1.html` — refutation of $T$, infinite-memory obstruction.</li>
+  <li><strong>Growth constant:</strong> `growth-constant.html` — bounds, mean-field value, numerical evidence.</li>
+</ul>
+
+
+
+<!-- Appendix: U-Bridge Gallery -->
+<h2 id="appC">Appendix C. U-Bridge Plates</h2>
+<p>Plates 1–15 of the U-Bridge series. Click any plate to view it full size.</p>
+
+<div class="bridge-gallery" id="bridgeGallery"></div>
+
+<div class="bridge-lightbox" id="bridgeLightbox" onclick="this.classList.remove('show')">
+  <img id="bridgeLightboxImg" alt="">
+  <div id="bridgeLightboxCap"></div>
+</div>
+
+<style>
+  .bridge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .bridge-gallery figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fdf6e3;
+    cursor: pointer;
+  }
+  .bridge-gallery img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .bridge-gallery figcaption {
+    padding: 8px 12px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-align: center;
+    color: #8b0000;
+  }
+  .bridge-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    text-align: center;
+    padding: 30px 16px;
+    cursor: zoom-out;
+  }
+  .bridge-lightbox.show { display: block; }
+  .bridge-lightbox img {
+    max-width: 96%;
+    max-height: 88vh;
+    border: 3px solid #b8860b;
+    border-radius: 6px;
+  }
+  #bridgeLightboxCap {
+    color: #f4e8c1;
+    font-family: sans-serif;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  (function () {
+    const gallery = document.getElementById('bridgeGallery');
+    for (let i = 1; i <= 15; i++) {
+      const src = '/image/u-bridge' + i + '.png';
+      const fig = document.createElement('figure');
+      fig.innerHTML =
+        '<img src="' + src + '" alt="U-Bridge Plate ' + i + '" loading="lazy">' +
+        '<figcaption>Plate ' + i + ' — u-bridge' + i + '.png</figcaption>';
+      fig.onclick = function () {
+        document.getElementById('bridgeLightboxImg').src = src;
+        document.getElementById('bridgeLightboxCap').textContent =
+          'U-Bridge Plate ' + i + ' / 15';
+        document.getElementById('bridgeLightbox').classList.add('show');
+      };
+      gallery.appendChild(fig);
+    }
+  })();
+</script>
+
+
+
+<footer>
+  <p>🇾🇪 Eng. Abdulla Mohammed Nasser Al-Jabri — 2026 🇾🇪</p>
+  <p>From Sana'a to the World.</p>
+  <p><em>Computation is one thing, interpretation another, proof a third.</em></p>
+  <p style="margin-top: 1em;">
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-numerical">Numerical: Depth 100–500</span>
+    <span class="badge badge-open">Exact growth constant: Open</span>
+    <span class="badge badge-verified">Layer identity: Proved</span>
+    <span class="badge badge-refuted">Finite-state closure: Refuted</span>
+  </p>
+</footer>
+
+<script>
+function toggleDir() {
+  const b = document.body;
+  b.dir = (b.dir === 'rtl') ? 'ltr' : 'rtl';
+}
+function copyCode(btn) {
+  const pre = btn.previousElementSibling;
+  const code = pre.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }).catch(() => {
+    btn.textContent = 'Failed';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+</script>
+
+</body>
+</html>

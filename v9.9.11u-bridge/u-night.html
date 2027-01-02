@@ -1,0 +1,59 @@
+<!-- زر ليل / نهار — النسخة المصححة — امسح القديم والصق هذا -->
+<style>
+  #themeBtn{
+    position:fixed; bottom:18px; left:18px; z-index:9999;
+    width:52px; height:52px; border-radius:50%;
+    border:1px solid #999; background:#fff; color:#222;
+    font-size:22px; cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);
+  }
+  /* الوضع الليلي — يغطي كل عناصر هذا الملف */
+  body.dark{ background:#121212 !important; color:#e8e8e8 !important; }
+  body.dark h1, body.dark h2, body.dark h3, body.dark h4{ color:#8ab4ff !important; }
+  body.dark a{ color:#8ab4ff !important; }
+  body.dark header p, body.dark .small, body.dark footer{ color:#bbb !important; }
+  body.dark nav.main,
+  body.dark .card,
+  body.dark .status,
+  body.dark pre,
+  body.dark blockquote,
+  body.dark .corr{ background:#1e1e1e !important; border-color:#333 !important; color:#e8e8e8 !important; }
+  body.dark .card.oasis{ background:#2a2410 !important; border-color:#8a6d00 !important; }
+  body.dark .card.new{ border-color:#2a7a3a !important; }
+  body.dark .part{ background:#1a3a5c !important; color:#fff !important; }
+  body.dark table, body.dark th, body.dark td{ color:#e8e8e8 !important; border-color:#444 !important; }
+  body.dark th{ background:#2a2a2a !important; color:#fff !important; }
+  body.dark tr:nth-child(even) td{ background:#1a1a1a !important; }
+  body.dark pre{ background:#1a1a1a !important; }
+  body.dark blockquote{ background:#1a2a1e !important; }
+  body.dark .corr{ background:#2a2410 !important; }
+  body.dark .badge{ background:#2a7a3a !important; }
+  body.dark .badge.open{ background:#8a1f1f !important; }
+  body.dark #themeBtn{ background:#222 !important; color:#fff !important; border-color:#555 !important; }
+  body.dark .jst-group summary,
+  body.dark .jst-type-title,
+  body.dark .jst-preview-title{ color:#f5ede0 !important; }
+  body.dark .jst-search{ background:#1e1e1e; color:#e8e8e8; }
+  body.dark .jst-preview-head{ background:#2a2410 !important; }
+  body.dark .jst-preview-btns button,
+  body.dark .jst-preview-btns a{ background:#1e1e1e !important; color:#f5ede0 !important; }
+</style>
+
+<button id="themeBtn" title="ليل / نهار">🌙</button>
+
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  var saved = null;
+  try{ saved = localStorage.getItem('jst-theme'); }catch(e){}
+  if(saved === 'dark'){
+    document.body.classList.add('dark');
+    btn.textContent = '☀️';
+  }
+  btn.onclick = function(){
+    var isDark = document.body.classList.toggle('dark');
+    btn.textContent = isDark ? '☀️' : '🌙';
+    try{ localStorage.setItem('jst-theme', isDark ? 'dark' : 'light'); }catch(e){}
+  };
+})();
+</script>

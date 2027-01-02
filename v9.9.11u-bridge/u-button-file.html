@@ -1,0 +1,315 @@
+<!-- ===== الملحق الثاني — ملفات الريبو + معاينة — API ONLY — JST Folders Tool v1.7 ===== -->
+<!-- الريبو: Jabri-web/Jabri-com = jabri-com.vercel.app/ (الروت) -->
+<style>
+  .jst-toggle-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold,#a67c1a);background:#141210;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin:18px 0 10px}
+  .jst-folders-footer{border:1px solid var(--line,#e8ddd0);border-radius:14px;background:var(--soft,#faf3e8);padding:14px;margin:10px 0 16px}
+  .jst-folders-footer .wrap{max-width:900px;margin:auto}
+  .jst-folders-footer .top-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .jst-folders-footer .nav-item{display:inline-block;padding:7px 13px;border-radius:999px;border:1px solid var(--gold,#a67c1a);background:#fff;color:var(--ink,#141210);text-decoration:none;font-weight:700;font-size:13px;direction:ltr}
+  .jst-folders-footer .nav-item:hover{background:#141210;color:#fff}
+  .jst-folders-footer .jst-status{text-align:center;font-weight:700;margin:12px 0;direction:ltr}
+  .jst-search{width:100%;padding:10px 14px;border-radius:999px;border:1px solid var(--gold,#a67c1a);font-size:15px;margin:10px 0;box-sizing:border-box}
+  .jst-group{border:1px solid var(--line,#e8ddd0);border-radius:12px;background:#fff;margin:8px 0;padding:6px 10px}
+  .jst-group summary{cursor:pointer;font-weight:800;padding:8px 4px;direction:ltr;text-align:left}
+  .jst-type-title{font-weight:800;margin:12px 0 4px;direction:ltr;text-align:left}
+  .jst-file-list{margin:4px 0 10px;padding-left:28px;direction:ltr;text-align:left}
+  .jst-file-list li{margin:5px 0;font-size:14px}
+  .jst-file-list a{color:inherit;text-decoration:none;font-weight:700;cursor:pointer}
+  .jst-file-list a:hover{text-decoration:underline}
+  .jst-file-list a.active{background:#141210;color:#fff;border-radius:6px;padding:1px 6px}
+  .jst-preview{border:2px solid var(--gold,#a67c1a);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+  .jst-preview-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--soft,#faf3e8);direction:ltr}
+  .jst-preview-title{font-weight:800;font-size:14px;word-break:break-all}
+  .jst-preview-btns{display:flex;gap:6px;flex-wrap:wrap}
+  .jst-preview-btns button,.jst-preview-btns a{padding:6px 12px;border-radius:999px;border:1px solid var(--gold,#a67c1a);background:#fff;color:inherit;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none}
+  .jst-preview-body{min-height:200px;max-height:75vh;overflow:auto}
+  .jst-preview-body iframe{width:100%;height:70vh;border:none;display:block;background:#fff}
+  .jst-preview-body img{max-width:100%;display:block;margin:auto}
+  .jst-preview-body video,.jst-preview-body audio{width:100%;display:block}
+  .jst-preview-body pre{margin:0;padding:14px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;font-size:13px}
+  .jst-preview-msg{padding:30px;text-align:center;font-weight:700}
+  .jst-back-btn{display:block;margin:14px auto 0;padding:7px 16px;border-radius:999px;border:1px solid var(--line,#e8ddd0);background:#fff;cursor:pointer;font-weight:700}
+  body.dark .jst-folders-footer{background:#1e1a14}
+  body.dark .jst-group,body.dark .jst-preview{background:#1e1a14}
+  body.dark .jst-folders-footer .nav-item{background:#1e1a14;color:#f5ede0}
+  body.dark .jst-back-btn{background:#1e1a14;color:#f5ede0}
+</style>
+
+<div>
+  <button type="button" class="jst-toggle-btn" id="jstToggleBtn" aria-expanded="false" aria-controls="jst-folders-footer">
+    <span>🌴 JST — ملفات شجرة الجبري</span><span id="jstArrow">▾</span>
+  </button>
+</div>
+
+<div id="jst-folders-footer" class="jst-folders-footer" aria-hidden="true" hidden>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/Page11.html" class="nav-item">🏠 واحة الجبري</a>
+      <a href="https://github.com/Jabri-web/Jabri-com" target="_blank" rel="noopener" class="nav-item">🐙 Jabri-com</a>
+    </nav>
+    <input type="search" class="jst-search" id="jstSearch" placeholder="🔍 ابحث عن ملف أو مجلد…">
+    <div id="jstFoldersList"><p class="jst-status">API…</p></div>
+
+    <div class="jst-preview" id="jstPreview" hidden>
+      <div class="jst-preview-head">
+        <span class="jst-preview-title" id="jstPreviewTitle">—</span>
+        <span class="jst-preview-btns">
+          <button type="button" id="jstPrevBtn">⏮</button>
+          <button type="button" id="jstNextBtn">⏭</button>
+          <a id="jstOpenBtn" href="#" target="_blank" rel="noopener">↗ فتح</a>
+          <button type="button" id="jstCopyBtn">📋 نسخ</button>
+          <button type="button" id="jstDownloadBtn">⬇️ تنزيل</button>
+          <a id="jstEditBtn" href="#" target="_blank" rel="noopener">✏️ تعديل</a>
+          <a id="jstUploadBtn" href="#" target="_blank" rel="noopener">📤 رفع</a>
+          <a id="jstDeleteBtn" href="#" target="_blank" rel="noopener">🗑️ حذف</a>
+          <button type="button" id="jstClosePreviewBtn">✕</button>
+        </span>
+      </div>
+      <div class="jst-preview-body" id="jstPreviewBody"></div>
+    </div>
+  </div>
+  <button type="button" class="jst-back-btn" id="jstBackBtn">↑ إغلاق</button>
+</div>
+
+<script>
+(function(){
+  var REPO='Jabri-web/Jabri-com';
+  var BRANCH='main';
+  var SITE='https://jabri-com.vercel.app/';
+  var RAW='https://raw.githubusercontent.com/'+REPO+'/'+BRANCH+'/';
+  var GH='https://github.com/'+REPO;
+  var PDF_TOOL=SITE+'tree-pdf.html?file=';
+  var loaded=false,loading=false,allPaths=[],noteText='';
+  var currentPath='',currentList=[];
+
+  function icon(p){
+    if(/\.(png|jpg|jpeg|webp|gif)$/i.test(p))return'🖼️ ';
+    if(/\.pdf$/i.test(p))return'📕 ';
+    if(/\.md$/i.test(p))return'🌉 ';
+    if(/\.tex$/i.test(p))return'📐 ';
+    if(/\.py$/i.test(p))return'🐍 ';
+    if(/\.(mp3|wav|ogg)$/i.test(p))return'🎵 ';
+    if(/\.(mp4|webm)$/i.test(p))return'🎬 ';
+    return'📄 ';
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+    return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function enc(p){return p.split('/').map(encodeURIComponent).join('/');}
+  function href(p){return SITE+enc(p);}
+  function rawHref(p){return RAW+enc(p);}
+  function extOf(p){
+    var i=p.lastIndexOf('.');
+    return i>=0?p.slice(i+1).toLowerCase():'(no ext)';
+  }
+  function status(t){
+    document.getElementById('jstFoldersList').innerHTML=
+      '<p class="jst-status">'+esc(t)+'</p>';
+  }
+  function clean(paths){
+    var seen={},out=[];
+    paths.forEach(function(p){
+      if(!/\.(html?|md|pdf|png|jpg|jpeg|webp|gif|tex|txt|css|js|py|ipynb|mp3|wav|ogg|mp4|webm|json|xml|svg|csv|yml|yaml)$/i.test(p))return;
+      if(!seen[p]){seen[p]=1;out.push(p);}
+    });
+    return out.sort();
+  }
+
+  function preview(p){
+    currentPath=p;
+    var box=document.getElementById('jstPreview'),
+        title=document.getElementById('jstPreviewTitle'),
+        body=document.getElementById('jstPreviewBody'),
+        open=document.getElementById('jstOpenBtn');
+    var e=extOf(p),url=href(p);
+    var dir=p.indexOf('/')>=0?p.slice(0,p.lastIndexOf('/')):'';
+    box.hidden=false;
+    title.textContent=icon(p)+p;
+    open.href=url;
+    document.getElementById('jstEditBtn').href=GH+'/edit/'+BRANCH+'/'+enc(p);
+    document.getElementById('jstDeleteBtn').href=GH+'/delete/'+BRANCH+'/'+enc(p);
+    document.getElementById('jstUploadBtn').href=
+      GH+'/upload/'+BRANCH+(dir?'/'+enc(dir):'');
+    document.querySelectorAll('.jst-file-list a').forEach(function(a){
+      a.classList.toggle('active',a.dataset.path===p);
+    });
+
+    if(e==='html'||e==='htm'){
+      body.innerHTML='<iframe src="'+url+'"></iframe>';
+    }else if(['png','jpg','jpeg','webp','gif','svg'].indexOf(e)>=0){
+      body.innerHTML='<img src="'+url+'" alt="'+esc(p)+'">';
+    }else if(e==='pdf'){
+      body.innerHTML='<iframe src="'+PDF_TOOL+encodeURIComponent(p)+'"></iframe>';
+      open.href=PDF_TOOL+encodeURIComponent(p);
+    }else if(['mp4','webm'].indexOf(e)>=0){
+      body.innerHTML='<video src="'+url+'" controls playsinline></video>';
+    }else if(['mp3','wav','ogg'].indexOf(e)>=0){
+      body.innerHTML='<audio src="'+url+'" controls></audio>';
+    }else if(['md','tex','txt','css','js','py','json','xml','csv','yml','yaml'].indexOf(e)>=0){
+      body.innerHTML='<div class="jst-preview-msg">⏳ جارٍ جلب النص…</div>';
+      fetch(rawHref(p)).then(function(r){
+        if(!r.ok)throw new Error(r.status);
+        return r.text();
+      }).then(function(t){
+        if(currentPath!==p)return;
+        body.innerHTML='<pre>'+esc(t)+'</pre>';
+      }).catch(function(err){
+        body.innerHTML='<div class="jst-preview-msg">❌ تعذّر جلب النص: '+esc(err.message)+'</div>';
+      });
+    }else{
+      body.innerHTML='<div class="jst-preview-msg">📦 لا معاينة لهذا النوع .'+esc(e)+'</div>';
+    }
+    box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  function step(d){
+    if(!currentList.length)return;
+    var i=currentList.indexOf(currentPath);
+    i=(i+d+currentList.length)%currentList.length;
+    preview(currentList[i]);
+  }
+
+  function render(query){
+    var q=(query||'').toLowerCase();
+    var paths=q?allPaths.filter(function(p){
+      return p.toLowerCase().indexOf(q)>=0;
+    }):allPaths;
+
+    var groups={},order=[];
+    paths.forEach(function(p){
+      var i=p.lastIndexOf('/'),dir=i>=0?p.slice(0,i):'(root)';
+      if(!groups[dir]){groups[dir]=[];order.push(dir);}
+      groups[dir].push(p);
+    });
+    order.sort(function(a,b){
+      if(a==='(root)')return -1;
+      if(b==='(root)')return 1;
+      return a.toLowerCase()<b.toLowerCase()?-1:1;
+    });
+
+    var html='<p class="jst-status">'+esc(noteText)+
+             (q?' — '+paths.length+' match':'')+'</p>';
+    if(!paths.length)html+='<p class="jst-status">📭 لا نتائج</p>';
+
+    order.forEach(function(dir){
+      var files=groups[dir].slice().sort(function(a,b){
+        var ea=extOf(a),eb=extOf(b);
+        if(ea!==eb)return ea<eb?-1:1;
+        return a.toLowerCase()<b.toLowerCase()?-1:1;
+      });
+      var types={},typeOrder=[];
+      files.forEach(function(p){
+        var e=extOf(p);
+        if(!types[e]){types[e]=0;typeOrder.push(e);}
+        types[e]++;
+      });
+      typeOrder.sort();
+      var typeText=typeOrder.map(function(e){
+        return e+'='+types[e];
+      }).join(' · ');
+
+      html+='<details class="jst-group"'+(q?' open':'')+'>'+
+            '<summary>🗂️ '+esc(dir)+'/ — '+files.length+
+            ' files: '+esc(typeText)+'</summary>';
+
+      var current='';
+      files.forEach(function(p){
+        var e=extOf(p);
+        if(e!==current){
+          if(current)html+='</ol>';
+          current=e;
+          html+='<div class="jst-type-title">.'+esc(e)+
+                ' ('+types[e]+')</div><ol class="jst-file-list">';
+        }
+        html+='<li>'+icon(p)+'<a href="'+href(p)+'" data-path="'+esc(p)+
+              '" data-list="'+esc(dir+'|'+e)+'">'+
+              esc(p.slice(p.lastIndexOf('/')+1))+'</a></li>';
+      });
+      if(current)html+='</ol>';
+      html+='</details>';
+    });
+
+    var list=document.getElementById('jstFoldersList');
+    list.innerHTML=html;
+    list.querySelectorAll('a[data-path]').forEach(function(a){
+      a.addEventListener('click',function(ev){
+        ev.preventDefault();
+        var key=a.dataset.list;
+        currentList=[];
+        list.querySelectorAll('a[data-list]').forEach(function(x){
+          if(x.dataset.list===key)currentList.push(x.dataset.path);
+        });
+        preview(a.dataset.path);
+      });
+    });
+  }
+
+  function load(){
+    if(loaded||loading)return;
+    loading=true;
+    status('⏳ API: '+REPO+' …');
+    fetch('https://api.github.com/repos/'+REPO+'/git/trees/'+BRANCH+'?recursive=1',
+          {headers:{'Accept':'application/vnd.github+json'}})
+      .then(function(r){if(!r.ok)throw new Error('API '+r.status);return r.json();})
+      .then(function(d){
+        allPaths=clean((d.tree||[])
+          .filter(function(x){return x.type==='blob';})
+          .map(function(x){return x.path;}));
+        if(!allPaths.length)throw new Error('empty');
+        loaded=true;
+        noteText='✅ '+allPaths.length+' files — API '+REPO+' @ '+BRANCH;
+        render('');
+      })
+      .catch(function(e){status('❌ '+e.message+' — '+REPO);})
+      .then(function(){loading=false;});
+  }
+  function init(){
+    var btn=document.getElementById('jstToggleBtn'),
+        back=document.getElementById('jstBackBtn'),
+        box=document.getElementById('jst-folders-footer'),
+        arrow=document.getElementById('jstArrow'),
+        search=document.getElementById('jstSearch');
+    if(!btn||!box||btn.dataset.initialized==='true')return;
+    btn.dataset.initialized='true';
+    if(search)search.addEventListener('input',function(){
+      if(loaded)render(search.value);
+    });
+    document.getElementById('jstPrevBtn').addEventListener('click',function(){step(-1);});
+    document.getElementById('jstNextBtn').addEventListener('click',function(){step(1);});
+    document.getElementById('jstClosePreviewBtn').addEventListener('click',function(){
+      document.getElementById('jstPreview').hidden=true;
+      document.getElementById('jstPreviewBody').innerHTML='';
+    });
+    document.getElementById('jstCopyBtn').addEventListener('click',function(){
+      if(currentPath&&navigator.clipboard)navigator.clipboard.writeText(href(currentPath));
+    });
+    document.getElementById('jstDownloadBtn').addEventListener('click',function(){
+      if(!currentPath)return;
+      fetch(rawHref(currentPath)).then(function(r){return r.blob();})
+      .then(function(b){
+        var a=document.createElement('a');
+        a.href=URL.createObjectURL(b);
+        a.download=currentPath.slice(currentPath.lastIndexOf('/')+1);
+        a.click();
+        setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+      });
+    });
+    function open(){box.hidden=false;box.setAttribute('aria-hidden','false');
+      btn.setAttribute('aria-expanded','true');arrow.textContent='▴';load();
+      box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    function close(){box.hidden=true;box.setAttribute('aria-hidden','true');
+      btn.setAttribute('aria-expanded','false');arrow.textContent='▾';
+      btn.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    btn.addEventListener('click',function(){box.hidden?open():close();});
+    if(back)back.addEventListener('click',close);
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&!box.hidden)close();});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+  else init();
+})();
+</script>
+<!-- ===== نهاية الملحق الثاني — API ONLY — JST Folders Tool v1.7 ===== -->
+
+
+
+
+

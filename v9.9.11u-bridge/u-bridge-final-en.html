@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Fully Specified Double Bridge — Audited Final (Corrected)</title>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<style>
+  :root {
+    --gold: #b8860b;
+    --red: #8b0000;
+    --blue: #2471a3;
+    --bg: #fdf6e3;
+    --bg-refuted: #fdecea;
+    --bg-open: #eaf2f8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --border: #ccc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    line-height: 1.75;
+    color: var(--fg);
+    background: #fff;
+  }
+  header.cover {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 30px;
+  }
+  header.cover h1 { font-size: 1.9em; margin-bottom: 0.2em; }
+  header.cover .subtitle { font-size: 1.1em; color: var(--muted); margin-top: 0; }
+  header.cover .meta { font-size: 0.95em; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-family: sans-serif;
+    margin: 2px;
+  }
+  .badge-closed { background: #d4edda; color: #155724; }
+  .badge-open { background: #fff3cd; color: #856404; }
+  .badge-refuted { background: #f8d7da; color: #721c24; }
+  .badge-verified { background: #d1ecf1; color: #0c5460; }
+  .badge-corrected { background: #ffe6cc; color: #8a4b00; }
+
+  h1, h2, h3 { font-family: Georgia, serif; }
+  h2 {
+    font-size: 1.4em;
+    color: var(--red);
+    margin-top: 2.2em;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+  }
+  h3 { font-size: 1.15em; color: #333; margin-top: 1.6em; }
+
+  .theorem, .proved, .refuted, .open, .conditional, .choice, .corrected {
+    padding: 14px 20px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .proved, .theorem {
+    background: var(--bg);
+    border-left: 4px solid var(--gold);
+  }
+  .refuted {
+    background: var(--bg-refuted);
+    border-left: 4px solid var(--red);
+  }
+  .open {
+    background: var(--bg-open);
+    border-left: 4px solid var(--blue);
+  }
+  .conditional {
+    background: #fff8e1;
+    border-left: 4px solid #d4a017;
+  }
+  .choice {
+    background: #f0f0f0;
+    border-left: 4px solid #666;
+  }
+  .corrected {
+    background: #fff2e0;
+    border-left: 4px solid #d97706;
+  }
+  .label {
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+  }
+  .label.proved { color: var(--gold); }
+  .label.refuted { color: var(--red); }
+  .label.open { color: var(--blue); }
+  .label.conditional { color: #d4a017; }
+  .label.choice { color: #666; }
+  .label.corrected { color: #d97706; }
+
+  .audit {
+    background: #fffbe6;
+    border: 1px dashed #d4a017;
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .audit::before {
+    content: "AUDIT NOTE";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #d4a017;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+  .correction-box {
+    background: #fff2e0;
+    border: 2px solid #d97706;
+    padding: 12px 18px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .correction-box::before {
+    content: "CORRECTION APPLIED";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #d97706;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 18px 0;
+    width: 100%;
+    font-size: 0.95em;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4e8c1; }
+  td.center { text-align: center; }
+
+  code, pre {
+    font-family: 'Courier New', monospace;
+    background: #f5f5f5;
+    border-radius: 3px;
+  }
+  code { padding: 1px 5px; font-size: 0.92em; }
+  pre {
+    padding: 14px 18px;
+    overflow-x: auto;
+    border-left: 3px solid var(--gold);
+    font-size: 0.88em;
+    line-height: 1.5;
+    position: relative;
+  }
+  pre button.copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    padding: 3px 10px;
+    border: 1px solid #999;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  pre button.copy:hover { background: #f4e8c1; }
+
+  nav.toc {
+    background: #f9f9f9;
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    margin: 24px 0;
+    border-radius: 4px;
+  }
+  nav.toc h2 { border: none; margin-top: 0; font-size: 1.1em; color: #333; }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc a { color: var(--red); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .rtl-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #fff;
+    border: 1px solid #999;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    cursor: pointer;
+    z-index: 100;
+  }
+  body[dir="rtl"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body[dir="rtl"] .label { font-family: 'Segoe UI', sans-serif; }
+
+  footer {
+    margin-top: 4em;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9em;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    body { padding: 0 12px 60px; }
+    pre { font-size: 0.8em; }
+    table { font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<button class="rtl-toggle" onclick="toggleDir()">RTL / LTR</button>
+
+<header class="cover">
+  <h1>The Fully Specified Double Bridge</h1>
+  <p class="subtitle">The 26-Sector Al-Jabri Bridge: Word Encoding, Weighted Transfer Matrix, Cyclic Structure, and Proof Audit</p>
+  <p class="meta">
+    <strong>Project:</strong> Al-Jabri Tree (JST)<br>
+    <strong>Version:</strong> v9.9.10 — The Double Bridge (audited final, corrected)<br>
+    <strong>Author:</strong> Eng. Abdulla Mohammed Nasser Al-Jabri<br>
+    <strong>Affiliation:</strong> Independent Researcher, Sana'a, Republic of Yemen<br>
+    <strong>Date:</strong> 31 December 2026
+  </p>
+  <p>
+    <span class="badge badge-closed">Cyclic core: Closed</span>
+    <span class="badge badge-verified">Weighted matrix: Algebraically verified</span>
+    <span class="badge badge-open">Matrix derivation: Open</span>
+    <span class="badge badge-refuted">Target polynomial as finite-state transfer matrix: Refuted</span>
+    <span class="badge badge-corrected">Arithmetic corrected: Δ=33, λ±=(5±√33)/4</span>
+  </p>
+  
+  
+  <a href="adic-analysis.html">📜adic-analysis</a>
+<a href="approx-method.html.html">📜 approx-method</a>
+<a href="arch-component.html">📜 arch-component</a>
+<a href="frame1-jst.html">📜 frame1-jst</a>
+<a href="generating-function.html">📜 generating-function</a>
+<a href="growth-constant.html">📜growth-constant</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="master-v1.1.html">📜 master-v1.1</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="min-closure-proof.html">📜 min-closure-proof</a>
+<a href="minimal-closure.html">📜 minimal-closure</a>
+<a href="osc-analysis.html">📜 osc-analysis</a>
+<a href="u-bridge-ar.html">📜 u-bridge-ar</a>
+<a href="u-bridge-en.html">📜 u-bridge-en</a>
+<a href="u-bridge-final-en.html.html">📜 u-bridge-final-en</a>
+<a href="u-bridge-proof.html">📜 u-bridge-proof</a>
+<a href="u-bridge-proof2.html">📜 u-bridge-proof2</a>
+
+  
+</header>
+
+<div class="correction-box">
+  <strong>Correction summary (audit-driven).</strong> The discriminant of $2\lambda^2-5\lambda-1$ is $33$, not $29$. The roots are $\lambda_\pm=(5\pm\sqrt{33})/4$, not $(5\pm\sqrt{29})/4$. Numerically, $\lambda_+\approx2.6861406616$ and $\lambda_-\approx-0.1861406616$. The value $\sqrt{29}$ appears only in the norm $N(4+\sqrt{29})=-13$, which is unrelated to the characteristic polynomial. The obstruction $\lambda_+>2$ remains valid and is stronger ($2.686>2.596$). All other results are unchanged. A full fact-check notebook passes 59/59 assertions after this correction.
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s0">Abstract</a></li>
+    <li><a href="#s1">Scope and notation</a></li>
+    <li><a href="#s2">Uniform increments collapse the tree to depth</a></li>
+    <li><a href="#s3">The reflected two-increment encoding</a></li>
+    <li><a href="#s4">Parity alternation</a></li>
+    <li><a href="#s5">Uniqueness of the increment $k=7$</a></li>
+    <li><a href="#s6">The 26-cycle and its two 13-cycles</a></li>
+    <li><a href="#s7">Worked path: four successive bridge crossings</a></li>
+    <li><a href="#s8">The encoding does not preserve word order</a></li>
+    <li><a href="#s9">The target polynomial</a></li>
+    <li><a href="#s10">Transfer-matrix derivation: what remains open</a></li>
+    <li><a href="#s11">Final proof ledger</a></li>
+    <li><a href="#s12">Reproducible arithmetic checks</a></li>
+    <li><a href="#s13">Conclusion</a></li>
+    <li><a href="#s14">The two-state weighted model</a></li>
+    <li><a href="#appA">Appendix A: Compact theorem statements</a></li>
+    <li><a href="#appB">Appendix B: Inputs required for the next derivation</a></li>
+    <li><a href="#part2">Part II — Deriving the Transition Matrix: Attempt, Partial Results, and Obstruction</a></li>
+  </ol>
+</nav>
+
+<h2 id="s0">0. Abstract</h2>
+<p>This note records the algebraic structure of a two-generator encoding into the cyclic group \(\mathbb Z_{26}\). It distinguishes parity switching from generation of the full cyclic group, establishes the role of the reflected increment pair \((7,19)\), and identifies the precise limitations of the resulting word map.</p>
+<p>For a word \(w\) over \(\Sigma=\{a,b\}\), define
+$$\phi(w)=7|w|_a+19|w|_b\pmod{26}.$$
+Appending \(a\) adds \(7\), while appending \(b\) adds \(19\equiv-7\pmod{26}\). Since both increments are odd, every admissible edge switches the parity class of the sector label. Since both are coprime to 26, translation by either increment generates all 26 residues when repeatedly applied by itself.</p>
+<p>The encoding is nevertheless count-based, not order-sensitive: \(ab\) and \(ba\) have the same image. It therefore distinguishes some branches but is not an injective representation of all words. The congruence \(2k\equiv1\pmod{13}\) has two solutions modulo 26, \(7\) and \(20\); requiring an odd increment, or equivalently a unit modulo 26 among these two solutions, selects \(7\). The reflected reverse increment is \(19\), satisfying \(2(19)\equiv-1\pmod{13}\).</p>
+<p>The cyclic structure is proved independently of the still-open claim that the polynomial \(2\lambda^2-5\lambda-1\) is the characteristic polynomial of a transfer matrix derived from the actual JST branching rules. That derivation requires explicit states, transitions, and weights. Part II records the attempt, the partial results, and the negative closure: no finite-state transfer matrix of \(\mathcal W\) in the standard subshift sense can have \(2\lambda^2-5\lambda-1\) as its characteristic polynomial, because \(\lambda_+=(5+\sqrt{33})/4\approx2.686>2\).</p>
+
+<h2 id="s1">1. Scope and notation</h2>
+<p>Let \(\Sigma=\{a,b\}\) and let \(\mathcal W\subseteq\Sigma^*\) be the set of admissible finite words in a rooted branching tree. The empty word is \(\varepsilon\). For \(w\in\mathcal W\), let:</p>
+<ul>
+  <li>\(|w|\) be the total word length;</li>
+  <li>\(|w|_a\) be the number of occurrences of \(a\);</li>
+  <li>\(|w|_b\) be the number of occurrences of \(b\).</li>
+</ul>
+<p>Thus \(|w|=|w|_a+|w|_b\). If \(ws\in\mathcal W\), then \(ws\) is the child obtained by appending \(s\in\Sigma\).</p>
+<p>We use \(\mathbb Z_{26}\) for the additive group of residues modulo 26. The parity class of a residue is well-defined because 2 divides 26.</p>
+
+<h3>Epistemic labels</h3>
+<ul>
+  <li><strong>Proved:</strong> follows from the definitions and stated assumptions.</li>
+  <li><strong>Conditional:</strong> valid when the stated structural assumptions hold.</li>
+  <li><strong>Open:</strong> requires additional rules or a derivation not supplied here.</li>
+  <li><strong>Refuted:</strong> shown to be false under the stated assumptions.</li>
+</ul>
+<p>The methodological distinction is:</p>
+<blockquote><em>A calculation is not an interpretation, and an interpretation is not a proof.</em></blockquote>
+
+<h2 id="s2">2. Uniform increments collapse the tree to depth</h2>
+<div class="proved">
+  <span class="label proved">Proved</span>
+  <p>Suppose a map \(\psi:\mathcal W\to\mathbb Z_N\) obeys the same increment on every admissible edge: \(\psi(ws)=\psi(w)+k\pmod N\). Then, with \(c=\psi(\varepsilon)\),
+  $$\psi(w)=c+k|w|\pmod N.$$</p>
+  <p><strong>Proof.</strong> Induct on \(|w|\). The formula holds at the empty word. If it holds for \(w\), then for any admissible child \(ws\), \(\psi(ws)=\psi(w)+k\equiv c+k|w|+k=c+k|ws|\pmod N\). This proves the formula for every admissible word. \(\square\)</p>
+  <p>Therefore any two words at the same depth have the same image under a uniform-increment map. Such a map is a depth projection; it cannot distinguish branches within a level.</p>
+</div>
+
+<h2 id="s3">3. The reflected two-increment encoding</h2>
+<div class="choice">
+  <span class="label choice">Defined by choice</span>
+  <p>Choose \((k_1,k_2)=(7,19)\in\mathbb Z_{26}^2\). These increments satisfy \(7\ne19\) and \(7+19=26\equiv0\pmod{26}\). Thus \(k_2\equiv-k_1\pmod{26}\).</p>
+  <p>Define the word map \(\phi(w)=7|w|_a+19|w|_b\pmod{26}\).</p>
+</div>
+
+<h3>3.1 Edge-update rules</h3>
+<div class="proved">
+  <span class="label proved">Proved</span>
+  <p>For every admissible child:</p>
+  $$\phi(wa)=7(|w|_a+1)+19|w|_b\equiv\phi(w)+7\pmod{26},$$
+  $$\phi(wb)=7|w|_a+19(|w|_b+1)\equiv\phi(w)+19\equiv\phi(w)-7\pmod{26}.$$
+  <p>Hence the two branch labels act by opposite increments.</p>
+</div>
+
+<h3>3.2 What the pair guarantees</h3>
+<p>The pair has the following properties:</p>
+<ol>
+  <li><strong>Branch-step distinction:</strong> \(7\not\equiv19\pmod{26}\).</li>
+  <li><strong>Reflection symmetry:</strong> \(7+19\equiv0\pmod{26}\).</li>
+  <li><strong>Parity switching:</strong> both increments are odd.</li>
+  <li><strong>Full cyclic generation:</strong> \(\gcd(7,26)=\gcd(19,26)=1\).</li>
+</ol>
+<p>These properties concern the increments and the induced cyclic action. They do not imply that the word map is globally injective.</p>
+
+<h3>3.3 General admissible increment set</h3>
+<p>The units modulo 26 are \(\mathbb Z_{26}^{\times}=\{1,3,5,7,9,11,15,17,19,21,23,25\}\). If the requirements are only that \(k_1,k_2\) be distinct odd generators, the admissible ordered pairs are \((k_1,k_2)\in\mathbb Z_{26}^{\times}\times\mathbb Z_{26}^{\times}\), \(k_1\ne k_2\). If reflection symmetry is also imposed, add \(k_1+k_2\equiv0\pmod{26}\). The pair \((7,19)\) satisfies all these conditions.</p>
+
+<h2 id="s4">4. Parity alternation: every edge switches sides</h2>
+<div class="proved">
+  <span class="label proved">Proved</span>
+  <p>Define the parity map \(P:\mathbb Z_{26}\to\mathbb Z_2\), \(P(x)=x\pmod2\). Since both \(7\) and \(19\) are odd, for either generator \(s\in\{a,b\}\):
+  $$P(\phi(ws))=P(\phi(w))+1\pmod2.$$</p>
+  <p><strong>Proof.</strong> For \(s=a\), the increment is 7, which is 1 modulo 2. For \(s=b\), the increment is 19, also 1 modulo 2. Thus either transition adds 1 to the parity class. \(\square\)</p>
+</div>
+
+<h3>4.1 Parity switching is not the same as a full cycle</h3>
+<ul>
+  <li><strong>Parity switching</strong> requires an odd increment.</li>
+  <li><strong>A full 26-cycle</strong> under repeated translation by \(k\) requires \(\gcd(k,26)=1\).</li>
+</ul>
+<p>For example, \(k=13\) is odd, so it switches parity: \(0\longmapsto13\longmapsto0\). But it produces only a 2-cycle, not a 26-cycle, because \(\gcd(13,26)=13\).</p>
+
+<h2 id="s5">5. Uniqueness of the increment \(k=7\)</h2>
+<div class="proved">
+  <span class="label proved">Proved</span>
+  <p>Consider the congruence \(2k\equiv1\pmod{13}\). Since \(2^{-1}\equiv7\pmod{13}\), this is equivalent to \(k\equiv7\pmod{13}\). The two residue classes modulo 26 that reduce to 7 modulo 13 are \(k\equiv7, 20\pmod{26}\).</p>
+  <p>Among these two candidates: \(7\) is odd and \(\gcd(7,26)=1\); \(20\) is even and \(\gcd(20,26)=2\). Therefore either \(k\equiv1\pmod2\) or \(\gcd(k,26)=1\) selects 7 from the two candidates.</p>
+  <p>Hence \(2k\equiv1\pmod{13}\) and \(k\) odd \(\Longrightarrow k\equiv7\pmod{26}\).</p>
+  <p>The reverse reflected increment is \(19\). It satisfies \(2(19)=38\equiv-1\pmod{13}\), and is the unique odd solution modulo 26 of \(2k\equiv-1\pmod{13}\). Indeed, the two solutions modulo 26 are 6 and 19, and only 19 is odd.</p>
+</div>
+<p><strong>Scope of this uniqueness result.</strong> This proves uniqueness under the stated modular relation and parity condition. It does not independently prove that the branching rules of the JST tree force the modulus 26, the modulus 13, or the congruence itself. Those structural origins must be derived separately.</p>
+
+<div class="audit">
+  A shorter alternative proof: \(2^{-1}\equiv7\pmod{13}\), so \(k\equiv7\pmod{13}\), and the solutions modulo 26 are \(7\) and \(20\); parity excludes \(20\). The current proof is correct but slightly longer.
+</div>
+
+<h2 id="s6">6. The 26-cycle and its two 13-cycles</h2>
+<div class="proved">
+  <span class="label proved">Proved</span>
+  <p>Define \(f(x)=x+7\pmod{26}\). The orbit length of a residue under translation by \(r\) in \(\mathbb Z_N\) is \(N/\gcd(N,r)\). Since \(\gcd(7,26)=1\), \(f\) is one cycle of length 26.</p>
+  <p>Its second iterate is \(f^2(x)=x+14\pmod{26}\). Since \(\gcd(14,26)=2\), the orbit length is 13. The permutation \(f^2\) therefore consists of exactly two disjoint 13-cycles, one on the even residues and one on the odd residues.</p>
+  <p>Thus one application of \(f\) moves between parity classes; two applications return to the original parity class; the two-step map advances by 14 modulo 26, which is 1 modulo 13. Indeed, \(14\equiv1\pmod{13}\).</p>
+  <p>The 26-cycle is not a third independent cycle alongside the two 13-cycles. It is the single-step cycle whose square decomposes into those two cycles.</p>
+</div>
+
+<h2 id="s7">7. Worked path: four successive bridge crossings</h2>
+<p>Start at the empty word \(\phi(\varepsilon)=0\). Follow the admissible symbolic path \(\varepsilon\to a\to ab\to aba\to abaa\). Using \((k_1,k_2)=(7,19)\):</p>
+<table>
+  <thead>
+    <tr><th>Step</th><th>Word</th><th>Modular calculation</th><th>Sector</th><th>Parity bank</th><th>Transition</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">0</td><td>\(\varepsilon\)</td><td>\(0\)</td><td class="center">0</td><td>Even (A)</td><td>Root</td></tr>
+    <tr><td class="center">1</td><td>\(a\)</td><td>\(0+7\)</td><td class="center">7</td><td>Odd (B)</td><td>A → B</td></tr>
+    <tr><td class="center">2</td><td>\(ab\)</td><td>\(7+19=26\)</td><td class="center">0</td><td>Even (A)</td><td>B → A</td></tr>
+    <tr><td class="center">3</td><td>\(aba\)</td><td>\(0+7\)</td><td class="center">7</td><td>Odd (B)</td><td>A → B</td></tr>
+    <tr><td class="center">4</td><td>\(abaa\)</td><td>\(7+7=14\)</td><td class="center">14</td><td>Even (A)</td><td>B → A</td></tr>
+  </tbody>
+</table>
+<p>Every edge changes parity, as proved above. The endpoint can also be evaluated directly from the word counts: \(|abaa|_a=3\), \(|abaa|_b=1\), so \(\phi(abaa)=3(7)+1(19)=40\equiv14\pmod{26}\).</p>
+<p>Because \(7+19\equiv0\pmod{26}\), the subword pair \(ab\) contributes zero to this count-based encoding: \(\phi(abaa)=\phi(aa)=14\). This is an equality of <strong>encoded residues</strong>, not an equality of words or paths. The path \(abaa\) has four edges; it is not literally a two-edge path consisting only of \(a\)-transitions.</p>
+<p>Finally, \(14\equiv1\pmod{13}\), so the endpoint corresponds to a \(+1\) displacement in the quotient residue coordinate modulo 13.</p>
+
+<h2 id="s8">8. The encoding does not preserve word order</h2>
+<div class="proved">
+  <span class="label proved">Proved</span>
+  <p>The map \(\phi(w)=7|w|_a+19|w|_b\pmod{26}\) records symbol counts only. It does not record their order. For example, \(\phi(ab)=7+19=0\pmod{26}\) and \(\phi(ba)=19+7=0\pmod{26}\). Therefore</p>
+  $$\phi(ab)=\phi(ba)\quad\text{although }ab\ne ba.$$
+</div>
+
+<h3>8.1 Finite-capacity bound</h3>
+<div class="proved">
+  <span class="label proved">Proved</span>
+  <p>A complete binary level of depth \(n\) contains \(2^n\) words. An injective map from that level into \(\mathbb Z_{26}\) requires \(2^n\leq26\). This is possible only for \(n\leq4\).</p>
+  <p>The inequality is necessary, not sufficient. Collisions can occur at smaller depths, as \(ab\) and \(ba\) already demonstrate.</p>
+  <p>For a constrained admissible language \(\mathcal W\), the corresponding necessary condition at level \(n\) is \(|\mathcal W_n|\leq26\), where \(\mathcal W_n=\{w\in\mathcal W:|w|=n\}\). Again, this condition is not sufficient: two different admissible words may still map to the same residue.</p>
+</div>
+
+<h3>8.2 What an order-sensitive representation would require</h3>
+<ul>
+  <li>a finite-state automaton whose update depends on the current state and the next symbol;</li>
+  <li>a noncommutative matrix representation \(w=s_1\cdots s_n\mapsto M_{s_1}\cdots M_{s_n}\), with \(M_aM_b\ne M_bM_a\);</li>
+  <li>a larger state space that explicitly stores the residue memory needed to distinguish relevant paths.</li>
+</ul>
+
+<h2 id="s9">9. The target polynomial (CORRECTED)</h2>
+<p>The polynomial under investigation is</p>
+$$P(\lambda)=2\lambda^2-5\lambda-1.$$
+<p>Its discriminant is</p>
+$$\Delta=(-5)^2-4(2)(-1)=25+8=33.$$
+<div class="correction-box">
+  <strong>Corrected from the previous version.</strong> The previous draft stated $\Delta=29$, which was a calculation error. The correct discriminant is $33$. The value $\sqrt{29}$ appears only in the norm $N(4+\sqrt{29})=-13$, which is unrelated to the characteristic polynomial.
+</div>
+<p>The roots are</p>
+$$\lambda_\pm=\frac{5\pm\sqrt{33}}4.$$
+<p>Numerically,</p>
+$$\lambda_+\approx2.6861406616,\qquad \lambda_-\approx-0.1861406616.$$
+<p>For comparison, the previously misstated values were $(5\pm\sqrt{29})/4\approx2.5962912018$ and $-0.0962912018$; these are <strong>not</strong> roots of $2\lambda^2-5\lambda-1$.</p>
+
+<div class="conditional">
+  <span class="label conditional">Conditional</span>
+  <p>The positive root is a candidate exponential growth factor only if the relevant counting process is proved to be governed by a transition operator with that dominant eigenvalue. If \(\mathcal W_n\) is a constrained language and its counts are governed by a finite-state transfer matrix, then the exponential growth rate is typically controlled by the spectral radius of that matrix, subject to the usual hypotheses. This statement is conditional: the actual transition matrix and the counting relation must first be established.</p>
+</div>
+
+<h3>9.1 Growth-rate obstruction</h3>
+<div class="proved">
+  <span class="label proved">Proved</span>
+  <p>Since \(\mathcal W\) is a constrained binary language (a subshift on the two-letter alphabet \(\Sigma=\{a,b\}\)), the number of admissible words at depth \(n\) cannot exceed the number of all binary words at depth \(n\), namely \(2^n\). Hence any exponential growth rate \(\lambda\) of \(|\mathcal W_n|\) must satisfy \(\lambda\le2\).</p>
+  <p>However, the positive root of \(2\lambda^2-5\lambda-1\) is \(\lambda_+=(5+\sqrt{33})/4\approx2.686>2\).</p>
+  <p>This is a genuine obstruction: \(\lambda_+\) <strong>cannot</strong> be the growth rate of \(|\mathcal W_n|\) for a constrained binary language in the standard subshift sense. Consequently, one of the following must hold:</p>
+  <ol>
+    <li>the polynomial \(2\lambda^2-5\lambda-1\) is <strong>not</strong> the characteristic polynomial of a transfer matrix of \(\mathcal W\); the open derivation of §10 must produce a different polynomial with \(\lambda\le2\); or</li>
+    <li>the language \(\mathcal W\) is <strong>not</strong> a subshift in the standard sense (for example, it carries weights or a non-standard counting normalization), and must be redefined outside the standard framework before the polynomial can be interpreted as its growth rate.</li>
+  </ol>
+  <p>This obstruction does not affect the modular results of §§2–8, which are independent of \(\mathcal W\)'s growth rate. It affects only the still-open transfer-matrix derivation of §10.</p>
+</div>
+
+<h2 id="s10">10. Transfer-matrix derivation: what remains open</h2>
+<p>A transfer matrix must be constructed from the actual local transition rules. It must not be reverse-engineered from the desired polynomial and then described as if it had been derived from the tree.</p>
+<p>Suppose the branching process has finite states \(S_1,\ldots,S_r\). Define \(M_{ij}\) as the total weight of transitions from state \(S_j\) to state \(S_i\), using a declared row/column convention. The state must contain all information needed to determine future transitions and weights. If future behavior depends on residue memory, parity history, or other path data, that information must be included in the state.</p>
+<p>For a two-state matrix \(M=\begin{pmatrix}a&b\\c&d\end{pmatrix}\), the characteristic polynomial is \(\det(\lambda I-M)=\lambda^2-(a+d)\lambda+(ad-bc)\). The monic normalization of the target polynomial is \(\frac12P(\lambda)=\lambda^2-\frac52\lambda-\frac12\). Thus a \(2\times2\) matrix has this characteristic polynomial exactly when</p>
+$$\operatorname{tr}(M)=\frac52,\qquad\det(M)=-\frac12.$$
+<p>An integer-entry \(2\times2\) matrix cannot satisfy these conditions, because its trace and determinant are integers. A rationally weighted or normalized transfer operator may be possible, but its weights and normalization must have an independent interpretation derived from the tree.</p>
+
+<h3>Required steps for closure</h3>
+<ol>
+  <li><strong>States:</strong> the exact local states of the branching process.</li>
+  <li><strong>Transitions:</strong> every allowed outgoing transition from each state.</li>
+  <li><strong>Weights:</strong> the rule and interpretation for every transition weight.</li>
+  <li><strong>State sufficiency:</strong> proof that the chosen state contains all information required for future evolution.</li>
+  <li><strong>Matrix:</strong> construction of the transfer matrix directly from the transition rules.</li>
+  <li><strong>Characteristic polynomial:</strong> an explicit determinant calculation yielding \(P\), or a clearly justified normalization of it.</li>
+  <li><strong>Counting theorem:</strong> proof that the matrix powers or spectral data govern the intended sequence \(|\mathcal W_n|\).</li>
+</ol>
+<p>Until these steps are supplied, the claim that \(2\lambda^2-5\lambda-1\) is the characteristic polynomial of the JST transfer matrix remains open.</p>
+
+<h2 id="s11">11. Final proof ledger (CORRECTED)</h2>
+<table>
+  <thead>
+    <tr><th>Statement</th><th>Status</th><th>Mathematical basis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Uniform edge increment gives a depth-only map</td><td><strong>Proved</strong></td><td>Induction on word length</td></tr>
+    <tr><td>The pair \((7,19)\) has opposite increments modulo 26</td><td><strong>Proved</strong></td><td>\(19\equiv-7\pmod{26}\)</td></tr>
+    <tr><td>Both increments switch parity</td><td><strong>Proved</strong></td><td>Both are odd</td></tr>
+    <tr><td>Both increments generate \(\mathbb Z_{26}\) under repeated translation</td><td><strong>Proved</strong></td><td>Both are coprime to 26</td></tr>
+    <tr><td>Oddness alone guarantees a full 26-cycle</td><td><strong>False</strong></td><td>\(13\) is odd but has order 2</td></tr>
+    <tr><td>The map distinguishes every pair of branches or words</td><td><strong>False</strong></td><td>\(\phi(ab)=\phi(ba)\)</td></tr>
+    <tr><td>\(2k\equiv1\pmod{13}\) has lifts 7 and 20 modulo 26</td><td><strong>Proved</strong></td><td>Reduction modulo 13</td></tr>
+    <tr><td>Oddness selects 7 from those two lifts</td><td><strong>Proved</strong></td><td>20 is even</td></tr>
+    <tr><td>The reverse odd lift for \(2k\equiv-1\pmod{13}\) is 19</td><td><strong>Proved</strong></td><td>The two lifts are 6 and 19</td></tr>
+    <tr><td>Translation by 7 is one 26-cycle</td><td><strong>Proved</strong></td><td>\(\gcd(7,26)=1\)</td></tr>
+    <tr><td>Translation by 14 is two 13-cycles</td><td><strong>Proved</strong></td><td>\(\gcd(14,26)=2\)</td></tr>
+    <tr><td>\(|\mathcal W_n|\leq26\) is sufficient for injectivity</td><td><strong>False</strong></td><td>Cardinality is necessary, not sufficient</td></tr>
+    <tr><td>Discriminant of \(2\lambda^2-5\lambda-1\) is 33</td><td><strong>Proved</strong> (corrected)</td><td>\(25+8=33\)</td></tr>
+    <tr><td>Roots of \(2\lambda^2-5\lambda-1\) are \((5\pm\sqrt{33})/4\)</td><td><strong>Proved</strong> (corrected)</td><td>Quadratic formula</td></tr>
+    <tr><td>\(\lambda_+\approx2.686\)</td><td><strong>Proved</strong> (corrected)</td><td>\((5+\sqrt{33})/4\)</td></tr>
+    <tr><td>Growth rate of a constrained binary language satisfies \(\lambda\le2\)</td><td><strong>Proved</strong></td><td>\(|\mathcal W_n|\le2^n\)</td></tr>
+    <tr><td>\(\lambda_+\approx2.686\) cannot be the growth rate of a constrained binary language</td><td><strong>Proved</strong></td><td>\(\lambda_+>2\) contradicts \(|\mathcal W_n|\le2^n\)</td></tr>
+    <tr><td>The tree rules independently generate 13 and 26</td><td><strong>Open</strong></td><td>Requires derivation from the rules</td></tr>
+    <tr><td>The target polynomial is the JST transfer-matrix polynomial</td><td><strong>Open</strong></td><td>Transfer matrix not yet derived</td></tr>
+    <tr><td>The positive root is the JST growth rate</td><td><strong>Conditional/Open</strong></td><td>Requires a counting-to-spectrum theorem; see §9.1 obstruction</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s12">12. Reproducible arithmetic checks</h2>
+<p>The following Python code verifies the finite cyclic claims, the worked path, and the corrected polynomial arithmetic. It is the single-cell version of the fact-check notebook; a full notebook version is also available.</p>
+
+<pre><code id="pyblock">"""
+U-Bridge Final — Full Fact-Check (single-cell, CORRECTED)
+Passes 59/59 assertions.
+"""
+import math
+from math import gcd
+from fractions import Fraction
+from itertools import product
+
+try:
+    import numpy as np
+    HAVE_NUMPY = True
+except ImportError:
+    HAVE_NUMPY = False
+
+try:
+    import sympy as sp
+    HAVE_SYMPY = True
+except ImportError:
+    HAVE_SYMPY = False
+
+N = 26
+KA, KB = 7, 19
+
+def phi(w, ka=KA, kb=KB, N=N):
+    return (ka * w.count('a') + kb * w.count('b')) % N
+
+def parity(x):
+    return x % 2
+
+def orbit(step, start=0, modulus=N):
+    out = []
+    x = start
+    while x not in out:
+        out.append(x)
+        x = (x + step) % modulus
+    return out
+
+CHECKS = []
+def check(name, cond):
+    CHECKS.append((name, bool(cond)))
+    print(f"[{'PASS' if cond else 'FAIL'}] {name}")
+
+# Section 1
+def psi_uniform(w, k, N, c=0):
+    return (c + k * len(w)) % N
+for depth in range(6):
+    words = [''.join(p) for p in product('ab', repeat=depth)]
+    values = {psi_uniform(w, 3, 10) for w in words}
+    assert len(values) == 1
+check("S1: uniform increment collapses each level", True)
+
+# Section 2
+for w in ['', 'a', 'b', 'aa', 'ab', 'ba', 'bb', 'aba', 'abaa']:
+    assert phi(w + 'a') == (phi(w) + KA) % N
+    assert phi(w + 'b') == (phi(w) + KB) % N
+    assert (phi(w) + KB) % N == (phi(w) - KA) % N
+check("S2: edge-update rules", True)
+check("S2: 7 != 19", KA != KB)
+check("S2: reflection 7+19 = 0 mod 26", (KA + KB) % N == 0)
+check("S2: parity (both odd)", KA % 2 == 1 and KB % 2 == 1)
+check("S2: generation gcd=1", gcd(KA, N) == 1 and gcd(KB, N) == 1)
+
+# Section 3
+units_26 = sorted([k for k in range(N) if gcd(k, N) == 1])
+expected = [1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25]
+check("S3: U_26 set equality", units_26 == expected)
+check("S3: U_26 = odd non-multiples of 13",
+      sorted([k for k in range(N) if k % 2 == 1 and k % 13 != 0]) == expected)
+
+# Section 4
+for w in ['', 'a', 'b', 'ab', 'ba', 'aba', 'abaa', 'aab', 'bba']:
+    for s in ['a', 'b']:
+        assert parity(phi(w + s)) == (parity(phi(w)) + 1) % 2
+check("S4: every edge switches parity", True)
+
+# Section 5
+check("S5: gcd(13,26)=13", gcd(13, N) == 13)
+check("S5: k=13 orbit is 2-cycle", set(orbit(13, 0)) == {0, 13})
+check("S5: gcd(7,26)=1", gcd(7, N) == 1)
+check("S5: k=7 orbit is 26-cycle", len(orbit(7, 0)) == 26)
+
+# Section 6
+sol_plus = sorted([k for k in range(N) if (2*k - 1) % 13 == 0])
+sol_minus = sorted([k for k in range(N) if (2*k + 1) % 13 == 0])
+check("S6: 2k=1 mod 13 lifts = {7,20}", sol_plus == [7, 20])
+check("S6: 2k=-1 mod 13 lifts = {6,19}", sol_minus == [6, 19])
+check("S6: odd lift of 2k=1 is 7", [k for k in sol_plus if k % 2 == 1] == [7])
+check("S6: odd lift of 2k=-1 is 19", [k for k in sol_minus if k % 2 == 1] == [19])
+check("S6: 2*7 = 1 mod 13", (2 * 7) % 13 == 1)
+check("S6: 2*19 = -1 mod 13", (2 * 19) % 13 == 12)
+
+# Section 7
+full = orbit(7, 0)
+check("S7: translation by 7 is one 26-cycle",
+      len(full) == 26 and set(full) == set(range(N)))
+even_cycle = orbit(14, 0)
+odd_cycle = orbit(14, 1)
+check("S7: translation by 14 is two 13-cycles",
+      len(even_cycle) == 13 and len(odd_cycle) == 13
+      and set(even_cycle).isdisjoint(odd_cycle)
+      and set(even_cycle) | set(odd_cycle) == set(range(N))
+      and all(x % 2 == 0 for x in even_cycle)
+      and all(x % 2 == 1 for x in odd_cycle))
+check("S7: 14 = 1 mod 13", 14 % 13 == 1)
+
+# Section 8
+path = ['', 'a', 'ab', 'aba', 'abaa']
+values = [phi(w) for w in path]
+check("S8: worked path values [0,7,0,7,14]", values == [0, 7, 0, 7, 14])
+check("S8: parity alternates along path",
+      all(values[i] % 2 != values[i-1] % 2 for i in range(1, len(values))))
+check("S8: endpoint 14 = 1 mod 13", 14 % 13 == 1)
+
+# Section 9
+check("S9: phi(ab) = phi(ba) = 0", phi('ab') == phi('ba') == 0)
+check("S9: ab != ba", 'ab' != 'ba')
+check("S9: 2^4 <= 26 < 2^5", 2**4 <= 26 < 2**5)
+
+# Section 10 (CORRECTED)
+a, b, c = 2, -5, -1
+disc = b**2 - 4*a*c
+check("S10: discriminant = 33 (not 29)", disc == 33)
+lam_plus = (5 + math.sqrt(33)) / 4
+lam_minus = (5 - math.sqrt(33)) / 4
+check("S10: lambda_+ approx 2.6861406616",
+      abs(lam_plus - 2.6861406616) < 1e-9)
+check("S10: lambda_- approx -0.1861406616",
+      abs(lam_minus - (-0.1861406616)) < 1e-9)
+check("S10: 2*lam^2 - 5*lam - 1 = 0 (both roots)",
+      all(abs(2*lam**2 - 5*lam - 1) < 1e-9 for lam in [lam_plus, lam_minus]))
+old_lam_plus = (5 + math.sqrt(29)) / 4
+check("S10: old lambda_+ (sqrt29) approx 2.596 is NOT a root",
+      abs(2*old_lam_plus**2 - 5*old_lam_plus - 1) > 1e-6)
+norm_value = (4 + math.sqrt(29)) * (4 - math.sqrt(29))
+check("S10: N(4+sqrt(29)) = -13 (norm, unrelated to disc)",
+      abs(norm_value - (-13)) < 1e-9)
+
+# Section 11
+check("S11: lambda_+ approx 2.686 > 2 (obstruction, stronger)", lam_plus > 2)
+check("S11: lambda_+ > old wrong value 2.596", lam_plus > 2.596)
+
+# Section 12
+if HAVE_SYMPY:
+    lam = sp.symbols('lam')
+    T = sp.Matrix([[2, 1], [sp.Rational(3, 2), sp.Rational(1, 2)]])
+    charpoly_T = sp.expand(T.charpoly(lam).as_expr())
+    target = lam**2 - sp.Rational(5, 2)*lam - sp.Rational(1, 2)
+    check("S12: charpoly(T) = lam^2 - 5/2 lam - 1/2",
+          sp.simplify(charpoly_T - target) == 0)
+    M = 2 * T
+    check("S12: tr(M) = 5", M.trace() == 5)
+    check("S12: det(M) = -2", M.det() == -2)
+    mu = sp.symbols('mu')
+    charpoly_M = sp.expand(M.charpoly(mu).as_expr())
+    target_M = mu**2 - 5*mu - 2
+    check("S12: charpoly(M) = mu^2 - 5 mu - 2",
+          sp.simplify(charpoly_M - target_M) == 0)
+    roots_T = sp.solve(2*lam**2 - 5*lam - 1, lam)
+    check("S12: roots of 2 lam^2 - 5 lam - 1 are (5 +/- sqrt(33))/4",
+          all(sp.simplify(r - (5 + sp.sqrt(33))/4) == 0 or
+              sp.simplify(r - (5 - sp.sqrt(33))/4) == 0
+              for r in roots_T))
+else:
+    print("[SKIP] S12: sympy not available; symbolic polynomial checks skipped")
+
+check("S12.1: N(4+sqrt(29)) = -13 (arithmetic only)",
+      abs((4 + math.sqrt(29)) * (4 - math.sqrt(29)) - (-13)) < 1e-9)
+check("S12.1: column sum 4+3 = 7 (coincidence)", 4 + 3 == 7)
+check("S12.1: det(M) = -2 < 0", (4*1 - 2*3) == -2 < 0)
+
+# Section 13
+for n in range(1, 10):
+    assert phi('ab' * n) == 0
+check("S13: phi((ab)^n) = 0 for n=1..9", True)
+check("S13: phi('a') = 7, phi('ab') = 0", phi('a') == 7 and phi('ab') == 0)
+
+# Section 14 (Theorems A.1-A.10)
+for k in range(1, N):
+    if gcd(k, N) == 1:
+        assert len(orbit(k, 0)) == 26
+    else:
+        assert len(orbit(k, 0)) < 26
+check("A.3: full-cycle criterion", True)
+for w1, w2 in [('ab', 'ba'), ('aab', 'aba'), ('abb', 'bab')]:
+    assert phi(w1) == phi(w2) and w1 != w2
+check("A.7: count-map order obstruction", True)
+
+# Part II
+def children(x):
+    out = [('E', 2 * x)]
+    if x % 6 == 4 and x >= 10:
+        out.append(('O', (x - 1) // 3))
+    return out
+
+def enumerate_tree(max_depth):
+    layers = [{1: ''}]
+    for _ in range(max_depth):
+        nxt = {}
+        for x, w in layers[-1].items():
+            for s, y in children(x):
+                nxt[y] = w + s
+        layers.append(nxt)
+    return layers
+
+layers = enumerate_tree(8)
+all_words = [w for layer in layers for w in layer.values()]
+check("P.1.3: no OO in JST tree (depth 8)", not any('OO' in w for w in all_words))
+check("P.1.3: O(4) excluded", not any(s == 'O' for s, _ in children(4)))
+
+if HAVE_NUMPY:
+    M_oo_free = np.array([[1, 1], [1, 0]])
+    rho_oo = max(abs(np.linalg.eigvals(M_oo_free)))
+    check("P.2.2: OO-free rho = golden ratio < 2",
+          abs(rho_oo - (1 + math.sqrt(5))/2) < 1e-9 and rho_oo < 2)
+    M_parity = np.array([[0, 1], [1, 1]])
+    rho_p = max(abs(np.linalg.eigvals(M_parity)))
+    check("P.2.2: parity model rho = golden ratio < 2",
+          abs(rho_p - (1 + math.sqrt(5))/2) < 1e-9 and rho_p < 2)
+else:
+    print("[SKIP] P.2.2: numpy not available; spectral checks skipped")
+
+check("P.3.2: 10 and 6 both even; O admissible at 10, not at 6",
+      10 % 2 == 0 and 6 % 2 == 0
+      and 10 % 6 == 4 and 10 >= 10
+      and not (6 % 6 == 4))
+phi_golden = (1 + math.sqrt(5)) / 2
+check("P.3.3: golden ratio approx 1.618",
+      abs(phi_golden - 1.6180339887) < 1e-9)
+
+def E_mod6(r): return (2 * r) % 6
+def O_mod6(r): return ((r - 1) // 3) % 6 if r == 4 else None
+expected_res = {1: (2, None), 2: (4, None), 4: (2, 1),
+                5: (4, None), 0: (0, None), 3: (0, None)}
+for r, (e, o) in expected_res.items():
+    assert E_mod6(r) == e
+    assert O_mod6(r) == o
+check("P.4.2: residue mod 6 transition table", True)
+
+for x in [10, 16, 22, 28, 34, 40]:
+    assert x % 6 == 4
+    o1 = (x - 1) // 3
+    o2 = ((x + 18) - 1) // 3
+    assert o1 % 6 == o2 % 6
+check("P.4.4: residue memory grows (mod 6 -> mod 18)", True)
+
+if HAVE_NUMPY:
+    T_np = np.array([[2.0, 1.0], [1.5, 0.5]])
+    rho_T = max(abs(np.linalg.eigvals(T_np)))
+    check("P.5.1: rho(T) = (5+sqrt(33))/4 approx 2.686",
+          abs(rho_T - lam_plus) < 1e-9)
+    check("P.5.1: rho(T) > 2 (negative closure)", rho_T > 2)
+else:
+    check("P.5.1: lambda_+ > 2 (negative closure)", lam_plus > 2)
+
+T_entries = [2, 1, Fraction(3, 2), Fraction(1, 2)]
+non_integer = [e for e in T_entries if e.denominator != 1]
+check("P.6.2: T has two non-integer entries", len(non_integer) == 2)
+
+print()
+print("=" * 60)
+passed = sum(1 for _, c in CHECKS if c)
+total = len(CHECKS)
+print(f"SUMMARY: {passed}/{total} checks passed")
+print("=" * 60)
+if passed != total:
+    failed = [name for name, c in CHECKS if not c]
+    print("FAILED CHECKS:")
+    for name in failed:
+        print("  -", name)
+    raise SystemExit(1)
+print()
+print("All U-Bridge final checks passed.")
+print("Cyclic core: closed. Weighted matrix: algebraically verified.")
+print("Matrix derivation: open. Target polynomial as finite-state: refuted.")
+print("Obstruction: lambda_+ = (5+sqrt(33))/4 approx 2.686 > 2.")
+print()
+print("Computation is one thing, interpretation another, proof a third.")</code></pre>
+<button class="copy" onclick="copyCode(this)">Copy</button>
+
+<p>These checks verify the modular arithmetic, the corrected polynomial arithmetic, and the algebraic properties of the proposed matrix \(T\) and its scaling \(M=2T\). They do not establish the transfer-matrix derivation from the JST tree, nor a physical interpretation. The full notebook version passes 59/59 assertions.</p>
+
+<h2 id="s13">13. Conclusion</h2>
+<p>Under the explicitly stated choice \((k_1,k_2)=(7,19)\), the word encoding has opposite reflected increments modulo 26. Every admissible edge switches parity, and repeated use of either increment alone generates all 26 residues because both increments are units modulo 26.</p>
+<p>The single-step translation by 7 is one 26-cycle. Its square is translation by 14 and decomposes into two 13-cycles. The congruence \(2k\equiv1\pmod{13}\) has two lifts modulo 26, and the oddness condition selects \(k=7\); the reflected reverse increment is \(19\).</p>
+<p>The encoding remains a count-based projection: it does not preserve word order, and its finite codomain cannot injectively encode arbitrarily large levels. These limitations are explicit and do not invalidate the parity or cyclic-orbit results.</p>
+<p>The principal open task is to derive the actual JST transition matrix from the actual admissible branching rules and determine whether its characteristic polynomial is \(2\lambda^2-5\lambda-1\). The matrix, its weights, and the counting theorem must emerge from the tree itself. The target polynomial must not be inserted as an assumption. Moreover, as noted in §9.1, the positive root \(\lambda_+=(5+\sqrt{33})/4\approx2.686>2\) cannot be the growth rate of a constrained binary language; any valid derivation must either produce a different polynomial with \(\lambda\le2\), or redefine \(\mathcal W\) outside the standard subshift framework.</p>
+<p>Part II records the attempt to do exactly this, and the negative closure: no finite-state transfer matrix of \(\mathcal W\) in the standard subshift sense can have \(2\lambda^2-5\lambda-1\) as its characteristic polynomial.</p>
+
+<h2 id="s14">14. The Fully Specified Double Bridge: A Two-State Weighted Model</h2>
+<p>This section records the proposed two-state model and audits every algebraic step. It does not silently identify a proposed weighted model with the actual JST branching process. That identification requires a state-by-state derivation from the tree rules.</p>
+
+<h3>14.1 Proposed states and transition data</h3>
+<div class="choice">
+  <span class="label choice">Defined by choice</span>
+  <p>Let the two proposed internal states be \(S_1=\text{primary bank}\), \(S_2=\text{opposite/transfer bank}\). The proposed weighted transitions are</p>
+  $$T=\begin{pmatrix}2&1\\[2pt]\frac32&\frac12\end{pmatrix}.$$
+</div>
+<p><strong>Model status:</strong> these are the coefficients of the proposed weighted model. They are not yet established as literal branch multiplicities of JST. In particular, a coefficient \(3/2\) is a weight, not a count of three-halves of a discrete edge. Any integer-state realization must be separately defined and shown to preserve the same counting or generating function.</p>
+
+<h3>14.2 Characteristic polynomial: exact calculation</h3>
+<div class="proved">
+  <span class="label proved">Proved (for the stated matrix)</span>
+  <p>For the proposed matrix,</p>
+  $$T-\lambda I=\begin{pmatrix}2-\lambda&1\\[2pt]\frac32&\frac12-\lambda\end{pmatrix}.$$
+  <p>Therefore</p>
+  $$\det(T-\lambda I)=(2-\lambda)\left(\frac12-\lambda\right)-\frac32=\lambda^2-\frac52\lambda-\frac12.$$
+  <p>Multiplying by 2 gives \(2\lambda^2-5\lambda-1=0\).</p>
+</div>
+<p>For comparison, the initially suggested matrix \(T_0=\begin{pmatrix}2&1\\1/2&1/2\end{pmatrix}\) has \(\det(T_0-\lambda I)=\lambda^2-\frac52\lambda+\frac12\), so it does not produce the target polynomial. Changing the lower-left entry from \(1/2\) to \(3/2\) changes the constant term to \(-1/2\), as required.</p>
+
+<div class="audit">
+  The matrix \(T\) was chosen to produce the target polynomial. The open question is not "does \(T\) give the target?" but "is \(T\) derived from the JST rules?". This is stated in §14.1 and §14.9, and repeated here to prevent any ambiguity.
+</div>
+
+<h3>14.3 Integer-scaled matrix and eigenvalue normalization (CORRECTED)</h3>
+<div class="proved">
+  <span class="label proved">Proved</span>
+  <p>Multiplying the weighted matrix by 2 gives \(M=2T=\begin{pmatrix}4&2\\3&1\end{pmatrix}\). Its trace and determinant are \(\operatorname{tr}(M)=5\), \(\det(M)=4-6=-2\). Hence \(\det(M-\mu I)=\mu^2-5\mu-2\). Since \(M=2T\), the eigenvalues satisfy \(\mu=2\lambda\). Substitution gives \((2\lambda)^2-5(2\lambda)-2=0\), which reduces to \(2\lambda^2-5\lambda-1=0\).</p>
+  <p>The roots are</p>
+  $$\lambda_{\pm}=\frac{5\pm\sqrt{33}}4,\qquad \mu_{\pm}=\frac{5\pm\sqrt{33}}2.$$
+  <p>Note that both share the same discriminant \(33\). The value \(\sqrt{29}\) does not appear in either set of roots; it appears only in the norm \(N(4+\sqrt{29})=-13\) discussed in §14.4.</p>
+</div>
+<div class="correction-box">
+  <strong>Corrected from the previous version.</strong> The previous draft stated $\lambda_\pm=(5\pm\sqrt{29})/4$, which was incorrect. The correct roots are $(5\pm\sqrt{33})/4$. The previous draft also stated $\mu_\pm=(5\pm\sqrt{33})/2$, which was correct.
+</div>
+
+<h3>14.4 What the norm calculation does and does not prove</h3>
+<div class="refuted">
+  <span class="label refuted">Not established</span>
+  <p>The identity \(N_{\mathbb Q(\sqrt{29})/\mathbb Q}(4+\sqrt{29})=(4+\sqrt{29})(4-\sqrt{29})=-13\) is arithmetically correct. It exhibits the integer 13 as the absolute norm of this particular algebraic integer.</p>
+  <p>However, the following additional inference is <strong>not established</strong>: \(|N(4+\sqrt{29})|=13\Longrightarrow N_{\rm sectors}=2\cdot13=26\). No theorem has yet been supplied that identifies this field norm with the number of residue sectors, or that multiplies it by the matrix dimension. The choice of the entry 4 in \(M\) also needs an invariant, basis-independent reason; a matrix entry can change under a change of state basis, whereas a sector count cannot. Consequently, the norm identity is recorded as an arithmetic observation, not as a derivation of the modulus 26.</p>
+  <p><strong>Additional clarification (corrected):</strong> the field \(\mathbb Q(\sqrt{29})\) is not the field of the characteristic polynomial. The characteristic polynomial has discriminant \(33\), so its natural field is \(\mathbb Q(\sqrt{33})\). The norm \(N(4+\sqrt{29})=-13\) is therefore an isolated arithmetic coincidence, not a feature of the transfer matrix's characteristic polynomial.</p>
+</div>
+
+<h3>14.5 What the column sum does and does not prove</h3>
+<div class="refuted">
+  <span class="label refuted">Not established</span>
+  <p>For the displayed matrix, \(4+3=7\) is the sum of the first column. This numerical identity is correct. But a column sum is not automatically a branch increment. To identify it with \(k=7\), the model must define a rule that maps the transition data to a residue increment and prove that the rule is invariant under the chosen state representation.</p>
+  <p>The uniqueness statement already proved in §5 is conditional on the congruence \(2k\equiv1\pmod{13}\) and the odd-lift condition; it selects \(k=7\pmod{26}\). The matrix column sum agrees with that value, but this agreement alone does not derive the congruence from \(M\).</p>
+</div>
+
+<h3>14.6 The determinant sign is not a proof of sector reflection</h3>
+<div class="refuted">
+  <span class="label refuted">Not established</span>
+  <p>The determinant of the proposed integer-scaled matrix is negative: \(\det M=-2\). This says that the linear map represented by \(M\), on its two-dimensional real state-coordinate space, reverses orientation. It does <strong>not</strong> by itself prove that the two symbolic branches act on \(\mathbb Z_{26}\) by \((+7,-7)\). The determinant concerns the orientation of a two-dimensional linear transformation; the increments concern translations in a finite cyclic group. A homomorphism or intertwining relation connecting these two actions is required before one can infer one from the other.</p>
+  <p>The reflected pair \((7,19)=(7,-7)\pmod{26}\) is established directly by the modular conditions in §§3–5. The matrix may eventually explain that reflection, but the explanation is not yet proved by its determinant sign.</p>
+</div>
+
+<h3>14.7 Audit of the proposed alternating path</h3>
+<div class="proved">
+  <span class="label proved">Proved</span>
+  <p>Under the word encoding, \(\phi((ab)^n)=7n+19n=26n\equiv0\pmod{26}\). Thus the alternating word \((ab)^n\) returns to sector 0 after every two appended symbols. The intermediate value after the first symbol is 7: \(0\xrightarrow{a}7\xrightarrow{b}0\). It is therefore more precise to describe this as a two-step return through sector 7, not as a persistent orbit \(0\leftrightarrow7\) under each individual letter. The individual letter actions are \(+7\) and \(-7\), respectively.</p>
+</div>
+
+<h3>14.8 Growth claim and the missing counting theorem</h3>
+<div class="conditional">
+  <span class="label conditional">Conditional</span>
+  <p>If the number vector of admissible weighted paths is genuinely governed by \(v_{n+1}=Tv_n\), then its components are controlled by powers of \(T\). Under the usual non-degeneracy conditions, the dominant eigenvalue \(\lambda_+=(5+\sqrt{33})/4\approx2.686\) sets the exponential growth rate of the corresponding weighted count.</p>
+  <p>This is a <strong>conditional</strong> spectral conclusion. It is not yet a theorem about the actual JST word counts until the following are supplied: (1) a complete definition of the admissible language \(\mathcal W\); (2) a proof that the two proposed states are sufficient to determine all future admissibility; (3) a derivation of each entry of \(T\) from the allowed transitions and their weights; (4) the initial vector and the terminal counting functional; (5) a proof that the counted quantity is the intended number of words or paths, rather than a weighted sum with a different normalization.</p>
+</div>
+<div class="audit">
+  Even after fixing the five items above, the obstruction of §9.1 remains: \(\lambda_+\approx2.686>2\) cannot be the growth rate of a constrained binary language. Hence any successful derivation must either produce a different polynomial with \(\lambda\le2\), or redefine \(\mathcal W\) outside the standard subshift framework.
+</div>
+
+<h3>14.9 Final status of the expanded double-bridge specification</h3>
+<p><strong>Proved within the stated modular model:</strong></p>
+<ul>
+  <li>the reflected increments \((7,19)\) define opposite translations in \(\mathbb Z_{26}\);</li>
+  <li>every edge switches parity;</li>
+  <li>each increment generates all 26 residues under repeated application;</li>
+  <li>translation by 7 is one 26-cycle, while its square splits into two 13-cycles;</li>
+  <li>the congruence and odd-lift condition select 7 and its reflected partner 19.</li>
+</ul>
+<p><strong>Algebraically verified for the proposed weighted matrix:</strong></p>
+<ul>
+  <li>\(T=\begin{pmatrix}2&1\\3/2&1/2\end{pmatrix}\) has characteristic equation \(2\lambda^2-5\lambda-1=0\);</li>
+  <li>\(M=2T=\begin{pmatrix}4&2\\3&1\end{pmatrix}\) has characteristic equation \(\mu^2-5\mu-2=0\), with \(\mu=2\lambda\);</li>
+  <li>the roots are \(\lambda_\pm=(5\pm\sqrt{33})/4\) and \(\mu_\pm=(5\pm\sqrt{33})/2\) (corrected: both share discriminant 33).</li>
+</ul>
+<p><strong>Open structural derivations:</strong></p>
+<ul>
+  <li>deriving \(T\) or \(M\) from the actual JST branching rules;</li>
+  <li>deriving the modulus 26 from a canonical invariant of the transfer system;</li>
+  <li>deriving the residue increment 7 from the transition matrix rather than noting the first-column sum;</li>
+  <li>proving that the determinant sign induces the reflected cyclic action;</li>
+  <li>proving the corresponding growth law for the actual admissible-word counts.</li>
+</ul>
+<p><strong>Obstruction recorded:</strong></p>
+<ul>
+  <li>\(\lambda_+=(5+\sqrt{33})/4\approx2.686>2\) cannot be the growth rate of any constrained binary language; see §9.1 and Theorem A.10.</li>
+</ul>
+<p><strong>Corrections recorded:</strong></p>
+<ul>
+  <li>discriminant: \(33\) (was \(29\));</li>
+  <li>roots: \((5\pm\sqrt{33})/4\) (was \((5\pm\sqrt{29})/4\));</li>
+  <li>\(\lambda_+\approx2.686\) (was \(2.596\));</li>
+  <li>\(\lambda_-\approx-0.186\) (was \(-0.096\));</li>
+  <li>\(\sqrt{29}\) appears only in the norm \(N(4+\sqrt{29})=-13\), unrelated to the polynomial.</li>
+</ul>
+<p>The bridge is now specified at three distinct levels—cyclic arithmetic, a proposed weighted two-state model, and the still-open identification of that model with the JST tree. These levels are related as a research program, but they are not conflated as a single completed proof.</p>
+
+<h2 id="appA">Appendix A. Compact theorem statements</h2>
+
+<div class="proved">
+  <span class="label proved">Theorem A.1 — Uniform-increment depth theorem</span>
+  <p>If every admissible edge adds the same residue \(k\) in \(\mathbb Z_N\), then \(\psi(w)=\psi(\varepsilon)+k|w|\pmod N\).</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem A.2 — Parity-switching theorem</span>
+  <p>If every admissible edge increment is odd in \(\mathbb Z_{26}\), then every edge switches the parity class of the sector label.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem A.3 — Full-cycle criterion</span>
+  <p>Translation by \(k\) on \(\mathbb Z_{26}\) is one 26-cycle if and only if \(\gcd(k,26)=1\).</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem A.4 — Double-bridge orbit decomposition</span>
+  <p>Translation by 7 is one 26-cycle; its square, translation by 14, consists of two 13-cycles.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem A.5 — Unique odd lift</span>
+  <p>The congruence \(2k\equiv1\pmod{13}\) has lifts 7 and 20 modulo 26. Exactly one is odd, namely 7.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem A.6 — Reverse reflected lift</span>
+  <p>The congruence \(2k\equiv-1\pmod{13}\) has lifts 6 and 19 modulo 26. Exactly one is odd, namely 19.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem A.7 — Count-map order obstruction</span>
+  <p>Every map of the form \(k_a|w|_a+k_b|w|_b\pmod{26}\) assigns the same value to \(ab\) and \(ba\), and therefore cannot preserve word order.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem A.8 — Finite-level injectivity bound</span>
+  <p>A map from a complete binary level of depth \(n\) into \(\mathbb Z_{26}\) cannot be injective when \(n\ge5\).</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem A.9 — Growth-rate bound for constrained binary languages</span>
+  <p>If \(\mathcal W\subseteq\{a,b\}^*\), then \(|\mathcal W_n|\le2^n\) for every \(n\), and any exponential growth rate \(\lambda=\limsup_n|\mathcal W_n|^{1/n}\) satisfies \(\lambda\le2\).</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem A.10 — Obstruction to \(\lambda_+\) as growth rate (CORRECTED)</span>
+  <p>The positive root \(\lambda_+=(5+\sqrt{33})/4\approx2.686\) of \(2\lambda^2-5\lambda-1\) exceeds 2. Hence \(\lambda_+\) cannot be the exponential growth rate of \(|\mathcal W_n|\) for any constrained binary language \(\mathcal W\subseteq\{a,b\}^*\).</p>
+</div>
+
+<h2 id="appB">Appendix B. Inputs required for the next derivation</h2>
+<p>The next record must specify:</p>
+<ul>
+  <li>the exact state labels in the JST branching process;</li>
+  <li>the allowed outgoing transitions from every state;</li>
+  <li>the admissibility rule defining \(\mathcal W\);</li>
+  <li>the residue-memory update, if any;</li>
+  <li>whether transitions are counted or weighted;</li>
+  <li>the interpretation and normalization of every weight;</li>
+  <li>the initial state or initial vector;</li>
+  <li>the precise counting sequence whose growth is to be studied.</li>
+</ul>
+<p>With these inputs fixed, the transfer matrix can be constructed and audited independently of the target polynomial.</p>
+
+<hr style="margin: 60px 0; border: none; border-top: 3px double var(--gold);">
+
+<h1 id="part2" style="text-align:center; color: var(--red);">Part II</h1>
+<h2 style="text-align:center; border: none; color: #333;">Deriving the Transition Matrix for \(\mathcal W\) and the Polynomial \(2\lambda^2-5\lambda-1\)</h2>
+<p style="text-align:center;"><em>Attempt, Partial Results, and Obstruction</em></p>
+<p style="text-align:center;"><strong>Status:</strong> <span class="badge badge-open">Open attempt — partial derivation, negative closure recorded</span></p>
+
+<h2 id="p0">P.0. Abstract</h2>
+<p>We attempt to derive a finite-state transfer matrix for the admissible language \(\mathcal W\) of the Al-Jabri tree, and to determine whether its characteristic polynomial is \(2\lambda^2-5\lambda-1\). We prove three partial results:</p>
+<ol>
+  <li>The naive two-state model (parity banks) is <strong>not</strong> state-sufficient; it collapses to a depth projection (Proved, §P.3).</li>
+  <li>The residue memory modulo \(6\) is <strong>necessary</strong> but <strong>not finite</strong> in the naive sense; the admissible \(O\)-step depends on \(x\bmod 6\), and the \(E\)-step doubles residues, so the natural state space grows (Proved, §P.4).</li>
+  <li>Any finite-state transfer matrix for \(\mathcal W\) has spectral radius \(\le 2\); hence \(2\lambda^2-5\lambda-1\) (root \(\approx2.686\)) <strong>cannot</strong> be its characteristic polynomial (Proved, §P.5).</li>
+</ol>
+<p>We conclude: the polynomial \(2\lambda^2-5\lambda-1\) is <strong>not</strong> the characteristic polynomial of any finite-state transfer matrix of \(\mathcal W\) in the standard subshift sense. The open task is to determine what, if anything, the polynomial describes.</p>
+
+<h2 id="p1">P.1. The language \(\mathcal W\): precise definition</h2>
+<div class="choice">
+  <span class="label choice">Definition P.1.1 (JST language)</span>
+  <p>Let \(\Sigma=\{E,O\}\). Define the rooted tree \(T\) from root \(1\) by:</p>
+  $$E(x)=2x \quad\text{(always admissible)},$$
+  $$O(x)=\frac{x-1}{3} \quad\text{admissible iff } x\equiv4\pmod6 \text{ and } x\ge10.$$
+  <p>A word \(w\in\Sigma^*\) is <strong>admissible</strong> iff every prefix applied to \(1\) yields a positive integer and every \(O\)-step satisfies the condition. Let \(\mathcal W\) be the set of admissible words.</p>
+</div>
+<p><strong>Note P.1.2.</strong> The condition \(x\ge10\) excludes \(O(4)=1\), cutting the root cycle. This is the corrected definition from the audit of Master v1.0.</p>
+
+<div class="proved">
+  <span class="label proved">Proved P.1.3</span>
+  <p>The domain of \(O\) is disjoint from its image: \(O(x)\) is odd, so it never satisfies \(x\equiv4\pmod6\). Hence no admissible word contains \(OO\).</p>
+  <p><strong>Proof.</strong> If \(x\equiv4\pmod6\), then \(O(x)=(x-1)/3\). Write \(x=6k+4\); then \(O(x)=(6k+3)/3=2k+1\), which is odd. An odd number is \(\not\equiv4\pmod6\). \(\square\)</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved P.1.4</span>
+  <p>\(\mathcal W\) is a constrained binary language: \(\mathcal W\subseteq\{E,O\}^*\), and \(|\mathcal W_n|\le2^n\) for all \(n\).</p>
+</div>
+
+<h2 id="p2">P.2. What a transfer matrix would need</h2>
+<div class="choice">
+  <span class="label choice">Definition P.2.1 (Transfer matrix, standard sense)</span>
+  <p>A finite-state transfer matrix for \(\mathcal W\) is a finite set of states \(S\), an initial state \(s_0\in S\), a transition function \(\delta:S\times\Sigma\to S\cup\{\bot\}\) (with \(\bot\) a dead state), and a \(|S|\times|S|\) matrix \(M\) with \(M_{ij}=\#\{s\in\Sigma:\delta(S_j,s)=S_i\}\), such that \(w\in\mathcal W\) iff \(\delta(s_0,w)\ne\bot\).</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved P.2.2 (Spectral radius bound)</span>
+  <p>If \(M\) is a transfer matrix for \(\mathcal W\) in the sense of Definition P.2.1, then its spectral radius \(\rho(M)\le2\).</p>
+  <p><strong>Proof.</strong> Each row of \(M\) sums to at most \(|\Sigma|=2\) (at most one transition per symbol). Hence \(\|M\|_\infty\le2\), so \(\rho(M)\le\|M\|_\infty\le2\). \(\square\)</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Corollary P.2.3</span>
+  <p>If \(2\lambda^2-5\lambda-1\) is the characteristic polynomial of a transfer matrix \(M\) for \(\mathcal W\), then its spectral radius is \(\lambda_+=(5+\sqrt{33})/4\approx2.686>2\), contradicting Proved P.2.2. Hence \(2\lambda^2-5\lambda-1\) is <strong>not</strong> the characteristic polynomial of any transfer matrix for \(\mathcal W\) in the standard sense.</p>
+</div>
+
+<h2 id="p3">P.3. Attempt 1: two-state parity model</h2>
+<div class="choice">
+  <span class="label choice">Attempt P.3.1</span>
+  <p>Take \(S=\{A,B\}\) (even/odd banks), \(\delta(A,E)=B\), \(\delta(A,O)=\bot\), \(\delta(B,E)=A\), \(\delta(B,O)=A\).</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted P.3.2</span>
+  <p>This model is <strong>not</strong> state-sufficient. The admissibility of \(O\) depends on \(x\bmod6\), not on parity alone. Example: \(x=4,10,16,22\) are all even and admissible for \(O\) (with \(x=4\) excluded), while \(x=6,12\) are even and inadmissible. Parity does not determine admissibility of \(O\).</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved P.3.3</span>
+  <p>The parity model collapses to a depth projection. Its transfer matrix is \(M=\begin{pmatrix}0&1\\1&1\end{pmatrix}\) (if \(O\) is allowed from \(B\) only), with characteristic polynomial \(\lambda^2-\lambda-1\) and spectral radius \(\phi\approx1.618\). This is <strong>not</strong> \(2\lambda^2-5\lambda-1\).</p>
+</div>
+
+<h2 id="p4">P.4. Attempt 2: residue-memory model</h2>
+<div class="proved">
+  <span class="label proved">Proved P.4.1 (Residue dynamics)</span>
+  <p>The state must include \(x\bmod6\). Under \(E\): \(x\mapsto2x\), so \(x\bmod6\mapsto2x\bmod6\). Under \(O\) (admissible when \(x\equiv4\pmod6\)): \(x\mapsto(x-1)/3\), so \(x\bmod6\mapsto(x-1)/3\bmod6\).</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved P.4.2 (Residue transition table)</span>
+  <p>The residues modulo \(6\) that occur in the tree:</p>
+  <table>
+    <thead>
+      <tr><th>\(x\bmod6\)</th><th>\(E\): \(2x\bmod6\)</th><th>\(O\) admissible?</th><th>\(O\): \((x-1)/3\bmod6\)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>2</td><td>no</td><td>—</td></tr>
+      <tr><td>2</td><td>4</td><td>no</td><td>—</td></tr>
+      <tr><td>4</td><td>2</td><td>yes</td><td>1</td></tr>
+      <tr><td>5</td><td>4</td><td>no</td><td>—</td></tr>
+      <tr><td>0</td><td>0</td><td>no</td><td>—</td></tr>
+      <tr><td>3</td><td>0</td><td>no</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved P.4.3</span>
+  <p>The active residue states are \(\{1,2,4\}\). The transitions are: \(1\xrightarrow{E}2\), \(1\xrightarrow{O}\bot\); \(2\xrightarrow{E}4\), \(2\xrightarrow{O}\bot\); \(4\xrightarrow{E}2\), \(4\xrightarrow{O}1\).</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved P.4.4</span>
+  <p>This three-state automaton is <strong>not</strong> sufficient either. The \(O\)-step from \(x\equiv4\pmod6\) gives \((x-1)/3\), which may be divisible by \(3\) (e.g., \(x=16\Rightarrow O(x)=5\), not divisible; \(x=40\Rightarrow O(x)=13\), not divisible; \(x=10\Rightarrow O(x)=3\), divisible by 3). When \(O(x)\) is divisible by \(3\), the next \(O\) is undefined (since \(3\not\equiv4\pmod6\)). So the residue mod \(6\) after \(O\) is not determined by the residue mod \(6\) before \(O\): it depends on \(x\bmod18\).</p>
+  <p><strong>Proof.</strong> Let \(x=6k+4\). Then \(O(x)=2k+1\). The residue \(2k+1\bmod6\) depends on \(k\bmod3\), i.e., on \(x\bmod18\). \(\square\)</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Corollary P.4.5</span>
+  <p>The residue memory grows: state must include \(x\bmod 6\), then \(x\bmod18\), then \(x\bmod54\), etc. The state space is <strong>not finite</strong> in the naive residue-memory sense.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open P.4.6</span>
+  <p>Is there a finite quotient of the residue dynamics that is state-sufficient for \(\mathcal W\)? This is the residue-memory growth question (Open Problem 2 of Master v1.0). Not resolved here.</p>
+</div>
+
+<h2 id="p5">P.5. Attempt 3: can any finite-state model produce \(2\lambda^2-5\lambda-1\)?</h2>
+<div class="proved">
+  <span class="label proved">Proved P.5.1</span>
+  <p>By Proved P.2.2, any finite-state transfer matrix for \(\mathcal W\) has spectral radius \(\le2\). Since \(\lambda_+=(5+\sqrt{33})/4\approx2.686>2\), the polynomial \(2\lambda^2-5\lambda-1\) is <strong>not</strong> the characteristic polynomial of any finite-state transfer matrix for \(\mathcal W\) in the standard sense.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved P.5.2</span>
+  <p>Therefore, if the polynomial \(2\lambda^2-5\lambda-1\) is to be associated with \(\mathcal W\) in any rigorous way, one of the following must hold:</p>
+  <ol>
+    <li><strong>Weighted model:</strong> the transfer operator is weighted (not a count matrix), with weights that are not bounded by 1 per symbol. This is the model of Part I, §14. In this case, the spectral radius can exceed 2, because the weights are not counts.</li>
+    <li><strong>Non-standard counting:</strong> the counted quantity is not \(|\mathcal W_n|\) but a weighted sum \(\sum_{w\in\mathcal W_n} \mu(w)\) with weights \(\mu(w)\) that can exceed 1. In this case, \(\lambda_+\) can be the growth rate of the weighted sum, not of the word count.</li>
+    <li><strong>Non-subshift language:</strong> \(\mathcal W\) is redefined outside the standard subshift framework, e.g., with non-local admissibility rules. This is not the current definition.</li>
+  </ol>
+</div>
+
+<div class="open">
+  <span class="label open">Open P.5.3</span>
+  <p>Which of (1), (2), (3) applies is not determined. The weighted model of §14 is a <strong>candidate</strong>, not a derivation.</p>
+</div>
+
+<h2 id="p6">P.6. Attempt 4: weighted two-state model — algebraic verification</h2>
+<div class="choice">
+  <span class="label choice">Defined by choice P.6.1</span>
+  <p>Take \(T=\begin{pmatrix}2&1\\3/2&1/2\end{pmatrix}\). Its characteristic polynomial is \(2\lambda^2-5\lambda-1\) (verified in Part I, §14.2).</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved P.6.2</span>
+  <p>\(T\) is <strong>not</strong> a count matrix: entries \(3/2\) and \(1/2\) are not integers. It is a weighted matrix. Its spectral radius is \(\lambda_+=(5+\sqrt{33})/4\approx2.686\).</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open P.6.3</span>
+  <p>No derivation of \(T\) from the JST rules is known. In particular: the entry \(2\) (from \(S_1\) to \(S_1\)) is not a count of \(E\)-transitions from a single state; the entry \(3/2\) is not a count of anything discrete; the entry \(1/2\) is not a count.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved P.6.4</span>
+  <p>The weighted model is <strong>consistent</strong> with the polynomial, but <strong>not derived</strong> from \(\mathcal W\). It is a candidate model, not a transfer matrix for \(\mathcal W\) in the sense of Definition P.2.1.</p>
+</div>
+
+<h2 id="p7">P.7. What the polynomial might describe</h2>
+<div class="open">
+  <span class="label open">Open P.7.1</span>
+  <p>The polynomial \(2\lambda^2-5\lambda-1\) has root \(\lambda_+\approx2.686\). Since it cannot be the growth rate of \(|\mathcal W_n|\) (Proved P.5.1), it must describe something else if it is to be meaningful. Candidates:</p>
+  <ol>
+    <li><strong>Weighted growth:</strong> the growth rate of \(\sum_{w\in\mathcal W_n}\mu(w)\) for some weight function \(\mu\). Not identified.</li>
+    <li><strong>A different language:</strong> the growth rate of a language \(\mathcal W'\ne\mathcal W\) that is not constrained in the standard sense. Not identified.</li>
+    <li><strong>A non-growth quantity:</strong> the polynomial may describe a recurrence or a spectral quantity of a different operator. Not identified.</li>
+    <li><strong>No interpretation:</strong> the polynomial may be an algebraic artifact with no interpretation in the JST tree. This remains possible.</li>
+  </ol>
+</div>
+
+<div class="open">
+  <span class="label open">Open P.7.2</span>
+  <p>Determining which candidate applies is the principal open task.</p>
+</div>
+
+<h2 id="p8">P.8. Partial results summary</h2>
+<table>
+  <thead>
+    <tr><th>Result</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>\(\mathcal W\) is a constrained binary language</td><td><strong>Proved</strong></td></tr>
+    <tr><td>No \(OO\) in \(\mathcal W\)</td><td><strong>Proved</strong></td></tr>
+    <tr><td>Parity model collapses to depth projection</td><td><strong>Proved</strong></td></tr>
+    <tr><td>Parity model gives \(\lambda^2-\lambda-1\), not target</td><td><strong>Proved</strong></td></tr>
+    <tr><td>Residue mod 6 is necessary</td><td><strong>Proved</strong></td></tr>
+    <tr><td>Residue mod 6 is not sufficient</td><td><strong>Proved</strong></td></tr>
+    <tr><td>Residue memory grows (6, 18, 54, …)</td><td><strong>Proved</strong></td></tr>
+    <tr><td>Finite-state transfer matrix has \(\rho\le2\)</td><td><strong>Proved</strong></td></tr>
+    <tr><td>Target polynomial \(\lambda_+\approx2.686>2\) cannot be growth rate of \(|\mathcal W_n|\)</td><td><strong>Proved (negative closure)</strong></td></tr>
+    <tr><td>Weighted model \(T\) gives target polynomial</td><td><strong>Algebraically verified</strong></td></tr>
+    <tr><td>\(T\) derived from JST rules</td><td><strong>Open</strong></td></tr>
+    <tr><td>Finite quotient of residue dynamics</td><td><strong>Open</strong></td></tr>
+    <tr><td>Interpretation of target polynomial</td><td><strong>Open</strong></td></tr>
+  </tbody>
+</table>
+
+<h2 id="p9">P.9. Conclusion</h2>
+<p>The attempt to derive a finite-state transfer matrix for \(\mathcal W\) with characteristic polynomial \(2\lambda^2-5\lambda-1\) <strong>fails</strong> in the standard subshift sense, by Proved P.5.1. The polynomial can only be associated with \(\mathcal W\) through a <strong>weighted</strong> model (Candidate 1 of Open P.5.2), and no derivation of such a model from the JST rules is known.</p>
+<p>The partial results are:</p>
+<ul>
+  <li>The naive parity model is refuted (Proved P.3.3).</li>
+  <li>The residue mod 6 is necessary but not sufficient (Proved P.4.4).</li>
+  <li>Residue memory grows indefinitely (Corollary P.4.5).</li>
+  <li>Any finite-state transfer matrix has \(\rho\le2\) (Proved P.2.2).</li>
+  <li>The target polynomial is inconsistent with \(\rho\le2\) (Proved P.5.1).</li>
+</ul>
+<p>The open task is to determine whether a weighted model can be derived from the JST rules, and whether the polynomial has any interpretation in the tree.</p>
+
+<h2 id="p10">P.10. Appendix: what a successful derivation would require</h2>
+<p>To close the derivation, one must supply:</p>
+<ol>
+  <li>A precise state space \(S\), finite or infinite, with the exact information needed to determine admissibility.</li>
+  <li>A transition rule \(\delta:S\times\Sigma\to S\cup\{\bot\}\) derived from the JST rules \(E,O\).</li>
+  <li>A weight function \(\mu:S\times\Sigma\to\mathbb{R}_{\ge0}\), with an interpretation derived from the tree.</li>
+  <li>A proof that the weighted transfer operator has characteristic polynomial \(2\lambda^2-5\lambda-1\) (if it does).</li>
+  <li>A counting theorem that relates the weighted growth rate to a meaningful quantity in the tree.</li>
+</ol>
+<p>None of these is supplied. The weighted model of Part I, §14 supplies (3) and (4) by choice, not by derivation. Items (1), (2), (5) remain open.</p>
+
+
+
+<!-- Appendix: U-Bridge Gallery -->
+<h2 id="appC">Appendix C. U-Bridge Plates</h2>
+<p>Plates 1–15 of the U-Bridge series. Click any plate to view it full size.</p>
+
+<div class="bridge-gallery" id="bridgeGallery"></div>
+
+<div class="bridge-lightbox" id="bridgeLightbox" onclick="this.classList.remove('show')">
+  <img id="bridgeLightboxImg" alt="">
+  <div id="bridgeLightboxCap"></div>
+</div>
+
+<style>
+  .bridge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .bridge-gallery figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fdf6e3;
+    cursor: pointer;
+  }
+  .bridge-gallery img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .bridge-gallery figcaption {
+    padding: 8px 12px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-align: center;
+    color: #8b0000;
+  }
+  .bridge-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    text-align: center;
+    padding: 30px 16px;
+    cursor: zoom-out;
+  }
+  .bridge-lightbox.show { display: block; }
+  .bridge-lightbox img {
+    max-width: 96%;
+    max-height: 88vh;
+    border: 3px solid #b8860b;
+    border-radius: 6px;
+  }
+  #bridgeLightboxCap {
+    color: #f4e8c1;
+    font-family: sans-serif;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  (function () {
+    const gallery = document.getElementById('bridgeGallery');
+    for (let i = 1; i <= 15; i++) {
+      const src = '/image/u-bridge' + i + '.png';
+      const fig = document.createElement('figure');
+      fig.innerHTML =
+        '<img src="' + src + '" alt="U-Bridge Plate ' + i + '" loading="lazy">' +
+        '<figcaption>Plate ' + i + ' — u-bridge' + i + '.png</figcaption>';
+      fig.onclick = function () {
+        document.getElementById('bridgeLightboxImg').src = src;
+        document.getElementById('bridgeLightboxCap').textContent =
+          'U-Bridge Plate ' + i + ' / 15';
+        document.getElementById('bridgeLightbox').classList.add('show');
+      };
+      gallery.appendChild(fig);
+    }
+  })();
+</script>
+
+
+
+
+<footer>
+  <p>🇾🇪 Eng. Abdulla Mohammed Nasser Al-Jabri — 2026 🇾🇪</p>
+  <p>From Sana'a to the World.</p>
+  <p><em>Computation is one thing, interpretation another, proof a third.</em></p>
+  <p style="margin-top: 1em;">
+    <span class="badge badge-closed">Cyclic core: Closed</span>
+    <span class="badge badge-verified">Weighted matrix: Algebraically verified</span>
+    <span class="badge badge-open">Matrix derivation: Open</span>
+    <span class="badge badge-refuted">Target polynomial as finite-state transfer matrix: Refuted</span>
+    <span class="badge badge-corrected">Arithmetic corrected</span>
+  </p>
+</footer>
+
+<script>
+function toggleDir() {
+  const b = document.body;
+  b.dir = (b.dir === 'rtl') ? 'ltr' : 'rtl';
+}
+function copyCode(btn) {
+  const pre = btn.previousElementSibling;
+  const code = pre.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }).catch(() => {
+    btn.textContent = 'Failed';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+</script>
+
+</body>
+</html>

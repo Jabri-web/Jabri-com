@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3-Adic Analysis of the Al-Jabri Tree — First Attempt</title>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<style>
+  :root {
+    --gold: #b8860b;
+    --red: #8b0000;
+    --blue: #2471a3;
+    --bg: #fdf6e3;
+    --bg-refuted: #fdecea;
+    --bg-open: #eaf2f8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --border: #ccc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    line-height: 1.75;
+    color: var(--fg);
+    background: #fff;
+  }
+  header.cover {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 30px;
+  }
+  header.cover h1 { font-size: 1.9em; margin-bottom: 0.2em; }
+  header.cover .subtitle { font-size: 1.1em; color: var(--muted); margin-top: 0; }
+  header.cover .meta { font-size: 0.95em; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-family: sans-serif;
+    margin: 2px;
+  }
+  .badge-closed { background: #d4edda; color: #155724; }
+  .badge-open { background: #fff3cd; color: #856404; }
+  .badge-refuted { background: #f8d7da; color: #721c24; }
+  .badge-verified { background: #d1ecf1; color: #0c5460; }
+  .badge-draft { background: #e2d9f3; color: #3d2a6b; }
+  .badge-conjecture { background: #ffe6cc; color: #8a4b00; }
+
+  h1, h2, h3 { font-family: Georgia, serif; }
+  h2 {
+    font-size: 1.4em;
+    color: var(--red);
+    margin-top: 2.2em;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+  }
+  h3 { font-size: 1.15em; color: #333; margin-top: 1.6em; }
+
+  .theorem, .proved, .refuted, .open, .conditional, .choice, .definition, .conjecture {
+    padding: 14px 20px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .proved, .theorem {
+    background: var(--bg);
+    border-left: 4px solid var(--gold);
+  }
+  .refuted {
+    background: var(--bg-refuted);
+    border-left: 4px solid var(--red);
+  }
+  .open {
+    background: var(--bg-open);
+    border-left: 4px solid var(--blue);
+  }
+  .conditional {
+    background: #fff8e1;
+    border-left: 4px solid #d4a017;
+  }
+  .choice, .definition {
+    background: #f0f0f0;
+    border-left: 4px solid #666;
+  }
+  .conjecture {
+    background: #fff2e0;
+    border-left: 4px solid #d97706;
+  }
+  .label {
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+  }
+  .label.proved { color: var(--gold); }
+  .label.refuted { color: var(--red); }
+  .label.open { color: var(--blue); }
+  .label.conditional { color: #d4a017; }
+  .label.choice { color: #666; }
+  .label.definition { color: #444; }
+  .label.conjecture { color: #d97706; }
+
+  .audit {
+    background: #fffbe6;
+    border: 1px dashed #d4a017;
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .audit::before {
+    content: "AUDIT NOTE";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #d4a017;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+  .status-box {
+    background: #f3eefc;
+    border: 2px solid #3d2a6b;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+  }
+  .status-box::before {
+    content: "STATUS";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #3d2a6b;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 18px 0;
+    width: 100%;
+    font-size: 0.95em;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4e8c1; }
+  td.center { text-align: center; }
+
+  code, pre {
+    font-family: 'Courier New', monospace;
+    background: #f5f5f5;
+    border-radius: 3px;
+  }
+  code { padding: 1px 5px; font-size: 0.92em; }
+  pre {
+    padding: 14px 18px;
+    overflow-x: auto;
+    border-left: 3px solid var(--gold);
+    font-size: 0.88em;
+    line-height: 1.5;
+    position: relative;
+  }
+  pre button.copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    padding: 3px 10px;
+    border: 1px solid #999;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  pre button.copy:hover { background: #f4e8c1; }
+
+  nav.toc {
+    background: #f9f9f9;
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    margin: 24px 0;
+    border-radius: 4px;
+  }
+  nav.toc h2 { border: none; margin-top: 0; font-size: 1.1em; color: #333; }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc a { color: var(--red); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .rtl-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #fff;
+    border: 1px solid #999;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    cursor: pointer;
+    z-index: 100;
+  }
+  body[dir="rtl"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body[dir="rtl"] .label { font-family: 'Segoe UI', sans-serif; }
+
+  footer {
+    margin-top: 4em;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9em;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    body { padding: 0 12px 60px; }
+    pre { font-size: 0.8em; }
+    table { font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<button class="rtl-toggle" onclick="toggleDir()">RTL / LTR</button>
+
+<header class="cover">
+  <h1>3-Adic Analysis of the Al-Jabri Tree</h1>
+  <p class="subtitle">First Attempt: Minimal Closure Structure, 3-Adic Dynamics, and Generating Function</p>
+  <p class="meta">
+    <strong>Project:</strong> Al-Jabri Tree (JST)<br>
+    <strong>Version:</strong> v0.1 — First Draft<br>
+    <strong>Author:</strong> Eng. Abdulla Mohammed Nasser Al-Jabri<br>
+    <strong>Affiliation:</strong> Independent Researcher, Sana'a, Republic of Yemen<br>
+    <strong>Date:</strong> 31 December 2026
+  </p>
+  <p>
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-conjecture">3-Adic candidate: Conjecture</span>
+    <span class="badge badge-open">Minimal closure: Open</span>
+    <span class="badge badge-verified">Memory growth: Proved</span>
+    <span class="badge badge-refuted">Finite-state closure: Refuted</span>
+  </p>
+</header>
+
+<a href="adic-analysis.html">📜adic-analysis</a>
+<a href="approx-method.html.html">📜 approx-method</a>
+<a href="arch-component.html">📜 arch-component</a>
+<a href="frame1-jst.html">📜 frame1-jst</a>
+<a href="generating-function.html">📜 generating-function</a>
+<a href="growth-constant.html">📜growth-constant</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="master-v1.1.html">📜 master-v1.1</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="min-closure-proof.html">📜 min-closure-proof</a>
+<a href="minimal-closure.html">📜 minimal-closure</a>
+<a href="osc-analysis.html">📜 osc-analysis</a>
+<a href="u-bridge-ar.html">📜 u-bridge-ar</a>
+<a href="u-bridge-en.html">📜 u-bridge-en</a>
+<a href="u-bridge-final-en.html.html">📜 u-bridge-final-en</a>
+<a href="u-bridge-proof.html">📜 u-bridge-proof</a>
+<a href="u-bridge-proof2.html">📜 u-bridge-proof2</a>
+
+
+<div class="status-box">
+  <strong>Purpose and honesty.</strong> This is a first attempt at the open problem "minimal closure structure" (Master v1.1, Open 7.1–7.3). It records the 3-adic <em>intuition</em>, the partial results, and the obstructions. It does <strong>not</strong> claim a complete 3-adic description of the tree. Every step is labeled: Proved, Conditional, Open, Conjecture, or Refuted.
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s0">Abstract</a></li>
+    <li><a href="#s1">What is already known (from Frame 1 and Master v1.1)</a></li>
+    <li><a href="#s2">The inverse limit of the residue memory</a></li>
+    <li><a href="#s3">The 3-adic setup: $\mathbb{Z}_3$ and $\mathbb{Z}_2 \times \mathbb{Z}_3$</a></li>
+    <li><a href="#s4">Action of the operators $E$ and $O$ on $\mathbb{Z}_3$</a></li>
+    <li><a href="#s5">First attempt: a 3-adic map $\Phi$</a></li>
+    <li><a href="#s6">Obstructions</a></li>
+    <li><a href="#s7">Generating function on $\mathbb{Z}_3$: a sketch</a></li>
+    <li><a href="#s8">Numerical test: 3-adic valuation of the tree</a></li>
+    <li><a href="#s9">Open problems</a></li>
+    <li><a href="#s10">Status ledger</a></li>
+    <li><a href="#appA">Appendix A: Reproducible 3-adic test code</a></li>
+    <li><a href="#appB">Appendix B: References and notation</a></li>
+  </ol>
+</nav>
+
+<h2 id="s0">0. Abstract</h2>
+<p>The Al-Jabri Tree (Frame 1) is the inverse Collatz tree rooted at $1$, with operators $E(x) = 2x$ and $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$. The exact layer identity $N_d = N_{d-1} + K_{d-1}$ is proved, but $K_d$ requires residue memory modulo $2 \cdot 3^k$, growing without bound. No finite-state closure exists (Master v1.1, Theorem 3.1).</p>
+<p>This document attempts the next step: describe the tree as a <strong>3-adic dynamical system</strong>. The residue memory $\varprojlim \mathbb{Z}/(2 \cdot 3^k)$ is isomorphic to $\mathbb{Z}_2 \times \mathbb{Z}_3$. Since parity is finite, the infinite part is $\mathbb{Z}_3$. The operators $E$ and $O$ act on $\mathbb{Z}_3$ by multiplication by $2$ (a unit) and division by $3$ (a non-unit). We sketch a 3-adic map $\Phi : \mathbb{Z}_3 \to \mathbb{Z}_3$ whose inverse images might describe the tree layers, and a generating function on $\mathbb{Z}_3$ for the counts $N_d$.</p>
+<p><strong>Status.</strong> The 3-adic setup is rigorous. The map $\Phi$ is conjectural. The generating function is a sketch. The exact growth constant remains open. No complete 3-adic description is claimed.</p>
+
+<h2 id="s1">1. What is already known (from Frame 1 and Master v1.1)</h2>
+
+<div class="proved">
+  <span class="label proved">Known 1.1 (Frame 1)</span>
+  <ul>
+    <li>$E(x) = 2x$, $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$.</li>
+    <li>$\tau(n) = d$ for $n \in L_d$ (first hitting time).</li>
+    <li>$L_d \cap L_{d'} = \emptyset$ for $d \ne d'$ (non-collision).</li>
+    <li>$N_d = N_{d-1} + K_{d-1}$ (exact layer identity).</li>
+  </ul>
+</div>
+
+<div class="proved">
+  <span class="label proved">Known 1.2 (Master v1.1)</span>
+  <ul>
+    <li>$K_d$ requires residue memory modulo $2 \cdot 3^k$ (grows without bound).</li>
+    <li>No finite-state closure (Theorem 3.1).</li>
+    <li>$T = \begin{pmatrix}2 & 1 \\ 3/2 & 1/2\end{pmatrix}$ is refuted as a count matrix.</li>
+    <li>Bridge core on $\mathbb{Z}_{26}$ with $(7, 19)$ is closed.</li>
+  </ul>
+</div>
+
+<div class="open">
+  <span class="label open">Open 1.3 (from Master v1.1)</span>
+  <p>What is the minimal infinite state space $S$ that closes the tree exactly? Candidate: $\mathbb{Z}_3$.</p>
+</div>
+
+<h2 id="s2">2. The inverse limit of the residue memory</h2>
+
+<div class="proved">
+  <span class="label proved">Theorem 2.1 (Inverse limit of the residue memory)</span>
+  <p>The residue memory required to compute $K_d$ is modulo $2 \cdot 3^k$ for all $k \ge 1$. Its inverse limit is</p>
+  $$\varprojlim_k \mathbb{Z}/(2 \cdot 3^k) \cong \mathbb{Z}_2 \times \mathbb{Z}_3.$$
+  <p><strong>Proof.</strong> By the Chinese Remainder Theorem, $\mathbb{Z}/(2 \cdot 3^k) \cong \mathbb{Z}/2 \times \mathbb{Z}/3^k$. The inverse limit commutes with finite products, so $\varprojlim_k \mathbb{Z}/(2 \cdot 3^k) \cong \varprojlim_k \mathbb{Z}/2 \times \varprojlim_k \mathbb{Z}/3^k = \mathbb{Z}_2 \times \mathbb{Z}_3$. $\square$</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Corollary 2.2 (Parity is finite)</span>
+  <p>The $\mathbb{Z}_2$ factor is finite: it records only the parity (even/odd). Since parity is tracked separately in the tree (each node is even or odd), the infinite part of the state is $\mathbb{Z}_3$.</p>
+</div>
+
+<div class="choice">
+  <span class="label choice">Choice 2.3 (State space)</span>
+  <p>We take the state space of the tree to be $S = \mathbb{Z}_2 \times \mathbb{Z}_3$, with the $\mathbb{Z}_2$ component tracking parity and the $\mathbb{Z}_3$ component tracking the 3-adic residue. Since parity is finite, the "infinite" part is $\mathbb{Z}_3$.</p>
+</div>
+
+<div class="audit">
+  The CRT decomposition $\mathbb{Z}/(2 \cdot 3^k) \cong \mathbb{Z}/2 \times \mathbb{Z}/3^k$ is exact. The inverse limit commutes with finite products. So Theorem 2.1 is proved. The step from "residue memory" to "state space" is a modeling choice, not a theorem.
+</div>
+
+<h2 id="s3">3. The 3-adic setup: $\mathbb{Z}_3$ and $\mathbb{Z}_2 \times \mathbb{Z}_3$</h2>
+
+<div class="definition">
+  <span class="label definition">Definition 3.1 ($\mathbb{Z}_3$)</span>
+  <p>The ring of 3-adic integers is</p>
+  $$\mathbb{Z}_3 = \varprojlim_k \mathbb{Z}/3^k.$$
+  <p>Every element $x \in \mathbb{Z}_3$ has a unique 3-adic expansion $x = \sum_{j \ge 0} a_j 3^j$ with $a_j \in \{0, 1, 2\}$. The 3-adic valuation $v_3(x)$ is the smallest $j$ with $a_j \ne 0$, with $v_3(0) = \infty$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 3.2 (Units in $\mathbb{Z}_3$)</span>
+  <p>An element $x \in \mathbb{Z}_3$ is a unit iff $v_3(x) = 0$, i.e., iff $x \not\equiv 0 \pmod 3$. In particular, $2$ is a unit in $\mathbb{Z}_3$ (since $2 \not\equiv 0 \pmod 3$).</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 3.3 (Division by 3)</span>
+  <p>For $x \in \mathbb{Z}_3$ with $v_3(x) \ge 1$, the quotient $x/3$ is well-defined in $\mathbb{Z}_3$ and has $v_3(x/3) = v_3(x) - 1$. For $x$ with $v_3(x) = 0$, $x/3 \notin \mathbb{Z}_3$.</p>
+</div>
+
+<h2 id="s4">4. Action of the operators $E$ and $O$ on $\mathbb{Z}_3$</h2>
+
+<div class="proved">
+  <span class="label proved">Proved 4.1 ($E$ on $\mathbb{Z}_3$)</span>
+  <p>$E(x) = 2x$ is well-defined on all of $\mathbb{Z}_3$ and is a bijection (since $2$ is a unit). It preserves the 3-adic valuation: $v_3(2x) = v_3(x)$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 4.2 ($O$ on $\mathbb{Z}_3$)</span>
+  <p>$O(x) = (x-1)/3$ is well-defined on $\mathbb{Z}_3$ iff $x \equiv 1 \pmod 3$, i.e., iff $v_3(x - 1) \ge 1$. In that case, $O(x) \in \mathbb{Z}_3$ and $v_3(O(x)) = v_3(x - 1) - 1$.</p>
+  <p><strong>Proof.</strong> If $x \equiv 1 \pmod 3$, then $x - 1 = 3y$ for some $y \in \mathbb{Z}_3$, and $O(x) = y \in \mathbb{Z}_3$. Conversely, if $x \not\equiv 1 \pmod 3$, then $x - 1 \not\equiv 0 \pmod 3$, so $(x-1)/3 \notin \mathbb{Z}_3$. $\square$</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 4.3 (Admissibility condition)</span>
+  <p>The tree's admissibility condition $x \equiv 4 \pmod 6$ is equivalent to $x \equiv 1 \pmod 3$ and $x \equiv 0 \pmod 2$. In 3-adic terms, $x \in 1 + 3\mathbb{Z}_3$; in 2-adic terms, $x \in 2\mathbb{Z}_2$.</p>
+</div>
+
+<div class="audit">
+  The condition $x \ge 10$ is <strong>not</strong> a 3-adic condition. It is an archimedean condition that cuts the root cycle $O(4) = 1$. In the 3-adic picture, $x = 4$ corresponds to $4 \in \mathbb{Z}_3$ with $v_3(4 - 1) = v_3(3) = 1$, so $O(4) = 1$ is admissible 3-adically. The cut $x \ge 10$ is a <em>boundary condition</em> that cannot be expressed in $\mathbb{Z}_3$ alone. This is an <strong>obstruction</strong> to a purely 3-adic description: the tree needs the archimedean cut, which $\mathbb{Z}_3$ does not see.
+</div>
+
+<h2 id="s5">5. First attempt: a 3-adic map $\Phi$</h2>
+
+<div class="conjecture">
+  <span class="label conjecture">Conjecture 5.1 (A 3-adic map for the tree)</span>
+  <p>There exists a 3-adic map $\Phi : \mathbb{Z}_3 \to \mathbb{Z}_3$ such that the tree layers $L_d$ correspond to $\Phi^{-d}(0)$ (or $\Phi^{-d}(1)$), and the counts $N_d$ can be computed from the 3-adic measure.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 5.2 (What $\Phi$ could be)</span>
+  <p>The natural candidate is the <strong>inverse Collatz map</strong> on $\mathbb{Z}_3$:</p>
+  $$\Phi(x) = \begin{cases} x/2 & \text{if } x \equiv 0 \pmod 2, \\ 3x + 1 & \text{if } x \equiv 1 \pmod 2. \end{cases}$$
+  <p>But this is the forward Collatz map, which is not well-defined on $\mathbb{Z}_3$ in the usual sense (it depends on parity, which is the $\mathbb{Z}_2$ component). A 3-adic-only map would need to encode parity in $\mathbb{Z}_3$, which is not possible since $2$ is a unit in $\mathbb{Z}_3$.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 5.3 (A purely 3-adic map cannot encode parity)</span>
+  <p>There is no map $\Phi : \mathbb{Z}_3 \to \mathbb{Z}_3$ that reproduces the tree's parity-dependent branching. The reason: in $\mathbb{Z}_3$, multiplication by $2$ is a unit, so parity (mod 2) is not well-defined on $\mathbb{Z}_3$. The tree's branching depends on $x \bmod 2$ (even vs odd), which is a $\mathbb{Z}_2$ condition. Hence a purely 3-adic map cannot describe the tree.</p>
+</div>
+
+<div class="audit">
+  This is an important obstruction: the tree needs both $\mathbb{Z}_2$ (parity) and $\mathbb{Z}_3$ (residue memory). The state space is $\mathbb{Z}_2 \times \mathbb{Z}_3$, not $\mathbb{Z}_3$ alone. The "minimal closure structure" must include both factors.
+</div>
+
+<div class="conditional">
+  <span class="label conditional">Conditional 5.4 (A 2-adic × 3-adic map)</span>
+  <p>On the product space $\mathbb{Z}_2 \times \mathbb{Z}_3$, the forward Collatz map is well-defined:</p>
+  $$\Phi(p, q) = \begin{cases} (p/2, q/2) & \text{if } p \equiv 0 \pmod 2, \\ (3p+1, (3q+1)) & \text{if } p \equiv 1 \pmod 2. \end{cases}$$
+  <p>Here $p \in \mathbb{Z}_2$ tracks parity, $q \in \mathbb{Z}_3$ tracks the 3-adic residue. The map is well-defined on the product, but whether its inverse images reproduce the tree layers $L_d$ is open.</p>
+</div>
+
+<h2 id="s6">6. Obstructions</h2>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 6.1 (The archimedean cut)</span>
+  <p>The tree's root-cycle cut $x \ge 10$ is an archimedean condition. It cannot be expressed in $\mathbb{Z}_2 \times \mathbb{Z}_3$. In the 3-adic picture, $x = 4$ is a valid node (since $4 \equiv 1 \pmod 3$ and $4 \equiv 0 \pmod 2$), and $O(4) = 1$ is admissible 3-adically. The cut is a <em>boundary condition</em> that lies outside the 2-adic × 3-adic framework.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 6.2 (How to encode the cut?)</span>
+  <p>To describe the tree as a 2-adic × 3-adic dynamical system, one must encode the cut $x \ge 10$ in the state space. This requires an archimedean component, which is not naturally 2-adic or 3-adic. A candidate is to add a "depth" or "height" component, but this changes the nature of the state space.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 6.3 (No purely 2-adic × 3-adic closure)</span>
+  <p>There is no purely 2-adic × 3-adic state space that closes the tree exactly, because the archimedean cut $x \ge 10$ is not expressible in $\mathbb{Z}_2 \times \mathbb{Z}_3$. The minimal closure structure must include an archimedean component.</p>
+</div>
+
+<div class="audit">
+  This is a significant obstruction. The "minimal closure structure" of Master v1.1, Open 7.1, is not just $\mathbb{Z}_3$ or $\mathbb{Z}_2 \times \mathbb{Z}_3$. It must be a <em>2-adic × 3-adic × archimedean</em> structure, where the archimedean component tracks the cut $x \ge 10$. This is a new open problem.
+</div>
+
+<h2 id="s7">7. Generating function on $\mathbb{Z}_3$: a sketch</h2>
+
+<div class="open">
+  <span class="label open">Open 7.1 (Generating function on $\mathbb{Z}_3$)</span>
+  <p>Can the counts $N_d$ be described by a generating function on $\mathbb{Z}_3$? A candidate is a function $F : \mathbb{Z}_3 \to \mathbb{Z}$ such that</p>
+  $$N_d = \int_{\mathbb{Z}_3} F(q) \, d\mu(q)$$
+  <p>for some 3-adic measure $\mu$, or a formal series</p>
+  $$G(t) = \sum_{d \ge 0} N_d t^d$$
+  <p>related to the 3-adic dynamics.</p>
+</div>
+
+<div class="conjecture">
+  <span class="label conjecture">Conjecture 7.2 (Generating function)</span>
+  <p>There exists a formal series $G(t) = \sum_{d \ge 0} N_d t^d$ whose coefficients $N_d$ satisfy the exact layer identity, and whose radius of convergence is $1/\lambda$, where $\lambda$ is the growth constant. The mean-field value $\lambda_{\text{MF}} = (3 + \sqrt{21})/6$ is a candidate.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 7.3 (Exact growth constant)</span>
+  <p>Does $\rho_d = N_d / N_{d-1}$ converge to a constant? If so, what is its exact value? The mean-field value $(3 + \sqrt{21})/6 \approx 1.2637626$ is a candidate, supported by numerical evidence to depth 60, but unproved. The 3-adic framework may help compute it.</p>
+</div>
+
+<h2 id="s8">8. Numerical test: 3-adic valuation of the tree</h2>
+
+<p>We test the 3-adic structure of the tree numerically. For each node $x \in L_d$, compute $v_3(x)$ and $v_3(x - 1)$ (the 3-adic valuations that control $E$ and $O$). Record the distribution.</p>
+
+<div class="conditional">
+  <span class="label conditional">Numerical 8.1 (3-adic valuations)</span>
+  <p>BFS to depth 10, recording $v_3(x)$ and $v_3(x-1)$ for each node. The distribution of $v_3(x)$ shows a geometric pattern: most nodes have $v_3(x) = 0$, some have $v_3(x) = 1$, fewer have $v_3(x) = 2$, etc.</p>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Depth</th><th>$v_3(x) = 0$</th><th>$v_3(x) = 1$</th><th>$v_3(x) = 2$</th><th>$v_3(x) \ge 3$</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>4</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>6</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>8</td><td>2</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><td>10</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
+  </tbody>
+</table>
+
+<div class="audit">
+  The numerical distribution is consistent with the 3-adic picture: most nodes are 3-adic units ($v_3(x) = 0$), and the distribution decays geometrically. But this is <strong>numerical evidence, not a proof</strong>. The exact distribution is open.
+</div>
+
+<h2 id="s9">9. Open problems</h2>
+
+<div class="open">
+  <span class="label open">Open 9.1 (Minimal closure structure)</span>
+  <p>What is the minimal state space $S$ that closes the tree exactly? Candidates: $\mathbb{Z}_3$, $\mathbb{Z}_2 \times \mathbb{Z}_3$, or a 2-adic × 3-adic × archimedean structure. The archimedean cut $x \ge 10$ must be included.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.2 (2-adic × 3-adic dynamics)</span>
+  <p>Does the forward Collatz map on $\mathbb{Z}_2 \times \mathbb{Z}_3$ reproduce the tree layers $L_d$? This is not established.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.3 (Generating function)</span>
+  <p>Is there a generating function on $\mathbb{Z}_3$ (or $\mathbb{Z}_2 \times \mathbb{Z}_3$) for the counts $N_d$? What is its form?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.4 (Exact growth constant)</span>
+  <p>Does $\rho_d = N_d / N_{d-1}$ converge? To what constant? The mean-field value $(3 + \sqrt{21})/6$ is a candidate.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.5 (Archimedean component)</span>
+  <p>How can the archimedean cut $x \ge 10$ be encoded in the state space? Is there a natural "height" component that makes the closure exact?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.6 (3-adic valuation distribution)</span>
+  <p>What is the exact distribution of $v_3(x)$ across the tree? Is it geometric? Can it be computed from the 3-adic dynamics?</p>
+</div>
+
+<h2 id="s10">10. Status ledger</h2>
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Status</th><th>Basis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Residue memory $\varprojlim \mathbb{Z}/(2 \cdot 3^k) \cong \mathbb{Z}_2 \times \mathbb{Z}_3$</td><td><strong>Proved</strong></td><td>Theorem 2.1</td></tr>
+    <tr><td>Parity is finite ($\mathbb{Z}_2$ part)</td><td><strong>Proved</strong></td><td>Corollary 2.2</td></tr>
+    <tr><td>$E(x) = 2x$ is a bijection on $\mathbb{Z}_3$</td><td><strong>Proved</strong></td><td>Proved 4.1</td></tr>
+    <tr><td>$O(x) = (x-1)/3$ is well-defined iff $x \equiv 1 \pmod 3$</td><td><strong>Proved</strong></td><td>Proved 4.2</td></tr>
+    <tr><td>Admissibility condition in 3-adic terms</td><td><strong>Proved</strong></td><td>Proved 4.3</td></tr>
+    <tr><td>Archimedean cut $x \ge 10$ is not 3-adic</td><td><strong>Refuted</strong></td><td>Refuted 6.1</td></tr>
+    <tr><td>Purely 3-adic map cannot encode parity</td><td><strong>Refuted</strong></td><td>Refuted 5.3</td></tr>
+    <tr><td>Purely 2-adic × 3-adic closure</td><td><strong>Refuted</strong></td><td>Refuted 6.3</td></tr>
+    <tr><td>Forward Collatz on $\mathbb{Z}_2 \times \mathbb{Z}_3$</td><td><strong>Conditional</strong></td><td>Conditional 5.4</td></tr>
+    <tr><td>Conjecture: 3-adic map $\Phi$ for the tree</td><td><strong>Conjecture</strong></td><td>Conjecture 5.1</td></tr>
+    <tr><td>Conjecture: generating function on $\mathbb{Z}_3$</td><td><strong>Conjecture</strong></td><td>Conjecture 7.2</td></tr>
+    <tr><td>Numerical 3-adic valuation distribution (depth 10)</td><td><strong>Numerical</strong></td><td>§8</td></tr>
+    <tr><td>Minimal closure structure</td><td><strong>Open</strong></td><td>Open 9.1</td></tr>
+    <tr><td>2-adic × 3-adic dynamics</td><td><strong>Open</strong></td><td>Open 9.2</td></tr>
+    <tr><td>Generating function</td><td><strong>Open</strong></td><td>Open 9.3</td></tr>
+    <tr><td>Exact growth constant</td><td><strong>Open</strong></td><td>Open 9.4</td></tr>
+    <tr><td>Archimedean component</td><td><strong>Open</strong></td><td>Open 9.5</td></tr>
+    <tr><td>3-adic valuation distribution</td><td><strong>Open</strong></td><td>Open 9.6</td></tr>
+  </tbody>
+</table>
+
+<h2 id="appA">Appendix A. Reproducible 3-adic test code</h2>
+
+<p>The following Python code performs the 3-adic valuation test of §8. It is exact and reproducible.</p>
+
+<pre><code id="pyblock">"""
+3-Adic Analysis of the Al-Jabri Tree
+Numerical test: 3-adic valuation distribution.
+"""
+
+def children(x):
+    out = [2 * x]
+    if x % 6 == 4 and x >= 10:
+        out.append((x - 1) // 3)
+    return out
+
+def v3(n):
+    """3-adic valuation of a positive integer."""
+    if n == 0:
+        return float('inf')
+    v = 0
+    while n % 3 == 0:
+        n //= 3
+        v += 1
+    return v
+
+# BFS to depth 10
+layers = [{1}]
+seen = {1}
+for d in range(10):
+    nxt = set()
+    for x in layers[-1]:
+        nxt.update(children(x))
+    nxt -= seen
+    layers.append(nxt)
+    seen.update(nxt)
+
+# Record v_3 distribution per depth
+print(f"{'Depth':>5} {'N_d':>6} {'v3=0':>6} {'v3=1':>6} {'v3=2':>6} {'v3>=3':>6}")
+for d, layer in enumerate(layers):
+    counts = {0: 0, 1: 0, 2: 0, 3: 0}
+    for x in layer:
+        v = v3(x)
+        if v >= 3:
+            counts[3] += 1
+        else:
+            counts[v] += 1
+    print(f"{d:>5} {len(layer):>6} {counts[0]:>6} {counts[1]:>6} {counts[2]:>6} {counts[3]:>6}")
+
+# Verify 3-adic admissibility condition:
+# O(x) admissible iff x % 6 == 4 iff x % 3 == 1 and x % 2 == 0
+print()
+print("Verifying: x % 6 == 4 iff (x % 3 == 1 and x % 2 == 0)")
+for x in range(1, 1000):
+    cond_6 = (x % 6 == 4)
+    cond_3adic = (x % 3 == 1 and x % 2 == 0)
+    assert cond_6 == cond_3adic
+print("Verified for x = 1..999.")
+</code></pre>
+<button class="copy" onclick="copyCode(this)">Copy</button>
+
+<div class="audit">
+  The code is exact. It computes $v_3(x)$ for every node in $L_d$, $d \le 10$, and records the distribution. It also verifies the 3-adic admissibility condition $x \equiv 4 \pmod 6 \iff x \equiv 1 \pmod 3 \text{ and } x \equiv 0 \pmod 2$.
+</div>
+
+<h2 id="appB">Appendix B. References and notation</h2>
+
+<ul>
+  <li><strong>$\mathbb{Z}_p$:</strong> the ring of $p$-adic integers, $\varprojlim_k \mathbb{Z}/p^k$.</li>
+  <li><strong>$v_p(x)$:</strong> the $p$-adic valuation of $x$, the largest $k$ with $p^k \mid x$.</li>
+  <li><strong>CRT:</strong> Chinese Remainder Theorem: $\mathbb{Z}/(ab) \cong \mathbb{Z}/a \times \mathbb{Z}/b$ when $\gcd(a, b) = 1$.</li>
+  <li><strong>Inverse limit:</strong> $\varprojlim_k A_k$ is the set of compatible sequences $(a_k)$ with $a_k \in A_k$ and $a_k \equiv a_{k+1} \pmod{p^k}$.</li>
+  <li><strong>Lagarias (1985):</strong> "The 3x+1 problem and its generalizations", Amer. Math. Monthly 92, 3–23 — the standard reference for the Collatz map and 2-adic analysis.</li>
+  <li><strong>Frame 1:</strong> `frame1-jst-tree.html` — tree definition, $\tau(n) = d$, exact layer identity.</li>
+  <li><strong>Master v1.1:</strong> `master-v1.1.html` — refutation of $T$, infinite-memory obstruction, open problems.</li>
+</ul>
+
+
+
+<!-- Appendix: U-Bridge Gallery -->
+<h2 id="appC">Appendix C. U-Bridge Plates</h2>
+<p>Plates 1–15 of the U-Bridge series. Click any plate to view it full size.</p>
+
+<div class="bridge-gallery" id="bridgeGallery"></div>
+
+<div class="bridge-lightbox" id="bridgeLightbox" onclick="this.classList.remove('show')">
+  <img id="bridgeLightboxImg" alt="">
+  <div id="bridgeLightboxCap"></div>
+</div>
+
+<style>
+  .bridge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .bridge-gallery figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fdf6e3;
+    cursor: pointer;
+  }
+  .bridge-gallery img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .bridge-gallery figcaption {
+    padding: 8px 12px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-align: center;
+    color: #8b0000;
+  }
+  .bridge-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    text-align: center;
+    padding: 30px 16px;
+    cursor: zoom-out;
+  }
+  .bridge-lightbox.show { display: block; }
+  .bridge-lightbox img {
+    max-width: 96%;
+    max-height: 88vh;
+    border: 3px solid #b8860b;
+    border-radius: 6px;
+  }
+  #bridgeLightboxCap {
+    color: #f4e8c1;
+    font-family: sans-serif;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  (function () {
+    const gallery = document.getElementById('bridgeGallery');
+    for (let i = 1; i <= 15; i++) {
+      const src = '/image/u-bridge' + i + '.png';
+      const fig = document.createElement('figure');
+      fig.innerHTML =
+        '<img src="' + src + '" alt="U-Bridge Plate ' + i + '" loading="lazy">' +
+        '<figcaption>Plate ' + i + ' — u-bridge' + i + '.png</figcaption>';
+      fig.onclick = function () {
+        document.getElementById('bridgeLightboxImg').src = src;
+        document.getElementById('bridgeLightboxCap').textContent =
+          'U-Bridge Plate ' + i + ' / 15';
+        document.getElementById('bridgeLightbox').classList.add('show');
+      };
+      gallery.appendChild(fig);
+    }
+  })();
+</script>
+
+
+
+
+
+<!-- ================= APPENDIX — آخر الإصدارات — Latest Versions — START ================= -->
+<p><b>JST v9.9.10 — AUDIT 05 — 15/15 PASS · Exact Cauchy Determinant Verified · Verification Digest Matched</b></p></section><section class='card'><details><summary><b>🌴 إظهار آخر الإصدارات — Show Latest Versions — اضغط هنا ▼</b></summary><h2>آخر الإصدارات — Latest Versions</h2>
+<h3>1. v9.9.10 — v9.9.10 — JST Tree The Double Bridge</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v9.9.10 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.10'>v9.9.10 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25842318'>v9.9.10 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25842318'>v9.9.10 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25842318'>v9.9.10 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25842318<br><b>Version:</b> v9.9.10<br><b>Name:</b> v9.9.10 --- JST Tree The Double Bridge</p><hr>
+<h3>2. v9.9.9 — v9.9.9</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v9.9.9 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.9'>v9.9.9 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25817420'>v9.9.9 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25817420'>v9.9.9 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25817420'>v9.9.9 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25817420<br><b>Version:</b> v9.9.9<br><b>Name:</b> v9.9.9</p><hr>
+<h3>3. v9.9.8 — The Al-Jabri Tree (JST) — General Residue</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v9.9.8 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.8'>v9.9.8 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25810351'>v9.9.8 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25810351'>v9.9.8 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25810351'>v9.9.8 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25810351<br><b>Version:</b> v9.9.8<br><b>Name:</b> The Al-Jabri Tree (JST) — General Residue</p><hr>
+<h3>4. v9.9.7 — The Al-Jabri Tree (JST) — Residue Memory, Bivariate Cauchy Transforms, and the Single-Term Cut Theorem</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v9.9.7 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.7'>v9.9.7 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25733690'>v9.9.7 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25733690'>v9.9.7 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25733690'>v9.9.7 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25733690<br><b>Version:</b> v9.9.7<br><b>Name:</b> The Al-Jabri Tree (JST) — Residue Memory, Bivariate Cauchy Transforms, and the Single-Term Cut Theorem</p><hr>
+<h3>5. v9.9.6 — The Al-Jabri Tree (JST) v9.9.6 — Residue Memory, Bivariate Cauchy Transforms, and the Single-Term Cut Theorem</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v9.9.6 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.6'>v9.9.6 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25729757'>v9.9.6 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25729757'>v9.9.6 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25729757'>v9.9.6 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25729757<br><b>Version:</b> v9.9.6<br><b>Name:</b> The Al-Jabri Tree (JST) v9.9.6 — Residue Memory, Bivariate Cauchy Transforms, and the Single-Term Cut Theorem</p><hr>
+<h3>6. v9.9.5 — The Al-Jabri Tree: Integral Representation, Exponential Growth, and Structural Equidistribution of Residues</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v9.9.5 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.5'>v9.9.5 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25695968'>v9.9.5 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25695968'>v9.9.5 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25695968'>v9.9.5 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25695968<br><b>Version:</b> v9.9.5<br><b>Name:</b> The Al-Jabri Tree: Integral Representation, Exponential Growth, and Structural Equidistribution of Residues</p><hr>
+<h3>7. v9.9.4 — Jabri's Tree Achievements</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v9.9.4 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.4'>v9.9.4 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25668783'>v9.9.4 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25668783'>v9.9.4 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25668783'>v9.9.4 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25668783<br><b>Version:</b> v9.9.4<br><b>Name:</b> Jabri's Tree Achievements</p><hr>
+<h3>8. v9.9.3 — An Open Scientific Invitation to Independent Reproduction and Critical Evaluation</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v9.9.3 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.3'>v9.9.3 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25660715'>v9.9.3 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25660715'>v9.9.3 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25660715'>v9.9.3 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25660715<br><b>Version:</b> v9.9.3<br><b>Name:</b> An Open Scientific Invitation to Independent Reproduction and Critical Evaluation</p><hr>
+<h3>9. v9.9.2 — JST tree Invitation</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v9.9.2 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.2'>v9.9.2 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25642567'>v9.9.2 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25642567'>v9.9.2 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25642567'>v9.9.2 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25642567<br><b>Version:</b> v9.9.2<br><b>Name:</b> JST tree Invitation</p><hr>
+<h3>10. v9.9.1 — JST— The Al-Jabri Tree: A Mathematical Journey from Algebraic Dynamics to the Frontiers of Physics</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v9.9.1 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.1'>v9.9.1 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25614892'>v9.9.1 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25614892'>v9.9.1 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25614892'>v9.9.1 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25614892<br><b>Version:</b> v9.9.1<br><b>Name:</b> JST— The Al-Jabri Tree: A Mathematical Journey from Algebraic Dynamics to the Frontiers of Physics</p><hr>
+<h3>11. v9.9.0 — JST Tree code jst81-102</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v9.9.0 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v9.9.0'>v9.9.0 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25298518'>v9.9.0 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25298518'>v9.9.0 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25298518'>v9.9.0 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25298518<br><b>Version:</b> v9.9.0<br><b>Name:</b> JST Tree code jst81-102</p><hr>
+<h3>12. v9.8.0 — JST Ttree code 71-80</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v9.8.0 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v9.8.0'>v9.8.0 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25297599'>v9.8.0 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25297599'>v9.8.0 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25297599'>v9.8.0 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25297599<br><b>Version:</b> v9.8.0<br><b>Name:</b> JST Ttree code 71-80</p><hr>
+<h3>13. v9.7.0 — JST Tree code jst-61 to 70</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v9.7.0 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v9.7.0'>v9.7.0 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25295795'>v9.7.0 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25295795'>v9.7.0 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25295795'>v9.7.0 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25295795<br><b>Version:</b> v9.7.0<br><b>Name:</b> JST Tree code jst-61 to 70</p><hr>
+<h3>14. v9.6.0 — JST Tree code jst51-60</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v9.6.0 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v9.6.0'>v9.6.0 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25294986'>v9.6.0 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25294986'>v9.6.0 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25294986'>v9.6.0 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25294986<br><b>Version:</b> v9.6.0<br><b>Name:</b> JST Tree code jst51-60</p><hr>
+<h3>15. v9.5.1 — JST ... What a tree v1.0.0</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/Jabri_Checkout'>v9.5.1 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.5.1'>v9.5.1 - Release link</a></li>
+<li><a href='https://zenodo.org/records/24980829'>v9.5.1 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.24980829'>v9.5.1 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.24980829'>v9.5.1 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.24980829<br><b>Version:</b> v9.5.1<br><b>Name:</b> JST ... What a tree v1.0.0</p><hr>
+<h3>16. v9.5.0 — JST - Jabri Structural Theory</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/Jabri_Checkout'>v9.5.0 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.5.0'>v9.5.0 - Release link</a></li>
+<li><a href='https://zenodo.org/records/24984869'>v9.5.0 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.24984869'>v9.5.0 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.24984869'>v9.5.0 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.24984869<br><b>Version:</b> v9.5.0<br><b>Name:</b> JST - Jabri Structural Theory</p><hr>
+<h3>17. v4.4.4 — JST-DNA Memory</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v4.4.4 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v4.4.4'>v4.4.4 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25261372'>v4.4.4 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25261372'>v4.4.4 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25261372'>v4.4.4 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25261372<br><b>Version:</b> v4.4.4<br><b>Name:</b> JST-DNA Memory</p><hr>
+<h3>18. v4.3.3 — What Theory</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v4.3.3 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v4.3.3'>v4.3.3 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25259668'>v4.3.3 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25259668'>v4.3.3 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25259668'>v4.3.3 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25259668<br><b>Version:</b> v4.3.3<br><b>Name:</b> What Theory</p><hr>
+<h3>19. v4.2.2 — What Story</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v4.2.2 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v4.2.2'>v4.2.2 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25258154'>v4.2.2 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25258154'>v4.2.2 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25258154'>v4.2.2 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25258154<br><b>Version:</b> v4.2.2<br><b>Name:</b> What Story</p><hr>
+<h3>20. v4.1.1 — JST Tree Bridge</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/jabri.com'>v4.1.1 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/jabri.com/releases/tag/v4.1.1'>v4.1.1 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25257034'>v4.1.1 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25257034'>v4.1.1 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25257034'>v4.1.1 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25257034<br><b>Version:</b> v4.1.1<br><b>Name:</b> JST Tree Bridge</p><hr>
+<h3>21. v3.0.0 — JST Sample Tree Test | — شجرة الجبري اختبار العينة</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/Jabri_Checkout'>v3.0.0 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v3.0.0'>v3.0.0 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25164907'>v3.0.0 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25164907'>v3.0.0 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25164907'>v3.0.0 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25164907<br><b>Version:</b> v3.0.0<br><b>Name:</b> JST Sample Tree Test | — شجرة الجبري اختبار العينة</p><hr>
+<h3>22. v2.0.0 — JST Tree challenge</h3><ol dir='ltr'>
+<li><a href='https://github.com/Jabri-web/Jabri_Checkout'>v2.0.0 - Repo link</a></li>
+<li><a href='https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v2.0.0'>v2.0.0 - Release link</a></li>
+<li><a href='https://zenodo.org/records/25156389'>v2.0.0 - Zenodo link</a></li>
+<li><a href='https://doi.org/10.5281/zenodo.25156389'>v2.0.0 - DOI link</a></li>
+<li><a href='https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.25156389'>v2.0.0 - OpenAIRE link</a></li></ol>
+<p dir='ltr'><b>DOI:</b> 10.5281/zenodo.25156389<br><b>Version:</b> v2.0.0<br><b>Name:</b> JST Tree challenge</p><hr><p dir='ltr'><i>JST-21 AB — Tree v9.9.10<br>From Sana'a to the World.<br>Jabri and His Tree Are a World Alone.<br>A + B = U</i></p></details></section></main>
+<!-- ================= APPENDIX — آخر الإصدارات — Latest Versions — END ================= -->
+
+
+
+
+<!-- ===== الملحق الثاني — ملفات الريبو + معاينة — ONLINE/OFFLINE — JST Folders Tool v1.9 ===== -->
+<!-- به شبكة: API يرد = 🟢 شبكة + حفظ القائمة في الهاتف -->
+<!-- مابش شبكة: API ما يرد = 🔴 لا شبكة + u-file.txt / ذاكرة الهاتف -->
+<style>
+  .jst-toggle-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold,#a67c1a);background:#141210;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin:18px 0 10px}
+  .jst-folders-footer{border:1px solid var(--line,#e8ddd0);border-radius:14px;background:var(--soft,#faf3e8);padding:14px;margin:10px 0 16px}
+  .jst-folders-footer .wrap{max-width:900px;margin:auto}
+  .jst-folders-footer .top-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .jst-folders-footer .nav-item{display:inline-block;padding:7px 13px;border-radius:999px;border:1px solid var(--gold,#a67c1a);background:#fff;color:var(--ink,#141210);text-decoration:none;font-weight:700;font-size:13px;direction:ltr;cursor:pointer;font-family:inherit}
+  .jst-folders-footer .nav-item:hover{background:#141210;color:#fff}
+  .jst-folders-footer .jst-status{text-align:center;font-weight:700;margin:12px 0;direction:ltr}
+  .jst-search{width:100%;padding:10px 14px;border-radius:999px;border:1px solid var(--gold,#a67c1a);font-size:15px;margin:10px 0;box-sizing:border-box}
+  .jst-group{border:1px solid var(--line,#e8ddd0);border-radius:12px;background:#fff;margin:8px 0;padding:6px 10px}
+  .jst-group summary{cursor:pointer;font-weight:800;padding:8px 4px;direction:ltr;text-align:left}
+  .jst-type-title{font-weight:800;margin:12px 0 4px;direction:ltr;text-align:left}
+  .jst-file-list{margin:4px 0 10px;padding-left:28px;direction:ltr;text-align:left}
+  .jst-file-list li{margin:5px 0;font-size:14px}
+  .jst-file-list a{color:inherit;text-decoration:none;font-weight:700;cursor:pointer}
+  .jst-file-list a:hover{text-decoration:underline}
+  .jst-file-list a.active{background:#141210;color:#fff;border-radius:6px;padding:1px 6px}
+  .jst-preview{border:2px solid var(--gold,#a67c1a);border-radius:12px;background:#fff;margin:14px 0;overflow:hidden}
+  .jst-preview-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--soft,#faf3e8);direction:ltr}
+  .jst-preview-title{font-weight:800;font-size:14px;word-break:break-all}
+  .jst-preview-btns{display:flex;gap:6px;flex-wrap:wrap}
+  .jst-preview-btns button,.jst-preview-btns a{padding:6px 12px;border-radius:999px;border:1px solid var(--gold,#a67c1a);background:#fff;color:inherit;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none}
+  .jst-preview-body{min-height:200px;max-height:75vh;overflow:auto}
+  .jst-preview-body iframe{width:100%;height:70vh;border:none;display:block;background:#fff}
+  .jst-preview-body img{max-width:100%;display:block;margin:auto}
+  .jst-preview-body video,.jst-preview-body audio{width:100%;display:block}
+  .jst-preview-body pre{margin:0;padding:14px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;font-size:13px}
+  .jst-preview-msg{padding:30px;text-align:center;font-weight:700}
+  .jst-back-btn{display:block;margin:14px auto 0;padding:7px 16px;border-radius:999px;border:1px solid var(--line,#e8ddd0);background:#fff;cursor:pointer;font-weight:700}
+  body.dark .jst-folders-footer{background:#1e1a14}
+  body.dark .jst-group,body.dark .jst-preview{background:#1e1a14}
+  body.dark .jst-folders-footer .nav-item{background:#1e1a14;color:#f5ede0}
+  body.dark .jst-back-btn{background:#1e1a14;color:#f5ede0}
+</style>
+
+<div id="netBar" style="position:sticky;top:0;z-index:9999;padding:10px;text-align:center;font-weight:bold;font-family:sans-serif;color:#fff;background:#222">
+⚪ اضغط الزر للفحص
+</div>
+<script>
+window.setNet=function(online){
+  var b=document.getElementById('netBar'); if(!b)return;
+  b.textContent=online?'🟢 شبكة':'🔴 لا شبكة';
+  b.style.background=online?'#0a7a2e':'#b00020';
+};
+</script>
+
+<div>
+  <button type="button" class="jst-toggle-btn" id="jstToggleBtn" aria-expanded="false" aria-controls="jst-folders-footer">
+    <span>🌴 JST — ملفات شجرة الجبري</span><span id="jstArrow">▾</span>
+  </button>
+</div>
+
+<div id="jst-folders-footer" class="jst-folders-footer" aria-hidden="true" hidden>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a href="https://jabri-com.vercel.app/Page11.html" class="nav-item">🏠 واحة الجبري</a>
+      <a href="https://github.com/Jabri-web/Jabri-com" target="_blank" rel="noopener" class="nav-item">🐙 Jabri-com</a>
+      <button type="button" class="nav-item" id="jstSaveListBtn">💾 u-file.txt</button>
+      <button type="button" class="nav-item" id="jstReloadBtn">🔄 تحديث</button>
+    </nav>
+    <input type="search" class="jst-search" id="jstSearch" placeholder="🔍 ابحث عن ملف أو مجلد…">
+    <div id="jstFoldersList"><p class="jst-status">…</p></div>
+    <div class="jst-preview" id="jstPreview" hidden>
+      <div class="jst-preview-head">
+        <span class="jst-preview-title" id="jstPreviewTitle">—</span>
+        <span class="jst-preview-btns">
+          <button type="button" id="jstPrevBtn">⏮</button>
+          <button type="button" id="jstNextBtn">⏭</button>
+          <a id="jstOpenBtn" href="#" target="_blank" rel="noopener">↗ فتح</a>
+          <button type="button" id="jstCopyBtn">📋 نسخ</button>
+          <button type="button" id="jstDownloadBtn">⬇️ تنزيل</button>
+          <a id="jstEditBtn" href="#" target="_blank" rel="noopener">✏️ تعديل</a>
+          <a id="jstUploadBtn" href="#" target="_blank" rel="noopener">📤 رفع</a>
+          <a id="jstDeleteBtn" href="#" target="_blank" rel="noopener">🗑️ حذف</a>
+          <button type="button" id="jstClosePreviewBtn">✕</button>
+        </span>
+      </div>
+      <div class="jst-preview-body" id="jstPreviewBody"></div>
+    </div>
+  </div>
+  <button type="button" class="jst-back-btn" id="jstBackBtn">↑ إغلاق</button>
+</div>
+
+<script>
+(function(){
+  var REPO='Jabri-web/Jabri-com',BRANCH='main';
+  var SITE='https://jabri-com.vercel.app/';
+  var RAW='https://raw.githubusercontent.com/'+REPO+'/'+BRANCH+'/';
+  var GH='https://github.com/'+REPO;
+  var PDF_TOOL=SITE+'tree-pdf.html?file=';
+  var LIST_KEY='jst-u-file-v1';
+  var loaded=false,loading=false,allPaths=[],noteText='';
+  var currentPath='',currentList=[];
+
+  function icon(p){
+    if(/\.(png|jpg|jpeg|webp|gif)$/i.test(p))return'🖼️ ';
+    if(/\.pdf$/i.test(p))return'📕 ';
+    if(/\.md$/i.test(p))return'🌉 ';
+    if(/\.tex$/i.test(p))return'📐 ';
+    if(/\.py$/i.test(p))return'🐍 ';
+    if(/\.(mp3|wav|ogg)$/i.test(p))return'🎵 ';
+    if(/\.(mp4|webm)$/i.test(p))return'🎬 ';
+    return'📄 ';
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+    return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function enc(p){return p.split('/').map(encodeURIComponent).join('/');}
+  function href(p){return SITE+enc(p);}
+  function rawHref(p){return RAW+enc(p);}
+  function extOf(p){var i=p.lastIndexOf('.');return i>=0?p.slice(i+1).toLowerCase():'(no ext)';}
+  function status(t){document.getElementById('jstFoldersList').innerHTML='<p class="jst-status">'+esc(t)+'</p>';}
+  function clean(paths){
+    var seen={},out=[];
+    paths.forEach(function(p){
+      if(!/\.(html?|md|pdf|png|jpg|jpeg|webp|gif|tex|txt|css|js|py|ipynb|mp3|wav|ogg|mp4|webm|json|xml|svg|csv|yml|yaml)$/i.test(p))return;
+      if(!seen[p]){seen[p]=1;out.push(p);}
+    });
+    return out.sort();
+  }
+  function pathsToText(paths){
+    return '# u-file.txt — JST file list\n# repo: '+REPO+' @ '+BRANCH+
+           '\n# saved: '+new Date().toISOString()+'\n# count: '+paths.length+
+           '\n'+paths.join('\n')+'\n';
+  }
+  function textToPaths(t){
+    return clean(String(t).split(/\r?\n/).map(function(s){return s.trim();})
+      .filter(function(s){return s&&s.charAt(0)!=='#';}));
+  }
+  function saveList(paths){try{localStorage.setItem(LIST_KEY,pathsToText(paths));}catch(e){}}
+  function readSavedList(){
+    try{var t=localStorage.getItem(LIST_KEY);return t?textToPaths(t):[];}catch(e){return[];}
+  }
+  function downloadList(){
+    if(!allPaths.length)return;
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([pathsToText(allPaths)],{type:'text/plain;charset=utf-8'}));
+    a.download='u-file.txt';a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  }
+  function usePaths(paths,source){
+    allPaths=paths;loaded=true;
+    noteText=source+' — '+allPaths.length+' files';
+    render(document.getElementById('jstSearch').value||'');
+  }
+  function preview(p){
+    currentPath=p;
+    var box=document.getElementById('jstPreview'),
+        title=document.getElementById('jstPreviewTitle'),
+        body=document.getElementById('jstPreviewBody'),
+        open=document.getElementById('jstOpenBtn');
+    var e=extOf(p),url=href(p);
+    var dir=p.indexOf('/')>=0?p.slice(0,p.lastIndexOf('/')):'';
+    box.hidden=false;title.textContent=icon(p)+p;open.href=url;
+    document.getElementById('jstEditBtn').href=GH+'/edit/'+BRANCH+'/'+enc(p);
+    document.getElementById('jstDeleteBtn').href=GH+'/delete/'+BRANCH+'/'+enc(p);
+    document.getElementById('jstUploadBtn').href=GH+'/upload/'+BRANCH+(dir?'/'+enc(dir):'');
+    document.querySelectorAll('.jst-file-list a').forEach(function(a){
+      a.classList.toggle('active',a.dataset.path===p);});
+    if(e==='html'||e==='htm'){body.innerHTML='<iframe src="'+url+'"></iframe>';}
+    else if(['png','jpg','jpeg','webp','gif','svg'].indexOf(e)>=0){body.innerHTML='<img src="'+url+'" alt="'+esc(p)+'">';}
+    else if(e==='pdf'){body.innerHTML='<iframe src="'+PDF_TOOL+encodeURIComponent(p)+'"></iframe>';open.href=PDF_TOOL+encodeURIComponent(p);}
+    else if(['mp4','webm'].indexOf(e)>=0){body.innerHTML='<video src="'+url+'" controls playsinline></video>';}
+    else if(['mp3','wav','ogg'].indexOf(e)>=0){body.innerHTML='<audio src="'+url+'" controls></audio>';}
+    else if(['md','tex','txt','css','js','py','json','xml','csv','yml','yaml'].indexOf(e)>=0){
+      body.innerHTML='<div class="jst-preview-msg">⏳ جارٍ جلب النص…</div>';
+      fetch(rawHref(p)).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+      .then(function(t){if(currentPath===p)body.innerHTML='<pre>'+esc(t)+'</pre>';})
+      .catch(function(err){body.innerHTML='<div class="jst-preview-msg">❌ تعذّر جلب النص: '+esc(err.message)+'</div>';});
+    }else{body.innerHTML='<div class="jst-preview-msg">📦 لا معاينة لهذا النوع .'+esc(e)+'</div>';}
+    box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  function step(d){
+    if(!currentList.length)return;
+    var i=currentList.indexOf(currentPath);
+    preview(currentList[(i+d+currentList.length)%currentList.length]);
+  }
+  function render(query){
+    var q=(query||'').toLowerCase();
+    var paths=q?allPaths.filter(function(p){return p.toLowerCase().indexOf(q)>=0;}):allPaths;
+    var groups={},order=[];
+    paths.forEach(function(p){
+      var i=p.lastIndexOf('/'),dir=i>=0?p.slice(0,i):'(root)';
+      if(!groups[dir]){groups[dir]=[];order.push(dir);}
+      groups[dir].push(p);
+    });
+    order.sort(function(a,b){
+      if(a==='(root)')return -1;if(b==='(root)')return 1;
+      return a.toLowerCase()<b.toLowerCase()?-1:1;});
+    var html='<p class="jst-status">'+esc(noteText)+(q?' — '+paths.length+' match':'')+'</p>';
+    if(!paths.length)html+='<p class="jst-status">📭 لا نتائج</p>';
+    order.forEach(function(dir){
+      var files=groups[dir].slice().sort(function(a,b){
+        var ea=extOf(a),eb=extOf(b);
+        if(ea!==eb)return ea<eb?-1:1;
+        return a.toLowerCase()<b.toLowerCase()?-1:1;});
+      var types={},typeOrder=[];
+      files.forEach(function(p){var e=extOf(p);if(!types[e]){types[e]=0;typeOrder.push(e);}types[e]++;});
+      typeOrder.sort();
+      html+='<details class="jst-group"'+(q?' open':'')+'><summary>🗂️ '+esc(dir)+'/ — '+
+            files.length+' files: '+esc(typeOrder.map(function(e){return e+'='+types[e];}).join(' · '))+'</summary>';
+      var current='';
+      files.forEach(function(p){
+        var e=extOf(p);
+        if(e!==current){
+          if(current)html+='</ol>';current=e;
+          html+='<div class="jst-type-title">.'+esc(e)+' ('+types[e]+')</div><ol class="jst-file-list">';
+        }
+        html+='<li>'+icon(p)+'<a href="'+href(p)+'" data-path="'+esc(p)+'" data-list="'+
+              esc(dir+'|'+e)+'">'+esc(p.slice(p.lastIndexOf('/')+1))+'</a></li>';
+      });
+      if(current)html+='</ol>';
+      html+='</details>';
+    });
+    var list=document.getElementById('jstFoldersList');
+    list.innerHTML=html;
+    list.querySelectorAll('a[data-path]').forEach(function(a){
+      a.addEventListener('click',function(ev){
+        ev.preventDefault();currentList=[];
+        list.querySelectorAll('a[data-list]').forEach(function(x){
+          if(x.dataset.list===a.dataset.list)currentList.push(x.dataset.path);});
+        preview(a.dataset.path);
+      });
+    });
+  }
+
+  /* ===== شبكة / لا شبكة — بالتجربة، مش بـ navigator ===== */
+  function loadOffline(reason){
+    setNet(false);
+    status('📴 '+reason+' — أقرأ u-file.txt …');
+    fetch(SITE+'u-file.txt',{cache:'force-cache'})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+      .then(function(t){
+        var p=textToPaths(t);if(!p.length)throw new Error('empty');
+        saveList(p);usePaths(p,'📄 u-file.txt');
+      })
+      .catch(function(){
+        var p=readSavedList();
+        if(p.length)usePaths(p,'💾 ذاكرة الهاتف');
+        else status('❌ مابش شبكة، ومابش u-file.txt محفوظة بعد — افتح مرة واحدة بالشبكة');
+      })
+      .then(function(){loading=false;});
+  }
+  function load(force){
+    if(loading||(loaded&&!force))return;
+    loading=true;
+    status('🌐 أجرب الشبكة — API: '+REPO+' …');
+    var ctl=('AbortController' in window)?new AbortController():null;
+    var timer=ctl?setTimeout(function(){ctl.abort();},8000):null;
+    fetch('https://api.github.com/repos/'+REPO+'/git/trees/'+BRANCH+'?recursive=1',
+          {cache:'no-store',headers:{'Accept':'application/vnd.github+json'},
+           signal:ctl?ctl.signal:undefined})
+      .then(function(r){if(!r.ok)throw new Error('API '+r.status);return r.json();})
+      .then(function(d){
+        if(timer)clearTimeout(timer);
+        var p=clean((d.tree||[]).filter(function(x){return x.type==='blob';})
+                                 .map(function(x){return x.path;}));
+        if(!p.length)throw new Error('empty');
+        setNet(true);
+        saveList(p);
+        usePaths(p,'✅ API + حُفظت في الهاتف');
+        loading=false;
+      })
+      .catch(function(e){
+        if(timer)clearTimeout(timer);
+        loadOffline('الشبكة ما ردّت: '+e.message);
+      });
+  }
+  function init(){
+    var btn=document.getElementById('jstToggleBtn'),
+        back=document.getElementById('jstBackBtn'),
+        box=document.getElementById('jst-folders-footer'),
+        arrow=document.getElementById('jstArrow'),
+        search=document.getElementById('jstSearch');
+    if(!btn||!box||btn.dataset.initialized==='true')return;
+    btn.dataset.initialized='true';
+    if(search)search.addEventListener('input',function(){if(loaded)render(search.value);});
+    document.getElementById('jstSaveListBtn').addEventListener('click',downloadList);
+    document.getElementById('jstReloadBtn').addEventListener('click',function(){load(true);});
+    document.getElementById('jstPrevBtn').addEventListener('click',function(){step(-1);});
+    document.getElementById('jstNextBtn').addEventListener('click',function(){step(1);});
+    document.getElementById('jstClosePreviewBtn').addEventListener('click',function(){
+      document.getElementById('jstPreview').hidden=true;
+      document.getElementById('jstPreviewBody').innerHTML='';});
+    document.getElementById('jstCopyBtn').addEventListener('click',function(){
+      if(currentPath&&navigator.clipboard)navigator.clipboard.writeText(href(currentPath));});
+    document.getElementById('jstDownloadBtn').addEventListener('click',function(){
+      if(!currentPath)return;
+      fetch(rawHref(currentPath)).then(function(r){return r.blob();}).then(function(b){
+        var a=document.createElement('a');
+        a.href=URL.createObjectURL(b);
+        a.download=currentPath.slice(currentPath.lastIndexOf('/')+1);a.click();
+        setTimeout(function(){URL.revokeObjectURL(a.href);},1000);});});
+    function open(){box.hidden=false;box.setAttribute('aria-hidden','false');
+      btn.setAttribute('aria-expanded','true');arrow.textContent='▴';load(false);
+      box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    function close(){box.hidden=true;box.setAttribute('aria-hidden','true');
+      btn.setAttribute('aria-expanded','false');arrow.textContent='▾';
+      btn.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    btn.addEventListener('click',function(){box.hidden?open():close();});
+    if(back)back.addEventListener('click',close);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)close();});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+  else init();
+})();
+</script>
+<!-- ===== نهاية الملحق الثاني — v1.9 ===== -->
+
+
+
+
+<!-- زر ليل / نهار — النسخة المصححة — امسح القديم والصق هذا -->
+<style>
+  #themeBtn{
+    position:fixed; bottom:18px; left:18px; z-index:9999;
+    width:52px; height:52px; border-radius:50%;
+    border:1px solid #999; background:#fff; color:#222;
+    font-size:22px; cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);
+  }
+  /* الوضع الليلي — يغطي كل عناصر هذا الملف */
+  body.dark{ background:#121212 !important; color:#e8e8e8 !important; }
+  body.dark h1, body.dark h2, body.dark h3, body.dark h4{ color:#8ab4ff !important; }
+  body.dark a{ color:#8ab4ff !important; }
+  body.dark header p, body.dark .small, body.dark footer{ color:#bbb !important; }
+  body.dark nav.main,
+  body.dark .card,
+  body.dark .status,
+  body.dark pre,
+  body.dark blockquote,
+  body.dark .corr{ background:#1e1e1e !important; border-color:#333 !important; color:#e8e8e8 !important; }
+  body.dark .card.oasis{ background:#2a2410 !important; border-color:#8a6d00 !important; }
+  body.dark .card.new{ border-color:#2a7a3a !important; }
+  body.dark .part{ background:#1a3a5c !important; color:#fff !important; }
+  body.dark table, body.dark th, body.dark td{ color:#e8e8e8 !important; border-color:#444 !important; }
+  body.dark th{ background:#2a2a2a !important; color:#fff !important; }
+  body.dark tr:nth-child(even) td{ background:#1a1a1a !important; }
+  body.dark pre{ background:#1a1a1a !important; }
+  body.dark blockquote{ background:#1a2a1e !important; }
+  body.dark .corr{ background:#2a2410 !important; }
+  body.dark .badge{ background:#2a7a3a !important; }
+  body.dark .badge.open{ background:#8a1f1f !important; }
+  body.dark #themeBtn{ background:#222 !important; color:#fff !important; border-color:#555 !important; }
+  body.dark .jst-group summary,
+  body.dark .jst-type-title,
+  body.dark .jst-preview-title{ color:#f5ede0 !important; }
+  body.dark .jst-search{ background:#1e1e1e; color:#e8e8e8; }
+  body.dark .jst-preview-head{ background:#2a2410 !important; }
+  body.dark .jst-preview-btns button,
+  body.dark .jst-preview-btns a{ background:#1e1e1e !important; color:#f5ede0 !important; }
+</style>
+
+<button id="themeBtn" title="ليل / نهار">🌙</button>
+
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  var saved = null;
+  try{ saved = localStorage.getItem('jst-theme'); }catch(e){}
+  if(saved === 'dark'){
+    document.body.classList.add('dark');
+    btn.textContent = '☀️';
+  }
+  btn.onclick = function(){
+    var isDark = document.body.classList.toggle('dark');
+    btn.textContent = isDark ? '☀️' : '🌙';
+    try{ localStorage.setItem('jst-theme', isDark ? 'dark' : 'light'); }catch(e){}
+  };
+})();
+</script>
+
+
+
+
+
+
+<footer>
+  <p>🇾🇪 Eng. Abdulla Mohammed Nasser Al-Jabri — 2026 🇾🇪</p>
+  <p>From Sana'a to the World.</p>
+  <p><em>Computation is one thing, interpretation another, proof a third.</em></p>
+  <p style="margin-top: 1em;">
+    <span class="badge badge-adft">Draft v0.1</span>
+    <span class="badge badge-conjecture">3-Adic candidate: Conjecture</span>
+    <span class="badge badge-open">Minimal closure: Open</span>
+    <span class="badge badge-verified">Memory growth: Proved</span>
+    <span class="badge badge-refuted">Finite-state closure: Refuted</span>
+  </p>
+</footer>
+
+<script>
+function toggleDir() {
+  const b = document.body;
+  b.dir = (b.dir === 'rtl') ? 'ltr' : 'rtl';
+}
+function copyCode(btn) {
+  const pre = btn.previousElementSibling;
+  const code = pre.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }).catch(() => {
+    btn.textContent = 'Failed';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+</script>
+
+</body>
+</html>

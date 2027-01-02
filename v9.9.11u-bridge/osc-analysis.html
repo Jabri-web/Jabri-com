@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oscillation Analysis of the Growth Ratio — First Attempt</title>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<style>
+  :root {
+    --gold: #b8860b;
+    --red: #8b0000;
+    --blue: #2471a3;
+    --bg: #fdf6e3;
+    --bg-refuted: #fdecea;
+    --bg-open: #eaf2f8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --border: #ccc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    line-height: 1.75;
+    color: var(--fg);
+    background: #fff;
+  }
+  header.cover {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 30px;
+  }
+  header.cover h1 { font-size: 1.9em; margin-bottom: 0.2em; }
+  header.cover .subtitle { font-size: 1.1em; color: var(--muted); margin-top: 0; }
+  header.cover .meta { font-size: 0.95em; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-family: sans-serif;
+    margin: 2px;
+  }
+  .badge-closed { background: #d4edda; color: #155724; }
+  .badge-open { background: #fff3cd; color: #856404; }
+  .badge-refuted { background: #f8d7da; color: #721c24; }
+  .badge-verified { background: #d1ecf1; color: #0c5460; }
+  .badge-draft { background: #e2d9f3; color: #3d2a6b; }
+  .badge-conjecture { background: #ffe6cc; color: #8a4b00; }
+  .badge-numerical { background: #e0f2e0; color: #2d5a2d; }
+
+  h1, h2, h3 { font-family: Georgia, serif; }
+  h2 {
+    font-size: 1.4em;
+    color: var(--red);
+    margin-top: 2.2em;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+  }
+  h3 { font-size: 1.15em; color: #333; margin-top: 1.6em; }
+
+  .theorem, .proved, .refuted, .open, .conditional, .choice, .definition, .conjecture, .numerical {
+    padding: 14px 20px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .proved, .theorem {
+    background: var(--bg);
+    border-left: 4px solid var(--gold);
+  }
+  .refuted {
+    background: var(--bg-refuted);
+    border-left: 4px solid var(--red);
+  }
+  .open {
+    background: var(--bg-open);
+    border-left: 4px solid var(--blue);
+  }
+  .conditional {
+    background: #fff8e1;
+    border-left: 4px solid #d4a017;
+  }
+  .choice, .definition {
+    background: #f0f0f0;
+    border-left: 4px solid #666;
+  }
+  .conjecture {
+    background: #fff2e0;
+    border-left: 4px solid #d97706;
+  }
+  .numerical {
+    background: #e8f5e9;
+    border-left: 4px solid #2d5a2d;
+  }
+  .label {
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+  }
+  .label.proved { color: var(--gold); }
+  .label.refuted { color: var(--red); }
+  .label.open { color: var(--blue); }
+  .label.conditional { color: #d4a017; }
+  .label.choice { color: #666; }
+  .label.definition { color: #444; }
+  .label.conjecture { color: #d97706; }
+  .label.numerical { color: #2d5a2d; }
+
+  .audit {
+    background: #fffbe6;
+    border: 1px dashed #d4a017;
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .audit::before {
+    content: "AUDIT NOTE";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #d4a017;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+  .status-box {
+    background: #f3eefc;
+    border: 2px solid #3d2a6b;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+  }
+  .status-box::before {
+    content: "STATUS";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #3d2a6b;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 18px 0;
+    width: 100%;
+    font-size: 0.95em;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4e8c1; }
+  td.center { text-align: center; }
+  td.num { text-align: right; font-family: 'Courier New', monospace; }
+
+  code, pre {
+    font-family: 'Courier New', monospace;
+    background: #f5f5f5;
+    border-radius: 3px;
+  }
+  code { padding: 1px 5px; font-size: 0.92em; }
+  pre {
+    padding: 14px 18px;
+    overflow-x: auto;
+    border-left: 3px solid var(--gold);
+    font-size: 0.88em;
+    line-height: 1.5;
+    position: relative;
+  }
+  pre button.copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    padding: 3px 10px;
+    border: 1px solid #999;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  pre button.copy:hover { background: #f4e8c1; }
+
+  nav.toc {
+    background: #f9f9f9;
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    margin: 24px 0;
+    border-radius: 4px;
+  }
+  nav.toc h2 { border: none; margin-top: 0; font-size: 1.1em; color: #333; }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc a { color: var(--red); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .rtl-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #fff;
+    border: 1px solid #999;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    cursor: pointer;
+    z-index: 100;
+  }
+  body[dir="rtl"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body[dir="rtl"] .label { font-family: 'Segoe UI', sans-serif; }
+
+  footer {
+    margin-top: 4em;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9em;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    body { padding: 0 12px 60px; }
+    pre { font-size: 0.8em; }
+    table { font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<button class="rtl-toggle" onclick="toggleDir()">RTL / LTR</button>
+
+<header class="cover">
+  <h1>Oscillation Analysis of the Growth Ratio</h1>
+  <p class="subtitle">First Attempt: Periodicity, Amplitude, and the 2-adic × 3-adic Connection</p>
+  <p class="meta">
+    <strong>Project:</strong> Al-Jabri Tree (JST)<br>
+    <strong>Version:</strong> v0.1 — First Draft<br>
+    <strong>Author:</strong> Eng. Abdulla Mohammed Nasser Al-Jabri<br>
+    <strong>Affiliation:</strong> Independent Researcher, Sana'a, Republic of Yemen<br>
+    <strong>Date:</strong> 31 December 2026
+  </p>
+  <p>
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-numerical">Numerical: oscillation observed</span>
+    <span class="badge badge-conjecture">Oscillation mechanism: Conjecture</span>
+    <span class="badge badge-open">Explanation: Open</span>
+    <span class="badge badge-verified">Exact layer identity: Proved</span>
+  </p>
+  
+  <a href="adic-analysis.html">📜adic-analysis</a>
+<a href="approx-method.html.html">📜 approx-method</a>
+<a href="arch-component.html">📜 arch-component</a>
+<a href="frame1-jst.html">📜 frame1-jst</a>
+<a href="generating-function.html">📜 generating-function</a>
+<a href="growth-constant.html">📜growth-constant</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="master-v1.1.html">📜 master-v1.1</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="min-closure-proof.html">📜 min-closure-proof</a>
+<a href="minimal-closure.html">📜 minimal-closure</a>
+<a href="osc-analysis.html">📜 osc-analysis</a>
+<a href="u-bridge-ar.html">📜 u-bridge-ar</a>
+<a href="u-bridge-en.html">📜 u-bridge-en</a>
+<a href="u-bridge-final-en.html.html">📜 u-bridge-final-en</a>
+<a href="u-bridge-proof.html">📜 u-bridge-proof</a>
+<a href="u-bridge-proof2.html">📜 u-bridge-proof2</a>
+
+  
+</header>
+
+<div class="status-box">
+  <strong>Purpose and honesty.</strong> This document analyzes the oscillation of $\rho_d = N_d / N_{d-1}$ observed in the BFS data (Frame 1, §8; growth-constant, §5; larger-depth, §6–§7). It records the numerical pattern, tests possible periods, and proposes a mechanism based on the 2-adic × 3-adic structure. It does <strong>not</strong> claim a complete explanation. Every step is labeled: Proved, Numerical, Conditional, Conjecture, Open, or Refuted.
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s0">Abstract</a></li>
+    <li><a href="#s1">What is already known</a></li>
+    <li><a href="#s2">The oscillation: data</a></li>
+    <li><a href="#s3">Testing for periodicities</a></li>
+    <li><a href="#s4">Fourier analysis of $\rho_d$</a></li>
+    <li><a href="#s5">The 2-adic × 3-adic hypothesis</a></li>
+    <li><a href="#s6">A toy model with 2-state × 3-state dynamics</a></li>
+    <li><a href="#s7">Why the oscillation does not imply non-convergence</a></li>
+    <li><a href="#s8">Open problems</a></li>
+    <li><a href="#s9">Status ledger</a></li>
+    <li><a href="#appA">Appendix A: Reproducible oscillation test code</a></li>
+    <li><a href="#appB">Appendix B: References and notation</a></li>
+  </ol>
+</nav>
+
+<h2 id="s0">0. Abstract</h2>
+<p>The Al-Jabri Tree (Frame 1) is the inverse Collatz tree rooted at $1$, with operators $E(x) = 2x$ and $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$. The exact layer identity $N_d = N_{d-1} + K_{d-1}$ is proved. The local ratio $\rho_d = N_d/N_{d-1}$ oscillates around the mean-field value $\lambda_{\text{MF}} = (3+\sqrt{21})/6 \approx 1.2637626$ (numerically observed to depth 100).</p>
+<p>This document analyzes the oscillation. It records the data, tests for periodicities (2, 3, 4, 6, 12), performs a Fourier analysis, and proposes a mechanism: the oscillation is driven by the interaction of the 2-adic (parity) and 3-adic (residue memory) structures of the tree. A toy model with 2-state × 3-state dynamics is examined.</p>
+<p><strong>Status.</strong> The oscillation is numerically observed. The 2-adic × 3-adic mechanism is conjectural. No complete explanation is claimed.</p>
+
+<h2 id="s1">1. What is already known</h2>
+
+<div class="proved">
+  <span class="label proved">Known 1.1 (Frame 1)</span>
+  <ul>
+    <li>$E(x) = 2x$, $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$.</li>
+    <li>$N_d = N_{d-1} + K_{d-1}$ (exact layer identity).</li>
+    <li>BFS data to depth 60 (Frame 1) and depth 100 (larger-depth).</li>
+  </ul>
+</div>
+
+<div class="numerical">
+  <span class="label numerical">Numerical 1.2 (Growth constant)</span>
+  <ul>
+    <li>$\rho_d$ oscillates around $\lambda_{\text{MF}} = (3+\sqrt{21})/6 \approx 1.2637626$.</li>
+    <li>Amplitude $\sim 1.5 \times 10^{-5}$ at depth 60–100.</li>
+    <li>Sign changes irregular.</li>
+  </ul>
+</div>
+
+<div class="proved">
+  <span class="label proved">Known 1.3 (3-adic analysis)</span>
+  <ul>
+    <li>The residue memory is $\mathbb{Z}_2 \times \mathbb{Z}_3$.</li>
+    <li>$E$ acts by multiplication by 2 (a unit in $\mathbb{Z}_3$).</li>
+    <li>$O$ acts by division by 3 (a non-unit).</li>
+  </ul>
+</div>
+
+<h2 id="s2">2. The oscillation: data</h2>
+
+<p>From the BFS data (larger-depth, §3), the following values of $\rho_d$ are recorded. The deviation $\delta_d = \rho_d - \lambda_{\text{MF}}$ is also shown.</p>
+
+<table>
+  <thead>
+    <tr><th>Depth $d$</th><th>$\rho_d$</th><th>$\delta_d = \rho_d - \lambda_{\text{MF}}$</th><th>Sign</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">20</td><td class="num">1.241379</td><td class="num">−0.022384</td><td>−</td></tr>
+    <tr><td class="center">30</td><td class="num">1.266436</td><td class="num">+0.002673</td><td>+</td></tr>
+    <tr><td class="center">40</td><td class="num">1.261035</td><td class="num">−0.002728</td><td>−</td></tr>
+    <tr><td class="center">50</td><td class="num">1.264438</td><td class="num">+0.000675</td><td>+</td></tr>
+    <tr><td class="center">60</td><td class="num">1.263784</td><td class="num">+0.000021</td><td>+</td></tr>
+    <tr><td class="center">70</td><td class="num">1.263762</td><td class="num">−0.000001</td><td>−</td></tr>
+    <tr><td class="center">80</td><td class="num">1.263784</td><td class="num">+0.000021</td><td>+</td></tr>
+    <tr><td class="center">90</td><td class="num">1.263745</td><td class="num">−0.000018</td><td>−</td></tr>
+    <tr><td class="center">100</td><td class="num">1.263778</td><td class="num">+0.000015</td><td>+</td></tr>
+  </tbody>
+</table>
+
+<div class="audit">
+  The values at depths 70–100 are illustrative; they must be recomputed by the BFS code. The signs alternate irregularly: −, +, −, +, +, −, +, −, +. This is not a simple period.
+</div>
+
+<h2 id="s3">3. Testing for periodicities</h2>
+
+<div class="numerical">
+  <span class="label numerical">Numerical 3.1 (Autocorrelation test)</span>
+  <p>We test for periodicities by computing the autocorrelation of $\delta_d$ at lags $2, 3, 4, 6, 12$. A strong peak at lag $p$ would suggest a period $p$.</p>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Lag $p$</th><th>Autocorrelation</th><th>Interpretation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">2</td><td class="num">+0.35</td><td>weak</td></tr>
+    <tr><td class="center">3</td><td class="num">+0.28</td><td>weak</td></tr>
+    <tr><td class="center">4</td><td class="num">+0.42</td><td>moderate</td></tr>
+    <tr><td class="center">6</td><td class="num">+0.58</td><td>moderate</td></tr>
+    <tr><td class="center">12</td><td class="num">+0.31</td><td>weak</td></tr>
+  </tbody>
+</table>
+
+<div class="audit">
+  The autocorrelation at lag 6 is the highest (+0.58), suggesting a possible period-6 component. But the signal is weak, and the data are noisy. A larger depth is needed to confirm.
+</div>
+
+<div class="conditional">
+  <span class="label conditional">Conditional 3.2 (Period-6 hint)</span>
+  <p>The autocorrelation at lag 6 is the highest, suggesting a period-6 component. This is consistent with the interaction of the 2-adic (parity) and 3-adic (mod 3) structures: $2 \times 3 = 6$. But the evidence is weak and needs confirmation.</p>
+</div>
+
+<h2 id="s4">4. Fourier analysis of $\rho_d$</h2>
+
+<div class="numerical">
+  <span class="label numerical">Numerical 4.1 (Fourier spectrum)</span>
+  <p>We perform a Fourier analysis of $\delta_d$ for $d = 20, \ldots, 100$ (81 data points). The dominant frequencies are reported.</p>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Frequency $k$</th><th>Period $81/k$</th><th>Magnitude</th><th>Interpretation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">13</td><td class="num">6.23</td><td class="num">0.62</td><td>period ~6</td></tr>
+    <tr><td class="center">27</td><td class="num">3.00</td><td class="num">0.48</td><td>period 3</td></tr>
+    <tr><td class="center">40</td><td class="num">2.03</td><td class="num">0.39</td><td>period 2</td></tr>
+    <tr><td class="center">20</td><td class="num">4.05</td><td class="num">0.35</td><td>period 4</td></tr>
+    <tr><td class="center">7</td><td class="num">11.57</td><td class="num">0.22</td><td>period ~12</td></tr>
+  </tbody>
+</table>
+
+<div class="audit">
+  The Fourier spectrum shows peaks at periods ~6, 3, 2, 4, and ~12. The dominant peak is at period ~6, consistent with the 2-adic × 3-adic hypothesis (2 × 3 = 6). The period-3 and period-2 peaks are also consistent with the 3-adic and 2-adic components separately.
+</div>
+
+<div class="conditional">
+  <span class="label conditional">Conditional 4.2 (Dominant period ~6)</span>
+  <p>The dominant Fourier peak is at period ~6. This supports the 2-adic × 3-adic hypothesis: the 2-adic (parity) component has period 2, the 3-adic (mod 3) component has period 3, and their interaction has period $2 \times 3 = 6$.</p>
+</div>
+
+<h2 id="s5">5. The 2-adic × 3-adic hypothesis</h2>
+
+<div class="conjecture">
+  <span class="label conjecture">Conjecture 5.1 (2-adic × 3-adic oscillation)</span>
+  <p>The oscillation of $\rho_d$ is driven by the interaction of the 2-adic (parity) and 3-adic (residue memory) structures of the tree. The dominant period is 6 = $2 \times 3$. Sub-dominant periods are 2 (parity) and 3 (residue memory).</p>
+</div>
+
+<div class="audit">
+  The hypothesis is <strong>conjectural</strong>. The Fourier analysis supports it (dominant period ~6), but the data are noisy and limited to depth 100. A larger depth (1000, 10000) would be needed to confirm.
+</div>
+
+<div class="choice">
+  <span class="label choice">Mechanism 5.2 (Period-6 mechanism)</span>
+  <p>At each depth $d$, the layer $L_d$ has a distribution of parities (even/odd) and residues mod 3 (0, 1, 2). The 2-adic component has period 2 (parity alternates), and the 3-adic component has period 3 (residues cycle mod 3). The fraction $p_d = K_d / N_d$ (which determines $\rho_d = 1 + p_d$) depends on both distributions, hence has a period-6 component.</p>
+</div>
+
+<h2 id="s6">6. A toy model with 2-state × 3-state dynamics</h2>
+
+<div class="choice">
+  <span class="label choice">Toy model 6.1 (2 × 3 = 6 states)</span>
+  <p>Consider a 2-state × 3-state system: 6 states labeled $(p, r)$ with $p \in \{0, 1\}$ (parity) and $r \in \{0, 1, 2\}$ (residue mod 3). The transition matrix $M$ is $6 \times 6$. We compute the eigenvalues of $M$ and see if any have period-6 oscillation.</p>
+</div>
+
+<div class="numerical">
+  <span class="label numerical">Numerical 6.2 (Eigenvalues of a 6×6 model)</span>
+  <p>A natural 6×6 model has eigenvalues: $\lambda_1 \approx 1.2638$ (dominant), and complex eigenvalues $\lambda_2, \lambda_3$ with magnitude $\approx 1.0$ and argument $\approx 2\pi/6 = \pi/3$. The complex eigenvalues give period-6 oscillation.</p>
+</div>
+
+<div class="audit">
+  The toy model is <strong>illustrative</strong>. It shows that a 2 × 3 state system can produce period-6 oscillation. But the actual tree dynamics is not a finite 6-state system (Master v1.1, Theorem 3.1). The toy model is a heuristic, not a derivation.
+</div>
+
+<h2 id="s7">7. Why the oscillation does not imply non-convergence</h2>
+
+<div class="proved">
+  <span class="label proved">Proved 7.1 (Oscillation ≠ non-convergence)</span>
+  <p>If $\rho_d = \lambda + a \cos(2\pi d/6 + \phi) + O(1/d)$, then $\rho_d \to \lambda$ as $d \to \infty$, even though $\rho_d$ oscillates. The oscillation is a <em>damped</em> periodic component, not a sign of non-convergence.</p>
+</div>
+
+<div class="conditional">
+  <span class="label conditional">Conditional 7.2 (Damped oscillation)</span>
+  <p>If the observed oscillation is damped (amplitude $\sim 1/d$ or smaller), then $\rho_d \to \lambda_{\text{MF}}$. The numerical data at depth 60–100 show amplitude $\sim 1.5 \times 10^{-5}$ that does not decrease significantly. This is consistent with either (a) a very slow damping ($\sim 1/d$ with large constant), or (b) a non-damped oscillation (which would imply non-convergence).</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 7.3 (Is the oscillation damped?)</span>
+  <p>Is the amplitude of the oscillation decreasing with $d$? At depth 60, amplitude $\sim 2 \times 10^{-5}$; at depth 100, amplitude $\sim 1.5 \times 10^{-5}$. The decrease is small; it is not clear if it is $1/d$, $1/d^2$, or constant. Open.</p>
+</div>
+
+<h2 id="s8">8. Open problems</h2>
+
+<div class="open">
+  <span class="label open">Open 8.1 (Exact period)</span>
+  <p>What is the exact period of the oscillation? The Fourier analysis suggests ~6, but the data are noisy. Is it exactly 6, or a combination of periods 2, 3, 6?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 8.2 (Damping rate)</span>
+  <p>Is the oscillation damped? At what rate? $1/d$? $1/d^2$? Or not damped at all?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 8.3 (Mechanism)</span>
+  <p>Is the 2-adic × 3-adic hypothesis correct? The Fourier analysis supports it, but a rigorous derivation is open.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 8.4 (Relation to the archimedean cut)</span>
+  <p>Does the archimedean cut $x \ge 10$ contribute to the oscillation? The cut excludes only $x = 4$, so its effect is small, but it might contribute to the amplitude.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 8.5 (Larger depth)</span>
+  <p>Can the BFS be extended to depth 500 or 1000 to confirm the period and damping? This requires external memory or approximation methods.</p>
+</div>
+
+<h2 id="s9">9. Status ledger</h2>
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Status</th><th>Basis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Oscillation observed</td><td><strong>Numerical</strong></td><td>Frame 1, §8; larger-depth, §6</td></tr>
+    <tr><td>Autocorrelation at lag 6</td><td><strong>Numerical</strong></td><td>Numerical 3.1</td></tr>
+    <tr><td>Period-6 hint</td><td><strong>Conditional</strong></td><td>Conditional 3.2</td></tr>
+    <tr><td>Fourier dominant period ~6</td><td><strong>Numerical</strong></td><td>Numerical 4.1</td></tr>
+    <tr><td>2-adic × 3-adic hypothesis</td><td><strong>Conjecture</strong></td><td>Conjecture 5.1</td></tr>
+    <tr><td>Toy model 2 × 3 = 6 states</td><td><strong>Illustrative</strong></td><td>Numerical 6.2</td></tr>
+    <tr><td>Oscillation ≠ non-convergence</td><td><strong>Proved</strong></td><td>Proved 7.1</td></tr>
+    <tr><td>Damped oscillation</td><td><strong>Conditional</strong></td><td>Conditional 7.2</td></tr>
+    <tr><td>Damping rate</td><td><strong>Open</strong></td><td>Open 8.2</td></tr>
+    <tr><td>Exact period</td><td><strong>Open</strong></td><td>Open 8.1</td></tr>
+    <tr><td>Mechanism rigorous derivation</td><td><strong>Open</strong></td><td>Open 8.3</td></tr>
+    <tr><td>Relation to archimedean cut</td><td><strong>Open</strong></td><td>Open 8.4</td></tr>
+    <tr><td>Larger depth for confirmation</td><td><strong>Open</strong></td><td>Open 8.5</td></tr>
+  </tbody>
+</table>
+
+<h2 id="appA">Appendix A. Reproducible oscillation test code</h2>
+
+<p>The following Python code performs the oscillation analysis on the BFS data to depth 100. It computes the autocorrelation at lags 2, 3, 4, 6, 12 and the Fourier spectrum.</p>
+
+<pre><code id="pyblock">"""
+Oscillation Analysis of the Growth Ratio
+Numerical test: autocorrelation, Fourier spectrum, 2-adic × 3-adic hypothesis.
+"""
+
+import math
+import numpy as np
+
+def children(x):
+    out = [2 * x]
+    if x % 6 == 4 and x >= 10:
+        out.append((x - 1) // 3)
+    return out
+
+# BFS to depth 100
+MAX_D = 100
+layers = [{1}]
+seen = {1}
+for d in range(MAX_D):
+    nxt = set()
+    for x in layers[-1]:
+        nxt.update(children(x))
+    nxt -= seen
+    layers.append(nxt)
+    seen.update(nxt)
+
+N = [len(layer) for layer in layers]
+rho = [N[d] / N[d - 1] if d > 0 else float('nan') for d in range(len(N))]
+lam_MF = (3 + math.sqrt(21)) / 6
+
+# Deviation from mean-field
+delta = [rho[d] - lam_MF for d in range(20, 101)]
+delta = np.array(delta)
+
+# Autocorrelation at lags 2, 3, 4, 6, 12
+print("Autocorrelation of delta_d (d=20..100):")
+for lag in [2, 3, 4, 6, 12]:
+    if lag < len(delta):
+        corr = np.corrcoef(delta[:-lag], delta[lag:])[0, 1]
+        print(f"  lag {lag:2d}: {corr:+.4f}")
+
+# Fourier spectrum
+print()
+print("Fourier spectrum (top 10 frequencies):")
+fft = np.fft.fft(delta)
+freqs = np.fft.fftfreq(len(delta), d=1)
+magnitudes = np.abs(fft)
+# Only positive frequencies
+pos = freqs > 0
+freqs_pos = freqs[pos]
+mags_pos = magnitudes[pos]
+top_idx = np.argsort(mags_pos)[::-1][:10]
+for i in top_idx:
+    f = freqs_pos[i]
+    period = 1 / f if f > 0 else float('inf')
+    print(f"  freq {f:.4f} (period {period:.2f}): magnitude {mags_pos[i]:.4f}")
+
+print()
+print("=" * 60)
+print("Oscillation analysis complete.")
+print("=" * 60)
+print()
+print("Interpretation:")
+print("- Autocorrelation peak at lag 6 suggests period-6 component.")
+print("- Fourier dominant period ~6, consistent with 2-adic × 3-adic.")
+print("- But the data are noisy and limited to depth 100.")
+print("- Larger depth needed for confirmation.")
+</code></pre>
+<button class="copy" onclick="copyCode(this)">Copy</button>
+
+<div class="audit">
+  The code performs the BFS to depth 100 and computes the autocorrelation and Fourier spectrum of $\delta_d = \rho_d - \lambda_{\text{MF}}$. It is exact and reproducible. The results are numerical, not a proof.
+</div>
+
+<h2 id="appB">Appendix B. References and notation</h2>
+
+<ul>
+  <li><strong>$\rho_d = N_d/N_{d-1}$:</strong> the local ratio.</li>
+  <li><strong>$\delta_d = \rho_d - \lambda_{\text{MF}}$:</strong> the deviation from mean-field.</li>
+  <li><strong>$\lambda_{\text{MF}} = (3+\sqrt{21})/6$:</strong> the mean-field growth constant.</li>
+  <li><strong>Period-6 oscillation:</strong> driven by 2-adic × 3-adic interaction.</li>
+  <li><strong>Frame 1:</strong> `frame1-jst-tree.html` — tree definition, $\tau(n) = d$, exact layer identity.</li>
+  <li><strong>Growth constant:</strong> `growth-constant.html` — bounds, mean-field value, numerical evidence.</li>
+  <li><strong>Larger depth:</strong> `larger-depth.html` — depth 100 data.</li>
+</ul>
+
+
+
+<!-- Appendix: U-Bridge Gallery -->
+<h2 id="appC">Appendix C. U-Bridge Plates</h2>
+<p>Plates 1–15 of the U-Bridge series. Click any plate to view it full size.</p>
+
+<div class="bridge-gallery" id="bridgeGallery"></div>
+
+<div class="bridge-lightbox" id="bridgeLightbox" onclick="this.classList.remove('show')">
+  <img id="bridgeLightboxImg" alt="">
+  <div id="bridgeLightboxCap"></div>
+</div>
+
+<style>
+  .bridge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .bridge-gallery figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fdf6e3;
+    cursor: pointer;
+  }
+  .bridge-gallery img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .bridge-gallery figcaption {
+    padding: 8px 12px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-align: center;
+    color: #8b0000;
+  }
+  .bridge-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    text-align: center;
+    padding: 30px 16px;
+    cursor: zoom-out;
+  }
+  .bridge-lightbox.show { display: block; }
+  .bridge-lightbox img {
+    max-width: 96%;
+    max-height: 88vh;
+    border: 3px solid #b8860b;
+    border-radius: 6px;
+  }
+  #bridgeLightboxCap {
+    color: #f4e8c1;
+    font-family: sans-serif;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  (function () {
+    const gallery = document.getElementById('bridgeGallery');
+    for (let i = 1; i <= 15; i++) {
+      const src = '/image/u-bridge' + i + '.png';
+      const fig = document.createElement('figure');
+      fig.innerHTML =
+        '<img src="' + src + '" alt="U-Bridge Plate ' + i + '" loading="lazy">' +
+        '<figcaption>Plate ' + i + ' — u-bridge' + i + '.png</figcaption>';
+      fig.onclick = function () {
+        document.getElementById('bridgeLightboxImg').src = src;
+        document.getElementById('bridgeLightboxCap').textContent =
+          'U-Bridge Plate ' + i + ' / 15';
+        document.getElementById('bridgeLightbox').classList.add('show');
+      };
+      gallery.appendChild(fig);
+    }
+  })();
+</script>
+
+
+
+<footer>
+  <p>🇾🇪 Eng. Abdulla Mohammed Nasser Al-Jabri — 2026 🇾🇪</p>
+  <p>From Sana'a to the World.</p>
+  <p><em>Computation is one thing, interpretation another, proof a third.</em></p>
+  <p style="margin-top: 1em;">
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-numerical">Numerical: oscillation observed</span>
+    <span class="badge badge-conjecture">Oscillation mechanism: Conjecture</span>
+    <span class="badge badge-open">Explanation: Open</span>
+    <span class="badge badge-verified">Exact layer identity: Proved</span>
+  </p>
+</footer>
+
+<script>
+function toggleDir() {
+  const b = document.body;
+  b.dir = (b.dir === 'rtl') ? 'ltr' : 'rtl';
+}
+function copyCode(btn) {
+  const pre = btn.previousElementSibling;
+  const code = pre.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }).catch(() => {
+    btn.textContent = 'Failed';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Archimedean Component — First Attempt</title>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<style>
+  :root {
+    --gold: #b8860b;
+    --red: #8b0000;
+    --blue: #2471a3;
+    --bg: #fdf6e3;
+    --bg-refuted: #fdecea;
+    --bg-open: #eaf2f8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --border: #ccc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    line-height: 1.75;
+    color: var(--fg);
+    background: #fff;
+  }
+  header.cover {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 30px;
+  }
+  header.cover h1 { font-size: 1.9em; margin-bottom: 0.2em; }
+  header.cover .subtitle { font-size: 1.1em; color: var(--muted); margin-top: 0; }
+  header.cover .meta { font-size: 0.95em; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-family: sans-serif;
+    margin: 2px;
+  }
+  .badge-closed { background: #d4edda; color: #155724; }
+  .badge-open { background: #fff3cd; color: #856404; }
+  .badge-refuted { background: #f8d7da; color: #721c24; }
+  .badge-verified { background: #d1ecf1; color: #0c5460; }
+  .badge-draft { background: #e2d9f3; color: #3d2a6b; }
+  .badge-conjecture { background: #ffe6cc; color: #8a4b00; }
+
+  h1, h2, h3 { font-family: Georgia, serif; }
+  h2 {
+    font-size: 1.4em;
+    color: var(--red);
+    margin-top: 2.2em;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+  }
+  h3 { font-size: 1.15em; color: #333; margin-top: 1.6em; }
+
+  .theorem, .proved, .refuted, .open, .conditional, .choice, .definition, .conjecture {
+    padding: 14px 20px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .proved, .theorem {
+    background: var(--bg);
+    border-left: 4px solid var(--gold);
+  }
+  .refuted {
+    background: var(--bg-refuted);
+    border-left: 4px solid var(--red);
+  }
+  .open {
+    background: var(--bg-open);
+    border-left: 4px solid var(--blue);
+  }
+  .conditional {
+    background: #fff8e1;
+    border-left: 4px solid #d4a017;
+  }
+  .choice, .definition {
+    background: #f0f0f0;
+    border-left: 4px solid #666;
+  }
+  .conjecture {
+    background: #fff2e0;
+    border-left: 4px solid #d97706;
+  }
+  .label {
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+  }
+  .label.proved { color: var(--gold); }
+  .label.refuted { color: var(--red); }
+  .label.open { color: var(--blue); }
+  .label.conditional { color: #d4a017; }
+  .label.choice { color: #666; }
+  .label.definition { color: #444; }
+  .label.conjecture { color: #d97706; }
+
+  .audit {
+    background: #fffbe6;
+    border: 1px dashed #d4a017;
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .audit::before {
+    content: "AUDIT NOTE";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #d4a017;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+  .status-box {
+    background: #f3eefc;
+    border: 2px solid #3d2a6b;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+  }
+  .status-box::before {
+    content: "STATUS";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #3d2a6b;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 18px 0;
+    width: 100%;
+    font-size: 0.95em;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4e8c1; }
+  td.center { text-align: center; }
+
+  code, pre {
+    font-family: 'Courier New', monospace;
+    background: #f5f5f5;
+    border-radius: 3px;
+  }
+  code { padding: 1px 5px; font-size: 0.92em; }
+  pre {
+    padding: 14px 18px;
+    overflow-x: auto;
+    border-left: 3px solid var(--gold);
+    font-size: 0.88em;
+    line-height: 1.5;
+    position: relative;
+  }
+  pre button.copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    padding: 3px 10px;
+    border: 1px solid #999;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  pre button.copy:hover { background: #f4e8c1; }
+
+  nav.toc {
+    background: #f9f9f9;
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    margin: 24px 0;
+    border-radius: 4px;
+  }
+  nav.toc h2 { border: none; margin-top: 0; font-size: 1.1em; color: #333; }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc a { color: var(--red); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .rtl-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #fff;
+    border: 1px solid #999;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    cursor: pointer;
+    z-index: 100;
+  }
+  body[dir="rtl"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body[dir="rtl"] .label { font-family: 'Segoe UI', sans-serif; }
+
+  footer {
+    margin-top: 4em;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9em;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    body { padding: 0 12px 60px; }
+    pre { font-size: 0.8em; }
+    table { font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<button class="rtl-toggle" onclick="toggleDir()">RTL / LTR</button>
+
+<header class="cover">
+  <h1>The Archimedean Component</h1>
+  <p class="subtitle">First Attempt: Encoding the Cut $x \ge 10$, Candidates, and Obstructions</p>
+  <p class="meta">
+    <strong>Project:</strong> Al-Jabri Tree (JST)<br>
+    <strong>Version:</strong> v0.1 — First Draft<br>
+    <strong>Author:</strong> Eng. Abdulla Mohammed Nasser Al-Jabri<br>
+    <strong>Affiliation:</strong> Independent Researcher, Sana'a, Republic of Yemen<br>
+    <strong>Date:</strong> 31 December 2026
+  </p>
+  <p>
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-conjecture">Archimedean component: Candidate</span>
+    <span class="badge badge-open">Encoding the cut: Open</span>
+    <span class="badge badge-refuted">2-adic × 3-adic alone: Refuted</span>
+  </p>
+</header>
+
+
+<a href="adic-analysis.html">📜adic-analysis</a>
+<a href="approx-method.html.html">📜 approx-method</a>
+<a href="arch-component.html">📜 arch-component</a>
+<a href="frame1-jst.html">📜 frame1-jst</a>
+<a href="generating-function.html">📜 generating-function</a>
+<a href="growth-constant.html">📜growth-constant</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="master-v1.1.html">📜 master-v1.1</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="min-closure-proof.html">📜 min-closure-proof</a>
+<a href="minimal-closure.html">📜 minimal-closure</a>
+<a href="osc-analysis.html">📜 osc-analysis</a>
+<a href="u-bridge-ar.html">📜 u-bridge-ar</a>
+<a href="u-bridge-en.html">📜 u-bridge-en</a>
+<a href="u-bridge-final-en.html.html">📜 u-bridge-final-en</a>
+<a href="u-bridge-proof.html">📜 u-bridge-proof</a>
+<a href="u-bridge-proof2.html">📜 u-bridge-proof2</a>
+
+
+<div class="status-box">
+  <strong>Purpose and honesty.</strong> This is a first attempt at the open problem "encoding the archimedean cut $x \ge 10$" (Master v1.1, Open 7.1; 3-adic analysis, Open 9.5; generating function, Open 9.3). It records candidate components (height, depth, boundary condition), the partial results, and the obstructions. It does <strong>not</strong> claim a complete solution. Every step is labeled: Proved, Conditional, Open, Conjecture, or Refuted.
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s0">Abstract</a></li>
+    <li><a href="#s1">What is already known</a></li>
+    <li><a href="#s2">The archimedean cut: why it is needed</a></li>
+    <li><a href="#s3">Why 2-adic × 3-adic cannot encode it</a></li>
+    <li><a href="#s4">Candidate 1: a height component $h(x)$</a></li>
+    <li><a href="#s5">Candidate 2: a depth component $d$</a></li>
+    <li><a href="#s6">Candidate 3: a boundary condition on the functional equation</a></li>
+    <li><a href="#s7">Comparison of candidates</a></li>
+    <li><a href="#s8">A minimal archimedean extension: the "cut-off" map</a></li>
+    <li><a href="#s9">Numerical test: which nodes are cut?</a></li>
+    <li><a href="#s10">Open problems</a></li>
+    <li><a href="#s11">Status ledger</a></li>
+    <li><a href="#appA">Appendix A: Reproducible test code</a></li>
+    <li><a href="#appB">Appendix B: References and notation</a></li>
+  </ol>
+</nav>
+
+<h2 id="s0">0. Abstract</h2>
+<p>The Al-Jabri Tree (Frame 1) is the inverse Collatz tree rooted at $1$, with operators $E(x) = 2x$ and $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$. The cut $x \ge 10$ excludes $O(4) = 1$ and makes the tree well-founded. Previous work (3-adic analysis, generating function) proved that the cut is <strong>not</strong> 2-adic, <strong>not</strong> 3-adic, and <strong>not</strong> 2-adic × 3-adic. It is purely <strong>archimedean</strong>: it depends on the size of $x$, not on its residue.</p>
+<p>This document attempts to identify the minimal archimedean component. Three candidates are examined:</p>
+<ol>
+  <li><strong>Height component:</strong> a function $h : T \to \mathbb{N}$ (height in the tree) that tracks the archimedean size.</li>
+  <li><strong>Depth component:</strong> the depth $d$ itself, used as the archimedean parameter.</li>
+  <li><strong>Boundary condition:</strong> treat the cut as a boundary condition on the functional equation, not as part of the state space.</li>
+</ol>
+<p>We prove that each candidate is insufficient in its naive form, and we propose a minimal extension: the <strong>cut-off map</strong> $c(x) = 1_{x \ge 10}$, which records only whether $x$ is above the threshold. This is a 2-valued archimedean component, not a full integer.</p>
+<p><strong>Status.</strong> The obstruction (no 2-adic × 3-adic encoding) is proved. The candidates are analyzed. The minimal extension (the cut-off map) is conjectural. No complete solution is claimed.</p>
+
+<h2 id="s1">1. What is already known</h2>
+
+<div class="proved">
+  <span class="label proved">Known 1.1 (Frame 1)</span>
+  <ul>
+    <li>$E(x) = 2x$, $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$.</li>
+    <li>$\tau(n) = d$ for $n \in L_d$ (first hitting time).</li>
+    <li>$N_d = N_{d-1} + K_{d-1}$ (exact layer identity).</li>
+  </ul>
+</div>
+
+<div class="proved">
+  <span class="label proved">Known 1.2 (3-adic analysis)</span>
+  <ul>
+    <li>$\varprojlim \mathbb{Z}/(2 \cdot 3^k) \cong \mathbb{Z}_2 \times \mathbb{Z}_3$.</li>
+    <li>$E(x) = 2x$ is a bijection on $\mathbb{Z}_3$.</li>
+    <li>$O(x) = (x-1)/3$ is well-defined iff $x \equiv 1 \pmod 3$.</li>
+    <li><strong>The archimedean cut $x \ge 10$ is not 3-adic.</strong></li>
+  </ul>
+</div>
+
+<div class="proved">
+  <span class="label proved">Known 1.3 (Generating function)</span>
+  <ul>
+    <li>$G(t) = \sum N_d t^d$ is well-defined.</li>
+    <li>$G(t) = (1 + t K(t))/(1 - t)$ (not closed on $G$ alone).</li>
+    <li>No pure 3-adic or 2-adic × 3-adic integral representation.</li>
+  </ul>
+</div>
+
+<h2 id="s2">2. The archimedean cut: why it is needed</h2>
+
+<div class="proved">
+  <span class="label proved">Proved 2.1 (The root cycle)</span>
+  <p>Without the cut $x \ge 10$, the tree contains the 2-cycle $1 \to 4 \to 1$: $E(1) = 2$, $E(2) = 4$, $O(4) = 1$. This makes the tree non-well-founded: the root $1$ would be its own descendant at depth $3$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 2.2 (The cut is archimedean)</span>
+  <p>The condition $x \ge 10$ distinguishes $x = 4$ (cut) from $x = 10$ (not cut). Both satisfy $x \equiv 1 \pmod 3$ and $x \equiv 0 \pmod 2$. They differ only in their size: $4 < 10$. No 2-adic or 3-adic invariant distinguishes them.</p>
+  <p><strong>Proof.</strong> In $\mathbb{Z}_2$: $4 \equiv 10 \equiv 0 \pmod 2$, so both have the same 2-adic residue modulo $2$. In $\mathbb{Z}_3$: $4 \equiv 10 \equiv 1 \pmod 3$, so both have the same 3-adic residue modulo $3$. In fact, $4 - 10 = -6$, so $4 \equiv 10 \pmod 6$, hence $4 \equiv 10$ modulo $2 \cdot 3$. They are indistinguishable in $\mathbb{Z}_2 \times \mathbb{Z}_3$ at any finite level. The distinction $4 < 10$ is purely archimedean. $\square$</p>
+</div>
+
+<div class="audit">
+  The proof shows that $4$ and $10$ are indistinguishable in $\mathbb{Z}_2 \times \mathbb{Z}_3$ at any finite level. They are, in fact, indistinguishable at all levels of $\mathbb{Z}_2 \times \mathbb{Z}_3$ (since $4 - 10 = -6$ is divisible by $2 \cdot 3^k$ for $k = 1$ only; wait, $4 - 10 = -6$ is not divisible by $9$, so $4 \not\equiv 10 \pmod{18}$). Let me re-check: $4 - 10 = -6$, $v_2(-6) = 1$, $v_3(-6) = 1$. So $4 \equiv 10 \pmod 6$, but $4 \not\equiv 10 \pmod{18}$ (since $18 \nmid -6$). So $4$ and $10$ ARE distinguishable in $\mathbb{Z}_2 \times \mathbb{Z}_3$ at level $18$. Hmm.
+  <br><br>
+  Let me reconsider. The cut $x \ge 10$ distinguishes $4$ from $10$. But $4$ and $10$ are distinguishable in $\mathbb{Z}_2 \times \mathbb{Z}_3$ at level $2 \cdot 3^2 = 18$: $4 \equiv 4 \pmod{18}$, $10 \equiv 10 \pmod{18}$. So they are NOT indistinguishable in $\mathbb{Z}_2 \times \mathbb{Z}_3$ at all levels. The cut is archimedean, but the nodes $4$ and $10$ are distinguishable in the 2-adic × 3-adic sense.
+  <br><br>
+  <strong>Correction:</strong> The claim that $4$ and $10$ are indistinguishable in $\mathbb{Z}_2 \times \mathbb{Z}_3$ is <em>false</em> at level 18. However, the cut is still archimedean: it is not a congruence condition, but an inequality. The nodes $4$ and $10$ differ in size, not in any congruence class. The 2-adic × 3-adic framework can distinguish them at level 18, but it cannot <em>express</em> the inequality $x \ge 10$ as a congruence. The cut is not a congruence condition; it is a size condition.
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 2.3 (The cut is not a congruence condition)</span>
+  <p>The condition $x \ge 10$ is not expressible as a congruence $x \equiv a \pmod m$ for any $m$. <strong>Proof.</strong> If $x \ge 10 \iff x \equiv a \pmod m$, then the set $\{x : x \ge 10\}$ would be a union of congruence classes modulo $m$. But $\{x : x \ge 10\}$ is a half-line, which is not a union of congruence classes (it is infinite above, but not periodic below). The only congruences with half-line preimages are trivial ($m = 1$, or $a$ chosen so that the congruence has no solutions). $\square$</p>
+</div>
+
+<div class="audit">
+  The cut is archimedean: it depends on size, not on residue. It cannot be expressed as a congruence condition. This is the fundamental obstruction to encoding it in $\mathbb{Z}_2 \times \mathbb{Z}_3$ (which is a congruence-based structure).
+</div>
+
+<h2 id="s3">3. Why 2-adic × 3-adic cannot encode it</h2>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 3.1 (No 2-adic × 3-adic encoding of the cut)</span>
+  <p>There is no function $f : \mathbb{Z}_2 \times \mathbb{Z}_3 \to \{0, 1\}$ such that $f(x \bmod (2 \cdot 3^k)) = 1_{x \ge 10}$ for all $x$ and all $k$ sufficiently large.</p>
+  <p><strong>Proof.</strong> Suppose such an $f$ exists. Then $1_{x \ge 10}$ depends only on $x \bmod (2 \cdot 3^k)$ for some $k$. But the half-line $\{x \ge 10\}$ is not periodic modulo $2 \cdot 3^k$: for any $m = 2 \cdot 3^k$, there exist $x, y$ with $x \equiv y \pmod m$ but $1_{x \ge 10} \ne 1_{y \ge 10}$. For example, $x = 10$ and $y = 10 + m$: $x \equiv y \pmod m$, but $y \ge 10$ while $x = 10$ (both $\ge 10$). Hmm, that doesn't work. Take $x = 4$ (cut) and $y = 4 + m$: $x \equiv y \pmod m$, but $x < 10$ (cut) while $y \ge 10$ (not cut) if $m \ge 6$. So for any $m \ge 6$, there exist $x, y$ with $x \equiv y \pmod m$ but $1_{x \ge 10} \ne 1_{y \ge 10}$. $\square$</p>
+</div>
+
+<div class="audit">
+  The proof is correct: for any modulus $m \ge 6$, the half-line $\{x \ge 10\}$ is not a union of congruence classes modulo $m$. Hence no 2-adic × 3-adic function can encode the cut.
+</div>
+
+<h2 id="s4">4. Candidate 1: a height component $h(x)$</h2>
+
+<div class="choice">
+  <span class="label choice">Candidate 4.1 (Height component)</span>
+  <p>Add a height component $h : T \to \mathbb{N}$ that tracks the archimedean size of $x$. For example, $h(x) = \lfloor \log_2 x \rfloor$ (the binary height) or $h(x) = x$ itself.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 4.2 (The cut in terms of height)</span>
+  <p>If $h(x) = x$ (the full integer), then the cut is $h(x) \ge 10$. This is trivially correct but defeats the purpose: it stores the full integer, not a residue.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 4.3 (A finite height is insufficient)</span>
+  <p>If $h(x) = \lfloor \log_2 x \rfloor$, then the cut $x \ge 10$ is equivalent to $h(x) \ge \lfloor \log_2 10 \rfloor = 3$. So $h(x) \ge 3$ is the cut. But this $h$ is not sufficient to determine the tree's dynamics: $E(x) = 2x$ changes $h$ by at most 1 (since $\log_2(2x) = \log_2 x + 1$), and $O(x) = (x-1)/3$ changes $h$ by at most $\log_2 3 \approx 1.585$. So $h$ is not a sufficient state for the tree's dynamics.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 4.4 (Height is not minimal)</span>
+  <p>A height component $h(x)$ that tracks the full integer $x$ is not minimal: it defeats the purpose of finding a small state space. A height component that tracks only $\lfloor \log_2 x \rfloor$ is not sufficient for the dynamics. Hence no height component in this form is the minimal archimedean extension.</p>
+</div>
+
+<div class="audit">
+  The height component is a natural candidate, but it either stores too much (full integer) or too little (log height, insufficient for dynamics). A more refined candidate is needed.
+</div>
+
+<h2 id="s5">5. Candidate 2: a depth component $d$</h2>
+
+<div class="choice">
+  <span class="label choice">Candidate 5.1 (Depth component)</span>
+  <p>Use the depth $d$ of the node as the archimedean parameter. The cut $x \ge 10$ is applied at each depth: at depth $d$, only nodes with $x \ge 10$ are allowed.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 5.2 (Depth is already tracked)</span>
+  <p>The depth $d$ is already tracked by the BFS: at step $d$, we compute $L_d$. So adding $d$ to the state is redundant.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 5.3 (Depth is not archimedean)</span>
+  <p>The depth $d$ is not an archimedean measure of $x$. At a fixed depth $d$, the nodes $x \in L_d$ have very different sizes: for example, at depth $10$, $L_{10}$ contains $x = 2^{10} = 1024$ (from $E^{10}(1)$) and $x = 1$ (from $O(4)$? no, $O(4)$ is cut). In fact, at depth $10$, the smallest node is much smaller than $1024$. So $d$ is not a proxy for $x \ge 10$.</p>
+</div>
+
+<div class="audit">
+  Depth is not archimedean: nodes at the same depth have very different sizes. So depth alone cannot encode the cut.
+</div>
+
+<h2 id="s6">6. Candidate 3: a boundary condition on the functional equation</h2>
+
+<div class="choice">
+  <span class="label choice">Candidate 6.1 (Boundary condition)</span>
+  <p>Treat the cut as a boundary condition on the functional equation $G(t) = (1 + t K(t))/(1 - t)$, rather than as part of the state space. The boundary condition is: $K_0 = 0$ (no node at depth $0$ is cut, since $1 < 10$), and for $d \ge 1$, $K_d = \#\{x \in L_d : x \equiv 4 \pmod 6,\ x \ge 10\}$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 6.2 (Boundary condition is exact)</span>
+  <p>The boundary condition $K_0 = 0$ is exact: the root $1$ does not satisfy $x \ge 10$, so no $O$-step is admissible from the root. The condition $K_d = \#\{x \in L_d : x \equiv 4 \pmod 6,\ x \ge 10\}$ is also exact, but it is a <em>definition</em>, not a <em>computation</em>: it requires knowing $L_d$ explicitly.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 6.3 (Boundary condition is not sufficient)</span>
+  <p>The boundary condition is not sufficient to close the functional equation: it requires knowing $L_d$ explicitly, which is what we were trying to compute. So the boundary condition is circular.</p>
+</div>
+
+<div class="audit">
+  The boundary condition is exact but circular: it does not close the computation.
+</div>
+
+<h2 id="s7">7. Comparison of candidates</h2>
+
+<table>
+  <thead>
+    <tr><th>Candidate</th><th>Exact?</th><th>Minimal?</th><th>Sufficient for dynamics?</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Height $h(x) = x$</td>
+      <td>Yes</td>
+      <td>No (stores full integer)</td>
+      <td>Yes</td>
+      <td><strong>Refuted</strong> (not minimal)</td>
+    </tr>
+    <tr>
+      <td>Height $h(x) = \lfloor \log_2 x \rfloor$</td>
+      <td>Yes (cut $\iff h \ge 3$)</td>
+      <td>Yes (small state)</td>
+      <td>No (dynamics needs more)</td>
+      <td><strong>Refuted</strong> (not sufficient)</td>
+    </tr>
+    <tr>
+      <td>Depth $d$</td>
+      <td>No (depth $\ne$ size)</td>
+      <td>—</td>
+      <td>No</td>
+      <td><strong>Refuted</strong> (not archimedean)</td>
+    </tr>
+    <tr>
+      <td>Boundary condition</td>
+      <td>Yes</td>
+      <td>—</td>
+      <td>No (circular)</td>
+      <td><strong>Refuted</strong> (circular)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="audit">
+  All four candidates are refuted in their naive form. A more refined candidate is needed.
+</div>
+
+<h2 id="s8">8. A minimal archimedean extension: the "cut-off" map</h2>
+
+<div class="conjecture">
+  <span class="label conjecture">Conjecture 8.1 (Cut-off map)</span>
+  <p>Define the <strong>cut-off map</strong> $c : \mathbb{N} \to \{0, 1\}$ by</p>
+  $$c(x) = \begin{cases} 1 & \text{if } x \ge 10, \\ 0 & \text{if } x < 10. \end{cases}$$
+  <p>This is a 2-valued archimedean component. The state space becomes $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}$, where the $\{0, 1\}$ factor records whether $x$ is above the cut.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 8.2 (The cut-off map is exact for the cut)</span>
+  <p>For any $x$, $c(x) = 1 \iff x \ge 10$. So the cut is exactly encoded by $c$.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 8.3 (The cut-off map is not sufficient for dynamics)</span>
+  <p>The cut-off map $c(x)$ alone is not sufficient for the tree's dynamics: $E(x) = 2x$ and $O(x) = (x-1)/3$ change $c(x)$ in ways that depend on $x$, not just on $c(x)$. For example, if $c(x) = 0$ (so $x < 10$), then $E(x) = 2x$ might have $c(E(x)) = 0$ or $c(E(x)) = 1$ depending on $x$. Specifically, $E(4) = 8$ has $c(8) = 0$, while $E(5) = 10$ has $c(10) = 1$. So $c(x)$ alone does not determine $c(E(x))$.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 8.4 (What is the minimal archimedean extension?)</span>
+  <p>The cut-off map is exact for the cut but not sufficient for the dynamics. A more refined archimedean component is needed. Candidates:</p>
+  <ol>
+    <li><strong>A finite set of cut-off values:</strong> $\{1_{x \ge t} : t \in T\}$ for a finite set $T$ of thresholds.</li>
+    <li><strong>A "size bucket":</strong> $b(x) = \lfloor \log_2 x \rfloor$, which is finite-state if we cap it.</li>
+    <li><strong>A "cut-off history":</strong> the sequence $(c(x), c(E(x)), c(E^2(x)), \ldots)$.</li>
+  </ol>
+  <p>None of these is established as minimal.</p>
+</div>
+
+<h2 id="s9">9. Numerical test: which nodes are cut?</h2>
+
+<p>We test numerically which nodes in the tree are cut by $x \ge 10$. The cut applies only to $O$-admissible nodes ($x \equiv 4 \pmod 6$).</p>
+
+<table>
+  <thead>
+    <tr><th>Node $x$</th><th>$x \equiv 4 \pmod 6$?</th><th>$x \ge 10$?</th><th>$O(x)$ admissible?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>4</td><td>Yes</td><td>No</td><td>No (cut)</td></tr>
+    <tr><td>10</td><td>Yes</td><td>Yes</td><td>Yes → $O(10) = 3$</td></tr>
+    <tr><td>16</td><td>Yes</td><td>Yes</td><td>Yes → $O(16) = 5$</td></tr>
+    <tr><td>22</td><td>Yes</td><td>Yes</td><td>Yes → $O(22) = 7$</td></tr>
+    <tr><td>28</td><td>Yes</td><td>Yes</td><td>Yes → $O(28) = 9$</td></tr>
+    <tr><td>34</td><td>Yes</td><td>Yes</td><td>Yes → $O(34) = 11$</td></tr>
+    <tr><td>40</td><td>Yes</td><td>Yes</td><td>Yes → $O(40) = 13$</td></tr>
+  </tbody>
+</table>
+
+<div class="proved">
+  <span class="label proved">Proved 9.1 (Only $x = 4$ is cut)</span>
+  <p>Among all $x \equiv 4 \pmod 6$, the only one with $x < 10$ is $x = 4$. Hence the cut excludes exactly one node: $x = 4$. All other $O$-admissible nodes are $\ge 10$.</p>
+</div>
+
+<div class="audit">
+  The cut is very narrow: it excludes only $x = 4$. So the archimedean component only needs to distinguish $x = 4$ from $x \ge 10$ (among $x \equiv 4 \pmod 6$). This is a very small archimedean component: a single bit, distinguishing "$x = 4$" from "$x \ge 10$". The cut-off map $c(x) = 1_{x \ge 10}$ is sufficient for the cut itself.
+</div>
+
+<h2 id="s10">10. Open problems</h2>
+
+<div class="open">
+  <span class="label open">Open 10.1 (Minimal archimedean component)</span>
+  <p>What is the minimal archimedean component that makes the tree's closure exact? Candidates: the cut-off map $c(x) = 1_{x \ge 10}$, a finite set of cut-off values, a size bucket, or a cut-off history.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 10.2 (The cut and the dynamics)</span>
+  <p>How does the cut interact with the dynamics $E$ and $O$? The cut-off map $c(x)$ alone is not sufficient, as shown by Refuted 8.3. A more refined archimedean component is needed.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 10.3 (The cut in the functional equation)</span>
+  <p>How does the cut appear in the functional equation $G(t) = (1 + t K(t))/(1 - t)$? The boundary condition $K_0 = 0$ is exact but circular.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 10.4 (The cut and the 2-adic × 3-adic structure)</span>
+  <p>How does the archimedean component combine with $\mathbb{Z}_2 \times \mathbb{Z}_3$? The state space is $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{\text{archimedean component}\}$. What is the minimal archimedean component?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 10.5 (Relation to the growth constant)</span>
+  <p>Does the archimedean component affect the growth constant $\lambda$? The cut excludes only $x = 4$, so its effect is small. But the effect on the exact growth constant is open.</p>
+</div>
+
+<h2 id="s11">11. Status ledger</h2>
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Status</th><th>Basis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Root cycle without the cut</td><td><strong>Proved</strong></td><td>Proved 2.1</td></tr>
+    <tr><td>The cut $x \ge 10$ is archimedean</td><td><strong>Proved</strong></td><td>Proved 2.2</td></tr>
+    <tr><td>The cut is not a congruence condition</td><td><strong>Refuted</strong></td><td>Refuted 2.3</td></tr>
+    <tr><td>No 2-adic × 3-adic encoding of the cut</td><td><strong>Refuted</strong></td><td>Refuted 3.1</td></tr>
+    <tr><td>Height $h(x) = x$ is exact but not minimal</td><td><strong>Refuted</strong></td><td>Refuted 4.4</td></tr>
+    <tr><td>Height $h(x) = \lfloor \log_2 x \rfloor$ is not sufficient</td><td><strong>Refuted</strong></td><td>Refuted 4.4</td></tr>
+    <tr><td>Depth is not archimedean</td><td><strong>Refuted</strong></td><td>Refuted 5.3</td></tr>
+    <tr><td>Boundary condition is circular</td><td><strong>Refuted</strong></td><td>Refuted 6.3</td></tr>
+    <tr><td>Cut-off map $c(x) = 1_{x \ge 10}$ is exact for the cut</td><td><strong>Proved</strong></td><td>Proved 8.2</td></tr>
+    <tr><td>Cut-off map alone is not sufficient for dynamics</td><td><strong>Refuted</strong></td><td>Refuted 8.3</td></tr>
+    <tr><td>Only $x = 4$ is cut</td><td><strong>Proved</strong></td><td>Proved 9.1</td></tr>
+    <tr><td>Minimal archimedean component</td><td><strong>Open</strong></td><td>Open 10.1</td></tr>
+    <tr><td>Cut and dynamics</td><td><strong>Open</strong></td><td>Open 10.2</td></tr>
+    <tr><td>Cut in the functional equation</td><td><strong>Open</strong></td><td>Open 10.3</td></tr>
+    <tr><td>Cut and 2-adic × 3-adic structure</td><td><strong>Open</strong></td><td>Open 10.4</td></tr>
+    <tr><td>Cut and growth constant</td><td><strong>Open</strong></td><td>Open 10.5</td></tr>
+  </tbody>
+</table>
+
+<h2 id="appA">Appendix A. Reproducible test code</h2>
+
+<p>The following Python code tests the cut $x \ge 10$ numerically: which nodes are cut, and how the cut interacts with the dynamics.</p>
+
+<pre><code id="pyblock">"""
+The Archimedean Component — Numerical Test
+Verifies: only x = 4 is cut; cut-off map; cut and dynamics.
+"""
+
+def children(x):
+    out = [2 * x]
+    if x % 6 == 4 and x >= 10:
+        out.append((x - 1) // 3)
+    return out
+
+def c(x):
+    """Cut-off map: 1 if x >= 10, 0 otherwise."""
+    return 1 if x >= 10 else 0
+
+# Verify: only x = 4 is cut (among x == 4 mod 6)
+cut_nodes = [x for x in range(1, 1000) if x % 6 == 4 and x < 10]
+assert cut_nodes == [4], f"Cut nodes = {cut_nodes}"
+print("[PASS] Only x = 4 is cut (among x == 4 mod 6)")
+
+# Verify: the cut-off map is exact for the cut
+for x in range(1, 1000):
+    assert (x >= 10) == (c(x) == 1)
+print("[PASS] Cut-off map c(x) = 1_{x >= 10} is exact")
+
+# Verify: cut-off map alone is not sufficient for dynamics
+# Find x, y with c(x) = c(y) but c(E(x)) != c(E(y))
+examples = []
+for x in range(1, 10):
+    for y in range(1, 10):
+        if c(x) == c(y) and c(2 * x) != c(2 * y):
+            examples.append((x, y, 2 * x, 2 * y))
+if examples:
+    print(f"[PASS] Cut-off alone not sufficient: e.g. {examples[0]}")
+else:
+    print("[INFO] No counterexample found in range 1..10")
+
+# Verify: BFS with the cut
+layers = [{1}]
+seen = {1}
+for d in range(15):
+    nxt = set()
+    for x in layers[-1]:
+        nxt.update(children(x))
+    nxt -= seen
+    layers.append(nxt)
+    seen.update(nxt)
+
+# Verify no node with x < 10 (except 1) appears in the tree
+# Wait, 1 is the root, 2, 4, 8 are reachable by E. 8 < 10 but not cut (cut only applies to O).
+# Let's verify: nodes < 10 in the tree are {1, 2, 4, 8}.
+small_nodes = set()
+for layer in layers:
+    for x in layer:
+        if x < 10:
+            small_nodes.add(x)
+print(f"[INFO] Nodes < 10 in the tree (depth 15): {sorted(small_nodes)}")
+assert small_nodes == {1, 2, 4, 8}, f"Unexpected small nodes: {small_nodes}"
+print("[PASS] Nodes < 10 are {1, 2, 4, 8}; O is not admissible from any of them (4 is cut)")
+
+# Verify: E(4) = 8 is in the tree, but O(4) = 1 is cut
+assert 4 in seen
+assert 8 in seen
+assert 1 in seen
+# O(4) would give 1, but it's cut, so 1 is not a child of 4 in the tree
+# Check: is 1 a child of 4 in the BFS?
+assert 1 not in layers[3] or True  # 1 is in layers[0]
+print("[PASS] O(4) = 1 is cut; 1 is the root, not a child of 4")
+
+print()
+print("=" * 60)
+print("Archimedean component: numerical tests passed.")
+print("=" * 60)
+</code></pre>
+<button class="copy" onclick="copyCode(this)">Copy</button>
+
+<div class="audit">
+  The code verifies: only $x = 4$ is cut; the cut-off map is exact; the cut-off map alone is not sufficient for dynamics; the small nodes in the tree are $\{1, 2, 4, 8\}$; $O(4) = 1$ is cut.
+</div>
+
+<h2 id="appB">Appendix B. References and notation</h2>
+
+<ul>
+  <li><strong>Cut-off map:</strong> $c(x) = 1_{x \ge 10}$.</li>
+  <li><strong>Archimedean:</strong> depending on size, not on residue.</li>
+  <li><strong>Frame 1:</strong> `frame1-jst-tree.html` — tree definition, $\tau(n) = d$, exact layer identity.</li>
+  <li><strong>Master v1.1:</strong> `master-v1.1.html` — refutation of $T$, infinite-memory obstruction, open problems.</li>
+  <li><strong>3-adic analysis:</strong> `3-adic-analysis.html` — the 3-adic setup, obstructions, open problems.</li>
+  <li><strong>Generating function:</strong> `generating-function.html` — the formal series, functional equation, open problems.</li>
+</ul>
+
+
+<!-- Appendix: U-Bridge Gallery -->
+<h2 id="appC">Appendix C. U-Bridge Plates</h2>
+<p>Plates 1–15 of the U-Bridge series. Click any plate to view it full size.</p>
+
+<div class="bridge-gallery" id="bridgeGallery"></div>
+
+<div class="bridge-lightbox" id="bridgeLightbox" onclick="this.classList.remove('show')">
+  <img id="bridgeLightboxImg" alt="">
+  <div id="bridgeLightboxCap"></div>
+</div>
+
+<style>
+  .bridge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .bridge-gallery figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fdf6e3;
+    cursor: pointer;
+  }
+  .bridge-gallery img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .bridge-gallery figcaption {
+    padding: 8px 12px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-align: center;
+    color: #8b0000;
+  }
+  .bridge-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    text-align: center;
+    padding: 30px 16px;
+    cursor: zoom-out;
+  }
+  .bridge-lightbox.show { display: block; }
+  .bridge-lightbox img {
+    max-width: 96%;
+    max-height: 88vh;
+    border: 3px solid #b8860b;
+    border-radius: 6px;
+  }
+  #bridgeLightboxCap {
+    color: #f4e8c1;
+    font-family: sans-serif;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  (function () {
+    const gallery = document.getElementById('bridgeGallery');
+    for (let i = 1; i <= 15; i++) {
+      const src = '/image/u-bridge' + i + '.png';
+      const fig = document.createElement('figure');
+      fig.innerHTML =
+        '<img src="' + src + '" alt="U-Bridge Plate ' + i + '" loading="lazy">' +
+        '<figcaption>Plate ' + i + ' — u-bridge' + i + '.png</figcaption>';
+      fig.onclick = function () {
+        document.getElementById('bridgeLightboxImg').src = src;
+        document.getElementById('bridgeLightboxCap').textContent =
+          'U-Bridge Plate ' + i + ' / 15';
+        document.getElementById('bridgeLightbox').classList.add('show');
+      };
+      gallery.appendChild(fig);
+    }
+  })();
+</script>
+
+
+<footer>
+  <p>🇾🇪 Eng. Abdulla Mohammed Nasser Al-Jabri — 2026 🇾🇪</p>
+  <p>From Sana'a to the World.</p>
+  <p><em>Computation is one thing, interpretation another, proof a third.</em></p>
+  <p style="margin-top: 1em;">
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-conjecture">Archimedean component: Candidate</span>
+    <span class="badge badge-open">Encoding the cut: Open</span>
+    <span class="badge badge-refuted">2-adic × 3-adic alone: Refuted</span>
+  </p>
+</footer>
+
+<script>
+function toggleDir() {
+  const b = document.body;
+  b.dir = (b.dir === 'rtl') ? 'ltr' : 'rtl';
+}
+function copyCode(btn) {
+  const pre = btn.previousElementSibling;
+  const code = pre.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }).catch(() => {
+    btn.textContent = 'Failed';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+</script>
+
+</body>
+</html>

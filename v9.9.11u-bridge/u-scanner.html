@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0f">
+<title>راصد شجرة الواحة — من الروت لآخر مجلد</title>
+<style>
+:root{--bg:#0a0a0f;--card:#12121c;--item:#0f0f1a;--bd:#2a2a3e;--txt:#e8e8f0;--dim:#8a8a9e;--acc:#6ae3ff;--green:#00ff88;--red:#ff4444;--gold:#ffd700}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,Tahoma,sans-serif;padding:20px;line-height:1.7;min-height:100vh}
+.container{max-width:1000px;margin:0 auto}
+.header{text-align:center;padding:28px 20px;background:linear-gradient(135deg,#0a3d62,#1e6f9f);border:2px solid var(--acc);border-radius:20px;margin-bottom:22px}
+.header h1{color:#fff;font-size:1.9rem;margin-bottom:6px}
+.header p{color:var(--acc)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:20px}
+button,select,input{font-family:inherit;font-size:14px;border-radius:30px;padding:12px 22px}
+button{border:none;font-weight:700;cursor:pointer;transition:.3s}
+button:hover{transform:scale(1.05)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-primary{background:linear-gradient(135deg,#00ff88,#00cc6a);color:#0a0a0f}
+.btn-cyan{background:linear-gradient(135deg,#6ae3ff,#4dd4ff);color:#0a0a0f}
+.btn-warning{background:linear-gradient(135deg,#ffd700,#f0a500);color:#0a0a0f}
+.btn-danger{background:linear-gradient(135deg,#ff4444,#cc0000);color:#fff}
+select,input{background:var(--card);color:var(--txt);border:2px solid var(--bd);outline:none}
+input{min-width:220px;direction:ltr;text-align:left;font-family:monospace}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:14px;text-align:center}
+.stat .num{font-size:1.7rem;font-weight:900;display:block}
+.stat .lbl{font-size:.8rem;color:var(--dim)}
+.stat.total{border-color:var(--acc)}.stat.total .num{color:var(--acc)}
+.stat.new{border-color:var(--green)}.stat.new .num{color:var(--green)}
+.stat.deleted{border-color:var(--red)}.stat.deleted .num{color:var(--red)}
+.stat.folders{border-color:var(--gold)}.stat.folders .num{color:var(--gold)}
+.box{background:var(--item);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:18px}
+.box h2{color:var(--acc);font-size:1.1rem;margin-bottom:10px}
+.box h2.green{color:var(--green)}.box h2.red{color:var(--red)}
+.folder{margin:16px 0 6px;color:var(--gold);font-weight:900;direction:ltr;text-align:left;word-break:break-all}
+.folder span{color:var(--dim);font-weight:400}
+.file{display:flex;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #1a1a2e;font-family:monospace;font-size:13px}
+.file:last-child{border-bottom:none}
+.file .name{flex:1;word-break:break-all;color:#b8e6ff;direction:ltr;text-align:left}
+.file a{color:#b8e6ff;text-decoration:none}.file a:hover{text-decoration:underline}
+.tag{font-weight:bold;padding:2px 8px;border-radius:5px;font-size:11px;min-width:52px;text-align:center}
+.tag.same{background:#333;color:#aaa}.tag.new{background:var(--green);color:#0a0a0f}.tag.deleted{background:var(--red);color:#fff}
+.empty{text-align:center;color:#666;padding:20px;font-style:italic}
+.note{background:#1a1a2e;border-right:3px solid var(--acc);padding:12px 16px;border-radius:8px;margin-bottom:20px;font-size:.9rem;color:var(--dim)}
+.note strong{color:var(--acc)}
+.footer{text-align:center;color:var(--dim);font-size:13px;margin-top:26px;padding-top:18px;border-top:1px solid var(--bd)}
+@media(max-width:700px){body{padding:12px}.header h1{font-size:1.4rem}button,select,input{padding:10px 16px;font-size:13px}input{min-width:160px}}
+</style>
+</head>
+<body>
+  
+  
+  
+  <div id="netBar" style="position:sticky;top:0;z-index:9999;padding:10px;text-align:center;font-weight:bold;font-family:sans-serif;background:#222;color:#fff">
+  جاري الفحص...
+</div>
+
+
+<div class="container">
+  <div class="header">
+    <h1>🌳 راصد شجرة الواحة</h1>
+    <p>🛰️ واحة الجبري — Heaven Al-Jabri</p>
+    <p style="color:var(--dim);font-size:.9rem">به شبكة يقرأ المستودع ويكوّن u-scanner.txt، مابش شبكة يقرأ الملف — من الروت لآخر مجلد</p>
+  </div>
+
+  <div class="note">💡 <strong>المستودع:</strong> اكتبه بصيغة <span dir="ltr">owner/repo</span>، واختر الامتداد، واضغط «اقرأ الشجرة». أول مرة يحفظ القائمة، وكل مرة بعدها يظهر <strong>الجديد 🆕</strong> و<strong>المحذوف 🗑️</strong>.</div>
+
+  <div class="controls">
+    <input type="text" id="repo" value="Jabri-web/jabri.com" dir="ltr">
+    <select id="extFilter">
+      <option value="">كل الملفات</option>
+      <option value=".html" selected>HTML فقط</option>
+      <option value=".pdf">PDF فقط</option>
+      <option value=".tex">TeX فقط</option>
+      <option value=".png">PNG فقط</option>
+      <option value=".md">MD فقط</option>
+      <option value=".js">JS فقط</option>
+    </select>
+    <button class="btn-primary" id="scanBtn">🌳 اقرأ الشجرة</button>
+    <button class="btn-warning" id="saveListBtn" disabled>💾 u-scanner.txt</button>
+    <button class="btn-warning" id="exportBtn" disabled>⬇️ تصدير القائمة</button>
+    <button class="btn-danger" id="resetBtn">🗑️ مسح الذاكرة</button>
+  </div>
+
+  <div id="status" style="text-align:center;padding:12px;border-radius:10px;margin-bottom:16px;background:rgba(255,215,0,.06);border:1px solid rgba(255,215,0,.3);color:#ffd700;font-weight:700">⏳ يشيّك الشبكة...</div>
+  <div class="stats">
+    <div class="stat total"><span class="num" id="statTotal">0</span><span class="lbl">ملف</span></div>
+    <div class="stat folders"><span class="num" id="statFolders">0</span><span class="lbl">📁 مجلد</span></div>
+    <div class="stat new"><span class="num" id="statNew">0</span><span class="lbl">🆕 جديد</span></div>
+    <div class="stat deleted"><span class="num" id="statDeleted">0</span><span class="lbl">🗑️ محذوف</span></div>
+  </div>
+
+  <div class="box" id="newBox" style="display:none">
+    <h2 class="green">🆕 ملفات جديدة</h2>
+    <div id="newList"></div>
+  </div>
+
+  <div class="box" id="deletedBox" style="display:none">
+    <h2 class="red">🗑️ ملفات محذوفة</h2>
+    <div id="deletedList"></div>
+  </div>
+
+  <div class="box">
+    <h2>📁 الشجرة كاملة — كل مجلد باسمه وملفاته</h2>
+    <div id="treeList"><div class="empty">اضغط «اقرأ الشجرة» للبدء</div></div>
+  </div>
+
+  <div class="footer">
+    <p>آخر قراءة: <span id="lastScan" style="color:var(--green);font-weight:700">—</span></p>
+    <p style="margin-top:8px">© 2026 م/ عبدالله محمد ناصر الجبري — من صنعاء إلى العالم 🇾🇪</p>
+  </div>
+</div>
+
+<script>
+let currentFiles = [];
+let allFiles = [];   /* كل الملفات بلا فلتر، وهي اللي تتكوّن منها u-scanner.txt */
+let diff = { new: [], deleted: [] };
+
+function showStatus(msg, ok){
+  const el=document.getElementById('status');
+  el.textContent=msg;
+  el.style.color = ok===false ? '#ff7b72' : (ok ? '#7ee787' : '#ffd700');
+  el.style.borderColor = ok===false ? 'rgba(248,81,73,.4)' : (ok ? 'rgba(46,160,67,.4)' : 'rgba(255,215,0,.3)');
+  el.style.background = ok===false ? 'rgba(248,81,73,.08)' : (ok ? 'rgba(46,160,67,.08)' : 'rgba(255,215,0,.06)');
+}
+
+function key() {
+  const repo = document.getElementById('repo').value.trim();
+  const ext = document.getElementById('extFilter').value || '-all';
+  return 'jabri_tree_' + repo + ext;
+}
+
+function filterExt(paths){
+  const ext = document.getElementById('extFilter').value;
+  return paths.filter(p => !ext || p.toLowerCase().endsWith(ext));
+}
+
+/* قراءة المستودع من الروت لآخر الشجرة */
+async function fetchTree() {
+  const repo = document.getElementById('repo').value.trim();
+  const res = await fetch('https://api.github.com/repos/' + repo + '/git/trees/HEAD?recursive=1');
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  if (data.truncated) showStatus('⚠️ القائمة مقطوعة: المستودع أكبر من حد GitHub', false);
+  allFiles = data.tree
+    .filter(f => f.type === 'blob')
+    .map(f => f.path)
+    .sort();
+  return filterExt(allFiles);
+}
+
+/* ═══ u-scanner.txt ═══ */
+const LIST_KEY = 'jabri_u_scanner_v1';
+
+function listToText(){
+  const repo = document.getElementById('repo').value.trim();
+  return '# u-scanner.txt — راصد شجرة الواحة\n' +
+         '# repo: ' + repo + '\n' +
+         '# saved: ' + new Date().toISOString() + '\n' +
+         '# files: ' + allFiles.length + '\n' +
+         allFiles.join('\n') + '\n';
+}
+function textToList(t){
+  const out = [], seen = new Set();
+  String(t).split(/\r?\n/).forEach(line => {
+    const p = line.trim();
+    if(!p || p.charAt(0) === '#') return;
+    if(!seen.has(p)){ seen.add(p); out.push(p); }
+  });
+  return out.sort();
+}
+function saveList(){
+  try{ localStorage.setItem(LIST_KEY, listToText()); }catch(e){}
+}
+function readSavedList(){
+  try{
+    const t = localStorage.getItem(LIST_KEY);
+    return t ? textToList(t) : [];
+  }catch(e){ return []; }
+}
+
+/* Else: مابش شبكة ← اقرأ الملف واعرض، بلا لمس ذاكرة الجديد/المحذوف */
+async function scanOffline(reason){
+  try{
+    const r = await fetch('u-scanner.txt', { cache: 'force-cache' });
+    if(!r.ok) throw new Error(r.status);
+    const items = textToList(await r.text());
+    if(!items.length) throw new Error('empty');
+    allFiles = items; saveList();
+    showOffline('📄 u-scanner.txt');
+  }catch(e){
+    const saved = readSavedList();
+    if(saved.length){ allFiles = saved; showOffline('💾 ذاكرة الهاتف'); }
+    else showStatus('❌ ' + reason + ' — والملف u-scanner.txt ما تكوّن بعد، افتح مرة واحدة بالشبكة', false);
+  }
+}
+function showOffline(source){
+  currentFiles = filterExt(allFiles);
+  diff = { new: [], deleted: [] };
+  document.getElementById('statTotal').textContent = currentFiles.length;
+  document.getElementById('statFolders').textContent =
+    Object.keys(groupByFolder(currentFiles)).length;
+  document.getElementById('statNew').textContent = 0;
+  document.getElementById('statDeleted').textContent = 0;
+  document.getElementById('newBox').style.display = 'none';
+  document.getElementById('deletedBox').style.display = 'none';
+  document.getElementById('treeList').innerHTML = currentFiles.length
+    ? renderGrouped(currentFiles, 'same', '📄')
+    : '<div class="empty">لا ملفات بهذا الامتداد</div>';
+  document.getElementById('exportBtn').disabled = false;
+  document.getElementById('saveListBtn').disabled = false;
+  showStatus('📴 ' + source + ' — ' + currentFiles.length +
+             ' ملفًا (من ' + allFiles.length + ' في القائمة)', true);
+}
+
+/* تجميع الملفات باسم مجلدها */
+function groupByFolder(paths) {
+  const groups = {};
+  paths.forEach(p => {
+    const i = p.lastIndexOf('/');
+    const folder = i === -1 ? '📁 الروت (root)' : '📁 ' + p.slice(0, i);
+    (groups[folder] = groups[folder] || []).push({ name: i === -1 ? p : p.slice(i + 1), path: p });
+  });
+  return groups;
+}
+
+function renderGrouped(paths, tag, tagText) {
+  const groups = groupByFolder(paths);
+  return Object.keys(groups).sort().map(folder => `
+    <div class="folder">${folder} <span>(${groups[folder].length})</span></div>
+    ${groups[folder].map(f => `
+      <div class="file">
+        <span class="tag ${tag}">${tagText}</span>
+        <span class="name">${tag === 'deleted' ? f.name : `<a href="/${f.path}" target="_blank" rel="noopener">${f.name}</a>`}</span>
+      </div>`).join('')}
+  `).join('');
+}
+
+async function scan() {
+  const btn = document.getElementById('scanBtn');
+
+  /* Else: مابش شبكة ← اقرأ الملف */
+  if(!navigator.onLine){
+    btn.disabled = true;
+    btn.textContent = '📴 يقرأ u-scanner.txt...';
+    await scanOffline('مابش شبكة');
+    btn.disabled = false;
+    btn.textContent = '🌳 اقرأ الشجرة';
+    return;
+  }
+
+  /* If network: كالعادة */
+  btn.disabled = true;
+  btn.textContent = '⏳ جاري قراءة الشجرة...';
+  try {
+    currentFiles = await fetchTree();
+    saveList();   /* Make file */
+    document.getElementById('saveListBtn').disabled = false;
+  } catch (e) {
+    await scanOffline('الشبكة ما ردّت: ' + e.message);
+    btn.disabled = false;
+    btn.textContent = '🌳 اقرأ الشجرة';
+    return;
+  }
+
+  const prev = JSON.parse(localStorage.getItem(key()) || 'null');
+  if (!prev) {
+    diff = { new: [], deleted: [] };
+    showStatus('ℹ️ أول قراءة: حُفظ ' + currentFiles.length + ' ملفًا من الروت لآخر مجلد', true);
+  } else {
+    const prevSet = new Set(prev), currSet = new Set(currentFiles);
+    diff = {
+      new: currentFiles.filter(p => !prevSet.has(p)),
+      deleted: prev.filter(p => !currSet.has(p))
+    };
+    if (!diff.new.length && !diff.deleted.length) showStatus('✅ لا جديد ولا محذوف (' + currentFiles.length + ' ملفًا)', true);
+    else showStatus('🔔 جديد: ' + diff.new.length + ' | محذوف: ' + diff.deleted.length, true);
+  }
+  localStorage.setItem(key(), JSON.stringify(currentFiles));
+  localStorage.setItem(key() + '_time', new Date().toISOString());
+
+  document.getElementById('statTotal').textContent = currentFiles.length;
+  document.getElementById('statFolders').textContent = Object.keys(groupByFolder(currentFiles)).length;
+  document.getElementById('statNew').textContent = diff.new.length;
+  document.getElementById('statDeleted').textContent = diff.deleted.length;
+
+  document.getElementById('newBox').style.display = diff.new.length ? 'block' : 'none';
+  if (diff.new.length) document.getElementById('newList').innerHTML = renderGrouped(diff.new, 'new', '🆕 NEW');
+
+  document.getElementById('deletedBox').style.display = diff.deleted.length ? 'block' : 'none';
+  if (diff.deleted.length) document.getElementById('deletedList').innerHTML = renderGrouped(diff.deleted, 'deleted', '🗑️ DEL');
+
+  document.getElementById('treeList').innerHTML = currentFiles.length
+    ? renderGrouped(currentFiles, 'same', '📄')
+    : '<div class="empty">لا ملفات بهذا الامتداد</div>';
+
+  document.getElementById('exportBtn').disabled = false;
+  updateTime();
+  btn.disabled = false;
+  btn.textContent = '🌳 اقرأ الشجرة';
+}
+
+function exportList() {
+  const repo = document.getElementById('repo').value.trim();
+  const ext = document.getElementById('extFilter').value || 'الكل';
+  let report = '═══════════════════════════════════════════\n';
+  report += '🌳 شجرة الواحة — من الروت لآخر مجلد\n';
+  report += '📦 المستودع: ' + repo + ' | الامتداد: ' + ext + '\n';
+  report += '📅 ' + new Date().toLocaleString('ar-EG') + '\n';
+  report += '📄 الملفات: ' + currentFiles.length + ' | 📁 المجلدات: ' + Object.keys(groupByFolder(currentFiles)).length + '\n';
+  report += '═══════════════════════════════════════════\n';
+  const groups = groupByFolder(currentFiles);
+  Object.keys(groups).sort().forEach(folder => {
+    report += '\n' + folder + ' (' + groups[folder].length + ')\n';
+    groups[folder].forEach(f => { report += '   ' + f.name + '\n'; });
+  });
+  if (diff.new.length) { report += '\n🆕 جديد:\n'; diff.new.forEach(p => report += '   + ' + p + '\n'); }
+  if (diff.deleted.length) { report += '\n🗑️ محذوف:\n'; diff.deleted.forEach(p => report += '   - ' + p + '\n'); }
+  report += '\n© 2026 م/ عبدالله محمد ناصر الجبري 🇾🇪\n';
+  const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'jabri-tree-' + new Date().toISOString().slice(0, 10) + '.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function resetMemory() {
+  if (!confirm('مسح ذاكرة هذه القائمة؟ القراءة الجاية تصير أول مرة.')) return;
+  localStorage.removeItem(key());
+  localStorage.removeItem(key() + '_time');
+  updateTime();
+  showStatus('✅ تم مسح الذاكرة', true);
+}
+
+function updateTime() {
+  const t = localStorage.getItem(key() + '_time');
+  document.getElementById('lastScan').textContent = t ? new Date(t).toLocaleString('ar-EG') : '—';
+}
+
+document.getElementById('scanBtn').addEventListener('click', scan);
+document.getElementById('exportBtn').addEventListener('click', exportList);
+document.getElementById('saveListBtn').addEventListener('click', function(){
+  const blob = new Blob([listToText()], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'u-scanner.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+document.getElementById('resetBtn').addEventListener('click', resetMemory);
+document.getElementById('extFilter').addEventListener('change', function(){ updateTime(); scan(); });
+window.addEventListener('online', function(){ scan(); });
+updateTime();
+scan(); /* تبدأ وحدها من الروت، بلا أعذار */
+</script>
+
+
+<script>
+  const netBar = document.getElementById('netBar');
+  
+  async function checkNet() {
+    if (!navigator.onLine) {
+      setOffline();
+      return false;
+    }
+    try {
+      // فحص حقيقي، مش بس navigator
+      await fetch(location.href.split('?')[0] + '?ping=' + Date.now(), {
+        method: 'HEAD',
+        cache: 'no-store'
+      });
+      setOnline();
+      return true;
+    } catch (e) {
+      setOffline();
+      return false;
+    }
+  }
+  
+  function setOnline() {
+    netBar.textContent = '🟢 Online — متصل';
+    netBar.style.background = '#0a7a2e';
+  }
+  
+  function setOffline() {
+    netBar.textContent = '🔴 Offline — بدون شبكة';
+    netBar.style.background = '#b00020';
+  }
+  
+  async function start() {
+    const online = await checkNet();
+    
+    if (online) {
+      // Do as old code did: Make file
+      makeFileOnline();
+    } else {
+      // Else: Read file
+      readFileOffline();
+    }
+  }
+  
+  function makeFileOnline() {
+    console.log('ONLINE: build from network / GitHub API');
+    // هنا كودك القديم اللي يبني القائمة من الشبكة
+  }
+  
+  function readFileOffline() {
+    console.log('OFFLINE: read local file list');
+    // هنا كود القراءة من /js/file.js أو القائمة المحفوظة
+  }
+  
+  window.addEventListener('online', start);
+  window.addEventListener('offline', start);
+  
+  start();
+</script>
+
+</body>
+</html>

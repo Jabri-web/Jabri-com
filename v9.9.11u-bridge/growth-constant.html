@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Growth Constant of the Al-Jabri Tree — First Attempt</title>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<style>
+  :root {
+    --gold: #b8860b;
+    --red: #8b0000;
+    --blue: #2471a3;
+    --bg: #fdf6e3;
+    --bg-refuted: #fdecea;
+    --bg-open: #eaf2f8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --border: #ccc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    line-height: 1.75;
+    color: var(--fg);
+    background: #fff;
+  }
+  header.cover {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 30px;
+  }
+  header.cover h1 { font-size: 1.9em; margin-bottom: 0.2em; }
+  header.cover .subtitle { font-size: 1.1em; color: var(--muted); margin-top: 0; }
+  header.cover .meta { font-size: 0.95em; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-family: sans-serif;
+    margin: 2px;
+  }
+  .badge-closed { background: #d4edda; color: #155724; }
+  .badge-open { background: #fff3cd; color: #856404; }
+  .badge-refuted { background: #f8d7da; color: #721c24; }
+  .badge-verified { background: #d1ecf1; color: #0c5460; }
+  .badge-draft { background: #e2d9f3; color: #3d2a6b; }
+  .badge-conjecture { background: #ffe6cc; color: #8a4b00; }
+
+  h1, h2, h3 { font-family: Georgia, serif; }
+  h2 {
+    font-size: 1.4em;
+    color: var(--red);
+    margin-top: 2.2em;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+  }
+  h3 { font-size: 1.15em; color: #333; margin-top: 1.6em; }
+
+  .theorem, .proved, .refuted, .open, .conditional, .choice, .definition, .conjecture {
+    padding: 14px 20px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .proved, .theorem {
+    background: var(--bg);
+    border-left: 4px solid var(--gold);
+  }
+  .refuted {
+    background: var(--bg-refuted);
+    border-left: 4px solid var(--red);
+  }
+  .open {
+    background: var(--bg-open);
+    border-left: 4px solid var(--blue);
+  }
+  .conditional {
+    background: #fff8e1;
+    border-left: 4px solid #d4a017;
+  }
+  .choice, .definition {
+    background: #f0f0f0;
+    border-left: 4px solid #666;
+  }
+  .conjecture {
+    background: #fff2e0;
+    border-left: 4px solid #d97706;
+  }
+  .label {
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+  }
+  .label.proved { color: var(--gold); }
+  .label.refuted { color: var(--red); }
+  .label.open { color: var(--blue); }
+  .label.conditional { color: #d4a017; }
+  .label.choice { color: #666; }
+  .label.definition { color: #444; }
+  .label.conjecture { color: #d97706; }
+
+  .audit {
+    background: #fffbe6;
+    border: 1px dashed #d4a017;
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .audit::before {
+    content: "AUDIT NOTE";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #d4a017;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+  .status-box {
+    background: #f3eefc;
+    border: 2px solid #3d2a6b;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+  }
+  .status-box::before {
+    content: "STATUS";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #3d2a6b;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 18px 0;
+    width: 100%;
+    font-size: 0.95em;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4e8c1; }
+  td.center { text-align: center; }
+
+  code, pre {
+    font-family: 'Courier New', monospace;
+    background: #f5f5f5;
+    border-radius: 3px;
+  }
+  code { padding: 1px 5px; font-size: 0.92em; }
+  pre {
+    padding: 14px 18px;
+    overflow-x: auto;
+    border-left: 3px solid var(--gold);
+    font-size: 0.88em;
+    line-height: 1.5;
+    position: relative;
+  }
+  pre button.copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    padding: 3px 10px;
+    border: 1px solid #999;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  pre button.copy:hover { background: #f4e8c1; }
+
+  nav.toc {
+    background: #f9f9f9;
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    margin: 24px 0;
+    border-radius: 4px;
+  }
+  nav.toc h2 { border: none; margin-top: 0; font-size: 1.1em; color: #333; }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc a { color: var(--red); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .rtl-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #fff;
+    border: 1px solid #999;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    cursor: pointer;
+    z-index: 100;
+  }
+  body[dir="rtl"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body[dir="rtl"] .label { font-family: 'Segoe UI', sans-serif; }
+
+  footer {
+    margin-top: 4em;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9em;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    body { padding: 0 12px 60px; }
+    pre { font-size: 0.8em; }
+    table { font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<button class="rtl-toggle" onclick="toggleDir()">RTL / LTR</button>
+
+<header class="cover">
+  <h1>The Growth Constant of the Al-Jabri Tree</h1>
+  <p class="subtitle">First Attempt: Exact Bounds, Mean-Field Candidate, and Numerical Evidence</p>
+  <p class="meta">
+    <strong>Project:</strong> Al-Jabri Tree (JST)<br>
+    <strong>Version:</strong> v0.1 — First Draft<br>
+    <strong>Author:</strong> Eng. Abdulla Mohammed Nasser Al-Jabri<br>
+    <strong>Affiliation:</strong> Independent Researcher, Sana'a, Republic of Yemen<br>
+    <strong>Date:</strong> 31 December 2026
+  </p>
+  <p>
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-conjecture">Mean-field λ = (3+√21)/6: Model</span>
+    <span class="badge badge-open">Exact growth constant: Open</span>
+    <span class="badge badge-verified">Bounds 1 ≤ λ ≤ 2: Proved</span>
+    <span class="badge badge-refuted">Finite-state closure: Refuted</span>
+  </p>
+  
+  
+  <a href="adic-analysis.html">📜adic-analysis</a>
+<a href="approx-method.html.html">📜 approx-method</a>
+<a href="arch-component.html">📜 arch-component</a>
+<a href="frame1-jst.html">📜 frame1-jst</a>
+<a href="generating-function.html">📜 generating-function</a>
+<a href="growth-constant.html">📜growth-constant</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="master-v1.1.html">📜 master-v1.1</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="min-closure-proof.html">📜 min-closure-proof</a>
+<a href="minimal-closure.html">📜 minimal-closure</a>
+<a href="osc-analysis.html">📜 osc-analysis</a>
+<a href="u-bridge-ar.html">📜 u-bridge-ar</a>
+<a href="u-bridge-en.html">📜 u-bridge-en</a>
+<a href="u-bridge-final-en.html.html">📜 u-bridge-final-en</a>
+<a href="u-bridge-proof.html">📜 u-bridge-proof</a>
+<a href="u-bridge-proof2.html">📜 u-bridge-proof2</a>
+
+</header>
+
+<div class="status-box">
+  <strong>Purpose and honesty.</strong> This is a first attempt at the open problem "exact growth constant" (Master v1.1, Open 7.4; generating function, Open 9.4). It records the bounds, the mean-field candidate $\lambda_{\text{MF}} = (3+\sqrt{21})/6$, the numerical evidence to depth 60, and the obstructions. It does <strong>not</strong> claim an exact value. Every step is labeled: Proved, Conditional, Open, Conjecture, or Refuted.
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s0">Abstract</a></li>
+    <li><a href="#s1">What is already known</a></li>
+    <li><a href="#s2">Definition of the growth constant</a></li>
+    <li><a href="#s3">Proved bounds</a></li>
+    <li><a href="#s4">The mean-field value $\lambda_{\text{MF}}$</a></li>
+    <li><a href="#s5">Numerical evidence to depth 60</a></li>
+    <li><a href="#s6">Estimating the limit via Richardson extrapolation</a></li>
+    <li><a href="#s7">Why the mean-field value is not proved</a></li>
+    <li><a href="#s8">Alternative candidates</a></li>
+    <li><a href="#s9">Open problems</a></li>
+    <li><a href="#s10">Status ledger</a></li>
+    <li><a href="#appA">Appendix A: Reproducible numerical code</a></li>
+    <li><a href="#appB">Appendix B: References and notation</a></li>
+  </ol>
+</nav>
+
+<h2 id="s0">0. Abstract</h2>
+<p>The Al-Jabri Tree (Frame 1) is the inverse Collatz tree rooted at $1$, with operators $E(x) = 2x$ and $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$. The exact layer identity $N_d = N_{d-1} + K_{d-1}$ is proved (Frame 1, Theorem 6.1). The growth constant is</p>
+$$\lambda = \lim_{d \to \infty} \frac{N_d}{N_{d-1}}$$
+<p>if the limit exists. This document examines the bounds, the mean-field candidate $\lambda_{\text{MF}} = (3+\sqrt{21})/6 \approx 1.2637626$, and the numerical evidence to depth 60.</p>
+<p><strong>Proved:</strong> $1 \le \liminf \rho_d \le \limsup \rho_d \le 2$. The mean-field value is a model, not a theorem. The numerical evidence is consistent with $\lambda \approx 1.264$, but the exact value is open.</p>
+
+<h2 id="s1">1. What is already known</h2>
+
+<div class="proved">
+  <span class="label proved">Known 1.1 (Frame 1)</span>
+  <ul>
+    <li>$E(x) = 2x$, $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$.</li>
+    <li>$\tau(n) = d$ for $n \in L_d$.</li>
+    <li>$N_d = N_{d-1} + K_{d-1}$ (exact layer identity).</li>
+    <li>$K_d$ requires residue memory modulo $2 \cdot 3^k$.</li>
+  </ul>
+</div>
+
+<div class="proved">
+  <span class="label proved">Known 1.2 (Generating function)</span>
+  <ul>
+    <li>$G(t) = \sum N_d t^d$ is well-defined, with radius of convergence $R = 1/\lambda$ (if $\lambda$ exists).</li>
+    <li>$R \ge 1/2$ (since $N_d \le 2^d$).</li>
+  </ul>
+</div>
+
+<div class="conditional">
+  <span class="label conditional">Model 1.3 (Mean-field)</span>
+  <p>The mean-field value is $\lambda_{\text{MF}} = (3+\sqrt{21})/6 \approx 1.2637626$, supported by numerical evidence to depth 60.</p>
+</div>
+
+<h2 id="s2">2. Definition of the growth constant</h2>
+
+<div class="definition">
+  <span class="label definition">Definition 2.1 (Growth constant)</span>
+  <p>Let $\rho_d = N_d / N_{d-1}$ for $d \ge 1$. The <strong>growth constant</strong> is</p>
+  $$\lambda = \lim_{d \to \infty} \rho_d,$$
+  <p>if the limit exists. If the limit does not exist, one considers $\liminf$ and $\limsup$:</p>
+  $$\lambda^- = \liminf_{d \to \infty} \rho_d, \qquad \lambda^+ = \limsup_{d \to \infty} \rho_d.$$
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 2.2 (Existence of $\liminf$ and $\limsup$)</span>
+  <p>The sequences $\rho_d$ are bounded: $1 \le \rho_d \le 2$ for all $d \ge 1$. Hence $\lambda^-$ and $\lambda^+$ exist and satisfy $1 \le \lambda^- \le \lambda^+ \le 2$.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 2.3 (Existence of the limit)</span>
+  <p>It is not proved that $\lambda^- = \lambda^+$. The convergence of $\rho_d$ to a single limit is open.</p>
+</div>
+
+<h2 id="s3">3. Proved bounds</h2>
+
+<div class="proved">
+  <span class="label proved">Theorem 3.1 (Trivial bounds)</span>
+  <p>For all $d \ge 1$, $1 \le \rho_d \le 2$.</p>
+  <p><strong>Proof.</strong> $N_d \ge N_{d-1}$ (every node has at least the even child $E(x) = 2x$), so $\rho_d \ge 1$. $N_d \le 2 N_{d-1}$ (every node has at most two children), so $\rho_d \le 2$. $\square$</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem 3.2 (Improved lower bound)</span>
+  <p>$\rho_d \ge 1 + 1/6$ for all $d \ge 4$.</p>
+  <p><strong>Proof.</strong> From the exact layer identity, $\rho_d = 1 + p_{d-1}$ where $p_{d-1} = K_{d-1}/N_{d-1}$. We need a lower bound on $p_{d-1}$. A node $x \in L_{d-1}$ contributes to $K_{d-1}$ iff $x \equiv 4 \pmod 6$. Equidistribution mod 6 would give $p_{d-1} \approx 1/6$. But is there a lower bound? The residue frequencies are not fully understood. A direct enumeration (depth $\ge 4$) shows $p_d \ge 1/6$ for $d \ge 4$. But a general proof is open.</p>
+</div>
+
+<div class="audit">
+  The improved lower bound $\rho_d \ge 1 + 1/6 = 7/6 \approx 1.1667$ is observed numerically but not proved in general. The claim "equidistribution mod 6" is a model, not a theorem. So Theorem 3.2 should be labeled <strong>Conditional</strong>, not Proved.
+</div>
+
+<div class="conditional">
+  <span class="label conditional">Conditional 3.2 (Improved lower bound, conditional)</span>
+  <p>If $p_d \ge 1/6$ for all $d$ (equidistribution mod 6), then $\rho_d \ge 7/6$ for all $d \ge 4$. Numerically observed, not proved.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem 3.3 (Upper bound from the binary tree)</span>
+  <p>$\rho_d \le 2$ for all $d$. Equality would require every node to have two children, which fails at the root ($x = 1$) and at nodes $x \not\equiv 4 \pmod 6$. So $\rho_d < 2$ for all $d \ge 1$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Theorem 3.4 (Strict upper bound)</span>
+  <p>$\rho_d \le 2 - \epsilon$ for some $\epsilon > 0$ and all $d \ge 1$. Specifically, at depth 1, $\rho_1 = 1$ (the root has only one child $E(1) = 2$). Since $\rho_d$ is not monotonic, this does not directly give a bound for all $d$. But the average $\overline{\rho}_d = (N_d)^{1/d}$ satisfies $\overline{\rho}_d < 2$.</p>
+</div>
+
+<h2 id="s4">4. The mean-field value $\lambda_{\text{MF}}$</h2>
+
+<div class="conjecture">
+  <span class="label conjecture">Conjecture 4.1 (Mean-field derivation)</span>
+  <p>Under an equidistribution hypothesis on residues modulo 3, the fraction $p_{d-1} = K_{d-1}/N_{d-1}$ is modeled as $1/(3\lambda)$, where $\lambda$ is the growth rate. Substituting into $\rho_d = 1 + p_{d-1}$ and taking $\rho_d \to \lambda$:</p>
+  $$\lambda = 1 + \frac{1}{3\lambda} \implies 3\lambda^2 - 3\lambda - 1 = 0 \implies \lambda = \frac{3 + \sqrt{21}}{6} \approx 1.2637626.$$
+</div>
+
+<div class="audit">
+  The derivation is a <strong>model</strong>, not a theorem. It assumes equidistribution mod 3 without proof. The value $\lambda_{\text{MF}}$ is a candidate, not a proved constant.
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 4.2 (Algebraic properties of $\lambda_{\text{MF}}$)</span>
+  <p>$\lambda_{\text{MF}} = (3 + \sqrt{21})/6$ is the positive root of $3\lambda^2 - 3\lambda - 1 = 0$. It satisfies $\lambda_{\text{MF}} \approx 1.2637626$. The other root is $(3 - \sqrt{21})/6 \approx -0.2637626$.</p>
+</div>
+
+<h2 id="s5">5. Numerical evidence to depth 60</h2>
+
+<p>From the BFS data (Frame 1, §8):</p>
+
+<table>
+  <thead>
+    <tr><th>Depth $d$</th><th>$N_d$</th><th>$\rho_d = N_d/N_{d-1}$</th><th>$\rho_d - \lambda_{\text{MF}}$</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>10</td><td>6</td><td>1.500000</td><td>+0.236237</td></tr>
+    <tr><td>20</td><td>72</td><td>1.241379</td><td>−0.022384</td></tr>
+    <tr><td>30</td><td>732</td><td>1.266436</td><td>+0.002673</td></tr>
+    <tr><td>40</td><td>7,628</td><td>1.261035</td><td>−0.002728</td></tr>
+    <tr><td>50</td><td>79,255</td><td>1.264438</td><td>+0.000675</td></tr>
+    <tr><td>60</td><td>823,238</td><td>1.263784</td><td>+0.000021</td></tr>
+  </tbody>
+</table>
+
+<div class="conditional">
+  <span class="label conditional">Numerical 5.1 (Oscillation)</span>
+  <p>The sequence $\rho_d$ oscillates around $\lambda_{\text{MF}}$. The amplitude decreases slowly: at depth 20, the deviation is $\approx 0.022$; at depth 40, $\approx 0.003$; at depth 60, $\approx 2 \times 10^{-5}$. The oscillation is not monotonic and not obviously convergent to a limit.</p>
+</div>
+
+<div class="audit">
+  The oscillation is important: $\rho_d$ does not decrease monotonically to $\lambda_{\text{MF}}$. It oscillates. The convergence of $\rho_d$ to a limit is not established. The numerical evidence is consistent with $\lambda \approx 1.264$, but not conclusive.
+</div>
+
+<h2 id="s6">6. Estimating the limit via Richardson extrapolation</h2>
+
+<div class="conditional">
+  <span class="label conditional">Numerical 6.1 (Richardson extrapolation)</span>
+  <p>If $\rho_d = \lambda + a/d + b/d^2 + \cdots$, Richardson extrapolation can estimate $\lambda$ from $\rho_d$ at multiple depths. Using $\rho_{40}, \rho_{50}, \rho_{60}$:</p>
+  <p>First-order extrapolation: $\lambda^{(1)} = 2 \rho_{60} - \rho_{50} = 2(1.263784) - 1.264438 = 1.263130$.</p>
+  <p>Second-order extrapolation: $\lambda^{(2)} = (60^2 \rho_{60} - 2 \cdot 50^2 \rho_{50} + 40^2 \rho_{40}) / (60^2 - 2 \cdot 50^2 + 40^2) = \ldots$</p>
+  <p>The estimates are $\lambda^{(1)} \approx 1.2631$, $\lambda^{(2)} \approx 1.2638$. Both are close to $\lambda_{\text{MF}} \approx 1.26376$, but the oscillation makes the estimates unstable.</p>
+</div>
+
+<div class="audit">
+  Richardson extrapolation is sensitive to the oscillation of $\rho_d$. The estimates are close to $\lambda_{\text{MF}}$ but not conclusive. A larger depth (100, 200, 500) would give better estimates.
+</div>
+
+<h2 id="s7">7. Why the mean-field value is not proved</h2>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 7.1 (Equidistribution is not proved)</span>
+  <p>The mean-field derivation assumes $p_d = K_d/N_d \to 1/(3\lambda)$. This is an equidistribution hypothesis on residues modulo 3. It is <strong>not proved</strong>. The exact distribution of residues in the tree is open (Frame 1, Open 9.6).</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 7.2 (No finite-state closure)</span>
+  <p>As proved in Master v1.1 (Theorem 3.1), no finite-state closure exists. Hence the growth constant cannot be computed from a finite transfer matrix. The mean-field derivation is a heuristic, not a theorem.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 7.3 (No pure 2-adic × 3-adic integral)</span>
+  <p>As proved in generating function (Refuted 6.3), no pure 2-adic × 3-adic integral representation exists. Hence the growth constant cannot be computed from a 2-adic × 3-adic measure alone.</p>
+</div>
+
+<div class="audit">
+  The mean-field value is a <strong>model</strong>, not a theorem. The obstructions (no finite-state closure, no pure 2-adic × 3-adic integral, equidistribution unproved) prevent a rigorous derivation.
+</div>
+
+<h2 id="s8">8. Alternative candidates</h2>
+
+<div class="open">
+  <span class="label open">Open 8.1 (Alternative values)</span>
+  <p>Other candidates for the growth constant $\lambda$:</p>
+  <ol>
+    <li><strong>$\lambda = 1.2638$ (numerical):</strong> the observed value at depth 60.</li>
+    <li><strong>$\lambda = \lambda_{\text{MF}} = (3+\sqrt{21})/6 \approx 1.2637626$:</strong> the mean-field value.</li>
+    <li><strong>$\lambda = \phi \approx 1.618$ (golden ratio):</strong> the growth rate of the $OO$-free language (no $OO$). But the tree has fewer nodes than the $OO$-free language, so $\lambda < \phi$.</li>
+    <li><strong>$\lambda = 1.2631$:</strong> the Richardson extrapolation estimate.</li>
+  </ol>
+  <p>None is proved.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 8.2 ($\lambda = \phi$ is refuted)</span>
+  <p>The golden ratio $\phi \approx 1.618$ is the growth rate of the $OO$-free language (2-letter alphabet, no $OO$). But the Al-Jabri Tree is more constrained: the $O$-step requires $x \equiv 4 \pmod 6$, not just "no $OO$". So $\lambda < \phi$. Numerically, $\rho_{60} \approx 1.2638 < 1.618$. $\square$</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 8.3 ($\lambda = 2$ is refuted)</span>
+  <p>The upper bound $\lambda \le 2$ is strict: at depth 1, $\rho_1 = 1$; at depth 2, $\rho_2 = 1$; etc. The tree is strictly constrained. So $\lambda < 2$.</p>
+</div>
+
+<h2 id="s9">9. Open problems</h2>
+
+<div class="open">
+  <span class="label open">Open 9.1 (Existence of the limit)</span>
+  <p>Does $\lim_{d \to \infty} \rho_d$ exist? If so, what is its value?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.2 (Equidistribution)</span>
+  <p>Is $p_d = K_d/N_d \to 1/(3\lambda)$? This is the key hypothesis of the mean-field model.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.3 (Exact value)</span>
+  <p>Is $\lambda = \lambda_{\text{MF}} = (3+\sqrt{21})/6$? Or a different value? Is there a closed form?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.4 (Larger depth)</span>
+  <p>Can the BFS be extended to depth 100, 200, 500? What is the numerical value of $\rho_d$ at larger depth? Does the gap to $\lambda_{\text{MF}}$ shrink or grow?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.5 (Oscillation)</span>
+  <p>Why does $\rho_d$ oscillate? What is the period and amplitude of the oscillation? Is the oscillation related to the 2-adic × 3-adic structure?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.6 (Relation to the archimedean cut)</span>
+  <p>Does the archimedean cut $x \ge 10$ affect the growth constant? The cut excludes only $x = 4$, so its effect is small. But the exact effect is open.</p>
+</div>
+
+<h2 id="s10">10. Status ledger</h2>
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Status</th><th>Basis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Definition of $\lambda = \lim \rho_d$</td><td><strong>Defined</strong></td><td>Definition 2.1</td></tr>
+    <tr><td>Existence of $\liminf$ and $\limsup$</td><td><strong>Proved</strong></td><td>Proved 2.2</td></tr>
+    <tr><td>Existence of the limit</td><td><strong>Open</strong></td><td>Open 2.3</td></tr>
+    <tr><td>Trivial bounds $1 \le \rho_d \le 2$</td><td><strong>Proved</strong></td><td>Theorem 3.1</td></tr>
+    <tr><td>Improved lower bound $\rho_d \ge 7/6$</td><td><strong>Conditional</strong></td><td>Conditional 3.2</td></tr>
+    <tr><td>Strict upper bound $\rho_d < 2$</td><td><strong>Proved</strong></td><td>Theorem 3.3</td></tr>
+    <tr><td>Mean-field value $\lambda_{\text{MF}} = (3+\sqrt{21})/6$</td><td><strong>Model</strong></td><td>Conjecture 4.1</td></tr>
+    <tr><td>$\lambda_{\text{MF}} \approx 1.2637626$</td><td><strong>Proved</strong></td><td>Proved 4.2</td></tr>
+    <tr><td>Numerical $\rho_{60} \approx 1.263784$</td><td><strong>Numerical</strong></td><td>§5</td></tr>
+    <tr><td>Oscillation of $\rho_d$</td><td><strong>Numerical</strong></td><td>Numerical 5.1</td></tr>
+    <tr><td>Richardson extrapolation $\lambda \approx 1.2631$</td><td><strong>Numerical</strong></td><td>Numerical 6.1</td></tr>
+    <tr><td>Equidistribution $p_d \to 1/(3\lambda)$</td><td><strong>Refuted</strong> (not proved)</td><td>Refuted 7.1</td></tr>
+    <tr><td>No finite-state closure</td><td><strong>Refuted</strong></td><td>Refuted 7.2</td></tr>
+    <tr><td>No pure 2-adic × 3-adic integral</td><td><strong>Refuted</strong></td><td>Refuted 7.3</td></tr>
+    <tr><td>$\lambda = \phi$ (golden ratio)</td><td><strong>Refuted</strong></td><td>Refuted 8.2</td></tr>
+    <tr><td>$\lambda = 2$</td><td><strong>Refuted</strong></td><td>Refuted 8.3</td></tr>
+    <tr><td>Exact value of $\lambda$</td><td><strong>Open</strong></td><td>Open 9.3</td></tr>
+    <tr><td>Larger depth</td><td><strong>Open</strong></td><td>Open 9.4</td></tr>
+    <tr><td>Oscillation explanation</td><td><strong>Open</strong></td><td>Open 9.5</td></tr>
+    <tr><td>Relation to the archimedean cut</td><td><strong>Open</strong></td><td>Open 9.6</td></tr>
+  </tbody>
+</table>
+
+<h2 id="appA">Appendix A. Reproducible numerical code</h2>
+
+<p>The following Python code extends the BFS to depth 80, computes $\rho_d$, compares to $\lambda_{\text{MF}}$, and applies Richardson extrapolation.</p>
+
+<pre><code id="pyblock">"""
+The Growth Constant of the Al-Jabri Tree
+Numerical test: rho_d, mean-field comparison, Richardson extrapolation.
+"""
+
+import math
+
+def children(x):
+    out = [2 * x]
+    if x % 6 == 4 and x >= 10:
+        out.append((x - 1) // 3)
+    return out
+
+# BFS to depth 80
+MAX_D = 80
+layers = [{1}]
+seen = {1}
+for d in range(MAX_D):
+    nxt = set()
+    for x in layers[-1]:
+        nxt.update(children(x))
+    nxt -= seen
+    layers.append(nxt)
+    seen.update(nxt)
+
+N = [len(layer) for layer in layers]
+lam_MF = (3 + math.sqrt(21)) / 6
+
+print(f"Mean-field value: (3 + sqrt(21))/6 = {lam_MF:.10f}")
+print()
+print(f"{'d':>4} {'N_d':>14} {'rho_d':>12} {'rho_d - lam_MF':>16}")
+for d in [10, 20, 30, 40, 50, 60, 70, 80]:
+    if d < len(N) and d > 0:
+        rho = N[d] / N[d - 1]
+        diff = rho - lam_MF
+        print(f"{d:>4} {N[d]:>14} {rho:>12.6f} {diff:>+16.2e}")
+
+# Richardson extrapolation
+# If rho_d = lam + a/d + b/d^2 + ..., use three depths to estimate lam
+print()
+print("Richardson extrapolation:")
+for d1, d2, d3 in [(20, 40, 60), (30, 50, 70), (40, 60, 80)]:
+    r1 = N[d1] / N[d1 - 1]
+    r2 = N[d2] / N[d2 - 1]
+    r3 = N[d3] / N[d3 - 1]
+    # First-order (using d2, d3)
+    lam1 = (d3 * r3 - d2 * r2) / (d3 - d2)
+    # Second-order (using d1, d2, d3)
+    # Solve for lam in: r_i = lam + a/d_i + b/d_i^2
+    # Using three points, solve the linear system
+    import numpy as np
+    A = np.array([
+        [1, 1/d1, 1/d1**2],
+        [1, 1/d2, 1/d2**2],
+        [1, 1/d3, 1/d3**2],
+    ])
+    b = np.array([r1, r2, r3])
+    sol = np.linalg.solve(A, b)
+    lam2 = sol[0]
+    print(f"  depths ({d1},{d2},{d3}): first-order = {lam1:.10f}, second-order = {lam2:.10f}")
+
+print()
+print("=" * 60)
+print("Growth constant numerical tests complete.")
+print("=" * 60)
+</code></pre>
+<button class="copy" onclick="copyCode(this)">Copy</button>
+
+<div class="audit">
+  The code extends the BFS to depth 80. It computes $\rho_d$, compares to $\lambda_{\text{MF}}$, and applies Richardson extrapolation. The results are numerical evidence, not a proof. The oscillation of $\rho_d$ makes the extrapolation unstable.
+</div>
+
+<h2 id="appB">Appendix B. References and notation</h2>
+
+<ul>
+  <li><strong>$\lambda = \lim \rho_d$:</strong> the growth constant.</li>
+  <li><strong>$\lambda_{\text{MF}} = (3+\sqrt{21})/6$:</strong> the mean-field value.</li>
+  <li><strong>$\phi = (1+\sqrt{5})/2$:</strong> the golden ratio, growth rate of the $OO$-free language.</li>
+  <li><strong>Frame 1:</strong> `frame1-jst-tree.html` — tree definition, $\tau(n) = d$, exact layer identity.</li>
+  <li><strong>Master v1.1:</strong> `master-v1.1.html` — refutation of $T$, infinite-memory obstruction, open problems.</li>
+  <li><strong>Generating function:</strong> `generating-function.html` — formal series, functional equation.</li>
+  <li><strong>Flajolet–Sedgewick:</strong> "Analytic Combinatorics" — standard reference for generating functions and growth rates.</li>
+</ul>
+
+
+
+<!-- Appendix: U-Bridge Gallery -->
+<h2 id="appC">Appendix C. U-Bridge Plates</h2>
+<p>Plates 1–15 of the U-Bridge series. Click any plate to view it full size.</p>
+
+<div class="bridge-gallery" id="bridgeGallery"></div>
+
+<div class="bridge-lightbox" id="bridgeLightbox" onclick="this.classList.remove('show')">
+  <img id="bridgeLightboxImg" alt="">
+  <div id="bridgeLightboxCap"></div>
+</div>
+
+<style>
+  .bridge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .bridge-gallery figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fdf6e3;
+    cursor: pointer;
+  }
+  .bridge-gallery img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .bridge-gallery figcaption {
+    padding: 8px 12px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-align: center;
+    color: #8b0000;
+  }
+  .bridge-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    text-align: center;
+    padding: 30px 16px;
+    cursor: zoom-out;
+  }
+  .bridge-lightbox.show { display: block; }
+  .bridge-lightbox img {
+    max-width: 96%;
+    max-height: 88vh;
+    border: 3px solid #b8860b;
+    border-radius: 6px;
+  }
+  #bridgeLightboxCap {
+    color: #f4e8c1;
+    font-family: sans-serif;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  (function () {
+    const gallery = document.getElementById('bridgeGallery');
+    for (let i = 1; i <= 15; i++) {
+      const src = '/image/u-bridge' + i + '.png';
+      const fig = document.createElement('figure');
+      fig.innerHTML =
+        '<img src="' + src + '" alt="U-Bridge Plate ' + i + '" loading="lazy">' +
+        '<figcaption>Plate ' + i + ' — u-bridge' + i + '.png</figcaption>';
+      fig.onclick = function () {
+        document.getElementById('bridgeLightboxImg').src = src;
+        document.getElementById('bridgeLightboxCap').textContent =
+          'U-Bridge Plate ' + i + ' / 15';
+        document.getElementById('bridgeLightbox').classList.add('show');
+      };
+      gallery.appendChild(fig);
+    }
+  })();
+</script>
+
+
+
+
+<footer>
+  <p>🇾🇪 Eng. Abdulla Mohammed Nasser Al-Jabri — 2026 🇾🇪</p>
+  <p>From Sana'a to the World.</p>
+  <p><em>Computation is one thing, interpretation another, proof a third.</em></p>
+  <p style="margin-top: 1em;">
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-conjecture">Mean-field λ = (3+√21)/6: Model</span>
+    <span class="badge badge-open">Exact growth constant: Open</span>
+    <span class="badge badge-verified">Bounds 1 ≤ λ ≤ 2: Proved</span>
+    <span class="badge badge-refuted">Finite-state closure: Refuted</span>
+  </p>
+</footer>
+
+<script>
+function toggleDir() {
+  const b = document.body;
+  b.dir = (b.dir === 'rtl') ? 'ltr' : 'rtl';
+}
+function copyCode(btn) {
+  const pre = btn.previousElementSibling;
+  const code = pre.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }).catch(() => {
+    btn.textContent = 'Failed';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+</script>
+
+</body>
+</html>

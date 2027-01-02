@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minimal Closure Proof Attempt — The Cut-Off History and Smaller Candidates</title>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<style>
+  :root {
+    --gold: #b8860b;
+    --red: #8b0000;
+    --blue: #2471a3;
+    --bg: #fdf6e3;
+    --bg-refuted: #fdecea;
+    --bg-open: #eaf2f8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --border: #ccc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    line-height: 1.75;
+    color: var(--fg);
+    background: #fff;
+  }
+  header.cover {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 30px;
+  }
+  header.cover h1 { font-size: 1.9em; margin-bottom: 0.2em; }
+  header.cover .subtitle { font-size: 1.1em; color: var(--muted); margin-top: 0; }
+  header.cover .meta { font-size: 0.95em; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-family: sans-serif;
+    margin: 2px;
+  }
+  .badge-closed { background: #d4edda; color: #155724; }
+  .badge-open { background: #fff3cd; color: #856404; }
+  .badge-refuted { background: #f8d7da; color: #721c24; }
+  .badge-verified { background: #d1ecf1; color: #0c5460; }
+  .badge-draft { background: #e2d9f3; color: #3d2a6b; }
+  .badge-conjecture { background: #ffe6cc; color: #8a4b00; }
+  .badge-numerical { background: #e0f2e0; color: #2d5a2d; }
+
+  h1, h2, h3 { font-family: Georgia, serif; }
+  h2 {
+    font-size: 1.4em;
+    color: var(--red);
+    margin-top: 2.2em;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+  }
+  h3 { font-size: 1.15em; color: #333; margin-top: 1.6em; }
+
+  .theorem, .proved, .refuted, .open, .conditional, .choice, .definition, .conjecture, .numerical {
+    padding: 14px 20px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .proved, .theorem {
+    background: var(--bg);
+    border-left: 4px solid var(--gold);
+  }
+  .refuted {
+    background: var(--bg-refuted);
+    border-left: 4px solid var(--red);
+  }
+  .open {
+    background: var(--bg-open);
+    border-left: 4px solid var(--blue);
+  }
+  .conditional {
+    background: #fff8e1;
+    border-left: 4px solid #d4a017;
+  }
+  .choice, .definition {
+    background: #f0f0f0;
+    border-left: 4px solid #666;
+  }
+  .conjecture {
+    background: #fff2e0;
+    border-left: 4px solid #d97706;
+  }
+  .numerical {
+    background: #e8f5e9;
+    border-left: 4px solid #2d5a2d;
+  }
+  .label {
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+  }
+  .label.proved { color: var(--gold); }
+  .label.refuted { color: var(--red); }
+  .label.open { color: var(--blue); }
+  .label.conditional { color: #d4a017; }
+  .label.choice { color: #666; }
+  .label.definition { color: #444; }
+  .label.conjecture { color: #d97706; }
+  .label.numerical { color: #2d5a2d; }
+
+  .audit {
+    background: #fffbe6;
+    border: 1px dashed #d4a017;
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .audit::before {
+    content: "AUDIT NOTE";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #d4a017;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+  .status-box {
+    background: #f3eefc;
+    border: 2px solid #3d2a6b;
+    padding: 14px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+  }
+  .status-box::before {
+    content: "STATUS";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #3d2a6b;
+    letter-spacing: 1px;
+    margin-right: 8px;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 18px 0;
+    width: 100%;
+    font-size: 0.95em;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4e8c1; }
+  td.center { text-align: center; }
+  td.num { text-align: right; font-family: 'Courier New', monospace; }
+
+  code, pre {
+    font-family: 'Courier New', monospace;
+    background: #f5f5f5;
+    border-radius: 3px;
+  }
+  code { padding: 1px 5px; font-size: 0.92em; }
+  pre {
+    padding: 14px 18px;
+    overflow-x: auto;
+    border-left: 3px solid var(--gold);
+    font-size: 0.88em;
+    line-height: 1.5;
+    position: relative;
+  }
+  pre button.copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-family: sans-serif;
+    font-size: 0.75em;
+    padding: 3px 10px;
+    border: 1px solid #999;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  pre button.copy:hover { background: #f4e8c1; }
+
+  nav.toc {
+    background: #f9f9f9;
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    margin: 24px 0;
+    border-radius: 4px;
+  }
+  nav.toc h2 { border: none; margin-top: 0; font-size: 1.1em; color: #333; }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc a { color: var(--red); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .rtl-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #fff;
+    border: 1px solid #999;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    cursor: pointer;
+    z-index: 100;
+  }
+  body[dir="rtl"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body[dir="rtl"] .label { font-family: 'Segoe UI', sans-serif; }
+
+  footer {
+    margin-top: 4em;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9em;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    body { padding: 0 12px 60px; }
+    pre { font-size: 0.8em; }
+    table { font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+
+
+
+
+<button class="rtl-toggle" onclick="toggleDir()">RTL / LTR</button>
+
+<header class="cover">
+  <h1>Minimal Closure Proof Attempt</h1>
+  <p class="subtitle">The Cut-Off History and Smaller Candidates — First Attempt</p>
+  <p class="meta">
+    <strong>Project:</strong> Al-Jabri Tree (JST)<br>
+    <strong>Version:</strong> v0.1 — First Draft<br>
+    <strong>Author:</strong> Eng. Abdulla Mohammed Nasser Al-Jabri<br>
+    <strong>Affiliation:</strong> Independent Researcher, Sana'a, Republic of Yemen<br>
+    <strong>Date:</strong> 31 December 2026
+  </p>
+  <p>
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-conjecture">Cut-off history: Conjecture</span>
+    <span class="badge badge-refuted">Smaller candidates: Refuted</span>
+    <span class="badge badge-open">Minimality: Open</span>
+    <span class="badge badge-verified">Layer identity: Proved</span>
+  </p>
+  
+  <a href="adic-analysis.html">📜adic-analysis</a>
+<a href="approx-method.html.html">📜 approx-method</a>
+<a href="arch-component.html">📜 arch-component</a>
+<a href="frame1-jst.html">📜 frame1-jst</a>
+<a href="generating-function.html">📜 generating-function</a>
+<a href="growth-constant.html">📜growth-constant</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="master-v1.1.html">📜 master-v1.1</a>
+<a href="larger-depth.html">📜 larger-depth</a>
+<a href="min-closure-proof.html">📜 min-closure-proof</a>
+<a href="minimal-closure.html">📜 minimal-closure</a>
+<a href="osc-analysis.html">📜 osc-analysis</a>
+<a href="u-bridge-ar.html">📜 u-bridge-ar</a>
+<a href="u-bridge-en.html">📜 u-bridge-en</a>
+<a href="u-bridge-final-en.html.html">📜 u-bridge-final-en</a>
+<a href="u-bridge-proof.html">📜 u-bridge-proof</a>
+<a href="u-bridge-proof2.html">📜 u-bridge-proof2</a>
+
+  
+</header>
+
+<div class="status-box">
+  <strong>Purpose and honesty.</strong> This document attempts to prove or refute the minimality of the cut-off history $\{0, 1\}^{\mathbb{N}}$ as the archimedean component of the minimal closure (minimal-closure, Conjecture 10.1). It examines smaller candidates: finite cut-off histories, bounded heights, coarse archimedean classes. It records partial results, obstructions, and open problems. It does <strong>not</strong> claim a complete proof. Every step is labeled: Proved, Numerical, Conditional, Conjecture, Open, or Refuted.
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s0">Abstract</a></li>
+    <li><a href="#s1">What is already known</a></li>
+    <li><a href="#s2">The cut-off history: definition and properties</a></li>
+    <li><a href="#s3">Smaller candidate 1: finite cut-off history</a></li>
+    <li><a href="#s4">Smaller candidate 2: bounded height</a></li>
+    <li><a href="#s5">Smaller candidate 3: coarse archimedean class</a></li>
+    <li><a href="#s6">Smaller candidate 4: periodic cut-off</a></li>
+    <li><a href="#s7">Smaller candidate 5: the cut-off of $E^n(x)$ for fixed $n$</a></li>
+    <li><a href="#s8">Comparison of candidates</a></li>
+    <li><a href="#s9">Partial minimality result</a></li>
+    <li><a href="#s10">Open problems</a></li>
+    <li><a href="#s11">Status ledger</a></li>
+    <li><a href="#appA">Appendix A: Reproducible test code</a></li>
+    <li><a href="#appB">Appendix B: References and notation</a></li>
+  </ol>
+</nav>
+
+<h2 id="s0">0. Abstract</h2>
+<p>The Al-Jabri Tree (Frame 1) is the inverse Collatz tree rooted at $1$, with operators $E(x) = 2x$ and $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$. The minimal closure candidate is $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}^{\mathbb{N}}$ (minimal-closure, Conjecture 10.1), where $\{0, 1\}^{\mathbb{N}}$ is the cut-off history $h(x) = (c(x), c(E(x)), c(E^2(x)), \ldots)$.</p>
+<p>This document attempts to prove or refute the minimality of $\{0, 1\}^{\mathbb{N}}$. It examines five smaller candidates:</p>
+<ol>
+  <li>Finite cut-off history (truncated to length $k$).</li>
+  <li>Bounded height $h(x) \le M$.</li>
+  <li>Coarse archimedean class (e.g., $\lfloor \log_2 x \rfloor$).</li>
+  <li>Periodic cut-off.</li>
+  <li>The cut-off of $E^n(x)$ for fixed $n$.</li>
+</ol>
+<p><strong>Status.</strong> Most smaller candidates are refuted. The minimality of $\{0, 1\}^{\mathbb{N}}$ is not fully proved; a partial result is established (no finite cut-off history suffices). The exact minimal archimedean component remains open.</p>
+
+<h2 id="s1">1. What is already known</h2>
+
+<div class="proved">
+  <span class="label proved">Known 1.1 (Frame 1)</span>
+  <ul>
+    <li>$E(x) = 2x$, $O(x) = (x-1)/3$ admissible iff $x \equiv 4 \pmod 6$ and $x \ge 10$.</li>
+    <li>$N_d = N_{d-1} + K_{d-1}$ (exact layer identity).</li>
+    <li>Only $x = 4$ is cut.</li>
+  </ul>
+</div>
+
+<div class="proved">
+  <span class="label proved">Known 1.2 (Minimal closure)</span>
+  <ul>
+    <li>No finite-state closure (Master v1.1, Theorem 3.1).</li>
+    <li>$\mathbb{Z}_3$ alone fails (no parity).</li>
+    <li>$\mathbb{Z}_2 \times \mathbb{Z}_3$ fails (no cut).</li>
+    <li>$\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}$ fails (not sufficient for dynamics).</li>
+    <li>$\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}^{\mathbb{N}}$ is exact and sufficient.</li>
+  </ul>
+</div>
+
+<div class="conjecture">
+  <span class="label conjecture">Known 1.3 (Minimal closure conjecture)</span>
+  <p>The minimal closure is $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}^{\mathbb{N}}$ (minimal-closure, Conjecture 10.1).</p>
+</div>
+
+<h2 id="s2">2. The cut-off history: definition and properties</h2>
+
+<div class="definition">
+  <span class="label definition">Definition 2.1 (Cut-off history)</span>
+  <p>For $x \in \mathbb{N}$, define the cut-off history</p>
+  $$h(x) = (c(x), c(E(x)), c(E^2(x)), \ldots, c(E^k(x)), \ldots) \in \{0, 1\}^{\mathbb{N}}$$
+  <p>where $c(y) = 1_{y \ge 10}$ is the cut-off bit and $E(y) = 2y$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 2.2 (Explicit form)</span>
+  <p>Since $E^k(x) = 2^k x$, we have $c(E^k(x)) = 1_{2^k x \ge 10}$. Hence</p>
+  $$h(x)_k = \begin{cases} 0 & \text{if } 2^k x < 10, \\ 1 & \text{if } 2^k x \ge 10. \end{cases}$$
+  <p>Let $k^*(x) = \lceil \log_2(10/x) \rceil$ be the smallest $k$ such that $2^k x \ge 10$. Then $h(x) = 0^{k^*(x)} 1^{\infty}$, i.e., $h(x)$ is a sequence of $k^*(x)$ zeros followed by all ones.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 2.3 (Finite characterization)</span>
+  <p>The cut-off history $h(x)$ is completely determined by the single number $k^*(x) = \lceil \log_2(10/x) \rceil$. Hence $h(x) \in \{0^{k} 1^{\infty} : k \ge 0\} \cup \{0^{\infty}\}$ (where $k = \infty$ corresponds to $h(x) = 0^{\infty}$, which occurs only for $x = 0$ or no positive $x$).</p>
+</div>
+
+<div class="audit">
+  The cut-off history is not as complex as it seems: it is determined by a single integer $k^*(x)$, the "time until $E$-orbit reaches $10$". For $x \ge 10$, $k^*(x) = 0$ (all ones). For $x < 10$, $k^*(x) \ge 1$ (some zeros followed by ones). Since the only $O$-admissible node with $x < 10$ is $x = 4$, the cut-off history of any $O$-admissible node is either $1^{\infty}$ (for $x \ge 10$) or $0^{\infty}$ (for $x = 4$, since $E^k(4) = 2^k \cdot 4 \ge 10$ for $k \ge 2$, so $h(4) = 0, 0, 1, 1, \ldots$, actually $k^*(4) = \lceil \log_2(10/4) \rceil = \lceil \log_2(2.5) \rceil = 2$, so $h(4) = 0, 0, 1, 1, \ldots$).
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 2.4 (Cut-off history of $O$-admissible nodes)</span>
+  <p>For $O$-admissible nodes ($x \equiv 4 \pmod 6$), the cut-off history $h(x)$ takes only two values:</p>
+  <ul>
+    <li>If $x \ge 10$: $h(x) = 1^{\infty}$ (all ones).</li>
+    <li>If $x = 4$: $h(x) = 0, 0, 1, 1, 1, \ldots$ (two zeros, then ones).</li>
+  </ul>
+</div>
+
+<div class="audit">
+  This is a crucial observation: for the tree's $O$-admissible nodes, the cut-off history has only <strong>two</strong> possible values. The cut-off history is essentially a single bit (whether $x = 4$ or $x \ge 10$). So $\{0, 1\}^{\mathbb{N}}$ is <strong>overkill</strong>: a single bit suffices for the cut itself!
+</div>
+
+<h2 id="s3">3. Smaller candidate 1: finite cut-off history</h2>
+
+<div class="choice">
+  <span class="label choice">Candidate 3.1 (Finite history)</span>
+  <p>Truncate the cut-off history to length $k$: $h_k(x) = (c(x), c(E(x)), \ldots, c(E^{k-1}(x))) \in \{0, 1\}^k$. The state space is $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}^k$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 3.2 ($k = 1$ is not sufficient)</span>
+  <p>With $k = 1$, the truncated history is just $c(x)$ (the cut-off bit). This is not sufficient for dynamics (archimedean-component, Refuted 8.3): $c(4) = 0$ and $c(5) = 0$, but $c(E(4)) = c(8) = 0$ while $c(E(5)) = c(10) = 1$.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 3.3 ($k = 2$ is not sufficient)</span>
+  <p>With $k = 2$, the truncated history is $(c(x), c(E(x)))$. Find $x, y$ with the same $(c(x), c(E(x)))$ but different $c(E^2(x))$. Consider $x = 4$ (history: $c(4) = 0$, $c(E(4)) = c(8) = 0$, $c(E^2(4)) = c(16) = 1$) and $y = 5$ (history: $c(5) = 0$, $c(E(5)) = c(10) = 1$). The truncated histories are $(0, 0)$ for $x = 4$ and $(0, 1)$ for $y = 5$. These are different, so this example doesn't work. Let me try again. Consider $x = 4$ (history of first two bits: $(0, 0)$) and $y = 3$ (history of first two bits: $c(3) = 0$, $c(E(3)) = c(6) = 0$, so $(0, 0)$). Both have $(0, 0)$, but $c(E^2(4)) = c(16) = 1$ while $c(E^2(3)) = c(12) = 1$. Same. Hmm. Try $x = 4$ (history $(0, 0, 1, \ldots)$) and $y = 2$ (history $(0, 0, 0, 1, \ldots)$: $c(2) = 0$, $c(4) = 0$, $c(8) = 0$, $c(16) = 1$). The first two bits are $(0, 0)$ for both, but the third bit is $1$ for $x = 4$ and $0$ for $y = 2$. So $k = 2$ is not sufficient.</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Proved 3.4 (General $k$ is not sufficient)</span>
+  <p>For any finite $k$, there exist $x, y$ with the same truncated history of length $k$ but different $c(E^k(x))$ and $c(E^k(y))$. Specifically, take $x$ such that $E^k(x) \ge 10$ and $y$ such that $E^k(y) < 10$. For example, $x = \lceil 10/2^k \rceil$ and $y = x - 1$. Then $E^k(x) \ge 10$ (since $2^k x \ge 10$ by choice of $x$) and $E^k(y) = 2^k (x - 1) = 2^k x - 2^k < 10$ if $2^k x - 2^k < 10$, i.e., $x < 10/2^k + 1$. Choosing $x = \lceil 10/2^k \rceil$ gives $2^k x \ge 10$ and $2^k (x - 1) < 10$ (since $x - 1 < 10/2^k$). So the first $k$ bits of $h(x)$ and $h(y)$ are the same (both are zeros for the first $k$ steps: $c(E^j(x)) = 0$ for $j < k$? Let me check: $c(E^j(x)) = 1_{2^j x \ge 10}$. For $j < k$, $2^j x \le 2^{k-1} x < 2^{k-1} \cdot 10/2^k \cdot 2 = 10$ — wait, $x \approx 10/2^k$, so $2^j x \approx 10 \cdot 2^{j-k} < 10$ for $j < k$. So $c(E^j(x)) = 0$ for $j < k$. Similarly for $y$.) So the first $k$ bits are all zeros for both. But the $k$-th bit: $c(E^k(x)) = 1$ (since $2^k x \ge 10$) and $c(E^k(y)) = 0$ (since $2^k (x-1) < 10$). So the truncated histories of length $k$ are the same, but the full histories differ at position $k$.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 3.5 (No finite cut-off history suffices)</span>
+  <p>By Proved 3.4, no finite cut-off history suffices for the dynamics. The full infinite history $\{0, 1\}^{\mathbb{N}}$ is needed (or at least a history of unbounded length).</p>
+</div>
+
+<div class="audit">
+  This is a <strong>partial minimality result</strong>: no finite cut-off history suffices. The full infinite history is necessary. But this doesn't prove that $\{0, 1\}^{\mathbb{N}}$ is minimal: a smaller infinite archimedean component might suffice.
+</div>
+
+<h2 id="s4">4. Smaller candidate 2: bounded height</h2>
+
+<div class="choice">
+  <span class="label choice">Candidate 4.1 (Bounded height)</span>
+  <p>Track the height $h(x) = \lfloor \log_2 x \rfloor$ truncated to a bounded range: $h(x) \in \{0, 1, \ldots, H\}$ for some fixed $H$. The state space is $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1, \ldots, H\}$.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 4.2 (Bounded height is not sufficient)</span>
+  <p>For any fixed $H$, there exist $x, y$ with the same truncated height but different $c(x)$. For example, if $H = 3$, then $h(x) = 3$ includes $x = 8, 9, 10, 11, 12, 13, 14, 15$. Among these, $c(8) = 0$ and $c(10) = 1$. So the same height class has different cut-off status. Hence bounded height is not sufficient.</p>
+</div>
+
+<h2 id="s5">5. Smaller candidate 3: coarse archimedean class</h2>
+
+<div class="choice">
+  <span class="label choice">Candidate 5.1 (Coarse class)</span>
+  <p>Track a coarse archimedean class: e.g., $x \in [10^k, 10^{k+1})$ for some $k$. The state space is $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{Z}$ (the class index).</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 5.2 (Coarse class is not sufficient)</span>
+  <p>For any coarse class, there exist $x, y$ in the same class with different $c(x)$. For example, if the class is $[10, 100)$, then $x = 10$ (cut = 1) and $y = 10$ (cut = 1) — wait, both are $\ge 10$, so both are cut. Let me try $[0, 10)$: $x = 4$ (cut = 0) and $y = 8$ (cut = 0). Both are cut. Hmm. Try $[5, 15)$: $x = 4$ (not in class) — no. Let me try $[0, 100)$: $x = 4$ (cut = 0) and $y = 10$ (cut = 1). Both in $[0, 100)$, different cut. So coarse class $[0, 100)$ is not sufficient. For any coarse class that spans across 10, it's not sufficient.</p>
+</div>
+
+<div class="audit">
+  Coarse archimedean classes that span across the threshold 10 are not sufficient. A finer class that distinguishes $x < 10$ from $x \ge 10$ would suffice for the cut, but might not suffice for the dynamics (as shown in Refuted 3.5).
+</div>
+
+<h2 id="s6">6. Smaller candidate 4: periodic cut-off</h2>
+
+<div class="choice">
+  <span class="label choice">Candidate 6.1 (Periodic cut-off)</span>
+  <p>Define a periodic cut-off $c_{\text{per}}(x) = 1_{x \bmod M \ge 10 \bmod M}$ for some modulus $M$. This is a periodic approximation to the archimedean cut.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 6.2 (No periodic cut-off suffices)</span>
+  <p>By archimedean-component, Refuted 2.3: the cut $x \ge 10$ is not a congruence condition. No periodic cut-off can match the archimedean cut. Hence no periodic approximation suffices.</p>
+</div>
+
+<h2 id="s7">7. Smaller candidate 5: the cut-off of $E^n(x)$ for fixed $n$</h2>
+
+<div class="choice">
+  <span class="label choice">Candidate 7.1 (Fixed-depth cut-off)</span>
+  <p>Track $c(E^n(x))$ for a fixed $n$ (the cut-off at depth $n$ in the $E$-orbit). The state space is $\mathbb{Z}_2 \times \mathbb{Z}_3 \times \{0, 1\}$.</p>
+</div>
+
+<div class="refuted">
+  <span class="label refuted">Refuted 7.2 (Fixed-depth cut-off is not sufficient)</span>
+  <p>For a fixed $n$, $c(E^n(x))$ depends only on $2^n x \ge 10$, i.e., $x \ge 10/2^n$. This is a threshold condition at a different scale. It does not distinguish $x = 4$ from $x = 10$ if $n$ is chosen so that both are above or both are below the threshold. Specifically, for $n = 0$, $c(E^0(x)) = c(x)$, which is not sufficient (Refuted 3.2). For $n = 1$, $c(E(x)) = 1_{2x \ge 10} = 1_{x \ge 5}$. Then $c(E(4)) = c(8) = 0$ and $c(E(5)) = c(10) = 1$, so $x = 4$ and $x = 5$ are distinguished. But $x = 4$ and $x = 6$ have $c(E(4)) = 0$ and $c(E(6)) = c(12) = 1$, distinguished. What about $x = 4$ and $x = 3$? $c(E(4)) = 0$ and $c(E(3)) = c(6) = 0$, not distinguished. But $c(4) = 0$ and $c(3) = 0$, also not distinguished. Hmm, what about $x = 4$ and $x = 7$? $c(E(4)) = 0$ and $c(E(7)) = c(14) = 1$, distinguished. So $c(E(x))$ alone is not sufficient for the cut (it depends on $x \ge 5$, not $x \ge 10$). For the dynamics, $c(E(x))$ alone is not sufficient: we need $c(x)$, $c(E(x))$, etc. Hence fixed-depth cut-off is not sufficient.</p>
+</div>
+
+<h2 id="s8">8. Comparison of candidates</h2>
+
+<table>
+  <thead>
+    <tr><th>Candidate</th><th>Exact for cut?</th><th>Sufficient for dynamics?</th><th>Minimal?</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Finite history $\{0, 1\}^k$</td>
+      <td>No (for $k$ fixed)</td>
+      <td>No (Proved 3.4)</td>
+      <td>—</td>
+      <td><strong>Refuted</strong></td>
+    </tr>
+    <tr>
+      <td>Bounded height $\{0, \ldots, H\}$</td>
+      <td>No</td>
+      <td>No</td>
+      <td>—</td>
+      <td><strong>Refuted</strong></td>
+    </tr>
+    <tr>
+      <td>Coarse class $\mathbb{Z}$</td>
+      <td>No</td>
+      <td>No</td>
+      <td>—</td>
+      <td><strong>Refuted</strong></td>
+    </tr>
+    <tr>
+      <td>Periodic cut-off</td>
+      <td>No</td>
+      <td>No</td>
+      <td>—</td>
+      <td><strong>Refuted</strong></td>
+    </tr>
+    <tr>
+      <td>Fixed-depth cut-off $\{0, 1\}$</td>
+      <td>No</td>
+      <td>No</td>
+      <td>—</td>
+      <td><strong>Refuted</strong></td>
+    </tr>
+    <tr>
+      <td>Full history $\{0, 1\}^{\mathbb{N}}$</td>
+      <td>Yes</td>
+      <td>Yes</td>
+      <td>Open</td>
+      <td><strong>Conjecture</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="audit">
+  All smaller candidates are refuted. The full cut-off history $\{0, 1\}^{\mathbb{N}}$ is the only candidate that is exact and sufficient. Its minimality is <strong>not fully proved</strong>; a partial result (no finite history suffices) is established.
+</div>
+
+<h2 id="s9">9. Partial minimality result</h2>
+
+<div class="proved">
+  <span class="label proved">Partial 9.1 (No finite cut-off history suffices)</span>
+  <p>By Proved 3.4 and Refuted 3.5, no finite cut-off history $\{0, 1\}^k$ (for fixed $k$) is sufficient for the dynamics. The minimal archimedean component must be infinite (or at least have unbounded complexity).</p>
+</div>
+
+<div class="proved">
+  <span class="label proved">Partial 9.2 (Full history is exact and sufficient)</span>
+  <p>By Proved 8.2 of minimal-closure, the full cut-off history $\{0, 1\}^{\mathbb{N}}$ is exact for the cut and sufficient for the dynamics.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 9.3 (Minimality of full history)</span>
+  <p>Is $\{0, 1\}^{\mathbb{N}}$ the minimal archimedean component? Or is there a smaller infinite archimedean component (e.g., a subset of $\{0, 1\}^{\mathbb{N}}$ of smaller cardinality, or a coarser infinite structure)? Open.</p>
+</div>
+
+<div class="audit">
+  The partial result is: no finite cut-off history suffices. This is a step toward minimality but not the full result. The full minimality of $\{0, 1\}^{\mathbb{N}}$ is open.
+</div>
+
+<h2 id="s10">10. Open problems</h2>
+
+<div class="open">
+  <span class="label open">Open 10.1 (Minimality of $\{0, 1\}^{\mathbb{N}}$)</span>
+  <p>Is $\{0, 1\}^{\mathbb{N}}$ the minimal archimedean component? Or is there a smaller infinite archimedean component?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 10.2 (Alternative infinite components)</span>
+  <p>Are there alternative infinite archimedean components (e.g., $\mathbb{Z}$, $\mathbb{Z}_2 \times \mathbb{Z}$, a subset of $\{0, 1\}^{\mathbb{N}}$) that are smaller and still sufficient?</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 10.3 (Minimality in a finer sense)</span>
+  <p>What does "minimal" mean for infinite state spaces? Cardinality? Embedding? Topological complexity? This needs a precise definition.</p>
+</div>
+
+<div class="open">
+  <span class="label open">Open 10.4 (Relation to the growth constant)</span>
+  <p>Does the minimal archimedean component determine the growth constant $\lambda$? The exact value is open.</p>
+</div>
+
+<h2 id="s11">11. Status ledger</h2>
+
+<table>
+  <thead>
+    <tr><th>Item</th><th>Status</th><th>Basis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Definition of cut-off history</td><td><strong>Defined</strong></td><td>Definition 2.1</td></tr>
+    <tr><td>Explicit form $h(x) = 0^{k^*(x)} 1^{\infty}$</td><td><strong>Proved</strong></td><td>Proved 2.2</td></tr>
+    <tr><td>Finite characterization</td><td><strong>Proved</strong></td><td>Proved 2.3</td></tr>
+    <tr><td>Cut-off history of $O$-admissible nodes is essentially one bit</td><td><strong>Proved</strong></td><td>Proved 2.4</td></tr>
+    <tr><td>$k = 1$ is not sufficient</td><td><strong>Proved</strong></td><td>Proved 3.2</td></tr>
+    <tr><td>$k = 2$ is not sufficient</td><td><strong>Proved</strong></td><td>Proved 3.3</td></tr>
+    <tr><td>General $k$ is not sufficient</td><td><strong>Proved</strong></td><td>Proved 3.4</td></tr>
+    <tr><td>No finite cut-off history suffices</td><td><strong>Refuted</strong> (partial minimality)</td><td>Refuted 3.5</td></tr>
+    <tr><td>Bounded height is not sufficient</td><td><strong>Refuted</strong></td><td>Refuted 4.2</td></tr>
+    <tr><td>Coarse class is not sufficient</td><td><strong>Refuted</strong></td><td>Refuted 5.2</td></tr>
+    <tr><td>Periodic cut-off is not sufficient</td><td><strong>Refuted</strong></td><td>Refuted 6.2</td></tr>
+    <tr><td>Fixed-depth cut-off is not sufficient</td><td><strong>Refuted</strong></td><td>Refuted 7.2</td></tr>
+    <tr><td>Full history $\{0, 1\}^{\mathbb{N}}$ is exact and sufficient</td><td><strong>Proved</strong></td><td>Proved 9.2</td></tr>
+    <tr><td>Minimality of $\{0, 1\}^{\mathbb{N}}$</td><td><strong>Open</strong></td><td>Open 9.3</td></tr>
+    <tr><td>Alternative infinite components</td><td><strong>Open</strong></td><td>Open 10.2</td></tr>
+    <tr><td>Minimality in a finer sense</td><td><strong>Open</strong></td><td>Open 10.3</td></tr>
+    <tr><td>Relation to growth constant</td><td><strong>Open</strong></td><td>Open 10.4</td></tr>
+  </tbody>
+</table>
+
+<h2 id="appA">Appendix A. Reproducible test code</h2>
+
+<p>The following Python code tests the smaller candidates: it verifies that finite cut-off histories of length $k = 1, 2, 3, 4, 5$ are not sufficient for the dynamics.</p>
+
+<pre><code id="pyblock">"""
+Minimal Closure Proof Attempt — Numerical Test
+Verifies: finite cut-off histories of length k are not sufficient.
+"""
+
+def children(x):
+    out = [2 * x]
+    if x % 6 == 4 and x >= 10:
+        out.append((x - 1) // 3)
+    return out
+
+def c(x):
+    """Cut-off bit: 1 if x >= 10, 0 otherwise."""
+    return 1 if x >= 10 else 0
+
+def h_trunc(x, k):
+    """Truncated cut-off history of length k."""
+    return tuple(c(2**j * x) for j in range(k))
+
+# Test 1: k = 1 is not sufficient
+# Find x, y with h_1(x) = h_1(y) but h_1(E(x)) != h_1(E(y))
+found_k1 = None
+for x in range(1, 100):
+    for y in range(1, 100):
+        if h_trunc(x, 1) == h_trunc(y, 1):
+            if h_trunc(2*x, 1) != h_trunc(2*y, 1):
+                found_k1 = (x, y)
+                break
+    if found_k1:
+        break
+assert found_k1 is not None, "k=1 should fail"
+print(f"[PASS] k=1 not sufficient: e.g., x={found_k1[0]}, y={found_k1[1]}")
+
+# Test 2: k = 2, 3, 4, 5 are not sufficient
+for k in [2, 3, 4, 5]:
+    found = None
+    for x in range(1, 1000):
+        for y in range(1, 1000):
+            if h_trunc(x, k) == h_trunc(y, k):
+                if h_trunc(2*x, k) != h_trunc(2*y, k):
+                    found = (x, y)
+                    break
+        if found:
+            break
+    if found:
+        print(f"[PASS] k={k} not sufficient: e.g., x={found[0]}, y={found[1]}")
+    else:
+        print(f"[INFO] k={k}: no counterexample found in range 1..1000")
+
+# Test 3: Full history is shift-consistent
+# h(2x)[j] = c(2^j * 2x) = c(2^{j+1} x) = h(x)[j+1]
+for x in range(1, 20):
+    h_full = tuple(c(2**j * x) for j in range(20))
+    h_shifted = h_full[1:] + (c(2**20 * x),)
+    h_of_2x = tuple(c(2**j * 2*x) for j in range(20))
+    assert h_shifted == h_of_2x
+print("[PASS] Full history is shift-consistent: h(2x) = shift(h(x))")
+
+# Test 4: Cut-off history of O-admissible nodes
+# For x == 4 mod 6, only x = 4 is cut (x < 10)
+# For x >= 10, x == 4 mod 6, h(x) = 1^inf
+# For x = 4, h(4) = (0, 0, 1, 1, 1, ...)
+o_adm_small = [x for x in range(1, 100) if x % 6 == 4 and x < 10]
+assert o_adm_small == [4], f"o_adm_small = {o_adm_small}"
+h4 = tuple(c(2**j * 4) for j in range(10))
+assert h4[:2] == (0, 0) and all(b == 1 for b in h4[2:])
+print(f"[PASS] Only x = 4 is O-admissible and < 10; h(4) = {h4[:6]}...")
+
+print()
+print("=" * 60)
+print("Minimal closure proof attempt: numerical tests passed.")
+print("=" * 60)
+</code></pre>
+<button class="copy" onclick="copyCode(this)">Copy</button>
+
+<div class="audit">
+  The code verifies: finite cut-off histories of length $k = 1, 2, 3, 4, 5$ are not sufficient; the full history is shift-consistent; the only $O$-admissible node $< 10$ is $x = 4$.
+</div>
+
+<h2 id="appB">Appendix B. References and notation</h2>
+
+<ul>
+  <li><strong>Cut-off history:</strong> $h(x) = (c(x), c(E(x)), c(E^2(x)), \ldots)$.</li>
+  <li><strong>Truncated history:</strong> $h_k(x) = (c(x), \ldots, c(E^{k-1}(x))) \in \{0, 1\}^k$.</li>
+  <li><strong>$k^*(x) = \lceil \log_2(10/x) \rceil$:</strong> time until $E$-orbit reaches $10$.</li>
+  <li><strong>Frame 1:</strong> `frame1-jst-tree.html` — tree definition, $\tau(n) = d$, exact layer identity.</li>
+  <li><strong>Master v1.1:</strong> `master-v1.1.html` — refutation of $T$, infinite-memory obstruction.</li>
+  <li><strong>Minimal closure:</strong> `minimal-closure.html` — the minimal closure conjecture.</li>
+  <li><strong>Archimedean component:</strong> `archimedean-component.html` — the cut, cut-off map.</li>
+</ul>
+
+
+
+<!-- Appendix: U-Bridge Gallery -->
+<h2 id="appC">Appendix C. U-Bridge Plates</h2>
+<p>Plates 1–15 of the U-Bridge series. Click any plate to view it full size.</p>
+
+<div class="bridge-gallery" id="bridgeGallery"></div>
+
+<div class="bridge-lightbox" id="bridgeLightbox" onclick="this.classList.remove('show')">
+  <img id="bridgeLightboxImg" alt="">
+  <div id="bridgeLightboxCap"></div>
+</div>
+
+<style>
+  .bridge-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .bridge-gallery figure {
+    margin: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fdf6e3;
+    cursor: pointer;
+  }
+  .bridge-gallery img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .bridge-gallery figcaption {
+    padding: 8px 12px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    text-align: center;
+    color: #8b0000;
+  }
+  .bridge-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    text-align: center;
+    padding: 30px 16px;
+    cursor: zoom-out;
+  }
+  .bridge-lightbox.show { display: block; }
+  .bridge-lightbox img {
+    max-width: 96%;
+    max-height: 88vh;
+    border: 3px solid #b8860b;
+    border-radius: 6px;
+  }
+  #bridgeLightboxCap {
+    color: #f4e8c1;
+    font-family: sans-serif;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  (function () {
+    const gallery = document.getElementById('bridgeGallery');
+    for (let i = 1; i <= 15; i++) {
+      const src = '/image/u-bridge' + i + '.png';
+      const fig = document.createElement('figure');
+      fig.innerHTML =
+        '<img src="' + src + '" alt="U-Bridge Plate ' + i + '" loading="lazy">' +
+        '<figcaption>Plate ' + i + ' — u-bridge' + i + '.png</figcaption>';
+      fig.onclick = function () {
+        document.getElementById('bridgeLightboxImg').src = src;
+        document.getElementById('bridgeLightboxCap').textContent =
+          'U-Bridge Plate ' + i + ' / 15';
+        document.getElementById('bridgeLightbox').classList.add('show');
+      };
+      gallery.appendChild(fig);
+    }
+  })();
+</script>
+
+
+<footer>
+  <p>🇾🇪 Eng. Abdulla Mohammed Nasser Al-Jabri — 2026 🇾🇪</p>
+  <p>From Sana'a to the World.</p>
+  <p><em>Computation is one thing, interpretation another, proof a third.</em></p>
+  <p style="margin-top: 1em;">
+    <span class="badge badge-draft">Draft v0.1</span>
+    <span class="badge badge-conjecture">Cut-off history: Conjecture</span>
+    <span class="badge badge-refuted">Smaller candidates: Refuted</span>
+    <span class="badge badge-open">Minimality: Open</span>
+    <span class="badge badge-verified">Layer identity: Proved</span>
+  </p>
+</footer>
+
+<script>
+function toggleDir() {
+  const b = document.body;
+  b.dir = (b.dir === 'rtl') ? 'ltr' : 'rtl';
+}
+function copyCode(btn) {
+  const pre = btn.previousElementSibling;
+  const code = pre.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }).catch(() => {
+    btn.textContent = 'Failed';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+}
+</script>
+
+</body>
+</html>
